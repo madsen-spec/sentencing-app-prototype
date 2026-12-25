@@ -1,1 +1,0 @@
-import{a as e}from"./index-BhmmF6xr.js";var t=class extends e{async show(e){}async hide(e){}};export{t as SplashScreenWeb};

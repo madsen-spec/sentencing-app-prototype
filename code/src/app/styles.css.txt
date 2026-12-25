@@ -1342,7 +1342,7 @@ input[role='switch']:checked::after {
 }
 /* what changes the figures, said before the bar that draws them */
 .key-notes {
-  margin: 12px 2px 0;
+  margin: 4px 2px 18px;
   padding-left: 12px;
   border-left: 3px solid var(--dep);
 }
@@ -2528,6 +2528,7 @@ i.lvH {
   margin-top: 2px;
 }
 .court-totals .foot {
+  line-height: 1.42;
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0;
