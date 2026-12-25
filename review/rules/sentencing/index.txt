@@ -1,0 +1,408 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Programs and supervision, part 1 of 2
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/sentencing-2/)
+
+## Added probation
+
+### Three added years of consecutive probation {#sexprob-tier3}
+
+**Applies.** The court must impose three years of probation for a Tier III offense committed on or after April 23, 2018. It is consecutive to any other lawful sentence, may go beyond the maximum, and cannot be shortened. Non-precedential Superior Court decisions hold it illegal for earlier offenses. For several Tier III counts, the Superior Court has called separate terms warranted but not expressly required (Kramer, 2025).
+
+- **How long:** 3 years, after any other sentence.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 53 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 2901 (8 lines), 3121 (12 lines), 3122.1, 3123 (8 lines), 3124.1, 3124.2 (2 lines), 3125 (14 lines), 3126 (5 lines), 4302 (2 lines).
+- **Authority:** [42 Pa.C.S. § 9718.5](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.018.005..HTM); [42 Pa.C.S. § 9799.14(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [Act 10 of 2018, P.L. 27, §§ 5.1, 20, 22 (§ 9718.5 eff. in 60 days)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2018/0/0010..HTM); [Commonwealth v. Kramer, 2025 PA Super 282 (Dec. 18, 2025)](https://www.pacourts.us/assets/opinions/Superior/out/J-S32038-25o%20-%20106616856340479508.pdf); [Commonwealth v. Verma, 2025 PA Super 87 (Apr. 15, 2025)](https://www.pacourts.us/assets/opinions/superior/out/J-S48022-24o.pdf); [Commonwealth v. J.A.B., No. 1190 WDA 2024 (Pa. Super. Sept. 19, 2025) (non-precedential)](https://www.pacourts.us/assets/opinions/Superior/out/J-A17035-25m%20-%20106515453327517247.pdf) (persuasive); [Commonwealth v. Osman, No. 81 MAP 2024 (Pa. July 21, 2026)](https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2025mo%20-%20106858833366941913.pdf).
+- **Drafting confidence (not a legal opinion):** high. Added by Act 10 of 2018, effective in 60 days (section 22). The act has no applicability clause for § 9718.5 (section 20 covers Subchapters H and I). J.A.B. held the term an ex post facto violation for conduct ending in 2014 and cited Fluelling, No. 2986 EDA 2023 (Pa. Super. Apr. 7, 2025), which held the same for a 2017 offense. Both are non-precedential. The app covers offenses on or after January 1, 2024, so the 2018 date is always met there. One Tier III conviction is enough. Verma applied the term to an attempt. Kramer restored a single three-year term only because the increase came more than 30 days after sentencing. § 6137.2 reentry supervision does not also apply where § 9718.5 does.
+- **Rule id:** `sexprob-tier3`
+
+### Three added years of consecutive probation if Tier III applies {#sexprob-prior}
+
+**Depends.** The mandatory three-year consecutive probation reaches only Tier III offenses committed on or after April 23, 2018. A Tier I or II conviction becomes Tier III under the two-conviction rule when there is an act, a conviction and then a later act. In July 2026 the Pennsylvania Supreme Court held the term illegal where all convictions came from one case with no earlier conviction.
+
+- **Applies if:** the offense is classified as Tier III, because it was committed after an earlier Tier I or II conviction, or because an inchoate count aimed at a Tier III offense.
+- **How long:** 3 years, after any other sentence.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 155 of the 2,761 lines in the listing, under 22 sections: 18 Pa.C.S. §§ 901, 902, 903, 2902 (2 lines), 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3122.1, 3124.2 (4 lines), 3124.3 (2 lines), 3126 (7 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [42 Pa.C.S. § 9718.5](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.018.005..HTM); [42 Pa.C.S. § 9799.14(d)(16), (17)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [Commonwealth v. Osman, No. 81 MAP 2024 (Pa. July 21, 2026)](https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2025mo%20-%20106858833366941913.pdf); [Commonwealth v. Lutz-Morrison, 143 A.3d 891 (Pa. 2016)](https://cases.justia.com/pennsylvania/supreme-court/2016-28-map-2015.pdf).
+- **Drafting confidence (not a legal opinion):** high. Osman decided (d)(16). Whether (d)(17) also triggers § 9718.5, and in what order, was not decided there.
+- **Rule id:** `sexprob-prior`
+
+## RRRI minimum
+
+### Disqualifies from an RRRI minimum {#rrri-violent}
+
+**Applies.** This offense is a personal injury crime or a crime of violence under the RRRI statute. A conviction, including the one now being sentenced, takes away eligibility. The prosecutor may waive the bar after notice to the victim, and the court may refuse the waiver.
+
+- **Relief:** Prosecutor waiver under 61 Pa.C.S. § 4505, with victim notice and court approval.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 597 of the 2,761 lines in the listing, under 84 sections.
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [61 Pa.C.S. § 4505](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.005.000..HTM); [18 P.S. § 11.103](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1998/0/0111..HTM); [42 Pa.C.S. § 9714(g)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.014.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 4503(3) reaches murder, § 9714(g) crimes and CVA § 103 personal injury crimes. Simple assault graded M-3 is the only stated exception. The CVA list was read at the General Assembly site: Act 111 of 1998, § 103. DUI is matched only on lines whose description states bodily injury or worse.
+- **Rule id:** `rrri-violent`
+
+### Firearms Act offense: disqualifies from an RRRI minimum {#rrri-ch61}
+
+**Applies.** A conviction for any offense under Chapter 61 of the Crimes Code takes away RRRI eligibility. The statute lists Chapter 61 separately from deadly weapon offenses, so no finding that a weapon was used is needed. The prosecutor may waive the bar after notice to any victim, and the court may refuse the waiver.
+
+- **Relief:** Prosecutor waiver under 61 Pa.C.S. § 4505, with court approval.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 99 of the 2,761 lines in the listing, under 17 sections: 18 Pa.C.S. §§ 6105 (31 lines), 6105.2, 6106 (6 lines), 6107, 6108 (2 lines), 6110.1 (2 lines), 6110.2 (2 lines), 6111 (40 lines), 6112, 6113 (6 lines), 6115, 6116, 6117, 6121, 6122, 6161, 6162.
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [61 Pa.C.S. § 4505](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 4503(2). No appellate decision was found applying the bar to a current § 6105 or § 6106 conviction; the reading rests on the text.
+- **Rule id:** `rrri-ch61`
+
+### Sexual or child offense: disqualifies from an RRRI minimum {#rrri-sex}
+
+**Applies.** The RRRI statute excludes offenses listed for sexual offender registration, incest, open lewdness, and offenses about internet child sexual abuse material. A conviction for this offense takes away eligibility. The prosecutor may waive the bar after notice to the victim, and the court may refuse the waiver.
+
+- **Relief:** Prosecutor waiver under 61 Pa.C.S. § 4505, with court approval.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 187 of the 2,761 lines in the listing, under 24 sections: 18 Pa.C.S. §§ 2901 (8 lines), 2902 (2 lines), 2903, 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3125 (14 lines), 3126 (12 lines), 4302 (3 lines), 5901, 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines), 7622 (3 lines).
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [61 Pa.C.S. § 4505](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.005.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 4503(4). Section 5902(b.1) is included as the former home of § 3027(b).
+- **Rule id:** `rrri-sex`
+
+### Drug trafficking weight: disqualifies from an RRRI minimum {#rrri-trafficking}
+
+**Applies.** The weight or count on this line meets the statutory definition of drug trafficking. The amounts are 50 pounds or 51 plants of marijuana, 50 grams of heroin, 10 grams of fentanyl, 300 grams of MDMA, and 100 grams of cocaine, methamphetamine, PCP or another Schedule I or II narcotic. A conviction takes away RRRI eligibility.
+
+- **Relief:** Prosecutor waiver under 61 Pa.C.S. § 4505, with court approval.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 85 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (85 lines).
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [61 Pa.C.S. § 4103](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM); [61 Pa.C.S. § 4505](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Carfentanil is 1 gram. MDMA is 300 grams or 1,000 dosage units. The listing groups fentanyl with its derivatives and analogues. § 4103 names only fentanyl and carfentanil, so the 10 to under 100 gram fentanyl lines are in the amount rule. At 100 grams the Schedule I or II narcotic clause applies to all of them.
+- **Rule id:** `rrri-trafficking`
+
+### May disqualify from RRRI, depending on the exact drug and amount {#rrri-trafficking-amount}
+
+**Depends.** Drug trafficking is an RRRI bar. This line does not settle whether the drug and amount qualify. The thresholds are 1 gram of carfentanil, 10 grams of fentanyl, 100 grams of another Schedule I or II narcotic, and 300 grams or 1,000 dosage units of MDMA. The statute names fentanyl but not its derivatives or analogues.
+
+- **Applies if:** the actual drug and weight or count meet the trafficking threshold.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 40 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (40 lines).
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [61 Pa.C.S. § 4103](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The listing groups fentanyl with its derivatives and analogues, which § 4103 does not name. Lines for fewer than 50 pills are left out because each pill would have to weigh more than 2 grams to reach 100 grams.
+- **Rule id:** `rrri-trafficking-amount`
+
+### DUI with bodily injury: disqualifies from an RRRI minimum {#rrri-dui}
+
+**Depends.** A drunk or drugged driving offense counts as a personal injury crime only when the case involved bodily injury. If it did, RRRI eligibility is lost. RRRI matters only when the sentence is to state prison.
+
+- **Applies if:** the case involved bodily injury.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 332 of the 2,761 lines in the listing, under 2 sections: 75 Pa.C.S. §§ 3802 (329 lines), 3808 (3 lines).
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [18 P.S. § 11.103](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1998/0/0111..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `rrri-dui`
+
+### Weapon involved: may disqualify from an RRRI minimum {#rrri-weapon}
+
+**Depends.** RRRI is not available to a person convicted of an offense involving a deadly weapon, or whose sentence includes the deadly weapon enhancement. A firearm is a deadly weapon, loaded or not. The statute does not say whether possession or theft of a weapon is enough.
+
+- **Applies if:** the offense involved a deadly weapon, or the deadly weapon enhancement applied.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 46 of the 2,761 lines in the listing, under 21 sections: 18 Pa.C.S. §§ 907 (3 lines), 908, 908.1 (5 lines), 912, 913 (2 lines), 2701, 3921 (2 lines), 3922 (3 lines), 3923 (7 lines), 3924, 3925 (2 lines), 3926 (3 lines), 3927, 3929 (5 lines), 3932, 5104.1, 5122 (2 lines), 5501, 5515 (2 lines), 6302, 7306.
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [204 Pa. Code §§ 303a.1, 303a.3(b)(5)(i)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** medium. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 4503(2). The guidelines define a firearm as a deadly weapon, loaded or not (§ 303a.1), and treat theft of a firearm as an offense with a weapon element (§ 303a.3(b)(5)(i)(C)(VIII)). Firearm theft, court facility, disarming, paramilitary, incendiary and similar lines were added for that reason. Commonwealth v. Stevens, No. 3442 EDA 2019 (Pa. Super. Oct. 19, 2020) (non-precedential), slip op. 25–26, treated a Delaware conviction for receiving a stolen firearm as one, and also relied on a pattern of violent behavior. Chapter 61 has its own rule.
+- **Rule id:** `rrri-weapon`
+
+### May count toward a violent history that disqualifies from RRRI {#rrri-history}
+
+**Depends.** A history of present or past violent behavior bars RRRI. First-degree burglary has been held to be violent behavior. A single present conviction is not a history by itself, and a single past conviction for an unlisted offense such as resisting arrest is not either.
+
+- **Applies if:** the record shows an established history or pattern of violent behavior.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 11 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 2605 (3 lines), 3502 (4 lines), 5104, 5501 (3 lines).
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [Commonwealth v. Chester, 101 A.3d 56 (Pa. 2014)](https://caselaw.findlaw.com/court/pa-supreme-court/1678977.html); [Commonwealth v. Cullen-Doyle, 164 A.3d 1239 (Pa. 2017)](https://caselaw.findlaw.com/court/pa-supreme-court/1868517.html); [Commonwealth v. Finnecy, 249 A.3d 903 (Pa. 2021)](https://www.pacourts.us/assets/opinions/Supreme/out/J-114-2020mo%20-%20104761664133984015.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** medium. Chester, Cullen-Doyle and Finnecy were read. The words they construe, a history of present or past violent behavior, are still in § 4503(1). Finnecy also holds that leaving out RRRI for an eligible person makes the sentence illegal. Burglary of an occupied home is now a § 9714(g) crime and is handled as a direct bar. Life sentences for murder of an unborn child are left out because they carry no RRRI minimum.
+- **Rule id:** `rrri-history`
+
+### May disqualify from an RRRI minimum, depending on the underlying facts {#rrri-listed-facts}
+
+**Depends.** RRRI is barred if the underlying conduct is a personal injury crime, a crime of violence, a registrable sexual offense, a firearms offense or drug trafficking. The bar also reaches an attempt, solicitation or conspiracy to commit one of those offenses.
+
+- **Applies if:** the underlying offense is one of the listed bars.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 4 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 901, 902, 903, 3311.
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [18 P.S. § 11.103](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1998/0/0111..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `rrri-listed-facts`
+
+### RRRI minimum possible if the sentence is to state prison {#rrri-available}
+
+**Depends.** The court must decide RRRI eligibility for every state sentence. The RRRI minimum is three-fourths of a minimum of 3 years or less, and five-sixths of a longer one. It is available even with a mandatory minimum. Any prior or pending disqualifying offense, a weapon enhancement, or a violent history ends eligibility. After two earlier RRRI minimums, the prosecutor must approve.
+
+- **Applies if:** the sentence is to state prison and no RRRI bar applies to the person or to any count sentenced with this one.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,685 of the 2,761 lines in the listing, under 192 sections.
+- **Authority:** [61 Pa.C.S. § 4503](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM); [61 Pa.C.S. § 4505](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.005.000..HTM); [42 Pa.C.S. § 9756(b.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM); [42 Pa.C.S. § 9721(a.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. M-3 simple assault is left out because it cannot by itself carry a state sentence. Under § 4505(c), a person who is ineligible on any count of an aggregate sentence is ineligible on the aggregate, and a person with two or more earlier RRRI minimums needs the prosecutor’s approval and the court’s agreement. A second racing offense, 75 § 3367, is left out because its maximum is 6 months.
+- **Rule id:** `rrri-available`
+
+## State Drug Treatment Program
+
+### Disqualifies from the State Drug Treatment Program {#tp-violent}
+
+**Applies.** A current conviction for murder or a crime of violence bars the program. A prior conviction within the past 10 years does the same. Attempt, solicitation and conspiracy count. The prosecutor may waive eligibility rules after notice to the victim, and the court may refuse.
+
+- **Relief:** Prosecutor waiver under 61 Pa.C.S. § 4104, with court approval.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 125 of the 2,761 lines in the listing, under 21 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2506, 2507 (6 lines), 2604 (3 lines), 2606 (2 lines), 2702 (4 lines), 2702.1 (2 lines), 2716 (4 lines), 2718 (4 lines), 2901 (12 lines), 3011 (6 lines), 3121 (12 lines), 3123 (8 lines), 3124.1, 3125 (14 lines), 3301 (18 lines), 3502 (2 lines), 3701 (6 lines), 3702 (2 lines), 4302 (3 lines).
+- **Authority:** [61 Pa.C.S. § 4103](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM); [61 Pa.C.S. § 4104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.004.000..HTM); [42 Pa.C.S. § 9714(g)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.014.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026.
+- **Rule id:** `tp-violent`
+
+### Sex offense: disqualifies from State Drug Treatment Program {#tp-sex}
+
+**Applies.** A conviction for an offense listed for sexual offender registration bars the program. There is no time limit on the bar. The prosecutor may waive eligibility rules after notice to the victim, and the court may refuse.
+
+- **How long:** No time limit.
+- **Relief:** Prosecutor waiver under 61 Pa.C.S. § 4104, with court approval.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 182 of the 2,761 lines in the listing, under 22 sections: 18 Pa.C.S. §§ 2901 (8 lines), 2902 (2 lines), 2903, 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [61 Pa.C.S. § 4103](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM); [61 Pa.C.S. § 4104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.004.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026.
+- **Rule id:** `tp-sex`
+
+### Trafficking weight: disqualifies from the State Drug Treatment Program {#tp-trafficking}
+
+**Applies.** The weight or count on this line meets the statutory definition of drug trafficking. A current conviction bars the program, and so does one within the past 10 years. Attempt, solicitation and conspiracy count. The prosecutor may waive eligibility rules, and the court may refuse.
+
+- **Relief:** Prosecutor waiver under 61 Pa.C.S. § 4104, with court approval.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 85 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (85 lines).
+- **Authority:** [61 Pa.C.S. § 4103](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM); [61 Pa.C.S. § 4104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.004.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. The listing groups fentanyl with its derivatives and analogues. § 4103 names only fentanyl and carfentanil, so the 10 to under 100 gram fentanyl lines are in the amount rule. At 100 grams the Schedule I or II narcotic clause applies to all of them.
+- **Rule id:** `tp-trafficking`
+
+### May be barred from the State Drug Treatment Program by drug amount {#tp-trafficking-amount}
+
+**Depends.** Drug trafficking bars the program. This line does not settle whether the drug and amount qualify. The thresholds are 1 gram of carfentanil, 10 grams of fentanyl, 100 grams of another Schedule I or II narcotic, and 300 grams or 1,000 dosage units of MDMA. The statute names fentanyl but not its derivatives or analogues.
+
+- **Applies if:** the actual drug and weight or count meet the trafficking threshold.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 40 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (40 lines).
+- **Authority:** [61 Pa.C.S. § 4103](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM); [61 Pa.C.S. § 4104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.004.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The listing groups fentanyl with its derivatives and analogues, which § 4103 does not name. Lines for fewer than 50 pills are left out because each pill would have to weigh more than 2 grams to reach 100 grams.
+- **Rule id:** `tp-trafficking-amount`
+
+### May be barred from the State Drug Treatment Program {#tp-listed-facts}
+
+**Depends.** The program is barred for murder, crimes of violence, registrable sexual offenses and drug trafficking, and for attempt, solicitation or conspiracy to commit them. Whether this conviction is one of them turns on the underlying offense, the facts or the offense date, which this line does not state. Section 3124.3 joined the registration list on June 30, 2025.
+
+- **Applies if:** the underlying facts make this one of the listed offenses.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 32 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 901, 902, 903, 2505 (4 lines), 2717, 2904 (3 lines), 3012 (18 lines), 3124.3 (2 lines), 3311.
+- **Authority:** [61 Pa.C.S. § 4103](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM); [61 Pa.C.S. § 4104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.004.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9714(g)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.014.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Terrorism and ecoterrorism are § 9714(g) crimes only at certain grades. Causing suicide as criminal homicide takes the grade of the homicide, so it can be murder or manslaughter.
+- **Rule id:** `tp-listed-facts`
+
+### State Drug Treatment Program possible on a state sentence {#tp-available}
+
+**Depends.** This is a 24-month state program for a drug-related offense. The minimum must be 2 years or less, or 5 years or less with no more than 2 left to serve. The Department assesses and decides placement. A weapon enhancement or a violent history bars it. If the prosecutor objects, the judge must exclude the person.
+
+- **Applies if:** the offense was drug-related, the sentence is to state prison, and the person consents and is found eligible.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,125 of the 2,761 lines in the listing, under 271 sections.
+- **Authority:** [61 Pa.C.S. § 4103](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM); [61 Pa.C.S. § 4104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.004.000..HTM); [42 Pa.C.S. § 9721(a.1)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM); [204 Pa. Code § 303a.1(c)(3)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Drug-related is not limited to Drug Act offenses. The program is available even where a mandatory minimum applies, § 9721(a.1)(2).
+- **Rule id:** `tp-available`
+
+## Restrictive probation
+
+### Disqualifies from restrictive probation {#rp-listed}
+
+**Applies.** This offense is on the statutory exclusion list. A current conviction, or one within the past 10 years, makes the person ineligible for restrictive probation conditions such as house arrest with electronic monitoring. The prosecutor may waive eligibility after notice to the victim, and the court may refuse.
+
+- **Applies if:** the exclusion list is read to reach an attempt, solicitation or conspiracy, which it does not mention.
+- **Relief:** Prosecutor waiver under 42 Pa.C.S. § 9804, with victim notice and court approval.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 171 of the 2,761 lines in the listing, under 13 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2702 (16 lines), 2703 (4 lines), 2704 (3 lines), 2901 (4 lines), 3122.1, 3301 (29 lines), 3502 (5 lines), 3701 (11 lines), 3923 (76 lines), 4302, 5121 (6 lines).
+- **Authority:** [42 Pa.C.S. § 9802](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.002.000..HTM); [42 Pa.C.S. § 9804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.004.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. The list has no inchoate wording. Burglary is listed only when graded F-1.
+- **Rule id:** `rp-listed`
+
+### Registrable offense: disqualifies from restrictive probation {#rp-sex}
+
+**Applies.** A person convicted of a crime that requires sexual offender registration is not eligible for restrictive probation conditions such as house arrest with electronic monitoring. The prosecutor may waive eligibility after notice to the victim, and the court may refuse.
+
+- **Relief:** Prosecutor waiver under 42 Pa.C.S. § 9804, with court approval.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 182 of the 2,761 lines in the listing, under 22 sections: 18 Pa.C.S. §§ 2901 (8 lines), 2902 (2 lines), 2903, 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [42 Pa.C.S. § 9802](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.002.000..HTM); [42 Pa.C.S. § 9804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.004.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 9802 names Subchapter H only, not Subchapter I.
+- **Rule id:** `rp-sex`
+
+### Restrictive DUI probation possible in place of jail {#rp-dui}
+
+**Depends.** For a first, second or third DUI, or driving under a DUI-related suspension, the court may impose restrictive DUI probation conditions. They must last at least as long as the mandatory minimum jail term. If the assessment finds a need for treatment, treatment is required.
+
+- **Applies if:** a drug and alcohol assessment is done and the person is otherwise eligible under § 9802.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 238 of the 2,761 lines in the listing, under 2 sections: 75 Pa.C.S. §§ 1543 (3 lines), 3802 (235 lines).
+- **Authority:** [42 Pa.C.S. § 9763(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.063.000..HTM); [42 Pa.C.S. § 9804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.004.000..HTM); [75 Pa.C.S. § 3804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM); [Commonwealth v. Stotelmyer, 110 A.3d 146 (Pa. 2015)](https://caselaw.findlaw.com/court/pa-supreme-court/1692530.html).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Stotelmyer, read on FindLaw, held that a mandatory minimum blocks this kind of alternative unless a statute allows it. The § 9763(c) exception is what allows it here.
+- **Rule id:** `rp-dui`
+
+### Fourth or later DUI: mandatory jail may bar restrictive probation {#rp-dui-fourth}
+
+**Review.** The restrictive DUI probation statute covers a first, second or third offense. Where a mandatory minimum applies, sentencing alternatives are allowed only if that statute permits them. A fourth or later DUI with a mandatory minimum appears to fall outside it.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 111 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (111 lines).
+- **Authority:** [42 Pa.C.S. § 9763(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.063.000..HTM); [42 Pa.C.S. § 9721(a.1)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM); [Commonwealth v. Stotelmyer, 110 A.3d 146 (Pa. 2015)](https://caselaw.findlaw.com/court/pa-supreme-court/1692530.html).
+- **Drafting confidence (not a legal opinion):** medium. Stotelmyer was read on FindLaw. No decision on a fourth DUI under the current statute was found.
+- **Rule id:** `rp-dui-fourth`
+
+### May disqualify from restrictive probation, depending on the facts {#rp-listed-facts}
+
+**Depends.** A crime that requires sexual offender registration bars restrictive probation. Whether this offense is registrable turns on the victim, the relationship, the kind of conduct or the offense date, which this line does not state. Section 3124.3 joined the registration list on June 30, 2025.
+
+- **Applies if:** the facts make this offense registrable under Subchapter H.
+- **Attempt, solicitation or conspiracy:** the same rule applies. The registration list covers an attempt, conspiracy or solicitation to commit any listed offense. For §§ 3011(a)(1), (a)(2), 3012 and 3013, that dates only from Act 16 of 2024, effective May 8, 2024.
+- **Reach:** 23 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 2904 (3 lines), 3012 (18 lines), 3124.3 (2 lines).
+- **Authority:** [42 Pa.C.S. § 9802](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.002.000..HTM); [42 Pa.C.S. § 9804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.004.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `rp-listed-facts`
+
+### Restrictive probation possible in place of county jail {#rp-available}
+
+**Depends.** Restrictive conditions include house arrest and electronic monitoring. They are for a person who would otherwise get county jail. A present or past pattern of violent behavior, a listed conviction within 10 years, or any conviction or juvenile adjudication for a registrable sexual offense is a bar unless the prosecutor waives it and the court accepts. A mandatory minimum also blocks this unless a statute allows it.
+
+- **Applies if:** a county jail sentence would otherwise be imposed, and no bar in § 9802 applies or the bar is waived.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,033 of the 2,761 lines in the listing, under 328 sections.
+- **Authority:** [42 Pa.C.S. § 9802](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.002.000..HTM); [42 Pa.C.S. § 9804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.004.000..HTM); [42 Pa.C.S. § 9763(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.063.000..HTM); [42 Pa.C.S. § 9721(a.1)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM); [Commonwealth v. Stotelmyer, 110 A.3d 146 (Pa. 2015)](https://caselaw.findlaw.com/court/pa-supreme-court/1692530.html).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Stotelmyer was read on FindLaw. The guidelines call for a diagnostic assessment before restrictive conditions at Level C.
+- **Rule id:** `rp-available`
+
+## ARD
+
+### Not eligible for ARD: victim under 18 {#ard-child-sex}
+
+**Applies.** The prosecutor may not recommend ARD, and the court may not approve it, for rape, involuntary deviate sexual intercourse or aggravated indecent assault when the victim was under 18.
+
+- **Applies if:** the bar is read to reach an attempt, solicitation or conspiracy, which it does not mention.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 13 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 3121 (2 lines), 3123 (3 lines), 3125 (8 lines).
+- **Authority:** [18 Pa.C.S. § 1111](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.011.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026.
+- **Rule id:** `ard-child-sex`
+
+### Not eligible for ARD if the victim was under 18 {#ard-sex}
+
+**Depends.** The prosecutor may not recommend ARD, and the court may not approve it, for rape, involuntary deviate sexual intercourse or aggravated indecent assault when the victim was under 18.
+
+- **Applies if:** the victim was under 18.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 21 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 3121 (10 lines), 3123 (5 lines), 3125 (6 lines).
+- **Authority:** [18 Pa.C.S. § 1111](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.011.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. § 1111 does not mention attempts.
+- **Rule id:** `ard-sex`
+
+### ARD is barred for DUI, interlock and boating DUI in three situations {#ard-dui}
+
+**Depends.** ARD is barred after a DUI conviction or ARD acceptance within the past 10 years, or if someone else was killed or seriously injured, or if a passenger was under 14. There is one exception to the 10-year bar, for an earlier first offense at the lowest alcohol level. Otherwise ARD is up to the prosecutor.
+
+- **Applies if:** a DUI conviction or ARD fell within 10 years, someone else was killed or seriously injured, or a passenger was under 14.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 491 of the 2,761 lines in the listing, under 3 sections: 75 Pa.C.S. §§ 3802 (346 lines), 3808 (3 lines); 30 Pa.C.S. § 5502 (142 lines).
+- **Authority:** [75 Pa.C.S. § 3807](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.007.000..HTM); [30 Pa.C.S. § 5502(b.2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/30/00.055.002.000..HTM); [75 Pa.C.S. § 3802](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. A second or later offense line usually means the 10-year bar applies, but priors under § 3806 are not identical to the § 3807(a)(2)(i) bar. The Vehicle Code bar covers any charge under Chapter 38, so it reaches the ignition interlock offenses in § 3808. A line for a minor occupant uses a different age (under 18). Section 3802(h), DUI after diversion, was added by Act 58 of 2025.
+- **Rule id:** `ard-dui`
+
+### License suspension with DUI ARD: none to 90 days {#ard-dui-license}
+
+**Depends.** If ARD is granted, there is no suspension below .10. It is 30 days from .10 to below .16. It is 60 days at .16 or higher, when the level is unknown, for a drug DUI, or after an accident with injury or property damage. It is 90 days if the driver was a minor.
+
+- **Applies if:** the person is accepted into ARD instead of being convicted.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 346 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (346 lines).
+- **Authority:** [75 Pa.C.S. § 3807(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.007.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Subsection (d)(4) uses the term minor without defining it.
+- **Rule id:** `ard-dui-license`
+
+### No ARD for this DUI: someone else was killed or seriously injured {#ard-dui-crash}
+
+**Applies.** A DUI cannot be submitted for ARD if the accident killed or seriously injured someone other than the driver. Another charge here is for such a crash, so ARD is barred if the two come from the same event. If they come from separate events, the ordinary rules on DUI ARD apply instead.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [75 Pa.C.S. § 3807](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.007.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. § 3807(a)(2)(ii). The bar covers a charge brought under Chapter 38. ARD for the crash charge itself is a separate question.
+- **Rule id:** `ard-dui-crash`
+
+### ARD only if the prosecutor moves for it {#ard-general}
+
+**Depends.** ARD is a pretrial program that avoids a conviction. Only the attorney for the Commonwealth can move for it, and the court must approve. No statute found bars ARD for this charge by name. Each county has its own policy.
+
+- **Applies if:** the district attorney agrees to move for ARD and the court approves.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,207 of the 2,761 lines in the listing, under 350 sections.
+- **Authority:** [Pa.R.Crim.P. 310](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter3/s310.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high. County ARD policies were not reviewed.
+- **Rule id:** `ard-general`
+
+## County or state
+
+### Jail on this count alone is served in county {#place-county}
+
+**Applies.** The maximum for this offense is under 2 years, so jail on this count alone is served in the county prison, and the sentencing judge decides parole. Sentences are added together, so other counts or cases can move the person to state prison.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 279 of the 2,761 lines in the listing, under 114 sections.
+- **Authority:** [42 Pa.C.S. § 9762](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.062.000..HTM); [61 Pa.C.S. § 6132](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.032.000..HTM); [42 Pa.C.S. § 9775](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.075.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 9762(b)(3), (f).
+- **Rule id:** `place-county`
+
+### State prison if the maximum sentence imposed is 2 years or more {#place-state}
+
+**Depends.** A maximum of 5 years or more is served in state prison. So is 2 to under 5 years, unless the county certifies space, the prosecutor consents and the court approves. Under 2 years is county. If every conviction is an M-3 or a misdemeanor with no stated degree, state prison needs the Secretary of Corrections’ consent. The Parole Board decides parole from state prison. The judge decides it for county sentences.
+
+- **Applies if:** the total maximum imposed is 2 years or more, no county exception is approved, and either one conviction is graded M-2 or higher or the Secretary of Corrections consents.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,453 of the 2,761 lines in the listing, under 288 sections.
+- **Authority:** [42 Pa.C.S. § 9762](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.062.000..HTM); [61 Pa.C.S. § 6132](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.032.000..HTM); [42 Pa.C.S. § 9775](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.075.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 9762(b), (f), (i), (j). A misdemeanor with no stated degree is a third-degree misdemeanor here: § 9762(j); 18 Pa.C.S. § 106(b)(9). Life sentences are state sentences.
+- **Rule id:** `place-state`
+
+### Served in state prison {#place-state-sure}
+
+**Applies.** The mandatory minimum on this charge means a maximum sentence of 5 years or more, or life. A sentence that long is served in state prison. Where parole is possible, the Parole Board decides it, not the judge.
+
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 29 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 2502 (5 lines), 2505 (5 lines), 2507 (5 lines), 2604 (5 lines), 2702.1 (2 lines), 2716, 3301, 6121; 30 Pa.C.S. § 5502.1; 75 Pa.C.S. §§ 3735 (2 lines), 3742.
+- **Authority:** [42 Pa.C.S. § 9762](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.062.000..HTM); [42 Pa.C.S. § 9756(b)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM); [61 Pa.C.S. § 6132](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.032.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. A minimum may be no more than half of the maximum, § 9756(b)(1), so a minimum of 2 years and 6 months or more brings a maximum of 5 years or more, § 9762(b)(1). A minimum under 42 Pa.C.S. § 9718 is left out, because it needs notice before conviction and proof at trial.
+- **Rule id:** `place-state-sure`
+
+### DUI treatment need: court may keep the full maximum in county {#place-dui}
+
+**Depends.** When the assessment shows a DUI defendant needs more treatment, the court must impose a minimum as the statute requires and a maximum equal to the longest term allowed. The court may order that maximum served in the county.
+
+- **Applies if:** the person is sentenced under § 3804 after an assessment showing a need for further treatment.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 346 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (346 lines).
+- **Authority:** [75 Pa.C.S. § 3804(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM); [42 Pa.C.S. § 9762](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.062.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 3804(d) states its own exception to § 9762.
+- **Rule id:** `place-dui`
+
+## Reentry supervision
+
+### Extra 12 months of supervision if the minimum is 4 years or more {#reentry-supervision}
+
+**Depends.** A state sentence with a total minimum of 4 years or more carries 12 months of reentry supervision after the maximum. It can go past the statutory maximum. Any release on parole during the same incarceration satisfies it. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with mandatory sex offender probation.
+
+- **Applies if:** the total minimum in state custody is 4 years or more.
+- **How long:** 12 months, consecutive.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 923 of the 2,761 lines in the listing, under 105 sections.
+- **Several charges:** the app also shows this rule when the maximum sentences of the charges, added together, come to more than 95 months.
+- **Authority:** [61 Pa.C.S. § 6137.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.037.002..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Lines with a maximum under 8 years are not matched because one such count cannot carry a 4-year minimum. Aggregate sentences can still reach it.
+- **Rule id:** `reentry-supervision`
+

@@ -1,0 +1,739 @@
+/* The pages around the test version. Colors and type are the app's own. */
+@font-face {
+  font-family: 'Public Sans';
+  src: url('fonts/public-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('fonts/public-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('fonts/public-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --bg: #f1f4f4;
+  --surface: #fff;
+  --ink: #111819;
+  --ink-2: #4a5759;
+  --line: #dbe2e2;
+  --edge: #7f8c8e;
+  --fill: #e6ebeb;
+  --accent: #0e5c54;
+  --on-accent: #fff;
+  --soft: #dcebe8;
+  --note-bg: #faeed3;
+  --note-ink: #111819;
+  --shell: #0b0f10;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f10;
+    --surface: #161c1d;
+    --ink: #eef3f3;
+    --ink-2: #a8b5b7;
+    --line: #283133;
+    --edge: #7b898b;
+    --fill: #222a2c;
+    --accent: #7bd0c1;
+    --on-accent: #04211d;
+    --soft: #17332f;
+    --note-bg: #3b2d0f;
+    --note-ink: #f6e7c4;
+    --shell: #2a3436;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-wrap: break-word;
+}
+/* Text that keeps its line breaks wraps plainly. The careful kind ends WebKit's page process there at some widths, 318 to 323 pixels for one. */
+pre,
+textarea {
+  text-wrap: wrap;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 2.9rem);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  margin-top: 2.75rem;
+}
+h3 {
+  font-size: 1.12rem;
+  margin-top: 1.9rem;
+}
+h4 {
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+p,
+ul,
+ol {
+  margin: 0.75rem 0 0;
+}
+ul,
+ol {
+  padding-left: 1.35rem;
+}
+li {
+  margin-top: 0.4rem;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+code {
+  font: 0.88em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--fill);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+}
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+  padding-top: 18px;
+  padding-bottom: 14px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: -6px 0;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  margin-right: auto;
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.bar nav a {
+  text-decoration: none;
+  padding: 6px 0;
+  font-size: 0.97rem;
+}
+.bar nav a:hover {
+  text-decoration: underline;
+}
+.bar nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.note {
+  background: var(--note-bg);
+  color: var(--note-ink);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+.note p {
+  margin-top: 0.5rem;
+}
+.note p:first-child {
+  margin-top: 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 9px 25px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.quiet {
+  border-color: var(--edge);
+  background: var(--fill);
+  color: var(--ink);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+footer.wrap {
+  margin-top: 4rem;
+  padding-bottom: 48px;
+  color: var(--ink-2);
+  font-size: 0.93rem;
+}
+footer > :first-child {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .bar nav {
+    gap: 0 20px;
+  }
+  .bar nav a {
+    padding: 12px 0;
+  }
+}
+
+/* ---- the page people land on ---- */
+.home main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 72px;
+}
+.lead {
+  font-size: 1.15rem;
+  max-width: 38em;
+}
+.home h1 {
+  margin-top: 1.4rem;
+}
+.home .note {
+  margin-top: 1.4rem;
+}
+.home .ask {
+  margin-top: 1.4rem;
+}
+.home .row {
+  margin-top: 1.1rem;
+}
+.text {
+  max-width: 44rem;
+}
+/* In one column the page is as wide as its text, so the margins on both sides are equal. */
+@media (max-width: 1019.98px) {
+  .home .wrap {
+    max-width: calc(44rem + 48px);
+  }
+}
+.phone {
+  display: none;
+}
+.tries {
+  list-style: none;
+  padding: 0;
+  counter-reset: t;
+}
+.tries > li {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 18px 20px 16px;
+  margin-top: 12px;
+}
+.tries h3 {
+  margin: 0;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.tries h3::before {
+  counter-increment: t;
+  content: counter(t);
+  flex: none;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 0.86em;
+  line-height: 1.75em;
+  text-align: center;
+}
+.tries p {
+  margin-top: 0.5rem;
+}
+.tries .go {
+  margin-top: 0.1rem;
+}
+.go a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* The card a tester comes back to takes the reading place, not a frame. */
+.tries > li:focus {
+  outline: 0;
+}
+fieldset {
+  border: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.picks label {
+  position: relative;
+  display: inline-flex;
+}
+.picks input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.picks span {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 17px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--fill);
+}
+.picks input:checked + span {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+/* A contrast theme takes the colors away, so the chosen answer gets the theme's own. */
+@media (forced-colors: active) {
+  .picks input:checked + span {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+.picks input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.say {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  min-height: 74px;
+  padding: 11px 13px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+textarea[rows='1'] {
+  min-height: 48px;
+  field-sizing: content;
+}
+.said {
+  color: var(--ink-2);
+  min-height: 1.55em;
+}
+.js-only {
+  display: none;
+}
+.js .js-only {
+  display: block;
+}
+.js span.js-only {
+  display: inline;
+}
+.js .row.js-only {
+  display: flex;
+}
+.js .no-js {
+  display: none;
+}
+.links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+.links li {
+  margin: 0;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 12px;
+  margin-top: 1rem;
+}
+.steps > div {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px 20px 20px;
+}
+.steps h3 {
+  margin: 0;
+}
+/* On a phone the picture ends between two rows of the screen it shows, so the list stays close. */
+.peek {
+  display: block;
+  width: min(290px, 78%);
+  margin: 2.2rem auto 0;
+  border-bottom: 1px solid var(--line);
+}
+.peek img {
+  display: block;
+  width: 100%;
+  padding: 8px 8px 0;
+  background: var(--shell);
+  border-radius: 34px 34px 0 0;
+}
+/* A way past the app for someone who moves with the keyboard. It shows when it has the focus. */
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-align: center;
+}
+.skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .home .bar nav {
+    display: none;
+  }
+}
+@media (min-width: 1020px) {
+  .home main {
+    grid-template-columns: minmax(0, 1fr) 391px;
+  }
+  .home .text {
+    grid-column: 1;
+  }
+  .peek {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 340px;
+    border: 0;
+  }
+  .peek img {
+    padding: 8px;
+    border-radius: 34px;
+  }
+}
+/* The app itself stands beside the list where the window can show all of it. home.js asks the same question. */
+@media (min-width: 1020px) and (min-height: 540px) {
+  .js .peek,
+  .js .go {
+    display: none;
+  }
+  .js .phone {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .phone > div {
+    position: sticky;
+    top: 24px;
+    margin-top: 1.4rem;
+  }
+  .phone iframe {
+    display: block;
+    width: 391px;
+    height: min(790px, calc(100vh - 136px));
+    min-height: 500px;
+    border: 8px solid var(--shell);
+    border-radius: 40px;
+    background: var(--bg);
+  }
+  .phone p {
+    text-align: center;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+    margin-top: 10px;
+  }
+}
+
+/* ---- the pages for a reviewer ---- */
+.doc .wrap {
+  max-width: 50rem;
+}
+.doc main > :first-child {
+  margin-top: 1.2rem;
+}
+/* A short form of the note stays at the edge of the window. At the start of the page it stands exactly behind the note, which covers it: same margin, same width, same corners. Its round upper corners stay outside the window. */
+.stay {
+  position: sticky;
+  z-index: 1;
+  top: -14px;
+  height: 0;
+  margin-top: 1rem;
+}
+.stay p {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  padding: 19px 18px 6px;
+  border-radius: 14px;
+  background: var(--note-bg);
+  color: var(--note-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+.doc .note {
+  position: relative;
+  z-index: 2;
+  margin-top: 1rem;
+}
+/* A heading that a link leads to stands clear of that line: one line high, or two on a phone. */
+.doc main [id] {
+  scroll-margin-top: 2.8rem;
+}
+@media (max-width: 620px) {
+  .doc main [id] {
+    scroll-margin-top: 4.1rem;
+  }
+}
+/* "On this page": one link to a line, each tall enough for a thumb. */
+.contents {
+  list-style: none;
+  padding: 0;
+  columns: 17rem;
+  column-gap: 2rem;
+}
+.contents li {
+  margin: 0;
+  break-inside: avoid;
+}
+.contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.doc .wide {
+  overflow-x: auto;
+  margin-top: 1rem;
+  background: var(--surface);
+  border-radius: 12px;
+}
+table {
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  min-width: 6.5rem;
+  overflow-wrap: normal;
+}
+tbody th {
+  font-weight: 400;
+  min-width: 9rem;
+}
+tr:last-child > * {
+  border-bottom: 0;
+}
+/* On a phone a link in a table is tall enough for a thumb, and the first lines of a row stay level. */
+@media (max-width: 700px) {
+  .wide:not(.places) a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .wide:not(.places) td,
+  .wide:not(.places) tbody th {
+    vertical-align: baseline;
+    padding-top: 2px;
+    padding-bottom: 6px;
+  }
+  /* A list of files or pages: one block for each, with its name first and then what it is for. */
+  .doc .places {
+    position: relative;
+  }
+  .places thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .places tr,
+  .places tbody > tr > * {
+    display: block;
+  }
+  .places tbody tr {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .places tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .places tbody tr > * {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .places tbody tr > :last-child {
+    color: var(--ink-2);
+  }
+  .places a {
+    display: inline-block;
+    padding: 9px 0;
+    margin: -5px 0;
+  }
+}
+pre {
+  font: 0.84rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 1rem 0 0;
+  max-height: 26rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.shots {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 0 10px;
+  margin-top: 1rem;
+}
+.shots img {
+  flex: none;
+  width: 260px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.shots img.tab {
+  width: min(660px, 92vw);
+}
+.also {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+/* On paper nothing can be scrolled, so every table, picture and text is printed whole. The sheet has margins of its own. */
+@media print {
+  .wrap,
+  footer.wrap {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .bar nav,
+  .phone,
+  .stay,
+  .go,
+  .js-only {
+    display: none !important;
+  }
+  pre {
+    max-height: none;
+    overflow: visible;
+  }
+  .doc .wide,
+  .shots {
+    overflow: visible;
+  }
+  .shots {
+    flex-wrap: wrap;
+  }
+  th,
+  td {
+    min-width: 0;
+    padding: 3px 5px;
+  }
+  table {
+    font-size: 7.5pt;
+  }
+}

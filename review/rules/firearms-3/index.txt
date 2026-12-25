@@ -1,0 +1,193 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Firearms, part 3 of 3
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms/) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms-2/) · Part 3 (this page)
+
+## Stun guns, explosives and body armor
+
+### Cannot have a stun gun or similar device {#fa-stun}
+
+**Applies.** A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. A violation is a first-degree misdemeanor.
+
+- **How long:** As long as the Pennsylvania firearm ban lasts.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 205 of the 2,761 lines in the listing, under 33 sections: 18 Pa.C.S. §§ 908, 911 (4 lines), 912, 2502 (10 lines), 2503 (3 lines), 2702 (16 lines), 2703 (4 lines), 2704, 2709.1 (6 lines), 2716 (6 lines), 2901 (12 lines), 2902 (6 lines), 2910 (2 lines), 3121 (12 lines), 3123 (8 lines), 3125 (14 lines), 3301 (29 lines), 3302 (3 lines), 3502 (6 lines), 3503, 3701 (11 lines), 3702 (2 lines), 4952 (24 lines), 4953 (2 lines), 5121 (6 lines), 5122 (2 lines), 5501, 5515 (2 lines), 5516 (4 lines), 6105, 6110.1 (2 lines), 6301 (2 lines), 6302.
+- **Authority:** [18 Pa.C.S. § 908.1(c), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-stun`
+
+### Cannot have a stun gun or similar device {#fa-stun-drug}
+
+**Applies.** A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. A violation is a first-degree misdemeanor.
+
+- **Applies if:** an attempt, solicitation or conspiracy counts as an offense under the Drug Act, which is not settled.
+- **How long:** As long as the Pennsylvania firearm ban lasts.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Whether an attempt, solicitation or conspiracy is an offense under the Drug Act for § 6105(c)(2) is not settled.
+- **Reach:** 412 of the 2,761 lines in the listing, under 3 sections: 35 P.S. §§ 780-113 (404 lines), 780-113.1 (5 lines), 780-113.4 (3 lines).
+- **Authority:** [18 Pa.C.S. § 908.1(c), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-stun-drug`
+
+### No stun gun or similar device if the Pennsylvania gun ban applies {#fa-stun-conditional}
+
+**Depends.** A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. A violation is a first-degree misdemeanor.
+
+- **Applies if:** the fact that brings this offense within § 6105 is present (see the Pennsylvania firearm entry).
+- **How long:** As long as the Pennsylvania firearm ban lasts.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. It follows the Pennsylvania firearm ban, so it depends on whether § 6105 reaches the attempt, solicitation or conspiracy.
+- **Reach:** 130 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 2504 (2 lines), 2701 (7 lines), 2718 (2 lines), 3921 (16 lines), 3923 (76 lines), 3925 (10 lines), 4906 (3 lines), 4912; 35 P.S. § 780-113 (13 lines).
+- **Authority:** [18 Pa.C.S. § 908.1(c), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM); [18 Pa.C.S. § 6105(b), (c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-stun-conditional`
+
+### Possible stun gun ban if § 6105 reaches this offense {#fa-stun-review}
+
+**Review.** A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. Whether § 6105 reaches this offense is not settled (see the Pennsylvania firearm entry). A violation is a first-degree misdemeanor.
+
+- **How long:** As long as the Pennsylvania firearm ban lasts.
+- **Attempt, solicitation or conspiracy:** the same rule applies. For a listed offense, an attempt does not count: the state Supreme Court so held for attempted burglary (Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)). Whether § 6105 reaches a solicitation or conspiracy is not settled (see the Pennsylvania firearm entry).
+- **Reach:** 76 of the 2,761 lines in the listing, under 18 sections: 18 Pa.C.S. §§ 901, 902, 903, 2502 (2 lines), 2504 (2 lines), 2505 (16 lines), 2507 (12 lines), 2604 (9 lines), 2605 (3 lines), 2606 (2 lines), 2701 (3 lines), 2702.1 (4 lines), 2704 (2 lines), 2706 (3 lines), 2709, 2713.1 (4 lines), 3126 (8 lines), 5503 (2 lines).
+- **Authority:** [18 Pa.C.S. § 908.1(c), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM); [18 Pa.C.S. § 6105(b), (c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)](https://www.pacourts.us/assets/opinions/supreme/out/J-92-2010mo.pdf).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-stun-review`
+
+### No stun gun or similar device while a protection order is active {#fa-stun-order}
+
+**Depends.** A person barred from possessing a firearm under § 6105 cannot possess or use a stun gun or similar electric device. This ban comes from the order, not the conviction: § 6105(c)(6) covers an active final protection from abuse order, a temporary one that requires firearms to be given up, and an order that triggers 18 U.S.C. § 922(g)(8). A violation is a first-degree misdemeanor.
+
+- **Applies if:** the defendant is subject to an active final protection from abuse order, a temporary one that requires relinquishment, or an order that triggers 18 U.S.C. § 922(g)(8).
+- **How long:** Ends when the order, or its firearm provision, expires or is vacated.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 53 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 2701 (13 lines), 2705, 2706 (6 lines), 2709 (9 lines), 2718 (6 lines), 2903 (3 lines), 3124.1, 3126 (12 lines), 6105 (2 lines).
+- **Authority:** [18 Pa.C.S. § 908.1(c), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM); [18 Pa.C.S. § 6105(b), (c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-stun-order`
+
+### Federal ban on having explosives {#fa-ex-g1}
+
+**Applies.** Federal law bars a person who is under indictment or information for this offense, or convicted of it, from receiving, possessing, shipping or transporting explosives. The person also cannot get a federal explosives license or handle explosives for a licensed employer. Small arms ammunition is exempt. So is up to 50 pounds of commercial black powder for sporting, recreational or cultural use in antique firearms.
+
+- **How long:** No end date after a conviction; before one, while the indictment or information is pending.
+- **Relief:** A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,151 of the 2,761 lines in the listing, under 235 sections.
+- **Authority:** [18 U.S.C. § 842(i)(1)](https://www.law.cornell.edu/uscode/text/18/842); [18 U.S.C. § 841(l)](https://www.law.cornell.edu/uscode/text/18/841); [18 U.S.C. § 845(a)(4), (5), (b)](https://www.law.cornell.edu/uscode/text/18/845); [18 U.S.C. § 843(b)(1), (6)](https://www.law.cornell.edu/uscode/text/18/843); [27 C.F.R. §§ 555.11, 555.26(c)(1)](https://www.ecfr.gov/current/title-27/section-555.26) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.26)); [27 C.F.R. § 555.142(c)](https://www.ecfr.gov/current/title-27/section-555.142) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.142)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-ex-g1`
+
+### Federal ban on having explosives {#fa-ex-gun-misdemeanor}
+
+**Applies.** Federal law bars a person who is under indictment or information for this offense, or convicted of it, from receiving, possessing, shipping or transporting explosives. Small arms ammunition is exempt. So is up to 50 pounds of commercial black powder for sporting, recreational or cultural use in antique firearms. A two-year state misdemeanor counts if it involves a firearm or an explosive.
+
+- **How long:** No end date after a conviction; before one, while the indictment or information is pending.
+- **Relief:** A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 11 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 6105 (3 lines), 6105.2, 6111 (6 lines), 6161.
+- **Authority:** [18 U.S.C. § 842(i)(1)](https://www.law.cornell.edu/uscode/text/18/842); [18 U.S.C. § 841(l)](https://www.law.cornell.edu/uscode/text/18/841); [18 U.S.C. § 845(a)(4), (5), (b)](https://www.law.cornell.edu/uscode/text/18/845); [18 U.S.C. § 843(b)(1), (6)](https://www.law.cornell.edu/uscode/text/18/843); [27 C.F.R. §§ 555.11, 555.26(c)(1)](https://www.ecfr.gov/current/title-27/section-555.26) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.26)); [27 C.F.R. § 555.142(c)](https://www.ecfr.gov/current/title-27/section-555.142) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.142)).
+- **Drafting confidence (not a legal opinion):** high. Left out: § 4906(b) false reports about a firearm (M-2), and M-2 lines of §§ 2701 and 2705 where only the facts supply the gun. No decision was found on how far “involving a firearm” in § 841(l) reaches.
+- **Rule id:** `fa-ex-gun-misdemeanor`
+
+### Federal explosives ban if the three-year repeat maximum applied {#fa-ex-repeat}
+
+**Depends.** Federal law bars a person who is under indictment or information for this offense, or convicted of it, from receiving, possessing, shipping or transporting explosives. Small arms ammunition is exempt. So is up to 50 pounds of commercial black powder for sporting, recreational or cultural use in antique firearms.
+
+- **Applies if:** the record shows the case was treated as a second or subsequent offense with a three-year maximum.
+- **How long:** No end date after a conviction; before one, while the indictment or information is pending.
+- **Relief:** A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 13 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (13 lines).
+- **Authority:** [18 U.S.C. § 842(i)(1)](https://www.law.cornell.edu/uscode/text/18/842); [18 U.S.C. § 841(l)](https://www.law.cornell.edu/uscode/text/18/841); [18 U.S.C. § 845(a)(4), (5), (b)](https://www.law.cornell.edu/uscode/text/18/845); [18 U.S.C. § 843(b)(1), (6)](https://www.law.cornell.edu/uscode/text/18/843); [27 C.F.R. §§ 555.11, 555.26(c)(1)](https://www.ecfr.gov/current/title-27/section-555.26) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.26)); [27 C.F.R. § 555.142(c)](https://www.ecfr.gov/current/title-27/section-555.142) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.142)).
+- **Drafting confidence (not a legal opinion):** high. Same reading as fa-fed-g1-repeat. Section 841(l) is close to the gun law but not the same. A state misdemeanor of two years or less still counts if it involves a firearm or explosive, and business-regulation offenses beyond antitrust, unfair trade practices and restraints of trade are excluded only if a regulation designates them. 27 C.F.R. § 555.11 designates none.
+- **Rule id:** `fa-ex-repeat`
+
+### Federal explosives ban unless a business-offense exclusion applies {#fa-ex-business}
+
+**Review.** The maximum exceeds two years. That normally bars a person under indictment or information, or convicted, from receiving, possessing, shipping or transporting explosives. Federal law excludes antitrust offenses, unfair trade practices and restraints of trade. Unlike the gun law, it excludes other business offenses only if a regulation names them, and none does. The ban remains a real risk.
+
+- **How long:** No end date after a conviction; before one, while the indictment or information is pending.
+- **Relief:** A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 67 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 4107 (45 lines), 4119 (21 lines), 7309.
+- **Authority:** [18 U.S.C. § 842(i)(1)](https://www.law.cornell.edu/uscode/text/18/842); [18 U.S.C. § 841(l)](https://www.law.cornell.edu/uscode/text/18/841); [18 U.S.C. § 845(a)(4), (5), (b)](https://www.law.cornell.edu/uscode/text/18/845); [18 U.S.C. § 843(b)(1), (6)](https://www.law.cornell.edu/uscode/text/18/843); [27 C.F.R. §§ 555.11, 555.26(c)(1)](https://www.ecfr.gov/current/title-27/section-555.26) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.26)); [27 C.F.R. § 555.142(c)](https://www.ecfr.gov/current/title-27/section-555.142) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.142)).
+- **Drafting confidence (not a legal opinion):** high. Same reading as fa-fed-g1-business. Section 841(l) is close to the gun law but not the same. A state misdemeanor of two years or less still counts if it involves a firearm or explosive, and business-regulation offenses beyond antitrust, unfair trade practices and restraints of trade are excluded only if a regulation designates them. 27 C.F.R. § 555.11 designates none.
+- **Rule id:** `fa-ex-business`
+
+### Federal explosives ban depends on the underlying offense {#fa-ex-unknown}
+
+**Depends.** The grade and maximum of this offense follow another offense. If the maximum is high enough, federal law bars a person under indictment or information for it, or convicted of it, from receiving, possessing, shipping or transporting explosives. A two-year misdemeanor counts only if it involves a firearm or explosive. Small arms ammunition is exempt.
+
+- **Applies if:** the maximum, as graded from the underlying offense, is over one year for a felony, over two years for a misdemeanor, or over one year for a misdemeanor that involves a firearm or explosive.
+- **How long:** No end date after a conviction; before one, while the indictment or information is pending.
+- **Relief:** A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 6 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 3016, 3311.
+- **Authority:** [18 U.S.C. § 842(i)(1)](https://www.law.cornell.edu/uscode/text/18/842); [18 U.S.C. § 841(l)](https://www.law.cornell.edu/uscode/text/18/841); [18 U.S.C. § 845(a)(4), (5), (b)](https://www.law.cornell.edu/uscode/text/18/845); [18 U.S.C. § 843(b)(1), (6)](https://www.law.cornell.edu/uscode/text/18/843); [27 C.F.R. §§ 555.11, 555.26(c)(1)](https://www.ecfr.gov/current/title-27/section-555.26) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.26)); [27 C.F.R. § 555.142(c)](https://www.ecfr.gov/current/title-27/section-555.142) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.142)).
+- **Drafting confidence (not a legal opinion):** high. Same reading as fa-fed-g1-unknown. Section 841(l) is close to the gun law but not the same. A state misdemeanor of two years or less still counts if it involves a firearm or explosive, and business-regulation offenses beyond antitrust, unfair trade practices and restraints of trade are excluded only if a regulation designates them. 27 C.F.R. § 555.11 designates none.
+- **Rule id:** `fa-ex-unknown`
+
+### Federal explosives ban: two-year maximum, no stated grade {#fa-ex-drug2}
+
+**Review.** The maximum here is two years because § 780-114 or § 780-115 doubles a one-year misdemeanor. A state misdemeanor capped at two years does not count unless it involves a firearm or explosive. The listing shows no grade for this line. If it is not a misdemeanor, a person under indictment or information for it, or convicted of it, cannot receive, possess, ship or transport explosives.
+
+- **How long:** No end date after a conviction; before one, while the indictment or information is pending.
+- **Relief:** A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (3 lines).
+- **Authority:** [18 U.S.C. § 842(i)(1)](https://www.law.cornell.edu/uscode/text/18/842); [18 U.S.C. § 841(l)](https://www.law.cornell.edu/uscode/text/18/841); [18 U.S.C. § 845(a)(4), (5), (b)](https://www.law.cornell.edu/uscode/text/18/845); [18 U.S.C. § 843(b)(1), (6)](https://www.law.cornell.edu/uscode/text/18/843); [27 C.F.R. §§ 555.11, 555.26(c)(1)](https://www.ecfr.gov/current/title-27/section-555.26) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.26)); [27 C.F.R. § 555.142(c)](https://www.ecfr.gov/current/title-27/section-555.142) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.142)).
+- **Drafting confidence (not a legal opinion):** high. Same reading as fa-fed-g1-drug2. Section 841(l) is close to the gun law but not the same. A state misdemeanor of two years or less still counts if it involves a firearm or explosive, and business-regulation offenses beyond antitrust, unfair trade practices and restraints of trade are excluded only if a regulation designates them. 27 C.F.R. § 555.11 designates none.
+- **Rule id:** `fa-ex-drug2`
+
+### Federal body armor ban if the felony was violent {#fa-armor}
+
+**Depends.** Federal law bars a person convicted of a felony that is a crime of violence from buying, owning or possessing body armor. After Sessions v. Dimaya, only a felony with force or threatened force as an element counts. It is a defense that the employer certified in writing beforehand that the armor was necessary for safe work and that the person used and kept it only for that work.
+
+- **Applies if:** an element of the felony is the use, attempted use or threatened use of physical force against another’s person or property.
+- **How long:** No end date.
+- **Relief:** A pardon, expungement or set-aside may lift the ban. Section 921(a)(20) says that a conviction relieved in one of those ways does not count “for purposes of this chapter,” and § 931 is in the same chapter.
+- **Attempt, solicitation or conspiracy:** the same rule applies. The attempt, solicitation or conspiracy must itself have force as an element. In United States v. Taylor, 596 U.S. 845 (2022), attempted Hobbs Act robbery did not, under the same words in 18 U.S.C. § 924(c)(3)(A).
+- **Reach:** 208 of the 2,761 lines in the listing, under 34 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2507 (12 lines), 2604 (9 lines), 2605 (3 lines), 2606 (2 lines), 2702 (16 lines), 2702.1 (2 lines), 2703 (4 lines), 2704 (3 lines), 2706 (3 lines), 2707.1, 2715 (2 lines), 2716 (4 lines), 2717, 2718 (4 lines), 2901 (12 lines), 3012 (8 lines), 3121 (11 lines), 3123 (6 lines), 3124.1, 3125 (12 lines), 3301 (26 lines), 3502 (2 lines), 3701 (11 lines), 3702 (2 lines), 3930, 4952 (18 lines), 4953, 4953.1, 4958 (8 lines), 5104.1, 5131 (3 lines); 42 Pa.C.S. § 4583.1 (3 lines).
+- **Authority:** [18 U.S.C. § 931](https://www.law.cornell.edu/uscode/text/18/931); [18 U.S.C. § 16](https://www.law.cornell.edu/uscode/text/18/16); [Sessions v. Dimaya, 584 U.S. 148 (2018)](https://www.law.cornell.edu/supremecourt/text/15-1498); [Delligatti v. United States, 604 U.S. 423 (2025)](https://www.law.cornell.edu/supremecourt/text/23-825); [United States v. Taylor, 596 U.S. 845 (2022)](https://www.law.cornell.edu/supremecourt/text/20-1459); [18 U.S.C. § 921(a)(20)](https://www.law.cornell.edu/uscode/text/18/921).
+- **Drafting confidence (not a legal opinion):** high. Offenses that rest only on the victim’s age, trafficking under § 3011, drug delivery resulting in death and incest are left out because no force element appears in the statute. Pennsylvania first-degree misdemeanors with a force element are an open question: § 931 says “felony” and chapter 44 does not define it. No decision applying § 921(a)(20) to § 931 was looked for. Section 3304(a)(5) (damage to property) and section 3302(a) (causing a catastrophe, which covers “potentially widespread injury or damage”) are left out: whether force is an element is arguable, and no decision was found.
+- **Rule id:** `fa-armor`
+
+## License to sell firearms
+
+### License to sell firearms revoked for three years {#fa-dealer-sale}
+
+**Depends.** A person convicted of selling or transferring a firearm to someone who is not eligible is also subject to revocation of the license to sell firearms for three years. Separately, a sale in violation of the firearms subchapter breaks a condition of the license, and the statute says the license shall be forfeited.
+
+- **Applies if:** the person holds a license to sell firearms.
+- **How long:** Three years for the revocation. The statute sets no end date for the forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 6 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6111 (6 lines).
+- **Authority:** [18 Pa.C.S. § 6111(g)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.011.000..HTM); [18 Pa.C.S. § 6113(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.013.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-dealer-sale`
+
+### License to sell firearms forfeited for breaking a condition {#fa-dealer-forfeit}
+
+**Depends.** A license to sell firearms carries the conditions in § 6111 and § 6113(a). One is that no firearm be sold in violation of the firearms subchapter. The statute says that for breach of any condition the license shall be forfeited. It does not say for how long. The sheriff or police chief who issued the license may also revoke it for cause on written notice.
+
+- **Applies if:** the person holds a license to sell firearms.
+- **How long:** The statute sets no end date.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a breach of a license condition. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 22 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 6111 (16 lines), 6113 (6 lines).
+- **Authority:** [18 Pa.C.S. § 6113(a), (c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.013.000..HTM); [18 Pa.C.S. § 6111](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.011.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. No decision was looked for on whether the forfeiture takes effect without a further step.
+- **Rule id:** `fa-dealer-forfeit`
+
+### License to sell, import or make firearms permanently revoked {#fa-dealer-repeat}
+
+**Depends.** A second or later violation of § 6111 permanently revokes any license to sell, import or manufacture a firearm.
+
+- **Applies if:** the person holds a license to sell, import or manufacture firearms.
+- **How long:** Permanent.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 10 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6111 (10 lines).
+- **Authority:** [18 Pa.C.S. § 6111(h)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.011.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-dealer-repeat`
+

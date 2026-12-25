@@ -1,0 +1,242 @@
+/* Colloquy test version 0.1.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Collateral-consequence matcher. Every legal statement lives in rules/*.json with its authority; this file only matches.
+ *
+ * rule = {
+ *   id, area, subject,          subject groups rules that answer the same question (e.g. 'pa-firearms'); the strongest one leads
+ *   status: 'yes' | 'depends' | 'review',
+ *   match: [ clause, ... ]      any clause may match
+ *   except: [ clause, ... ]     none may match
+ *   inchoate: 'yes'|'no'|'depends'   does the rule reach an attempt, solicitation or conspiracy?  ('depends' turns a yes into depends)
+ *   title, text, duration, needs, relief, inchoateNote, authority:[{cite,url}], ... }
+ * clause = { cite:['18:2702','18:2702(a)(1)'], range:['18:3921-3934'], desc:'regex', notDesc:'regex', grade:['f-1','m-1',...],
+ *            maxOver: months, maxAtMost: months, maxUnknown: true, cov: true (42 § 9714(g)), inchoate: true|false, all: true, src:['new'],
+ *            family: true, where the charge says that the victim is a family or household member,
+ *            leastMax: months, where the charge's own mandatory minimum means a maximum of at least this long, because a minimum is at most half of the maximum (42 § 9756(b)(1)) }
+ * metBy: 'family' | 'cdl' marks a rule that depends on something the app already asks: the family or household fact on the charge, or whether the person is a commercial driver.
+ *   With that answer the rule applies. 'family' is read here, on a completed crime only. 'cdl' is about the person, so the app reads it (settled() in model.js).
+ * Four optional marks keep the offer comparison honest about what a plea to another charge does not end:
+ *   turnsOn    the rule never turns on the conviction, but on 'order' a protection order, 'case' the open charge, 'property' how property was used, 'conduct' what was done,
+ *              'petition' a civil petition by the victim, 'killing' a willful and unlawful killing, 'use' drug use, or 'refusal' and 'refusal-boat' a refused chemical test.
+ *   outlasts   a plea to another offense on the same facts can bring it too: 'harm' the victim's loss, 'family' a finding in family court, 'housing', 'sheriff' a sheriff's judgment of character, 'health' a tie to health care, 'educator' discipline for the conduct, 'admission' an arrest, a charge or an admission.
+ *   partly     the rule as listed ends with the charge, but part of the subject turns on something else: 'conduct', 'family', 'educator', or 'admission' what the person did or admitted.
+ *   explains   true marks a rule that only states a limit on another one, so it is never listed as something a plea takes away.
+ * Four optional keys say how the counts of one case work on each other. They work in together(), never on one charge alone:
+ *   yieldsTo   [rule ids]   the rule is left out where another count surely brings one of these, such as a bar on the same program. A rule whose status is 'review' also makes way for one of these that is 'depends'.
+ *   beside     { match, except, rules }   the rule speaks only where another count fits these clauses, or surely brings one of these rules. Its own match and except still test its own charge.
+ *   insteadOf  [rule ids]   goes with beside: the rule takes the place of these on its own charge. The first one in the file that fits wins. It may name an earlier rule with beside, where two other counts work together.
+ *   total      months       the rule turns on all the terms added together. It also speaks where the counts' maximums come to more than this, though no one count brings it, and never beside a life sentence.
+ * One optional mark counts convictions: stacks: true, for a license suspension that comes once for each conviction, even from one crash. The driving line and the offer comparison say how many there are.
+ * A beside clause tests the lower figure where the other count's maximum is one of two, and the inchoate value of a rule with beside is not read.
+ * All parts of one clause must hold, except that cite and range are alternatives. A cite matches itself and anything under it: '18:2702' matches 2702(a)(1), and
+ * '18:2502' matches the listing's own attempted-murder lines (key '2502Inchoate').
+ * On its own charge, a rule that turns on the maximum is shown as 'depends', never 'yes', when the maximum is not settled. byMax says why: 'fact' (one of two figures, on a fact),
+ * 'law' (one of two figures, on a question no decision settles) or 'inchoate' (an attempt with no stated maximum, tested as the completed offense).
+ */
+import { Limits, Logic, analyze, makeRow, statuteGrade } from './index.mjs';
+const RANK = { yes: 3, depends: 2, review: 1 };
+export const TURNS_ON = [
+    'order',
+    'case',
+    'property',
+    'conduct',
+    'petition',
+    'killing',
+    'use',
+    'refusal',
+    'refusal-boat',
+  ],
+  MET_BY = ['family', 'cdl'],
+  CLAUSE = [
+    ...['cite', 'range', 'desc', 'notDesc', 'grade', 'src', 'maxOver', 'maxAtMost', 'maxUnknown'],
+    ...['leastMax', 'cov', 'family', 'inchoate', 'all'],
+  ],
+  OUTLASTS = ['harm', 'family', 'housing', 'sheriff', 'health', 'educator', 'admission'],
+  PARTLY = ['conduct', 'family', 'educator', 'admission'];
+export const under = (key, want) => key === want || (key.startsWith(want) && /[(I]/.test(key[want.length]));
+export const isInchoate = row =>
+  !!row.adjustments?.inchoate ||
+  /Inchoate/.test(row.entry?.cite || '') ||
+  /attempt\/solicitation\/conspiracy/i.test(row.entry?.desc || '');
+const cache = new Map();
+const rx = s => {
+  if (!cache.has(s)) cache.set(s, new RegExp(s, 'i'));
+  return cache.get(s);
+};
+
+/* The shortest maximum a judge could impose with this charge's own minimum. One under § 9718 needs notice and proof at trial, so by itself it settles nothing. */
+const leastOf = f =>
+  !f || /§ 9718\(/.test(f.cite || '')
+    ? 0
+    : /life/.test(f.kind)
+    ? Infinity
+    : f.kind === 'jail'
+    ? 2 * Limits.inMonths(f.term)
+    : 0;
+export function subjectOf(row, info) {
+  const p = Limits.identify(row),
+    lim = info.limit;
+  return {
+    title: p.title,
+    key: p.key,
+    section: p.section,
+    desc: ((row.entry?.parentDescription || '') + ' ' + p.desc).trim(),
+    grade: Logic.gradeOf(statuteGrade(row)),
+    src: p.src,
+    max: lim.life ? Infinity : lim.orLife || lim.months,
+    maxMost: lim.life || lim.orLife ? Infinity : lim.other ? lim.other.most : lim.months,
+    least: isInchoate(row) ? 0 : leastOf(info.minimum.fixed),
+    unknown: !!lim.unknown && !lim.orLife,
+    cov: !!info.short.violentPriorNote,
+    family: !!row.adjustments?.dv,
+    inchoate: isInchoate(row),
+    listed: !!row.entry,
+  };
+}
+export function clauseHolds(c, s) {
+  if (c.cite || c.range) {
+    const a = (c.cite || []).some(x => {
+      const [t, k] = x.split(':');
+      return t === s.title && under(s.key, k);
+    });
+    /* A range that ends on a whole number takes in that section's decimals (5503.1); one that ends on a decimal stops there. */
+    const b = (c.range || []).some(x => {
+      const [t, r] = x.split(':'),
+        [lo, hi] = r.split('-').map(Number),
+        n = parseFloat(s.section);
+      return t === s.title && n >= lo && (Number.isInteger(hi) ? n < hi + 1 : n <= hi);
+    });
+    if (!a && !b) return false;
+  }
+  if (c.desc && !rx(c.desc).test(s.desc)) return false;
+  if (c.notDesc && rx(c.notDesc).test(s.desc)) return false;
+  if (c.grade && !c.grade.includes(s.grade)) return false;
+  if (c.src && !c.src.includes(s.src)) return false;
+  if (c.maxOver !== undefined && !(s.max !== null && s.max > c.maxOver)) return false;
+  if (c.maxAtMost !== undefined && !(s.max !== null && s.maxMost <= c.maxAtMost)) return false;
+  if (c.maxUnknown && !s.unknown) return false;
+  if (c.leastMax !== undefined && !(s.least >= c.leastMax)) return false;
+  if (c.cov && !s.cov) return false;
+  if (c.family && !s.family) return false;
+  if (c.inchoate !== undefined && c.inchoate !== s.inchoate) return false;
+  return !!(
+    c.all ||
+    c.cite ||
+    c.range ||
+    c.desc ||
+    c.grade ||
+    c.src ||
+    c.maxOver !== undefined ||
+    c.maxAtMost !== undefined ||
+    c.maxUnknown ||
+    c.leastMax !== undefined ||
+    c.cov ||
+    c.family
+  );
+}
+function completed(row, s) {
+  const base = makeRow({ offense: row.entry.id, prs: row.prs, facts: {} }, 1),
+    b = subjectOf(base, analyze(base));
+  return b.unknown ? null : { ...s, max: b.max, maxMost: b.maxMost, unknown: false };
+}
+export function matchRules(rules, row, info) {
+  /* Two cases where the maximum is not settled: an attempt with no stated maximum (tested as the completed offense), and a maximum that is one of two figures (tested at each). */
+  const s = subjectOf(row, info),
+    out = [],
+    twoFigures = s.maxMost !== s.max,
+    tries = (
+      s.unknown && row.adjustments?.inchoate && row.entry
+        ? [completed(row, s)]
+        : twoFigures
+        ? [
+            { ...s, max: s.maxMost },
+            { ...s, maxMost: s.max },
+          ]
+        : []
+    ).filter(Boolean);
+  const holds = (r, x) => r.match.some(c => clauseHolds(c, x)) && !(r.except || []).some(c => clauseHolds(c, x));
+  for (const r of rules) {
+    if (r.beside) continue;
+    const strict = holds(r, s),
+      byMax =
+        !strict && tries.some(x => holds(r, x))
+          ? !twoFigures
+            ? 'inchoate'
+            : info.limit.orLife || info.limit.other.law
+            ? 'law'
+            : 'fact'
+          : false;
+    if (!strict && !byMax) continue;
+    let status = byMax && r.status === 'yes' ? 'depends' : r.status;
+    if (r.metBy === 'family' && s.family && !s.inchoate && status === 'depends') status = 'yes';
+    if (s.inchoate) {
+      if (r.inchoate === 'no') continue;
+      if (r.inchoate === 'depends' && status === 'yes') status = 'depends';
+    }
+    out.push({ rule: r, status, inchoate: s.inchoate && (r.inchoate === 'depends' || !!r.inchoateNote), byMax });
+  }
+  return out.sort((a, b) => RANK[b.status] - RANK[a.status]);
+}
+/* What the counted charges of one case do to each other. list: [{ id, row, info, consequences }]. Returns each charge's rules in the same order; a rule that another count brought names it in 'by'.
+   all also holds the charges chosen by grade or score. They bring no rules, but their terms count toward the total. */
+export function together(rules, list, all = list) {
+  const fit = (r, s) => (r.match || []).some(c => clauseHolds(c, s)) && !(r.except || []).some(c => clauseHolds(c, s)),
+    extra = rules.filter(r => r.beside);
+  const on = list.map(v => ({
+    v,
+    s: subjectOf(v.row, v.info),
+    sure: new Set(v.consequences.filter(m => m.status === 'yes').map(m => m.rule.id)),
+    named: new Set(v.consequences.filter(m => m.status !== 'review').map(m => m.rule.id)),
+  }));
+  const lists = on.map(o => {
+    const rest = on.filter(q => q !== o),
+      any = (q, ids) => (ids || []).some(id => q.sure.has(id));
+    if (!rest.length) return o.v.consequences;
+    let l = o.v.consequences.filter(
+      m =>
+        !rest.some(q =>
+          m.rule.status === 'review' ? (m.rule.yieldsTo || []).some(id => q.named.has(id)) : any(q, m.rule.yieldsTo),
+        ),
+    );
+    for (const r of extra) {
+      const gives = new Set(l.filter(m => r.insteadOf.includes(m.rule.id))),
+        by =
+          gives.size && fit(r, o.s)
+            ? rest.filter(q => fit(r.beside, q.s) || any(q, r.beside.rules)).map(q => q.v.id)
+            : [];
+      /* A rule that takes the place of one another count already brought names both counts. */
+      if (by.length) {
+        const from = [...gives].flatMap(m => m.by || []);
+        l = [
+          ...l.filter(m => !gives.has(m)),
+          {
+            rule: r,
+            status: r.status,
+            inchoate: false,
+            byMax: false,
+            by: rest.map(q => q.v.id).filter(id => by.includes(id) || from.includes(id)),
+          },
+        ];
+      }
+    }
+    return l;
+  });
+  /* The higher figure counts where a maximum is one of two, because these rules say what could follow. */
+  const adds = rules.filter(r => r.total),
+    terms = all.filter(v => v.counted !== false).map(v => v.info.limit);
+  if (!adds.length || all.length < 2) return lists;
+  const life = terms.some(t => t.life),
+    sum = terms.reduce((n, t) => n + (t.unknown ? 0 : t.other ? t.other.most : t.months || 0), 0),
+    brought = r => lists.some(l => l.some(m => m.rule.id === r.id)),
+    barred = r => on.some(o => (r.yieldsTo || []).some(id => o.sure.has(id)));
+  return lists.map((l, i) =>
+    adds.reduce(
+      (l, r) =>
+        life
+          ? l.filter(m => m.rule.id !== r.id)
+          : sum <= r.total || brought(r) || barred(r) || (r.except || []).some(c => clauseHolds(c, on[i].s))
+          ? l
+          : [...l, { rule: r, status: r.status, inchoate: false, byMax: false }],
+      l,
+    ),
+  );
+}

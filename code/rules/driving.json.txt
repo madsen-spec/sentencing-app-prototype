@@ -1,0 +1,3029 @@
+/* Colloquy test version 0.1.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+{
+ "area": "driving",
+ "checked": "2026-12-23",
+ "rules": [
+  {
+   "id": "lic-aggravated-assault-vehicle",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3732.1"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year suspension if a vehicle was essentially involved",
+   "text": "Section 1532 does not name aggravated assault by vehicle. The offense is a felony, and § 1532(a)(1) suspends for one year on any felony in the commission of which a court determines that a vehicle was essentially involved. Each conviction with that finding can bring its own year, even from one crash.",
+   "duration": "1 year",
+   "needs": "a court determines that a vehicle was essentially involved in the felony",
+   "relief": "No occupational limited license until the suspension is fully served. § 1553(d)(11).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(a)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3732.1(a)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=32&subsctn=1&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(11)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Vehicle use is an element, so the determination will usually be easy to make. The statute still calls for a court determination. No case was checked on who makes it or how it is recorded."
+  },
+  {
+   "id": "lic-felony-drug",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113",
+      "35:780-113.1",
+      "35:780-113.4",
+      "18:2506",
+      "18:7508.2",
+      "18:7512"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113",
+      "35:780-113.1",
+      "35:780-113.4",
+      "18:2506",
+      "18:7508.2",
+      "18:7512"
+     ],
+     "grade": [
+      ""
+     ],
+     "maxOver": 24
+    }
+   ],
+   "inchoate": "yes",
+   "title": "1-year suspension if a vehicle was essentially involved",
+   "text": "A drug conviction alone no longer suspends a Pennsylvania license. The separate rule for vehicle felonies remains. PennDOT suspends for one year on any felony in the commission of which a court determines that a vehicle was essentially involved.",
+   "duration": "1 year",
+   "needs": "the conviction is a felony and a court determines that a vehicle was essentially involved in it",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(a)(1), (b)(6), (c)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "§ 1532(c), as amended by Act 95 of 2018, names only terroristic threats. § 1532(b)(6)(i) and (ii) (Act 107 of 2022) cleared remaining drug sanctions but kept those “under subsection (a).”"
+  },
+  {
+   "id": "lic-felony-vehicle",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:6318"
+     ],
+     "grade": [
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "18:901",
+      "18:902",
+      "18:903",
+      "18:2502Inchoate",
+      "18:2507Inchoate",
+      "18:2604Inchoate",
+      "18:2704Inchoate",
+      "18:2710",
+      "18:2717",
+      "18:3016",
+      "18:3311"
+     ],
+     "grade": [
+      ""
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "35:780-113",
+      "35:780-113.1",
+      "35:780-113.4",
+      "18:2506",
+      "18:7508.2",
+      "18:7512"
+     ]
+    },
+    {
+     "cite": [
+      "75:3802",
+      "75:3732",
+      "75:3732.1",
+      "75:3735",
+      "75:3735.1",
+      "75:3742",
+      "75:3742.1",
+      "75:3733",
+      "75:7111",
+      "75:7121",
+      "75:7122"
+     ]
+    },
+    {
+     "range": [
+      "30:0-9999"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "1-year suspension if a vehicle was essentially involved",
+   "text": "PennDOT suspends the operating privilege for one year on any felony in the commission of which a court determines that a vehicle was essentially involved. The rule covers felonies outside the Vehicle Code.",
+   "duration": "1 year",
+   "needs": "the conviction is a felony and a court determines that a vehicle was essentially involved in it",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(a)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "This matches every felony line by design."
+  },
+  {
+   "id": "lic-dui-first-general",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802(a)(1)"
+     ],
+     "desc": "\\(1st off\\)",
+     "notDesc": "refused testing|accident|damage to vehicle",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "No conviction suspension for a true first general-impairment DUI",
+   "text": "There is no suspension for an ungraded misdemeanor under § 3802(a) when the § 3804(a) penalties apply and the driver has no prior offense. If any part of that test fails, the suspension is 12 months. For a DUI before Dec. 22, 2025, an earlier ARD may still count as a prior offense here, even if it did not at sentencing. A test refusal carries its own suspension under § 1547(b), whatever happens with this conviction.",
+   "duration": "None, if the exemption applies",
+   "needs": "the driver has no prior offense under § 3806 and the case is not one penalized under § 3804(b) or (c), such as an accident with injury or damage or a covered test refusal",
+   "relief": "If a 12-month suspension is imposed, an ignition interlock limited license may be available. § 1556(f)(2). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)(i), (iii)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3806",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=6&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1547(b)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Ferguson v. PennDOT, 340 A.3d 278 (Pa. 2025)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2024mo%20-%20106444963319956468.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 58 of 2025 (P.L. 363), § 6 (amending 75 Pa.C.S. § 3806(a))",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2025&SessInd=0&ActNum=0058.&chpt=000.&subchpt=000.&sctn=006.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Status is “depends” because the exemption is conditional. The “(1st off)” label should mean no § 3806 prior, but ask about any DUI sentenced before this sentencing, including one committed after this offense date (§ 3806(b)(1)(ii)). Ferguson upheld a 12-month suspension because the former § 3806(a) counted ARD. Act 58 took ARD out of § 3806(a) effective Dec. 22, 2025 and has no applicability clause. No decision was found on a DUI committed before that date and reported to PennDOT after it."
+  },
+  {
+   "id": "lic-dui-first-bac",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802(a)(2)"
+     ],
+     "desc": "\\(1st off\\)",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "No conviction suspension for a true first DUI under 0.10%",
+   "text": "There is no suspension for an ungraded misdemeanor under § 3802(a) when the § 3804(a) penalties apply and the driver has no prior offense. A crash does not change that here, because § 3804(b) and (c) do not name § 3802(a)(2). With a prior offense the suspension is 12 months. For a DUI before Dec. 22, 2025, an earlier ARD may still count as one. A test refusal carries its own suspension under § 1547(b).",
+   "duration": "None, if the exemption applies",
+   "needs": "the driver has no prior offense under § 3806",
+   "relief": "If a 12-month suspension is imposed, an ignition interlock limited license may be available. § 1556(f)(2). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(a)(1), (b), (c), (e)(2)(i), (iii)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3806",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=6&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1547(b)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Ferguson v. PennDOT, 340 A.3d 278 (Pa. 2025)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2024mo%20-%20106444963319956468.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 58 of 2025 (P.L. 363), § 6 (amending 75 Pa.C.S. § 3806(a))",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2025&SessInd=0&ActNum=0058.&chpt=000.&subchpt=000.&sctn=006.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Section 3804(b) names § 3802(a)(1) with an accident, and (b), (e) and (f). Section 3804(c) names § 3802(a)(1) with a refusal, and (c) and (d). Neither names (a)(2), so § 3804(a) sets its penalty with or without a crash. See lic-dui-first-general on prior offenses and ARD."
+  },
+  {
+   "id": "lic-homicide-by-vehicle",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3732",
+      "75:3735"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "3-year license suspension",
+   "text": "PennDOT suspends the operating privilege for three years on any conviction for homicide by vehicle or homicide by vehicle while DUI. Credit does not begin until release from prison. Each conviction carries its own term, even from one crash and even if the crimes merge for sentencing.",
+   "duration": "3 years",
+   "relief": "None during the term. Occupational and interlock limited licenses are both barred. §§ 1553(d)(18), 1556(d)(7).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(18)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)",
+     "url": "https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "stacks": true
+  },
+  {
+   "id": "lic-dui-18",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ],
+     "grade": [
+      "m-1",
+      "f-3",
+      "f-2"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "18-month license suspension",
+   "text": "PennDOT suspends the operating privilege for 18 months on a DUI graded as a first-degree misdemeanor or as a felony of the second or third degree. The grade controls, so a first offense with a minor in the vehicle also draws 18 months. Credit does not begin until release from prison.",
+   "duration": "18 months",
+   "relief": "Until November 20, 2027, an ignition interlock limited license is available after nine months of the suspension are served. § 1556(f)(2)(iii). From then on, the driver can apply for an ignition interlock driver’s license on notice of the suspension, no sooner than 30 days after conviction. § 3805.1(a)(2), (b)(1). Neither is open to a driver also suspended for homicide by vehicle. §§ 1556(d)(7), 3805.1(g)(7).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)(ii)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3803",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=3&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "A felony DUI could also fall within § 1532(a)(1) (any felony in which a court determines a vehicle was essentially involved, one year). No authority was found on whether PennDOT adds it."
+  },
+  {
+   "id": "lic-driving-suspended",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:1543"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Added 1-year suspension, or 2-year revocation if already revoked",
+   "text": "A conviction for driving under a DUI-related suspension adds one more year of suspension. If the driver was under revocation on the violation date, it adds two more years of revocation. Each conviction adds its own term to the one already running. For § 1543(b)(1.1), credit does not begin until release from prison.",
+   "duration": "1 year suspension or 2 years revocation, added",
+   "relief": "An occupational limited license is barred when the underlying suspension was for DUI. § 1553(b)(4), (d)(15).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1543(c)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=43&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1544",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(b)(4), (d)(15)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "stacks": true
+  },
+  {
+   "id": "lic-dui-12-first",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ],
+     "desc": "\\(1st off\\)",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "75:3802(a)(1)",
+      "75:3802(a)(2)"
+     ],
+     "desc": "\\(1st off\\)",
+     "notDesc": "refused testing|accident|damage to vehicle",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "12-month license suspension",
+   "text": "PennDOT suspends the operating privilege for 12 months on a DUI graded as an ungraded misdemeanor or a second-degree misdemeanor. The first-offense exemption covers only § 3802(a) cases penalized under § 3804(a). It does not cover this line. Credit does not begin until release from prison.",
+   "duration": "12 months",
+   "relief": "Until November 20, 2027, an ignition interlock limited license is available at once to a driver with no prior offense and no DUI ARD in the prior 10 years. § 1556(f)(2). From then on, the driver can apply for an ignition interlock driver’s license on notice of the suspension, no sooner than 30 days after conviction. § 3805.1(a)(2), (b)(1). Neither is open to a driver also suspended for homicide by vehicle. §§ 1556(d)(7), 3805.1(g)(7).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)(i), (iii)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Covers first-offense accident, refusal, (b), (c), (d), (e) and (f) lines. A refusal suspension under § 1547(b) is separate."
+  },
+  {
+   "id": "lic-dui-12-repeat",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ],
+     "desc": "\\((2nd|3rd) off\\)",
+     "grade": [
+      "m",
+      "m-2"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "12-month license suspension",
+   "text": "PennDOT suspends the operating privilege for 12 months on a DUI graded as an ungraded misdemeanor or a second-degree misdemeanor. The first-offense exemption does not apply because the driver has a prior offense. Credit does not begin until release from prison.",
+   "duration": "12 months",
+   "relief": "Until November 20, 2027, an ignition interlock limited license is available after six months of the suspension are served. § 1556(f)(2)(ii). From then on, the driver can apply for an ignition interlock driver’s license on notice of the suspension, no sooner than 30 days after conviction. § 3805.1(a)(2), (b)(1). Neither is open to a driver also suspended for homicide by vehicle. §§ 1556(d)(7), 3805.1(g)(7).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)(i)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Second-offense (a), (b), accident, (e) and (f) lines, and the third-offense (a) M-2 lines. § 1556(f)(2) joins its four items with “or”; read literally, (i.1) alone could allow immediate eligibility for a driver with a prior conviction and no ARD. The six-month reading is used here as the safer one."
+  },
+  {
+   "id": "lic-dui-following-diversion-12",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3802(h)"
+     ],
+     "desc": "accident|\\(b\\), \\(e\\)|refused testing",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "12-month license suspension",
+   "text": "PennDOT suspends the operating privilege for 12 months on a DUI following diversion graded as an ungraded misdemeanor. The first-offense exemption cannot apply because this line is not penalized under § 3804(a). Credit does not begin until release from prison.",
+   "duration": "12 months",
+   "relief": "An ignition interlock limited license may be available. Whether a recent ARD delays it to six months is not settled. § 1556(f)(2)(i), (i.1), (ii). From November 20, 2027, the driver can apply for an ignition interlock driver’s license on notice of the suspension, no sooner than 30 days after conviction. § 3805.1(a)(2), (b)(1). Neither is open to a driver also suspended for homicide by vehicle. §§ 1556(d)(7), 3805.1(g)(7).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)(i), (iii)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3803(c)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=3&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The ungraded refusal line reflects § 3803(c) before Act 36 of 2026 (offenses before July 20, 2026). From that date a covered refusal is an M-1 and the term is 18 months."
+  },
+  {
+   "id": "lic-dui-following-diversion-general",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802(h)"
+     ],
+     "desc": "general impairment|\\(a\\)\\(2\\)",
+     "notDesc": "refused|accident",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "12-month license suspension, unless the first-offense exemption fits",
+   "text": "An ungraded DUI misdemeanor carries a 12-month suspension. The exemption covers an ungraded misdemeanor “under section 3802(a)” with no prior offense. This conviction is under § 3802(h)(1), and completed ARD is no longer a prior offense. The statute does not say whether the exemption reaches it, and no decision on point was found.",
+   "duration": "12 months, if imposed",
+   "needs": "the exemption for § 3802(a) offenses does not reach a conviction under § 3802(h)(1), or the driver has a § 3806 prior offense",
+   "relief": "An ignition interlock limited license may be available. The timing after a recent ARD is not settled. § 1556(f)(2). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)(i), (iii)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3802(h)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=2&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3806(a)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=6&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "The plain wording points to 12 months. No PennDOT statement was found."
+  },
+  {
+   "id": "lic-dui-refusal",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ],
+     "desc": "refused testing"
+    }
+   ],
+   "inchoate": "no",
+   "title": "Separate suspension for refusing the chemical test",
+   "text": "A refusal after a DUI arrest brings a civil suspension on the officer’s notice to PennDOT, not on the conviction. It is 12 months, or 18 months if the driver had an earlier refusal suspension or was sentenced for DUI before this refusal. It is separate from any conviction or ARD suspension, and it applies even if police had no warrant for a blood test. A restoration fee of $500 to $2,000 applies.",
+   "duration": "12 or 18 months",
+   "needs": "the driver was arrested for DUI, was asked to take a chemical test and refused, and the officer reported the refusal to PennDOT",
+   "relief": "Limited license after 6 months of a 12-month term or 9 of an 18-month term. § 1556(f)(1). From November 20, 2027, an ignition interlock driver’s license, no sooner than 30 days after the report of refusal. § 3805.1(b)(1). An appeal to court is due within 30 days after the mailing date. Filing and serving it pauses the suspension until the court rules. § 1550(a), (b)(1)(i); 42 Pa.C.S. §§ 5571(b), 5572.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1547(b), (b.2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1544(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1550",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=50&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5571(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=55&sctn=71&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5572",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=55&sctn=72&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bechtel v. PennDOT, 352 A.3d 1159 (Pa. Cmwlth. 2026) (en banc), appeal denied, No. 114 MAL 2026 (Pa. July 15, 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/1194CD24_2-2-26.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "§ 1544(b) extends an existing suspension for a further one. Graham (Pa. Cmwlth. Oct. 15, 2026) (unreported) shows a refusal suspension and an ARD suspension imposed on the same arrest.",
+   "turnsOn": "refusal"
+  },
+  {
+   "id": "lic-dui-ard",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ],
+     "desc": "\\(1st off\\)",
+     "notDesc": "75-3735"
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "75:3802(h)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "ARD instead of a conviction: 0, 30, 60 or 90-day suspension",
+   "text": "ARD replaces the conviction suspension with a court-ordered one. None if the BAC was under 0.10%. 30 days from 0.10% to under 0.16%. 60 days if the BAC was 0.16% or higher or is not known, if an accident caused injury or damage, or on a § 3802(d) charge. 90 days if the driver was under 21. More than one line can fit, and the statute does not rank them. A test refusal adds its own suspension.",
+   "duration": "0 to 90 days",
+   "needs": "the case ends in ARD, not a conviction. ARD is barred by a death or serious injury to another, a passenger under 14, or most DUI convictions or ARDs in the prior 10 years",
+   "relief": "The driver may apply for an ignition interlock limited license for the length of the suspension. § 1556(f)(3). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3807(a)(2), (d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=7&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1547(b)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Graham v. PennDOT, No. 806 C.D. 2025 (Pa. Cmwlth. Oct. 15, 2026) (unreported)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/806CD25_10-15-26.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Graham applied the 60-day term where the BAC was not known, whatever the reason, and held that neither the court nor PennDOT can change the length.",
+   "yieldsTo": [
+    "lic-homicide-by-vehicle"
+   ]
+  },
+  {
+   "id": "lic-dui-companion",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3735.1"
+     ]
+    },
+    {
+     "cite": [
+      "18:2504",
+      "18:2505"
+     ],
+     "desc": "w(ith|/)DUI|with DUI"
+    },
+    {
+     "cite": [
+      "75:3732",
+      "75:3732.1"
+     ],
+     "desc": "DUI conviction"
+    },
+    {
+     "cite": [
+      "75:3733"
+     ],
+     "desc": "with DUI"
+    }
+   ],
+   "inchoate": "no",
+   "title": "The companion DUI conviction carries its own suspension",
+   "text": "A DUI conviction entered with this offense has its own suspension: 12 months for an ungraded or second-degree misdemeanor, 18 months for a first-degree misdemeanor or felony, or none for an exempt first general-impairment offense. A further suspension extends one already running.",
+   "duration": "0, 12 or 18 months, added",
+   "needs": "a § 3802 conviction is entered in the same case and is not exempt under § 3804(e)(2)(iii)",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1544(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3735.1(a)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=35&subsctn=1&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)",
+     "url": "https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Doheny v. Commonwealth, No. 17-2168 (3d Cir. July 23, 2019) (not precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/172168np.pdf",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Bell held that suspensions listed in § 1532(a) and (a.1) do not merge, even if the crimes merge for sentencing. Zimmerman v. PennDOT, 759 A.2d 953 (Pa. Cmwlth. 2000) (en banc), had merged a DUI suspension into the one for § 3735.1. Bell rejected its reasoning and overruled inconsistent Commonwealth Court decisions without naming any. The Commonwealth Court has since cited Zimmerman as overruled by Bell, in a case decided on other grounds: Doheny v. PennDOT, 171 A.3d 930, 933 (Pa. Cmwlth. 2017). The Third Circuit’s decision in Doheny found consecutive terms lawful for a DUI and § 3735.1. Two justices in Bell, who concurred only in the result, called its discussion of § 1532 and of merger for license suspensions dictum.",
+   "yieldsTo": [
+    "lic-dui-12-first",
+    "lic-dui-12-repeat",
+    "lic-dui-following-diversion-12",
+    "lic-dui-18"
+   ]
+  },
+  {
+   "id": "lic-dui-companion-homicide",
+   "area": "driving",
+   "subject": "license",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "75:3735"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "The DUI conviction may add its own suspension",
+   "text": "This offense requires a conviction for the DUI itself. A DUI carries its own suspension: 12 months for an ungraded or second-degree misdemeanor, 18 months for a first-degree misdemeanor or felony, or none for an exempt first general-impairment offense. Whether that term is added to the 3 years for this offense is not settled. In Bell, the trial court merged the two, and PennDOT did not contest that on appeal.",
+   "duration": "0, 12 or 18 months, if it is added",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1544(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3735(a)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=35&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)",
+     "url": "https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Bell held that suspensions listed in § 1532(a) and (a.1) do not merge, even if the crimes merge for sentencing. It left the DUI and § 3735 question open because PennDOT did not contest that merger (n.7). A first § 3802(a)(1) offense with a crash is penalized under § 3804(b), so it is not exempt. § 3804(b) does not name § 3802(a)(2), so a first offense there may still be.",
+   "yieldsTo": [
+    "lic-dui-12-first",
+    "lic-dui-12-repeat",
+    "lic-dui-following-diversion-12",
+    "lic-dui-18"
+   ]
+  },
+  {
+   "id": "lic-dui-beside-homicide",
+   "area": "driving",
+   "subject": "license",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ]
+    }
+   ],
+   "beside": {
+    "match": [
+     {
+      "cite": [
+       "75:3735"
+      ]
+     }
+    ]
+   },
+   "insteadOf": [
+    "lic-dui-12-first",
+    "lic-dui-12-repeat",
+    "lic-dui-following-diversion-12",
+    "lic-dui-18"
+   ],
+   "inchoate": "no",
+   "title": "The DUI may add its own suspension to the 3 years",
+   "text": "A DUI carries its own suspension: 12 months for an ungraded or second-degree misdemeanor, 18 months for a first-degree misdemeanor or felony. Whether PennDOT can add it to the 3 years for homicide by vehicle while DUI is not settled. In Bell, the trial court merged the two, and PennDOT did not contest that on appeal.",
+   "duration": "12 or 18 months, if it is added",
+   "relief": "None. A driver suspended for homicide by vehicle while DUI cannot get an ignition interlock limited license. § 1556(d)(7). The license that replaces it on November 20, 2027 has the same bar. § 3805.1(g)(7).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(e)(2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1544(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)",
+     "url": "https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Read with lic-dui-companion-homicide, which says the same of a § 3735 count that stands alone. Bell held that suspensions listed in § 1532(a) and (a.1) do not merge, even if the crimes merge for sentencing. It left the DUI and § 3735 question open because PennDOT did not contest that merger (n.7)."
+  },
+  {
+   "id": "lic-aa-dui-leaving-scene",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3735.1",
+      "75:3742"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year license suspension",
+   "text": "PennDOT suspends the operating privilege for one year on any conviction for aggravated assault by vehicle while DUI, or for leaving the scene of an accident involving death or personal injury. The term is the same for every grade. Credit does not begin until release from prison. Each conviction carries its own term, even from one crash and even if the crimes merge for sentencing, and it extends one already running.",
+   "duration": "1 year",
+   "relief": "No occupational limited license until the suspension is fully served. § 1553(d)(11).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(a)(3)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(11)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)",
+     "url": "https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Tyler v. PennDOT, 25 A.3d 1312 (Pa. Cmwlth. 2011)",
+     "url": "https://static.case.law/a3d/25/html/1312-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1544(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Tyler upheld five consecutive one-year terms on five § 3735.1 convictions from one crash with five injured people.",
+   "stacks": true
+  },
+  {
+   "id": "lic-accident-unlicensed",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3742.1"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year license suspension",
+   "text": "PennDOT suspends the operating privilege for one year on any conviction for an accident involving death or personal injury while not properly licensed. The negligence offenses in § 3742.1(a)(2) are included. If the driver was already suspended, the new term is added to the existing one. Each conviction carries its own term.",
+   "duration": "1 year",
+   "relief": "No occupational limited license until the suspension is fully served. § 1553(d)(11).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(a)(3)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1544(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(11)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)",
+     "url": "https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "stacks": true
+  },
+  {
+   "id": "lic-title-fraud",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:7111",
+      "75:7121",
+      "75:7122"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year license suspension",
+   "text": "PennDOT suspends the operating privilege for one year on a conviction for dealing in titles or plates for stolen vehicles, a false application for title or registration, or altered, forged or counterfeit documents and plates. No driving is required. Each conviction carries its own term.",
+   "duration": "1 year",
+   "relief": "No occupational limited license until the suspension is fully served. § 1553(d)(17).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(a)(3)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(17)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)",
+     "url": "https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "stacks": true
+  },
+  {
+   "id": "lic-fleeing",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3733"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "12-month license suspension for fleeing",
+   "text": "PennDOT suspends the operating privilege for 12 months on a conviction for fleeing or attempting to elude a police officer. The term is the same for the misdemeanor and the felony. Each conviction carries its own term, added to any other suspension from the same episode.",
+   "duration": "12 months",
+   "relief": "No occupational limited license until the suspension is fully served. § 1553(d)(11).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(b)(3)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(11)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Strawn v. PennDOT, 17 A.3d 320 (Pa. 2011)",
+     "url": "https://static.case.law/a3d/17/html/0320-01.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Strawn holds that “each violation of any offense identified in Section 1532(b) will trigger a separate license suspension,” even from one episode. It did not reach merger: the driver did not dispute that none of the offenses was a lesser included one (n.10).",
+   "stacks": true
+  },
+  {
+   "id": "lic-racing",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3367"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "6-month license suspension",
+   "text": "PennDOT suspends the operating privilege for six months on a conviction for any offense under § 3367. That includes racing, drifting, and organizing or financing either one. Each conviction carries its own term, added to any other suspension from the same episode.",
+   "duration": "6 months",
+   "relief": "No occupational limited license until the suspension is fully served. § 1553(d)(11).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(b)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3367",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=33&sctn=67&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(11)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Strawn v. PennDOT, 17 A.3d 320 (Pa. 2011)",
+     "url": "https://static.case.law/a3d/17/html/0320-01.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The drifting and organizer offenses came in with Act 103 of 2024, effective 11 months after Oct. 16, 2024. The felony grade may also fall within § 1532(a)(1); see lic-felony-vehicle. Strawn holds that “each violation of any offense identified in Section 1532(b) will trigger a separate license suspension,” even from one episode. It did not reach merger: the driver did not dispute that none of the offenses was a lesser included one (n.10).",
+   "stacks": true
+  },
+  {
+   "id": "lic-damage-attended",
+   "area": "driving",
+   "subject": "license",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3743"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "6-month license suspension",
+   "text": "PennDOT suspends the operating privilege for six months on a conviction for leaving the scene of an accident involving damage to an attended vehicle or property. Each conviction carries its own term, added to any other suspension from the same episode.",
+   "duration": "6 months",
+   "relief": "No occupational limited license until the suspension is fully served. § 1553(d)(11).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(b)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(11)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Strawn v. PennDOT, 17 A.3d 320 (Pa. 2011)",
+     "url": "https://static.case.law/a3d/17/html/0320-01.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Strawn holds that “each violation of any offense identified in Section 1532(b) will trigger a separate license suspension,” even from one episode. It did not reach merger: the driver did not dispute that none of the offenses was a lesser included one (n.10).",
+   "stacks": true
+  },
+  {
+   "id": "lic-interlock-violation",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3808"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year suspension for a second interlock violation",
+   "text": "A second conviction under § 3808 for a violation in the same interlock restricted license period brings a one-year suspension and recall of the restricted license. For § 3808(a)(2), credit does not begin until release from prison.",
+   "duration": "1 year",
+   "needs": "the person held an ignition interlock restricted license, and this is a second § 3808 conviction for a violation during the same restricted license period",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3808(c)(2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=8&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 10 (current and future text of 75 Pa.C.S. § 3808)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=010.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(a.1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 12 (effective dates)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=012.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The official consolidated page already shows Act 36 wording (“driver’s license period”). Until Nov. 20, 2027 the text says “restricted license period.” The rule is the same."
+  },
+  {
+   "id": "lic-other-refusal",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:1543(b)(1.1)",
+      "75:3808(a)(2)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Separate 6-month suspension for refusing the chemical test",
+   "text": "A refusal after an arrest under § 1543(b)(1.1) or § 3808(a)(2) brings a six-month civil suspension on the officer’s notice to PennDOT. It applies only if no DUI refusal suspension is imposed under § 1547(b). A restoration fee of $500 to $2,000 applies.",
+   "duration": "6 months",
+   "needs": "the driver refused a requested chemical test after this arrest and no § 1547(b) refusal suspension was imposed",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1547(b.1), (b.2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "refusal"
+  },
+  {
+   "id": "lic-habitual-driving",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:6503.1"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Added revocation through a companion § 1543 conviction",
+   "text": "Section 6503.1 sets no license term of its own, and § 1542(b) does not list it. A § 1543 conviction for the same driving adds two years of revocation if the driver was revoked, or one year of suspension if suspended.",
+   "duration": "2 years revocation or 1 year suspension, added",
+   "needs": "the driver is also convicted under § 1543 for the same driving",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 6503.1",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=65&sctn=3&subsctn=1&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1543(c)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=43&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1542(b), (e)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=42&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "No authority was found on whether PennDOT treats a § 6503.1 conviction alone as calling for more revocation time.",
+   "yieldsTo": [
+    "lic-driving-suspended"
+   ]
+  },
+  {
+   "id": "lic-terroristic-threats",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2706"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "License suspension for a school-related threat, age 21 or younger",
+   "text": "PennDOT suspends the license of a person 21 or younger convicted of terroristic threats committed on or against school property, during a school-sponsored activity, or on a conveyance to a school or school activity. The term is six months, then one year for a second offense, then two years for each later one.",
+   "duration": "6 months, 1 year or 2 years",
+   "needs": "the person is 21 or younger and the threat was tied to school property, a school-sponsored activity or school transportation",
+   "relief": "No occupational limited license until the suspension is fully served. § 1553(d)(10).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1532(c)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(d)(10)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2706",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=18&div=0&chpt=27&sctn=6&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "lic-retail-theft-fuel",
+   "area": "driving",
+   "subject": "license",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3929"
+     ],
+     "desc": "3rd/subsq|>\\$1,000|disaster"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "30-day license suspension possible for stealing motor fuel",
+   "text": "If the item was motor fuel and this is a third or later retail theft, the court may impose a fine of at least $500 or order the operating privilege suspended for 30 days. The statute counts earlier retail thefts of any kind, in any state, and ARD. A copy of the order goes to PennDOT. For motor fuel the court may add a fine of $100 to $250 on a first offense and $250 to $500 on a second.",
+   "duration": "30 days",
+   "needs": "the item taken was motor fuel and this is a third or later retail theft of any kind",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3929(b)(1.1), (b.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.039.029.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Section 3929(b.1) counts ARD. Commonwealth v. Shifflett, 335 A.3d 1158 (Pa. 2025), held that a past ARD alone cannot raise a DUI sentence. It did not address § 3929."
+  },
+  {
+   "id": "habitual-offender",
+   "area": "driving",
+   "subject": "habitual",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3732",
+      "75:3732.1",
+      "75:3733",
+      "75:3735",
+      "75:3735.1",
+      "75:3802",
+      "75:3808(a)(2)",
+      "75:1543(b)(1.1)",
+      "75:3367",
+      "75:3742",
+      "75:3742.1",
+      "75:3743"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "5-year license revocation as a habitual offender",
+   "text": "This offense counts toward habitual offender status. Three convictions from separate acts committed within five years bring a five-year revocation. Several convictions from one act count once. Accepting ARD for a listed offense counts as an offense. Each additional offense within five years of a previous one adds two years.",
+   "duration": "5 years, plus 2 for each additional offense",
+   "needs": "the PennDOT record shows three listed offenses from separate acts committed within a five-year period",
+   "relief": "No occupational license during revocation. § 1553(a)(2). A probationary license needs at least three years served. It is barred for seven years after a DUI, a DUI ARD, a test refusal, or a § 1543(b), § 3735.1 or § 3742.1 conviction, and permanently after a § 3732 or § 3735 conviction. § 1554(b)(2), (f).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1542",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=42&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1553(a)(2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1554(a), (b)(2), (f)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=54&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Martini v. PennDOT, No. 969 C.D. 2016 (Pa. Cmwlth. Feb. 14, 2017) (unreported) (discussing Frontini v. PennDOT, 593 A.2d 410 (Pa. 1991))",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/969CD16_2-14-17.pdf",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The Subchapter B list (§§ 3732 to 3736) was read from the subchapter heading page. Section 3808(a)(1) and (b) are excluded by § 1542(b)(1.1). § 1554 has its own exclusions, including seven-year bars after §§ 1543(b), 3735.1 and 3742.1. In Frontini, three homicide by vehicle convictions from one act counted once. A DUI and leaving the scene in the same incident are separate acts (Martini). Frontini was read only through Martini."
+  },
+  {
+   "id": "interlock-required",
+   "area": "driving",
+   "subject": "interlock",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "75:3802(a)(1)",
+      "75:3802(a)(2)"
+     ],
+     "desc": "\\(1st off\\)",
+     "notDesc": "refused testing|accident|damage to vehicle"
+    },
+    {
+     "cite": [
+      "75:3802(h)"
+     ],
+     "desc": "general impairment|\\(a\\)\\(2\\)",
+     "notDesc": "refused|accident",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1 year of ignition interlock before full license restoration",
+   "text": "Before full driving privileges return, the driver must hold an ignition interlock restricted license for one year. Every vehicle driven must have the device. The vendor must also certify two months in a row without a listed violation. The first-offense exception does not fit this line because § 3804(a)(1) does not set the penalty.",
+   "duration": "1 year",
+   "relief": "Time on an interlock limited license from the same incident counts, if the driver can get one. § 1556(a)(4). A hardship exemption can limit installation to one vehicle. § 3805(e). From November 20, 2027 the term is one year or 18 months, and only the vehicles the person will drive need the device. § 3805(a)(1), (e.1).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3805, as in force until Nov. 20, 2027 (Act 36 of 2026, § 8)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=008.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 12 (effective dates)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=012.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3804(a)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The official consolidated § 3805 page shows Act 36 text (one year or 18 months, “any of the following”) that is not in force until Nov. 20, 2027. This rule uses the current text printed in Act 36 § 8. For § 3802(h)(1) on a general-impairment offense, see interlock-following-diversion."
+  },
+  {
+   "id": "interlock-first-general",
+   "area": "driving",
+   "subject": "interlock",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802(a)(1)"
+     ],
+     "desc": "\\(1st off\\)",
+     "notDesc": "refused testing|accident|damage to vehicle",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "No interlock for most first general-impairment DUIs",
+   "text": "Interlock is not required if the § 3804(a)(1) penalties apply, the driver has no prior offense, and the driver has not completed ARD for DUI in the prior 10 years. All three are required. If one fails, the requirement is one year. It is not settled whether the exception also lifts the interlock that follows a § 1547 refusal suspension.",
+   "duration": "1 year, if required",
+   "needs": "the § 3804(a)(1) penalties apply, and the driver has no prior offense, no completed ARD for DUI in the prior 10 years and no § 1547 refusal suspension",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3805, as in force until Nov. 20, 2027 (Act 36 of 2026, § 8)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=008.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 12 (effective dates)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=012.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3806",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=6&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1547(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "§ 3805(a) operates when the person “seeks a restoration.” If the conviction brings no suspension there may be nothing to restore, and the text does not address that case."
+  },
+  {
+   "id": "interlock-first-bac",
+   "area": "driving",
+   "subject": "interlock",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802(a)(2)"
+     ],
+     "desc": "\\(1st off\\)",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "No interlock for most first DUIs under 0.10%",
+   "text": "Interlock is not required if the § 3804(a)(1) penalties apply, the driver has no prior offense, and the driver has not completed ARD for DUI in the prior 10 years. A crash does not matter here, because § 3804(b) and (c) do not name § 3802(a)(2). If another part fails, the requirement is one year. It is not settled whether the exception also lifts the interlock that follows a § 1547 refusal suspension.",
+   "duration": "1 year, if required",
+   "needs": "the driver has no prior offense, no completed ARD for DUI in the prior 10 years and no § 1547 refusal suspension",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3805, as in force until Nov. 20, 2027 (Act 36 of 2026, § 8)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=008.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 12 (effective dates)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=012.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3806",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=6&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1547(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3804(a)(1), (b), (c)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "§ 3805(a) operates when the person “seeks a restoration.” If the conviction brings no suspension there may be nothing to restore, and the text does not address that case."
+  },
+  {
+   "id": "interlock-first-graded",
+   "area": "driving",
+   "subject": "interlock",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802(a)(1)",
+      "75:3802(a)(2)"
+     ],
+     "desc": "\\(1st off\\)",
+     "notDesc": "refused testing|accident|damage to vehicle",
+     "grade": [
+      "m-1",
+      "f-3"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1 year of ignition interlock, unless the first-offense exception fits",
+   "text": "This grade brings an 18-month suspension, and one year of interlock normally follows. The exception covers a driver who is subject to § 3804(a)(1) penalties, has no prior offense and has no DUI ARD in the prior 10 years. A first general-impairment offense raised in grade by a minor occupant or an earlier § 3735 conviction may still fit those words. That is not settled.",
+   "duration": "1 year, if required",
+   "needs": "the § 3805(a.1) exception for drivers subject to § 3804(a)(1) penalties does not reach this graded first offense",
+   "relief": "Time on an interlock limited license from the same incident counts, if the driver can get one. § 1556(a)(4). A hardship exemption can limit installation to one vehicle. § 3805(e). From November 20, 2027 the term is one year or 18 months, and only the vehicles the person will drive need the device. § 3805(a)(1), (e.1).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3805, as in force until Nov. 20, 2027 (Act 36 of 2026, § 8)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=008.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3804(a)(1), (c.1), (e)(2)(ii)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3803(a)(3), (b)(5)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=3&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "No PennDOT statement or decision was found."
+  },
+  {
+   "id": "interlock-following-diversion",
+   "area": "driving",
+   "subject": "interlock",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802(h)"
+     ],
+     "desc": "general impairment|\\(a\\)\\(2\\)",
+     "notDesc": "refused|accident",
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1 year of ignition interlock, if the license is suspended",
+   "text": "Interlock is a condition of restoring a suspended license. It is not settled whether this conviction suspends the license. If it does, the driver must hold an ignition interlock restricted license for one year before full driving privileges return. The first-offense exception does not fit, because § 3804(a)(2), not (a)(1), sets the penalty.",
+   "duration": "1 year, if required",
+   "needs": "this conviction or a § 1547 test refusal suspends the license, and the driver seeks to have it restored",
+   "relief": "Time on an interlock limited license from the same incident counts, if the driver can get one. § 1556(a)(4). A hardship exemption can limit installation to one vehicle. § 3805(e). From November 20, 2027 the term is one year or 18 months, and only the vehicles the person will drive need the device. § 3805(a)(1), (e.1).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3805, as in force until Nov. 20, 2027 (Act 36 of 2026, § 8)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=008.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 12 (effective dates)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=012.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3804(a)(2), (e)(2)(iii)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3802(h)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=2&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "The suspension itself is unsettled on these lines. See lic-dui-following-diversion-general."
+  },
+  {
+   "id": "interlock-companion",
+   "area": "driving",
+   "subject": "interlock",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3735",
+      "75:3735.1"
+     ]
+    },
+    {
+     "cite": [
+      "18:2504",
+      "18:2505"
+     ],
+     "desc": "w(ith|/)DUI|with DUI"
+    },
+    {
+     "cite": [
+      "75:3732",
+      "75:3732.1"
+     ],
+     "desc": "DUI conviction"
+    },
+    {
+     "cite": [
+      "75:3733"
+     ],
+     "desc": "with DUI"
+    }
+   ],
+   "inchoate": "no",
+   "title": "1 year of ignition interlock through the companion DUI",
+   "text": "The interlock requirement attaches to the § 3802 violation, not to this offense. Before full driving privileges return, the driver must hold an ignition interlock restricted license for one year. Every vehicle driven must have the device. The vendor must also certify two months in a row without a listed violation. The first-offense exception does not fit a § 3802(a)(1) violation where a crash hurt or killed someone.",
+   "duration": "1 year",
+   "needs": "a § 3802 conviction is entered in the same case and the first-offense exception in § 3805(a.1) does not apply",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3805, as in force until Nov. 20, 2027 (Act 36 of 2026, § 8)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=008.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 12 (effective dates)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=012.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3735(a)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=35&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3735.1(a)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=35&subsctn=1&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3804(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "yieldsTo": [
+    "interlock-required"
+   ]
+  },
+  {
+   "id": "interlock-violation-extension",
+   "area": "driving",
+   "subject": "interlock",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3808(a)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "No interlock-free license for at least 1 year from conviction",
+   "text": "PennDOT may not issue a license without the interlock restriction for one year from the date of this conviction, and not until the driver has complied with § 3805.",
+   "duration": "1 year from conviction, and until compliance",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3808(c)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=8&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 10 (current and future text of 75 Pa.C.S. § 3808)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=010.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "interlock-tampering-extension",
+   "area": "driving",
+   "subject": "interlock",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3808(b)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "No interlock-free license for at least 1 year from conviction",
+   "text": "If the person convicted is the driver who was under the interlock requirement, PennDOT may not issue a license without the interlock restriction for one year from the conviction, and not until the driver has complied with § 3805. A person who only supplied a breath sample is not covered by this rule.",
+   "duration": "1 year from conviction, and until compliance",
+   "needs": "the person convicted was the one required to drive only interlock-equipped vehicles",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3808(b), (c)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=8&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 36 of 2026, § 10 (current and future text of 75 Pa.C.S. § 3808)",
+     "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=010.&subsctn=000.",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "cdl-dui",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year loss of commercial driving privileges, life on a second",
+   "text": "A commercial driver is disqualified from commercial and school vehicles for one year, even if the DUI was in a personal vehicle. Three years applies if the vehicle carried placarded hazardous materials or was designed for 16 or more passengers. A second listed violation or refusal in a separate incident means life, if the person was a commercial driver each time. ARD counts as a conviction, with no 10-year limit.",
+   "duration": "1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident",
+   "needs": "the person held a commercial license or learner’s permit, or was driving a commercial motor vehicle, at the time",
+   "relief": "Federal rules let a state reinstate after 10 years, but no Pennsylvania program was found. PennDOT had adopted none as of October 2024, and a court cannot shorten a life term. § 1611(d); Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024). Chappell also rejected an Eighth Amendment challenge to the life term for two DUIs.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1611(a)(1), (b), (c), (d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1603 (“conviction”)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=3&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 102 (“commercial driver”)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=1&sctn=2&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.51(a)(6), (b)(1)-(3)",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.51",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/431CD22_10-11-24.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Jacob v. PennDOT, No. 198 C.D. 2024 (Pa. Cmwlth. Mar. 17, 2025) (unreported), appeal denied, No. 195 MAL 2025 (Pa. Sept. 17, 2025)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/198CD24_3-17-25.pdf",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Applies even where § 3804(e)(2)(iii) spares the regular license. An interlock limited license cannot cover a commercial motor vehicle (§ 1556(d)(5)). Jacob applied the life term to a 2011 DUI resolved by ARD and a 2022 DUI. Only offenses after the chapter took effect count (§ 1611(c)), and Chappell did not count an ARD from before the 2005 amendments (n.1).",
+   "metBy": "cdl"
+  },
+  {
+   "id": "cdl-refusal",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ],
+     "desc": "refused testing"
+    }
+   ],
+   "inchoate": "no",
+   "title": "A test refusal also disqualifies a commercial driver",
+   "text": "A reported test refusal disqualifies a commercial driver for the same period as a conviction for a major offense: one year for a first, three years with hazardous materials or a 16-passenger vehicle, and life for a second from a separate incident. No conviction is needed.",
+   "duration": "1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident",
+   "needs": "the person held a commercial license or learner’s permit, or was driving a commercial motor vehicle, at the time, and the refusal was reported to PennDOT",
+   "relief": "An appeal to court is due within 30 days after the mailing date. The court may pause the disqualification if the appeal is reasonably likely to succeed. § 1550(a), (b)(2); 42 Pa.C.S. §§ 5571(b), 5572. A court cannot shorten a life term. Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1613(d.1), (d.3)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=13&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1611(b), (c)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1550",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=50&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.51(b)(4)",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.51",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5571(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=55&sctn=71&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5572",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=55&sctn=72&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/431CD22_10-11-24.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "refusal"
+  },
+  {
+   "id": "cdl-leaving-scene",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3742",
+      "75:3743"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year loss of commercial driving privileges, life on a second",
+   "text": "Leaving the scene is a major offense for a commercial driver. The disqualification is one year, even in a personal vehicle. Three years applies if the vehicle carried placarded hazardous materials or was designed for 16 or more passengers. A second listed violation or refusal from a separate incident means life.",
+   "duration": "1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident",
+   "needs": "the person held a commercial license or learner’s permit, or was driving a commercial motor vehicle, at the time",
+   "relief": "Federal rules let a state reinstate after 10 years, but no Pennsylvania program was found. PennDOT had adopted none as of October 2024, and a court cannot shorten a life term. § 1611(d); Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1611(a)(2), (a)(3), (b), (c), (d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 102 (“commercial driver”)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=1&sctn=2&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.51(a)(6), (b)(5)",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.51",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/431CD22_10-11-24.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "metBy": "cdl"
+  },
+  {
+   "id": "cdl-fatal",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3732",
+      "75:3735",
+      "18:2504"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year loss of commercial driving privileges, life on a second",
+   "text": "A commercial driver is disqualified for one year if a court determines that a motor vehicle was essentially involved in this offense, or if negligent operation of a commercial motor vehicle caused the death. Three years applies if the vehicle carried placarded hazardous materials or was designed for 16 or more passengers. A second listed violation or refusal from a separate incident means life.",
+   "duration": "1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident",
+   "needs": "the person was a commercial driver and a court determines a motor vehicle was essentially involved, or the death was caused by negligent operation of a commercial motor vehicle",
+   "relief": "Federal rules let a state reinstate after 10 years, but no Pennsylvania program was found. PennDOT had adopted none as of October 2024, and a court cannot shorten a life term. § 1611(d); Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1611(a)(5), (a)(7), (b), (c), (d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1603 (“felony”)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=3&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.51(a)(6), (b)(6), (b)(8)",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.51",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/431CD22_10-11-24.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Chapter 16 defines “felony” as an offense punishable by more than one year, so an M-1 involuntary manslaughter qualifies."
+  },
+  {
+   "id": "cdl-drug-felony",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(1)",
+      "35:780-113(a)(10)",
+      "35:780-113(a)(13)",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(15)",
+      "35:780-113(a)(17)",
+      "35:780-113(a)(19)",
+      "35:780-113(a)(25)",
+      "35:780-113(a)(26)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(36)",
+      "35:780-113(a)(38)",
+      "35:780-113(a)(39)",
+      "35:780-113.1(a)(2)",
+      "35:780-113.1(a)(3)",
+      "35:780-113.1(a)(4)",
+      "35:780-113.4",
+      "18:2506",
+      "18:7508.2",
+      "18:7512",
+      "35:780-113(a)(8)",
+      "35:780-113(a)(18)",
+      "35:780-113(a)(27)",
+      "18:5123(a)",
+      "18:6319"
+     ],
+     "maxOver": 12
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Lifetime commercial disqualification, with no reduction",
+   "text": "A person convicted of using a motor vehicle in a felony involving the manufacture, distribution or dispensing of a controlled substance, or possession with intent to do so, is disqualified from commercial vehicles for life. A felony here is any offense punishable by more than one year, whatever Pennsylvania calls it. If the offense falls outside this rule, the one-year term for vehicle felonies can apply.",
+   "duration": "Life",
+   "needs": "a motor vehicle was used in a felony involving drug manufacture, distribution or dispensing, and either the person held a commercial license or permit or the vehicle was a commercial motor vehicle",
+   "relief": "None by statute. § 1611(e) allows no exceptions or reductions, and there is no 10-year reinstatement. The Pennsylvania Supreme Court left open a claim that the life term is grossly disproportionate on a particular record. Shoul v. PennDOT, 173 A.3d 669 (Pa. 2017).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1611(a)(5), (e)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1603 (“felony”, “commercial driver’s license holder”)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=3&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.51(b)(9)",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.51",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.5",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.5",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Shoul v. PennDOT, 173 A.3d 669 (Pa. 2017)",
+     "url": "https://caselaw.findlaw.com/court/pa-supreme-court/1880625.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "PennDOT, Disqualifications and Traffic Offenses Fact Sheet (Apr. 2022)",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bdl/bdl-fact-sheets/fs-da.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Lines were chosen by description and from the PennDOT fact sheet, which names § 780-113(a)(10), (14), (19), (30) and (36). A first (a)(10) offense carries no more than one year, so only the repeat line is caught. The precursor, ammonia and communication-facility lines depend on the facts showing manufacture or distribution. Sections 5123(a) and 6319 of Title 18, and (a)(8), (18) and (27), were added on a word-for-word reading of § 1611(e). Clauses (a)(8) and (18) also reach drugs that are not controlled substances, so the facts decide."
+  },
+  {
+   "id": "cdl-trafficking",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3011",
+      "18:3012",
+      "18:3013",
+      "18:3027(b)"
+     ],
+     "maxOver": 12
+    },
+    {
+     "cite": [
+      "18:5902(b.1)"
+     ],
+     "maxOver": 12
+    },
+    {
+     "cite": [
+      "18:5902"
+     ],
+     "desc": "\\(compel\\)",
+     "maxOver": 12
+    },
+    {
+     "cite": [
+      "18:3028"
+     ],
+     "desc": "minor victim",
+     "maxOver": 12
+    },
+    {
+     "cite": [
+      "18:2902"
+     ],
+     "desc": "involuntary servitude",
+     "maxOver": 12
+    },
+    {
+     "cite": [
+      "18:6318(a)(1.1)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Lifetime commercial disqualification for human trafficking",
+   "text": "A person convicted of using a commercial motor vehicle in a felony involving a severe form of trafficking in persons is disqualified from commercial vehicles for life. Federal law does not allow 10-year reinstatement. The definition covers commercial sex induced by force, fraud or coercion or involving a person under 18, and forced labor.",
+   "duration": "Life",
+   "needs": "a commercial motor vehicle was used in the felony and the conduct was a severe form of trafficking in persons as federal law defines it",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1611(q)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.51(b)(10)",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.51",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "22 U.S.C. § 7102(11), (12)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/7102",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Lines were chosen by description against the federal definition. Promoting prostitution of a minor was in 18 Pa.C.S. § 5902(b.1) before § 3027(b). Other offenses can qualify on their facts."
+  },
+  {
+   "id": "cdl-license-fraud",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:1571"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year commercial disqualification for CDL fraud",
+   "text": "A conviction for fraud relating to the issuance of a commercial learner’s permit or commercial driver’s license brings a one-year commercial disqualification and removal of the commercial designation.",
+   "duration": "1 year",
+   "needs": "the conviction is for fraud relating to the issuance of a commercial learner’s permit or commercial driver’s license",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1611(o)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1571",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=71&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "cdl-driving-suspended",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:1543",
+      "75:6503.1",
+      "75:3742.1"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year loss of commercial privileges for driving while suspended",
+   "text": "Driving a commercial motor vehicle while the operating privilege or commercial privilege is suspended, revoked or disqualified violates § 1606(c). A first violation brings a one-year commercial disqualification, or three years with placarded hazardous materials or a vehicle designed for 16 or more passengers. A second listed violation from a separate incident means life.",
+   "duration": "1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident",
+   "needs": "the vehicle was a commercial motor vehicle or school vehicle, and PennDOT receives a § 1606(c) conviction or treats this conviction as one",
+   "relief": "Federal rules let a state reinstate after 10 years, but no Pennsylvania program was found. PennDOT had adopted none as of October 2024, and a court cannot shorten a life term. § 1611(d); Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1611(a)(6), (b), (c), (d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1606(c)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=6&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.51(a)(6), (b)(7)",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.51",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/431CD22_10-11-24.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "PennDOT, Disqualifications and Traffic Offenses Fact Sheet (Apr. 2022)",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bdl/bdl-fact-sheets/fs-da.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "The federal rule (383.51(b)(7)) is narrower: the CDL must have been lost for violations committed in a CMV. The Pennsylvania rule keys on § 1606(c), a separate offense. The PennDOT fact sheet lists § 1543(a) and (b) beside § 1606(c)(1) for this disqualification, in a commercial vehicle only. No decision on that reading was found."
+  },
+  {
+   "id": "cdl-felony-vehicle",
+   "area": "driving",
+   "subject": "cdl",
+   "status": "depends",
+   "match": [
+    {
+     "maxOver": 12
+    },
+    {
+     "maxUnknown": true
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "75:3802",
+      "75:3732",
+      "75:3735",
+      "75:3742",
+      "75:3743",
+      "18:2504"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113(a)(1)",
+      "35:780-113(a)(10)",
+      "35:780-113(a)(13)",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(15)",
+      "35:780-113(a)(17)",
+      "35:780-113(a)(19)",
+      "35:780-113(a)(25)",
+      "35:780-113(a)(26)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(36)",
+      "35:780-113(a)(38)",
+      "35:780-113(a)(39)",
+      "35:780-113.1(a)(2)",
+      "35:780-113.1(a)(3)",
+      "35:780-113.1(a)(4)",
+      "35:780-113.4",
+      "18:2506",
+      "18:7508.2",
+      "18:7512",
+      "35:780-113(a)(8)",
+      "35:780-113(a)(18)",
+      "35:780-113(a)(27)",
+      "18:5123(a)",
+      "18:6319"
+     ]
+    },
+    {
+     "range": [
+      "30:0-9999"
+     ]
+    },
+    {
+     "cite": [
+      "75:3367"
+     ],
+     "grade": [
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "1-year loss of commercial privileges if a vehicle was used",
+   "text": "A commercial driver is disqualified for one year if a court determines that a motor vehicle was essentially involved in a felony. For this rule a felony is any offense punishable by more than one year, so many misdemeanors qualify. A personal vehicle counts. The term is three years with placarded hazardous materials or a 16-passenger vehicle, and life for a second incident.",
+   "duration": "1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident",
+   "needs": "the person held a commercial license or learner’s permit, or was driving a commercial motor vehicle, at the time, the offense is punishable by more than one year, and a court determines that a motor vehicle was essentially involved",
+   "relief": "Federal rules let a state reinstate after 10 years, but no Pennsylvania program was found. PennDOT had adopted none as of October 2024, and a court cannot shorten a life term. § 1611(d); Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024).",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 1611(a)(5), (b), (c), (d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=11&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1603 (“felony”)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=16&sctn=3&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.51(a)(6), (b)(6)",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.51",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "49 C.F.R. § 383.5",
+     "url": "https://www.ecfr.gov/current/title-49/section-383.5",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/431CD22_10-11-24.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "This matches every line with a maximum over one year by design."
+  },
+  {
+   "id": "dui-crn-evaluation",
+   "area": "driving",
+   "subject": "alcohol-assessment",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "CRN alcohol and drug evaluation before sentencing",
+   "text": "Every person convicted of DUI must be evaluated with the Court Reporting Network instrument before sentencing. The same evaluation is required before ARD.",
+   "duration": "Before sentencing",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3816(a)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=16&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3814(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=14&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Act 36 of 2026 amends only § 3816(b), effective Nov. 20, 2027."
+  },
+  {
+   "id": "dui-full-assessment-high",
+   "area": "driving",
+   "subject": "alcohol-assessment",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3802(c)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Full drug and alcohol assessment before sentencing",
+   "text": "A full assessment is mandatory because the BAC was 0.16% or higher. If the assessment finds a need for more treatment, the court must impose the statutory maximum as the maximum sentence. The license stays suspended until ordered treatment is completed.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3814(2)(ii)(B)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=14&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3804(d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "dui-full-assessment",
+   "area": "driving",
+   "subject": "alcohol-assessment",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "75:3802(c)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Full drug and alcohol assessment before sentencing",
+   "text": "A full assessment is mandatory after a DUI sentence in the 10 years before this offense, a BAC of 0.16% or higher, or an evaluation showing a need for counseling or treatment. If the assessment finds a need for more treatment, the court must impose the statutory maximum as the maximum sentence. The license stays suspended until ordered treatment is completed.",
+   "needs": "the driver was sentenced for DUI within 10 years before this offense, the BAC was at least 0.16%, or the CRN evaluation shows a need for counseling or treatment",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3814(2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=14&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3804(d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1541(d)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Left as “depends” on repeat-offense lines because § 3814(2)(i) looks to a sentence before the new offense, while § 3806 also counts some later ones."
+  },
+  {
+   "id": "dui-safety-school",
+   "area": "driving",
+   "subject": "alcohol-assessment",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ],
+     "desc": "\\((1st|2nd) off\\)"
+    }
+   ],
+   "inchoate": "no",
+   "title": "Alcohol highway safety school",
+   "text": "The sentence for a first or second DUI must include an alcohol highway safety school approved by PennDOT. The statute does not list the school for third and later offenses.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(a)(1)-(2), (b)(1)-(2), (c)(1)-(2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1549(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=49&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "dui-safety-school-diversion",
+   "area": "driving",
+   "subject": "alcohol-assessment",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3802(h)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Alcohol highway safety school",
+   "text": "The sentence for a first offense under § 3802(h)(1) must include an alcohol highway safety school approved by PennDOT.",
+   "needs": "the driver is sentenced for a first § 3802(h)(1) offense and not as a third or later offender",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3804(a)(2), (b)(2), (c)(2)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1549(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=49&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "dui-assessment-companion",
+   "area": "driving",
+   "subject": "alcohol-assessment",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "75:3735",
+      "75:3735.1"
+     ]
+    },
+    {
+     "cite": [
+      "18:2504",
+      "18:2505"
+     ],
+     "desc": "w(ith|/)DUI|with DUI"
+    },
+    {
+     "cite": [
+      "75:3732",
+      "75:3732.1"
+     ],
+     "desc": "DUI conviction"
+    },
+    {
+     "cite": [
+      "75:3733"
+     ],
+     "desc": "with DUI"
+    }
+   ],
+   "inchoate": "no",
+   "title": "DUI evaluation and assessment through the companion DUI",
+   "text": "The evaluation, assessment and treatment rules attach to the § 3802 conviction, not to this offense. The Court Reporting Network evaluation must be done before sentencing on the DUI.",
+   "needs": "a § 3802 conviction is entered in the same case",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3816(a)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=16&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3814",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=14&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3735(a)(1)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=35&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3735.1(a)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=35&subsctn=1&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "yieldsTo": [
+    "dui-crn-evaluation"
+   ]
+  },
+  {
+   "id": "boating-bui",
+   "area": "driving",
+   "subject": "boating",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "30:5502",
+      "30:5502.1"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year suspension of boating privileges",
+   "text": "The Fish and Boat Commission must suspend the privilege to operate a watercraft on Pennsylvania waters for one year. If the person is imprisoned for the offense, the suspension may not start until release. No rule was found that suspends a driver’s license for this offense.",
+   "duration": "1 year",
+   "authority": [
+    {
+     "cite": "30 Pa.C.S. § 928(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=30&div=0&chpt=9&sctn=28&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "On ARD for § 5502, the court must impose a 6 to 12 month boating suspension instead. § 5502(h)(1)."
+  },
+  {
+   "id": "boating-refusal",
+   "area": "driving",
+   "subject": "boating",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "30:5502"
+     ],
+     "desc": "refused testing"
+    }
+   ],
+   "inchoate": "no",
+   "title": "Separate boating suspension for refusing the chemical test",
+   "text": "A refusal after an arrest for boating under the influence brings a suspension of boating privileges on the officer’s notice to the Fish and Boat Commission, not on the conviction. It is 12 months, or 18 months if the person had an earlier refusal suspension or was sentenced under § 5502 before this refusal.",
+   "duration": "12 or 18 months",
+   "needs": "the person was arrested under § 5502, was asked to take a chemical test and refused, and the waterways conservation officer reported the refusal to the commission",
+   "relief": "The suspension may be appealed like other suspensions. § 5125(b)(3).",
+   "authority": [
+    {
+     "cite": "30 Pa.C.S. § 5125(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=30&div=0&chpt=51&sctn=25&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "refusal-boat"
+  },
+  {
+   "id": "boating-course",
+   "area": "driving",
+   "subject": "boating",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "30:5502"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Approved boating safety course",
+   "text": "Every sentence for operating a watercraft under the influence must include successful completion of an approved boating safety course.",
+   "authority": [
+    {
+     "cite": "30 Pa.C.S. § 5502(c.1)(1)-(3)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=30&div=0&chpt=55&sctn=2&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "boating-companion",
+   "area": "driving",
+   "subject": "boating",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "30:5502.3"
+     ]
+    },
+    {
+     "cite": [
+      "30:5502.2"
+     ],
+     "desc": "when there is a conviction"
+    },
+    {
+     "cite": [
+      "18:2504",
+      "18:2505"
+     ],
+     "desc": "BUI conviction"
+    }
+   ],
+   "inchoate": "no",
+   "title": "1-year boating suspension through the companion BUI",
+   "text": "The mandatory one-year boating suspension attaches to a conviction for operating a watercraft under the influence under § 5502. Section 928(b) does not name this offense. If the person is imprisoned for the § 5502 violation, the suspension may not start until release.",
+   "duration": "1 year",
+   "needs": "a § 5502 conviction is entered in the same case",
+   "authority": [
+    {
+     "cite": "30 Pa.C.S. § 928(b)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=30&div=0&chpt=9&sctn=28&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "30 Pa.C.S. § 5502.3",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=30&div=0&chpt=55&sctn=2&subsctn=3&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "30 Pa.C.S. § 5502.2",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=30&div=0&chpt=55&sctn=2&subsctn=2&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "yieldsTo": [
+    "boating-bui"
+   ]
+  },
+  {
+   "id": "boating-discretionary",
+   "area": "driving",
+   "subject": "boating",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "30:5502.1",
+      "30:5502.2",
+      "30:5502.3",
+      "30:5502.4",
+      "30:5507",
+      "30:5502"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Boating privileges may be revoked for up to 5 years",
+   "text": "The Fish and Boat Commission may revoke boating privileges on any conviction or guilty plea under Title 30, and may refuse new privileges for up to five years. It may require a safe boating course as well or instead.",
+   "duration": "Up to 5 years",
+   "needs": "the Fish and Boat Commission chooses to act",
+   "authority": [
+    {
+     "cite": "30 Pa.C.S. § 928(a), (e)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=30&div=0&chpt=9&sctn=28&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The five-year limit in the text attaches to the refusal of new privileges."
+  },
+  {
+   "id": "fishing-discretionary",
+   "area": "driving",
+   "subject": "hunting-fishing",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "30:0-9999"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Fishing license may be revoked for up to 5 years",
+   "text": "The Fish and Boat Commission may revoke a fishing license, special license or permit on any conviction or guilty plea under Title 30, and may refuse a new one for up to five years. No hunting license rule was found that this conviction triggers.",
+   "duration": "Up to 5 years",
+   "needs": "the Fish and Boat Commission chooses to act",
+   "authority": [
+    {
+     "cite": "30 Pa.C.S. § 928(a)",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=30&div=0&chpt=9&sctn=28&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "34 Pa.C.S. § 2741",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=34&div=0&chpt=27&sctn=41&subsctn=0&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "coverage": "Does not cover summary offenses, points, unpaid-citation or insurance suspensions, juvenile consent decrees, out-of-state convictions, CDL serious-traffic and out-of-service rules, or the Act 36 of 2026 interlock changes effective Nov. 20, 2027. Underage-alcohol and false-ID offenses no longer suspend a license (18 Pa.C.S. § 6310.4 was repealed by Act 95 of 2018), so those lines show no license rule."
+}

@@ -1,0 +1,330 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Family, housing and civic life, part 1 of 4
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-2/) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-3/) · [Part 4](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-4/)
+
+## Child custody
+
+### Custody court must weigh this conviction {#civ-custody-listed}
+
+**Applies.** This conviction triggers a required court review when the person, or someone in the person’s household, seeks any form of custody. Before awarding custody, the court must consider the conviction and find that the party seeking custody does not pose a threat of harm to the child. It must also evaluate the threat and decide whether counseling is needed. The conviction does not decide custody by itself.
+
+- **How long:** No time limit in the statute.
+- **Relief:** The court must look at all the circumstances and the best interest of the child. The conviction alone is not determinative.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The custody statute does not mention attempt, solicitation or conspiracy.
+- **Reach:** 783 of the 2,761 lines in the listing, under 52 sections.
+- **Authority:** [23 Pa.C.S. § 5329(a), (a.1), (c)-(e)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM); [Gregro v. Gonzalez, 2026 PA Super 86 (Apr. 27, 2026)](https://www.pacourts.us/assets/opinions/Superior/out/J-A04004-26o%20-%20106763165356247349.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. Section 5329(a) still lists 18 § 5902(b) and (b.1). Former § 5902(d), living off prostitutes, called its offense a violation of subsection (b), so it is matched too. Act 41 of 2026 moved those offenses to 18 §§ 3027 and 3028, which the statute reaches through its reference to all of Chapter 30. Also listed but not in the offense data: PFA contempt (23 § 6114) and former 75 § 3731. The list does not name 18 §§ 2709, 2713, 3124.2, 3124.3, 3131, 3132, 3133 or 75 § 3735. Gregro holds that the review of a listed conviction is mandatory and is not limited by when the conviction happened, even if it was before the child was born.
+- **Rule id:** `civ-custody-listed`
+
+### Custody court review may apply to this drug conviction {#civ-custody-drug}
+
+**Review.** The custody statute requires review of certain drug convictions. It cites section 13(a)(1) of the Controlled Substance Act, which covers adulterated or misbranded drugs, but describes the manufacture, sale, delivery or possession of any controlled substance. The state custody form asks each party to disclose any such conviction. Whether the required review reaches this subsection is unsettled.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 393 of the 2,761 lines in the listing, under 2 sections: 35 P.S. §§ 780-113 (390 lines), 780-113.4 (3 lines).
+- **Authority:** [23 Pa.C.S. § 5329(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM); [Pa.R.Civ.P. 1915.3-2(c) (criminal record or abuse history form)](https://www.pacourts.us/Storage/media/pdfs/20250425/164922-1of2020-ruletext.pdf).
+- **Drafting confidence (not a legal opinion):** medium. Open legal question, not a factual one, so it is marked review. No precedential decision on the point was found. Gregro v. Gonzalez, 2026 PA Super 86, does not decide it either.
+- **Rule id:** `civ-custody-drug`
+
+### Barred from custody after murder of the other parent {#civ-custody-murder}
+
+**Depends.** A parent convicted of first-degree murder of the other parent may not be awarded custody, partial custody or supervised physical custody of their child. The only exception is a child of suitable age who consents to the order.
+
+- **Applies if:** the person killed was the other parent of the child.
+- **Relief:** A child of suitable age may consent to the order.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2502 (3 lines).
+- **Authority:** [23 Pa.C.S. § 5329(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-custody-murder`
+
+### Barred from custody of a child conceived by the offense {#civ-custody-conceived}
+
+**Depends.** If a child was conceived as a result of this offense and the victim parent objects, the court may not award any type of custody to the convicted parent. For sexual assault and institutional sexual assault, the offense must have involved sexual intercourse.
+
+- **Applies if:** a child was conceived as a result of the offense and the victim parent objects to custody.
+- **Relief:** Custody is possible only if the victim could address the court, a child of suitable age consents, and the award is in the child’s best interest.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 26 of the 2,761 lines in the listing, under 5 sections: 18 Pa.C.S. §§ 3121 (12 lines), 3122.1 (3 lines), 3124.1, 3124.2 (7 lines), 4302 (3 lines).
+- **Authority:** [23 Pa.C.S. § 5329(b.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-custody-conceived`
+
+### Child abuse report becomes founded and counts in custody {#civ-custody-founded-report}
+
+**Depends.** A guilty or no contest plea, a finding of guilt, or ARD makes a child abuse report founded when it rests on the abuse described in the report. In any custody case, the court must determine whether a party or household member was named as the perpetrator in a founded report, and must give that substantial weight. A founded report for abuse within the last five years also bars child-care hiring.
+
+- **Applies if:** a child abuse report covers the same facts and the person is a perpetrator under 23 Pa.C.S. § 6303, such as a parent, relative, household member or caregiver.
+- **How long:** The state database can keep the person’s name indefinitely.
+- **Relief:** To challenge a founded report, the person must give the Department of Human Services a court order showing that the underlying adjudication was reversed or vacated.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 315 of the 2,761 lines in the listing, under 39 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2504 (4 lines), 2505 (20 lines), 2506, 2701 (13 lines), 2702 (8 lines), 2705, 2718 (6 lines), 2901 (8 lines), 2902 (4 lines), 2903 (2 lines), 2910 (2 lines), 3011 (8 lines), 3012 (18 lines), 3013 (5 lines), 3027 (8 lines), 3028 (3 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3124.2 (5 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 3127 (2 lines), 3131 (3 lines), 3132 (3 lines), 3133 (24 lines), 4302 (2 lines), 4304 (12 lines), 5902 (16 lines), 6301 (3 lines), 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines), 7508.2 (2 lines).
+- **Authority:** [23 Pa.C.S. § 6303 (founded report; perpetrator; child abuse)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.003.000..HTM); [23 Pa.C.S. § 5329.1(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.001..HTM); [23 Pa.C.S. § 5328(a)(2.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.028.000..HTM); [23 Pa.C.S. § 6338(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.038.000..HTM); [23 Pa.C.S. § 6341(c.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.041.000..HTM); [23 Pa.C.S. § 6344(c)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The lines are a practical selection of offenses that can rest on child abuse as § 6303(b.1) defines it. Any conviction on the same facts can make a report founded. Driving offenses are left out, because most do not find intent, knowledge or recklessness toward the child. The database keeps a name indefinitely only if the department has a birth date or Social Security number. An indicated report also counts under § 5329.1 and needs no conviction, but it can be challenged at a hearing.
+- **Rule id:** `civ-custody-founded-report`
+
+### Ground to terminate the father’s parental rights {#civ-termination-conceived}
+
+**Depends.** Parental rights may be terminated involuntarily when the parent is the father of a child conceived as a result of rape or incest. If the other parent files on this ground and all other legal requirements are met, the rights must be terminated. No planned adoption is required.
+
+- **Applies if:** the convicted person is the father of a child conceived as a result of the offense.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 15 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3121 (12 lines), 4302 (3 lines).
+- **Authority:** [23 Pa.C.S. § 2511(a)(7)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM); [23 Pa.C.S. § 2514](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.014.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Parental-rights rules are filed under custody because the app has no separate subject for them.
+- **Rule id:** `civ-termination-conceived`
+
+### Ground to terminate parental rights {#civ-termination-victim}
+
+**Depends.** A conviction of any offense in the homicide chapter of the Crimes Code, or of felony aggravated assault, is a ground for involuntary termination of parental rights when the victim was a child of the parent. An attempt, solicitation or conspiracy also counts. The court still gives primary consideration to the needs and welfare of the child.
+
+- **Applies if:** the victim was a child of the convicted parent.
+- **Relief:** Termination requires a petition and a hearing. The needs and welfare of the child remain the primary consideration.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 68 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2504 (4 lines), 2505 (20 lines), 2506, 2507 (12 lines), 2702 (16 lines).
+- **Authority:** [23 Pa.C.S. § 2511(a)(9), (b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-termination-victim`
+
+### Sexual abuse of own child is a ground to end parental rights {#civ-termination-abuse}
+
+**Depends.** A parent’s guilty or no contest plea, or a finding of guilt, is a ground for involuntary termination of parental rights when it rests on sexual abuse or exploitation of the parent’s own child. Indecent exposure to the child counts. The offense does not have to require registration. The court still gives primary consideration to the needs and welfare of the child.
+
+- **Applies if:** the victim was a child of the convicted parent and a termination petition is filed.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 2 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3127 (2 lines).
+- **Authority:** [23 Pa.C.S. § 2511(a)(10), (b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM); [23 Pa.C.S. § 6303(a) (sexual abuse or exploitation)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.003.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The other listed sexual offenses against a child show the registration ground, § 2511(a)(11). Indecent exposure does not require registration, so it needs this one.
+- **Rule id:** `civ-termination-abuse`
+
+### Sex offender registration is a ground to end parental rights {#civ-termination-registrant}
+
+**Depends.** A parent who must register as a sexual offender meets one of the statutory grounds for involuntary termination of parental rights. The victim does not have to be the parent’s own child. The court still gives primary consideration to the needs and welfare of the child.
+
+- **Applies if:** the person is a parent, must register for this offense, and a termination petition is filed.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 208 of the 2,761 lines in the listing, under 28 sections: 18 Pa.C.S. §§ 901, 902, 903, 2901 (8 lines), 2902 (2 lines), 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [23 Pa.C.S. § 2511(a)(11), (b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-termination-registrant`
+
+### Aggravated circumstances in a dependency case {#civ-dependency-aggravated}
+
+**Depends.** In a dependency case, this conviction counts as an aggravated circumstance when the victim was a child. The court then decides whether the county agency must keep making reasonable efforts to reunify the family. An attempt, solicitation or conspiracy also counts.
+
+- **Applies if:** the victim was a child, the convicted person is a parent, and the parent’s child is found dependent.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 97 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2504 (4 lines), 2505 (16 lines), 2702 (16 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3125 (14 lines), 3126 (8 lines).
+- **Authority:** [42 Pa.C.S. § 6302 (aggravated circumstances)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.002.000..HTM); [42 Pa.C.S. § 6341(c.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.041.000..HTM); [18 Pa.C.S. § 2501(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.025.001.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Section 6302 reaches criminal homicide, which 18 § 2501(b) classifies as murder, voluntary manslaughter or involuntary manslaughter. Aiding suicide (§ 2505(b)) and drug delivery resulting in death (§ 2506) are in a separate review rule. Section 2507 is left out because a law enforcement officer cannot be a child under section 6302. Section 6302 lists indecent assault only as a misdemeanor.
+- **Rule id:** `civ-dependency-aggravated`
+
+### Registration is an aggravated circumstance in a dependency case {#civ-dependency-registrant}
+
+**Depends.** In a dependency case, a parent’s duty to register as a sexual offender is an aggravated circumstance. The victim does not have to be the parent’s own child. The court then decides whether the county agency must keep making reasonable efforts to reunify the family.
+
+- **Applies if:** the person is a parent who must register for this offense and the parent’s child is found dependent.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 208 of the 2,761 lines in the listing, under 28 sections: 18 Pa.C.S. §§ 901, 902, 903, 2901 (8 lines), 2902 (2 lines), 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [42 Pa.C.S. § 6302 (aggravated circumstances, para. (6))](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.002.000..HTM); [42 Pa.C.S. § 6341(c.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.041.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-dependency-registrant`
+
+### May be an aggravated circumstance in a dependency case {#civ-dependency-aggravated-review}
+
+**Review.** In a dependency case, a parent’s conviction for the criminal homicide of a child is an aggravated circumstance. This offense is in the homicide chapter, but the chapter defines criminal homicide as murder, voluntary manslaughter or involuntary manslaughter. Whether this offense counts is not settled.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 5 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2505 (4 lines), 2506.
+- **Authority:** [42 Pa.C.S. § 6302 (aggravated circumstances)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.002.000..HTM); [18 Pa.C.S. § 2501(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.025.001.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Compare 23 Pa.C.S. § 2511(a)(9), which reaches any offense under Chapter 25. Section 6302 says criminal homicide under Chapter 25. No decision on the point was found.
+- **Rule id:** `civ-dependency-aggravated-review`
+
+## Jury service
+
+### Disqualified from jury service in Pennsylvania {#civ-jury-pa}
+
+**Applies.** A person convicted of a crime punishable by more than one year in prison may not serve on a Pennsylvania jury. The test is the maximum sentence the law allows, not the sentence imposed. The bar lasts until a pardon or amnesty.
+
+- **How long:** Until pardon or amnesty.
+- **Relief:** A pardon or amnesty for the conviction.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,476 of the 2,761 lines in the listing, under 285 sections.
+- **Authority:** [42 Pa.C.S. § 4502(a)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.045.002.000..HTM); [18 Pa.C.S. § 905(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Uses the maximum the app calculates for the line. Expungement and Clean Slate are not mentioned in section 4502. Terrorism (18 § 2717) has no fixed grade, but section 2717(b) always puts it at least one degree above an offense punishable by more than one year, so it always qualifies.
+- **Rule id:** `civ-jury-pa`
+
+### May be disqualified from jury service {#civ-jury-pa-depends}
+
+**Depends.** A person convicted of a crime punishable by more than one year in prison may not serve on a Pennsylvania jury until pardoned or granted amnesty. The same conviction bars federal jury service until civil rights are restored. The maximum for this line is not fixed by the listing, so the result turns on the grade of the conviction.
+
+- **Applies if:** the offense as graded carries a maximum of more than one year.
+- **How long:** Until pardon or amnesty. Federal: until civil rights are restored.
+- **Relief:** A pardon or amnesty for the conviction. For federal service, restoration of civil rights.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 6 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 3016, 3311.
+- **Authority:** [42 Pa.C.S. § 4502(a)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.045.002.000..HTM); [28 U.S.C. § 1865(b)(5)](https://www.law.cornell.edu/uscode/text/28/1865).
+- **Drafting confidence (not a legal opinion):** high. The ungraded listing for repeat racing (75 § 3367) is left out. Section 3367(d) makes that a summary offense with a maximum of six months.
+- **Rule id:** `civ-jury-pa-depends`
+
+### Disqualified from federal jury service {#civ-jury-federal}
+
+**Applies.** A person convicted in state or federal court of a crime punishable by more than one year in prison may not serve on a federal grand or petit jury unless civil rights have been restored. A pending charge of that kind also disqualifies.
+
+- **How long:** Until civil rights are restored.
+- **Relief:** Restoration of civil rights.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,476 of the 2,761 lines in the listing, under 285 sections.
+- **Authority:** [28 U.S.C. § 1865(b)(5)](https://www.law.cornell.edu/uscode/text/28/1865).
+- **Drafting confidence (not a legal opinion):** high. Terrorism (18 § 2717) has no fixed grade, but section 2717(b) always puts it at least one degree above an offense punishable by more than one year, so it always qualifies.
+- **Rule id:** `civ-jury-federal`
+
+## DNA sample
+
+### Must give a DNA sample {#civ-dna-felony}
+
+**Applies.** A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.
+
+- **Relief:** A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,685 of the 2,761 lines in the listing, under 186 sections.
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2316](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM); [44 Pa.C.S. § 2321](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Inchoate felonies are felonies under 18 Pa.C.S. § 905 and so fall in paragraph (1). Section 2303 was amended by Act 41 of 2026, effective 60 days after July 20, 2026.
+- **Rule id:** `civ-dna-felony`
+
+### Must give a DNA sample {#civ-dna-m1}
+
+**Applies.** A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.
+
+- **Relief:** A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 387 of the 2,761 lines in the listing, under 119 sections.
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2316](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM); [44 Pa.C.S. § 2321](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Paragraph (4) is limited to Titles 18 and 75. A first-degree misdemeanor under the Fish and Boat Code (Title 30) is not covered. First-degree misdemeanor DUI is covered. Terrorism (18 § 2717) is here because section 2717(b) always makes it at least a first-degree misdemeanor.
+- **Rule id:** `civ-dna-m1`
+
+### Must give a DNA sample {#civ-dna-m2}
+
+**Applies.** A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.
+
+- **Relief:** A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The list of second-degree misdemeanors does not mention attempt, solicitation or conspiracy.
+- **Reach:** 79 of the 2,761 lines in the listing, under 29 sections: 18 Pa.C.S. §§ 2701 (4 lines), 2903, 3127, 3921 (2 lines), 3922 (3 lines), 3923 (7 lines), 3924, 3925, 3926 (4 lines), 3927, 3928, 3929 (5 lines), 3929.1, 3931, 3932, 3934, 3935.1, 3936 (2 lines), 4105 (2 lines), 4106 (4 lines), 4952 (6 lines), 4953, 4958 (8 lines), 5121 (2 lines), 5126, 5131, 5510, 5533 (6 lines), 5902 (9 lines).
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2316](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM); [44 Pa.C.S. § 2321](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Second-degree misdemeanor promoting prostitution is now 18 § 3027, which this list does not name. It names only § 5902. See civ-dna-promoting-new.
+- **Rule id:** `civ-dna-m2`
+
+### DNA sample may be required for this charge {#civ-dna-promoting-new}
+
+**Review.** The DNA list names second-degree misdemeanors under 18 Pa.C.S. § 5902. Act 41 of 2026 moved promoting prostitution to new § 3027, and this part of the list was not updated. A reference to a replaced statute can carry over to the new one. Whether it does here is unsettled. If it does, the person must give a DNA sample and pay a $250 cost.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 5 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3027 (5 lines).
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2322](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.022.000..HTM); [1 Pa.C.S. § 1937(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.037.000..HTM); [18 Pa.C.S. § 3027](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.027.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `civ-dna-promoting-new`
+
+### Must give a DNA sample {#civ-dna-registration}
+
+**Applies.** A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.
+
+- **Relief:** A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 8 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3126 (2 lines), 7507.1 (6 lines).
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2316](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [44 Pa.C.S. § 2321](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-dna-registration`
+
+### May have to give a DNA sample {#civ-dna-depends}
+
+**Depends.** A DNA sample is required for any felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. This line does not settle whether one of those applies.
+
+- **Applies if:** the conviction is a felony, a first-degree misdemeanor, a registration offense or a listed second-degree misdemeanor.
+- **Relief:** A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2904, 3016, 3311.
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2316](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM); [44 Pa.C.S. § 2321](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Repeat racing (75 § 3367) is left out. Section 3367(d) makes it a summary offense, and section 2303 does not reach it.
+- **Rule id:** `civ-dna-depends`
+
+## Voting
+
+### No voting while confined on a felony sentence {#civ-voting-felony}
+
+**Depends.** A person serving a felony sentence in jail or prison may not vote if release will come after the next election. Voting returns on release. The Department of State says probation, parole, house arrest and a misdemeanor sentence do not bar voting. A statute still states a five-year bar on registration after release. Mixon held an earlier version of that bar unconstitutional, and the Department does not apply it.
+
+- **Applies if:** the sentence is confinement for a felony and release will come after the next election.
+- **How long:** Only while confined.
+- **Relief:** Voting eligibility returns on release, including release on parole.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,692 of the 2,761 lines in the listing, under 193 sections.
+- **Authority:** [25 P.S. § 2602(w) (Election Code § 102(w))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM); [Pa. Department of State, Criminal Status and Voting](https://www.pa.gov/agencies/vote/voter-support/your-rights-and-the-law/criminal-status-and-voting) (agency); [25 Pa.C.S. § 1301(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/25/00.013.001.000..HTM); [Mixon v. Commonwealth, 759 A.2d 442 (Pa. Cmwlth. 2000) (en banc), aff’d, 783 A.2d 763 (Pa. 2001)](https://www.pacourts.us/assets/opinions/Commonwealth/out/384MD99.pdf); [Gray v. Department of State, No. 442 M.D. 2023 (Pa. Cmwlth. Dec. 20, 2024) (unreported), aff’d, No. 2 WAP 2025 (Pa. Oct. 23, 2025)](https://wwwsecure.pacourts.us/assets/opinions/Commonwealth/out/442MD23_12-20-24.pdf?cb=1) (persuasive).
+- **Drafting confidence (not a legal opinion):** high. Mixon was read in full. It upheld the rule against voting while confined for a felony. It held the five-year registration bar in former 25 P.S. § 961.501 had no rational basis. It was decided on preliminary objections and affirmed in a one-line order. The legislature repeated the same words in 25 Pa.C.S. § 1301(a) in 2002, and no decision striking that section by name was found. Gray followed Mixon on voting while confined and was affirmed in a one-line order. The U.S. Supreme Court denied review (No. 25-6770). Election Code § 1852 (25 P.S. § 3552) separately removes the vote for four years after a willful Election Code violation. The offense data has no Title 25 lines.
+- **Rule id:** `civ-voting-felony`
+
+## Public housing
+
+### Barred from federally assisted housing {#civ-housing-lifetime}
+
+**Applies.** This offense carries lifetime sex offender registration. A household that includes a lifetime registrant may not be admitted to public housing, the voucher program or other federally assisted housing. The bar covers the whole household, not only the registrant.
+
+- **How long:** As long as lifetime registration applies.
+- **Relief:** The housing agency must provide the registration record and a chance to dispute its accuracy and relevance.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 53 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 2901 (8 lines), 3121 (12 lines), 3122.1, 3123 (8 lines), 3124.1, 3124.2 (2 lines), 3125 (14 lines), 3126 (5 lines), 4302 (2 lines).
+- **Authority:** [42 U.S.C. § 13663(a), (d)](https://www.law.cornell.edu/uscode/text/42/13663); [24 CFR § 960.204(a)(4)](https://www.ecfr.gov/current/title-24/section-960.204) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/960.204)); [24 CFR § 982.553(a)(2)(i)](https://www.ecfr.gov/current/title-24/section-982.553) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/982.553)); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM).
+- **Drafting confidence (not a legal opinion):** high. These are the Tier III lines. The rule governs admission. A petition to end registration is possible after 25 years under § 9799.15(a.2). Offenses before December 20, 2012 fall under Subchapter I, which has its own lifetime list.
+- **Rule id:** `civ-housing-lifetime`
+
+### Barred from assisted housing if registration is for life {#civ-housing-registrant}
+
+**Depends.** A household that includes a person subject to lifetime sex offender registration may not be admitted to federally assisted housing. This offense carries a term of years by itself. Registration becomes lifetime if the person is found to be a sexually violent predator or has two or more registration convictions.
+
+- **Applies if:** registration is for life because of a sexually violent predator finding or an earlier registration conviction.
+- **Relief:** The housing agency must provide the registration record and a chance to dispute its accuracy and relevance.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 155 of the 2,761 lines in the listing, under 22 sections: 18 Pa.C.S. §§ 901, 902, 903, 2902 (2 lines), 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3122.1, 3124.2 (4 lines), 3124.3 (2 lines), 3126 (7 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [42 U.S.C. § 13663(a), (d)](https://www.law.cornell.edu/uscode/text/42/13663); [24 CFR § 982.553(a)(2)(i)](https://www.ecfr.gov/current/title-24/section-982.553) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/982.553)); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-housing-registrant`
+
+### Permanent bar from public housing and vouchers {#civ-housing-meth}
+
+**Depends.** A person convicted of manufacturing or producing methamphetamine on the premises of federally assisted housing is permanently barred from public housing and from Section 8 assistance. An existing tenancy or voucher must be ended at once.
+
+- **Applies if:** the conviction was for making methamphetamine on the premises of federally assisted housing.
+- **How long:** Permanent.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 24 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. § 7508.2 (2 lines); 35 P.S. §§ 780-113 (20 lines), 780-113.4 (2 lines).
+- **Authority:** [42 U.S.C. § 1437n(f)](https://www.law.cornell.edu/uscode/text/42/1437n); [24 CFR § 960.204(a)(3)](https://www.ecfr.gov/current/title-24/section-960.204) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/960.204)); [24 CFR § 982.553(a)(1)(ii)(C), (b)(1)(ii)](https://www.ecfr.gov/current/title-24/section-982.553) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/982.553)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-housing-meth`
+
+### May be denied or lose federally assisted housing {#civ-housing-drug}
+
+**Depends.** A housing agency or owner may deny admission for drug-related criminal activity by any household member within a reasonable time before the application. A tenancy or voucher may be ended for the same reason. An eviction from federally assisted housing for drug-related activity bars readmission for three years unless the statute’s exceptions apply.
+
+- **Applies if:** a household member lives in or applies for federally assisted housing and the agency or owner acts on the drug activity.
+- **Relief:** Completing an approved rehabilitation program can shorten the three-year bar. The agency must allow a dispute of the criminal record.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 407 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 2506, 5123 (2 lines), 6319 (2 lines), 7508.2 (2 lines); 35 P.S. §§ 780-113 (394 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [42 U.S.C. § 13661](https://www.law.cornell.edu/uscode/text/42/13661); [24 CFR § 982.553](https://www.ecfr.gov/current/title-24/section-982.553) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/982.553)); [24 CFR § 5.100](https://www.ecfr.gov/current/title-24/section-5.100) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/5.100)).
+- **Drafting confidence (not a legal opinion):** high. No conviction is needed for a voucher termination. The standard is preponderance of the evidence, 24 CFR § 982.553(c). Paraphernalia offenses are left out because the definition in 24 CFR § 5.100 turns on a drug. An agency may still treat one as evidence of drug use.
+- **Rule id:** `civ-housing-drug`
+
+### May be denied or lose federally assisted housing {#civ-housing-violent}
+
+**Depends.** A housing agency or owner may deny admission for violent criminal activity by any household member within a reasonable time before the application. The same is true of other crimes that threaten the health, safety or peaceful enjoyment of residents. A voucher may be ended for the same conduct.
+
+- **Applies if:** a household member lives in or applies for federally assisted housing and the agency or owner treats the conduct as violent or threatening.
+- **Relief:** The agency must provide the criminal record and a chance to dispute its accuracy and relevance.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 397 of the 2,761 lines in the listing, under 56 sections.
+- **Authority:** [42 U.S.C. § 13661](https://www.law.cornell.edu/uscode/text/42/13661); [24 CFR § 982.553](https://www.ecfr.gov/current/title-24/section-982.553) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/982.553)); [24 CFR § 5.100](https://www.ecfr.gov/current/title-24/section-5.100) ([unofficial copy](https://www.law.cornell.edu/cfr/text/24/5.100)).
+- **Drafting confidence (not a legal opinion):** high. Violent criminal activity is defined by elements in 24 CFR § 5.100. It includes force likely to cause serious bodily injury or property damage. The second group, other crimes that threaten residents or staff, comes from 42 U.S.C. § 13661(c) and 24 CFR § 982.553(a)(2)(ii). The lines are a practical selection, not a statutory list. Another offense may qualify on its facts.
+- **Rule id:** `civ-housing-violent`
+

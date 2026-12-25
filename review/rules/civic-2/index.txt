@@ -1,0 +1,364 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Family, housing and civic life, part 2 of 4
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic/) · Part 2 (this page) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-3/) · [Part 4](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-4/)
+
+## Public benefits
+
+### Cash aid carries treatment conditions after a drug felony {#civ-benefits-drug}
+
+**Depends.** Pennsylvania opted out of the federal lifetime ban on TANF and SNAP for drug felons. A drug felony is not a bar by itself. A person who gets TANF must take part in a drug and alcohol assessment, if one is required, and in needed treatment. A separate law adds compliance with the criminal court, court-ordered treatment and periodic drug screens for TANF and SNAP, but the Department decides when to put it into effect.
+
+- **Applies if:** the person receives or applies for TANF, SNAP or the State supplement.
+- **How long:** If drug screens are in use, five years or the length of probation, whichever is longer.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition of drug offense names conspiracy but not attempt or solicitation.
+- **Reach:** 370 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 2506, 5123 (2 lines); 35 P.S. § 780-113 (367 lines).
+- **Authority:** [21 U.S.C. § 862a](https://www.law.cornell.edu/uscode/text/21/862a); [62 P.S. § 405.1(i)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM); [62 P.S. § 432.24](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM); [Pa. TANF State Plan (eff. Oct. 1, 2024)](https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf) (agency).
+- **Drafting confidence (not a legal opinion):** medium. Section 432.24(e) leaves it to the Department to decide when the screens are cost effective. Its cash assistance handbook (sections 104.48 and 107.4, both updated in 2025) and its TANF State Plan describe assessment and treatment and do not mention screens. Section 432.24 also names general assistance, a cash program that ended Aug. 1, 2019 (62 P.S. § 403.2, upheld in Weeks v. DHS, No. 22 EAP 2021, Pa. Sept. 28, 2023). Drug offense is defined as possession, use or distribution, so methamphetamine manufacturing lines are left out.
+- **Rule id:** `civ-benefits-drug`
+
+### Cash assistance may stop after a large drug delivery conviction {#civ-benefits-trafficking}
+
+**Depends.** A person convicted of this offense while receiving cash assistance is ineligible for TANF and the State supplement unless the person complies with the criminal court, any court-ordered treatment and periodic drug tests. A second such conviction brings a ten-year suspension. SNAP and benefits for minor children are not affected. The Department decides when to put this law into effect.
+
+- **Applies if:** the person was receiving cash assistance and the drug weight met the statutory amount.
+- **How long:** Drug tests for ten years or the length of probation, whichever is longer.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 85 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (85 lines).
+- **Authority:** [62 P.S. § 432.25](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM); [18 Pa.C.S. § 7508(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.075.008.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Weights: marijuana 50 pounds or 51 plants; other Schedule I or II narcotics, cocaine, methamphetamine or PCP 100 grams; heroin 50 grams; MDMA 1,000 units or 300 grams. The MDMA 100-1,000 gram line straddles the threshold and is not matched. The § 7508 mandatory terms are not enforceable, but this statute borrows only the weights. Section 432.25(d) leaves the start date to the Department. Its handbook list of people who may not receive cash assistance (section 104.48, updated Aug. 28, 2025) does not include this bar. The statute also names general assistance, a cash program that ended Aug. 1, 2019 (62 P.S. § 403.2). Section 432.25 also names section 13(a)(37) of the Controlled Substance Act (steroids), but § 7508(a) sets no weight for steroids, so those lines are not matched.
+- **Rule id:** `civ-benefits-trafficking`
+
+### Permanent SNAP ban for trafficking $500 or more in benefits {#civ-benefits-snap}
+
+**Depends.** A person convicted in federal, state or local court of trafficking SNAP benefits worth $500 or more in total is permanently ineligible for SNAP. For a smaller amount, an intentional program violation brings 12 months for a first, 24 months for a second and a permanent bar for a third. Only that person is disqualified, not the household.
+
+- **Applies if:** the benefits were traded for cash or something other than food and were worth $500 or more in total.
+- **How long:** Permanent at $500 or more; otherwise 12 months, 24 months, then permanent.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The rule does not mention attempt, solicitation or conspiracy.
+- **Reach:** 5 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 7313 (2 lines), 7314 (3 lines).
+- **Authority:** [7 CFR § 273.16(b)](https://www.law.cornell.edu/cfr/text/7/273.16); [7 U.S.C. § 2015(b)](https://www.law.cornell.edu/uscode/text/7/2015).
+- **Drafting confidence (not a legal opinion):** high. The statute ties the $500 rule to a conviction under 7 U.S.C. § 2024(b) or (c). The regulation reaches a state conviction. Trading benefits for drugs or firearms has its own penalties.
+- **Rule id:** `civ-benefits-snap`
+
+### No assistance while out of compliance with registration {#civ-benefits-registrant}
+
+**Depends.** A person who must register as a sexual offender and is not in compliance is ineligible for assistance until compliance is proven. Minor children in the household keep their eligibility. The statute is subject to federal approval.
+
+- **Applies if:** the person must register and is not in compliance with the registration requirements.
+- **How long:** Until compliance is proven.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 208 of the 2,761 lines in the listing, under 28 sections: 18 Pa.C.S. §§ 901, 902, 903, 2901 (8 lines), 2902 (2 lines), 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [62 P.S. § 432.26](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Whether federal approval was given was not confirmed. The handbook list of people who may not receive cash assistance (section 104.48, updated Aug. 28, 2025) does not include this bar.
+- **Rule id:** `civ-benefits-registrant`
+
+### Court may deny federal grants and licenses (drug distribution) {#civ-benefits-federal-distribution}
+
+**Depends.** After a conviction for distributing a controlled substance, the court may deny federal benefits. These include grants, contracts, loans, and professional or commercial licenses. The limit is five years for a first conviction and ten for a second. A third brings permanent ineligibility. Welfare, Social Security, health, public housing and veterans benefits are not included. Possession alone carries shorter limits.
+
+- **Applies if:** the offense involved distribution of a controlled substance and, for a first or second conviction, the court orders the denial.
+- **How long:** Up to 5 years, then up to 10, then permanent.
+- **Relief:** The period is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 325 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 2506, 5123; 35 P.S. § 780-113 (323 lines).
+- **Authority:** [21 U.S.C. § 862(a), (c), (d)](https://www.law.cornell.edu/uscode/text/21/862).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-benefits-federal-distribution`
+
+### Court may deny federal grants and licenses (drug possession) {#civ-benefits-federal-possession}
+
+**Depends.** After a conviction for possessing a controlled substance, the court may deny federal benefits. These include grants, contracts, loans, and professional or commercial licenses. The limit is one year for a first conviction and five years for a later one. Welfare, Social Security, health, public housing and veterans benefits are not included.
+
+- **Applies if:** the offense involved possession of a controlled substance and the court orders the denial.
+- **How long:** Up to 1 year, then up to 5.
+- **Relief:** The period is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable. It is waived for a person who declares an addiction, supported by evidence, and enters long-term treatment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 68 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. § 5123; 35 P.S. § 780-113 (67 lines).
+- **Authority:** [21 U.S.C. § 862(b)-(d)](https://www.law.cornell.edu/uscode/text/21/862).
+- **Drafting confidence (not a legal opinion):** high. Federal student aid is not affected by a drug conviction. The former suspension in 20 U.S.C. § 1091(r) was removed by Pub. L. 116-260.
+- **Rule id:** `civ-benefits-federal-possession`
+
+### No cash assistance until the sentence is satisfied {#civ-benefits-sentence}
+
+**Depends.** A person sentenced for a felony or misdemeanor may not get cash assistance until the penalty is satisfied. That means any jail term is finished and all fines, costs and restitution are paid. A person on parole, or in compliance with probation, may get it after full payment or while keeping to an approved payment plan. The Department applies this bar to cash assistance, not to SNAP or Medical Assistance.
+
+- **Applies if:** the person seeks or receives cash assistance such as TANF and the jail term, fines, costs or restitution are not yet satisfied.
+- **How long:** Until the penalty is satisfied.
+- **Relief:** The Department accepts an approved payment plan that is being followed, even with money still owed. The court or agency that set the plan decides whether the person is in compliance.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [62 P.S. § 432(9)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM); [Pa. TANF State Plan (eff. Oct. 1, 2024)](https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf) (agency).
+- **Drafting confidence (not a legal opinion):** high. The handbook, section 104.48 (updated Aug. 28, 2025), treats a payment plan that is being followed as satisfying the penalty, bars a person who is violating probation or parole, and says ARD is not a conviction or sentence. The Criminal History Desk Guide (reissued June 2025) lists this bar under cash assistance only, although 62 P.S. § 402 defines assistance to include payment for medical coverage. The rule does not reach summary offenses, and the listing has none.
+- **Rule id:** `civ-benefits-sentence`
+
+## Travel and passport
+
+### No passport during a drug sentence with a border crossing {#civ-passport-drug}
+
+**Depends.** A passport may not be issued to a person convicted of a drug offense punishable by more than one year if the person used a passport or crossed an international border in committing it. An existing passport must be revoked. The bar lasts while the person is imprisoned, or on parole or other supervised release after imprisonment.
+
+- **Applies if:** a passport was used or an international border was crossed in committing the offense.
+- **How long:** During imprisonment and supervised release that follows it.
+- **Relief:** The Secretary of State may make an exception for an emergency or for humanitarian reasons.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 395 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 2506, 5123 (2 lines), 6319 (2 lines), 7508.2 (2 lines); 35 P.S. §§ 780-113 (382 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [22 U.S.C. § 2714](https://www.law.cornell.edu/uscode/text/22/2714); [22 CFR § 51.61](https://www.ecfr.gov/current/title-22/section-51.61) ([unofficial copy](https://www.law.cornell.edu/cfr/text/22/51.61)).
+- **Drafting confidence (not a legal opinion):** high. The Secretary of State may also apply the bar to a drug misdemeanor, but not to a first conviction for possession only. 22 U.S.C. § 2714(b)(2).
+- **Rule id:** `civ-passport-drug`
+
+### Passport marked for a sex offense against a minor {#civ-passport-registrant}
+
+**Depends.** A person who must currently register for a sex offense against a minor may receive a passport only with a printed identifier. A passport without it may be revoked. The federal Angel Watch Center may also notify the destination country of planned travel.
+
+- **Applies if:** the victim was a minor and the person is currently required to register.
+- **How long:** As long as registration is required.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 208 of the 2,761 lines in the listing, under 28 sections: 18 Pa.C.S. §§ 901, 902, 903, 2901 (8 lines), 2902 (2 lines), 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [22 U.S.C. § 212b](https://www.law.cornell.edu/uscode/text/22/212b); [34 U.S.C. § 21503](https://www.law.cornell.edu/uscode/text/34/21503).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-passport-registrant`
+
+## Military service
+
+### Barred from military service with no waiver {#civ-military-sexual}
+
+**Applies.** Department of Defense rules bar enlistment, appointment and induction after a felony sexual offense or any conviction that requires sex offender registration. No waiver is allowed. A federal statute separately bars anyone convicted of felony rape, sexual assault, forcible sodomy or incest, or an attempt.
+
+- **How long:** Permanent.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 187 of the 2,761 lines in the listing, under 23 sections: 18 Pa.C.S. §§ 2901 (8 lines), 2902 (2 lines), 2903, 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3124.2 (7 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 4302 (3 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [10 U.S.C. § 657](https://www.law.cornell.edu/uscode/text/10/657); [32 CFR § 66.6(b)(8)(iii)](https://www.ecfr.gov/current/title-32/section-66.6) ([unofficial copy](https://www.law.cornell.edu/cfr/text/32/66.6)); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high. The last group is felony sexual assault by name. 32 CFR § 66.6(b)(8)(iii) bars any felony sexual offense, whether or not it requires registration.
+- **Rule id:** `civ-military-sexual`
+
+### Barred from enlisting without a waiver {#civ-military-felony}
+
+**Applies.** A person convicted of a felony may not enlist in the armed forces. The service may grant an exception in a meritorious case. A waiver is not automatic and is decided case by case. A person on bond, probation, parole or in prison is also ineligible.
+
+- **Relief:** A waiver from the service branch in a meritorious case. No waiver is allowed for sexual offenses.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,517 of the 2,761 lines in the listing, under 171 sections.
+- **Authority:** [10 U.S.C. § 504(a)](https://www.law.cornell.edu/uscode/text/10/504); [32 CFR § 66.6(b)(8)](https://www.ecfr.gov/current/title-32/section-66.6) ([unofficial copy](https://www.law.cornell.edu/cfr/text/32/66.6)).
+- **Drafting confidence (not a legal opinion):** high. Felony sexual offenses are left out because no waiver is allowed for them. They have their own rule.
+- **Rule id:** `civ-military-felony`
+
+### May be barred from enlisting without a waiver {#civ-military-felony-depends}
+
+**Depends.** A person convicted of a felony may not enlist in the armed forces unless the service grants an exception in a meritorious case. The grade of this line follows another offense, so the result turns on the grade of the conviction.
+
+- **Applies if:** the conviction is graded as a felony.
+- **Relief:** A waiver from the service branch in a meritorious case. No waiver is allowed for sexual offenses.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [10 U.S.C. § 504(a)](https://www.law.cornell.edu/uscode/text/10/504); [32 CFR § 66.6(b)(8)](https://www.ecfr.gov/current/title-32/section-66.6) ([unofficial copy](https://www.law.cornell.edu/cfr/text/32/66.6)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-military-felony-depends`
+
+### May be barred from military service with no waiver {#civ-military-sexual-depends}
+
+**Depends.** Department of Defense rules bar enlistment, appointment and induction after a felony sexual offense or any conviction that requires sex offender registration. No waiver is allowed. This line does not settle whether the offense falls in either group.
+
+- **Applies if:** the military treats the offense as a felony sexual offense or the conviction requires sex offender registration.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 79 of the 2,761 lines in the listing, under 10 sections: 18 Pa.C.S. §§ 901, 902, 903, 2904 (3 lines), 3012 (18 lines), 3027 (8 lines), 3028 (2 lines), 3132 (3 lines), 3133 (20 lines), 5902 (22 lines).
+- **Authority:** [32 CFR § 66.6(b)(8)(iii)](https://www.ecfr.gov/current/title-32/section-66.6) ([unofficial copy](https://www.law.cornell.edu/cfr/text/32/66.6)); [10 U.S.C. § 657](https://www.law.cornell.edu/uscode/text/10/657).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `civ-military-sexual-depends`
+
+### No service weapon or enlistment waiver after domestic violence {#civ-military-dv}
+
+**Depends.** Federal law lets most people barred from firearms still use weapons issued by the government. That exemption does not cover a misdemeanor crime of domestic violence. A service member or officer with such a conviction may not possess a firearm or ammunition, even on duty. Defense Department rules also bar enlistment after such a conviction, with no waiver.
+
+- **Applies if:** the victim was a current or former spouse, co-parent, child or ward, live-in partner, or a current or recent former dating partner.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 9 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2701 (7 lines), 2718 (2 lines).
+- **Authority:** [18 U.S.C. § 925(a)(1)](https://www.law.cornell.edu/uscode/text/18/925); [18 U.S.C. § 921(a)(33)](https://www.law.cornell.edu/uscode/text/18/921); [32 CFR § 66.7 (offense table, code 414)](https://www.ecfr.gov/current/title-32/section-66.7) ([unofficial copy](https://www.law.cornell.edu/cfr/text/32/66.7)).
+- **Drafting confidence (not a legal opinion):** high. The underlying ban is 18 U.S.C. § 922(g)(9). See the firearms rules. This also affects police and other government employees who carry an issued weapon. Negligent injury with a weapon, 18 § 2701(a)(2), is left out because negligence is not a use of force.
+- **Rule id:** `civ-military-dv`
+
+### Possible military limits if the victim was family or a partner {#civ-military-dv-review}
+
+**Review.** If the victim was family, a live-in partner or a dating partner, this conviction may be a misdemeanor crime of domestic violence. If so, the person may not possess even a government-issued weapon and may not enlist, with no waiver. The offense must have force, or the threatened use of a deadly weapon, as an element. Whether this offense does is not settled.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 34 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 2504 (3 lines), 2701 (3 lines), 2706 (3 lines), 2709, 2709.1 (2 lines), 2713.1 (4 lines), 2902 (2 lines), 3126 (8 lines), 4952 (6 lines), 4953, 5503.
+- **Authority:** [18 U.S.C. § 925(a)(1)](https://www.law.cornell.edu/uscode/text/18/925); [18 U.S.C. § 921(a)(33)](https://www.law.cornell.edu/uscode/text/18/921); [32 CFR § 66.7 (offense table, code 414)](https://www.ecfr.gov/current/title-32/section-66.7) ([unofficial copy](https://www.law.cornell.edu/cfr/text/32/66.7)).
+- **Drafting confidence (not a legal opinion):** medium. Uses the same lines as the federal firearm review rule for 18 U.S.C. § 922(g)(9).
+- **Rule id:** `civ-military-dv-review`
+
+## Restitution and collection
+
+### Full restitution to the victim is mandatory {#civ-restitution}
+
+**Depends.** The court must order full restitution when the crime directly caused personal injury, took property, or substantially reduced its value. Ability to pay does not reduce the amount. Payments by an insurer or a government agency do not reduce it either. The court may change the order at any time. No one may be jailed for a true inability to pay.
+
+- **Applies if:** the crime directly caused personal injury, took property or substantially reduced its value.
+- **Relief:** The amount must rest on loss caused by the crime. A later civil award is reduced by restitution already paid.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,764 of the 2,761 lines in the listing, under 174 sections.
+- **Authority:** [18 Pa.C.S. § 1106](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.006.000..HTM); [42 Pa.C.S. § 9721(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM); [18 Pa.C.S. § 910(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.010.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Section 1106 covers crimes under Title 18. For Title 75 and Title 30 lines the authority is 42 § 9721(c). Section 910(c) requires restitution under § 1106 or 42 § 9721(c) for that offense. The other lines are those where injury or loss is typical. Restitution can follow any crime that meets the test.
+- **Rule id:** `civ-restitution`
+
+### Restitution for the cost of an evacuation {#civ-restitution-evacuation}
+
+**Depends.** The sentence must include restitution equal to the cost of the evacuation. That covers the fire, police and medical response, emergency services, and moving people out. This is in addition to the general restitution statute.
+
+- **Applies if:** the threat, the device or the weapon caused an evacuation.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statutes speak of a person convicted of violating the section. They do not mention an attempt, solicitation or conspiracy.
+- **Reach:** 22 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 2706 (6 lines), 2715 (6 lines), 2716 (6 lines), 5516 (4 lines).
+- **Authority:** [18 Pa.C.S. § 2706(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.006.000..HTM); [18 Pa.C.S. § 2715(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.015.000..HTM); [18 Pa.C.S. § 2716(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.016.000..HTM); [18 Pa.C.S. § 5516(b.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.016.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-evacuation`
+
+### Restitution for supplies, equipment and wages {#civ-restitution-threat-costs}
+
+**Depends.** For a terroristic threat made on or after December 21, 2026, the court may also order restitution for the cost of supplies, equipment and materials, including the pay of affected employees and first responders. The statute does not tie these costs to an evacuation.
+
+- **Applies if:** the threat was made on or after December 21, 2026, and it caused those costs.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statutes speak of a person convicted of violating the section. They do not mention an attempt, solicitation or conspiracy.
+- **Reach:** 6 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2706 (6 lines).
+- **Authority:** [18 Pa.C.S. § 2706(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.006.000..HTM); [Act 75 of 2026](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0075..HTM).
+- **Drafting confidence (not a legal opinion):** high. Act 75 of 2026, approved October 22, 2026, effective in 60 days, added the last sentence of § 2706(b). Sections 2715(c), 2716(d) and 5516(b.1) have no such sentence.
+- **Rule id:** `civ-restitution-threat-costs`
+
+### Added restitution for a trafficking victim {#civ-restitution-trafficking}
+
+**Depends.** A restitution order for a human trafficking offense may include the value of the victim’s time or services during the period of involuntary servitude. It may also include the return, repair or replacement of the victim’s property. These items add to the general restitution statute.
+
+- **Applies if:** a victim was held in involuntary servitude or lost property because of the trafficking.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 73 of the 2,761 lines in the listing, under 8 sections: 18 Pa.C.S. §§ 3011 (8 lines), 3012 (18 lines), 3013 (8 lines), 3014 (2 lines), 3015 (4 lines), 3016, 3027 (26 lines), 3028 (6 lines).
+- **Authority:** [18 Pa.C.S. § 3020](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.020.000..HTM); [18 Pa.C.S. § 1106](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.006.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-trafficking`
+
+### Added restitution for identity theft {#civ-restitution-identity}
+
+**Depends.** The court must also order restitution for the reasonable expenses the victim had to investigate the theft of their identity, to bring or defend related court actions, and to correct credit records. That includes attorney and accountant fees, credit bureau fees, court costs and filing fees. It adds to any other restitution.
+
+- **Applies if:** the victim had expenses from the theft of their identity.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 26 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 4106 (14 lines), 4120 (12 lines).
+- **Authority:** [18 Pa.C.S. § 1107.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.007.001..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-identity`
+
+### Restitution for a bad check, with interest and any service charge {#civ-restitution-check}
+
+**Applies.** The sentence must include an order to repay the payee, or another proper party, the face amount of the check and interest at the legal rate from the date of dishonor. It also covers a service charge if written notice of it was conspicuously displayed on the payee’s premises. That charge cannot exceed $50 unless the payee’s own bank fees were higher. Then it cannot exceed those fees.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 10 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4105 (10 lines).
+- **Authority:** [18 Pa.C.S. § 4105(e)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-check`
+
+### Restitution to the trademark owner {#civ-restitution-trademark}
+
+**Applies.** On conviction the court must order restitution to the trademark owner and to any other victim. For the trademark owner it covers all amounts, including the owner’s expenses in investigating and prosecuting the offense, and giving up any profits the person made.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 21 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4119 (21 lines).
+- **Authority:** [18 Pa.C.S. § 4119(f)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.019.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-trademark`
+
+### Restitution for computer repair, lost profits or lost data {#civ-restitution-computer}
+
+**Applies.** The sentence must include restitution to the victim for the cost of repairing or replacing the computer, network, software, website or device, for lost profits while it could not be used, or for the cost of replacing or restoring lost or damaged data.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 6 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 7611 (3 lines), 7612, 7616 (2 lines).
+- **Authority:** [18 Pa.C.S. § 7603](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.076.003.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-computer`
+
+### Restitution for the police animal and its handler {#civ-restitution-police-animal}
+
+**Depends.** The court must order restitution to the agency or person who owns the animal. It covers veterinary bills, the cost of replacing the animal if it is disabled or killed, and the handler’s salary for the time the agency loses the handler’s services.
+
+- **Applies if:** the animal needed care or had to be replaced, or the handler’s services were lost.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 6 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 5104.3 (2 lines), 5548 (4 lines).
+- **Authority:** [18 Pa.C.S. § 5548(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.048.000..HTM); [18 Pa.C.S. § 5104.3(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.051.004.003..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-police-animal`
+
+### Payment for the injured service dog, and a possible civil penalty {#civ-restitution-service-dog}
+
+**Applies.** The court must order reparations for the dog’s veterinary costs and, if necessary, the cost of obtaining and training a replacement. Separately, if the person knew the attacking dog had a propensity to attack and failed to restrain it, a court of common pleas may impose a civil penalty of up to $15,000, those same costs or the cost of retraining the dog, and the lost income of the person with the disability.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5535.
+- **Authority:** [18 Pa.C.S. § 5535(c), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.035.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-service-dog`
+
+### Restitution and reimbursement for cleaning up a drug laboratory {#civ-cleanup-lab}
+
+**Depends.** For a Drug Act conviction that involves manufacturing a controlled substance, the court must order restitution for cleaning up any clandestine laboratory the person used. Section 7508.2 is subject to the same statute. Separately, for a methamphetamine laboratory, its waste or its precursors, the court must order the person to reimburse police, EMS, fire companies and others for cleaning up the environmental hazards.
+
+- **Applies if:** the person used a clandestine laboratory, or a methamphetamine laboratory, its waste or its precursors left a hazard that had to be cleaned up.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Section 1110 speaks of a Drug Act offense “involving the manufacture of a controlled substance.” Neither it nor the Drug Act’s own sections name an attempt, solicitation or conspiracy.
+- **Reach:** 202 of the 2,761 lines in the listing, under 5 sections: 18 Pa.C.S. §§ 3313, 7508.2 (2 lines); 35 P.S. §§ 780-113 (193 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [18 Pa.C.S. § 1110](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.010.000..HTM); [18 Pa.C.S. § 7508.2(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.075.008.002..HTM); [35 P.S. §§ 780-113.4(c), 780-113.5](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-cleanup-lab`
+
+### Two to three times the restitution, paid to the benefit agency {#civ-snap-penalty}
+
+**Depends.** Besides the other penalties and any restitution, the court must order the defendant to pay the agency that issued the SNAP benefit at least two and not more than three times the restitution. If the defendant is commercially licensed by the state or a local government, the Office of State Inspector General may refer the case to the licensing body.
+
+- **Applies if:** the court orders restitution.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 7314 (3 lines).
+- **Authority:** [18 Pa.C.S. § 7314(b), (b.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.073.014.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-snap-penalty`
+
+### Restitution for damaged crops {#civ-restitution-crops}
+
+**Applies.** The person must be sentenced to pay the owner restitution equal to the financial damages, including the value and disposal of the damaged crop, cleanup of the property and the owner’s lost revenue.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3310.
+- **Authority:** [18 Pa.C.S. § 3310(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.033.010.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-crops`
+
+### Restitution of up to triple the property damage {#civ-restitution-ecoterrorism}
+
+**Depends.** The person must be sentenced to pay the owner of any damaged property up to triple the value of the damage. The court must count the property’s market value before the violation, and the production, research, testing, replacement and development costs directly related to it.
+
+- **Applies if:** property was damaged.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3311.
+- **Authority:** [18 Pa.C.S. § 3311(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.033.011.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-ecoterrorism`
+
+### Cost of replacing the survey marker, and attorney fees {#civ-restitution-survey}
+
+**Applies.** A person convicted is also liable for the cost of having a professional land surveyor reestablish the permanent survey monuments or markers, and for all reasonable attorney fees.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3312.
+- **Authority:** [18 Pa.C.S. § 3312(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.033.012.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-survey`
+
+### Restitution for the infected animals and the cleanup {#civ-restitution-biological}
+
+**Applies.** The person must be sentenced to pay the owner restitution equal to the financial damages. That includes the value and disposal of the animals, disease testing, cleanup and sanitizing, liability insurance for the cleanup workers, soil testing and lost revenue.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5549.
+- **Authority:** [18 Pa.C.S. § 5549(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.049.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-restitution-biological`
+

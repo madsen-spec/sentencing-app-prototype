@@ -1,0 +1,354 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Driving, part 1 of 2
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+**Law that changes in 2027:** use 75 Pa.C.S. §§ 1556 and 3805 as they stand until November 20, 2027. The General Assembly’s pages may already show the later law: § 1556 repealed, and an interlock term of one year or 18 months in § 3805(e.1). The text in force is printed in [Act 36 of 2026](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM), in § 5 for § 1556 and in § 8 for § 3805, with the old words in brackets. § 12 sets the dates.
+
+Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/driving-2/)
+
+## Driver’s license
+
+### 1-year suspension if a vehicle was essentially involved {#lic-aggravated-assault-vehicle}
+
+**Depends.** Section 1532 does not name aggravated assault by vehicle. The offense is a felony, and § 1532(a)(1) suspends for one year on any felony in the commission of which a court determines that a vehicle was essentially involved. Each conviction with that finding can bring its own year, even from one crash.
+
+- **Applies if:** a court determines that a vehicle was essentially involved in the felony.
+- **How long:** 1 year.
+- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(11).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 5 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3732.1 (5 lines).
+- **Authority:** [75 Pa.C.S. § 1532(a)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 3732.1(a)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=32&subsctn=1&iFrame=true); [75 Pa.C.S. § 1553(d)(11)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high. Vehicle use is an element, so the determination will usually be easy to make. The statute still calls for a court determination. No case was checked on who makes it or how it is recorded.
+- **Rule id:** `lic-aggravated-assault-vehicle`
+
+### 1-year suspension if a vehicle was essentially involved {#lic-felony-drug}
+
+**Depends.** A drug conviction alone no longer suspends a Pennsylvania license. The separate rule for vehicle felonies remains. PennDOT suspends for one year on any felony in the commission of which a court determines that a vehicle was essentially involved.
+
+- **Applies if:** the conviction is a felony and a court determines that a vehicle was essentially involved in it.
+- **How long:** 1 year.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 383 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 2506, 7508.2 (2 lines), 7512; 35 P.S. §§ 780-113 (373 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [75 Pa.C.S. § 1532(a)(1), (b)(6), (c)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high. § 1532(c), as amended by Act 95 of 2018, names only terroristic threats. § 1532(b)(6)(i) and (ii) (Act 107 of 2022) cleared remaining drug sanctions but kept those “under subsection (a).”
+- **Rule id:** `lic-felony-drug`
+
+### 1-year suspension if a vehicle was essentially involved {#lic-felony-vehicle}
+
+**Depends.** PennDOT suspends the operating privilege for one year on any felony in the commission of which a court determines that a vehicle was essentially involved. The rule covers felonies outside the Vehicle Code.
+
+- **Applies if:** the conviction is a felony and a court determines that a vehicle was essentially involved in it.
+- **How long:** 1 year.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,053 of the 2,761 lines in the listing, under 175 sections.
+- **Authority:** [75 Pa.C.S. § 1532(a)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high. This matches every felony line by design.
+- **Rule id:** `lic-felony-vehicle`
+
+### No conviction suspension for a true first general-impairment DUI {#lic-dui-first-general}
+
+**Depends.** There is no suspension for an ungraded misdemeanor under § 3802(a) when the § 3804(a) penalties apply and the driver has no prior offense. If any part of that test fails, the suspension is 12 months. For a DUI before Dec. 22, 2025, an earlier ARD may still count as a prior offense here, even if it did not at sentencing. A test refusal carries its own suspension under § 1547(b), whatever happens with this conviction.
+
+- **Applies if:** the driver has no prior offense under § 3806 and the case is not one penalized under § 3804(b) or (c), such as an accident with injury or damage or a covered test refusal.
+- **How long:** None, if the exemption applies.
+- **Relief:** If a 12-month suspension is imposed, an ignition interlock limited license may be available. § 1556(f)(2). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802.
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)(i), (iii)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 3806](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=6&subsctn=0&iFrame=true); [75 Pa.C.S. § 1547(b)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [Ferguson v. PennDOT, 340 A.3d 278 (Pa. 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2024mo%20-%20106444963319956468.pdf); [Act 58 of 2025 (P.L. 363), § 6 (amending 75 Pa.C.S. § 3806(a))](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2025&SessInd=0&ActNum=0058.&chpt=000.&subchpt=000.&sctn=006.&subsctn=000.); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. Status is “depends” because the exemption is conditional. The “(1st off)” label should mean no § 3806 prior, but ask about any DUI sentenced before this sentencing, including one committed after this offense date (§ 3806(b)(1)(ii)). Ferguson upheld a 12-month suspension because the former § 3806(a) counted ARD. Act 58 took ARD out of § 3806(a) effective Dec. 22, 2025 and has no applicability clause. No decision was found on a DUI committed before that date and reported to PennDOT after it.
+- **Rule id:** `lic-dui-first-general`
+
+### No conviction suspension for a true first DUI under 0.10% {#lic-dui-first-bac}
+
+**Depends.** There is no suspension for an ungraded misdemeanor under § 3802(a) when the § 3804(a) penalties apply and the driver has no prior offense. A crash does not change that here, because § 3804(b) and (c) do not name § 3802(a)(2). With a prior offense the suspension is 12 months. For a DUI before Dec. 22, 2025, an earlier ARD may still count as one. A test refusal carries its own suspension under § 1547(b).
+
+- **Applies if:** the driver has no prior offense under § 3806.
+- **How long:** None, if the exemption applies.
+- **Relief:** If a 12-month suspension is imposed, an ignition interlock limited license may be available. § 1556(f)(2). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802.
+- **Authority:** [75 Pa.C.S. § 3804(a)(1), (b), (c), (e)(2)(i), (iii)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 3806](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=6&subsctn=0&iFrame=true); [75 Pa.C.S. § 1547(b)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [Ferguson v. PennDOT, 340 A.3d 278 (Pa. 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2024mo%20-%20106444963319956468.pdf); [Act 58 of 2025 (P.L. 363), § 6 (amending 75 Pa.C.S. § 3806(a))](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2025&SessInd=0&ActNum=0058.&chpt=000.&subchpt=000.&sctn=006.&subsctn=000.); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. Section 3804(b) names § 3802(a)(1) with an accident, and (b), (e) and (f). Section 3804(c) names § 3802(a)(1) with a refusal, and (c) and (d). Neither names (a)(2), so § 3804(a) sets its penalty with or without a crash. See lic-dui-first-general on prior offenses and ARD.
+- **Rule id:** `lic-dui-first-bac`
+
+### 3-year license suspension {#lic-homicide-by-vehicle}
+
+**Applies.** PennDOT suspends the operating privilege for three years on any conviction for homicide by vehicle or homicide by vehicle while DUI. Credit does not begin until release from prison. Each conviction carries its own term, even from one crash and even if the crimes merge for sentencing.
+
+- **How long:** 3 years.
+- **Relief:** None during the term. Occupational and interlock limited licenses are both barred. §§ 1553(d)(18), 1556(d)(7).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 7 of the 2,761 lines in the listing, under 2 sections: 75 Pa.C.S. §§ 3732 (5 lines), 3735 (2 lines).
+- **Authority:** [75 Pa.C.S. § 1532(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 1541(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(18)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)](https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-homicide-by-vehicle`
+
+### 18-month license suspension {#lic-dui-18}
+
+**Applies.** PennDOT suspends the operating privilege for 18 months on a DUI graded as a first-degree misdemeanor or as a felony of the second or third degree. The grade controls, so a first offense with a minor in the vehicle also draws 18 months. Credit does not begin until release from prison.
+
+- **How long:** 18 months.
+- **Relief:** Until November 20, 2027, an ignition interlock limited license is available after nine months of the suspension are served. § 1556(f)(2)(iii). From then on, the driver can apply for an ignition interlock driver’s license on notice of the suspension, no sooner than 30 days after conviction. § 3805.1(a)(2), (b)(1). Neither is open to a driver also suspended for homicide by vehicle. §§ 1556(d)(7), 3805.1(g)(7).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 309 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (309 lines).
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)(ii)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 3803](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=3&subsctn=0&iFrame=true); [75 Pa.C.S. § 1541(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. A felony DUI could also fall within § 1532(a)(1) (any felony in which a court determines a vehicle was essentially involved, one year). No authority was found on whether PennDOT adds it.
+- **Rule id:** `lic-dui-18`
+
+### Added 1-year suspension, or 2-year revocation if already revoked {#lic-driving-suspended}
+
+**Applies.** A conviction for driving under a DUI-related suspension adds one more year of suspension. If the driver was under revocation on the violation date, it adds two more years of revocation. Each conviction adds its own term to the one already running. For § 1543(b)(1.1), credit does not begin until release from prison.
+
+- **How long:** 1 year suspension or 2 years revocation, added.
+- **Relief:** An occupational limited license is barred when the underlying suspension was for DUI. § 1553(b)(4), (d)(15).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 1543 (3 lines).
+- **Authority:** [75 Pa.C.S. § 1543(c)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=43&subsctn=0&iFrame=true); [75 Pa.C.S. § 1544](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true); [75 Pa.C.S. § 1541(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(b)(4), (d)(15)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-driving-suspended`
+
+### 12-month license suspension {#lic-dui-12-first}
+
+**Applies.** PennDOT suspends the operating privilege for 12 months on a DUI graded as an ungraded misdemeanor or a second-degree misdemeanor. The first-offense exemption covers only § 3802(a) cases penalized under § 3804(a). It does not cover this line. Credit does not begin until release from prison.
+
+- **How long:** 12 months.
+- **Relief:** Until November 20, 2027, an ignition interlock limited license is available at once to a driver with no prior offense and no DUI ARD in the prior 10 years. § 1556(f)(2). From then on, the driver can apply for an ignition interlock driver’s license on notice of the suspension, no sooner than 30 days after conviction. § 3805.1(a)(2), (b)(1). Neither is open to a driver also suspended for homicide by vehicle. §§ 1556(d)(7), 3805.1(g)(7).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 17 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (17 lines).
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)(i), (iii)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 1541(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. Covers first-offense accident, refusal, (b), (c), (d), (e) and (f) lines. A refusal suspension under § 1547(b) is separate.
+- **Rule id:** `lic-dui-12-first`
+
+### 12-month license suspension {#lic-dui-12-repeat}
+
+**Applies.** PennDOT suspends the operating privilege for 12 months on a DUI graded as an ungraded misdemeanor or a second-degree misdemeanor. The first-offense exemption does not apply because the driver has a prior offense. Credit does not begin until release from prison.
+
+- **How long:** 12 months.
+- **Relief:** Until November 20, 2027, an ignition interlock limited license is available after six months of the suspension are served. § 1556(f)(2)(ii). From then on, the driver can apply for an ignition interlock driver’s license on notice of the suspension, no sooner than 30 days after conviction. § 3805.1(a)(2), (b)(1). Neither is open to a driver also suspended for homicide by vehicle. §§ 1556(d)(7), 3805.1(g)(7).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 13 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (13 lines).
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)(i)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 1541(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. Second-offense (a), (b), accident, (e) and (f) lines, and the third-offense (a) M-2 lines. § 1556(f)(2) joins its four items with “or”; read literally, (i.1) alone could allow immediate eligibility for a driver with a prior conviction and no ARD. The six-month reading is used here as the safer one.
+- **Rule id:** `lic-dui-12-repeat`
+
+### 12-month license suspension {#lic-dui-following-diversion-12}
+
+**Applies.** PennDOT suspends the operating privilege for 12 months on a DUI following diversion graded as an ungraded misdemeanor. The first-offense exemption cannot apply because this line is not penalized under § 3804(a). Credit does not begin until release from prison.
+
+- **How long:** 12 months.
+- **Relief:** An ignition interlock limited license may be available. Whether a recent ARD delays it to six months is not settled. § 1556(f)(2)(i), (i.1), (ii). From November 20, 2027, the driver can apply for an ignition interlock driver’s license on notice of the suspension, no sooner than 30 days after conviction. § 3805.1(a)(2), (b)(1). Neither is open to a driver also suspended for homicide by vehicle. §§ 1556(d)(7), 3805.1(g)(7).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (3 lines).
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)(i), (iii)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 3803(c)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=3&subsctn=0&iFrame=true); [75 Pa.C.S. § 1541(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. The ungraded refusal line reflects § 3803(c) before Act 36 of 2026 (offenses before July 20, 2026). From that date a covered refusal is an M-1 and the term is 18 months.
+- **Rule id:** `lic-dui-following-diversion-12`
+
+### 12-month license suspension, unless the first-offense exemption fits {#lic-dui-following-diversion-general}
+
+**Depends.** An ungraded DUI misdemeanor carries a 12-month suspension. The exemption covers an ungraded misdemeanor “under section 3802(a)” with no prior offense. This conviction is under § 3802(h)(1), and completed ARD is no longer a prior offense. The statute does not say whether the exemption reaches it, and no decision on point was found.
+
+- **Applies if:** the exemption for § 3802(a) offenses does not reach a conviction under § 3802(h)(1), or the driver has a § 3806 prior offense.
+- **How long:** 12 months, if imposed.
+- **Relief:** An ignition interlock limited license may be available. The timing after a recent ARD is not settled. § 1556(f)(2). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 2 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (2 lines).
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)(i), (iii)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 3802(h)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=2&subsctn=0&iFrame=true); [75 Pa.C.S. § 3806(a)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=6&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** medium. The plain wording points to 12 months. No PennDOT statement was found.
+- **Rule id:** `lic-dui-following-diversion-general`
+
+### Separate suspension for refusing the chemical test {#lic-dui-refusal}
+
+**Depends.** A refusal after a DUI arrest brings a civil suspension on the officer’s notice to PennDOT, not on the conviction. It is 12 months, or 18 months if the driver had an earlier refusal suspension or was sentenced for DUI before this refusal. It is separate from any conviction or ARD suspension, and it applies even if police had no warrant for a blood test. A restoration fee of $500 to $2,000 applies.
+
+- **Applies if:** the driver was arrested for DUI, was asked to take a chemical test and refused, and the officer reported the refusal to PennDOT.
+- **How long:** 12 or 18 months.
+- **Relief:** Limited license after 6 months of a 12-month term or 9 of an 18-month term. § 1556(f)(1). From November 20, 2027, an ignition interlock driver’s license, no sooner than 30 days after the report of refusal. § 3805.1(b)(1). An appeal to court is due within 30 days after the mailing date. Filing and serving it pauses the suspension until the court rules. § 1550(a), (b)(1)(i); 42 Pa.C.S. §§ 5571(b), 5572.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 21 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (21 lines).
+- **Authority:** [75 Pa.C.S. § 1547(b), (b.2)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true); [75 Pa.C.S. § 1544(b)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true); [75 Pa.C.S. § 1550](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=50&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [42 Pa.C.S. § 5571(b)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=55&sctn=71&subsctn=0&iFrame=true); [42 Pa.C.S. § 5572](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=55&sctn=72&subsctn=0&iFrame=true); [Bechtel v. PennDOT, 352 A.3d 1159 (Pa. Cmwlth. 2026) (en banc), appeal denied, No. 114 MAL 2026 (Pa. July 15, 2026)](https://www.pacourts.us/assets/opinions/Commonwealth/out/1194CD24_2-2-26.pdf); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. § 1544(b) extends an existing suspension for a further one. Graham (Pa. Cmwlth. Oct. 15, 2026) (unreported) shows a refusal suspension and an ARD suspension imposed on the same arrest.
+- **Rule id:** `lic-dui-refusal`
+
+### ARD instead of a conviction: 0, 30, 60 or 90-day suspension {#lic-dui-ard}
+
+**Depends.** ARD replaces the conviction suspension with a court-ordered one. None if the BAC was under 0.10%. 30 days from 0.10% to under 0.16%. 60 days if the BAC was 0.16% or higher or is not known, if an accident caused injury or damage, or on a § 3802(d) charge. 90 days if the driver was under 21. More than one line can fit, and the statute does not rank them. A test refusal adds its own suspension.
+
+- **Applies if:** the case ends in ARD, not a conviction. ARD is barred by a death or serious injury to another, a passenger under 14, or most DUI convictions or ARDs in the prior 10 years.
+- **How long:** 0 to 90 days.
+- **Relief:** The driver may apply for an ignition interlock limited license for the length of the suspension. § 1556(f)(3). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 38 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (38 lines).
+- **Authority:** [75 Pa.C.S. § 3807(a)(2), (d)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=7&subsctn=0&iFrame=true); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [75 Pa.C.S. § 1547(b)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true); [Graham v. PennDOT, No. 806 C.D. 2025 (Pa. Cmwlth. Oct. 15, 2026) (unreported)](https://www.pacourts.us/assets/opinions/Commonwealth/out/806CD25_10-15-26.pdf) (persuasive); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. Graham applied the 60-day term where the BAC was not known, whatever the reason, and held that neither the court nor PennDOT can change the length.
+- **Rule id:** `lic-dui-ard`
+
+### The companion DUI conviction carries its own suspension {#lic-dui-companion}
+
+**Depends.** A DUI conviction entered with this offense has its own suspension: 12 months for an ungraded or second-degree misdemeanor, 18 months for a first-degree misdemeanor or felony, or none for an exempt first general-impairment offense. A further suspension extends one already running.
+
+- **Applies if:** a § 3802 conviction is entered in the same case and is not exempt under § 3804(e)(2)(iii).
+- **How long:** 0, 12 or 18 months, added.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 12 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 2504, 2505 (2 lines); 75 Pa.C.S. §§ 3732 (3 lines), 3732.1 (3 lines), 3733, 3735.1 (2 lines).
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 1544(b)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true); [75 Pa.C.S. § 3735.1(a)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=35&subsctn=1&iFrame=true); [Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)](https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html); [Doheny v. Commonwealth, No. 17-2168 (3d Cir. July 23, 2019) (not precedential)](https://www2.ca3.uscourts.gov/opinarch/172168np.pdf) (persuasive).
+- **Drafting confidence (not a legal opinion):** high. Bell held that suspensions listed in § 1532(a) and (a.1) do not merge, even if the crimes merge for sentencing. Zimmerman v. PennDOT, 759 A.2d 953 (Pa. Cmwlth. 2000) (en banc), had merged a DUI suspension into the one for § 3735.1. Bell rejected its reasoning and overruled inconsistent Commonwealth Court decisions without naming any. The Commonwealth Court has since cited Zimmerman as overruled by Bell, in a case decided on other grounds: Doheny v. PennDOT, 171 A.3d 930, 933 (Pa. Cmwlth. 2017). The Third Circuit’s decision in Doheny found consecutive terms lawful for a DUI and § 3735.1. Two justices in Bell, who concurred only in the result, called its discussion of § 1532 and of merger for license suspensions dictum.
+- **Rule id:** `lic-dui-companion`
+
+### The DUI conviction may add its own suspension {#lic-dui-companion-homicide}
+
+**Review.** This offense requires a conviction for the DUI itself. A DUI carries its own suspension: 12 months for an ungraded or second-degree misdemeanor, 18 months for a first-degree misdemeanor or felony, or none for an exempt first general-impairment offense. Whether that term is added to the 3 years for this offense is not settled. In Bell, the trial court merged the two, and PennDOT did not contest that on appeal.
+
+- **How long:** 0, 12 or 18 months, if it is added.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 2 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3735 (2 lines).
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 1544(b)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true); [75 Pa.C.S. § 3735(a)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=37&sctn=35&subsctn=0&iFrame=true); [Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)](https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html).
+- **Drafting confidence (not a legal opinion):** high. Bell held that suspensions listed in § 1532(a) and (a.1) do not merge, even if the crimes merge for sentencing. It left the DUI and § 3735 question open because PennDOT did not contest that merger (n.7). A first § 3802(a)(1) offense with a crash is penalized under § 3804(b), so it is not exempt. § 3804(b) does not name § 3802(a)(2), so a first offense there may still be.
+- **Rule id:** `lic-dui-companion-homicide`
+
+### The DUI may add its own suspension to the 3 years {#lic-dui-beside-homicide}
+
+**Review.** A DUI carries its own suspension: 12 months for an ungraded or second-degree misdemeanor, 18 months for a first-degree misdemeanor or felony. Whether PennDOT can add it to the 3 years for homicide by vehicle while DUI is not settled. In Bell, the trial court merged the two, and PennDOT did not contest that on appeal.
+
+- **How long:** 12 or 18 months, if it is added.
+- **Relief:** None. A driver suspended for homicide by vehicle while DUI cannot get an ignition interlock limited license. § 1556(d)(7). The license that replaces it on November 20, 2027 has the same bar. § 3805.1(g)(7).
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [75 Pa.C.S. § 3804(e)(2)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=4&subsctn=0&iFrame=true); [75 Pa.C.S. § 1544(b)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true); [Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)](https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html); [75 Pa.C.S. § 1556, as in force until Nov. 20, 2027 (Act 36 of 2026, § 5)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=005.&subsctn=000.); [75 Pa.C.S. § 3805.1, effective Nov. 20, 2027 (Act 36 of 2026, §§ 9, 12)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read with lic-dui-companion-homicide, which says the same of a § 3735 count that stands alone. Bell held that suspensions listed in § 1532(a) and (a.1) do not merge, even if the crimes merge for sentencing. It left the DUI and § 3735 question open because PennDOT did not contest that merger (n.7).
+- **Rule id:** `lic-dui-beside-homicide`
+
+### 1-year license suspension {#lic-aa-dui-leaving-scene}
+
+**Applies.** PennDOT suspends the operating privilege for one year on any conviction for aggravated assault by vehicle while DUI, or for leaving the scene of an accident involving death or personal injury. The term is the same for every grade. Credit does not begin until release from prison. Each conviction carries its own term, even from one crash and even if the crimes merge for sentencing, and it extends one already running.
+
+- **How long:** 1 year.
+- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(11).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 5 of the 2,761 lines in the listing, under 2 sections: 75 Pa.C.S. §§ 3735.1 (2 lines), 3742 (3 lines).
+- **Authority:** [75 Pa.C.S. § 1532(a)(3)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 1541(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(11)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)](https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html); [Tyler v. PennDOT, 25 A.3d 1312 (Pa. Cmwlth. 2011)](https://static.case.law/a3d/25/html/1312-01.html); [75 Pa.C.S. § 1544(b)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high. Tyler upheld five consecutive one-year terms on five § 3735.1 convictions from one crash with five injured people.
+- **Rule id:** `lic-aa-dui-leaving-scene`
+
+### 1-year license suspension {#lic-accident-unlicensed}
+
+**Applies.** PennDOT suspends the operating privilege for one year on any conviction for an accident involving death or personal injury while not properly licensed. The negligence offenses in § 3742.1(a)(2) are included. If the driver was already suspended, the new term is added to the existing one. Each conviction carries its own term.
+
+- **How long:** 1 year.
+- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(11).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 5 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3742.1 (5 lines).
+- **Authority:** [75 Pa.C.S. § 1532(a)(3)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 1544(b)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=44&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(11)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)](https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-accident-unlicensed`
+
+### 1-year license suspension {#lic-title-fraud}
+
+**Applies.** PennDOT suspends the operating privilege for one year on a conviction for dealing in titles or plates for stolen vehicles, a false application for title or registration, or altered, forged or counterfeit documents and plates. No driving is required. Each conviction carries its own term.
+
+- **How long:** 1 year.
+- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(17).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 3 sections: 75 Pa.C.S. §§ 7111, 7121, 7122.
+- **Authority:** [75 Pa.C.S. § 1532(a)(3)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(17)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [Bell v. PennDOT, 96 A.3d 1005 (Pa. 2014)](https://caselaw.findlaw.com/court/pa-supreme-court/1673370.html).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-title-fraud`
+
+### 12-month license suspension for fleeing {#lic-fleeing}
+
+**Applies.** PennDOT suspends the operating privilege for 12 months on a conviction for fleeing or attempting to elude a police officer. The term is the same for the misdemeanor and the felony. Each conviction carries its own term, added to any other suspension from the same episode.
+
+- **How long:** 12 months.
+- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(11).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 2 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3733 (2 lines).
+- **Authority:** [75 Pa.C.S. § 1532(b)(3)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(11)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [Strawn v. PennDOT, 17 A.3d 320 (Pa. 2011)](https://static.case.law/a3d/17/html/0320-01.html).
+- **Drafting confidence (not a legal opinion):** high. Strawn holds that “each violation of any offense identified in Section 1532(b) will trigger a separate license suspension,” even from one episode. It did not reach merger: the driver did not dispute that none of the offenses was a lesser included one (n.10).
+- **Rule id:** `lic-fleeing`
+
+### 6-month license suspension {#lic-racing}
+
+**Applies.** PennDOT suspends the operating privilege for six months on a conviction for any offense under § 3367. That includes racing, drifting, and organizing or financing either one. Each conviction carries its own term, added to any other suspension from the same episode.
+
+- **How long:** 6 months.
+- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(11).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3367 (3 lines).
+- **Authority:** [75 Pa.C.S. § 1532(b)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 3367](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=33&sctn=67&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(11)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [Strawn v. PennDOT, 17 A.3d 320 (Pa. 2011)](https://static.case.law/a3d/17/html/0320-01.html).
+- **Drafting confidence (not a legal opinion):** high. The drifting and organizer offenses came in with Act 103 of 2024, effective 11 months after Oct. 16, 2024. The felony grade may also fall within § 1532(a)(1); see lic-felony-vehicle. Strawn holds that “each violation of any offense identified in Section 1532(b) will trigger a separate license suspension,” even from one episode. It did not reach merger: the driver did not dispute that none of the offenses was a lesser included one (n.10).
+- **Rule id:** `lic-racing`
+
+### 6-month license suspension {#lic-damage-attended}
+
+**Applies.** PennDOT suspends the operating privilege for six months on a conviction for leaving the scene of an accident involving damage to an attended vehicle or property. Each conviction carries its own term, added to any other suspension from the same episode.
+
+- **How long:** 6 months.
+- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(11).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3743.
+- **Authority:** [75 Pa.C.S. § 1532(b)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(11)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [Strawn v. PennDOT, 17 A.3d 320 (Pa. 2011)](https://static.case.law/a3d/17/html/0320-01.html).
+- **Drafting confidence (not a legal opinion):** high. Strawn holds that “each violation of any offense identified in Section 1532(b) will trigger a separate license suspension,” even from one episode. It did not reach merger: the driver did not dispute that none of the offenses was a lesser included one (n.10).
+- **Rule id:** `lic-damage-attended`
+
+### 1-year suspension for a second interlock violation {#lic-interlock-violation}
+
+**Depends.** A second conviction under § 3808 for a violation in the same interlock restricted license period brings a one-year suspension and recall of the restricted license. For § 3808(a)(2), credit does not begin until release from prison.
+
+- **Applies if:** the person held an ignition interlock restricted license, and this is a second § 3808 conviction for a violation during the same restricted license period.
+- **How long:** 1 year.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3808 (3 lines).
+- **Authority:** [75 Pa.C.S. § 3808(c)(2)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=38&sctn=8&subsctn=0&iFrame=true); [Act 36 of 2026, § 10 (current and future text of 75 Pa.C.S. § 3808)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=010.&subsctn=000.); [75 Pa.C.S. § 1541(a.1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=41&subsctn=0&iFrame=true); [Act 36 of 2026, § 12 (effective dates)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?28&iFrame=true&txtType=HTM&SessYr=2026&SessInd=0&ActNum=0036.&chpt=000.&subchpt=000.&sctn=012.&subsctn=000.).
+- **Drafting confidence (not a legal opinion):** high. The official consolidated page already shows Act 36 wording (“driver’s license period”). Until Nov. 20, 2027 the text says “restricted license period.” The rule is the same.
+- **Rule id:** `lic-interlock-violation`
+
+### Separate 6-month suspension for refusing the chemical test {#lic-other-refusal}
+
+**Depends.** A refusal after an arrest under § 1543(b)(1.1) or § 3808(a)(2) brings a six-month civil suspension on the officer’s notice to PennDOT. It applies only if no DUI refusal suspension is imposed under § 1547(b). A restoration fee of $500 to $2,000 applies.
+
+- **Applies if:** the driver refused a requested chemical test after this arrest and no § 1547(b) refusal suspension was imposed.
+- **How long:** 6 months.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 2 sections: 75 Pa.C.S. §§ 1543 (2 lines), 3808.
+- **Authority:** [75 Pa.C.S. § 1547(b.1), (b.2)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=47&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-other-refusal`
+
+### Added revocation through a companion § 1543 conviction {#lic-habitual-driving}
+
+**Depends.** Section 6503.1 sets no license term of its own, and § 1542(b) does not list it. A § 1543 conviction for the same driving adds two years of revocation if the driver was revoked, or one year of suspension if suspended.
+
+- **Applies if:** the driver is also convicted under § 1543 for the same driving.
+- **How long:** 2 years revocation or 1 year suspension, added.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 6503.1.
+- **Authority:** [75 Pa.C.S. § 6503.1](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=65&sctn=3&subsctn=1&iFrame=true); [75 Pa.C.S. § 1543(c)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=43&subsctn=0&iFrame=true); [75 Pa.C.S. § 1542(b), (e)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=42&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** medium. No authority was found on whether PennDOT treats a § 6503.1 conviction alone as calling for more revocation time.
+- **Rule id:** `lic-habitual-driving`
+
+### License suspension for a school-related threat, age 21 or younger {#lic-terroristic-threats}
+
+**Depends.** PennDOT suspends the license of a person 21 or younger convicted of terroristic threats committed on or against school property, during a school-sponsored activity, or on a conveyance to a school or school activity. The term is six months, then one year for a second offense, then two years for each later one.
+
+- **Applies if:** the person is 21 or younger and the threat was tied to school property, a school-sponsored activity or school transportation.
+- **How long:** 6 months, 1 year or 2 years.
+- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(10).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 6 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2706 (6 lines).
+- **Authority:** [75 Pa.C.S. § 1532(c)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(10)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [18 Pa.C.S. § 2706](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=18&div=0&chpt=27&sctn=6&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-terroristic-threats`
+
+### 30-day license suspension possible for stealing motor fuel {#lic-retail-theft-fuel}
+
+**Depends.** If the item was motor fuel and this is a third or later retail theft, the court may impose a fine of at least $500 or order the operating privilege suspended for 30 days. The statute counts earlier retail thefts of any kind, in any state, and ARD. A copy of the order goes to PennDOT. For motor fuel the court may add a fine of $100 to $250 on a first offense and $250 to $500 on a second.
+
+- **Applies if:** the item taken was motor fuel and this is a third or later retail theft of any kind.
+- **How long:** 30 days.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 15 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3929 (15 lines).
+- **Authority:** [18 Pa.C.S. § 3929(b)(1.1), (b.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.039.029.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Section 3929(b.1) counts ARD. Commonwealth v. Shifflett, 335 A.3d 1158 (Pa. 2025), held that a past ARD alone cannot raise a DUI sentence. It did not address § 3929.
+- **Rule id:** `lic-retail-theft-fuel`
+

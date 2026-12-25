@@ -1,0 +1,121 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Family, housing and civic life, part 4 of 4
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic/) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-2/) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-3/) · Part 4 (this page)
+
+## Civil liability
+
+### Costs, fines and restitution become a judgment {#civ-judgment}
+
+**Applies.** A convicted person is liable for court costs even without a court order. Costs, fines and restitution are a judgment in favor of the county probation department. A total over $1,000 must be recorded as a judgment against the person’s property. State prison accounts are reduced by at least 25 percent of deposits until the amount is paid.
+
+- **How long:** Until paid.
+- **Relief:** The statute preserves the court’s discretion over fines and costs under Pa.R.Crim.P. 706(C). Restitution is separate.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [42 Pa.C.S. § 9721(c.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM); [42 Pa.C.S. § 9728(a), (b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.028.000..HTM); [Pa.R.Crim.P. 706](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter7/s706.html).
+- **Drafting confidence (not a legal opinion):** high. Rule 706(C) has the court weigh the burden on the person, including the ability to pay restitution, when it sets the amount and method of payment of a fine or costs. Rule 706(A) allows no jail for nonpayment without a hearing that shows ability to pay.
+- **Rule id:** `civ-judgment`
+
+### Conviction can prove the facts in a civil lawsuit {#civ-estoppel}
+
+**Depends.** In a later civil case, a conviction after trial can conclusively prove the facts necessary to it. The person may not deny them. Civil liability, causation and damages must still be proven. A guilty plea may be admitted against the person, but whether it is conclusive is less settled.
+
+- **Applies if:** someone sues over the same conduct and the facts were necessarily decided in the criminal case.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 1,608 of the 2,761 lines in the listing, under 163 sections.
+- **Authority:** [Rogers v. Thomas, 291 A.3d 865 (Pa. Super. 2023) (en banc)](https://www.pacourts.us/assets/opinions/Superior/out/J-E03006-21o%20-%20105451538214310641.pdf); [Hurtt v. Stirone, 206 A.2d 624 (Pa. 1965)](https://static.case.law/pa/416/html/0493-01.html); [Folino v. Young, 568 A.2d 171 (Pa. 1990)](https://static.case.law/pa/523/html/0532-01.html); [Shaffer v. Smith, 673 A.2d 872 (Pa. 1996)](https://static.case.law/pa/543/html/0526-01.html); [Vetter v. Miller, 157 A.3d 943 (Pa. Super. 2017)](https://www.pacourts.us/assets/opinions/Superior/out/J-S91023-16o%20-%2010302290016349769.pdf); [Bazzano v. Spade, No. 99 WDA 2024 (Pa. Super. Dec. 23, 2024) (non-precedential)](https://www.pacourts.us/assets/opinions/Superior/out/J-A22025-24m%20-%20106209945292399291.pdf?cb=1) (persuasive).
+- **Drafting confidence (not a legal opinion):** medium. All of the opinions were read. Folino gives conclusive effect to facts necessary to a non-summary conviction. This rule covers offenses with a maximum over one year, and lines whose maximum the listing leaves open. Lesser offenses are in a review rule. Bazzano affirmed the exclusion of a misdemeanor plea where liability was admitted. These cases do not settle the effect of a no contest plea. No later history was found for Rogers.
+- **Rule id:** `civ-estoppel`
+
+### Conviction may be used as evidence in a civil lawsuit {#civ-estoppel-lesser}
+
+**Review.** In a later civil case, courts treat traffic violations and lesser misdemeanors differently from serious crimes. A conviction for one may not be conclusive. A 2026 non-precedential decision held a third-degree misdemeanor assault conviction after trial conclusive in a protection from abuse case. A misdemeanor DUI plea has been admitted as evidence, but a summary traffic plea was kept out.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 136 of the 2,761 lines in the listing, under 36 sections: 18 Pa.C.S. §§ 2701 (4 lines), 2709 (9 lines), 2713.1 (2 lines), 2802 (6 lines), 3015, 3028 (2 lines), 3301, 3304 (6 lines), 3305, 3309, 3503 (6 lines), 3504 (4 lines), 3921 (2 lines), 3922 (3 lines), 3923 (6 lines), 3924, 3925, 3926 (3 lines), 3927, 3931, 3932, 3934, 3935.1, 4105 (2 lines), 4106, 4107.1, 4113, 5532 (4 lines), 5535, 5539, 5544, 7507.1 (3 lines); 30 Pa.C.S. § 5502 (20 lines); 75 Pa.C.S. §§ 3723, 3743, 3802 (35 lines).
+- **Authority:** [Hurtt v. Stirone, 206 A.2d 624 (Pa. 1965)](https://static.case.law/pa/416/html/0493-01.html); [Vetter v. Miller, 157 A.3d 943 (Pa. Super. 2017)](https://www.pacourts.us/assets/opinions/Superior/out/J-S91023-16o%20-%2010302290016349769.pdf); [Dougherty v. Mays, No. 1171 EDA 2025 (Pa. Super. June 10, 2026) (non-precedential)](https://www.pacourts.us/assets/opinions/Superior/out/J-A03006-26m%20-%20106814075362054990.pdf?cb=1) (persuasive); [42 Pa.C.S. § 6142](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.061.042.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Covers lines with a maximum of one year or less. Hurtt sets apart traffic violations and lesser misdemeanors without drawing an exact line. Folino keeps out a summary conviction standing alone. Section 6142 keeps a plea in a summary Vehicle Code case out of a civil case about the same facts.
+- **Rule id:** `civ-estoppel-lesser`
+
+### Store may sue for a civil penalty {#civ-retail-theft}
+
+**Depends.** The store may bring a civil action for retail theft. If it wins, the court must order the merchandise returned in its original condition, or award its value. The court must also award actual damages, reasonable attorney fees and court costs, and a civil penalty equal to the value of the merchandise plus $150. No criminal case is required.
+
+- **Applies if:** the store gives 20 days written notice, is not paid the statutory amount, and sues.
+- **Relief:** No suit may proceed if the person has paid the retail value, up to $500, plus $150.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 25 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3929 (25 lines).
+- **Authority:** [42 Pa.C.S. § 8308](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.083.008.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-retail-theft`
+
+### Victim may sue for damages and an injunction {#civ-bias-damages}
+
+**Depends.** A person injured by ethnic intimidation or institutional vandalism may sue. The court may award actual damages or $500, whichever is greater. It may add punitive damages, attorney fees and an injunction. A prosecutor may also seek an injunction.
+
+- **Applies if:** a person was injured or lost property because of the conduct and sues.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 12 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2710, 3307 (11 lines).
+- **Authority:** [42 Pa.C.S. § 8309](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.083.009.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-bias-damages`
+
+### Victim may sue for up to triple damages {#civ-identity-theft}
+
+**Depends.** A victim of identity theft may recover actual damages or $500, whichever is greater. The court may award up to three times the actual damages, along with attorney fees and costs.
+
+- **Applies if:** the victim brings a civil action.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 12 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4120 (12 lines).
+- **Authority:** [42 Pa.C.S. § 8315](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.083.015.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-identity-theft`
+
+### Victim may sue for up to triple damages {#civ-intimate-image}
+
+**Depends.** A person whose intimate image was unlawfully shared may recover actual damages or $500, whichever is greater. The court may award up to three times the actual damages, along with attorney fees and costs.
+
+- **Applies if:** the person depicted, or a guardian, brings a civil action.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 6 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3131 (6 lines).
+- **Authority:** [42 Pa.C.S. § 8316.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.083.016.001..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-intimate-image`
+
+### Victim may sue, with possible triple damages {#civ-trafficking-suit}
+
+**Depends.** A victim of human trafficking may sue any person who took part. The court may award actual, compensatory and punitive damages and an injunction. A trafficking victim who wins recovers attorney fees, and triple damages if the acts were willful and malicious. A sex trade victim, including a child shown in abuse material, may also sue. The statute joins recruiting or profiting, abuse, and advertising with “and.”
+
+- **Applies if:** a victim of trafficking or of the sex trade brings a civil action.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 150 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 3011 (8 lines), 3012 (18 lines), 3013 (8 lines), 3014 (2 lines), 3015 (4 lines), 3016, 3027 (26 lines), 3028 (6 lines), 5902 (47 lines), 5903 (12 lines), 6312 (18 lines).
+- **Authority:** [18 Pa.C.S. § 3051](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.051.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Section 3051 defines the sex trade by Chapter 59 and § 6312. Act 41 of 2026 moved promoting and patronizing prostitution from § 5902 to 18 §§ 3027 and 3028, and section 3051 does not name them, so its reach to those lines is uncertain.
+- **Rule id:** `civ-trafficking-suit`
+
+### The state may also sue for a civil penalty {#civ-laundering-penalty}
+
+**Depends.** Apart from the criminal fine, the defendant is liable to the Commonwealth for a civil penalty: the value of the property involved in the transaction or $10,000, whichever is greater. The Attorney General sues to recover it. An attempted transaction is covered too.
+
+- **Applies if:** the Attorney General brings a civil case.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The civil penalty reaches a person who “attempts to conduct” a transaction. It does not name a solicitation or conspiracy.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5111 (3 lines).
+- **Authority:** [18 Pa.C.S. § 5111(c), (e)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.051.011.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-laundering-penalty`
+
+### A court can order loss of any interest in the business {#civ-corrupt-divest}
+
+**Depends.** In a separate civil case, a court can order a person to give up any interest in the enterprise, restrict future business activities, dissolve the enterprise, and suspend or revoke its licenses and permits. A judgment in the criminal case stops the defendant from denying the essential allegations of the offense in that civil case.
+
+- **Applies if:** the Attorney General brings a civil case under § 911(d).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The civil case can “prevent and restrain violations.” The statute does not name an attempt or solicitation. Conspiring to violate § 911(b)(1) to (3) is itself a violation, § 911(b)(4).
+- **Reach:** 4 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 911 (4 lines).
+- **Authority:** [18 Pa.C.S. § 911(d), (e)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.011.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-corrupt-divest`
+

@@ -1,0 +1,358 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Work and public office, part 1 of 3
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/work-2/) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/work-3/)
+
+## Work with children
+
+### Barred from jobs and volunteering with children {#childcare-permanent-list}
+
+**Applies.** This offense is on the Child Protective Services Law list. A person convicted of it may not be hired or approved for child-care work, for a paid job with responsibility for children or direct contact with them, or for volunteer work that requires clearances. The list has no time limit. It also blocks approval as a foster or adoptive parent, including when an adult household member has the conviction.
+
+- **How long:** No time limit in the statute.
+- **Relief:** In 2004 Commonwealth Court held the lifetime hiring bar unconstitutional as it relates to aggravated assault (Warren County). A 2008 state bulletin read the ruling to cover every offense on this list and allowed hiring after five years of care work with no misconduct. The 2022 state bulletin still applies the list and does not mention that policy.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 202 of the 2,761 lines in the listing, under 24 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2504 (4 lines), 2505 (20 lines), 2506, 2507 (12 lines), 2709.1 (6 lines), 2901 (12 lines), 2902 (6 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3125 (14 lines), 3126 (12 lines), 3127 (2 lines), 4302 (3 lines), 4303, 4304 (12 lines), 4305, 5902 (18 lines), 5903 (6 lines), 6301 (3 lines), 6312 (30 lines).
+- **Authority:** [23 Pa.C.S. § 6344(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM); [23 Pa.C.S. § 6344.2(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.002..HTM); [Johnson v. Allegheny Intermediate Unit, 59 A.3d 10 (Pa. Cmwlth. 2012) (en banc)](https://www.pacourts.us/assets/opinions/Commonwealth/out/789CD12_12-13-12.pdf); [Warren Cnty. Human Servs. v. State Civil Serv. Comm’n (Roberts), 844 A.2d 70 (Pa. Cmwlth. 2004)](https://caselaw.findlaw.com/court/pa-commonwealth-court/1327161.html); [Pa. Department of Public Welfare, OCYF Bulletin 3490-08-03 (June 27, 2008)](https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-oim/d_005259.pdf) (agency); [Pa. Department of Human Services, OCYF Bulletin 3490-22-03 (May 19, 2022)](https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-ocyf/OCYF_Bulletin_3490_22_03-FINAL_UPDATED.pdf) (agency).
+- **Drafting confidence (not a legal opinion):** high. § 6344(c)(2) names attempt, solicitation and conspiracy. Foster and adoptive approval: § 6344(o), (p) (household member 18 or older, 30 days a year). Aggravated assault has its own rule because of Warren County. Bulletin 3490-08-03 asks for five years of aggregate care work since conviction or release, no misconduct and a documented character review, and does not extend to foster or adoptive parents. A June 2022 Community Legal Services report says the policy was reaffirmed in December 2015; that document was not found.
+- **Rule id:** `childcare-permanent-list`
+
+### Child-care lifetime bar: held invalid for aggravated assault {#childcare-aggravated-assault}
+
+**Review.** Aggravated assault is on the Child Protective Services Law list, which has no time limit. In 2004 Commonwealth Court held the lifetime hiring bar unconstitutional as it relates to aggravated assault. The offense is still on the list, and the 2022 state bulletin still applies it. The case did not decide volunteer work or foster and adoptive approval, which the list also blocks.
+
+- **How long:** No time limit in the statute.
+- **Relief:** A 2008 state bulletin allowed hiring after five years of care work with no misconduct. The 2022 state bulletin does not mention that policy.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 16 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2702 (16 lines).
+- **Authority:** [23 Pa.C.S. § 6344(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM); [23 Pa.C.S. § 6344.2(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.002..HTM); [Warren Cnty. Human Servs. v. State Civil Serv. Comm’n (Roberts), 844 A.2d 70 (Pa. Cmwlth. 2004)](https://caselaw.findlaw.com/court/pa-commonwealth-court/1327161.html); [Pa. Department of Public Welfare, OCYF Bulletin 3490-08-03 (June 27, 2008)](https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-oim/d_005259.pdf) (agency); [Pa. Department of Human Services, OCYF Bulletin 3490-22-03 (May 19, 2022)](https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-ocyf/OCYF_Bulletin_3490_22_03-FINAL_UPDATED.pdf) (agency).
+- **Drafting confidence (not a legal opinion):** medium. Roberts, 844 A.2d at 74, speaks of § 6344(c) “as it relates to aggravated assault”; the facts were a 1980 conviction and an exemplary employee, so a court could limit it to old convictions. § 6344 has been amended since and still lists § 2702. No later decision on the amended text was found.
+- **Rule id:** `childcare-aggravated-assault`
+
+### Child-care ban may reach this promoting-prostitution felony {#childcare-promoting-prostitution-new}
+
+**Review.** The child-care list names a felony under 18 Pa.C.S. § 5902(b). Act 41 of 2026 moved promoting prostitution to new § 3027, and the list was not updated. A reference to a replaced statute can carry over to the new one. Whether it does here is unsettled. The list never named former § 5902(b.1). Former § 5902(d) called its offense a violation of subsection (b).
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 35 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3027 (16 lines), 5902 (19 lines).
+- **Authority:** [23 Pa.C.S. § 6344(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM); [18 Pa.C.S. § 3027 (Act 41 of 2026)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.027.000..HTM); [1 Pa.C.S. § 1937(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.037.000..HTM); [Act 41 of 2026, P.L. 492 (deleting 18 Pa.C.S. § 5902(b) through (e))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM).
+- **Drafting confidence (not a legal opinion):** medium. No decision found. § 3027 took effect 60 days after July 20, 2026.
+- **Rule id:** `childcare-promoting-prostitution-new`
+
+### Five-year child-care hiring ban for a drug felony {#childcare-drug-felony}
+
+**Depends.** A felony under the Controlled Substance Act bars hiring or approval in child care if the offense was committed within the five years before the certification is verified. The five years run from the offense, not from the sentence.
+
+- **Applies if:** the offense was committed within the five years before the clearance is verified.
+- **How long:** Five years from the offense.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The drug paragraph does not mention attempt, solicitation or conspiracy. The list in § 6344(c)(2) does.
+- **Reach:** 379 of the 2,761 lines in the listing, under 3 sections: 35 P.S. §§ 780-113 (373 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [23 Pa.C.S. § 6344(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM); [23 Pa.C.S. § 6344.2(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.002..HTM).
+- **Drafting confidence (not a legal opinion):** high. § 6344(c)(3) omits the words about selecting volunteers, but § 6344.2(c) applies § 6344(c) to volunteers.
+- **Rule id:** `childcare-drug-felony`
+
+### Barred from work at a child day-care center or home {#childcare-daycare-violence}
+
+**Applies.** A felony strangulation or felony arson conviction bars hiring or approval, paid or volunteer, at a child day-care center, group day-care home or family child-care home. The statute sets no time limit. It does not extend this item to other child-related jobs.
+
+- **How long:** No time limit in the statute.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. § 6344(c)(4) does not mention attempt, solicitation or conspiracy.
+- **Reach:** 30 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2718 (4 lines), 3301 (26 lines).
+- **Authority:** [23 Pa.C.S. § 6344(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `childcare-daycare-violence`
+
+### Day-care ban if the conviction requires sex offender registration {#childcare-daycare-registry}
+
+**Depends.** A person on a state or national sex offender registry may not be hired or approved at a child day-care center, group day-care home or family child-care home. This offense can require registration, even though the general child-care list does not name it.
+
+- **Applies if:** the conviction places the person on a sex offender registry and the job is at a day-care center or home.
+- **How long:** While registered.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 113 of the 2,761 lines in the listing, under 14 sections: 18 Pa.C.S. §§ 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3124.2 (6 lines), 3124.3 (2 lines), 5902 (16 lines), 5903 (8 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [23 Pa.C.S. § 6344(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.55(a)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM).
+- **Drafting confidence (not a legal opinion):** high. Check the registration rules for each line. Left out because § 9799.14 does not reach them: a parent or guardian under § 2904, § 3011(a)(3) and (4), and § 3124.2(a.6). § 3012 registers only for sexual servitude. §§ 5902(b), (d) and 5903(a)(3)(i), (4)(i), (5)(i) are left out too, because they register only for offenses before December 20, 2012 that involved a minor.
+- **Rule id:** `childcare-daycare-registry`
+
+### Barred from staff jobs at federally funded child care {#childcare-federal-funds}
+
+**Depends.** Federal law bars staff jobs with a child-care provider that receives Child Care and Development Fund money after a felony of these kinds: murder, child abuse or neglect, a crime against children, spousal abuse, sexual assault, kidnapping, arson, physical assault or battery, or a drug offense in the last five years. Sex offender registration, or a violent misdemeanor by an adult against a child, also bars the job.
+
+- **Applies if:** the provider receives federal child-care funds and the offense fits a listed category (a drug felony only within five years; a misdemeanor only if an adult committed it against a child or it requires sex offender registration).
+- **Relief:** A state may allow individual review of a drug felony under § 9858f(e)(4).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 827 of the 2,761 lines in the listing, under 61 sections.
+- **Authority:** [42 U.S.C. § 9858f(c)(1)](https://www.law.cornell.edu/uscode/text/42/9858f); [45 C.F.R. § 98.43(c)](https://www.ecfr.gov/current/title-45/section-98.43) ([unofficial copy](https://www.law.cornell.edu/cfr/text/45/98.43)).
+- **Drafting confidence (not a legal opinion):** medium. Federal categories are generic, so the Pennsylvania match is a judgment. Simple assault and reckless endangerment are mapped because a child victim brings them in. §§ 911, 5111 and 7512 count only if the underlying crime fits. Other violent misdemeanors against a child can also count. Offenses that can require registration are included even when they fit no other category (§ 7507.1, and older §§ 5902 and 5903 offenses that involved a minor); see the registration rules. 45 C.F.R. § 98.43(c)(1) repeats the statutory list.
+- **Rule id:** `childcare-federal-funds`
+
+## School employment
+
+### Barred from school employment, no time limit {#school-lifetime}
+
+**Applies.** This offense is listed in the Public School Code. A person convicted of it may not be hired or kept in a public or private school, intermediate unit or career and technical school in a job with direct contact with children. The rule also covers contractors, bus drivers and student teachers. The statute sets no end date.
+
+- **How long:** No time limit in the statute.
+- **Relief:** Johnson v. Allegheny Intermediate Unit held the lifetime bar unconstitutional as applied to a decades-old conviction. The bar otherwise stays in force.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Section 1-111(e) does not mention attempt, solicitation or conspiracy. If the listed bar does not reach it, a first-, second- or third-degree felony still brings a ten-year bar and a first-degree misdemeanor a five-year bar.
+- **Reach:** 258 of the 2,761 lines in the listing, under 31 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2504 (4 lines), 2505 (20 lines), 2506, 2507 (12 lines), 2702 (16 lines), 2709.1 (6 lines), 2901 (12 lines), 2902 (6 lines), 2910 (2 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3124.2 (7 lines), 3125 (14 lines), 3126 (12 lines), 3127 (2 lines), 3129, 4302 (3 lines), 4303, 4304 (12 lines), 4305, 5902 (18 lines), 5903 (6 lines), 6301 (2 lines), 6312 (30 lines), 6318 (28 lines), 6319 (2 lines), 6320.
+- **Authority:** [24 P.S. § 1-111(e)(1)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true); [Johnson v. Allegheny Intermediate Unit, 59 A.3d 10 (Pa. Cmwlth. 2012) (en banc)](https://www.pacourts.us/assets/opinions/Commonwealth/out/789CD12_12-13-12.pdf); [Pa. Department of Education, Act 82 guidance](https://www.pa.gov/agencies/education/programs-and-services/educators/clearances/acts-laws-and-regulations/act-82-guidance) (agency).
+- **Drafting confidence (not a legal opinion):** high. Written notice to the school within 72 hours of arrest or conviction: § 1-111(j)(4).
+- **Rule id:** `school-lifetime`
+
+### Barred from school employment for a drug felony {#school-drug-felony}
+
+**Applies.** Any felony under the Controlled Substance Act bars employment in a public or private school, intermediate unit or career and technical school in a job with direct contact with children. The statute sets no end date.
+
+- **How long:** No time limit in the statute.
+- **Relief:** Johnson v. Allegheny Intermediate Unit held the lifetime bar unconstitutional as applied to a decades-old conviction. The bar otherwise stays in force.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Section 1-111(e)(2) does not mention attempt, solicitation or conspiracy. Whether an inchoate drug offense is a felony designated under the Act is unsettled.
+- **Reach:** 379 of the 2,761 lines in the listing, under 3 sections: 35 P.S. §§ 780-113 (373 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [24 P.S. § 1-111(e)(2)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true); [Johnson v. Allegheny Intermediate Unit, 59 A.3d 10 (Pa. Cmwlth. 2012) (en banc)](https://www.pacourts.us/assets/opinions/Commonwealth/out/789CD12_12-13-12.pdf); [Pa. Department of Education, Act 82 guidance](https://www.pa.gov/agencies/education/programs-and-services/educators/clearances/acts-laws-and-regulations/act-82-guidance) (agency).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `school-drug-felony`
+
+### School employee must be terminated for drug delivery {#school-drug-termination}
+
+**Applies.** A school district, intermediate unit or career and technical school employee convicted of delivery, or of possession with intent to deliver, must be terminated. This rule does not depend on the grade of the offense or the drug schedule. Manufacture alone is not named.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Section 5-527 does not mention attempt, solicitation or conspiracy.
+- **Reach:** 313 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (313 lines).
+- **Authority:** [24 P.S. § 5-527](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=5&sctn=27&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** medium. Subsection (a)(30) also covers manufacture, which § 5-527 does not name. Distribution of a small amount of marijuana, (a)(31)(iii), is not mapped; whether it is a delivery under § 5-527 is open. § 5-527(b) separately requires termination of a school employee convicted of a § 1-111(e) offense.
+- **Rule id:** `school-drug-termination`
+
+### Barred from school employment for ten years after the sentence {#school-ten-year}
+
+**Applies.** A first-, second- or third-degree felony that is not on the Public School Code list bars covered school employment until ten years after the sentence expires. The time runs from the end of the whole sentence, including parole or probation, not from the conviction. A school employee must give the school written notice, on the required form, within 72 hours after an arrest or conviction. § 1-111(j)(4).
+
+- **How long:** Until ten years after the sentence expires.
+- **Relief:** Commonwealth Court held this bar unconstitutional as applied to a groundskeeper with a felony for a false statement in a gun purchase (Megraw, 2018, unreported). The bar otherwise stays in force.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,063 of the 2,761 lines in the listing, under 157 sections.
+- **Authority:** [24 P.S. § 1-111(f.1)(1), (j)(4)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true); [Pa. Department of Education, Act 82 guidance](https://www.pa.gov/agencies/education/programs-and-services/educators/clearances/acts-laws-and-regulations/act-82-guidance) (agency); [Megraw v. School Dist. of Cheltenham Twp., No. 577 C.D. 2017 (Pa. Cmwlth. May 1, 2018) (unreported)](https://www.pacourts.us/assets/opinions/Commonwealth/out/577CD17_5-1-18.pdf) (persuasive).
+- **Drafting confidence (not a legal opinion):** high. The statute says “date of expiration of the sentence.” The mention of parole and probation is a reading of those words.
+- **Rule id:** `school-ten-year`
+
+### Barred from school employment for five years after the sentence {#school-five-year}
+
+**Applies.** A first-degree misdemeanor that is not on the Public School Code list bars covered school employment until five years after the sentence expires. A school employee must give the school written notice, on the required form, within 72 hours after an arrest or conviction. § 1-111(j)(4).
+
+- **How long:** Until five years after the sentence expires.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 454 of the 2,761 lines in the listing, under 110 sections.
+- **Authority:** [24 P.S. § 1-111(f.1)(2), (j)(4)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true); [Pa. Department of Education, Act 82 guidance](https://www.pa.gov/agencies/education/programs-and-services/educators/clearances/acts-laws-and-regulations/act-82-guidance) (agency).
+- **Drafting confidence (not a legal opinion):** high. Includes a first-offense DUI graded M1 because of a minor passenger. The three-year DUI provision requires more than one conviction and names only § 3802(a) through (d), so first-degree misdemeanors under § 3802(e), (f) and (h) stay here.
+- **Rule id:** `school-five-year`
+
+### Barred from school employment for three years after a repeat DUI {#school-dui-three-year}
+
+**Depends.** A person convicted more than once under 75 Pa.C.S. § 3802(a) through (d), where the offense is graded a first-degree misdemeanor, may not hold covered school employment until three years after the most recent sentence expires. A DUI graded a felony falls under the ten-year rule. A school employee must give the school written notice, on the required form, within 72 hours after an arrest or conviction. § 1-111(j)(4).
+
+- **Applies if:** the person has more than one actual conviction under § 3802(a) through (d); if not, the five-year rule for first-degree misdemeanors may govern.
+- **How long:** Until three years after the sentence expires.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 37 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (37 lines).
+- **Authority:** [24 P.S. § 1-111(f.1)(3), (j)(4)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true); [Pa. Department of Education, Act 82 guidance](https://www.pa.gov/agencies/education/programs-and-services/educators/clearances/acts-laws-and-regulations/act-82-guidance) (agency).
+- **Drafting confidence (not a legal opinion):** medium. A prior ARD counts as a prior offense for some purposes but may not be a conviction for this rule.
+- **Rule id:** `school-dui-three-year`
+
+### School employment bar turns on the final grade {#school-grade-unclear}
+
+**Depends.** The Public School Code ties its ten-year and five-year bars to a grade of first-, second- or third-degree felony, or first-degree misdemeanor. This line does not carry one of those grades by itself. The grade fixed at sentencing decides the bar.
+
+- **Applies if:** the offense is graded a first-, second- or third-degree felony (ten years) or a first-degree misdemeanor (five years).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 22 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 901, 902, 903, 2604 (8 lines), 2704 (3 lines), 2710, 2716, 2717, 3016, 3301 (3 lines), 3311.
+- **Authority:** [24 P.S. § 1-111(f.1)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true).
+- **Drafting confidence (not a legal opinion):** medium. Includes murder of an unborn child, arson murder and assault by a life prisoner. Those are not in Chapter 25 and are not graded F1 to F3, a gap in the text. Expect a school to treat them as disqualifying.
+- **Rule id:** `school-grade-unclear`
+
+### Lifetime school bar may reach this promoting-prostitution felony {#school-promoting-prostitution-new}
+
+**Review.** The Public School Code lists a felony under 18 Pa.C.S. § 5902(b). Act 41 of 2026 moved promoting prostitution to new § 3027 and did not change the list. The ten-year felony bar applies either way. Whether the bar with no time limit carries over is unsettled. Former § 5902(d) called its offense a violation of subsection (b).
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 35 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3027 (16 lines), 5902 (19 lines).
+- **Authority:** [24 P.S. § 1-111(e)(1)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true); [18 Pa.C.S. § 3027 (Act 41 of 2026)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.027.000..HTM); [1 Pa.C.S. § 1937(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.037.000..HTM); [Act 41 of 2026, P.L. 492 (deleting 18 Pa.C.S. § 5902(b) through (e))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM).
+- **Drafting confidence (not a legal opinion):** medium. § 1-111(e)(3) covers similar offenses under a former Pennsylvania law, so an older § 5902(b) conviction stays on the list.
+- **Rule id:** `school-promoting-prostitution-new`
+
+## Educator certificate
+
+### Teaching certificate must be revoked {#educator-revocation}
+
+**Applies.** The Professional Standards and Practices Commission must revoke a certificate and employment eligibility on conviction of an offense listed in § 1-111(e) of the Public School Code or a crime of moral turpitude. By regulation this offense is one of them. A guilty or no contest plea counts. An educator must report an arrest or conviction for an offense under § 1-111(e) or (f.1) to the school within 72 hours.
+
+- **Relief:** Reinstated if the conviction is reversed. Otherwise reinstatement is limited by 24 P.S. § 2070.16.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 642 of the 2,761 lines in the listing, under 34 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2504 (4 lines), 2505 (20 lines), 2506, 2507 (12 lines), 2702 (16 lines), 2709.1 (6 lines), 2901 (12 lines), 2902 (6 lines), 2910 (2 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3124.2 (7 lines), 3125 (14 lines), 3126 (12 lines), 3127 (2 lines), 3129, 4302 (3 lines), 4303, 4304 (12 lines), 4305, 5902 (18 lines), 5903 (6 lines), 6301 (2 lines), 6312 (30 lines), 6318 (28 lines), 6319 (2 lines), 6320; 35 P.S. §§ 780-113 (378 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [24 P.S. § 2070.9b](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM); [22 Pa. Code § 237.9](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/022/chapter237/chap237toc.html&d=reduce); [24 P.S. § 2070.9a(c)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1973&ActNum=0141.&SessInd=0&act=141&chpt=0&sctn=9&subsctn=1&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high. § 2070.9b(a)(2) names attempt, solicitation and conspiracy. 22 Pa. Code § 237.9(c)(3) reaches any offense with an element of delivery or PWID, so Schedule V is included. (a)(30) by manufacture alone is not named for Schedule V.
+- **Rule id:** `educator-revocation`
+
+### Certificate revoked if this is a crime of moral turpitude {#educator-moral-turpitude}
+
+**Depends.** An educator’s certificate must be revoked on conviction of a crime of moral turpitude. The regulation looks only at the elements of the crime. Where they do not settle it, the Commonwealth Court has required a hearing. It covers acts done knowingly contrary to justice, honesty or good morals, and intentional, knowing or reckless acts that cause bodily injury or put another in fear of imminent serious bodily injury.
+
+- **Applies if:** the elements of the offense meet the definition of moral turpitude in 22 Pa. Code § 237.9.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,077 of the 2,761 lines in the listing, under 153 sections.
+- **Authority:** [24 P.S. § 2070.9b](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM); [22 Pa. Code § 237.9](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/022/chapter237/chap237toc.html&d=reduce); [Bowalick v. Commonwealth, 840 A.2d 519 (Pa. Cmwlth. 2004)](https://static.case.law/a2d/840/html/0519-01.html).
+- **Drafting confidence (not a legal opinion):** medium. Bowalick: simple assault is not always a crime of moral turpitude, because its elements take in a fight by mutual consent. The certificate could not be revoked without a hearing. § 7512 turns on the underlying felony, which is an element. Resisting or evading arrest, escape, failing to appear, absconding as a witness and flight (§§ 5104 to 5104.3, 5121, 5122 and 5124 to 5126), and fleeing police in a vehicle, 75 Pa.C.S. § 3733, are issue lines under § 237.9(a)(2), conduct done knowingly contrary to justice. So is having a device for retail theft, § 3929.2. 75 Pa.C.S. §§ 3732 and 3732.1 and 30 Pa.C.S. § 5502.4 reach gross negligence as well as recklessness, so they are issue lines under § 237.9(a)(3). Contraband, § 5123, can include giving a drug to an inmate, and § 237.9(c)(3) names any offense with an element of delivery.
+- **Rule id:** `educator-moral-turpitude`
+
+### Educator discipline is possible for this conviction {#educator-other-discipline}
+
+**Review.** This offense is not on the mandatory revocation list. The Department of Education can still seek discipline for immorality, intemperance, negligence or similar grounds based on the conduct. Some of these offenses may also be argued to be crimes of moral turpitude.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 732 of the 2,761 lines in the listing, under 92 sections.
+- **Authority:** [24 P.S. § 2070.9c](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM); [22 Pa. Code § 237.9](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/022/chapter237/chap237toc.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `educator-other-discipline`
+
+## Elder care
+
+### Elder-care lifetime ban: struck down, but expect a review {#eldercare-list-unconstitutional}
+
+**Review.** This offense is on the Older Adults Protective Services Act list, or replaced one that is. Peake v. Commonwealth declared that lifetime hiring ban unconstitutional on its face and barred its enforcement. Nixon had already held it invalid as applied. The text was never repealed. Nursing homes, personal care homes and home health agencies still run checks and may weigh the conviction individually.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The list does not mention attempt, solicitation or conspiracy.
+- **Reach:** 869 of the 2,761 lines in the listing, under 53 sections.
+- **Authority:** [35 P.S. § 10225.503(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1987/0/0079..HTM); [Peake v. Commonwealth, 132 A.3d 506 (Pa. Cmwlth. 2015) (en banc)](https://www.pacourts.us/assets/opinions/Commonwealth/out/216MD15_12-30-15.pdf); [Nixon v. Commonwealth, 839 A.2d 277 (Pa. 2003)](https://cases.justia.com/pennsylvania/supreme-court/J-34-2003mo.pdf); [Pa. Department of Aging, criminal history background check page](https://www.pa.gov/agencies/aging/resources-for-aging-professionals/criminal-history-bkgnd-check) (agency).
+- **Drafting confidence (not a legal opinion):** medium. Nixon rests on the employees’ challenge as applied to them; Peake reaches the ban on its face. The Department of Aging page says no appeal was taken. No replacement statute was found as of the check date. § 3027 is included as the successor to § 5902(b). Felonies under former § 5902(d) are included because it called the offense a violation of subsection (b).
+- **Rule id:** `eldercare-list-unconstitutional`
+
+### Elder-care theft ban: struck down, but expect a review {#eldercare-two-thefts-unconstitutional}
+
+**Review.** The Older Adults Protective Services Act listed two or more theft misdemeanors as a lifetime bar. Peake v. Commonwealth declared the ban unconstitutional and unenforceable. Facilities still run background checks and may weigh a theft conviction individually.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 105 of the 2,761 lines in the listing, under 17 sections: 18 Pa.C.S. §§ 3921 (8 lines), 3922 (12 lines), 3922.1, 3923 (27 lines), 3924 (4 lines), 3925 (4 lines), 3926 (13 lines), 3927 (4 lines), 3928, 3929 (10 lines), 3929.1 (2 lines), 3929.2, 3931 (4 lines), 3932 (4 lines), 3934 (3 lines), 3935.1 (3 lines), 3936 (4 lines).
+- **Authority:** [35 P.S. § 10225.503(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1987/0/0079..HTM); [Peake v. Commonwealth, 132 A.3d 506 (Pa. Cmwlth. 2015) (en banc)](https://www.pacourts.us/assets/opinions/Commonwealth/out/216MD15_12-30-15.pdf); [Pa. Department of Aging, criminal history background check page](https://www.pa.gov/agencies/aging/resources-for-aging-professionals/criminal-history-bkgnd-check) (agency).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `eldercare-two-thefts-unconstitutional`
+
+### Nursing facility may not employ after a finding of abuse or theft {#eldercare-federal-nursing-facility}
+
+**Depends.** A nursing facility that takes part in Medicare or Medicaid may not employ or otherwise engage a person found guilty by a court of abuse, neglect, exploitation, misappropriation of property or mistreatment. Peake did not address this federal rule.
+
+- **Applies if:** the conviction amounts to abuse, neglect, exploitation, misappropriation of property or mistreatment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 866 of the 2,761 lines in the listing, under 84 sections.
+- **Authority:** [42 C.F.R. § 483.12](https://www.ecfr.gov/current/title-42/section-483.12) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/483.12)); [42 C.F.R. § 483.5](https://www.ecfr.gov/current/title-42/section-483.5) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/483.5)).
+- **Drafting confidence (not a legal opinion):** medium. § 483.12(a)(3)(i). Whether the victim must be a resident is not stated in clause (i). § 483.5 defines abuse to include “unreasonable confinement, intimidation” and sexual abuse, and misappropriation as wrongful use of belongings or money, even for a time. The rule is therefore shown for assaults, threats, confinement, sexual offenses, thefts, robbery, burglary and frauds that take from a person. Deceptive business practices, § 4107, are included because (a)(6) reaches a false written statement made to get property or credit. CMS interpretive guidance was not read.
+- **Rule id:** `eldercare-federal-nursing-facility`
+
+## Medicare and Medicaid
+
+### Mandatory exclusion from Medicare and Medicaid for health fraud {#health-fraud-felony}
+
+**Depends.** A felony for fraud, theft, embezzlement, breach of fiduciary duty or other financial misconduct brings mandatory exclusion from all federal health care programs if it was connected to health care. An offense related to a Medicare or Medicaid item or service brings the same result at any grade. Fraud or theft against any other government program allows exclusion.
+
+- **Applies if:** the offense was connected with health care delivery, a health care program or another government program.
+- **How long:** At least 5 years; 10 with one prior; permanent with two. Other government program: 3 years as a baseline.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute asks whether the offense relates to fraud or theft. It does not mention attempt or conspiracy.
+- **Reach:** 402 of the 2,761 lines in the listing, under 53 sections.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(1), (3)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.101](https://www.ecfr.gov/current/title-42/section-1001.101) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.101)); [42 C.F.R. § 1001.102](https://www.ecfr.gov/current/title-42/section-1001.102) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.102)); [42 C.F.R. § 1001.201](https://www.ecfr.gov/current/title-42/section-1001.201) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.201)); [Morgan v. Sebelius, 694 F.3d 535 (4th Cir. 2012)](https://www.ca4.uscourts.gov/Opinions/Published/102270.P.pdf) (persuasive).
+- **Drafting confidence (not a legal opinion):** high. Burglary and robbery are issue lines: both can relate to a theft, and the statute reaches a felony “relating to” theft. Getting a controlled substance by fraud, forgery or deception, § 780-113(a)(12), is a felony relating to fraud. Morgan upheld mandatory exclusion for a plea to the matching federal crime, 21 U.S.C. § 843(a)(3). It rejected the argument that the fraud must be financial (537–39), but its holding is only that the Secretary’s reading was “at the very least, a permissible one to which we must defer” (539). That is deference under Chevron, which the Supreme Court has since overruled, and the decision does not bind Pennsylvania courts.
+- **Rule id:** `health-fraud-felony`
+
+### Possible exclusion from Medicare and Medicaid for fraud or theft {#health-fraud-misdemeanor}
+
+**Depends.** A fraud or theft misdemeanor connected with health care, or fraud or theft against any government program, allows exclusion from federal health care programs. If the offense relates to a Medicare or Medicaid item or service, exclusion is mandatory for at least five years even for a misdemeanor.
+
+- **Applies if:** the offense was connected with health care or a government-funded program.
+- **How long:** 3 years as a baseline; 5 or more if program related.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 229 of the 2,761 lines in the listing, under 51 sections.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(1), (b)(1)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.201](https://www.ecfr.gov/current/title-42/section-1001.201) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.201)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `health-fraud-misdemeanor`
+
+### Mandatory exclusion from Medicare and Medicaid for patient abuse {#health-patient-abuse}
+
+**Depends.** A conviction related to neglect or abuse of a patient, in connection with delivery of a health care item or service, brings mandatory exclusion from all federal health care programs. A misdemeanor is enough. The Inspector General may look at the facts behind the conviction, so any offense can qualify, even one not flagged here, and a plea to a lesser charge may not avoid exclusion.
+
+- **Applies if:** the victim was a patient and the offense was connected with delivery of health care.
+- **How long:** At least 5 years; 10 with one prior; permanent with two.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 372 of the 2,761 lines in the listing, under 50 sections.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(2)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.101](https://www.ecfr.gov/current/title-42/section-1001.101) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.101)); [42 C.F.R. § 1001.102](https://www.ecfr.gov/current/title-42/section-1001.102) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.102)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `health-patient-abuse`
+
+### Mandatory exclusion from Medicare and Medicaid for a drug felony {#health-drug-felony}
+
+**Depends.** A felony related to unlawful manufacture, distribution, prescription or dispensing of a controlled substance brings mandatory exclusion from all federal health care programs. By regulation this reaches people who work, or ever worked, in health care in any capacity, along with owners and managers.
+
+- **Applies if:** the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the felony relates to one of those drug acts.
+- **How long:** At least 5 years; 10 with one prior; permanent with two.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 385 of the 2,761 lines in the listing, under 10 sections: 18 Pa.C.S. §§ 911 (4 lines), 2506, 3505, 5123, 6319 (2 lines), 7508.2 (2 lines), 7512; 35 P.S. §§ 780-113 (367 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [42 U.S.C. § 1320a-7(a)(4)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.101](https://www.ecfr.gov/current/title-42/section-1001.101) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.101)); [42 C.F.R. § 1001.102](https://www.ecfr.gov/current/title-42/section-1001.102) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.102)).
+- **Drafting confidence (not a legal opinion):** high. Acquisition by fraud, (a)(12), is included because it often involves prescriptions. Whether it relates to prescription or dispensing can be contested. §§ 911, 3505 and 7512 count only if the underlying crime was one of those drug acts.
+- **Rule id:** `health-drug-felony`
+
+### Possible exclusion from Medicare and Medicaid for a drug misdemeanor {#health-drug-misdemeanor}
+
+**Depends.** A misdemeanor related to unlawful manufacture, distribution, prescription or dispensing of a controlled substance allows exclusion from federal health care programs. By regulation this reaches people who work, or ever worked, in health care in any capacity. Simple possession is not named.
+
+- **Applies if:** the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the offense relates to one of those drug acts.
+- **How long:** 3 years as a baseline.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 27 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (27 lines).
+- **Authority:** [42 U.S.C. § 1320a-7(b)(3)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.401](https://www.ecfr.gov/current/title-42/section-1001.401) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.401)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `health-drug-misdemeanor`
+
+### Possible Medicare and Medicaid exclusion for obstructing an inquiry {#health-obstruction}
+
+**Depends.** A conviction connected with interference with or obstruction of an investigation or audit into health care fraud, patient abuse, a drug offense or the use of federal health care funds allows exclusion from federal health care programs.
+
+- **Applies if:** the investigation or audit concerned health care fraud, patient abuse, a covered drug offense or federal health care funds.
+- **How long:** 3 years as a baseline.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 63 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 4902, 4903 (3 lines), 4904 (4 lines), 4906 (9 lines), 4909, 4910 (2 lines), 4911 (6 lines), 4952 (24 lines), 4953 (2 lines), 5101, 5105 (10 lines).
+- **Authority:** [42 U.S.C. § 1320a-7(b)(2)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.301](https://www.ecfr.gov/current/title-42/section-1001.301) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.301)).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `health-obstruction`
+
+### Any offense tied to patient neglect or abuse can bring exclusion {#health-any-offense}
+
+**Review.** Exclusion from federal health care programs is mandatory after “any offense” that the Inspector General concludes entailed, or resulted in, neglect or abuse of patients, in connection with delivery of a health care item or service. The test looks at the facts, so a plea to a lesser charge may not avoid it.
+
+- **How long:** At least 5 years; 10 with one prior; permanent with two.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,389 of the 2,761 lines in the listing, under 307 sections.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(2)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.101](https://www.ecfr.gov/current/title-42/section-1001.101) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.101)); [42 C.F.R. § 1001.102](https://www.ecfr.gov/current/title-42/section-1001.102) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.102)).
+- **Drafting confidence (not a legal opinion):** medium. The companion of health-patient-abuse for every other charge. In a case where another count brings that rule, the rule speaks for both. The quoted words are in 42 C.F.R. § 1001.101(b).
+- **Rule id:** `health-any-offense`
+
+## Police certification
+
+### Disqualified from municipal police certification {#police-certification}
+
+**Applies.** A person convicted of an offense that can be punished by more than one year in prison cannot be certified as a municipal police officer. For a current officer, the Commission may revoke certification after notice and a hearing. The maximum possible sentence controls, not the sentence imposed. An uncertified officer may not be paid for police duty.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,475 of the 2,761 lines in the listing, under 284 sections.
+- **Authority:** [37 Pa. Code §§ 203.1, 203.11, 203.14](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/037/chapter203/chap203toc.html&d=reduce); [53 Pa.C.S. § 2167](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/53/00.021.067.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. “Conviction” under § 203.1 means an adjudication of guilt including the imposition of a sentence. Municipal and other MPOETC-covered officers only. State troopers, sheriffs’ deputies and constables are not covered here.
+- **Rule id:** `police-certification`
+
+### Police certification bar turns on the maximum sentence {#police-certification-unclear}
+
+**Depends.** A conviction disqualifies a person from municipal police certification if the offense can be punished by more than one year in prison. This line does not state a maximum by itself. The grade or the underlying offense decides it.
+
+- **Applies if:** the offense as graded carries a maximum of more than one year.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [37 Pa. Code §§ 203.1, 203.11, 203.14](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/037/chapter203/chap203toc.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `police-certification-unclear`
+

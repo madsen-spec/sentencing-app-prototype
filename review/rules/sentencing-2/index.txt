@@ -1,0 +1,304 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Programs and supervision, part 2 of 2
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/sentencing/) · Part 2 (this page)
+
+## Probation review
+
+### Not eligible for an early probation review conference {#pr-excluded}
+
+**Applies.** The probation review statute excludes crimes of violence and offenses listed for sexual offender registration. The person has no right to a review conference or to early termination under that section. The court keeps its separate power to end probation early.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 250 of the 2,761 lines in the listing, under 36 sections: 18 Pa.C.S. §§ 2502 (6 lines), 2503 (3 lines), 2506, 2507 (6 lines), 2604 (3 lines), 2606 (2 lines), 2702 (4 lines), 2702.1 (2 lines), 2716 (4 lines), 2718 (4 lines), 2901 (12 lines), 2902 (2 lines), 2903, 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3125 (14 lines), 3126 (12 lines), 3301 (18 lines), 3502 (2 lines), 3701 (6 lines), 3702 (2 lines), 4302 (3 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [42 Pa.C.S. § 9774.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM); [42 Pa.C.S. § 9714(g)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.014.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9771(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 9774.1(i), (j).
+- **Rule id:** `pr-excluded`
+
+### Homicide or stalking: not eligible for early probation review {#pr-excluded-homicide}
+
+**Applies.** The probation review statute excludes criminal homicide offenses and stalking. The person has no right to a review conference or to early termination under that section. The court keeps its separate power to end probation early.
+
+- **Applies if:** the exclusion is read to reach an attempt, solicitation or conspiracy, which it does not mention.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 24 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 2504 (4 lines), 2505 (14 lines), 2709.1 (6 lines).
+- **Authority:** [42 Pa.C.S. § 9774.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM); [42 Pa.C.S. § 9771(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026.
+- **Rule id:** `pr-excluded-homicide`
+
+### Family assault: not eligible for early probation review {#pr-assault}
+
+**Depends.** Simple assault against a family or household member is excluded from the probation review statute. The person has no right to a review conference or to early termination under that section, and it is not settled whether another count sentenced with it can still be reviewed. For any other victim, the assault itself is not excluded.
+
+- **Applies if:** the victim was a family or household member.
+- **What the app already asks:** where the charge says that the victim is a family or household member, the app shows this rule as Applies. For an attempt, a solicitation or a conspiracy it stays Depends.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 13 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2701 (13 lines).
+- **Authority:** [42 Pa.C.S. § 9774.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. The exclusion does not mention attempts.
+- **Rule id:** `pr-assault`
+
+### May be excluded from early probation review {#pr-facts}
+
+**Depends.** Crimes of violence and offenses listed for sexual offender registration are excluded from the probation review statute. Whether this offense is one of them turns on the underlying offense, the victim, the kind of conduct or the offense date, which this line does not state. Section 3124.3 joined the registration list on June 30, 2025.
+
+- **Applies if:** the facts make this a crime of violence or a registrable offense.
+- **Attempt, solicitation or conspiracy:** the same rule applies. An attempt, conspiracy or solicitation to commit a crime of violence is itself one (§ 9714(g)). The registration list also covers one to commit any listed offense. For §§ 3012 and 3013, that dates only from Act 16 of 2024, effective May 8, 2024.
+- **Reach:** 28 of the 2,761 lines in the listing, under 8 sections: 18 Pa.C.S. §§ 901, 902, 903, 2717, 2904 (3 lines), 3012 (18 lines), 3124.3 (2 lines), 3311.
+- **Authority:** [42 Pa.C.S. § 9774.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM); [42 Pa.C.S. § 9714(g)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.014.000..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `pr-facts`
+
+### Early probation review at 2 years or halfway {#pr-misd}
+
+**Depends.** On a misdemeanor, the court holds a review conference after 2 years or half of the probation term, whichever is sooner, but not before 12 months. Early termination is presumed unless the statute gives a reason to continue. Unpaid restitution can lead to administrative probation. Consecutive terms are added together, and 4 years applies instead of 2 if one is for a felony or the counts come from separate episodes.
+
+- **Applies if:** probation is imposed for this offense.
+- **How long:** Not before 12 months.
+- **Relief:** The conference comes 12 months earlier if probation follows state prison and the person served at least 12 months of state parole, the last 12 without a violation. It comes 6 months earlier for a diploma or degree earned on probation, or for a license, a training program or a court-approved goal that the probation office approves. § 9774.1(b)(4), (c).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,039 of the 2,761 lines in the listing, under 255 sections.
+- **Authority:** [42 Pa.C.S. § 9774.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM); [42 Pa.C.S. § 9771](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Schedule V violations of 35 P.S. § 780-113(a)(14) and (30) are misdemeanors under § 780-113(f)(4), even when §§ 780-114 or 780-115 double the term.
+- **Rule id:** `pr-misd`
+
+### Early probation review at 4 years or halfway {#pr-felony}
+
+**Depends.** On a felony, the court holds a review conference after 4 years or half of the probation term, whichever is sooner, but not before 12 months. Early termination is presumed unless the statute gives a reason to continue. Unpaid restitution can lead to administrative probation. Consecutive terms are added together, so half means half of the total.
+
+- **Applies if:** the conviction is a felony and probation is imposed for it.
+- **How long:** Not before 12 months.
+- **Relief:** The conference comes 12 months earlier if probation follows state prison and the person served at least 12 months of state parole, the last 12 without a violation. It comes 6 months earlier for a diploma or degree earned on probation, or for a license, a training program or a court-approved goal that the probation office approves. A second one can take off up to 6 more. § 9774.1(b)(4), (c).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,423 of the 2,761 lines in the listing, under 169 sections.
+- **Authority:** [42 Pa.C.S. § 9774.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM); [42 Pa.C.S. § 9771](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Lines with no stated grade are matched here; if the underlying offense is a misdemeanor the 2-year schedule applies.
+- **Rule id:** `pr-felony`
+
+### Early probation review is unclear beside an excluded conviction {#pr-other-excluded}
+
+**Review.** The exclusion speaks of the offense for which probation was imposed. Section 9774.1 does not say whether a count sentenced beside an excluded one can still be reviewed. If it can, the conference comes after 2 years for a misdemeanor or 4 for a felony, or halfway if sooner, but not before 12 months. Consecutive terms are added together, and 4 years applies if one is for a felony or they come from separate episodes.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [42 Pa.C.S. § 9774.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. § 9774.1(b)(1) to (3), (b)(5), (i). No decision on the point was found.
+- **Rule id:** `pr-other-excluded`
+
+## Added costs
+
+### Crime victims cost: at least $60 {#cost-victims}
+
+**Applies.** A person convicted of a crime owes at least $60 to the crime victims funds, on top of other court costs. The statute counts offenses under the Crimes Code and the Drug Act, boating under the influence, and listed Vehicle Code crimes including DUI. It also applies when a case goes into a diversion program. County and court fees are added and vary.
+
+- **How long:** One time.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,702 of the 2,761 lines in the listing, under 335 sections.
+- **Authority:** [18 P.S. § 11.1101](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1998/0/0111..HTM); [18 P.S. § 11.103](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1998/0/0111..HTM).
+- **Drafting confidence (not a legal opinion):** high. Act 111 of 1998 read on the General Assembly site and on FindLaw. Crime is a closed list in § 11.103, so Fish and Boat Code, environmental, commercial and unlisted Vehicle Code offenses are left out. 75 § 3742.1 counts only when it is substantially similar to § 3742, so it is left out too. Monthly supervision fees, § 11.1102, are separate.
+- **Rule id:** `cost-victims`
+
+### Criminal justice enhancement cost: $50 {#cost-enhancement}
+
+**Applies.** A $50 cost is charged in each judicial proceeding with a conviction for a felony, first-degree misdemeanor or second-degree misdemeanor under the Crimes Code, or for simple possession under the Drug Act. It also applies when the defendant accepts ARD.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies. Attempt, solicitation and conspiracy are Crimes Code offenses with the grade of the crime itself (18 Pa.C.S. §§ 901–903, 905(a)).
+- **Reach:** 1,562 of the 2,761 lines in the listing, under 256 sections.
+- **Authority:** [42 Pa.C.S. § 3575(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.035.075.000..HTM); [18 Pa.C.S. § 905(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Attempted murder and similar lines, terrorism, and unlawful contact lines graded like a felony have no grade in the listing but are always a first-degree misdemeanor or higher. The lines whose grade follows another offense are in cost-enhancement-facts. Felony and first- and second-degree misdemeanor lines of other statutes are also included when taken as an attempt, solicitation or conspiracy (18 Pa.C.S. §§ 107(a), 905(a)).
+- **Rule id:** `cost-enhancement`
+
+### Criminal justice enhancement cost of $50 may apply {#cost-enhancement-facts}
+
+**Depends.** A $50 cost is charged in each judicial proceeding with a conviction for a felony, first-degree misdemeanor or second-degree misdemeanor under the Crimes Code. This offense takes its grade from another offense, so the cost turns on that grade. It also applies when the defendant accepts ARD.
+
+- **Applies if:** the offense is graded a second-degree misdemeanor or higher.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 6 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 3016, 3311.
+- **Authority:** [42 Pa.C.S. § 3575(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.035.075.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `cost-enhancement-facts`
+
+### Criminal justice enhancement cost of $50 may apply {#cost-enhancement-attempt}
+
+**Depends.** A $50 cost is charged in each judicial proceeding with a conviction for a violation of § 13(a)(16) of the Drug Act, simple possession. The statute does not mention an attempt, solicitation or conspiracy. The cost also applies when the defendant accepts ARD.
+
+- **Applies if:** the cost is read to reach an attempt, solicitation or conspiracy.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** Shown only for an attempt, a solicitation or a conspiracy.
+- **Authority:** [42 Pa.C.S. § 3575(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.035.075.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `cost-enhancement-attempt`
+
+### Criminal justice enhancement cost of $50 if the case ends in ARD {#cost-enhancement-ard}
+
+**Depends.** A $50 cost is charged in each judicial proceeding where the defendant accepts ARD, whatever the offense.
+
+- **Applies if:** the case ends in ARD.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,193 of the 2,761 lines in the listing, under 133 sections.
+- **Authority:** [42 Pa.C.S. § 3575(b)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.035.075.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `cost-enhancement-ard`
+
+### Domestic violence services cost: $10 {#cost-domestic}
+
+**Applies.** A $10 cost applies to a conviction under the Crimes Code or the Drug Act. It applies even when the case has nothing to do with domestic violence. It does not apply when driving caused an injury, unless the driver meant to cause it.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,187 of the 2,761 lines in the listing, under 322 sections.
+- **Authority:** [71 P.S. § 611.13](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1929/0/0175..HTM).
+- **Drafting confidence (not a legal opinion):** high. The statute, § 2333 of the Administrative Code of 1929, defines crime as a Crimes Code or Drug Act offense and leaves out injuries from driving that were not intended.
+- **Rule id:** `cost-domestic`
+
+### Substance abuse education cost: $100 {#cost-substance}
+
+**Applies.** A mandatory $100 cost applies to a Drug Act or DUI conviction and to ARD on those charges. The court may excuse it only for undue hardship.
+
+- **Applies if:** the cost is read to reach an attempt, solicitation or conspiracy.
+- **Relief:** Court finding of undue hardship.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute names a violation of the Drug Act or of 75 Pa.C.S. § 3802. It does not mention attempt, solicitation or conspiracy.
+- **Reach:** 792 of the 2,761 lines in the listing, under 4 sections: 35 P.S. §§ 780-113 (438 lines), 780-113.1 (5 lines), 780-113.4 (3 lines); 75 Pa.C.S. § 3802 (346 lines).
+- **Authority:** [18 Pa.C.S. § 7508.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.075.008.001..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026.
+- **Rule id:** `cost-substance`
+
+### High alcohol level: extra $200 cost {#cost-high-bac}
+
+**Applies.** A DUI conviction with an alcohol level of .16 or higher adds $200 to the $100 substance abuse education cost. The statute counts a sample taken within two hours after arrest. The hardship exception is written into the $100 cost, not this one.
+
+- **Applies if:** the cost is read to reach an attempt, solicitation or conspiracy.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute names a violation of 75 Pa.C.S. § 3802. It does not mention attempt, solicitation or conspiracy.
+- **Reach:** 19 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (19 lines).
+- **Authority:** [18 Pa.C.S. § 7508.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.075.008.001..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 7508.1(b) has the hardship words; § 7508.1(c) does not. A § 3802(g) case, with a later sample excused for good cause, may fall outside the two-hour rule. § 7508.1(c) names conviction, not ARD.
+- **Rule id:** `cost-high-bac`
+
+### Extra $200 cost if the alcohol level was .16 or higher {#cost-high-bac-other}
+
+**Depends.** A DUI conviction with an alcohol level of .16 or higher adds $200 to the $100 substance abuse education cost, whatever subsection was charged.
+
+- **Applies if:** the alcohol level was .16 or higher on a sample taken within two hours after arrest.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 293 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (293 lines).
+- **Authority:** [18 Pa.C.S. § 7508.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.075.008.001..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 7508.1(c) names conviction, not ARD. It does not mention a refusal.
+- **Rule id:** `cost-high-bac-other`
+
+### DUI surcharge: $75 to $450 {#cost-dui-surcharge}
+
+**Depends.** A surcharge applies to a conviction or ARD for DUI, driving under a DUI suspension with alcohol or drugs, or driving without a required interlock after drinking. It is $75 for a first offense, $150 for a second, $300 for a third and $450 for a fourth or later. The operator of a motorcycle, other cycle or off-highway recreational vehicle is exempt.
+
+- **Applies if:** the vehicle was not a motorcycle, motor-driven cycle, pedalcycle, motorized pedalcycle or off-highway recreational vehicle.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 349 of the 2,761 lines in the listing, under 3 sections: 75 Pa.C.S. §§ 1543 (2 lines), 3802 (346 lines), 3808.
+- **Authority:** [75 Pa.C.S. § 6506](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.065.006.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 6506(a)(7) and the exemption sentence. The exemption turns on the kind of vehicle.
+- **Rule id:** `cost-dui-surcharge`
+
+### Emergency medical services cost of $20 may be added {#cost-ems}
+
+**Review.** A $20 emergency medical services cost is added for a traffic violation under Part III of the Vehicle Code, other than parking. Part III includes DUI and crash offenses. The statute does not define traffic violation, so its words do not settle whether it reaches a crime.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 387 of the 2,761 lines in the listing, under 15 sections: 75 Pa.C.S. §§ 3105, 3367 (3 lines), 3712 (2 lines), 3712.2 (2 lines), 3723 (5 lines), 3732 (5 lines), 3732.1 (5 lines), 3733 (2 lines), 3735 (2 lines), 3735.1 (2 lines), 3742 (3 lines), 3742.1 (5 lines), 3743, 3802 (346 lines), 3808 (3 lines).
+- **Authority:** [75 Pa.C.S. § 3121](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.031.021.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Each cited statute was read word for word on the General Assembly site on December 23, 2026. No official source applying § 3121 to DUI or another Vehicle Code crime was found, only an advocacy group table from 2020 and a party’s brief. A separate $50 EMS cost applies to DUI ARD, § 3807(b)(1)(ix).
+- **Rule id:** `cost-ems`
+
+### Emergency medical services cost of $50 if the case ends in ARD {#cost-ems-ard}
+
+**Depends.** ARD for a DUI charge carries a $50 emergency medical services cost, on top of the other costs of the program.
+
+- **Applies if:** the case ends in ARD.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute names a violation of 75 Pa.C.S. § 3802. It does not mention attempt, solicitation or conspiracy.
+- **Reach:** 346 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (346 lines).
+- **Authority:** [75 Pa.C.S. § 3807(b)(1)(ix)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.007.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `cost-ems-ard`
+
+### DNA sample and $250 cost {#cost-dna}
+
+**Applies.** The person must give a DNA sample and pay a mandatory $250 cost. This applies to every felony, to first-degree misdemeanors under the Crimes Code and Vehicle Code, and to registrable misdemeanors. The court may excuse the cost for undue hardship.
+
+- **Relief:** Court finding of undue hardship.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,080 of the 2,761 lines in the listing, under 238 sections.
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2316](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM); [44 Pa.C.S. § 2322](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Act 41 of 2026 changed one cross-reference in § 2303, from 18 § 5902(c)(1)(iv) to § 3027. It does not change which lines match here. An ungraded Drug Act line with a 2-year maximum is a misdemeanor and is left out.
+- **Rule id:** `cost-dna`
+
+### DNA sample and $250 cost may apply {#cost-dna-facts}
+
+**Depends.** A DNA sample and a mandatory $250 cost follow any felony, a first-degree misdemeanor under the Crimes Code or the Vehicle Code, and a misdemeanor that requires sexual offender registration. This line does not settle whether one of those applies. The court may excuse the cost for undue hardship.
+
+- **Applies if:** the conviction is a felony, a first-degree misdemeanor, a registration offense or a listed second-degree misdemeanor.
+- **Relief:** Court finding of undue hardship.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2904, 3016, 3311.
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2316](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM); [44 Pa.C.S. § 2322](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.022.000..HTM); [42 Pa.C.S. § 9799.14(b)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high. The same lines as civ-dna-depends. Interference with custody is registrable unless the person is the child’s parent, guardian or other lawful custodian.
+- **Rule id:** `cost-dna-facts`
+
+### Listed misdemeanor: DNA sample and $250 cost {#cost-dna-m2}
+
+**Applies.** This second-degree misdemeanor is on the DNA list. The person must give a DNA sample and pay a mandatory $250 cost. The court may excuse the cost for undue hardship.
+
+- **Applies if:** the list is read to reach an attempt, solicitation or conspiracy, which it does not mention for misdemeanors.
+- **Relief:** Court finding of undue hardship.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 79 of the 2,761 lines in the listing, under 29 sections: 18 Pa.C.S. §§ 2701 (4 lines), 2903, 3127, 3921 (2 lines), 3922 (3 lines), 3923 (7 lines), 3924, 3925, 3926 (4 lines), 3927, 3928, 3929 (5 lines), 3929.1, 3931, 3932, 3934, 3935.1, 3936 (2 lines), 4105 (2 lines), 4106 (4 lines), 4952 (6 lines), 4953, 4958 (8 lines), 5121 (2 lines), 5126, 5131, 5510, 5533 (6 lines), 5902 (9 lines).
+- **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2322](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026.
+- **Rule id:** `cost-dna-m2`
+
+### Child Victim Recovery Fee starting April 20, 2027 {#cost-child-victim}
+
+**Depends.** A new law requires the court to add a Child Victim Recovery Fee for each registrable sexual offense. The fee is $1,000 for a felony and $400 for a misdemeanor. It is $250 for ARD or another diversion program. It takes effect April 20, 2027. The law does not say whether it reaches offenses committed before that date.
+
+- **Applies if:** the conviction or diversion comes on or after April 20, 2027.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 182 of the 2,761 lines in the listing, under 22 sections: 18 Pa.C.S. §§ 2901 (8 lines), 2902 (2 lines), 2903, 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [Act 84 of 2026, §§ 2, 3, 10](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0084..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high. Section 2 defines a covered offense as one listed under § 9799.14. Section 3 does not limit the fee to cases with a child victim. The act was approved October 22, 2026 and takes effect in 180 days.
+- **Rule id:** `cost-child-victim`
+
+### Amber Alert cost: $25 {#cost-amber}
+
+**Applies.** A $25 Amber Alert cost applies to a conviction or ARD for kidnapping, unlawful restraint, false imprisonment, custody interference, luring and related offenses. The court may excuse it for undue hardship.
+
+- **Applies if:** the cost is read to reach an attempt, solicitation or conspiracy.
+- **Relief:** Court finding of undue hardship.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 40 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 2901 (12 lines), 2902 (6 lines), 2903 (3 lines), 2904 (5 lines), 2905, 2906 (8 lines), 2907, 2909 (2 lines), 2910 (2 lines).
+- **Authority:** [35 P.S. § 7025.4](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2004/0/0153..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read at the General Assembly site: Act 153 of 2004, § 4.
+- **Rule id:** `cost-amber`
+
+### Crime lab fee at actual cost {#cost-lab}
+
+**Depends.** If laboratory services were needed to prosecute the case, the sentence includes a fee for their actual cost. The fee covers Crimes Code and Drug Act offenses, DUI and a few related Vehicle Code offenses. It also applies on ARD and probation without verdict. The laboratory sends the court a statement of charges.
+
+- **Applies if:** laboratory services were needed to prosecute the case.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,540 of the 2,761 lines in the listing, under 327 sections.
+- **Authority:** [42 Pa.C.S. § 1725.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.017.025.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 1725.3(a) lists a crime as defined in 18 § 106, the Drug Act, and 75 §§ 1543(b)(1.1), 3735, 3735.1, 3802 and 3808(a)(2).
+- **Rule id:** `cost-lab`
+
+## Merger
+
+### May merge with another count for sentencing {#merger-general}
+
+**Depends.** Two crimes merge only if they arise from a single criminal act and every statutory element of one is included in the other. When they merge, the court sentences only on the higher graded offense. If either test fails, separate and consecutive sentences are allowed.
+
+- **Applies if:** another count arises from the same act and all elements of one offense are included in the other.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [42 Pa.C.S. § 9765](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.065.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Pairs of offenses were not analyzed.
+- **Rule id:** `merger-general`
+

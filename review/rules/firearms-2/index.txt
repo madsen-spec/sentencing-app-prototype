@@ -1,0 +1,283 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Firearms, part 2 of 3
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms/) · Part 2 (this page) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms-3/)
+
+## Federal firearm rights
+
+### Federal firearm and ammunition ban {#fa-fed-g1}
+
+**Applies.** The maximum exceeds one year, and this is not a state misdemeanor capped at two years or less. Under 18 U.S.C. § 922(g)(1) the person may not possess a firearm or ammunition. The sentence imposed does not matter. The Third Circuit has held the ban unconstitutional for some people and upheld it for others. It asks whether the crime shows a risk of physical violence. The Supreme Court has not decided that question.
+
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed for five years after sentence is served and paid; ten for most drug trafficking, threats and barred gun possession; no end date for a felony that involves a death, most violence (M-1 included), burglary, stalking, escape and more, or while on a sex offense registry for it (28 C.F.R. § 107.50).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,842 of the 2,761 lines in the listing, under 234 sections.
+- **Authority:** [18 U.S.C. § 922(g)(1)](https://www.law.cornell.edu/uscode/text/18/922); [18 U.S.C. § 921(a)(20)](https://www.law.cornell.edu/uscode/text/18/921); [Ray v. Office of Attorney General, 65 A.3d 473 (Pa. Cmwlth. 2013)](https://static.case.law/a3d/65/html/0473-01.html) (persuasive); [Range v. Attorney General, 124 F.4th 218 (3d Cir. 2024) (en banc)](https://www.justice.gov/oip/media/1398046/dl); [Williams v. Attorney General, No. 24-1091 (3d Cir. Oct. 13, 2026) (en banc)](https://www2.ca3.uscourts.gov/opinarch/241091p.pdf); [United States v. Bost, No. 24-1719 (3d Cir. Oct. 13, 2026) (en banc)](https://www2.ca3.uscourts.gov/opinarch/241719p.pdf); [18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm); [U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)](https://www.justice.gov/ffrr) (agency); [18 Pa.C.S. § 905(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.005.000..HTM); [U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)](https://www.justice.gov/ffrr/application) (agency).
+- **Drafting confidence (not a legal opinion):** high. Range: 1995 false statement to get food stamps, ban unconstitutional as applied. Williams: DUI at the highest rate, same result. Bost: upheld where a prior first-degree misdemeanor terroristic threats conviction showed danger. As of December 23, 2026 the Supreme Court had no merits decision on as-applied § 922(g)(1) challenges; more petitions are set for the January 8, 2027 conference (secondary source). § 905 gives inchoate offenses the same grade as the target. § 6318 is at least an F-3. § 2704 carries the penalty for second degree murder. § 2717 is at least a first-degree misdemeanor: the underlying offense must be punishable by more than one year, and the grade is one step higher. § 7107 is graded M-1 but sets its own maximum of one year, so it is left out. Ray: an M-1 counts by its five-year maximum, not by the sentence or the guidelines. Williams says an offense without threats or violence was likely never a basis to disarm (slip op. at 14). Bost leaves closer calls open (slip op. at 13). Restored civil rights (§ 921(a)(20)) rarely help here: United States v. Leuschen, 395 F.3d 155 (3d Cir. 2005), requires the rights to vote, hold office and sit on a jury, and 42 Pa.C.S. § 4502(a)(3) bars jury service after a conviction punishable by more than one year unless pardoned. The Justice Department page says the first 5,000 public applicants could apply from November 4, 2026, and 500 more from January 4, 2027. On December 23, 2026 its application page said that the 5,000 places were taken and that no new application would be accepted until January 2027. In 28 C.F.R. § 107.1 “felony” means any crime that counts under § 921(a)(20), so a Pennsylvania first-degree misdemeanor is one, and a sentence runs until fines and restitution are paid. The ten-year class also takes in stolen or defaced guns, explosives, a weapon on school property and animal abuse. The class with no end date also takes in witness tampering, human trafficking, arson, and a felony with a firearm brandished or discharged.
+- **Rule id:** `fa-fed-g1`
+
+### Federal firearm ban (DUI with a maximum over two years) {#fa-fed-g1-dui}
+
+**Applies.** This DUI has a maximum over two years, so 18 U.S.C. § 922(g)(1) bars possession of firearms and ammunition. In October 2026 the en banc Third Circuit held the ban unconstitutional as applied to one man with a first-degree misdemeanor DUI. It found no threat or violence in the elements and no present danger in his record. The statute remains in force, and further review is possible.
+
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. For an offense of this kind denial is presumed for five years after the sentence is served and paid (28 C.F.R. § 107.50(b)(3)).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 309 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (309 lines).
+- **Authority:** [18 U.S.C. § 922(g)(1)](https://www.law.cornell.edu/uscode/text/18/922); [18 U.S.C. § 921(a)(20)](https://www.law.cornell.edu/uscode/text/18/921); [Williams v. Attorney General, No. 24-1091 (3d Cir. Oct. 13, 2026) (en banc)](https://www2.ca3.uscourts.gov/opinarch/241091p.pdf); [United States v. Bost, No. 24-1719 (3d Cir. Oct. 13, 2026) (en banc)](https://www2.ca3.uscourts.gov/opinarch/241719p.pdf); [18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm); [U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)](https://www.justice.gov/ffrr) (agency); [U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)](https://www.justice.gov/ffrr/application) (agency).
+- **Drafting confidence (not a legal opinion):** high. DUI graded M (six months) or M-2 (two years) falls within the state-misdemeanor exclusion. Williams: 75 Pa.C.S. § 3802(c) with one prior offense; slip op. at 14 to 15 (elements) and 19 to 20 (no present danger). “Yes” here means the statute applies by its terms. A person with a similar record can make the same as-applied argument.
+- **Rule id:** `fa-fed-g1-dui`
+
+### Federal firearm ban if the three-year repeat maximum applied {#fa-fed-g1-repeat}
+
+**Depends.** A first offense of this kind carries one year, which does not trigger 18 U.S.C. § 922(g)(1). A repeat offense carries up to three years, which does. The Supreme Court counts a higher repeat-offender maximum when it actually applied to the case. The court record should show that the case was treated as a second or subsequent offense.
+
+- **Applies if:** the record shows the case was treated as a second or subsequent offense with a three-year maximum.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed for five years after sentence is served and paid; ten for most drug trafficking, threats and barred gun possession; no end date for a felony that involves a death, most violence (M-1 included), burglary, stalking, escape and more, or while on a sex offense registry for it (28 C.F.R. § 107.50).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 13 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (13 lines).
+- **Authority:** [18 U.S.C. § 922(g)(1)](https://www.law.cornell.edu/uscode/text/18/922); [18 U.S.C. § 921(a)(20)](https://www.law.cornell.edu/uscode/text/18/921); [35 P.S. § 780-113(b) (Act 64 of 1972, § 13)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM); [United States v. Rodriquez, 553 U.S. 377 (2008)](https://www.law.cornell.edu/supct/html/06-1646.ZO.html) (persuasive); [Carachuri-Rosendo v. Holder, 560 U.S. 563 (2010)](https://www.law.cornell.edu/supct/html/09-60.ZO.html) (persuasive); [18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm); [U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)](https://www.justice.gov/ffrr) (agency); [U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)](https://www.justice.gov/ffrr/application) (agency).
+- **Drafting confidence (not a legal opinion):** medium. Rodriquez arose under the Armed Career Criminal Act. It counts a recidivist maximum, but says the Government may be unable to prove a qualifying offense if the records do not show that the defendant faced one. Carachuri-Rosendo, an immigration case, rejects reliance on a mere possibility: a recidivist finding counts only if it is part of the record of conviction (n.12).
+- **Rule id:** `fa-fed-g1-repeat`
+
+### Federal firearm ban unless the business-offense exclusion applies {#fa-fed-g1-business}
+
+**Review.** The maximum exceeds two years, which normally triggers 18 U.S.C. § 922(g)(1), and § 922(n) while charges are pending. Federal law excludes offenses pertaining to antitrust violations, unfair trade practices, restraints of trade and similar regulation of business practices. Courts ask whether an effect on competition or consumers is an element. No decision on this offense was found. The ban remains a real risk.
+
+- **Relief:** Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. For an offense of this kind denial is presumed for five years after the sentence is served and paid (28 C.F.R. § 107.50(b)(3)).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 67 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 4107 (45 lines), 4119 (21 lines), 7309.
+- **Authority:** [18 U.S.C. § 922(g)(1)](https://www.law.cornell.edu/uscode/text/18/922); [18 U.S.C. § 921(a)(20)(A)](https://www.law.cornell.edu/uscode/text/18/921); [Boniella v. Commonwealth, 958 A.2d 1069 (Pa. Cmwlth. 2008)](https://static.case.law/a2d/958/html/1069-01.html) (persuasive); [Pitsilides v. Barr, 128 F.4th 203 (3d Cir. 2025)](https://www2.ca3.uscourts.gov/opinarch/213320p.pdf) (persuasive); [18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm); [U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)](https://www.justice.gov/ffrr) (agency); [U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)](https://www.justice.gov/ffrr/application) (agency).
+- **Drafting confidence (not a legal opinion):** medium. Covers §§ 4107, 4119 and 7309. Section 7309 (a lender requiring insurance through a particular agent) is a trade-practice offense graded M-1. Boniella (counterfeiting currency) asks whether the primary purpose of the statute is to protect consumers and competition from economic harm, and whether an effect on them is an element. Pitsilides (§ 5514 bookmaking) applied the same elements test and followed United States v. Schultz, 586 F.3d 526 (7th Cir. 2009). Pitsilides is marked persuasive because Williams, slip op. at 14 n.16, says in discussing the constitutional test that it “does not provide precedential value moving forward”; neither en banc opinion discusses its statutory holding. Applying the elements test, other fraud, gambling and labeling offenses were kept in the main federal rule. Section 4119 was rewritten in 2010 after Commonwealth v. Omar, 981 A.2d 179 (Pa. 2009), struck down the earlier version.
+- **Rule id:** `fa-fed-g1-business`
+
+### Federal firearm ban depends on the underlying offense {#fa-fed-g1-unknown}
+
+**Depends.** The grade and maximum of this offense follow another offense. The federal ban in 18 U.S.C. § 922(g)(1) applies if the maximum is more than one year. A state misdemeanor capped at two years or less is excluded.
+
+- **Applies if:** the maximum, as graded from the underlying offense, is over two years for a misdemeanor or over one year for a felony.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed for five years after sentence is served and paid; ten for most drug trafficking, threats and barred gun possession; no end date for a felony that involves a death, most violence (M-1 included), burglary, stalking, escape and more, or while on a sex offense registry for it (28 C.F.R. § 107.50).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 6 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 3016, 3311.
+- **Authority:** [18 U.S.C. § 922(g)(1)](https://www.law.cornell.edu/uscode/text/18/922); [18 U.S.C. § 921(a)(20)(B)](https://www.law.cornell.edu/uscode/text/18/921); [18 Pa.C.S. § 905(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.005.000..HTM); [18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm); [U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)](https://www.justice.gov/ffrr) (agency); [U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)](https://www.justice.gov/ffrr/application) (agency).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-fed-g1-unknown`
+
+### Federal firearm ban: two-year maximum, no stated grade {#fa-fed-g1-drug2}
+
+**Review.** The maximum here is two years because § 780-114 or § 780-115 doubles a one-year misdemeanor. Federal law excludes a state offense that the state classifies as a misdemeanor and punishes by two years or less. The listing shows no grade for this line. If the offense remains a misdemeanor, 18 U.S.C. § 922(g)(1) does not apply.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (3 lines).
+- **Authority:** [18 U.S.C. § 921(a)(20)(B)](https://www.law.cornell.edu/uscode/text/18/921); [35 P.S. §§ 780-114, 780-115 (Act 64 of 1972, §§ 14, 15)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM).
+- **Drafting confidence (not a legal opinion):** medium. The doubling sections do not state a grade. The underlying Schedule V offense is a misdemeanor under § 13(f)(4).
+- **Rule id:** `fa-fed-g1-drug2`
+
+### Federal firearm ban if the victim was family or a partner {#fa-fed-g9}
+
+**Depends.** If the relationship fits, this is a misdemeanor crime of domestic violence. Under 18 U.S.C. § 922(g)(9) the person may not possess a firearm or ammunition. The grade and sentence do not matter. The person must have had or waived counsel, and had or waived a jury trial if entitled to one. If the only qualifying relationship is dating, a single conviction may stop counting after five years.
+
+- **Applies if:** the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or a current or recent former dating partner.
+- **How long:** No end date, except a single dating-partner conviction (five years).
+- **Relief:** Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 9 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2701 (7 lines), 2718 (2 lines).
+- **Authority:** [18 U.S.C. § 922(g)(9)](https://www.law.cornell.edu/uscode/text/18/922); [18 U.S.C. § 921(a)(33)](https://www.law.cornell.edu/uscode/text/18/921); [United States v. Hayes, 555 U.S. 415 (2009)](https://www.law.cornell.edu/supct/html/07-608.ZS.html); [United States v. Castleman, 572 U.S. 157 (2014)](https://www.law.cornell.edu/supremecourt/text/12-1371); [Voisine v. United States, 579 U.S. 686 (2016)](https://www.law.cornell.edu/supremecourt/text/14-10154); [LaMarche v. Pennsylvania State Police, No. 1847 C.D. 2016 (Pa. Cmwlth. Jan. 25, 2018) (unreported)](https://www.pacourts.us/assets/opinions/Commonwealth/out/1847CD16_1-25-18.pdf) (persuasive); [18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm); [U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)](https://www.justice.gov/ffrr/application) (agency); [U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)](https://www.justice.gov/ffrr) (agency).
+- **Drafting confidence (not a legal opinion):** high. Hayes: the relationship need not be an element of the offense, but it must be proved in a § 922(g)(9) case. The five-year dating rule has conditions, including no later disqualifying conviction; the five years run from the later of the judgment or the end of the custodial or supervisory sentence (§ 921(a)(33)(C)). Castleman: common-law force, including offensive touching, is enough. Voisine: reckless conduct can qualify. No Third Circuit decision directly applying § 922(g)(9) to § 2701(a)(1) was found. The ten years start again after a new federal firearm disability, or after an arrest for a felony, for a misdemeanor crime of domestic violence or for an offense said to involve violence, a threat of violence, a firearm brandished or discharged or an explosive, unless the applicant shows that a court found no misconduct or dismissed the charges on the merits (28 C.F.R. § 107.50(b)(2)(ii), (iii)). The class with no end date is § 107.50(a)(1).
+- **Rule id:** `fa-fed-g9`
+
+### Possible federal domestic violence firearm ban {#fa-fed-g9-review}
+
+**Review.** If the victim was family, a live-in partner or a dating partner, this conviction may be a misdemeanor crime of domestic violence under 18 U.S.C. § 922(g)(9). The offense must have as an element the use or attempted use of physical force, or the threatened use of a deadly weapon. Courts may look to the charging document and plea record. The Commonwealth Court has found that two disorderly conduct pleas qualified.
+
+- **Relief:** Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 35 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 2504 (3 lines), 2701 (3 lines), 2706 (3 lines), 2709, 2709.1 (2 lines), 2713.1 (4 lines), 2902 (2 lines), 3126 (8 lines), 4952 (6 lines), 4953, 5503 (2 lines).
+- **Authority:** [18 U.S.C. § 922(g)(9)](https://www.law.cornell.edu/uscode/text/18/922); [18 U.S.C. § 921(a)(33)](https://www.law.cornell.edu/uscode/text/18/921); [United States v. Castleman, 572 U.S. 157 (2014)](https://www.law.cornell.edu/supremecourt/text/12-1371); [Voisine v. United States, 579 U.S. 686 (2016)](https://www.law.cornell.edu/supremecourt/text/14-10154); [Pennsylvania State Police v. McPherson, 831 A.2d 800 (Pa. Cmwlth. 2003)](https://static.case.law/a2d/831/html/0800-01.html) (persuasive); [Wolak v. Pennsylvania State Police, 898 A.2d 1176 (Pa. Cmwlth. 2006)](https://static.case.law/a2d/898/html/1176-01.html) (persuasive); [U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)](https://www.justice.gov/ffrr/application) (agency); [U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)](https://www.justice.gov/ffrr) (agency); [18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm).
+- **Drafting confidence (not a legal opinion):** medium. The ten years start again after a new federal firearm disability, or after an arrest for a felony, for a misdemeanor crime of domestic violence or for an offense said to involve violence, a threat of violence, a firearm brandished or discharged or an explosive, unless the applicant shows that a court found no misconduct or dismissed the charges on the merits (28 C.F.R. § 107.50(b)(2)(ii), (iii)). The class with no end date is § 107.50(a)(1).
+- **Rule id:** `fa-fed-g9-review`
+
+### While charged: federal ban on receiving firearms {#fa-fed-922n}
+
+**Depends.** Before any conviction, 18 U.S.C. § 922(n) bars a person under indictment for this offense from receiving, shipping or transporting firearms or ammunition. Indictment includes an information. A criminal complaint alone is not named. Section 922(n) does not by its terms bar keeping firearms already owned. Bail conditions may.
+
+- **Applies if:** an indictment or information charging the offense has been filed and is still pending.
+- **How long:** While the indictment or information is pending.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,164 of the 2,761 lines in the listing, under 235 sections.
+- **Authority:** [18 U.S.C. § 922(n)](https://www.law.cornell.edu/uscode/text/18/922); [18 U.S.C. § 921(a)(14), (a)(20)](https://www.law.cornell.edu/uscode/text/18/921).
+- **Drafting confidence (not a legal opinion):** high. Repeat simple possession and similar drug lines are included: an information that charges a second or subsequent offense alleges a three-year maximum (35 P.S. § 780-113(b)). Sections 4107, 4119 and 7309 are left to the business-exclusion entry, which mentions § 922(n). § 7107 is left out because its maximum is one year.
+- **Rule id:** `fa-fed-922n`
+
+### Federal firearm ban if the person is a current drug user {#fa-fed-g3}
+
+**Depends.** Federal law bars an unlawful user of a controlled substance, marijuana included, or a person addicted to one, from having a firearm or ammunition. It turns on regular use that continues into the present, not on this conviction. A similar rule bars a license to carry (18 Pa.C.S. § 6109(e)(1)(vi)). In June 2026 the Supreme Court held that the ban could not reach a man only because he used marijuana a few times a week.
+
+- **Applies if:** the person regularly uses a controlled substance unlawfully, or is addicted to one.
+- **How long:** While the unlawful use or addiction continues.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 462 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. § 5123; 35 P.S. § 780-113 (259 lines); 30 Pa.C.S. § 5502 (54 lines); 75 Pa.C.S. § 3802 (148 lines).
+- **Authority:** [18 U.S.C. § 922(g)(3)](https://www.law.cornell.edu/uscode/text/18/922); [27 C.F.R. § 478.11 (unlawful user), as amended, 91 Fed. Reg. 2698 (Jan. 22, 2026)](https://www.govinfo.gov/content/pkg/FR-2026-01-22/html/2026-01141.htm); [United States v. Hemani, 608 U.S. 772, 779–95 (2026)](https://www.supremecourt.gov/opinions/25pdf/608us2r51_k4lo.pdf); [18 Pa.C.S. § 6109(e)(1)(vi)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Hemani calls itself narrow (608 U.S. at 794–95). It leaves open people who are addicted or intoxicated at the time, laws about particular drugs, § 922(g)(1), and a prosecution with proof that this person’s use, or a certain drug, is dangerous. The definition in 27 C.F.R. § 478.11 is an interim final rule in force since January 22, 2026. It dropped the old inference of current use from one conviction within a year. No final rule was found through December 24, 2026. This entry does not say how the ban treats state-licensed medical marijuana, which a final rule moved to Schedule III on April 28, 2026 (91 Fed. Reg. 22714). It is shown only on charges of getting, having or delivering drugs and on driving or boating under the influence of drugs.
+- **Rule id:** `fa-fed-g3`
+
+## License to carry
+
+### No license to carry (any Drug Act conviction) {#fa-ltcf-drug}
+
+**Applies.** Any conviction under the Drug Act bars a license to carry a firearm. The grade and sentence do not matter. Drug paraphernalia and a small amount of marijuana count. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice. This is separate from the right to possess a firearm.
+
+- **Applies if:** an attempt, solicitation or conspiracy counts as an offense under the Drug Act, which is not settled.
+- **How long:** No end date in the statute.
+- **Relief:** A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Whether an attempt, solicitation or conspiracy is an offense under the Drug Act for § 6109(e)(1)(ii) is not settled.
+- **Reach:** 446 of the 2,761 lines in the listing, under 3 sections: 35 P.S. §§ 780-113 (438 lines), 780-113.1 (5 lines), 780-113.4 (3 lines).
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(ii); § 6109(i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [35 P.S. § 780-113 (Act 64 of 1972, § 13)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM); [18 Pa.C.S. § 6123](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.023.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The condition printed is only for an inchoate charge. A felony drug conspiracy is still caught by § 6109(e)(1)(viii).
+- **Rule id:** `fa-ltcf-drug`
+
+### No license to carry (listed offense) {#fa-ltcf-enumerated}
+
+**Applies.** A conviction of an offense listed in § 6105 bars a license to carry a firearm. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice. If the person holds a license, the court must notify the sheriff within seven days of the conviction.
+
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 204 of the 2,761 lines in the listing, under 32 sections: 18 Pa.C.S. §§ 908, 911 (4 lines), 912, 2502 (10 lines), 2503 (3 lines), 2702 (16 lines), 2703 (4 lines), 2704, 2709.1 (6 lines), 2716 (6 lines), 2901 (12 lines), 2902 (6 lines), 2910 (2 lines), 3121 (12 lines), 3123 (8 lines), 3125 (14 lines), 3301 (29 lines), 3302 (3 lines), 3502 (6 lines), 3503, 3701 (11 lines), 3702 (2 lines), 4952 (24 lines), 4953 (2 lines), 5121 (6 lines), 5122 (2 lines), 5501, 5515 (2 lines), 5516 (4 lines), 6110.1 (2 lines), 6301 (2 lines), 6302.
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(iii), (xiii); § 6109(i), (i.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 Pa.C.S. § 6105(b), (h)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 6123](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.023.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-ltcf-enumerated`
+
+### No license to carry (maximum over one year) {#fa-ltcf-year}
+
+**Applies.** A person charged with or convicted of a crime punishable by more than one year cannot hold a license to carry a firearm. A state misdemeanor capped at two years or less does not count. This offense exceeds that limit. A pending charge is enough. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice.
+
+- **How long:** While charged; after conviction, no end date.
+- **Relief:** A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,752 of the 2,761 lines in the listing, under 232 sections.
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(viii); § 6109(i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM); [18 Pa.C.S. § 6123](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.023.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. § 2717 is at least a first-degree misdemeanor. § 7107 is left out because its maximum is one year. Section 6102 also excludes offenses pertaining to “regulation of business”, which is broader wording than the federal exclusion. After a conviction that rarely matters, because § 6109(e)(1)(xiv) bars anyone the federal ban reaches.
+- **Rule id:** `fa-ltcf-year`
+
+### No license to carry (maximum over one year) {#fa-ltcf-drug-year}
+
+**Applies.** A person charged with or convicted of a crime punishable by more than one year cannot hold a license to carry a firearm. A state misdemeanor capped at two years or less does not count. This offense exceeds that limit. A pending charge is enough. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice.
+
+- **How long:** While charged; after conviction, no end date.
+- **Relief:** A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 412 of the 2,761 lines in the listing, under 3 sections: 35 P.S. §§ 780-113 (404 lines), 780-113.1 (5 lines), 780-113.4 (3 lines).
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(viii); § 6109(i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM); [18 Pa.C.S. § 6123](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.023.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Repeat simple possession and similar lines (three-year maximum) are included, consistent with the Pennsylvania drug-offense entry.
+- **Rule id:** `fa-ltcf-drug-year`
+
+### No license to carry if the § 6105 condition is met {#fa-ltcf-conditional}
+
+**Depends.** Section 6105 lists this offense only when an added fact is present. If that fact is present, the conviction also bars a license to carry a firearm and requires revocation of an existing one. A separate rule bars the license whenever the maximum is over two years.
+
+- **Applies if:** the fact that brings this offense within § 6105(b) is present (see the Pennsylvania firearm entry).
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 108 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 2504 (2 lines), 3921 (16 lines), 3923 (76 lines), 3925 (10 lines), 4906 (3 lines), 4912.
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(iii), (xiii)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 Pa.C.S. § 6105(b), (h)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-ltcf-conditional`
+
+### No license to carry after a third DUI in five years {#fa-ltcf-dui3}
+
+**Depends.** A person barred from purchasing firearms under § 6105(c)(3), for three DUI convictions within five years, is not eligible for a license to carry. This DUI is not itself punishable by enough time to bar a license.
+
+- **Applies if:** this is at least the third DUI conviction on separate occasions within five years.
+- **How long:** Until relief; available after ten years not counting time in custody.
+- **Relief:** Relief under § 6105(e)(2) after ten years, not counting time in custody.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 13 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (13 lines).
+- **Authority:** [18 Pa.C.S. § 6105(c)(3), (e)(2), (h)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 6109(e)(1)(xiii)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-ltcf-dui3`
+
+### No license to carry if the victim was family or a partner {#fa-ltcf-dv}
+
+**Depends.** A person barred from firearms by federal law cannot hold a Pennsylvania license to carry. If this is a misdemeanor crime of domestic violence, the federal bar applies. The person must then surrender any license to the sheriff.
+
+- **Applies if:** the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or a current or recent former dating partner.
+- **How long:** As long as the federal or state firearm ban lasts.
+- **Relief:** A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 9 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2701 (7 lines), 2718 (2 lines).
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(xiii), (xiv)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 U.S.C. § 922(g)(9)](https://www.law.cornell.edu/uscode/text/18/922); [18 Pa.C.S. § 6105.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.002..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-ltcf-dv`
+
+### License to carry at risk if the victim was family or a partner {#fa-ltcf-dv-review}
+
+**Review.** If this conviction is a misdemeanor crime of domestic violence, the federal bar also blocks a license to carry. Whether this offense has the required element of force, or threat with a deadly weapon, can turn on the charging document and plea record. The Commonwealth Court has upheld two license denials that rested on disorderly conduct pleas.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 24 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 2504 (3 lines), 2701 (3 lines), 2706 (3 lines), 2709, 2713.1 (4 lines), 3126 (8 lines), 5503 (2 lines).
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(xiv)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 U.S.C. § 921(a)(33)](https://www.law.cornell.edu/uscode/text/18/921); [Pennsylvania State Police v. McPherson, 831 A.2d 800 (Pa. Cmwlth. 2003)](https://static.case.law/a2d/831/html/0800-01.html); [Wolak v. Pennsylvania State Police, 898 A.2d 1176 (Pa. Cmwlth. 2006)](https://static.case.law/a2d/898/html/1176-01.html).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `fa-ltcf-dv-review`
+
+### No license to carry for at least five years {#fa-ltcf-c10}
+
+**Applies.** A conviction for failing to give up firearms under a protection from abuse order triggers a ban under § 6105(c)(10). A person under that ban is not eligible for a license to carry. The ban ends five years after the latest of the conviction, final release from confinement or final release from supervision.
+
+- **How long:** Five years from the latest of conviction, release or end of supervision.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6105.
+- **Authority:** [18 Pa.C.S. § 6105(c)(10), (h)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 6109(e)(1)(xiii)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-ltcf-c10`
+
+### License to carry: truancy conviction unclear {#fa-ltcf-truancy}
+
+**Review.** Section 6301(a)(2) says a truancy conviction is not a prohibition under § 6105. The license statute separately bars anyone convicted of a crime enumerated in § 6105, and § 6105 lists § 6301. No decision was found on how the two fit together.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6301.
+- **Authority:** [18 Pa.C.S. § 6301(a)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.001.000..HTM); [18 Pa.C.S. § 6109(e)(1)(iii)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. The point is left open.
+- **Rule id:** `fa-ltcf-truancy`
+
+### License to carry depends on the underlying offense {#fa-ltcf-unknown}
+
+**Depends.** The grade and maximum of this offense follow another offense. A person charged with or convicted of a crime punishable by more than one year cannot hold a license to carry. A state misdemeanor capped at two years or less does not count.
+
+- **Applies if:** the maximum, as graded from the underlying offense, is over two years for a misdemeanor or over one year for a felony.
+- **How long:** While charged; after conviction, no end date.
+- **Relief:** A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 6 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 3016, 3311.
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(viii)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-ltcf-unknown`
+
+### License to carry barred unless the business exclusion applies {#fa-ltcf-business}
+
+**Review.** The maximum exceeds two years, which normally bars a license to carry, even while charges are pending. Section 6102 excludes offenses pertaining to antitrust, unfair trade practices, restraints on trade or regulation of business. No decision applying that exclusion to this offense was found. After a conviction, the federal ban, if it applies, bars the license on its own.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 67 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 4107 (45 lines), 4119 (21 lines), 7309.
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(viii)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 Pa.C.S. § 6109(e)(1)(xiv)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM); [18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM); [Pennsylvania State Police v. Pecora, 862 A.2d 734 (Pa. Cmwlth. 2004)](https://static.case.law/a2d/862/html/0734-01.html).
+- **Drafting confidence (not a legal opinion):** medium. Covers §§ 4107, 4119 and 7309. Pecora (federal tax evasion): a trial court had applied the § 6102 exclusion; the Commonwealth Court did not decide that point and upheld the denial because the federal disability remained. See the federal business-exclusion entry for the federal test.
+- **Rule id:** `fa-ltcf-business`
+
+### License to carry may be denied on character and reputation {#fa-ltcf-character}
+
+**Review.** A sheriff may not issue a license to a person whose character and reputation make the person likely to act in a manner dangerous to public safety. The conviction does not decide that question, but the sheriff may consider it. A license may also be revoked for good cause.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 78 of the 2,761 lines in the listing, under 13 sections: 18 Pa.C.S. §§ 913, 2701 (8 lines), 2705, 2707, 2709 (9 lines), 2713, 2713.1 (2 lines), 2718 (2 lines), 5503 (4 lines), 6105 (5 lines), 6105.2, 6111 (6 lines); 75 Pa.C.S. § 3802 (37 lines).
+- **Authority:** [18 Pa.C.S. § 6109(e)(1)(i); § 6109(i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Shown only on lower-level assault, weapons, disorderly conduct and DUI lines. The standard could be applied to other conduct.
+- **Rule id:** `fa-ltcf-character`
+

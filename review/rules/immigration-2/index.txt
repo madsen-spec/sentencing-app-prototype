@@ -1,0 +1,260 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Immigration, part 2 of 3
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration/) · Part 2 (this page) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration-3/)
+
+## Immigration (continued)
+
+### Assault and neglect that can be crimes involving moral turpitude {#imm-agg-cimt}
+
+**Review.** The Third Circuit held that a New Jersey assault with reckless serious injury and extreme indifference to human life is a crime involving moral turpitude. Section 2702(a)(1) is similar. In October 2026 the Board held the same for a reckless South Carolina assault with moderate injury. A deadly weapon, a known officer victim or strangulation adds risk. Other circuits include knowing abuse or neglect of a dependent.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 41 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 2606 (2 lines), 2702 (16 lines), 2702.1 (2 lines), 2713 (8 lines), 2713.1 (7 lines), 2718 (6 lines).
+- **Authority:** [Baptiste v. Att’y Gen., 841 F.3d 601 (3d Cir. 2016)](https://www2.ca3.uscourts.gov/opinarch/144476p.pdf); [Matter of Mercader, 30 I&N Dec. 185 (BIA 2026)](https://justice.gov/eoir/media/1468861/dl?inline=) (agency); [Matter of Danesh, 19 I&N Dec. 669 (BIA 1988)](https://www.justice.gov/eoir/vll/intdec/vol19/3068.pdf) (agency); [Matter of Wu, 27 I&N Dec. 8 (BIA 2017)](https://www.justice.gov/eoir/page/file/957431/download) (agency); [Sunuwar v. Att’y Gen., 989 F.3d 239 (3d Cir. 2021)](https://www2.ca3.uscourts.gov/opinarch/202091p.pdf); [Murillo-Chavez v. Bondi, 128 F.4th 1076 (9th Cir. 2025)](https://cdn.ca9.uscourts.gov/datastore/opinions/2025/02/13/21-1422.pdf) (persuasive); [Gelin v. U.S. Att’y Gen., 837 F.3d 1236 (11th Cir. 2016)](https://media.ca11.uscourts.gov/opinions/pub/files/201512497.pdf) (persuasive); [18 Pa.C.S. § 2702(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Danesh turned on knowledge that the victim was an officer. Section 2702.1(a)(1) requires that knowledge. Section 2702(a)(3) does not: Commonwealth v. Flemings, 652 A.2d 1282 (Pa. 1995), read as quoted in a 2025 Superior Court memorandum. Wu concerned a deadly weapon or force likely to cause great injury (California). Matter of Solon, 24 I&N Dec. 239 (BIA 2007), concerned intentional assault with injury (New York). In Sunuwar the immigration judge sustained a moral turpitude charge on § 2718(a), and the Third Circuit did not reach it. Section 2606 uses the terms of § 2702(a)(1) for an unborn child. Sections 2713 and 2713.1 (neglect and abuse of a care-dependent person) are issue lines. Murillo-Chavez concerned Oregon first-degree criminal mistreatment, and Gelin concerned Florida abuse of an elderly or disabled adult. Zaragoza v. Garland, 52 F.4th 1006 (7th Cir. 2022), is similar (Indiana neglect of a dependent). All three laws require at least knowing conduct. Section 2713(a)(1) and (a)(3) can be committed recklessly, and Hernandez-Cruz v. Att'y Gen., 764 F.3d 281 (3d Cir. 2014), held that endangering a child under § 4304(a)(1) is not a crime involving moral turpitude. No decision was found on §§ 2606, 2702.1, 2713, 2713.1 or 2718 as a crime involving moral turpitude.
+- **Rule id:** `imm-agg-cimt`
+
+### Recklessly endangering: two favorable rulings, but review the record {#imm-reap}
+
+**Review.** The Third Circuit has held that § 2705 is not a crime involving moral turpitude, because it reaches conduct that only may place a person in danger, and that it is not a crime of violence. Other circuits may differ, and the Board has found moral turpitude in other reckless conduct laws. If the record names a child, the child abuse ground needs separate review. No published decision on that point was found.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2705.
+- **Authority:** [Mahn v. Att’y Gen., 767 F.3d 170 (3d Cir. 2014)](https://www2.ca3.uscourts.gov/opinarch/124377p.pdf); [Singh v. Gonzales, 432 F.3d 533 (3d Cir. 2006)](https://www2.ca3.uscourts.gov/opinarch/044261p.pdf); [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** high. Mahn (moral turpitude) and Singh (crime of violence) are both directly on § 2705. The Board described its reckless conduct rulings on other state laws in Matter of Mercader, 30 I&N Dec. 185 (BIA 2026). Circuit law follows the immigration court where venue lies: Matter of Garcia, 28 I&N Dec. 693 (BIA 2023).
+- **Rule id:** `imm-reap`
+
+### Terroristic threats (a)(1): moral turpitude, and violence risk {#imm-threats-a1}
+
+**Depends.** The Third Circuit held that § 2706(a)(1) is a crime involving moral turpitude. In 2002 it also held that terroristic threats is a crime of violence, which is an aggravated felony with a term of imprisonment of at least one year. A 2014 sentencing case went the other way because the threat can concern property, but the immigration definition covers property too. Whether later law undercuts the 2002 ruling is open.
+
+- **Applies if:** the sentence on this count has a maximum of one year or more (suspended time counts), or a moral turpitude ground is met, such as an offense within five years after admission, a second such conviction, or an application for admission or a green card.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 2 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2706 (2 lines).
+- **Authority:** [Javier v. Att’y Gen., 826 F.3d 127 (3d Cir. 2016)](https://www2.ca3.uscourts.gov/opinarch/152781p.pdf); [Bovkun v. Ashcroft, 283 F.3d 166 (3d Cir. 2002)](https://law.resource.org/pub/us/case/reporter/F3/283/283.F3d.166.01-2180.html); [United States v. Brown, 765 F.3d 185 (3d Cir. 2014)](https://www2.ca3.uscourts.gov/opinarch/134442p.pdf); [8 U.S.C. § 1101(a)(43)(F)](https://www.law.cornell.edu/uscode/text/8/1101); [8 U.S.C. § 1227(a)(2)(A)(i), (ii)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** medium. Bovkun predates Borden, Dimaya and the current § 2706 text, and it has not been overruled. Singh v. Gonzales, 432 F.3d 533 (3d Cir. 2006), relied on it. Brown read a sentencing definition limited to force against a person. The domestic violence ground needs a crime of violence against a person. In Liao v. Att'y Gen., No. 19-2477 (3d Cir. May 7, 2021) (non-precedential), the government conceded that § 2706(a)(1) is not a removable crime of domestic violence. A concession is not a holding.
+- **Rule id:** `imm-threats-a1`
+
+### Terroristic threats (a)(2) or (a)(3): the subsection matters {#imm-threats-other}
+
+**Review.** The Third Circuit has treated § 2706 as divisible and held only that (a)(1) is a crime involving moral turpitude. Subsection (a)(2) is a threat to cause evacuation of a building or place. Subsection (a)(3) concerns terror or serious public inconvenience and can be committed recklessly. A 2002 ruling that terroristic threats is a crime of violence came under earlier wording. That risk needs review too.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 4 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2706 (4 lines).
+- **Authority:** [Javier v. Att’y Gen., 826 F.3d 127 (3d Cir. 2016)](https://www2.ca3.uscourts.gov/opinarch/152781p.pdf); [Bovkun v. Ashcroft, 283 F.3d 166 (3d Cir. 2002)](https://law.resource.org/pub/us/case/reporter/F3/283/283.F3d.166.01-2180.html); [18 Pa.C.S. § 2706](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.006.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Larios v. Att'y Gen., 978 F.3d 62 (3d Cir. 2020), also discusses how § 2706 divides. No decision was found that (a)(2) or (a)(3) is or is not a crime involving moral turpitude.
+- **Rule id:** `imm-threats-other`
+
+### Harassment: check the victim relationship and any protection order {#imm-harassment}
+
+**Review.** No published Third Circuit or Board decision on § 2709 was found. It requires intent to harass, annoy or alarm. Subsection (a)(1) reaches minor physical contact, which may fall short of the force a crime of violence requires. Subsection (a)(4) covers threatening words, and (a.1) involves a child. A partner or child victim or a violated protection order adds risk. Section 2713.1(a)(1) raises the same questions.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 13 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2709 (9 lines), 2713.1 (4 lines).
+- **Authority:** [8 U.S.C. § 1227(a)(2)(E)(i), (ii)](https://www.law.cornell.edu/uscode/text/8/1227); [18 U.S.C. § 16(a)](https://www.law.cornell.edu/uscode/text/18/16); [Matter of Dang, 28 I&N Dec. 541 (BIA 2022)](https://justice.gov/eoir/page/file/1497716/download) (agency); [18 Pa.C.S. § 2709](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.009.000..HTM); [18 Pa.C.S. § 2713.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.013.001..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Section 2713.1(a)(1) is the same conduct by a caretaker toward a care-dependent person. Dang held that a Louisiana domestic abuse battery law reaching offensive touching does not require the physical force of 18 U.S.C. § 16(a).
+- **Rule id:** `imm-harassment`
+
+### Stalking: one ground was rejected, others remain {#imm-stalking}
+
+**Review.** The Third Circuit held that § 2709.1(a)(1) is broader than the federal crime of stalking ground, because intent to cause substantial emotional distress is enough, and that it cannot be divided by intent. It resolved no other ground. The Board has held aggravated stalking with threats to be a crime involving moral turpitude. Crime of violence, domestic violence, child abuse and protection order grounds need review.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 7 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2709.1 (6 lines), 2713.1.
+- **Authority:** [Vurimindi v. Att’y Gen., 46 F.4th 134 (3d Cir. 2022)](https://www2.ca3.uscourts.gov/opinarch/191848p.pdf); [Matter of Ajami, 22 I&N Dec. 949 (BIA 1999)](https://www.justice.gov/eoir/vll/intdec/vol22/3405.pdf) (agency); [18 Pa.C.S. § 2709.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.009.001..HTM); [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** high. Vurimindi addressed (a)(1). Subsection (a)(2) uses the same alternative mental states. Ajami concerned Michigan aggravated stalking with a credible threat. Section 2713.1(a)(2) is § 2709.1 conduct toward a care-dependent person.
+- **Rule id:** `imm-stalking`
+
+### If a crime of violence, one year makes it an aggravated felony risk {#imm-cov-general}
+
+**Depends.** A crime of violence is an aggravated felony when the term of imprisonment is at least one year. It must have as an element the use, attempted use or threatened use of physical force against a person or property. Ordinary recklessness is not enough. Extreme recklessness is open in the Third Circuit, and the Ninth Circuit held it enough for murder. Knowingly or intentionally causing injury or death is enough.
+
+- **Applies if:** the sentence on this count has a maximum of one year or more, counting suspended time, and the elements require physical force.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 199 of the 2,761 lines in the listing, under 33 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2507 (12 lines), 2604 (9 lines), 2605 (3 lines), 2606 (2 lines), 2702.1 (4 lines), 2703 (4 lines), 2703.1, 2704 (3 lines), 2707 (2 lines), 2707.1, 2708, 2710, 2712, 2715 (3 lines), 2716 (6 lines), 2717, 2718 (6 lines), 2901 (12 lines), 2902 (6 lines), 3121 (10 lines), 3123 (5 lines), 3124.1, 3125 (12 lines), 3301 (29 lines), 4952 (24 lines), 4953 (2 lines), 4953.1 (2 lines), 4958 (13 lines), 5104.1, 5131 (4 lines); 42 Pa.C.S. § 4583.1 (3 lines).
+- **Authority:** [8 U.S.C. § 1101(a)(43)(F)](https://www.law.cornell.edu/uscode/text/8/1101); [18 U.S.C. § 16(a)](https://www.law.cornell.edu/uscode/text/18/16); [Borden v. United States, 593 U.S. 420 (2021) (plurality opinion)](https://www.law.cornell.edu/supremecourt/text/19-5410); [Delligatti v. United States, 604 U.S. 423 (2025)](https://www.law.cornell.edu/supremecourt/text/23-825); [United States v. Begay, 33 F.4th 1081 (9th Cir. 2022) (en banc)](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/05/05/14-10080.pdf) (persuasive); [Sessions v. Dimaya, 584 U.S. 148 (2018)](https://www.law.cornell.edu/supremecourt/text/15-1498).
+- **Drafting confidence (not a legal opinion):** medium. The charges listed here raise the issue. They are not a finding on each offense. No published immigration decision on these Pennsylvania sections was found except where another rule says so. 18 U.S.C. § 16(b) is void for vagueness (Dimaya), so only § 16(a) counts. Aguilar v. Att'y Gen., 663 F.3d 692 (3d Cir. 2011), found § 3124.1 a crime of violence under § 16(b) and no longer supports that result. McDonald v. Att'y Gen., No. 24-2738 (3d Cir. June 18, 2025) (non-precedential), treats § 2503(b) as a crime of violence. The government has charged § 2718 strangulation as a crime of violence (Sunuwar, 989 F.3d 239). Subsections that turn on the age of the victim have no force element and are left to the child abuse, sexual abuse of a minor and moral turpitude rules.
+- **Rule id:** `imm-cov-general`
+
+### Domestic violence deportation ground may apply {#imm-dv}
+
+**Depends.** A crime of violence against a current or former spouse, a co-parent, a person who lives or lived with the defendant as a spouse, or another person protected by family violence law is a ground of deportation at any sentence. The offense must first be a crime of violence against a person, which depends on its elements. The Board allows the relationship to be proved with evidence outside the record of conviction.
+
+- **Applies if:** the offense is a crime of violence against a person and the victim is a spouse, partner, co-parent or other person protected by family violence law.
+- **Relief:** A limited waiver exists for certain victims of domestic violence and needs specialist review.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The ground does not name attempts. The Board held in 2024 that the child abuse part of the same provision includes them. An attempt may itself be a crime of violence. Conspiracy and solicitation need separate review.
+- **Reach:** 142 of the 2,761 lines in the listing, under 18 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2702 (16 lines), 2703 (4 lines), 2706 (6 lines), 2709.1 (6 lines), 2718 (6 lines), 2901 (12 lines), 2902 (6 lines), 2903 (3 lines), 3121 (10 lines), 3123 (5 lines), 3124.1, 3125 (12 lines), 3126 (6 lines), 3701 (8 lines), 4952 (24 lines), 4953 (2 lines).
+- **Authority:** [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227); [18 U.S.C. § 16(a)](https://www.law.cornell.edu/uscode/text/18/16); [Matter of H. Estrada, 26 I&N Dec. 749 (BIA 2016)](https://www.justice.gov/eoir/file/862581/download) (agency); [Matter of D. Rodriguez, 28 I&N Dec. 815 (BIA 2024)](https://justice.gov/d9/2024-08/4078.pdf) (agency).
+- **Drafting confidence (not a legal opinion):** medium. Simple assault (a)(1) and (a)(2) are excluded because of Popal; (a)(3) is handled in imm-simple-a3. Subsections that turn on the age of the victim have no force element. The waiver is 8 U.S.C. § 1227(a)(7), now read: it is for a victim who was not the primary perpetrator in the relationship. Offensive touching is not enough force: Matter of Dang, 28 I&N Dec. 541 (BIA 2022). For § 2706(a)(1), the government conceded in Liao v. Att'y Gen., No. 19-2477 (3d Cir. May 7, 2021) (non-precedential), that the offense is not a removable crime of domestic violence. Sections 2502, 2503, 3701(a)(1)(i) to (iv), 4952 and 4953 are issue lines. Section 3701(a)(1)(v) is left out because the Third Circuit held that it has no element of violent force (Peppers), and (vi) because it needs no force. No search was made for decisions applying this ground to these sections.
+- **Rule id:** `imm-dv`
+
+### Child abuse, neglect or abandonment deportation ground may apply {#imm-child-abuse}
+
+**Depends.** A conviction for a crime of child abuse, neglect or abandonment is a ground of deportation with no minimum sentence. The Board’s definition is broad. It covers any victim under 18, criminal negligence, slight physical harm, mental harm, acts injurious to morals, sexual exploitation, using a child to traffic drugs, and some endangerment without actual harm. The Third Circuit has followed it. The elements control.
+
+- **Applies if:** the elements of the offense match the federal definition of child abuse, neglect or abandonment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The Board held in 2024 that an attempt can be a crime of child abuse, although the ground does not name attempts. Conspiracy and solicitation need separate review.
+- **Reach:** 190 of the 2,761 lines in the listing, under 35 sections: 18 Pa.C.S. §§ 2502, 2504, 2505 (2 lines), 2701 (5 lines), 2702 (4 lines), 2709 (2 lines), 2901 (8 lines), 2902 (4 lines), 2903 (2 lines), 2910 (2 lines), 3011 (3 lines), 3013 (5 lines), 3027 (8 lines), 3028 (3 lines), 3121 (2 lines), 3122.1 (3 lines), 3123 (3 lines), 3124.2 (4 lines), 3124.3 (2 lines), 3125 (8 lines), 3126 (6 lines), 3127, 3131 (3 lines), 3132 (3 lines), 3133 (4 lines), 3212, 4302 (2 lines), 4304 (4 lines), 5131 (3 lines), 5902 (16 lines), 5903 (14 lines), 6301 (2 lines), 6312 (30 lines), 6318 (28 lines), 6320.
+- **Authority:** [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227); [Matter of Velazquez-Herrera, 24 I&N Dec. 503 (BIA 2008)](https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3610.pdf) (agency); [Matter of Soram, 25 I&N Dec. 378 (BIA 2010)](https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3701.pdf) (agency); [Mondragon-Gonzalez v. Att’y Gen., 884 F.3d 155 (3d Cir. 2018)](https://www2.ca3.uscourts.gov/opinarch/171710p.pdf); [Nunez v. Att’y Gen., 35 F.4th 134 (3d Cir. 2022)](https://www2.ca3.uscourts.gov/opinarch/202651p.pdf); [Matter of Aguilar-Barajas, 28 I&N Dec. 354 (BIA 2021)](https://justice.gov/eoir/page/file/1419101/dl?inline=) (agency); [Matter of D. Rodriguez, 28 I&N Dec. 815 (BIA 2024)](https://justice.gov/d9/2024-08/4078.pdf) (agency).
+- **Drafting confidence (not a legal opinion):** medium. The charges listed here raise the issue. They are not a finding on each offense. Mondragon-Gonzalez (§ 6318(a)(5)) deferred to the Board under Chevron, and Nunez applied the same definition. Islam (3d Cir. Oct. 14, 2026) holds that Loper Bright does not free a panel from earlier decisions that deferred to the Board. It concerned sexual abuse of a minor. No later Third Circuit decision on child abuse was found. Other circuits reach the broad reading on their own, without deferring to the Board: Cruz v. Garland, 101 F.4th 361 (4th Cir. 2024); Sandoval Argueta v. Bondi, 137 F.4th 265 (5th Cir. 2025); Leon-Briviesca v. Blanche, 179 F.4th 1180 (9th Cir. 2026); Reynoso-Salgado v. Blanche, 191 F.4th 521 (7th Cir. 2026); and Saavedra-Villanueva v. Blanche, No. 24-2918 (8th Cir. Nov. 10, 2026). The Eleventh Circuit denied review in three separate opinions: Bastias v. U.S. Att’y Gen., 158 F.4th 1188 (11th Cir. 2025). The Tenth Circuit leaves out criminal negligence that causes no injury: Ibarra v. Holder, 736 F.3d 903 (10th Cir. 2013). Lines graded on a child victim or a minor passenger rest on facts that raise the maximum, which can be elements: Matter of German Santos, 28 I&N Dec. 552 (BIA 2022). For drunk driving with a child in the car, Florez v. Holder, 779 F.3d 207 (2d Cir. 2015), upheld removal under a New York child endangerment law. No decision was found on a DUI or boating law graded for a minor passenger. Hazing can involve an adult student. D. Rodriguez left attempted endangerment open. The other § 4304 lines are in imm-ewoc. Sections 2904, 2909 and 4305 are left out because no authority was found that reaches them. The definition names using a child as a tool in drug trafficking, which is what § 6319 punishes. The lines for making methamphetamine with a child present or hurt, 35 P.S. § 780-113(a)(38), and for distribution to minors, 35 P.S. § 780-114, are issue lines. No decision on these three was found.
+- **Rule id:** `imm-child-abuse`
+
+### Child put at risk: the child abuse ground may reach this offense {#imm-child-abuse-review}
+
+**Review.** This line names a child or a person under 18 who was put at risk or drawn into the offense. The Board reads the child abuse ground broadly. It has applied it to some laws that punish endangering a child with no actual harm, and it lists using a child to traffic drugs. No decision on this Pennsylvania offense was found. The ground needs no minimum sentence, and the elements control.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The Board held in 2024 that an attempt can be a crime of child abuse, although the ground does not name attempts. Conspiracy and solicitation need separate review.
+- **Reach:** 406 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 2802 (6 lines), 2803 (4 lines), 6319 (2 lines); 35 P.S. § 780-113 (127 lines); 30 Pa.C.S. § 5502 (96 lines); 75 Pa.C.S. § 3802 (171 lines).
+- **Authority:** [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227); [Matter of Velazquez-Herrera, 24 I&N Dec. 503 (BIA 2008)](https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3610.pdf) (agency); [Matter of Soram, 25 I&N Dec. 378 (BIA 2010)](https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3701.pdf) (agency); [Matter of D. Rodriguez, 28 I&N Dec. 815 (BIA 2024)](https://justice.gov/d9/2024-08/4078.pdf) (agency).
+- **Drafting confidence (not a legal opinion):** medium. Lines graded on a minor passenger rest on facts that raise the maximum, which can be elements: Matter of German Santos, 28 I&N Dec. 552 (BIA 2022). Florez v. Holder, 779 F.3d 207 (2d Cir. 2015), upheld removal for drunk driving with a child in the car, under a New York child endangerment law. Hazing can involve an adult student.
+- **Rule id:** `imm-child-abuse-review`
+
+### Endangering children: favorable rulings do not cover every grade {#imm-ewoc}
+
+**Review.** The Third Circuit held in 2014 that § 4304(a)(1) is not a crime involving moral turpitude, and in 2018 that § 4304(a)(1), before the 2017 grading change, is not a crime of child abuse. It added that a felony graded for substantial risk of death or serious bodily injury would be one. Subsection (a)(2) and the other grading factors were not decided. The Board treats some similar laws of other states as child abuse.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 12 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4304 (12 lines).
+- **Authority:** [Zhi Fei Liao v. Att’y Gen., 910 F.3d 714 (3d Cir. 2018)](https://www2.ca3.uscourts.gov/opinarch/171825p.pdf); [Hernandez-Cruz v. Att’y Gen., 764 F.3d 281 (3d Cir. 2014)](https://www2.ca3.uscourts.gov/opinarch/133288p.pdf); [Matter of Mendoza Osorio, 26 I&N Dec. 703 (BIA 2016)](https://www.justice.gov/sites/default/files/pages/attachments/2016/02/09/3856.pdf) (agency); [Matter of Rivera-Mendoza, 28 I&N Dec. 184 (BIA 2020)](https://www.justice.gov/eoir/page/file/1347841/dl) (agency); [18 Pa.C.S. § 4304](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.043.004.000..HTM); [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** high. The statement on the felony grade is in footnote 8 of Zhi Fei Liao. It is not the holding, but it is a clear warning. Mendoza Osorio (New York) and Rivera-Mendoza (Oregon) show how the Board treats endangerment and neglect laws. Nunez, 35 F.4th 134 (3d Cir. 2022), repeats that the offense must require a particular likelihood of harm to the child.
+- **Rule id:** `imm-ewoc`
+
+### Corruption of minors: child abuse ground and other risks {#imm-corruption}
+
+**Review.** Subsection (a)(1)(i) reaches any act that tends to corrupt the morals of a minor. The Third Circuit held that a New Jersey law on sexual conduct that would impair a child’s morals is a crime of child abuse. The Board held the same for a New York law on harm to a child’s moral welfare. No published decision on § 6301 was found. Subsection (a)(1)(ii) adds moral turpitude and sexual abuse of a minor risk.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6301 (3 lines).
+- **Authority:** [Nunez v. Att’y Gen., 35 F.4th 134 (3d Cir. 2022)](https://www2.ca3.uscourts.gov/opinarch/202651p.pdf); [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227); [Matter of Mendoza Osorio, 26 I&N Dec. 703 (BIA 2016)](https://www.justice.gov/sites/default/files/pages/attachments/2016/02/09/3856.pdf) (agency); [18 Pa.C.S. § 6301](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.001.000..HTM); [8 U.S.C. § 1101(a)(43)(A)](https://www.law.cornell.edu/uscode/text/8/1101).
+- **Drafting confidence (not a legal opinion):** medium. Subah v. Att'y Gen., No. 05-5525 (3d Cir. 2007) (non-precedential), now read, held that § 6301(a)(1) as it then stood is not a crime involving moral turpitude. It did not decide child abuse. Nunez said that proof of a tendency to harm meets the required likelihood, which is close to the wording of § 6301(a)(1)(i). Subsection (a)(2) concerns truancy.
+- **Rule id:** `imm-corruption`
+
+### Violating a protection order is a separate deportation ground {#imm-protection-order}
+
+**Depends.** A person under a protection order is deportable if a court determines that the person violated a part of the order that protects against credible threats of violence, repeated harassment or bodily injury. No criminal conviction is needed. The Third Circuit held that contempt for sending letters in breach of a no-contact term was enough, whether or not the letters made threats.
+
+- **Applies if:** a court finds the conduct violated a protective term of the order, which includes a no-contact term.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 85 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 2701 (13 lines), 2702 (16 lines), 2706 (6 lines), 2709 (9 lines), 2709.1 (6 lines), 2718 (6 lines), 4952 (24 lines), 4953 (2 lines), 6105 (3 lines).
+- **Authority:** [8 U.S.C. § 1227(a)(2)(E)(ii)](https://www.law.cornell.edu/uscode/text/8/1227); [Sunuwar v. Att’y Gen., 989 F.3d 239 (3d Cir. 2021)](https://www2.ca3.uscourts.gov/opinarch/202091p.pdf); [Matter of Obshatko, 27 I&N Dec. 173 (BIA 2017)](https://www.justice.gov/eoir/page/file/1012211/dl) (agency); [23 Pa.C.S. § 6114](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.014.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Sunuwar concerned contempt under 23 Pa.C.S. § 6114. Obshatko holds that the categorical approach does not apply, so reliable evidence of what the state court determined can be used. The § 6105 lines are limited to a person who is under the order. Lines for another person who accepts or returns the firearm are left out.
+- **Rule id:** `imm-protection-order`
+
+### Murder, rape and similar offenses: aggravated felony risk {#imm-murder-rape}
+
+**Review.** Murder and rape are named aggravated felonies at any sentence. The Board reads murder to include a killing with extreme recklessness and no intent to kill, and has suggested that felony murder counts. It read rape to include any penetration without consent, even slight or by hand. Four circuits reject the by-hand part; the Ninth does not. No Third Circuit ruling was found. The government has charged § 3124.1 as rape.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 70 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2505 (8 lines), 2507 (8 lines), 2604 (9 lines), 3121 (12 lines), 3123 (5 lines), 3124.1, 3125 (12 lines), 3301 (3 lines).
+- **Authority:** [8 U.S.C. § 1101(a)(43)(A)](https://www.law.cornell.edu/uscode/text/8/1101); [Matter of M-W-, 25 I&N Dec. 748 (BIA 2012)](https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3746.pdf) (agency); [Matter of Keeley, 27 I&N Dec. 146 (BIA 2017), rev’d sub nom. Keeley v. Whitaker, 910 F.3d 878 (6th Cir. 2018)](https://www.justice.gov/eoir/page/file/1005701/dl) (agency); [Barrie v. U.S. Att’y Gen., No. 24-12504 (11th Cir. Feb. 19, 2026)](https://media.ca11.uscourts.gov/opinions/pub/files/202412504.pdf) (persuasive); [8 U.S.C. § 1227(a)(2)(A)(iii)](https://www.law.cornell.edu/uscode/text/8/1227); [8 U.S.C. § 1182(h)](https://www.law.cornell.edu/uscode/text/8/1182); [Aberha v. Blanche, No. 24-3126 (9th Cir. Dec. 10, 2026)](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/10/24-3126.pdf) (persuasive).
+- **Drafting confidence (not a legal opinion):** medium. M-W- did not decide felony murder. It said that most states treat a killing during certain felonies as murder, and it rejected an argument because it would have left felony murder out. Arson that causes a death (§ 3301(a)(2) and (a.1)(2)) is graded as murder by statute. § 1182(h) bars the waiver for murder and for attempt or conspiracy to commit it. The four circuits are the Fifth (Perez-Gonzalez v. Holder, 667 F.3d 622 (5th Cir. 2012)), the Sixth (Keeley v. Whitaker), the Eighth (Quito-Guachichulca v. Garland, 122 F.4th 732 (8th Cir. 2024)) and the Eleventh (Barrie). All four were read. The Ninth Circuit reached the Board’s result on December 10, 2026 (Aberha v. Blanche). The § 3124.1 charge appears in Nyamwange v. Att'y Gen., No. 11-3924 (3d Cir. Sept. 12, 2012) (non-precedential), which did not decide it. Whether murder of an unborn child (§ 2604) is murder under federal immigration law is an open question. No Pennsylvania-specific decision was found.
+- **Rule id:** `imm-murder-rape`
+
+### Indecent assault, child under 13: aggravated felony risk {#imm-3126-a7}
+
+**Depends.** The Third Circuit held that § 3126(a)(7) is categorically sexual abuse of a minor, which is an aggravated felony with no minimum sentence. It reaffirmed the governing definition in October 2026. The child abuse and moral turpitude grounds are also at risk.
+
+- **Applies if:** the person is not a U.S. citizen.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 5 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3126 (5 lines).
+- **Authority:** [Cadapan v. Att’y Gen., 749 F.3d 157 (3d Cir. 2014)](https://www2.ca3.uscourts.gov/opinarch/131944p.pdf); [Islam v. Att’y Gen., No. 25-1101 (3d Cir. Oct. 14, 2026)](https://www2.ca3.uscourts.gov/opinarch/251101p.pdf); [8 U.S.C. § 1101(a)(43)(A)](https://www.law.cornell.edu/uscode/text/8/1101).
+- **Drafting confidence (not a legal opinion):** high. Status stays review by design, although Cadapan is directly on point. Cabeda, 971 F.3d 165 (3d Cir. 2020), said in passing that § 3126 can be committed recklessly. Islam (Oct. 14, 2026) followed Cadapan and read the words "for the purpose of" sexual gratification to require a knowing or intentional touching.
+- **Rule id:** `imm-3126-a7`
+
+### Indecent assault of a person under 16: serious immigration risk {#imm-3126-a8}
+
+**Depends.** The Third Circuit held that § 3126(a)(8) is a crime involving moral turpitude. In a 2015 nonprecedential opinion it also held that (a)(8) is sexual abuse of a minor, an aggravated felony with no minimum sentence. In 2020 it reached that result for a New Jersey sexual contact offense with a victim aged 13 to 15 and an actor at least four years older. The child abuse ground is also at risk.
+
+- **Applies if:** the person is not a U.S. citizen.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3126.
+- **Authority:** [Mehboob v. Att’y Gen., 549 F.3d 272 (3d Cir. 2008)](https://www2.ca3.uscourts.gov/opinarch/071799p.pdf); [Ngaruiya v. Att’y Gen., No. 14-3742 (3d Cir. Feb. 20, 2015) (non-precedential)](https://www2.ca3.uscourts.gov/opinarch/143742np.pdf) (persuasive); [Grijalva Martinez v. Att’y Gen., 978 F.3d 860 (3d Cir. 2020)](https://www2.ca3.uscourts.gov/opinarch/191740p.pdf); [Cadapan v. Att’y Gen., 749 F.3d 157 (3d Cir. 2014)](https://www2.ca3.uscourts.gov/opinarch/131944p.pdf); [Islam v. Att’y Gen., No. 25-1101 (3d Cir. Oct. 14, 2026)](https://www2.ca3.uscourts.gov/opinarch/251101p.pdf); [8 U.S.C. § 1101(a)(43)(A)](https://www.law.cornell.edu/uscode/text/8/1101).
+- **Drafting confidence (not a legal opinion):** medium. Ngaruiya is not binding, but it is directly on (a)(8) and follows Cadapan. Islam (Oct. 14, 2026) compared a New York statute with § 3126 and followed Cadapan.
+- **Rule id:** `imm-3126-a8`
+
+### Indecent assault is a moral turpitude risk {#imm-3126-other}
+
+**Review.** Section 3126(a) is divisible, so the subsection in the plea controls. The Third Circuit held subsection (a)(8) to be a crime involving moral turpitude, and treated it as the least culpable form when the record named none. The subsections here involve lack of consent, force, threat or incapacity, so the same charge is likely. The force and threat subsections also raise the crime of violence ground.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 6 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3126 (6 lines).
+- **Authority:** [Mehboob v. Att’y Gen., 549 F.3d 272 (3d Cir. 2008)](https://www2.ca3.uscourts.gov/opinarch/071799p.pdf); [18 Pa.C.S. § 3126](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.031.026.000..HTM); [8 U.S.C. § 1227(a)(2)(A)(i), (ii)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `imm-3126-other`
+
+### Sexual abuse of a minor: aggravated felony risk at any sentence {#imm-sex-minor-af}
+
+**Review.** Sexual abuse of a minor is an aggravated felony with no minimum sentence. When the offense rests only on age, the Supreme Court requires a victim under 16. The Third Circuit held that § 3123(a)(7) does not qualify because recklessness is enough, but a child abuse finding in that case still supported removal. Sexual contact offenses that require a sexual purpose have qualified. Other subsections need review.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 83 of the 2,761 lines in the listing, under 14 sections: 18 Pa.C.S. §§ 3027 (8 lines), 3028 (3 lines), 3121 (2 lines), 3122.1 (3 lines), 3123 (3 lines), 3124.2 (4 lines), 3124.3 (2 lines), 3125 (8 lines), 3133 (2 lines), 4302 (2 lines), 5902 (16 lines), 6301, 6318 (28 lines), 6320.
+- **Authority:** [8 U.S.C. § 1101(a)(43)(A)](https://www.law.cornell.edu/uscode/text/8/1101); [Esquivel-Quintana v. Sessions, 581 U.S. 385 (2017)](https://www.law.cornell.edu/supremecourt/text/16-54); [Cabeda v. Att’y Gen., 971 F.3d 165 (3d Cir. 2020)](https://www2.ca3.uscourts.gov/opinarch/191835p.pdf); [Grijalva Martinez v. Att’y Gen., 978 F.3d 860 (3d Cir. 2020)](https://www2.ca3.uscourts.gov/opinarch/191740p.pdf); [Islam v. Att’y Gen., No. 25-1101 (3d Cir. Oct. 14, 2026)](https://www2.ca3.uscourts.gov/opinarch/251101p.pdf).
+- **Drafting confidence (not a legal opinion):** medium. Several lines are issue lines. The victim can be 16 or 17 under §§ 3027(b), 3028, 3124.2, 3124.3, 3133 and 5902(b.1), and Esquivel-Quintana left open offenses that rest on a relationship of trust. The child abuse ground is not limited to victims under 16: Matter of Aguilar-Barajas, 28 I&N Dec. 354 (BIA 2021).
+- **Rule id:** `imm-sex-minor-af`
+
+### Sexual offenses are commonly charged as moral turpitude {#imm-sex-cimt}
+
+**Review.** The government commonly charges sexual offenses as crimes involving moral turpitude. The Third Circuit has applied the label to one indecent assault subsection. The Board applies it to a sexual offense against a child under 14, or under 16 with a significant age gap, even if the person did not know the age. It also applies it to indecent exposure with lewd intent. Other offenses need review of the elements.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 94 of the 2,761 lines in the listing, under 17 sections: 18 Pa.C.S. §§ 2714, 2910 (2 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3124.2 (7 lines), 3124.3 (2 lines), 3125 (14 lines), 3127 (2 lines), 3129, 3131 (6 lines), 3133 (24 lines), 4302 (3 lines), 5901, 6320, 7507.1 (6 lines).
+- **Authority:** [Mehboob v. Att’y Gen., 549 F.3d 272 (3d Cir. 2008)](https://www2.ca3.uscourts.gov/opinarch/071799p.pdf); [Matter of Jimenez-Cedillo, 27 I&N Dec. 782 (BIA 2020)](https://www.justice.gov/eoir/page/file/1252591/download) (agency); [Matter of Mayorga Ipina, 29 I&N Dec. 110 (BIA 2025)](https://www.justice.gov/eoir/media/1404721/dl) (agency); [8 U.S.C. § 1227(a)(2)(A)(i), (ii)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** medium. Mayorga Ipina concerned a Virginia law that requires an obscene display. Section 3127 has no lewd intent element, so the match is not certain. Section 2714 (secretly giving an intoxicant) requires intent to commit a sexual offense.
+- **Rule id:** `imm-sex-cimt`
+
+### Unlawful contact with a minor: the underlying offense matters {#imm-unlawful-contact}
+
+**Review.** The Third Circuit held that contact under § 6318(a)(5), for sexual abuse of children, is a crime of child abuse. The other paragraphs depend on the purpose of the contact. The law also covers an officer posing as a minor or, since February 2024, as a person having direct contact with children. The Fifth Circuit held a Texas sting conviction to be child abuse. The Board found moral turpitude in a similar Maryland law.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 28 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6318 (28 lines).
+- **Authority:** [Mondragon-Gonzalez v. Att’y Gen., 884 F.3d 155 (3d Cir. 2018)](https://www2.ca3.uscourts.gov/opinarch/171710p.pdf); [Sandoval Argueta v. Bondi, 137 F.4th 265 (5th Cir. 2025)](https://www.ca5.uscourts.gov/opinions/pub/23/23-60080-CV0.pdf) (persuasive); [McKoy v. Att’y Gen., No. 20-3626 (3d Cir. Oct. 26, 2021) (non-precedential)](https://cases.justia.com/federal/appellate-courts/ca3/20-3626/20-3626-2021-10-26.pdf) (persuasive); [Matter of Jimenez-Cedillo, 27 I&N Dec. 782 (BIA 2020)](https://www.justice.gov/eoir/page/file/1252591/download) (agency); [18 Pa.C.S. § 6318](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.018.000..HTM); [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** high. McKoy (non-precedential) held that former § 6318(a)(1), now (a)(1.2), is divisible between a minor and an officer posing as one, and it relied on a charge that named a 15-year-old. That leaves an argument in the Third Circuit when the record shows an officer. Sandoval Argueta rejected the argument because attempts count, and Hsieh v. Bondi, 139 F.4th 337 (4th Cir. 2025), agreed for 18 U.S.C. § 2422(b). In Jimenez-Cedillo (Maryland) the Board declined to find child abuse because no actual child was involved, but in 2024 it held that attempts count: Matter of D. Rodriguez, 28 I&N Dec. 815.
+- **Rule id:** `imm-unlawful-contact`
+
+### Child sexual abuse material: aggravated felony risk at any sentence {#imm-child-porn-af}
+
+**Review.** An offense described in federal child pornography law is an aggravated felony at any sentence. The state and federal definitions must be compared. Since December 28, 2024, § 6312(c) and (d) also reach artificially generated material. In 2018 the Third Circuit held § 6312(d) possession a crime involving moral turpitude. It held a New Jersey possession law too broad for the aggravated felony but still child abuse.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 42 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 3131 (3 lines), 3133, 5903 (8 lines), 6312 (30 lines).
+- **Authority:** [8 U.S.C. § 1101(a)(43)(I)](https://www.law.cornell.edu/uscode/text/8/1101); [Salmoran v. Att’y Gen., 909 F.3d 73 (3d Cir. 2018)](https://www2.ca3.uscourts.gov/opinarch/172683p.pdf); [Moreno v. Att’y Gen., 887 F.3d 160 (3d Cir. 2018)](https://www2.ca3.uscourts.gov/opinarch/171974p.pdf); [8 U.S.C. § 1227(a)(2)(E)(i)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** high. Salmoran (New Jersey) and Moreno (§ 6312(d)) are now read. No published decision was found on whether § 6312 matches the federal child pornography statutes. The § 3131 and § 3133(a)(2) lines are issue lines for images of a person under 18.
+- **Rule id:** `imm-child-porn-af`
+
+### Failure to register: favorable ruling on another state’s law only {#imm-registration}
+
+**Review.** The Third Circuit held that a Minnesota offense of knowingly violating registration duties is not a crime involving moral turpitude. It left open the part on intentionally giving false information. The Board had ruled the other way on a California law. No published decision was found on the Pennsylvania offenses. A separate ground covers convictions under 18 U.S.C. § 2250, the federal registration law.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 40 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 4915.1 (30 lines), 4915.2 (10 lines).
+- **Authority:** [Totimeh v. Att’y Gen., 666 F.3d 109 (3d Cir. 2012)](https://www2.ca3.uscourts.gov/opinarch/103939p.pdf); [8 U.S.C. § 1227(a)(2)(A)(v)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** medium. The Board ruling is Matter of Tobar-Lobo, 24 I&N Dec. 143 (BIA 2007), read only as Totimeh describes it. It may still be followed outside the Third Circuit. The lines for failing to attend counseling are left out because they are not registration duties.
+- **Rule id:** `imm-registration`
+
+### Drug offense may be an aggravated felony at any sentence {#imm-drug-traffic}
+
+**Depends.** Illicit trafficking in a federally controlled substance is an aggravated felony with no minimum sentence. So is a state offense that matches a federal drug felony, which can include getting a drug by fraud. The Third Circuit treats § 780-113(a)(30) as divisible by conduct and drug, and held that intent to deliver cocaine qualifies. Reason to believe a person is a trafficker also bars admission without a conviction.
+
+- **Applies if:** the elements match trafficking or a federal drug felony, and the record ties the conviction to a drug that federal law also controls.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 340 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 2506, 5123, 6319 (2 lines), 7508.2 (2 lines); 35 P.S. §§ 780-113 (329 lines), 780-113.1 (3 lines), 780-113.4 (2 lines).
+- **Authority:** [8 U.S.C. § 1101(a)(43)(B)](https://www.law.cornell.edu/uscode/text/8/1101); [Avila v. Att’y Gen., 826 F.3d 662 (3d Cir. 2016)](https://www2.ca3.uscourts.gov/opinarch/151860p.pdf); [Singh v. Att’y Gen., 839 F.3d 273 (3d Cir. 2016)](https://www2.ca3.uscourts.gov/opinarch/152274p.pdf); [Rosa v. Att’y Gen., 950 F.3d 67 (3d Cir. 2020)](https://www2.ca3.uscourts.gov/opinarch/181765p.pdf); [21 U.S.C. § 843(a)(3)](https://www.law.cornell.edu/uscode/text/21/843); [8 U.S.C. § 1182(a)(2)(A)(i)(II), (C)](https://www.law.cornell.edu/uscode/text/8/1182).
+- **Drafting confidence (not a legal opinion):** medium. High confidence for (a)(30). No decision was found applying the aggravated felony definition to (a)(12), (a)(14), (a)(26) to (a)(29), (a)(36), (a)(38), (a)(39), §§ 780-113.1 and 780-113.4, or 18 Pa.C.S. §§ 2506, 5123, 6319 and 7508.2. They are included because their elements track 21 U.S.C. §§ 841, 843 or 861. Paragraph (a)(36) also covers simple possession of a designer drug, and § 5123(a) covers bringing a drug into a prison. Mismatch: the Board puts a realistic probability burden on the respondent, Matter of Felix-Figueroa, 29 I&N Dec. 157 (BIA 2025). The Third Circuit limits that test where the elements are plainly broader, Singh, 839 F.3d at 286 n.10. Schedules are compared at the time of conviction, Matter of Dor and Martinez v. Att'y Gen., 906 F.3d 281 (3d Cir. 2018). Divisibility by drug has been questioned since Commonwealth v. Beatty, 227 A.3d 1277, and Commonwealth v. Ramsey, 214 A.3d 274. See the concurrence in German Santos v. Att'y Gen., No. 22-2072 (3d Cir. Sept. 22, 2025) (nonprecedential), and Matter of German Santos, 28 I&N Dec. 552 (BIA 2022). Solicitation: Rivers v. Att'y Gen., No. 19-1395 (3d Cir. July 9, 2020) (nonprecedential), put an Arizona solicitation offense outside § 1101(a)(43)(B).
+- **Rule id:** `imm-drug-traffic`
+
+### Marijuana delivery: aggravated felony risk turns on the record {#imm-mj-traffic}
+
+**Depends.** Marijuana trafficking can be an aggravated felony at any sentence, but not if the conviction fails to establish payment or more than a small amount. The Third Circuit held 120.5 grams is not small. Other drug grounds remain at risk either way. The Board held that one (a)(30) marijuana conviction barred asylum and withholding. The state drug act has no hemp exception, so a mismatch may exist after December 20, 2018.
+
+- **Applies if:** the conviction establishes payment or more than a small amount, and the drug matches the federal definition.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 50 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (50 lines).
+- **Authority:** [8 U.S.C. § 1101(a)(43)(B)](https://www.law.cornell.edu/uscode/text/8/1101); [Moncrieffe v. Holder, 569 U.S. 184 (2013)](https://www.law.cornell.edu/supremecourt/text/11-702); [Evanson v. Att’y Gen., 550 F.3d 284 (3d Cir. 2008)](https://www2.ca3.uscourts.gov/opinarch/072509p.pdf); [Catwell v. Att’y Gen., 623 F.3d 199 (3d Cir. 2010)](https://www2.ca3.uscourts.gov/opinarch/084208p.pdf); [Matter of G-L-C-, 29 I&N Dec. 717 (BIA 2026)](https://www.justice.gov/eoir/media/1449211/dl?inline=) (agency); [United States v. Brown, 47 F.4th 147 (3d Cir. 2022), aff’d, 602 U.S. 101 (2024)](https://www2.ca3.uscourts.gov/opinarch/211510p.pdf).
+- **Drafting confidence (not a legal opinion):** medium. Evanson: a § 780-113(a)(30) marijuana conviction is not automatically an aggravated felony, and facts found only in the judgment of sentence cannot supply what is missing. Catwell described a small amount as one or two cigarettes or a few grams. Nonprecedential panels have used 30 grams as a guide, for example Harve v. Att'y Gen., 787 F. App'x 803 (3d Cir. 2019), so the line is not settled. G-L-C- had agreed the conviction was not an aggravated felony. It relied on a large quantity and a sentence of 3 to 5 years. Brown is a federal sentencing case. The government agreed there that the state marijuana definition was broader, so the court did not decide the point. Congress narrowed the federal hemp definition in Pub. L. 119-37, § 781, delayed mostly to December 11, 2026 by Pub. L. 119-103, § 2019, so any mismatch is narrower for later convictions. Dor compares schedules at the time of conviction. The April 2026 rule, 91 Fed. Reg. 22714 (Apr. 28, 2026), moved only FDA-approved products and state-licensed medical marijuana to Schedule III. Marijuana is still a federally controlled substance.
+- **Rule id:** `imm-mj-traffic`
+

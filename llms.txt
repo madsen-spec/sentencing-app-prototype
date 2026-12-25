@@ -1,0 +1,78 @@
+# Colloquy, test version 0.1.1
+
+> A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. It gives the sentencing guideline range, the maximum, any mandatory minimum and the fine for a charge, and what a conviction does to firearms, driving, licenses, immigration status, work and more. Draft: an AI tool drafted the rules, the wording and the code, and no attorney has approved the rules. Every case is made up. Not legal advice.
+
+The pages below are plain text, except the start page, the app, the sample reports, which are PDFs, and the listing, which is a CSV file. Where an address ends in index.txt, the same address without index.txt is the web page.
+
+## Start here
+
+- [Overview](https://madsen-spec.github.io/sentencing-app-prototype/review/index.txt): what the app is for, how it decides, what is tested, what is weak, and the questions to answer
+- [Every main screen](https://madsen-spec.github.io/sentencing-app-prototype/review/screens/index.txt): the way there and, for the phone screens, the text a screen reader is given
+- [Worked examples](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/index.txt): every figure for 16 made-up cases
+- [The rules](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/index.txt): how to read them, and what each area leaves out
+- [The code](https://madsen-spec.github.io/sentencing-app-prototype/code/index.txt): the app’s code, with what each file is for
+- [Start page](https://madsen-spec.github.io/sentencing-app-prototype/): nine tasks for a person who tests the app
+- [The app](https://madsen-spec.github.io/sentencing-app-prototype/app/): needs JavaScript
+
+## Sample reports from one made-up case
+
+- [Short report](https://madsen-spec.github.io/sentencing-app-prototype/samples/short-report.pdf): 3 pages
+- [Full report](https://madsen-spec.github.io/sentencing-app-prototype/samples/full-report.pdf): 27 pages
+- [Client summary](https://madsen-spec.github.io/sentencing-app-prototype/samples/client-summary.pdf): 6 pages
+
+## Worked examples
+
+- [First DUI, general impairment](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/dui-first/index.txt)
+- [Second DUI, highest rate, commercial driver](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/dui-second/index.txt)
+- [A small amount of marijuana, noncitizen](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/marijuana/index.txt)
+- [Third retail theft, licensed nurse](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/retail-theft/index.txt)
+- [Theft of $8,000, noncitizen bank employee](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/theft-noncitizen/index.txt)
+- [Simple assault on a spouse, gun owner in a custody case](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/domestic-assault/index.txt)
+- [Terroristic threats, public school teacher](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/threats-teacher/index.txt)
+- [Fentanyl with intent to deliver, in a school zone](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/fentanyl-school/index.txt)
+- [Cocaine with intent to deliver, public housing](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/cocaine/index.txt)
+- [Carrying a loaded firearm without a license](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/carry/index.txt)
+- [Attempted burglary of an occupied home](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/burglary-attempt/index.txt)
+- [Indecent assault, complainant under 13](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/indecent-assault/index.txt)
+- [Homicide by vehicle while DUI](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/homicide-by-vehicle/index.txt)
+- [Three counts, licensed nurse who owns firearms](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/three-counts/index.txt)
+- [Third-degree murder, no record](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/murder/index.txt)
+- [As charged against an offer](https://madsen-spec.github.io/sentencing-app-prototype/review/cases/offer/index.txt)
+
+## The rules, page by page
+
+- [Rules to check first](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/check/index.txt): 30 rules
+- [Firearms, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms/index.txt): 15 rules
+- [Firearms, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms-2/index.txt): 23 rules
+- [Firearms, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms-3/index.txt): 15 rules
+- [Driving, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/driving/index.txt): 28 rules
+- [Driving, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/driving-2/index.txt): 30 rules
+- [Sex-offense registration](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/registration/index.txt): 27 rules
+- [Immigration, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration/index.txt): 25 rules
+- [Immigration, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration-2/index.txt): 24 rules
+- [Immigration, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration-3/index.txt): 27 rules
+- [Professional licenses, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/licensing/index.txt): 178 rules
+- [Professional licenses, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/licensing-2/index.txt): 92 rules
+- [Professional licenses, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/licensing-3/index.txt): 15 rules
+- [Work and public office, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/work/index.txt): 30 rules
+- [Work and public office, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/work-2/index.txt): 32 rules
+- [Work and public office, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/work-3/index.txt): 40 rules
+- [Family, housing and civic life, part 1 of 4](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic/index.txt): 27 rules
+- [Family, housing and civic life, part 2 of 4](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-2/index.txt): 31 rules
+- [Family, housing and civic life, part 3 of 4](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-3/index.txt): 33 rules
+- [Family, housing and civic life, part 4 of 4](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-4/index.txt): 10 rules
+- [Programs and supervision, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/sentencing/index.txt): 35 rules
+- [Programs and supervision, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/sentencing-2/index.txt): 26 rules
+- [Record clearing](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/record/index.txt): 24 rules
+- [Every rule in one list, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/list/index.txt): 601 rules
+- [Every rule in one list, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/list-2/index.txt): 186 rules
+
+## Data
+
+- [The whole listing](https://madsen-spec.github.io/sentencing-app-prototype/review/offenses-draft.csv): 2,761 lines, with the standard range at each prior record score, the maximum, the fine and any mandatory minimum
+
+In the listing, a column for each area says what a conviction does. **Applies** means the conviction alone brings at least one rule in that area. **Depends** means it turns on a fact. **Review** means the law is unsettled, or the charge alone cannot answer the question. **None found** means the app has no rule. It does not mean there is no consequence.
+
+Codes in the range columns: The symbol < means less than. A cell reading 24–<30 stops short of 30 months. RS: restorative sanctions. P: months of probation. RC: months of restrictive probation conditions. At Level C, (RC) means an eligible person can serve an equal period on restrictive conditions instead of in confinement. SL: statutory limit, the longest lawful minimum, which is half the maximum. LWOP: life without parole. A plus sign means at least. Months are written mo where days (d), hours (h) or years (y) stand beside them. In the gravity score column, the scores that begin with G or H are for murder.
+
+The published Pennsylvania Code still prints 58 lines the old way. In those lines the columns “Printed in the Code” and “Corrected by the Commission” show both.

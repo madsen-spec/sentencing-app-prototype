@@ -1,0 +1,71 @@
+﻿Test version 0.1.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Rules to check first
+
+These 30 rules are for a reader who can check only some of them. Code chose them. For each rule it counted the reasons below, and it took the rules with the most, at least three from each area. A rule that is not here has not been cleared.
+
+- The rule is marked Review.
+- Its drafting confidence is not high.
+- Its text or its notes say that a question is open, or that no decision was found.
+- It rests on a decision of 2025 or 2026.
+- It reaches 500 or more of the 2,761 lines in the listing.
+
+## Firearms
+
+- **Review.** [Federal firearm ban unless the business-offense exclusion applies](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms-2/#fa-fed-g1-business). Why: its status; medium drafting confidence; an open question; rests on a decision of 2025 or 2026 ([Pitsilides v. Barr, 128 F.4th 203 (3d Cir. 2025)](https://www2.ca3.uscourts.gov/opinarch/213320p.pdf) (persuasive)).
+- **Applies.** [Federal firearm and ammunition ban](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms-2/#fa-fed-g1). Why: an open question; rests on decisions of 2025 or 2026 ([Williams v. Attorney General, No. 24-1091 (3d Cir. Oct. 13, 2026) (en banc)](https://www2.ca3.uscourts.gov/opinarch/241091p.pdf); [United States v. Bost, No. 24-1719 (3d Cir. Oct. 13, 2026) (en banc)](https://www2.ca3.uscourts.gov/opinarch/241719p.pdf)); reaches 1,842 lines.
+- **Review.** [License to carry barred unless the business exclusion applies](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/firearms-2/#fa-ltcf-business). Why: its status; medium drafting confidence; an open question.
+
+## Driving
+
+- **Depends.** [1-year loss of commercial privileges for driving while suspended](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/driving-2/#cdl-driving-suspended). Why: medium drafting confidence; an open question.
+- **Depends.** [1 year of ignition interlock, unless the first-offense exception fits](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/driving-2/#interlock-first-graded). Why: medium drafting confidence; an open question.
+- **Depends.** [12-month license suspension, unless the first-offense exemption fits](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/driving/#lic-dui-following-diversion-general). Why: medium drafting confidence; an open question.
+
+## Sex-offense registration
+
+- **Review.** [Possible limit on registration: no sexual act or aim](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/registration/#reg-nonsexual). Why: its status; medium drafting confidence; an open question; rests on a decision of 2025 or 2026 ([Commonwealth v. Shapiro, 2026 PA Super 188 (Aug. 27, 2026)](https://www.pacourts.us/assets/opinions/Superior/out/J-A10010-26%20CORR1.pdf)).
+- **Review.** [Possible limit on registration: acts committed as a juvenile](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/registration/#reg-acts-as-juvenile). Why: its status; medium drafting confidence; an open question.
+- **Depends.** [Mandatory 25 to 50 years, or life, for a repeat sexual offender](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/registration/#sexrepeat). Why: an open question; rests on decisions of 2025 or 2026 ([Commonwealth v. Erler, No. 1230 MDA 2025 (Pa. Super. Aug. 26, 2026) (non-precedential)](https://wwwsecure.pacourts.us/assets/opinions/Superior/out/J-S14022-26m%20-%20106901885371549261.pdf) (persuasive); [Commonwealth v. Jennings, 2026 PA Super 8 (en banc)](https://www.courtlistener.com/opinion/10774475/com-v-jennings-m/)).
+
+## Immigration
+
+- **Review.** [ARD is ordinarily not a conviction, but admissions can change that](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration/#imm-ard). Why: its status; medium drafting confidence; rests on a decision of 2025 or 2026 ([Matter of Mendez Maldonado, 30 I&N Dec. 62 (BIA 2026)](https://www.justice.gov/eoir/media/1462126/dl?inline) (agency)); reaches 2,252 lines.
+- **Review.** [DUI alone is not a named deportation ground, but risks remain](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration-3/#imm-dui). Why: its status; medium drafting confidence; an open question; rests on decisions of 2025 or 2026 ([Roman Sanchez v. Att’y Gen., No. 24-2279 (3d Cir. Aug. 15, 2025)](https://www2.ca3.uscourts.gov/opinarch/242279p.pdf); [Matter of Palma-Olvera, 29 I&N Dec. 355 (BIA 2025)](https://www.justice.gov/eoir/media/1421101/dl) (agency); [Matter of Morales Cuxun, 30 I&N Dec. 121 (BIA 2026)](https://www.justice.gov/eoir/media/1463806/dl?inline) (agency)).
+- **Review.** [Murder, rape and similar offenses: aggravated felony risk](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration-2/#imm-murder-rape). Why: its status; medium drafting confidence; an open question; rests on decisions of 2025 or 2026 ([Barrie v. U.S. Att’y Gen., No. 24-12504 (11th Cir. Feb. 19, 2026)](https://media.ca11.uscourts.gov/opinions/pub/files/202412504.pdf) (persuasive); [Aberha v. Blanche, No. 24-3126 (9th Cir. Dec. 10, 2026)](https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/10/24-3126.pdf) (persuasive)).
+- **Review.** [Assault and neglect that can be crimes involving moral turpitude](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration-2/#imm-agg-cimt). Why: its status; medium drafting confidence; an open question; rests on decisions of 2025 or 2026 ([Matter of Mercader, 30 I&N Dec. 185 (BIA 2026)](https://justice.gov/eoir/media/1468861/dl?inline=) (agency); [Murillo-Chavez v. Bondi, 128 F.4th 1076 (9th Cir. 2025)](https://cdn.ca9.uscourts.gov/datastore/opinions/2025/02/13/21-1422.pdf) (persuasive)).
+- **Review.** [Access device fraud raises fraud, theft and counterfeiting grounds](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration/#imm-access-device). Why: its status; medium drafting confidence; an open question; rests on a decision of 2025 or 2026 ([Matter of A-V-O-, 30 I&N Dec. 44 (BIA 2026)](https://www.justice.gov/eoir/media/1461651/dl?inline) (agency)).
+- **Review.** [A noncitizen needs individual immigration advice before any plea](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/immigration/#imm-advice). Why: its status; rests on a decision of 2025 or 2026 ([Matter of A-V-O-, 30 I&N Dec. 44 (BIA 2026)](https://www.justice.gov/eoir/media/1461651/dl?inline) (agency)); reaches 2,761 lines.
+
+## Professional licenses
+
+- **Review.** [Possible mandatory suspension or revocation of a current license](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/licensing-2/#lic-auctioneers-mandatory) (State Board of Auctioneer Examiners). Why: its status; medium drafting confidence; an open question.
+- **Review.** [Possible sexual offense barring licensure](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/licensing-2/#lic-chiropractic-sexual-5902b) (the same rule for 12 boards). Why: its status; medium drafting confidence; an open question.
+- **Review.** [Possible match to the Board’s schedule](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/licensing-2/#lic-massage-schedule-3027) (State Board of Massage Therapy). Why: its status; medium drafting confidence; an open question.
+
+## Work and public office
+
+- **Review.** [Any offense tied to patient neglect or abuse can bring exclusion](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/work/#health-any-offense). Why: its status; medium drafting confidence; reaches 2,389 lines.
+- **Review.** [Elder-care lifetime ban: struck down, but expect a review](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/work/#eldercare-list-unconstitutional). Why: its status; medium drafting confidence; reaches 869 lines.
+- **Review.** [Educator discipline is possible for this conviction](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/work/#educator-other-discipline). Why: its status; medium drafting confidence; reaches 732 lines.
+
+## Family, housing and civic life
+
+- **Depends.** [No voting while confined on a felony sentence](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic/#civ-voting-felony). Why: an open question; rests on a decision of 2025 or 2026 ([Gray v. Department of State, No. 442 M.D. 2023 (Pa. Cmwlth. Dec. 20, 2024) (unreported), aff’d, No. 2 WAP 2025 (Pa. Oct. 23, 2025)](https://wwwsecure.pacourts.us/assets/opinions/Commonwealth/out/442MD23_12-20-24.pdf?cb=1) (persuasive)); reaches 1,692 lines.
+- **Review.** [Custody court review may apply to this drug conviction](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic/#civ-custody-drug). Why: its status; medium drafting confidence; an open question.
+- **Review.** [Conviction may be used as evidence in a civil lawsuit](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/civic-4/#civ-estoppel-lesser). Why: its status; medium drafting confidence; rests on a decision of 2025 or 2026 ([Dougherty v. Mays, No. 1171 EDA 2025 (Pa. Super. June 10, 2026) (non-precedential)](https://www.pacourts.us/assets/opinions/Superior/out/J-A03006-26m%20-%20106814075362054990.pdf?cb=1) (persuasive)).
+
+## Programs and supervision
+
+- **Review.** [Fourth or later DUI: mandatory jail may bar restrictive probation](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/sentencing/#rp-dui-fourth). Why: its status; medium drafting confidence; an open question.
+- **Review.** [Emergency medical services cost of $20 may be added](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/sentencing-2/#cost-ems). Why: its status; medium drafting confidence.
+- **Review.** [Early probation review is unclear beside an excluded conviction](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/sentencing-2/#pr-other-excluded). Why: its status; an open question.
+
+## Record clearing
+
+- **Depends.** [Drug Act record may be sealed by petition after 7 years](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/record/#rc-drug-ungraded-petition). Why: medium drafting confidence; an open question.
+- **Review.** [Automatic sealing is unsettled beside the drug conviction here](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/record/#rc-other-beside-drug). Why: its status; an open question.
+- **Review.** [Automatic sealing is unsettled because of another conviction here](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/record/#rc-other-drug-automatic). Why: its status; an open question.
+
+[How to read the rules](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/) · [Every rule in one list](https://madsen-spec.github.io/sentencing-app-prototype/review/rules/list/)
+

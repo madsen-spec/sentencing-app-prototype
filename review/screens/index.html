@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Every main screen · Colloquy test version</title>
+<meta name="description" content="Part of a test version of a Pennsylvania sentencing app. Made-up cases, and draft rules that no attorney has approved. Not legal advice.">
+<link rel="icon" type="image/svg+xml" href="../../app/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/public-sans-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/public-sans-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/public-sans-700.woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<link rel="alternate" type="text/plain" href="index.txt" title="This page as plain text">
+</head>
+<body class="doc" data-version="0.1.1">
+<header class="wrap bar"><a class="brand" href="../../"><img src="../../app/favicon.svg" alt="" width="32" height="32">Colloquy</a><nav aria-label="Pages"><a href="../../app/">Open the app</a><a href="../../review/">Overview</a><a href="../../review/screens/" aria-current="page">Screens</a><a href="../../review/cases/">Examples</a><a href="../../review/rules/">Rules</a><a href="../../code/">Code</a></nav></header>
+<main class="wrap">
+<h1 id="every-main-screen">Every main screen</h1>
+<div class="stay" aria-hidden="true"><p>Draft, not approved by an attorney. Not legal advice.</p></div>
+<p class="note"><strong>Test version. Draft.</strong> No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case. <a href="../../">About this test</a></p>
+<p>One made-up case on a phone, from the first search through the plea colloquy and an offer, then the Matrix and the Guide. After that, three iPad screens and one in the dark setting.</p>
+<p>The case is aggravated assault, a loaded firearm carried by a person barred from having one, and a second DUI, with a prior record score of 2. <a href="../../review/cases/three-counts/">The Three counts example</a> adds a deadly weapon, so its figures are higher.</p>
+<p>The pictures were taken from the running app, version 0.1.1, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.</p>
+<p>The text under each phone picture is what the app gives a screen reader, so it can stand in for the picture. It leaves out the bar at the bottom, which moves between Charges, Case, Matrix and Guide. The matrix is written out as a table. A word such as “button” or “heading” at the start of a line names the kind of element. The iPad pictures and the dark one have no text.</p>
+<p>On this page:</p>
+<ul class="contents"><li><a href="#home">Charges</a></li><li><a href="#search">Search results</a></li><li><a href="#charge">One charge</a></li><li><a href="#firearms">Firearms for one charge</a></li><li><a href="#immigration">Immigration for one charge</a></li><li><a href="#case">A case with three charges</a></li><li><a href="#about">About the defendant</a></li><li><a href="#case-for-client">The same case for that defendant</a></li><li><a href="#court">Court view: one charge</a></li><li><a href="#court-total">Court view: all charges</a></li><li><a href="#court-plea">Court view: plea colloquy</a></li><li><a href="#offer">What an offer changes</a></li><li><a href="#matrix">Matrix</a></li><li><a href="#guide">Guide</a></li><li><a href="#score">Prior record score helper</a></li><li><a href="#limits">Sources and limits</a></li><li><a href="#ipad-charge">iPad: the list and a charge side by side</a></li><li><a href="#ipad-case">iPad: a case</a></li><li><a href="#ipad-court">iPad: Court view</a></li><li><a href="#dark-charge">Dark setting: a charge</a></li></ul>
+<h2 id="home">Charges</h2>
+<p><strong>The way there:</strong> The app opens here. The bar at the bottom moves between Charges, Case, Matrix and Guide.</p>
+<p><strong>What to judge:</strong> Whether a lawyer who has never seen the app knows what to do. The yellow parts are only in this test version.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Charges"><img src="../../img/home.png" width="780" height="1688" alt="Charges" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Charges, as text">heading &quot;Charges&quot; [level=1]
+paragraph: Pennsylvania guidelines, 8th Edition. Offenses on or after January 1, 2024.
+paragraph: Test version. No attorney has approved these rules. Use made-up facts, and do not rely on it in a real case.
+search
+  searchbox &quot;Search charges&quot;
+heading &quot;Common charges&quot; [level=2]
+heading &quot;DUI&quot; [level=3]
+list
+  listitem
+    button &quot;First offense&quot;
+  listitem
+    button &quot;Second offense&quot;
+  listitem
+    button &quot;Third offense&quot;
+  listitem
+    button &quot;Refusal&quot;
+  listitem
+    button &quot;After ARD&quot;
+  listitem
+    button &quot;Fleeing police&quot;
+heading &quot;Drugs&quot; [level=3]
+list
+  listitem
+    button &quot;Possession&quot;
+  listitem
+    button &quot;Paraphernalia&quot;
+  listitem
+    button &quot;PWID fentanyl&quot;
+  listitem
+    button &quot;PWID cocaine&quot;
+  listitem
+    button &quot;PWID marijuana&quot;
+  listitem
+    button &quot;PWID meth&quot;
+heading &quot;Assault and threats&quot; [level=3]
+list
+  listitem
+    button &quot;Simple assault&quot;
+  listitem
+    button &quot;Aggravated assault&quot;
+  listitem
+    button &quot;REAP&quot;
+  listitem
+    button &quot;Terroristic threats&quot;
+  listitem
+    button &quot;Strangulation&quot;
+  listitem
+    button &quot;Harassment&quot;
+  listitem
+    button &quot;Stalking&quot;
+heading &quot;Theft and property&quot; [level=3]
+list
+  listitem
+    button &quot;Retail theft&quot;
+  listitem
+    button &quot;Theft&quot;
+  listitem
+    button &quot;Receiving stolen property&quot;
+  listitem
+    button &quot;Burglary&quot;
+  listitem
+    button &quot;Trespass&quot;
+  listitem
+    button &quot;Robbery&quot;
+  listitem
+    button &quot;Criminal mischief&quot;
+  listitem
+    button &quot;Access device fraud&quot;
+heading &quot;Firearms&quot; [level=3]
+list
+  listitem
+    button &quot;Persons not to possess&quot;
+  listitem
+    button &quot;No license&quot;
+  listitem
+    button &quot;Philadelphia carry&quot;
+  listitem
+    button &quot;Altered number&quot;
+heading &quot;Sex offenses and children&quot; [level=3]
+list
+  listitem
+    button &quot;Indecent assault&quot;
+  listitem
+    button &quot;Endangering children&quot;
+  listitem
+    button &quot;Corruption of minors&quot;
+  listitem
+    button &quot;Child sexual abuse material&quot;
+  listitem
+    button &quot;Unlawful contact&quot;
+heading &quot;Not in the list?&quot; [level=2]
+button &quot;Unlisted offense Uses the omnibus score for its grade&quot;
+button &quot;I know the gravity score Goes straight to the guideline range&quot;</pre>
+<h2 id="search">Search results</h2>
+<p><strong>The way there:</strong> Type “aggravated assault.”</p>
+<p><strong>What to judge:</strong> Whether the lines can be told apart quickly. The number on the right is the offense gravity score.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Search results"><img src="../../img/search.png" width="780" height="1688" alt="Search results" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Search results, as text">heading &quot;Charges&quot; [level=1]
+search
+  searchbox &quot;Search charges&quot;: aggravated assault
+  button &quot;Clear search&quot;
+paragraph: 41 lines
+group &quot;Filter by grade&quot;
+  button &quot;F-1&quot;
+  button &quot;F-2&quot;
+  button &quot;F-3&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(1)&quot; [level=2]
+button &quot;Cause serious bodily injury Aggravated assault F-1 Prior offense group 4 18 OGS&quot;
+button &quot;Add to case: Aggravated assault: cause serious bodily injury&quot;
+button &quot;Attempt serious bodily injury Aggravated assault F-1 Prior offense group 4 16 OGS&quot;
+button &quot;Add to case: Aggravated assault: attempt serious bodily injury&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(2)&quot; [level=2]
+button &quot;Cause serious bodily injury to police/enumerated persons Aggravated assault F-1 Prior offense group 4 19 OGS&quot;
+button &quot;Add to case: Aggravated assault: cause serious bodily injury to police/enumerated persons&quot;
+button &quot;Attempt serious bodily injury to police/enumerated persons Aggravated assault F-1 Prior offense group 4 17 OGS&quot;
+button &quot;Add to case: Aggravated assault: attempt serious bodily injury to police/enumerated persons&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(3)&quot; [level=2]
+button &quot;Cause bodily injury to police/enumerated persons Aggravated assault F-2 Prior offense group 3 12 OGS&quot;
+button &quot;Add to case: Aggravated assault: cause bodily injury to police/enumerated persons&quot;
+button &quot;Attempt bodily injury to police/enumerated persons Aggravated assault F-2 Prior offense group 3 10 OGS&quot;
+button &quot;Add to case: Aggravated assault: attempt bodily injury to police/enumerated persons&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(4)&quot; [level=2]
+button &quot;Cause bodily injury with deadly weapon Aggravated assault F-2 Prior offense group 3 14 OGS&quot;
+button &quot;Add to case: Aggravated assault: cause bodily injury with deadly weapon&quot;
+button &quot;Attempt bodily injury with deadly weapon Aggravated assault F-2 Prior offense group 3 12 OGS&quot;
+button &quot;Add to case: Aggravated assault: attempt bodily injury with deadly weapon&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(5)&quot; [level=2]
+button &quot;Cause bodily injury to teacher, etc. Aggravated assault F-2 Prior offense group 3 12 OGS&quot;
+button &quot;Add to case: Aggravated assault: cause bodily injury to teacher, etc.&quot;
+button &quot;Attempt bodily injury to teacher, etc. Aggravated assault F-2 Prior offense group 3 10 OGS&quot;
+button &quot;Add to case: Aggravated assault: attempt bodily injury to teacher, etc.&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(6)&quot; [level=2]
+button &quot;Cause fear of serious bodily injury Aggravated assault F-2 Prior offense group 3 10 OGS&quot;
+button &quot;Add to case: Aggravated assault: cause fear of serious bodily injury&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(7)&quot; [level=2]
+button &quot;Use tear gas/electronic device against police, etc. Aggravated assault F-2 Prior offense group 3 10 OGS&quot;
+button &quot;Add to case: Aggravated assault: use tear gas/electronic device against police, etc.&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(8)&quot; [level=2]
+button &quot;Cause bodily injury (against child under 6 by person at least 18) Aggravated assault F-2 Prior offense group 3 13 OGS&quot;
+button &quot;Add to case: Aggravated assault: cause bodily injury (against child under 6 by person at least 18)&quot;
+button &quot;Attempt bodily injury (against child under 6 by person at least 18) Aggravated assault F-2 Prior offense group 3 11 OGS&quot;
+button &quot;Add to case: Aggravated assault: attempt bodily injury (against child under 6 by person at least 18)&quot;
+heading &quot;18 Pa.C.S. § 2702(a)(9)&quot; [level=2]
+button &quot;Cause serious bodily injury (against child under 13 by person at least 18) Aggravated assault F-1 Prior offense group 3 20 OGS&quot;
+button &quot;Add to case: Aggravated assault: cause serious bodily injury (against child under 13 by person at least 18)&quot;
+button &quot;Attempt serious bodily injury (against child under 13 by person at least 18) Aggravated assault F-1 Prior offense group 3 18 OGS&quot;
+button &quot;Add to case: Aggravated assault: attempt serious bodily injury (against child under 13 by person at least 18)&quot;
+heading &quot;18 Pa.C.S. § 2606(a)&quot; [level=2]
+button &quot;Causes serious bodily injury Aggravated assault of unborn child F-1 Prior offense group 4 20 OGS&quot;
+button &quot;Add to case: Aggravated assault of unborn child (causes serious bodily injury)&quot;
+button &quot;Attempts to cause serious bodily injury Aggravated assault of unborn child F-1 Prior offense group 4 18 OGS&quot;
+button &quot;Add to case: Aggravated assault of unborn child (attempts to cause serious bodily injury)&quot;
+heading &quot;30 Pa.C.S. § 5502.3(a)&quot; [level=2]
+button &quot;Aggravated assault by watercraft while operating under influence F-2 Prior offense group 3 16 OGS&quot;
+button &quot;Add to case: Aggravated assault by watercraft while operating under influence&quot;
+heading &quot;30 Pa.C.S. § 5502.4(a)&quot; [level=2]
+button &quot;Serious bodily injury Aggravated assault by watercraft F-3 Prior offense group 2 11 OGS&quot;
+button &quot;Add to case: Aggravated assault by watercraft (serious bodily injury)&quot;
+heading &quot;75 Pa.C.S. § 3732.1(a)&quot; [level=2]
+button &quot;Aggravated assault by vehicle F-3 Prior offense group 2 11 OGS&quot;
+button &quot;Add to case: Aggravated assault by vehicle&quot;
+button &quot;With one additional factor from each of the following two categories present during the criminal incident: A) DUI conviction or texting (§ 3316) and B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) (Category A and Category B) Aggravated assault by vehicle F-3 Prior offense group 2 15 OGS&quot;
+button &quot;Add to case: Aggravated assault by vehicle: with one additional factor from each of the following two categories present during the criminal incident: A) DUI conviction or texting (§ 3316) and B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) (Category A and Category B)&quot;
+button &quot;With one additional factor from each of the following two categories present during the criminal incident: A) DUI conviction or texting (§ 3316) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category A and Category C) Aggravated assault by vehicle F-3 Prior offense group 2 15 OGS&quot;
+button &quot;Add to case: Aggravated assault by vehicle: with one additional factor from each of the following two categories present during the criminal incident: A) DUI conviction or texting (§ 3316) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category A and Category C)&quot;
+button &quot;With one additional factor from each of the following two categories present during the criminal incident: B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category B and Category C) Aggravated assault by vehicle F-3 Prior offense group 2 13 OGS&quot;
+button &quot;Add to case: Aggravated assault by vehicle: with one additional factor from each of the following two categories present during the criminal incident: B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category B and Category C)&quot;
+button &quot;With one additional factor present during the criminal incident: A) DUI conviction, texting (§ 3316), required to be licensed (§ 1501) or B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category A or Category B or Category C) Aggravated assault by vehicle F-3 Prior offense group 2 13 OGS&quot;
+button &quot;Add to case: Aggravated assault by vehicle: with one additional factor present during the criminal incident: A) DUI conviction, texting (§ 3316), required to be licensed (§ 1501) or B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category A or Category B or Category C)&quot;
+heading &quot;75 Pa.C.S. § 3735.1(a)&quot; [level=2]
+button &quot;Aggravated assault by vehicle while DUI F-2 Prior offense group 3 16 OGS&quot;
+button &quot;Add to case: Aggravated assault by vehicle while DUI&quot;
+heading &quot;75 Pa.C.S. § 3735.1(a.1)&quot; [level=2]
+button &quot;Required to be licensed (§ 1501) or operating privilege suspended/revoked (§ 1543) Aggravated assault by vehicle while DUI F-2 Prior offense group 3 17 OGS&quot;
+button &quot;Add to case: Aggravated assault by vehicle while DUI: required to be licensed (§ 1501) or operating privilege suspended/revoked (§ 1543)&quot;
+heading &quot;18 Pa.C.S. § 3125(a)(1)&quot; [level=2]
+button &quot;Without consent Aggravated indecent assault F-2 Prior offense group 4 15 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: without consent&quot;
+button &quot;Of a child with out consent (victim under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: of a child with out consent (victim under 13 years)&quot;
+heading &quot;18 Pa.C.S. § 3125(a)(2)&quot; [level=2]
+button &quot;Forcible compulsion Aggravated indecent assault F-2 Prior offense group 4 15 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: forcible compulsion&quot;
+button &quot;Of a child/forcible compulsion (victim under 13 years) Aggravated indecent assault F-1 Prior offense group 4 20 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: of a child/forcible compulsion (victim under 13 years)&quot;
+heading &quot;18 Pa.C.S. § 3125(a)(3)&quot; [level=2]
+button &quot;Threat of forcible compulsion Aggravated indecent assault F-2 Prior offense group 4 17 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: threat of forcible compulsion&quot;
+button &quot;Of a child/threat of forcible compulsion (victim under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: of a child/threat of forcible compulsion (victim under 13 years)&quot;
+heading &quot;18 Pa.C.S. § 3125(a)(4)&quot; [level=2]
+button &quot;Unconscious victim Aggravated indecent assault F-2 Prior offense group 4 16 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: unconscious victim&quot;
+button &quot;Of a child/unconscious victim (victim under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: of a child/unconscious victim (victim under 13 years)&quot;
+heading &quot;18 Pa.C.S. § 3125(a)(5)&quot; [level=2]
+button &quot;Substantially impaired victim Aggravated indecent assault F-2 Prior offense group 4 17 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: substantially impaired victim&quot;
+button &quot;Of a child/substantially impaired victim (under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: of a child/substantially impaired victim (under 13 years)&quot;
+heading &quot;18 Pa.C.S. § 3125(a)(6)&quot; [level=2]
+button &quot;Mentally disabled victim Aggravated indecent assault F-2 Prior offense group 4 17 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: mentally disabled victim&quot;
+button &quot;Of a child/mentally disabled victim (under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: of a child/mentally disabled victim (under 13 years)&quot;
+heading &quot;18 Pa.C.S. § 3125(a)(7)&quot; [level=2]
+button &quot;Victim under 13 years Aggravated indecent assault F-2 Prior offense group 4 17 OGS&quot;
+button &quot;Add to case: Aggravated indecent assault: victim under 13 years&quot;
+button &quot;Show 1 more&quot;</pre>
+<h2 id="charge">One charge</h2>
+<p><strong>The way there:</strong> Type “2702(a)(1),” open the first result and choose a prior record score of 2.</p>
+<p><strong>What to judge:</strong> Whether the range, the maximum and the mandatory minimum can be read in a few seconds, and whether the bar helps.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Pictures: One charge"><img src="../../img/charge.png" width="780" height="1688" alt="One charge, picture 1 of 3" loading="lazy"> <img src="../../img/charge-2.png" width="780" height="1688" alt="One charge, picture 2 of 3" loading="lazy"> <img src="../../img/charge-3.png" width="780" height="1688" alt="One charge, picture 3 of 3" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="One charge, as text">article
+  button &quot;Charges&quot;
+  button &quot;Add to case&quot;
+  paragraph: 18 Pa.C.S. § 2702(a)(1)
+  heading &quot;Aggravated assault&quot; [level=1]
+  paragraph: Cause serious bodily injury
+  term: Grade
+  definition: F-1
+  term: Gravity score
+  definition: &quot;18&quot;
+  term: Prior offense group
+  definition: &quot;4&quot;
+  region &quot;Sentence&quot;
+    heading &quot;Prior record score&quot; [level=2]
+    button &quot;Work it out&quot;
+    radiogroup &quot;Prior record score&quot;
+      radio &quot;Prior record score 0, 36–48, level E&quot;: 0 36–48
+      radio &quot;Prior record score 1, 48–60, level E&quot;: 1 48–60
+      radio &quot;Prior record score 2, 60–72, level E&quot; [checked]: 2 60–72
+      radio &quot;Prior record score 3, 72–84, level E&quot;: 3 72–84
+      radio &quot;Prior record score 4, 84–120, matrix prints 84–SL, level E&quot;: 4 84–120
+    paragraph: Standard range for the minimum
+    paragraph
+      strong: 60–72
+      text: months
+    paragraph: 5 to 6 years
+    paragraph: Maximum 20 years. Mandatory minimum depends on the facts.
+    paragraph: Level E. 8th Edition, offenses from January 1, 2024.
+    paragraph
+      text: Under Alleyne, the facts that trigger the minimum for a victim over 60, both ages and that the victim was not a police officer, must be proved to a jury beyond a reasonable doubt, not found by a judge at sentencing. No decision was found that settles whether § 9717 can still be enforced.
+      link &quot;42 Pa.C.S. § 9717(a); Alleyne v. United States, 570 U.S. 99, 103 (2013); Commonwealth v. Russell, 209 A.3d 419, 424–25 &amp; n.8 (Pa. Super. 2019)&quot;
+    figure
+      img &quot;Standard range 60 to 72 months (5 to 6 years). Highest minimum the law allows 10 years. Maximum 20 years.&quot;
+    term: Mitigated
+    definition: 51 to under 60 months
+    term: Aggravated
+    definition: More than 72 up to 81 months
+    term: Maximum
+    definition: 20 years
+    term: Fine
+    definition: Up to $25,000
+    term: Mandatory minimum
+    definition
+      button &quot;Depends&quot;
+  heading &quot;Facts that change the score&quot; [level=2]
+  switch &quot;Attempt, solicitation or conspiracy F-1 offense: one point less. 204 Pa. Code § 303a.3(a)(3)(i)(A)&quot;
+  text: Deadly weapon Possessed adds 2 points. Used adds 3. Not when a weapon is an element of the offense. 204 Pa. Code § 303a.3(b)(5)(i)
+  radiogroup &quot;Deadly weapon&quot;
+    radio &quot;No 60–72&quot; [checked]
+    radio &quot;Possessed 72–84&quot;
+    radio &quot;Used 78–90&quot;
+  switch &quot;Family or household member Adds 2 points for offenses in 18 Pa.C.S. Chapters 25, 27, 29, 30, 31 and 49. 204 Pa. Code § 303a.3(b)(5)(iv)&quot;
+  switch &quot;Criminal gang Adds 2 points when the offense was knowingly committed for a criminal gang. 204 Pa. Code § 303a.3(b)(5)(iii)&quot;
+  paragraph: The court decides these at sentencing. A factor already in the offense or the line is not added again. 204 Pa. Code § 303a.3(b)
+  heading &quot;If convicted&quot; [level=2]
+  button &quot;Firearms Applies Pennsylvania and federal bans; no license to carry&quot;
+  button &quot;Driving Depends 1-year suspension if a vehicle was essentially involved&quot;
+  text: Sex-offense registration None found No rule found
+  button &quot;Immigration Depends Aggravated assault: crime of violence question is unsettled, plus 5 more&quot;
+  button &quot;Professional licenses Applies Listed by 29 of 29 state boards&quot;
+  button &quot;Work and public office Applies School employment, public office&quot;
+  button &quot;Family, housing and civic life Applies Child custody, jury service, DNA sample and 2 more&quot;
+  button &quot;Programs and supervision Applies Disqualifies from an RRRI minimum, plus 3 more&quot;
+  button &quot;Record clearing Applies Felony record cannot be sealed&quot;
+  paragraph: Draft rules, not yet approved by an attorney. No list of consequences is complete.
+  heading &quot;Notes on this line&quot; [level=2]
+  list
+    listitem
+      text: If the person is serving a sentence and the victim was an employee of a jail, prison or other detention facility, this sentence must run after the current one.
+      link &quot;18 Pa.C.S. § 2703(b)&quot;
+    listitem: This statute has more than one line. The score depends on facts the court finds at sentencing, or on a mandatory-minimum provision. Use the line whose facts match. 204 Pa. Code § 303a.3(a)(2)
+  heading &quot;Other lines for 18 Pa.C.S. § 2702(a)(1)&quot; [level=2]
+  button &quot;Aggravated assault: attempt serious bodily injury F-1 16 OGS&quot;
+  heading &quot;Statutes behind the figures&quot; [level=2]
+  link &quot;18 Pa.C.S. §§ 1101, 1103–1104&quot;
+  link &quot;42 Pa.C.S. § 9717&quot;
+  link &quot;42 Pa.C.S. § 9714(a), (d), (g)&quot;
+  link &quot;42 Pa.C.S. § 9714(a.1), (e)&quot;
+  link &quot;42 Pa.C.S. § 9718(a), (c)–(e)&quot;
+  link &quot;42 Pa.C.S. § 9756(a)–(c.2)&quot;
+  link &quot;42 Pa.C.S. § 9726(b)–(d); 18 Pa.C.S. § 1101(8)–(9)&quot;
+  paragraph: 204 Pa. Code § 303a.9, page 3 of the Commission’s listing. Printed there as “Aggravated assault-cause SBI.”</pre>
+<h2 id="firearms">Firearms for one charge</h2>
+<p><strong>The way there:</strong> On the charge page, open Firearms under “If convicted.”</p>
+<p><strong>What to judge:</strong> Whether “Applies” and “Depends” are clear, and whether each rule says what it rests on.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Pictures: Firearms for one charge"><img src="../../img/firearms.png" width="780" height="1688" alt="Firearms for one charge, picture 1 of 2" loading="lazy"> <img src="../../img/firearms-2.png" width="780" height="1688" alt="Firearms for one charge, picture 2 of 2" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Firearms for one charge, as text">dialog &quot;Firearms&quot;
+  banner
+    heading &quot;Firearms&quot; [level=2]
+    paragraph: &quot;Aggravated assault: Cause serious bodily injury&quot;
+    button &quot;Close&quot;
+  heading &quot;Pennsylvania firearm rights&quot; [level=3]
+  article
+    heading &quot;Pennsylvania firearm ban (listed offense)&quot; [level=4]
+    text: Applies
+    paragraph: This offense is listed in § 6105(b). The person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the sentence. The ban starts at the verdict or plea, not at sentencing (§ 6102). Firearms must go to an eligible person outside the household within a reasonable time, at most 60 days. The Superior Court has upheld § 6105 as applied; the state Supreme Court is reviewing it.
+    term: How long
+    definition: No end date; lasts until relief is granted
+    term: Relief
+    definition: &quot;Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).&quot;
+    paragraph
+      link &quot;18 Pa.C.S. § 6105(a), (b), (d)&quot;
+      link &quot;18 Pa.C.S. § 6102 (“conviction”)&quot;
+      link &quot;Commonwealth v. Appleby, 856 A.2d 191 (Pa. Super. 2004)&quot;
+      link &quot;Commonwealth v. Farmer, 329 A.3d 449 (Pa. Super. 2024), appeal pending, 41 MAP 2025 (Pa.)&quot;
+      link &quot;Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)&quot;
+      link &quot;Pennsylvania State Police v. Paulshock, 836 A.2d 110 (Pa. 2003)&quot;
+  article
+    heading &quot;Pennsylvania firearm ban while a protection order is active&quot; [level=4]
+    text: Depends
+    paragraph: This ban comes from the order, not the conviction. A person subject to an active final protection from abuse order may not possess firearms under § 6105(c)(6). An agreed final order may leave out the firearm terms, and its effect then is not settled. The ban covers a temporary order that requires firearms to be given up, and any order that triggers 18 U.S.C. § 922(g)(8). The 60-day transfer period does not apply.
+    paragraph: Applies if the defendant is subject to an active final protection from abuse order, a temporary one that requires relinquishment, or an order that triggers 18 U.S.C. § 922(g)(8)
+    term: How long
+    definition: Ends when the order, or its firearm provision, expires or is vacated
+    term: Relief
+    definition: Application under § 6105(f)(2), with notice to the person who obtained the order.
+    paragraph
+      link &quot;18 Pa.C.S. § 6105(a)(2)(ii), (c)(6), (f)(2)&quot;
+      link &quot;23 Pa.C.S. § 6108(a)(7), (a.1)&quot;
+      link &quot;Pennsylvania State Police v. Gress, No. 711 C.D. 2023 (Pa. Cmwlth. Aug. 13, 2025) (unreported; evenly divided)&quot;
+  heading &quot;Federal firearm rights&quot; [level=3]
+  article
+    heading &quot;Federal firearm and ammunition ban&quot; [level=4]
+    text: Applies
+    paragraph: The maximum exceeds one year, and this is not a state misdemeanor capped at two years or less. Under 18 U.S.C. § 922(g)(1) the person may not possess a firearm or ammunition. The sentence imposed does not matter. The Third Circuit has held the ban unconstitutional for some people and upheld it for others. It asks whether the crime shows a risk of physical violence. The Supreme Court has not decided that question.
+    term: How long
+    definition: No end date; lasts until relief is granted
+    term: Relief
+    definition: Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed for five years after sentence is served and paid; ten for most drug trafficking, threats and barred gun possession; no end date for a felony that involves a death, most violence (M-1 included), burglary, stalking, escape and more, or while on a sex offense registry for it (28 C.F.R. § 107.50).
+    paragraph
+      link &quot;18 U.S.C. § 922(g)(1)&quot;
+      link &quot;18 U.S.C. § 921(a)(20)&quot;
+      link &quot;Ray v. Office of Attorney General, 65 A.3d 473 (Pa. Cmwlth. 2013)&quot;
+      link &quot;Range v. Attorney General, 124 F.4th 218 (3d Cir. 2024) (en banc)&quot;
+      link &quot;Williams v. Attorney General, No. 24-1091 (3d Cir. Oct. 13, 2026) (en banc)&quot;
+      link &quot;United States v. Bost, No. 24-1719 (3d Cir. Oct. 13, 2026) (en banc)&quot;
+      link &quot;18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)&quot;
+      link &quot;U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)&quot;
+      link &quot;18 Pa.C.S. § 905(a)&quot;
+      link &quot;U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)&quot;
+  article
+    heading &quot;While charged: federal ban on receiving firearms&quot; [level=4]
+    text: Depends
+    paragraph: Before any conviction, 18 U.S.C. § 922(n) bars a person under indictment for this offense from receiving, shipping or transporting firearms or ammunition. Indictment includes an information. A criminal complaint alone is not named. Section 922(n) does not by its terms bar keeping firearms already owned. Bail conditions may.
+    paragraph: Applies if an indictment or information charging the offense has been filed and is still pending
+    term: How long
+    definition: While the indictment or information is pending
+    paragraph
+      link &quot;18 U.S.C. § 922(n)&quot;
+      link &quot;18 U.S.C. § 921(a)(14), (a)(20)&quot;
+  heading &quot;License to carry&quot; [level=3]
+  article
+    heading &quot;No license to carry (listed offense)&quot; [level=4]
+    text: Applies
+    paragraph: A conviction of an offense listed in § 6105 bars a license to carry a firearm. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice. If the person holds a license, the court must notify the sheriff within seven days of the conviction.
+    term: How long
+    definition: No end date; lasts until relief is granted
+    term: Relief
+    definition: A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+    paragraph
+      link &quot;18 Pa.C.S. § 6109(e)(1)(iii), (xiii); § 6109(i), (i.1)&quot;
+      link &quot;18 Pa.C.S. § 6105(b), (h)&quot;
+      link &quot;18 Pa.C.S. § 6123&quot;
+  article
+    heading &quot;No license to carry (maximum over one year)&quot; [level=4]
+    text: Applies
+    paragraph: A person charged with or convicted of a crime punishable by more than one year cannot hold a license to carry a firearm. A state misdemeanor capped at two years or less does not count. This offense exceeds that limit. A pending charge is enough. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice.
+    term: How long
+    definition: While charged; after conviction, no end date
+    term: Relief
+    definition: A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+    paragraph
+      link &quot;18 Pa.C.S. § 6109(e)(1)(viii); § 6109(i)&quot;
+      link &quot;18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)&quot;
+      link &quot;18 Pa.C.S. § 6123&quot;
+  heading &quot;Stun guns, explosives and body armor&quot; [level=3]
+  article
+    heading &quot;Cannot have a stun gun or similar device&quot; [level=4]
+    text: Applies
+    paragraph: A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. A violation is a first-degree misdemeanor.
+    term: How long
+    definition: As long as the Pennsylvania firearm ban lasts
+    paragraph
+      link &quot;18 Pa.C.S. § 908.1(c), (d)&quot;
+  article
+    heading &quot;Federal ban on having explosives&quot; [level=4]
+    text: Applies
+    paragraph: Federal law bars a person who is under indictment or information for this offense, or convicted of it, from receiving, possessing, shipping or transporting explosives. The person also cannot get a federal explosives license or handle explosives for a licensed employer. Small arms ammunition is exempt. So is up to 50 pounds of commercial black powder for sporting, recreational or cultural use in antique firearms.
+    term: How long
+    definition: No end date after a conviction; before one, while the indictment or information is pending
+    term: Relief
+    definition: A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
+    paragraph
+      link &quot;18 U.S.C. § 842(i)(1)&quot;
+      link &quot;18 U.S.C. § 841(l)&quot;
+      link &quot;18 U.S.C. § 845(a)(4), (5), (b)&quot;
+      link &quot;18 U.S.C. § 843(b)(1), (6)&quot;
+      link &quot;27 C.F.R. §§ 555.11, 555.26(c)(1)&quot;
+      link &quot;27 C.F.R. § 555.142(c)&quot;
+  article
+    heading &quot;Federal body armor ban if the felony was violent&quot; [level=4]
+    text: Depends
+    paragraph: Federal law bars a person convicted of a felony that is a crime of violence from buying, owning or possessing body armor. After Sessions v. Dimaya, only a felony with force or threatened force as an element counts. It is a defense that the employer certified in writing beforehand that the armor was necessary for safe work and that the person used and kept it only for that work.
+    paragraph: Applies if an element of the felony is the use, attempted use or threatened use of physical force against another’s person or property
+    term: How long
+    definition: No end date
+    term: Relief
+    definition: A pardon, expungement or set-aside may lift the ban. Section 921(a)(20) says that a conviction relieved in one of those ways does not count “for purposes of this chapter,” and § 931 is in the same chapter.
+    paragraph
+      link &quot;18 U.S.C. § 931&quot;
+      link &quot;18 U.S.C. § 16&quot;
+      link &quot;Sessions v. Dimaya, 584 U.S. 148 (2018)&quot;
+      link &quot;Delligatti v. United States, 604 U.S. 423 (2025)&quot;
+      link &quot;United States v. Taylor, 596 U.S. 845 (2022)&quot;
+      link &quot;18 U.S.C. § 921(a)(20)&quot;
+  paragraph: Draft rules, not yet approved by an attorney. Confirm current law before relying on it.</pre>
+<h2 id="immigration">Immigration for one charge</h2>
+<p><strong>The way there:</strong> On the charge page, open Immigration under “If convicted.”</p>
+<p><strong>What to judge:</strong> Whether unsettled law is shown as unsettled.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Immigration for one charge"><img src="../../img/immigration.png" width="780" height="1688" alt="Immigration for one charge" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Immigration for one charge, as text">dialog &quot;Immigration&quot;
+  banner
+    heading &quot;Immigration&quot; [level=2]
+    paragraph: &quot;Aggravated assault: Cause serious bodily injury&quot;
+    button &quot;Close&quot;
+  heading &quot;Immigration&quot; [level=3]
+  article
+    heading &quot;A noncitizen needs individual immigration advice before any plea&quot; [level=4]
+    text: Review
+    paragraph: Any conviction can carry immigration consequences for a noncitizen, including a lawful permanent resident. Counsel must tell the client whether a plea risks deportation. Status, date of admission, prior record, plea wording and sentence all matter. An aggravated felony supports deportation. For pleas after September 17, 2026, the Board also treats it as a bar to immigrant admission. No plea is cleared as safe here.
+    paragraph
+      link &quot;Padilla v. Kentucky, 559 U.S. 356 (2010)&quot;
+      link &quot;8 U.S.C. § 1227(a)(2)(A)(iii)&quot;
+      link &quot;Matter of A-V-O-, 30 I&amp;N Dec. 44 (BIA 2026)&quot;
+  article
+    heading &quot;Aggravated assault: crime of violence question is unsettled&quot; [level=4]
+    text: Depends
+    paragraph: A crime of violence with a prison term of at least one year is an aggravated felony. Ordinary recklessness is not enough, and (a)(1), (2), (8) and (9) cover recklessness. Whether the extreme indifference in (a)(1) is enough is open. The Ninth Circuit says yes for murder. Mayo (2018), which excluded (a)(1), is no longer good law. Attempt requires intent, which adds risk. Subsection (a)(7) covers gas or stun devices.
+    paragraph: Applies if the sentence on this count has a maximum of one year or more, counting suspended time, and the subsection is a crime of violence
+    paragraph
+      link &quot;8 U.S.C. § 1101(a)(43)(F)&quot;
+      link &quot;Borden v. United States, 593 U.S. 420 (2021) (plurality opinion)&quot;
+      link &quot;United States v. Minter, 164 F.4th 243 (3d Cir. 2026)&quot;
+      link &quot;Delligatti v. United States, 604 U.S. 423 (2025)&quot;
+      link &quot;United States v. Begay, 33 F.4th 1081 (9th Cir. 2022) (en banc)&quot;
+      link &quot;18 Pa.C.S. § 2702&quot;
+  article
+    heading &quot;Domestic violence deportation ground may apply&quot; [level=4]
+    text: Depends
+    paragraph: A crime of violence against a current or former spouse, a co-parent, a person who lives or lived with the defendant as a spouse, or another person protected by family violence law is a ground of deportation at any sentence. The offense must first be a crime of violence against a person, which depends on its elements. The Board allows the relationship to be proved with evidence outside the record of conviction.
+    paragraph: Applies if the offense is a crime of violence against a person and the victim is a spouse, partner, co-parent or other person protected by family violence law
+    term: Relief
+    definition: A limited waiver exists for certain victims of domestic violence and needs specialist review.
+    paragraph
+      link &quot;8 U.S.C. § 1227(a)(2)(E)(i)&quot;
+      link &quot;18 U.S.C. § 16(a)&quot;
+      link &quot;Matter of H. Estrada, 26 I&amp;N Dec. 749 (BIA 2016)&quot;
+      link &quot;Matter of D. Rodriguez, 28 I&amp;N Dec. 815 (BIA 2024)&quot;
+  article
+    heading &quot;Mandatory immigration custody can start at arrest or charge&quot; [level=4]
+    text: Depends
+    paragraph: Custody without bond is mandatory for a person who is inadmissible on certain entry or document grounds and is arrested for, charged with, convicted of, or admits burglary, theft, larceny, shoplifting, assault of a law enforcement officer, or a crime resulting in death or serious bodily injury. A conviction is not required. The terms take their meaning from the place where the acts occurred.
+    paragraph: Applies if the person is inadmissible for being here without admission or parole, for immigration fraud or a false claim to citizenship, or for lacking valid entry documents
+    term: Relief
+    definition: Outside this rule, the Third Circuit held in August 2026 that people arrested inside the country years after entering without inspection are entitled to a bond hearing. The Supreme Court is reviewing that question in another case.
+    paragraph
+      link &quot;8 U.S.C. § 1226(c)(1)(E), (c)(2)&quot;
+      link &quot;Buele Morocho v. Warden Philadelphia FDC, Nos. 26-1150, 26-1454 (3d Cir. Aug. 28, 2026)&quot;
+  article
+    heading &quot;If it is a crime involving moral turpitude, no petty offense exception&quot; [level=4]
+    text: Review
+    paragraph: If this offense is a crime involving moral turpitude, one conviction supports deportation when the crime was committed within five years after admission, because a sentence of one year or longer is possible. Two such crimes support it at any time unless they arose from a single scheme, and crimes close in time can still count as two. One also supports inadmissibility. The petty offense exception is not available.
+    term: Relief
+    definition: Some people can seek a waiver under 8 U.S.C. § 1182(h) or a full pardon. Section 1182(h) waives inadmissibility, not deportation. An aggravated felony or short residence bars it for some permanent residents.
+    paragraph
+      link &quot;8 U.S.C. § 1227(a)(2)(A)(i), (ii)&quot;
+      link &quot;8 U.S.C. § 1182(a)(2)(A)&quot;
+      link &quot;Matter of Baeza-Galindo, 29 I&amp;N Dec. 1 (BIA 2025)&quot;
+      link &quot;Matter of Vo, 25 I&amp;N Dec. 426 (BIA 2011)&quot;
+      link &quot;8 U.S.C. § 1182(h)&quot;
+  article
+    heading &quot;Assault and neglect that can be crimes involving moral turpitude&quot; [level=4]
+    text: Review
+    paragraph: The Third Circuit held that a New Jersey assault with reckless serious injury and extreme indifference to human life is a crime involving moral turpitude. Section 2702(a)(1) is similar. In October 2026 the Board held the same for a reckless South Carolina assault with moderate injury. A deadly weapon, a known officer victim or strangulation adds risk. Other circuits include knowing abuse or neglect of a dependent.
+    paragraph
+      link &quot;Baptiste v. Att’y Gen., 841 F.3d 601 (3d Cir. 2016)&quot;
+      link &quot;Matter of Mercader, 30 I&amp;N Dec. 185 (BIA 2026)&quot;
+      link &quot;Matter of Danesh, 19 I&amp;N Dec. 669 (BIA 1988)&quot;
+      link &quot;Matter of Wu, 27 I&amp;N Dec. 8 (BIA 2017)&quot;
+      link &quot;Sunuwar v. Att’y Gen., 989 F.3d 239 (3d Cir. 2021)&quot;
+      link &quot;Murillo-Chavez v. Bondi, 128 F.4th 1076 (9th Cir. 2025)&quot;
+      link &quot;Gelin v. U.S. Att’y Gen., 837 F.3d 1236 (11th Cir. 2016)&quot;
+      link &quot;18 Pa.C.S. § 2702(a)&quot;
+  article
+    heading &quot;If removable on a criminal ground, detention without bond may follow&quot; [level=4]
+    text: Review
+    paragraph: Immigration custody is mandatory after release for a person inadmissible on criminal grounds, or deportable for an aggravated felony, a drug or firearm offense, two crimes involving moral turpitude, or one within five years of admission with a sentence of at least one year. The statute allows release only to protect witnesses, but the Third Circuit requires a bond hearing once detention becomes unreasonably long.
+    paragraph
+      link &quot;8 U.S.C. § 1226(c)(1)(A)-(C), (4)&quot;
+      link &quot;German Santos v. Warden Pike Cnty. Corr. Facility, 965 F.3d 203 (3d Cir. 2020)&quot;
+  article
+    heading &quot;Violating a protection order is a separate deportation ground&quot; [level=4]
+    text: Depends
+    paragraph: A person under a protection order is deportable if a court determines that the person violated a part of the order that protects against credible threats of violence, repeated harassment or bodily injury. No criminal conviction is needed. The Third Circuit held that contempt for sending letters in breach of a no-contact term was enough, whether or not the letters made threats.
+    paragraph: Applies if a court finds the conduct violated a protective term of the order, which includes a no-contact term
+    paragraph
+      link &quot;8 U.S.C. § 1227(a)(2)(E)(ii)&quot;
+      link &quot;Sunuwar v. Att’y Gen., 989 F.3d 239 (3d Cir. 2021)&quot;
+      link &quot;Matter of Obshatko, 27 I&amp;N Dec. 173 (BIA 2017)&quot;
+      link &quot;23 Pa.C.S. § 6114&quot;
+  article
+    heading &quot;Immigration law uses its own definition of conviction&quot; [level=4]
+    text: Review
+    paragraph: A formal judgment of guilt is a conviction, even with no further penalty. So is a case with adjudication withheld if there was a finding of guilt, a guilty or no contest plea, or an admission of facts sufficient for guilt, and the judge ordered any punishment, penalty or restraint on liberty. A state label or a later dismissal does not control by itself.
+    term: Relief
+    definition: A conviction vacated for a legal or procedural defect does not count. One vacated to avoid immigration consequences still does. The Third Circuit treats a judgment as not final while a direct appeal as of right is pending. A later collateral attack does not have that effect.
+    paragraph
+      link &quot;8 U.S.C. § 1101(a)(48)(A)&quot;
+      link &quot;Frias-Camilo v. Att’y Gen., 826 F.3d 699 (3d Cir. 2016)&quot;
+      link &quot;Acosta v. Ashcroft, 341 F.3d 218 (3d Cir. 2003)&quot;
+      link &quot;Rodriguez v. Att’y Gen., 844 F.3d 392 (3d Cir. 2016)&quot;
+      link &quot;Orabi v. Att’y Gen., 738 F.3d 535 (3d Cir. 2014)&quot;
+  article
+    heading &quot;The full maximum of the sentence counts, including suspended time&quot; [level=4]
+    text: Review
+    paragraph: A sentence includes all confinement ordered, even if suspended. A Pennsylvania minimum and maximum sentence is measured by its maximum, so 11 1/2 to 23 months is more than one year. Exactly one year meets a one-year test. House arrest with electronic monitoring, or confinement served on probation, can count. Two or more convictions totaling five years or more of confinement are a separate ground of inadmissibility.
+    term: Relief
+    definition: Under a 2019 Attorney General decision, a later order that changes a sentence counts only if it corrects a legal or procedural defect in the criminal case.
+    paragraph
+      link &quot;8 U.S.C. § 1101(a)(48)(B)&quot;
+      link &quot;Bovkun v. Ashcroft, 283 F.3d 166 (3d Cir. 2002)&quot;
+      link &quot;Drakes v. Zimski, 240 F.3d 246 (3d Cir. 2001)&quot;
+      link &quot;Ilchuk v. Att’y Gen., 434 F.3d 618 (3d Cir. 2006)&quot;
+      link &quot;Matter of Boye, 29 I&amp;N Dec. 826 (BIA 2026)&quot;
+      link &quot;Matter of Thomas &amp; Thompson, 27 I&amp;N Dec. 674 (A.G. 2019)&quot;
+      link &quot;8 U.S.C. § 1182(a)(2)(B)&quot;
+  paragraph: Draft rules, not yet approved by an attorney. Confirm current law before relying on it.</pre>
+<h2 id="case">A case with three charges</h2>
+<p><strong>The way there:</strong> Add “2702(a)(1),” “persons not to possess within reach” and “dui 2nd offense highest” from the search, then choose Case in the bar at the bottom. The prior record score is 2.</p>
+<p><strong>What to judge:</strong> Whether the totals are right, and whether the difference between concurrent and consecutive is plain.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Pictures: A case with three charges"><img src="../../img/case.png" width="780" height="1688" alt="A case with three charges, picture 1 of 3" loading="lazy"> <img src="../../img/case-2.png" width="780" height="1688" alt="A case with three charges, picture 2 of 3" loading="lazy"> <img src="../../img/case-3.png" width="780" height="1688" alt="A case with three charges, picture 3 of 3" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="A case with three charges, as text">heading &quot;Case&quot; [level=1]
+button &quot;Court view&quot;
+button &quot;Saved cases&quot;
+button &quot;New case&quot;
+text: Case name
+textbox &quot;Case name&quot;
+  /placeholder: A made-up name
+text: Prior record score
+button &quot;Work it out&quot;
+radiogroup &quot;Prior record score&quot;
+  radio &quot;Prior record score 0&quot;: &quot;0&quot;
+  radio &quot;Prior record score 1&quot;: &quot;1&quot;
+  radio &quot;Prior record score 2&quot; [checked]: &quot;2&quot;
+  radio &quot;Prior record score 3&quot;: &quot;3&quot;
+  radio &quot;Prior record score 4&quot;: &quot;4&quot;
+paragraph: Prior DUI convictions are left out of the score for a DUI charge. If that lowers it, open the DUI charge and score it separately. 204 Pa. Code § 303a.4(b)(4)
+button &quot;About the defendant Citizenship, firearms, licenses, work and family&quot;
+heading &quot;Charges&quot; [level=2]
+button &quot;Add&quot;
+button &quot;1 Aggravated assault Cause serious bodily injury Minimum 60 to 72 months (5 to 6 years) Max 20 years See the note on this line&quot;
+checkbox &quot;Count charge 1&quot; [checked]
+button &quot;2 Firearms: persons not to possess Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Minimum 60 to 72 months (5 to 6 years) Max 20 years&quot;
+checkbox &quot;Count charge 2&quot; [checked]
+button &quot;3 DUI Highest rate of alcohol: BAC at least .16 (2nd offense) Minimum 5 to 8 months Max 5 years Mandatory 90 days See the note on this line&quot;
+checkbox &quot;Count charge 3&quot; [checked]
+button &quot;Compare with an offer Copies these charges so you can change them&quot;
+button &quot;Plea colloquy What the record must show, with these figures&quot;
+heading &quot;Total exposure&quot; [level=2]
+text: Maximum Concurrent 20 years Consecutive 45 years Guideline range for the minimum Concurrent 60 to 72 months
+emphasis: 5 to 6 years
+text: Consecutive 125 to 152 months
+emphasis: 10.4 to 12.7 years
+text: &quot;Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. Mandatory minimum 90 days It could be higher on the facts of charge 1. Fines $1,500 to $60,000&quot;
+heading &quot;What can change the totals 6&quot; [level=2]
+  button &quot;What can change the totals 6&quot;
+heading &quot;If convicted on every charge&quot; [level=2]
+button &quot;Firearms Applies Pennsylvania and federal bans; no license to carry&quot;
+button &quot;Driving Applies 18-month license suspension&quot;
+text: Sex-offense registration None found No rule found
+button &quot;Immigration Depends Firearm or explosive device: deportation ground at any sentence, plus 8 more&quot;
+button &quot;Professional licenses Applies Listed by 29 of 29 state boards&quot;
+button &quot;Work and public office Applies School employment, public office&quot;
+button &quot;Family, housing and civic life Applies Child custody, jury service, DNA sample and 2 more&quot;
+button &quot;Programs and supervision Applies Disqualifies from an RRRI minimum, plus 4 more&quot;
+button &quot;Record clearing Applies Felony record cannot be sealed&quot;
+paragraph: Draft rules, not yet approved by an attorney. No list of consequences is complete.
+heading &quot;Reports&quot; [level=2]
+button &quot;Short report PDF with every figure and one line per area&quot;
+button &quot;Full report PDF with every rule, relief and citation&quot;
+button &quot;Client summary PDF in plain language&quot;</pre>
+<h2 id="about">About the defendant</h2>
+<p><strong>The way there:</strong> In Case, open “About the defendant.” Choose “Owns firearms” and “Licensed or regulated work,” then Nursing.</p>
+<p><strong>What to judge:</strong> Whether these are the right questions, and whether any is missing.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: About the defendant"><img src="../../img/about.png" width="780" height="1688" alt="About the defendant" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="About the defendant, as text">dialog &quot;About the defendant&quot;
+  banner
+    heading &quot;About the defendant&quot; [level=2]
+    paragraph: Adds a section for this person here and in the reports.
+    button &quot;Close&quot;
+  button &quot;Not a U.S. citizen&quot;
+  button &quot;Owns firearms&quot; [pressed]
+  button &quot;Commercial driver&quot;
+  button &quot;Licensed or regulated work&quot; [pressed]
+  button &quot;Works with children&quot;
+  button &quot;Works in health or elder care&quot;
+  button &quot;Custody case&quot;
+  button &quot;Public employee&quot;
+  button &quot;Military&quot;
+  button &quot;Public housing or benefits&quot;
+  text: License or job
+  combobox &quot;License or job&quot;
+    option &quot;Add another license or job&quot; [selected]
+    group
+      option &quot;State Board of Accountancy&quot;
+      option &quot;State Architects Licensure Board&quot;
+      option &quot;State Board of Auctioneer Examiners&quot;
+      option &quot;State Board of Barber Examiners&quot;
+      option &quot;State Board of Certified Real Estate Appraisers&quot;
+      option &quot;State Board of Chiropractic&quot;
+      option &quot;State Board of Cosmetology&quot;
+      option &quot;State Board of Crane Operators&quot;
+      option &quot;State Board of Dentistry&quot;
+      option &quot;State Registration Board for Professional Engineers, Land Surveyors and Geologists&quot;
+      option &quot;State Board of Funeral Directors&quot;
+      option &quot;State Board of Landscape Architects&quot;
+      option &quot;State Board of Massage Therapy&quot;
+      option &quot;State Board of Medicine&quot;
+      option &quot;Navigation Commission for the Delaware River and its Navigable Tributaries&quot;
+      option &quot;State Board of Examiners of Nursing Home Administrators&quot;
+      option &quot;State Board of Occupational Therapy Education and Licensure&quot;
+      option &quot;State Board of Optometry&quot;
+      option &quot;State Board of Osteopathic Medicine&quot;
+      option &quot;State Board of Pharmacy&quot;
+      option &quot;State Board of Physical Therapy&quot;
+      option &quot;State Board of Podiatry&quot;
+      option &quot;State Board of Psychology&quot;
+      option &quot;State Real Estate Commission&quot;
+      option &quot;State Board of Social Workers, Marriage and Family Therapists and Professional Counselors&quot;
+      option &quot;State Board of Examiners in Speech-Language Pathology and Audiology&quot;
+      option &quot;State Board of Vehicle Manufacturers, Dealers and Salespersons&quot;
+      option &quot;State Board of Veterinary Medicine&quot;
+    group
+      option &quot;Armed security and detectives&quot;
+      option &quot;Banking&quot;
+      option &quot;Casinos and gaming&quot;
+      option &quot;EMS certification&quot;
+      option &quot;Insurance and bail bonds&quot;
+      option &quot;Law license&quot;
+      option &quot;Liquor license&quot;
+      option &quot;Medical marijuana work or caregiver&quot;
+      option &quot;Notary public&quot;
+      option &quot;Pilot certificate&quot;
+      option &quot;Ports, hazmat and airports&quot;
+      option &quot;Ride-share driving&quot;
+      option &quot;Securities&quot;
+  button &quot;Remove Nursing&quot;: Nursing ×
+  button &quot;Done&quot;</pre>
+<h2 id="case-for-client">The same case for that defendant</h2>
+<p><strong>The way there:</strong> Close the sheet.</p>
+<p><strong>What to judge:</strong> Whether the new section, For this defendant, has what matters to this person.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: The same case for that defendant"><img src="../../img/case-for-client.png" width="780" height="1688" alt="The same case for that defendant" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="The same case for that defendant, as text">heading &quot;Case&quot; [level=1]
+button &quot;Court view&quot;
+button &quot;Saved cases&quot;
+button &quot;New case&quot;
+text: Case name
+textbox &quot;Case name&quot;
+  /placeholder: A made-up name
+text: Prior record score
+button &quot;Work it out&quot;
+radiogroup &quot;Prior record score&quot;
+  radio &quot;Prior record score 0&quot;: &quot;0&quot;
+  radio &quot;Prior record score 1&quot;: &quot;1&quot;
+  radio &quot;Prior record score 2&quot; [checked]: &quot;2&quot;
+  radio &quot;Prior record score 3&quot;: &quot;3&quot;
+  radio &quot;Prior record score 4&quot;: &quot;4&quot;
+paragraph: Prior DUI convictions are left out of the score for a DUI charge. If that lowers it, open the DUI charge and score it separately. 204 Pa. Code § 303a.4(b)(4)
+button &quot;About the defendant Owns firearms, nursing&quot;
+heading &quot;Charges&quot; [level=2]
+button &quot;Add&quot;
+button &quot;1 Aggravated assault Cause serious bodily injury Minimum 60 to 72 months (5 to 6 years) Max 20 years See the note on this line&quot;
+checkbox &quot;Count charge 1&quot; [checked]
+button &quot;2 Firearms: persons not to possess Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Minimum 60 to 72 months (5 to 6 years) Max 20 years&quot;
+checkbox &quot;Count charge 2&quot; [checked]
+button &quot;3 DUI Highest rate of alcohol: BAC at least .16 (2nd offense) Minimum 5 to 8 months Max 5 years Mandatory 90 days See the note on this line&quot;
+checkbox &quot;Count charge 3&quot; [checked]
+button &quot;Compare with an offer Copies these charges so you can change them&quot;
+button &quot;Plea colloquy What the record must show, with these figures&quot;
+heading &quot;Total exposure&quot; [level=2]
+text: Maximum Concurrent 20 years Consecutive 45 years Guideline range for the minimum Concurrent 60 to 72 months
+emphasis: 5 to 6 years
+text: Consecutive 125 to 152 months
+emphasis: 10.4 to 12.7 years
+text: &quot;Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. Mandatory minimum 90 days It could be higher on the facts of charge 1. Fines $1,500 to $60,000&quot;
+heading &quot;What can change the totals 6&quot; [level=2]
+  button &quot;What can change the totals 6&quot;
+heading &quot;For this defendant&quot; [level=2]
+button &quot;Firearms Applies Pennsylvania and federal bans; no license to carry&quot;
+button &quot;Nursing Applies Crime of violence: 3-year wait before a license may issue&quot;
+button &quot;Medicare and Medicaid Depends Mandatory exclusion from Medicare and Medicaid for patient abuse&quot;
+heading &quot;If convicted on every charge&quot; [level=2]
+button &quot;Firearms Applies Pennsylvania and federal bans; no license to carry&quot;
+button &quot;Driving Applies 18-month license suspension&quot;
+text: Sex-offense registration None found No rule found
+button &quot;Immigration Depends Firearm or explosive device: deportation ground at any sentence, plus 8 more&quot;
+button &quot;Professional licenses Applies Listed by 29 of 29 state boards&quot;
+button &quot;Work and public office Applies School employment, public office&quot;
+button &quot;Family, housing and civic life Applies Child custody, jury service, DNA sample and 2 more&quot;
+button &quot;Programs and supervision Applies Disqualifies from an RRRI minimum, plus 4 more&quot;
+button &quot;Record clearing Applies Felony record cannot be sealed&quot;
+paragraph: Draft rules, not yet approved by an attorney. No list of consequences is complete.
+heading &quot;Reports&quot; [level=2]
+button &quot;Short report PDF with every figure and one line per area&quot;
+button &quot;Full report PDF with every rule, relief and citation&quot;
+button &quot;Client summary PDF in plain language&quot;</pre>
+<h2 id="court">Court view: one charge</h2>
+<p><strong>The way there:</strong> In Case, choose Court view.</p>
+<p><strong>What to judge:</strong> Whether a judge’s question could be answered from this screen in a few seconds, at arm’s length.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Court view: one charge"><img src="../../img/court.png" width="780" height="1688" alt="Court view: one charge" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Court view: one charge, as text">paragraph: 18 Pa.C.S. § 2702(a)(1) F-1 OGS 18
+heading &quot;Aggravated assault Cause serious bodily injury&quot; [level=1]
+paragraph: Prior record score
+radiogroup &quot;Prior record score&quot;
+  radio &quot;Prior record score 0, 36–48, level E&quot;: 0 36–48
+  radio &quot;Prior record score 1, 48–60, level E&quot;: 1 48–60
+  radio &quot;Prior record score 2, 60–72, level E&quot; [checked]: 2 60–72
+  radio &quot;Prior record score 3, 72–84, level E&quot;: 3 72–84
+  radio &quot;Prior record score 4, 84–120, matrix prints 84–SL, level E&quot;: 4 84–120
+paragraph: Standard range for the minimum
+paragraph
+  strong: 60–72
+  text: months 5 to 6 years
+paragraph: Maximum 20 years. Mandatory minimum depends on the facts.
+paragraph: Level E. 8th Edition, offenses from January 1, 2024.
+paragraph
+  text: Under Alleyne, the facts that trigger the minimum for a victim over 60, both ages and that the victim was not a police officer, must be proved to a jury beyond a reasonable doubt, not found by a judge at sentencing. No decision was found that settles whether § 9717 can still be enforced.
+  link &quot;42 Pa.C.S. § 9717(a); Alleyne v. United States, 570 U.S. 99, 103 (2013); Commonwealth v. Russell, 209 A.3d 419, 424–25 &amp; n.8 (Pa. Super. 2019)&quot;
+text: Deadly weapon Possessed adds 2 points. Used adds 3. Not when a weapon is an element of the offense. 204 Pa. Code § 303a.3(b)(5)(i)
+radiogroup &quot;Deadly weapon&quot;
+  radio &quot;No 60–72&quot; [checked]
+  radio &quot;Possessed 72–84&quot;
+  radio &quot;Used 78–90&quot;
+figure
+  img &quot;Standard range 60 to 72 months (5 to 6 years). Highest minimum the law allows 10 years. Maximum 20 years.&quot;
+term: Mitigated
+definition: 51 to under 60 months
+term: Aggravated
+definition: More than 72 up to 81 months
+heading &quot;Other facts that change the score&quot; [level=2]
+  button &quot;Other facts that change the score&quot;
+heading &quot;On the record&quot; [level=2]
+paragraph: Check each one off as it is covered.
+list
+  listitem
+    button &quot;Maximum sentence 20 years&quot;
+  listitem
+    button &quot;Fine Up to $25,000&quot;
+  listitem
+    button &quot;Mandatory minimum Depends At least 2 years if the victim was under 16, or at least 5 years if the victim was under 13. Needs notice before conviction, and the age proved at trial beyond a reasonable doubt. § 9718(c), (c.1). 42 Pa.C.S. § 9718(a)(1)–(2)&quot;
+  listitem
+    button &quot;Mandatory minimum Depends At least 2 years if the person is under 60 and the victim is over 60 and not a police officer. Unsettled: no decision was found on whether § 9717 can still be enforced. 42 Pa.C.S. § 9717(a)&quot;
+  listitem
+    button &quot;Mandatory minimum Depends At least 10 years if the person had already been convicted of a crime of violence, or at least 25 years with two or more. 42 Pa.C.S. § 9714(a)&quot;
+  listitem
+    button &quot;Firearms Applies Pennsylvania and federal bans; no license to carry&quot;
+    button &quot;Details: Firearms&quot;
+  listitem
+    button &quot;Driving Depends 1-year suspension if a vehicle was essentially involved&quot;
+    button &quot;Details: Driving&quot;
+  listitem
+    button &quot;Immigration Depends If you are not a U.S. citizen, a plea or conviction can lead to deportation, detention, or loss of the right to stay, return or become a citizen.&quot;
+    button &quot;Details: Immigration&quot;
+  listitem
+    button &quot;Professional licenses Applies Listed by 29 of 29 state boards&quot;
+    button &quot;Details: Professional licenses&quot;
+  listitem
+    button &quot;Work and public office Applies School employment, public office&quot;
+    button &quot;Details: Work and public office&quot;
+  listitem
+    button &quot;Family, housing and civic life Applies Child custody, jury service, DNA sample and 2 more&quot;
+    button &quot;Details: Family, housing and civic life&quot;
+paragraph
+  text: &quot;Statutes behind the figures:&quot;
+  link &quot;18 Pa.C.S. §§ 1101, 1103–1104&quot;
+  link &quot;42 Pa.C.S. § 9717&quot;
+  link &quot;42 Pa.C.S. § 9714(a), (d), (g)&quot;
+  link &quot;42 Pa.C.S. § 9714(a.1), (e)&quot;
+  link &quot;42 Pa.C.S. § 9718(a), (c)–(e)&quot;
+  link &quot;42 Pa.C.S. § 9756(a)–(c.2)&quot;
+  link &quot;42 Pa.C.S. § 9726(b)–(d); 18 Pa.C.S. § 1101(8)–(9)&quot;
+paragraph: Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. Confirm every figure before you use it in court. No list of consequences is complete. “Depends” and “Review” turn on a fact or an open question. An area that is not listed has no rule in the app for this charge. Programs, supervision and record clearing are on the Case page.</pre>
+<h2 id="court-total">Court view: all charges</h2>
+<p><strong>The way there:</strong> Swipe, or press the right arrow, until you reach the page for all charges.</p>
+<p><strong>What to judge:</strong> Whether the totals are the ones a judge would ask for.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Court view: all charges"><img src="../../img/court-total.png" width="780" height="1688" alt="Court view: all charges" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Court view: all charges, as text">paragraph: 3 charges counted
+heading &quot;Total exposure&quot; [level=1]
+heading &quot;Maximum&quot; [level=2]
+paragraph: Concurrent 20 years
+paragraph: Consecutive 45 years
+paragraph
+  text: Counts every checked charge as a separate sentence. Charges that arise from a single criminal act merge into one sentence if all elements of one are included in the other.
+  link &quot;42 Pa.C.S. § 9765&quot;
+paragraph
+  text: If the total minimum in state prison is four years or more, 12 months of reentry supervision follows the whole sentence. That is not in the totals.
+  link &quot;61 Pa.C.S. § 6137.2&quot;
+paragraph
+  text: Charge 2 involves a weapon, and charge 1 has no weapon finding. If the court finds that the person used a deadly weapon in that charge, its score goes up 3 points, or 2 if the weapon was only possessed.
+  link &quot;204 Pa. Code § 303a.3(b)(5)(i)&quot;
+heading &quot;Guideline range for the minimum&quot; [level=2]
+paragraph
+  text: Concurrent 60 to 72 months
+  emphasis: 5 to 6 years
+paragraph
+  text: Consecutive 125 to 152 months
+  emphasis: 10.4 to 12.7 years
+paragraph: &quot;Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804.&quot;
+heading &quot;Mandatory minimum&quot; [level=2]
+paragraph: 90 days
+paragraph: It could be higher on the facts of charge 1.
+heading &quot;Fines, added together&quot; [level=2]
+paragraph: $1,500 to $60,000
+paragraph: Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. Confirm every figure before you use it in court.</pre>
+<h2 id="court-plea">Court view: plea colloquy</h2>
+<p><strong>The way there:</strong> Go one page further.</p>
+<p><strong>What to judge:</strong> Whether this list matches what a Pennsylvania court must put on the record before it accepts a plea.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Court view: plea colloquy"><img src="../../img/court-plea.png" width="780" height="1688" alt="Court view: plea colloquy" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Court view: plea colloquy, as text">heading &quot;Plea colloquy&quot; [level=1]
+paragraph
+  text: What the rule requires the record to show, with this case’s figures.
+  link &quot;Pa.R.Crim.P. 590, as amended effective January 1, 2027&quot;
+  text: This is the rule from January 1, 2027. For a plea before then, use the version in force.
+heading &quot;Asked on the record (a)(3)(i), (ii)&quot; [level=2]
+list
+  listitem
+    button &quot;The plea is knowing, intelligent and voluntary, with no coercion and no promises beyond the agreement&quot;
+  listitem
+    button &quot;Identity, and the ability to understand and take part&quot;
+  listitem
+    button &quot;Satisfaction with counsel, if represented&quot;
+  listitem
+    button &quot;A factual basis for the plea&quot;
+  listitem
+    button &quot;Nature and elements of each offense Charge 1: Aggravated assault: Cause serious bodily injury Charge 2: Firearms: persons not to possess: Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Charge 3: DUI: Highest rate of alcohol: BAC at least .16 (2nd offense)&quot;
+  listitem
+    button &quot;Range of sentences, with fines Charge 1: up to 20 years. Fine: up to $25,000. Guidelines: minimum 60 to 72 months (5 to 6 years). Charge 2: up to 20 years. Fine: up to $25,000. Guidelines: minimum 60 to 72 months (5 to 6 years). Charge 3: up to 5 years. Fine: $1,500 to $10,000. Guidelines: minimum 5 to 8 months.&quot;
+  listitem
+    button &quot;Maximum aggregate sentence 45 years Counts every checked charge as a separate sentence. Charges that arise from a single criminal act merge into one sentence if all elements of one are included in the other. 42 Pa.C.S. § 9765. If the total minimum in state prison is four years or more, 12 months of reentry supervision follows the whole sentence. That is not in the totals. 61 Pa.C.S. § 6137.2.&quot;
+  listitem
+    button &quot;Any mandatory sentence Charge 1: At least 2 years if the victim was under 16, or at least 5 years if the victim was under 13. 42 Pa.C.S. § 9718(a)(1)–(2). Needs notice before conviction, and the age proved at trial beyond a reasonable doubt. § 9718(c), (c.1). Charge 1: At least 2 years if the person is under 60 and the victim is over 60 and not a police officer. 42 Pa.C.S. § 9717(a). Unsettled: no decision was found on whether § 9717 can still be enforced. Charge 1: At least 10 years if the person had already been convicted of a crime of violence, or at least 25 years with two or more. 42 Pa.C.S. § 9714(a). Charge 3: 90 days. 75 Pa.C.S. § 3804(c)(2).&quot;
+  listitem
+    button &quot;Immigration If you are not a U.S. citizen, a plea or conviction can lead to deportation, detention, or loss of the right to stay, return or become a citizen. The court does not ask about immigration status. Rule 590, Comment.&quot;
+heading &quot;Understood, orally or in writing (a)(3)(iii)&quot; [level=2]
+list
+  listitem
+    button &quot;The right to counsel&quot;
+  listitem
+    button &quot;The rights to a trial, to file pretrial motions, to testify, to cross-examine and to call witnesses&quot;
+  listitem
+    button &quot;A jury of 12 and a part in choosing it, when a charge carries more than six months&quot;
+  listitem
+    button &quot;A unanimous verdict&quot;
+  listitem
+    button &quot;Presumed innocent unless proven guilty beyond a reasonable doubt&quot;
+  listitem
+    button &quot;After a plea, an appeal reaches only the legality of the sentence, whether the plea was voluntary, and the court’s jurisdiction&quot;
+  listitem
+    button &quot;The plea rules out ARD and may rule out other diversion&quot;
+heading &quot;Counsel, papers and the agreement (a)(3)(iv), (v), (b)&quot; [level=2]
+list
+  listitem
+    button &quot;Defense counsel certifies that the case was discussed and these items were explained&quot;
+  listitem
+    button &quot;Any written colloquy is read, completed, signed and made part of the record&quot;
+  listitem
+    button &quot;The terms of any agreement are stated in open court&quot;
+  listitem
+    button &quot;The defendant understands and voluntarily accepts the terms, and knows the judge is not bound unless the judge accepts the agreement&quot;
+paragraph: Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. Confirm every figure before you use it in court.</pre>
+<h2 id="offer">What an offer changes</h2>
+<p><strong>The way there:</strong> Leave Court view. Choose “Compare with an offer,” open charge 2 and remove it from the offer, then open “What the offer changes.”</p>
+<p><strong>What to judge:</strong> Whether this answers the client who asks what they gain, and whether it is careful about what a plea does not end.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Pictures: What an offer changes"><img src="../../img/offer.png" width="780" height="1688" alt="What an offer changes, picture 1 of 2" loading="lazy"> <img src="../../img/offer-2.png" width="780" height="1688" alt="What an offer changes, picture 2 of 2" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="What an offer changes, as text">dialog &quot;What the offer changes&quot;
+  banner
+    heading &quot;What the offer changes&quot; [level=2]
+    paragraph: As charged, beside the offer
+    button &quot;Close&quot;
+  heading &quot;Maximum&quot; [level=3]
+  text: As charged 20 years
+  emphasis: concurrent
+  text: 45 years
+  emphasis: consecutive
+  text: Offer 20 years
+  emphasis: concurrent
+  text: 25 years
+  emphasis: consecutive
+  heading &quot;Guideline range for the minimum&quot; [level=3]
+  text: As charged 60 to 72 months
+  emphasis: 5 to 6 years, concurrent
+  text: 125 to 152 months
+  emphasis: 10.4 to 12.7 years, consecutive
+  text: &quot;Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. Offer 60 to 72 months&quot;
+  emphasis: 5 to 6 years, concurrent
+  text: 65 to 80 months
+  emphasis: 5.4 to 6.7 years, consecutive
+  text: &quot;Charge 2: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804.&quot;
+  heading &quot;Mandatory minimum&quot; [level=3]
+  text: As charged 90 days Offer 90 days
+  paragraph: It could be higher on the facts of charge 1.
+  heading &quot;Fines&quot; [level=3]
+  text: As charged $1,500 to $60,000 Offer $1,500 to $35,000
+  heading &quot;Consequences that change&quot; [level=3]
+  article
+    heading &quot;Work and public office&quot; [level=4]
+    text: As charged Applies
+    paragraph: School employment, public office
+    text: Offer Applies
+    paragraph: School employment, public office
+    paragraph: &quot;Not listed with the offer: Seven-year bar to a TWIC card and hazmat endorsement.&quot;
+    paragraph: &quot;Can still apply with the offer: Possible seven-year bar to a TWIC card and hazmat endorsement.&quot;
+  article
+    heading &quot;Immigration&quot; [level=4]
+    text: As charged Depends
+    paragraph: &quot;Firearm or explosive device: deportation ground at any sentence, plus 8 more&quot;
+    text: Offer Depends
+    paragraph: &quot;Aggravated assault: crime of violence question is unsettled, plus 6 more&quot;
+    paragraph: &quot;Not listed with the offer: Firearm or explosive device: deportation ground at any sentence; Prohibited possession may be an aggravated felony at any sentence.&quot;
+  paragraph: &quot;Draft rules, not yet approved by an attorney. No change: firearms; driving; sex-offense registration; professional licenses; record clearing. Same subjects, but not all the same rules: family, housing and civic life; programs and supervision. A rule that is not listed is not a promise that nothing follows.&quot;
+  button &quot;Remove the offer&quot;</pre>
+<h2 id="matrix">Matrix</h2>
+<p><strong>The way there:</strong> Close the sheet and open Matrix. The cells for the two charges left in the offer are marked, further down the page.</p>
+<p><strong>What to judge:</strong> Whether it matches the official matrix, 204 Pa. Code §&nbsp;303a.14, and whether it can be read on a phone. The official one is a picture. The app’s copy is written out as text under this screen.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Matrix"><img src="../../img/matrix.png" width="780" height="1688" alt="Matrix" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Matrix, as text">Rows: the offense gravity score (OGS). Columns: the prior record score (PRS). A range is in months. Numbers in parentheses at levels A and B are hours of community service.
+
+OGS | PRS 0 | PRS 1 | PRS 2 | PRS 3 | PRS 4
+H6 | LWOP or Death, level H | LWOP or Death, level H | LWOP or Death, level H | LWOP or Death, level H | LWOP or Death, level H
+H5 | LWOP, level H | LWOP, level H | LWOP, level H | LWOP, level H | LWOP, level H
+H4 | 420, level H | 420-480, level H | 480-540, level H | 540-600, level H | 660-SL, level H
+H3 | 360, level H | 360-420, level H | 420-480, level H | 480-540, level H | 600-SL, level H
+H2 | 300, level H | 300-360, level H | 360-420, level H | 420-480, level H | 540-SL, level H
+H1 | 240, level H | 240-300, level H | 300-360, level H | 360-420, level H | 480-SL, level H
+G2 | 90-240, level G | 114-240, level G | 138-240, level G | 162-240, level G | 186-240, level G
+G1 | 72-240, level G | 84-240, level G | 96-240, level G | 108-240, level G | 120-240, level G
+30 | 162-186, level F | 186-210, level F | 210-234, level F | 234-258, level F | 258-SL, level F
+29 | 138-162, level F | 162-186, level F | 186-210, level F | 210-234, level F | 234-SL, level F
+28 | 114-138, level F | 138-162, level F | 162-186, level F | 186-210, level F | 210-SL, level F
+27 | 90-114, level F | 114-138, level F | 138-162, level F | 162-186, level F | 186-SL, level F
+26 | 84-96, level E | 96-108, level E | 108-120, level E | 120-132, level E | 132-SL, level E
+25 | 78-90, level E | 90-102, level E | 102-114, level E | 114-126, level E | 126-SL, level E
+24 | 72-84, level E | 84-96, level E | 96-108, level E | 108-120, level E | 120-SL, level E
+23 | 66-78, level E | 78-90, level E | 90-102, level E | 102-114, level E | 114-SL, level E
+22 | 60-72, level E | 72-84, level E | 84-96, level E | 96-108, level E | 108-SL, level E
+21 | 54-66, level E | 66-78, level E | 78-90, level E | 90-102, level E | 102-SL, level E
+20 | 48-60, level E | 60-72, level E | 72-84, level E | 84-96, level E | 96-SL, level E
+19 | 42-54, level E | 54-66, level E | 66-78, level E | 78-90, level E | 90-SL, level E
+18 | 36-48, level E | 48-60, level E | 60-72, level E, charge 1 | 72-84, level E | 84-SL, level E
+17 | 30-42, level E | 42-54, level E | 54-66, level E | 66-78, level E | 78-SL, level E
+16 | 24-&lt;30, level D | 30-42, level E | 36-48, level E | 48-60, level E | 60-SL, level E
+15 | 20-26, level D | 24-&lt;30, level D | 30-42, level E | 36-48, level E | 48-SL, level E
+14 | 16-22, level D | 20-26, level D | 24-&lt;30, level D | 30-42, level E | 42-SL, level E
+13 | 12-18, level D | 16-22, level D | 20-26, level D | 24-&lt;30, level D | 30-SL, level E
+12 | 9-&lt;12 (RC), level C | 12-18, level D | 16-22, level D | 20-26, level D | 24-&lt;30, level D
+11 | 7-10 (RC), level C | 8-11 (RC), level C | 12-18, level D | 16-22, level D | 20-26, level D
+10 | 5-8 (RC), level C | 6-9 (RC), level C | 7-10 (RC), level C | 12-18, level D | 16-22, level D
+9 | 3-6 (RC), level C | 4-7 (RC), level C | 5-8 (RC), level C, charge 2 | 6-9 (RC), level C | 12-18, level D
+8 | 1-4 (RC), level C | 2-5 (RC), level C | 3-6 (RC), level C | 4-7 (RC), level C | 5-8 (RC), level C
+7 | 24 P (175-200), level B | 1-4 (RC), level C | 2-5 (RC), level C | 3-6 (RC), level C | 4-7 (RC), level C
+6 | 18 P (150-175), level B | 24 P (175-200), level B | 1-4 (RC), level C | 2-5 (RC), level C | 3-6 (RC), level C
+5 | 12 P (125-150), level B | 18 P (150-175), level B | 24 P / 1-3 RC (175-200), level B | 1-4 (RC), level C | 2-5 (RC), level C
+4 | 6 P (100-125), level B | 12 P (125-150), level B | 18 P / 1-2 RC (150-175), level B | 24 P / 1-3 RC (175-200), level B | 1-4 (RC), level C
+3 | RS (75-100), level A | RS - 6 P (100-125), level A | 12 P / 1 RC (125-150), level B | 18 P / 1-2 RC (150-175), level B | 24 P / 1-3 RC (175-200), level B
+2 | RS (50-75), level A | RS (75-100), level A | RS - 6 P (100-125), level A | 12 P / 1 RC (125-150), level B | 18 P / 1-2 RC (150-175), level B
+1 | RS (25-50), level A | RS (50-75), level A | RS (75-100), level A | RS - 6 P (100-125), level A | 12 P / 1 RC (125-150), level B
+
+Level A. Restorative Sanctions. Aggravated: + 3 P
+Level B. Probation. Aggravated or mitigated: ± 6 P
+Level C. County Confinement. Aggravated or mitigated: ± 3
+Level D. State/County Confinement. Aggravated or mitigated: ± 6
+Level E. State Confinement. Aggravated or mitigated: ± 9
+Level F. State Confinement/ Max &gt;20 years. Aggravated or mitigated: ± 12
+Level G. Murder 3. Mitigated: −12
+Level H. Murder 1, Murder 2. Aggravated or mitigated: ± 24
+RS: restorative sanctions. P: months of probation. RC: months of restrictive conditions. SL: statutory limit. LWOP: life without parole. 204 Pa. Code § 303a.14</pre>
+<h2 id="guide">Guide</h2>
+<p><strong>The way there:</strong> Open Guide.</p>
+<p><strong>What to judge:</strong> Whether these are the questions that come up in court.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Guide"><img src="../../img/guide.png" width="780" height="1688" alt="Guide" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Guide, as text">heading &quot;Guide&quot; [level=1]
+button &quot;Work out the prior record score Count prior convictions by group&quot;
+heading &quot;Using the matrix&quot; [level=2]
+button &quot;What the guidelines cover&quot;
+button &quot;The eight sentencing levels&quot;
+button &quot;Reading a matrix cell&quot;
+button &quot;Aggravated and mitigated ranges&quot;
+heading &quot;Scoring&quot; [level=2]
+button &quot;Offense gravity score&quot;
+button &quot;Prior offense groups&quot;
+button &quot;Prior record score and lapse&quot;
+button &quot;Attempt, solicitation and conspiracy&quot;
+button &quot;Sentencing enhancements&quot;
+heading &quot;Limits&quot; [level=2]
+button &quot;The minimum and the maximum&quot;
+button &quot;Mandatory minimums&quot;
+button &quot;Probation length and early review&quot;
+button &quot;Multiple convictions and merger&quot;
+heading &quot;Imposing sentence&quot; [level=2]
+button &quot;Departures and the statement of reasons&quot;
+button &quot;Concurrent and consecutive sentences&quot;
+button &quot;Credit for time served&quot;
+button &quot;Resentencing after probation is revoked&quot;
+button &quot;Second-degree murder after Commonwealth v. Lee&quot;
+heading &quot;This app&quot; [level=2]
+button &quot;Appearance&quot;
+button &quot;Privacy and saved data&quot;
+button &quot;Sources and limits&quot;</pre>
+<h2 id="score">Prior record score helper</h2>
+<p><strong>The way there:</strong> In Guide, open “Work out the prior record score” and count two earlier convictions in one group.</p>
+<p><strong>What to judge:</strong> Whether a person who does not do this every day could get the score right.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Prior record score helper"><img src="../../img/score.png" width="780" height="1688" alt="Prior record score helper" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Prior record score helper, as text">dialog &quot;Prior record score&quot;
+  banner
+    heading &quot;Prior record score&quot; [level=2]
+    paragraph: Count convictions, and qualifying juvenile adjudications, decided before this offense.
+    button &quot;Close&quot;
+  text: &quot;Group 4: crimes of violence Offenses listed in 42 Pa.C.S. § 9714(g)&quot;
+  button &quot;One fewer, Group 4: crimes of violence&quot; [disabled]
+  status: &quot;0&quot;
+  button &quot;One more, Group 4: crimes of violence&quot;
+  text: &quot;Group 3: serious crimes F-1 and F-2 felonies that are not crimes of violence; F-3 and M-1 offenses under 18 Pa.C.S. Chapters 25 to 32, under the Uniform Firearms Act, or listed in 42 Pa.C.S. § 9799.14&quot;
+  button &quot;One fewer, Group 3: serious crimes&quot;
+  status: &quot;2&quot;
+  button &quot;One more, Group 3: serious crimes&quot;
+  text: &quot;Group 2: other felonies F-3 and ungraded felonies that are not serious crimes&quot;
+  button &quot;One fewer, Group 2: other felonies&quot; [disabled]
+  status: &quot;0&quot;
+  button &quot;One more, Group 2: other felonies&quot;
+  text: &quot;Group 1: misdemeanors Misdemeanors that are not serious crimes&quot;
+  button &quot;One fewer, Group 1: misdemeanors&quot; [disabled]
+  status: &quot;0&quot;
+  button &quot;One more, Group 1: misdemeanors&quot;
+  heading &quot;What not to count&quot; [level=3]
+    button &quot;What not to count&quot;
+  text: Prior record score
+  strong: &quot;3&quot;
+  button &quot;Use this score&quot;</pre>
+<h2 id="limits">Sources and limits</h2>
+<p><strong>The way there:</strong> In Guide, open “Sources and limits.”</p>
+<p><strong>What to judge:</strong> Whether the limits are stated where a lawyer would look for them.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Sources and limits"><img src="../../img/limits.png" width="780" height="1688" alt="Sources and limits" loading="lazy"></div>
+<p>What a screen reader is given:</p>
+<pre tabindex="0" role="group" aria-label="Sources and limits, as text">dialog &quot;Sources and limits&quot;
+  banner
+    heading &quot;Sources and limits&quot; [level=2]
+    button &quot;Close&quot;
+  paragraph: Colloquy covers Pennsylvania misdemeanors and felonies scored under the 8th Edition Sentencing Guidelines, for offenses on or after January 1, 2024.
+  paragraph: Ranges, maximums, mandatory minimums and fines come from the Pennsylvania Commission on Sentencing’s published lists and the statutes named with each charge. The Commission has corrected 58 lines that the Pennsylvania Code still prints the old way. The app follows the corrections, and each of those lines says so. It leaves out two lines for the retail sale of ephedrine products, which the corrections take off the list.
+  paragraph: Consequence rules were compared with the cited sources on December 23, 2026. No citator was run on the decisions.
+  paragraph: This is a draft. The consequence rules have not been approved by an attorney. The law changes, and a rule can be missing. “None found” means the app has no rule for that charge. It does not mean there is no consequence.
+  heading &quot;What each label means&quot; [level=3]
+  list
+    listitem: &quot;Applies: a conviction on that line triggers the rule with no further fact.&quot;
+    listitem: &quot;Depends: it turns on a fact the line does not state, such as the victim’s age, the sentence or the record.&quot;
+    listitem: &quot;Review: the law is unsettled, or the charge alone cannot answer the question.&quot;
+    listitem: &quot;None found: the app has no rule for this charge.&quot;
+  heading &quot;What each area covers&quot; [level=3]
+  list
+    listitem: Family, housing and civic life. Does not cover Canadian or other foreign entry rules, benefits during incarceration, Protection From Abuse orders, military discipline of current members, the conduct waiver the military may require for some misdemeanors, or Election Code convictions, which are not in the offense listing. Property forfeiture covers the state statutes tied to a listed offense, including the waste laws and the ban on traffic signal devices. It does not cover federal forfeiture, contraband fishing and boating gear, or the return of property held as evidence.
+    listitem: Driving. Does not cover summary offenses, points, unpaid-citation or insurance suspensions, juvenile consent decrees, out-of-state convictions, CDL serious-traffic and out-of-service rules, or the Act 36 of 2026 interlock changes effective Nov. 20, 2027. Underage-alcohol and false-ID offenses no longer suspend a license (18 Pa.C.S. § 6310.4 was repealed by Act 95 of 2018), so those lines show no license rule.
+    listitem: &quot;Firearms. Covers bars that follow a conviction: firearms, the license to carry, the license to sell firearms, stun guns, explosives and body armor. The federal explosives ban also reaches a two-year misdemeanor that involved a firearm or an explosive; the app shows it only where the section itself concerns one. The federal ban on a current drug user is shown only on drug charges and on driving or boating under the influence of drugs. It does not cover bars from mental health commitments, juvenile adjudications, immigration status, fugitive status, probation or bail conditions, prior-law convictions, or carry permits in other states. No Pennsylvania entry means § 6105 does not list the offense; the federal ban may still apply.&quot;
+    listitem: Immigration. Names criminal grounds of deportation, inadmissibility and immigration custody for the more common Pennsylvania offenses. Does not cover relief from removal, naturalization, asylum bars, DACA, TPS or visa rules, juvenile adjudications, or the ransom category at § 1101(a)(43)(H), and says little about vacated or modified sentences. An offense that shows only the general entries has not been cleared as safe.
+    listitem: Professional licenses. Covers the 29 boards and commissions of the Bureau of Professional and Occupational Affairs that have a conviction schedule in 49 Pa. Code ch. 43b. It does not cover the State Board of Electrical Licensure, created by Act 108 of 2026, which has no schedule yet. Lawyers, teachers, insurance, banking, securities, gaming, liquor, medical marijuana, EMS, notaries, pilots, ride-share drivers, security guards, facility employment bans and exclusion from federal health programs are under Work and public office. Commercial drivers are under Driving. Interstate compact licenses other than the multistate nursing license are not covered. Some schedules also list offenses that are not on the sentencing list, such as Medicaid fraud and federal health care fraud. Those are not matched here.
+    listitem: Sex-offense registration. Covers Pennsylvania registration, predator assessment, mandatory Tier III probation and repeat sexual offender sentencing for the offenses in the listing. It does not cover federal registration, out-of-state or military convictions, residency or school rules, the penalties for failing to register, or prison treatment programs under 42 Pa.C.S. § 9718.1. Current-law entries assume an offense on or after December 20, 2012, unless an entry gives a later date. They also assume a person who lives, works, studies, is jailed or is supervised in Pennsylvania (42 Pa.C.S. § 9799.13).
+    listitem: Programs and supervision. Does not cover probation without verdict, county ARD policies, treatment courts, county fees, monthly supervision fees, the smaller surcharges on other Vehicle Code violations (75 Pa.C.S. § 6506(a)(1), (8), (9)), short sentence parole, merger of specific offense pairs, sentences run together across cases, or effects of a particular prior record. Restitution, and judgments for fines and costs, are covered under Family, housing and civic life. Record clearing covers sealing and expungement after a conviction, under 18 Pa.C.S. §§ 9122 to 9122.3. It does not cover charges that ended without a conviction, ARD, juvenile records, convictions in federal court or other states, or how to apply for a pardon.
+    listitem: Work and public office. State licensing boards are under Professional licenses. Does not cover state troopers, sheriffs’ deputies, constables, judges’ pensions, taxi and limousine drivers, federal employment or security clearances, military service, or local hiring ordinances. Federal and out-of-state convictions are not mapped.
+  paragraph: General information about Pennsylvania law, not legal advice. Using the app does not create an attorney-client relationship. Colloquy is not affiliated with or endorsed by the Pennsylvania Commission on Sentencing or any other government body.
+  paragraph: Test version 0.1.1</pre>
+<h2 id="ipad-charge">iPad: the list and a charge side by side</h2>
+<p><strong>The way there:</strong> On a tablet, type “2702(a)(1),” open the first result and choose a prior record score of 2.</p>
+<p><strong>What to judge:</strong> Whether the wide screen is put to use.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: iPad: the list and a charge side by side"><img class="tab" src="../../img/ipad-charge.png" width="2360" height="1640" alt="iPad: the list and a charge side by side" loading="lazy"></div>
+<p>Picture only. There is no text for this one.</p>
+<h2 id="ipad-case">iPad: a case</h2>
+<p><strong>The way there:</strong> Add the same three charges as on the phone, then open Case.</p>
+<p><strong>What to judge:</strong> Whether the totals and the consequences can be read together.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: iPad: a case"><img class="tab" src="../../img/ipad-case.png" width="2360" height="1640" alt="iPad: a case" loading="lazy"></div>
+<p>Picture only. There is no text for this one.</p>
+<h2 id="ipad-court">iPad: Court view</h2>
+<p><strong>The way there:</strong> In Case, choose Court view.</p>
+<p><strong>What to judge:</strong> Whether it can be read from a lectern.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: iPad: Court view"><img class="tab" src="../../img/ipad-court.png" width="2360" height="1640" alt="iPad: Court view" loading="lazy"></div>
+<p>Picture only. There is no text for this one.</p>
+<h2 id="dark-charge">Dark setting: a charge</h2>
+<p><strong>The way there:</strong> The app follows the phone’s light or dark setting. It can also be set in Guide, under Appearance.</p>
+<p><strong>What to judge:</strong> Whether it holds up in a dim courtroom.</p>
+<div class="shots" tabindex="0" role="group" aria-label="Picture: Dark setting: a charge"><img src="../../img/dark-charge.png" width="780" height="1688" alt="Dark setting: a charge" loading="lazy"></div>
+<p>Picture only. There is no text for this one.</p>
+</main>
+<footer class="wrap"><p>Test version 0.1.1. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="index.txt">This page as plain text</a> · <a href="../../THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
+</body>
+</html>
