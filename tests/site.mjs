@@ -28,7 +28,7 @@ if (!eng) {
   process.exit(Math.max(...codes.map(c => c ?? 1)));
 }
 const pw = await import('playwright'),
-  { address } = JSON.parse(fs.readFileSync('web/site/site.json', 'utf8')),
+  { address, first } = JSON.parse(fs.readFileSync('web/site/site.json', 'utf8')),
   /* the same path as online, so an address that leaves the folder is noticed */
   local = process.env.SITE ? null : await serve('dist-site', new URL(address).pathname),
   url = process.env.SITE || local.url,
@@ -38,9 +38,9 @@ const pw = await import('playwright'),
 const SIZE = { small: [320, 568], phone: [390, 844], ipad: [820, 1180], low: [1093, 514], desk: [1440, 900] },
   WORDS = 'no one two three four five six seven eight nine ten eleven twelve'.split(' ');
 
-/* before: a script that runs in the page ahead of its own, for a browser that refuses something. ready: is given the browser profile before its first page. */
-async function visit(at = '', size = 'phone', { before, ready, ...o } = {}, top = url) {
-  const c = await browser.newContext({
+/* before: a script that runs in the page ahead of its own, for a browser that refuses something. ready: is given the browser profile before its first page. by: another browser than the one the tests share. */
+async function visit(at = '', size = 'phone', { before, ready, by = browser, ...o } = {}, top = url) {
+  const c = await by.newContext({
     viewport: { width: SIZE[size][0], height: SIZE[size][1] },
     hasTouch: true,
     reducedMotion: 'reduce',
@@ -834,30 +834,40 @@ async function relay() {
     },
   };
 }
-/* The connection is really cut: this test has a server of its own, or online a relay, and shuts it. */
+/* The connection is really cut: this test has a server of its own, or online a relay, and shuts it. Online it has a browser of its own too. In a shared one, Safari’s engine goes on with a connection that a test beside this one holds open. */
 test('app: opens and works with no connection', async () => {
   const own = local ? await serve('dist-site', new URL(address).pathname) : await relay(),
-    p = await visit('', 'phone', { serviceWorkers: 'allow', ...(own.proxy && { proxy: own.proxy }) }, own.url);
-  await p.goto((own.url || url) + 'app/');
-  await p.waitForSelector('.tabs');
-  if (!(await worker(p))) {
+    by = local ? browser : await pw[eng].launch();
+  try {
+    const p = await visit(
+      '',
+      'phone',
+      { by, serviceWorkers: 'allow', ...(own.proxy && { proxy: own.proxy }) },
+      own.url,
+    );
+    await p.goto((own.url || url) + 'app/');
+    await p.waitForSelector('.tabs');
+    if (!(await worker(p))) {
+      own.close();
+      await close(p);
+      return NO_WORKER;
+    }
+    await p.evaluate(() => navigator.serviceWorker.ready.then(() => 1));
+    await p.waitForFunction(async () => (await caches.keys()).length > 0);
+    await p.waitForTimeout(1500);
+    p.cut = true;
     own.close();
+    await p.reload();
+    await p.waitForSelector('.tabs');
+    /* A look for a newer copy that found nobody is said, and never taken for “no change.” */
+    await p.waitForFunction(() => /Updates could not be checked\./.test(document.querySelector('.ages').innerText));
+    await add(p, 'burglary');
+    await tab(p, 'Case');
+    assert.ok((await saved(p, 'Short report')).length > 10000);
     await close(p);
-    return NO_WORKER;
+  } finally {
+    if (by !== browser) await by.close();
   }
-  await p.evaluate(() => navigator.serviceWorker.ready.then(() => 1));
-  await p.waitForFunction(async () => (await caches.keys()).length > 0);
-  await p.waitForTimeout(1500);
-  p.cut = true;
-  own.close();
-  await p.reload();
-  await p.waitForSelector('.tabs');
-  /* A look for a newer copy that found nobody is said, and never taken for “no change.” */
-  await p.waitForFunction(() => /Updates could not be checked\./.test(document.querySelector('.ages').innerText));
-  await add(p, 'burglary');
-  await tab(p, 'Case');
-  assert.ok((await saved(p, 'Short report')).length > 10000);
-  await close(p);
 });
 /* The app on a server whose files and answers change while it runs, as they do when a new version is published. */
 async function publisher() {
@@ -970,8 +980,9 @@ for (const size of ['small', 'phone', 'desk'])
     for (const at of PAGES) {
       if (at === 'nothing-here/' && !process.env.SITE) continue;
       await p.goto(url + at);
-      /* the one page that is meant to be missing */
-      if (at === 'nothing-here/') p.trouble = p.trouble.filter(t => !/404/.test(t));
+      /* The one page that is meant to be missing. For every such address GitHub shows the page 404.html at the top, which belongs to the first version and has its own files. */
+      if (at === 'nothing-here/')
+        p.trouble = p.trouble.filter(t => !/404/.test(t) && !t.startsWith('asked for ' + first));
       const seen = await p.evaluate(() => ({
         wide: document.documentElement.scrollWidth - innerWidth,
         heads: [...document.querySelectorAll('h1,h2,h3,h4,h5')].map(h => +h.tagName[1]),
