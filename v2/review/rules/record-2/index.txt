@@ -1,0 +1,34 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Record clearing, part 2 of 2
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record/) · Part 2 (this page)
+
+## Record clearing (continued)
+
+### A pardon is a separate path {#record-pardon}
+
+**Depends.** An unconditional pardon requires expungement, and the Board of Pardons reports it for that each quarter. A conditional pardon makes the conviction subject to limited access, which does not erase it. The statute names no continuing step that enters that order, so check the record. A denied petition or a bar on sealing does not close this path.
+
+- **Applies if:** the Governor grants a pardon. Its type, conditional or unconditional, decides which of the two follows.
+- **How long:** No waiting period is stated.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [18 Pa.C.S. § 9122.2(a)(4)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122(a)(2.1), (a.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Section 5 of Act 83 of 2020 required one-time processing of conditional pardons within 365 days, so an older one may already have been handled. § 9122.2(b) names no continuing step for § 9122.2(a)(4).
+- **Rule id:** `record-pardon`
+
+### Expungement at age 70 is a separate path {#record-age-70}
+
+**Depends.** A court may expunge the record of a person who has reached 70 and has been free of arrest or prosecution for 10 years after final release from confinement or supervision. A prosecution counts even without an arrest. While supervision is open the 10 years have not begun. Whether any later 10 years are enough, and what holds for a person never confined or supervised, is not settled. The court may refuse.
+
+- **Applies if:** the person is at least 70, 10 full years have passed since final release from confinement or supervision, and there was no arrest and no prosecution in that time.
+- **How long:** 10 years after final release, and age 70.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [18 Pa.C.S. § 9122(b)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Commonwealth v. Giulian, 141 A.3d 1262, 1268–70 (Pa. 2016), read like words for summary offenses to allow any five clean years. Commonwealth v. Torres, Nos. 3104, 3105 EDA 2024 (Pa. Super. Aug. 5, 2025) (non-precedential), n.7, called Giulian inapposite to § 9122(b)(1) while it answered an argument about the factors that a court weighs. It does not say which 10 years count.
+- **Rule id:** `record-age-70`
+

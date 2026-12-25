@@ -1,0 +1,626 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+[
+ {
+  "id": "covers",
+  "title": "What the guidelines cover",
+  "group": "Using the matrix",
+  "body": [
+   "The Eighth Edition applies to felonies and misdemeanors committed on or after January 1, 2024. Earlier offenses use the edition in force on the offense date.",
+   "The guidelines are advisory. The court must consider them, but it is not bound by them. The recommendation is a starting point for the typical case.",
+   "They do not apply to ARD, disposition in lieu of trial, contempt, protection from abuse violations, or revocation of probation or parole. Separate guidelines cover resentencing after probation is revoked and state parole recommitment."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.1",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.2",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.5(a)(3)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9721(b)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM"
+   }
+  ]
+ },
+ {
+  "id": "levels",
+  "title": "The eight sentencing levels",
+  "group": "Using the matrix",
+  "body": [
+   "Each matrix cell belongs to a level from A to H. The level states the kind of sentence. The numbers in the cell state the length.",
+   "Levels C and above speak in months of minimum confinement, unless the cell says otherwise."
+  ],
+  "bullets": [
+   "A: restorative sanctions, such as a fine, restitution or community service. Some cells allow up to 6 months of probation.",
+   "B: probation of up to 2 years. Some cells add restrictive conditions for up to 3 months.",
+   "C: county confinement, minimum under 12 months, or restrictive probation conditions.",
+   "D: state confinement, minimum 12 to under 30 months. County confinement is an option when a statute allows it, and restrictive probation conditions are an option for an eligible person.",
+   "E: state confinement, minimum 30 months or more.",
+   "F: state confinement for offenses with a maximum over 20 years, minimum 90 months or more.",
+   "G: third-degree murder. The range runs up to 240 months. It starts at 72 months or more, or at 90 months or more with an enhancement such as a victim under 13.",
+   "H: first-degree and second-degree murder, and offenses that carry the same penalty."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.5(c)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.14",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "cell",
+  "title": "Reading a matrix cell",
+  "group": "Using the matrix",
+  "body": [
+   "Find the offense gravity score on the left and the prior record score across the top. The cell where they meet is the standard range.",
+   "A range such as 12–18 means a recommended minimum sentence of 12 to 18 months. The maximum is set separately and must be at least double.",
+   "The symbol < means less than. A cell reading 24–<30 stops short of 30 months."
+  ],
+  "bullets": [
+   "RS: restorative sanctions.",
+   "P: months of probation.",
+   "RC: months of restrictive probation conditions. At Level C, (RC) means an eligible person can serve an equal period on restrictive conditions instead of in confinement.",
+   "SL: statutory limit, the longest lawful minimum, which is half the maximum.",
+   "Numbers in parentheses at Levels A and B: hours of community service."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.5(c)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.14",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "agg-mit",
+  "title": "Aggravated and mitigated ranges",
+  "group": "Using the matrix",
+  "body": [
+   "The aggravated range sits above the standard range and the mitigated range sits below it. The size of each step depends on the level.",
+   "The aggravated range never passes the statutory limit. If a mandatory minimum is higher than the guideline range, it becomes the bottom of the mitigated range.",
+   "At Level C, when the standard range starts at 3 months or less, the mitigated range is restorative sanctions."
+  ],
+  "bullets": [
+   "A: up to 3 months of probation above. No mitigated range.",
+   "B: 6 months of probation either way.",
+   "C: 3 months either way.",
+   "D: 6 months either way.",
+   "E: 9 months either way.",
+   "F: 12 months either way.",
+   "G: no aggravated range, 12 months below.",
+   "H: 24 months either way."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.6(c), (d)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "ogs",
+  "title": "Offense gravity score",
+  "group": "Scoring",
+  "body": [
+   "The offense gravity score measures the seriousness of the conviction offense. There are 30 general scores and 8 more for murder.",
+   "Some offenses have more than one score. The score then turns on a fact such as injury, value, weight or the age of the victim. The court decides those facts at sentencing.",
+   "An offense that is not in the published list takes a default score based on its grade. For drugs, the whole weight of a mixture counts."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.3(a)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.9",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.11",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "pog",
+  "title": "Prior offense groups",
+  "group": "Scoring",
+  "body": [
+   "Prior convictions and certain juvenile adjudications are sorted into four groups. Only the most serious group that remains is counted.",
+   "The prosecution must prove prior convictions by a preponderance of the evidence. An out-of-state conviction is scored as its current Pennsylvania equivalent."
+  ],
+  "bullets": [
+   "Group 1: misdemeanors that are not serious crimes.",
+   "Group 2: third-degree and ungraded felonies that are not serious crimes.",
+   "Group 3: serious crimes. These are first and second degree felonies that are not crimes of violence, plus third-degree felonies and first-degree misdemeanors involving danger to the person, firearms or registrable sexual offenses.",
+   "Group 4: crimes of violence under 42 Pa.C.S. § 9714(g)."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.4(a), (b), (d), (e)(6)(i)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.13",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9714(g)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.014.000..HTM"
+   }
+  ]
+ },
+ {
+  "id": "prs",
+  "title": "Prior record score and lapse",
+  "group": "Scoring",
+  "body": [
+   "The score runs from 0 to 4. It depends on the most serious prior group and the number of priors in that group.",
+   "Summary offenses, ARD, probation without verdict and contempt are not scored. A prior that raised the grade or maximum of a later conviction is not scored on that conviction. Whether it also drops out of the other charges is an open question. Prior DUI convictions are not scored on a DUI charge. They can still count on the other charges. The court may still consider unscored history when choosing a sentence.",
+   "Older priors drop out of the score after set periods. For adults, a Group 1 misdemeanor lapses 10 years after the conviction date.",
+   "The longer periods must be free of any new felony or misdemeanor. For adult convictions they run from the first release from confinement, or from sentencing when there was no confinement. A new offense during the period can keep the prior in the score.",
+   "Juvenile adjudications have their own periods in 204 Pa. Code § 303a.4(c)(2). A Group 2 adjudication is removed at age 25. For Groups 3 and 4, a crime-free period runs from the last adjudication or conviction."
+  ],
+  "bullets": [
+   "4: two or more crimes of violence.",
+   "3: one crime of violence, two or more serious crimes, or three or more other felonies.",
+   "2: one serious crime, one or two other felonies, or three or more misdemeanors.",
+   "1: one or two misdemeanors.",
+   "0: no priors, or all priors have lapsed.",
+   "Lapse, group 1 adult conviction: 10 years from conviction.",
+   "Lapse, groups 2 and 3 adult conviction: 15 crime-free years from release.",
+   "Lapse, group 4 adult conviction: 25 crime-free years from release.",
+   "Lapse, group 2 juvenile adjudication: at age 25.",
+   "Lapse, group 3 juvenile adjudication: 10 crime-free years from the last adjudication or conviction.",
+   "Lapse, group 4 juvenile adjudication for an offense at age 14 or 15: 10 crime-free years from the last adjudication or conviction.",
+   "Lapse, group 4 juvenile adjudication for an offense at age 16 or older: 15 crime-free years from the last adjudication or conviction."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.1",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.4(b) to (e)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.13",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "inchoate",
+  "title": "Attempt, solicitation and conspiracy",
+  "group": "Scoring",
+  "body": [
+   "For a first-degree felony other than murder, attempt, solicitation or conspiracy scores one point lower than the completed offense.",
+   "For every other grade, and for all Drug Act offenses, the score is the same as the completed offense. Attempted murder and similar charges have their own scores.",
+   "A person may not be convicted of more than one of attempt, solicitation and conspiracy for conduct aimed at the same crime."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.3(a)(3)(i)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "18 Pa.C.S. § 905",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.005.000..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 906",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.006.000..HTM"
+   }
+  ]
+ },
+ {
+  "id": "enhancements",
+  "title": "Sentencing enhancements",
+  "group": "Scoring",
+  "body": [
+   "An enhancement raises the offense gravity score when the court finds a listed fact by a preponderance of the evidence. The score cannot pass 30 this way. These adjustments do not apply at Levels G and H.",
+   "An enhancement does not apply when the fact is already an element of the crime, is already built into the score, or was already counted another way.",
+   "The app asks for each fact on the charge, and how it is known. A fact that is only alleged is not counted. While a finding that belongs to one offense is open, the app shows both results. For a weapon, a school zone, a gang or a household member the figures are the ones without it, and the app names what nobody has answered.",
+   "The weapon enhancement excludes certain offenses, including possessing an instrument of crime and Firearms Act violations."
+  ],
+  "bullets": [
+   "Deadly weapon: possessed, or used to threaten or injure.",
+   "School zone: drug manufacture, delivery or possession with intent within 250 feet of the property of an elementary or secondary school.",
+   "Criminal gang: crimes of violence, and drug manufacture, delivery or possession with intent, in association with a gang.",
+   "Domestic violence: listed offenses against a family or household member.",
+   "Some offenses have their own: arson, burglary and trespass with harm to a domestic animal, human trafficking, sexual extortion, and sexual abuse of children.",
+   "New enhancement: 1 point when the legislature enacts one that the guidelines do not yet cover. The app has three: a mandated reporter in a sexual corruption of minors case, a threat against a school or college, and a handheld-device conviction with a fatal or injury crash. The point is provisional until the Commission acts."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.1",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.3(b)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.12",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "half",
+  "title": "The minimum and the maximum",
+  "group": "Limits",
+  "body": [
+   "A sentence of total confinement has a minimum and a maximum. The minimum may not be more than half of the maximum.",
+   "That rule caps the guidelines. When a guideline range runs past half the statutory maximum, the statutory limit controls.",
+   "There are exceptions, including some mandatory sentences. An RRRI minimum is stated in addition to the regular minimum."
+  ],
+  "authority": [
+   {
+    "cite": "42 Pa.C.S. § 9756",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.5(c)(2)(iii)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "mandatory",
+  "title": "Mandatory minimums",
+  "group": "Limits",
+  "body": [
+   "A court may not go below a mandatory minimum set by statute. If the guideline range is lower, the mandatory minimum replaces it.",
+   "If the guideline recommendation is higher than the mandatory minimum, the court must still consider the guideline recommendation.",
+   "Restrictive DUI probation conditions can satisfy some DUI mandatory minimums. Some older mandatory minimum statutes remain in print although courts have held them unconstitutional. One is the school zone statute, 18 Pa.C.S. § 6317."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.3(c)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.6(d)(5)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9763(c)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.063.000..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 6317",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.017.000..HTM"
+   },
+   {
+    "cite": "Commonwealth v. Hopkins, 117 A.3d 247 (Pa. 2015)"
+   }
+  ]
+ },
+ {
+  "id": "probation",
+  "title": "Probation length and early review",
+  "group": "Limits",
+  "body": [
+   "A probation term may not exceed the maximum confinement allowed for the offense. The guidelines encourage a total of no more than 5 years.",
+   "Act 44 of 2023 added review conferences for probation imposed on or after June 11, 2024. A misdemeanor is reviewed at 2 years or halfway, whichever is sooner. A felony is reviewed at 4 years or halfway. The date is never less than 12 months from the original sentencing date, and the conference is due within 60 days. For probation imposed before that day the act calls for a different review, which may already be due.",
+   "Consecutive terms are added together. The 4 years apply to the total if one count is a felony, or if the counts rest on separate conduct in separate episodes.",
+   "The court then ends probation unless the statute gives a reason to continue. A conviction for a felony or a first- or second-degree misdemeanor committed on probation prevents that, although the conference is still held. After a listed violation in the last 6 months, a conference is held 6 months after the violation.",
+   "Homicide, crimes of violence, registrable sexual offenses, stalking, and simple assault against a family or household member are excluded if probation is imposed for them. It is not settled whether another count in the same sentence can still be reviewed.",
+   "The court keeps its separate power under § 9771 to end probation or ease its conditions at any time, also for an excluded offense. A request for that needs the defendant’s own motion."
+  ],
+  "bullets": [
+   "Misdemeanor, 24 months of probation: eligible after 12 months.",
+   "Misdemeanor, 36 months: eligible after 18 months.",
+   "Misdemeanor, 60 months: eligible after 24 months.",
+   "Felony, 60 months: eligible after 30 months.",
+   "Felony, 120 months: eligible after 48 months."
+  ],
+  "authority": [
+   {
+    "cite": "42 Pa.C.S. § 9754",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.054.000..HTM"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9774.1",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9771",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM"
+   },
+   {
+    "cite": "Commonwealth v. Mitchell, 2026 PA Super 167",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S18042-26o%20-%20106872920368438215.pdf?cb=1"
+   },
+   {
+    "cite": "Commonwealth v. Seals, 2026 PA Super 29 (en banc)",
+    "url": "https://www.pacourts.us/assets/opinions/superior/out/J-E03005-25%20Final%20Opinion%202.pdf"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.7(e)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "merger",
+  "title": "Multiple convictions and merger",
+  "group": "Limits",
+  "body": [
+   "Each conviction gets its own offense gravity score and its own guideline range. When crimes merge, the guidelines are considered only on the offense with the higher gravity score.",
+   "Two crimes merge for sentencing only if they arise from a single criminal act and all of the statutory elements of one are included in the other. The court may then sentence only on the higher graded offense.",
+   "If either part of that test is missing, separate sentences are allowed."
+  ],
+  "authority": [
+   {
+    "cite": "42 Pa.C.S. § 9765",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.065.000..HTM"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.2(a)(1)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.3(a)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "departures",
+  "title": "Departures and the statement of reasons",
+  "group": "Imposing sentence",
+  "body": [
+   "The court must state its reasons for the sentence in open court in every felony and misdemeanor case.",
+   "A sentence above the aggravated range or below the mitigated range is a departure. The court must give a contemporaneous written statement of the reasons. Failure to do so is a ground to vacate the sentence.",
+   "Reasons are also reported to the Commission on Sentencing for departures, for aggravated and mitigated sentences, and for every third-degree murder sentence.",
+   "A sentence can also be a procedural departure, for example when restrictive conditions are imposed without the required diagnostic assessment."
+  ],
+  "authority": [
+   {
+    "cite": "42 Pa.C.S. § 9721(b)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.2",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.6(e) to (g)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "concurrent",
+  "title": "Concurrent and consecutive sentences",
+  "group": "Imposing sentence",
+  "body": [
+   "The court may run sentences together or one after another. It must state the total minimum when it orders consecutive confinement, and that total may not exceed half of the total maximum.",
+   "The guidelines encourage the court to consider concurrent sentences for lesser offenses in the same incident.",
+   "That encouragement does not extend to crimes of violence, sexual assault, domestic violence, vulnerable victims, cases with multiple victims or incidents, or cases where treatment needs call for a longer sentence. Some statutes require consecutive terms."
+  ],
+  "authority": [
+   {
+    "cite": "204 Pa. Code § 303a.7(b), (c)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9757",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.057.000..HTM"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9721(a)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM"
+   }
+  ]
+ },
+ {
+  "id": "credit",
+  "title": "Credit for time served",
+  "group": "Imposing sentence",
+  "body": [
+   "Credit is given for all time in custody on the charge for which the sentence is imposed, or on the conduct behind that charge. It counts against both the minimum and the maximum.",
+   "Credit also carries over when a person is resentenced for the same act, when one of several sentences is set aside, and when an arrest on one charge is followed by prosecution on another based on conduct before that arrest. In that last case, time already credited to another sentence does not count again.",
+   "If the older case ends only in probation, time held on a probation detainer for the same conduct as the new charge goes to the new sentence, even after bail was posted. Commonwealth v. Phillips, 344 A.3d 360 (Pa. 2025). Time held only on a Parole Board detainer goes to the old sentence. Gaito v. Pa. Board of Probation and Parole, 412 A.2d 568 (Pa. 1980). Which rule applies when a Parole Board detainer rests on the same conduct is not settled.",
+   "The same day is never credited to two separate sentences. Commonwealth v. Ellsworth, 97 A.3d 1255 (Pa. Super. 2014). Time spent on probation earns no credit.",
+   "Backtime is what is left of an old sentence after parole is revoked. It is time still owed, and a day that counts toward it does not also count toward the new sentence. For a person paroled from state prison, a new state term follows it and a new county term comes first."
+  ],
+  "authority": [
+   {
+    "cite": "42 Pa.C.S. § 9760",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.060.000..HTM"
+   },
+   {
+    "cite": "Commonwealth v. Phillips, 344 A.3d 360 (Pa. 2025)",
+    "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-55B-2025mo%20-%20106530142329833404.pdf?cb=1"
+   },
+   {
+    "cite": "Walker v. Pa. Parole Board, No. 1201 C.D. 2025 (Pa. Cmwlth. June 2, 2026) (unreported), quoting Gaito",
+    "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/1201CD25_6-2-26.pdf?cb=1"
+   },
+   {
+    "cite": "61 Pa.C.S. § 6138(a)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.038.000..HTM"
+   }
+  ]
+ },
+ {
+  "id": "revocation",
+  "title": "Resentencing after probation is revoked",
+  "group": "Imposing sentence",
+  "body": [
+   "After revocation the court has the sentencing options it had at the first sentencing. It must give due consideration to time served on probation.",
+   "There is a presumption against total confinement for a technical violation. Confinement requires a proven threat to public safety with no safe alternative, or a violation that was sexual or assaultive or involved a weapon or drug dealing. Absconding, or three separate failures to follow conditions, is enough only if no safe alternative exists.",
+   "Even then, the caps are 14 days for a first technical violation and 30 days for a second. Up to 30 more days can be added when needed for a court-ordered treatment evaluation or program. A third violation opens every original option, up to the statutory maximum.",
+   "Only a violation that a judge found counts as an earlier one. Commonwealth v. Oglesby, 2026 PA Super 62 (review granted). It counts whatever sentence followed, and the count does not reset. Commonwealth v. Yarnish, 2026 PA Super 213. Several heard at one first hearing count as one. Commonwealth v. Goodwin, 2026 PA Super 54 (en banc pending). Oglesby and Goodwin are under review, so the counting can change.",
+   "Confinement without the required findings is an illegal sentence. Commonwealth v. Seals, 2026 PA Super 29 (en banc).",
+   "Probation cannot be revoked for conduct before the term began or after it ended. Commonwealth v. Rosario, 294 A.3d 338 (Pa. 2023); Commonwealth v. Hitchner, No. 69 MAP 2024 (Pa. July 21, 2026).",
+   "A new conviction can also support confinement, and these caps do not apply to it. Separate resentencing guidelines apply."
+  ],
+  "authority": [
+   {
+    "cite": "42 Pa.C.S. § 9771",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.2(a)(2)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "Oglesby",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A20007-25o%20-%20106729070352381850.pdf?cb=1"
+   },
+   {
+    "cite": "Seals",
+    "url": "https://www.pacourts.us/assets/opinions/superior/out/J-E03005-25%20Final%20Opinion%202.pdf"
+   },
+   {
+    "cite": "Yarnish",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S24038-26o%20-%20106936475375244769.pdf?cb=1"
+   },
+   {
+    "cite": "Goodwin",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A08035-25o%20-%20106719160351304572.pdf"
+   },
+   {
+    "cite": "Rosario",
+    "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-67A-2022mo%20-%20105537023224454193.pdf"
+   },
+   {
+    "cite": "Hitchner",
+    "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-88-2025mo%20-%20106858728366934769.pdf?cb=1"
+   }
+  ]
+ },
+ {
+  "id": "lee",
+  "title": "Second-degree murder after Commonwealth v. Lee",
+  "group": "Imposing sentence",
+  "body": [
+   "In March 2026 the Pennsylvania Supreme Court held that mandatory life without parole for every felony murder, with no assessment of culpability, violates Article I, Section 13 of the Pennsylvania Constitution.",
+   "The Court paused its order for 120 days, to July 24, 2026, and that pause has ended. On remand in that case, the sentencing court must consider individual culpability and choose life without parole or a life maximum with a minimum set by the court.",
+   "The Court did not decide whether the ruling is retroactive. On September 29, 2026 it agreed to decide that question in Commonwealth v. Coffey. No replacement statute was found as of December 23, 2026. The Level H figures for second-degree murder were written before the ruling."
+  ],
+  "authority": [
+   {
+    "cite": "Commonwealth v. Lee, 357 A.3d 356 (Pa. 2026)",
+    "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-60-2024mo%20-%20106726099352034242.pdf?cb=1"
+   },
+   {
+    "cite": "Commonwealth v. Coffey, No. 103 EAL 2026 (Pa. Sept. 29, 2026) (order granting review)"
+   },
+   {
+    "cite": "18 Pa.C.S. § 1102(b)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.002.000..HTM"
+   },
+   {
+    "cite": "204 Pa. Code § 303a.5(c)(3)(viii)",
+    "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "parole",
+  "title": "Parole and supervision after state prison",
+  "group": "After the sentence",
+  "body": [
+   "The app does not calculate a release date. Credit, another sentence, backtime or a detainer can change it, and somebody still has to decide it. The Parole Board decides parole from state prison. The judge decides it for a person in county custody. The end of the minimum, or of a shorter RRRI minimum, is the earliest possible parole date and gives no right to release. With a maximum under 2 years, a court can parole earlier only if the sentence made the person eligible for a reentry plan.",
+   "Short sentence parole, § 6137.1: if the total minimum in state prison, or the RRRI minimum if shorter, is 2 years or less, the Parole Board approves parole at that date without an interview. An excluded offense, a pending felony charge, major misconduct or a finding by the Board prevents that. The section gives no right to parole.",
+   "Reentry supervision, § 6137.2: a total minimum of 4 years or more in state prison carries 12 months of supervision after the whole sentence. Any parole the Parole Board grants during the same incarceration satisfies it. During those months the person is treated as on parole. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with probation under § 9718.5."
+  ],
+  "bullets": [
+   "Short sentence parole: a total minimum of 24 months fits, and 24 months and a day does not. A minimum of 32 months fits if the RRRI minimum is 24.",
+   "Reentry supervision: a total minimum of 47 months does not bring it, and 48 months does."
+  ],
+  "authority": [
+   {
+    "cite": "61 Pa.C.S. § 6132",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.032.000..HTM"
+   },
+   {
+    "cite": "61 Pa.C.S. § 6137.1",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.037.001..HTM"
+   },
+   {
+    "cite": "61 Pa.C.S. § 6137.2",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.037.002..HTM"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9756(b)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM"
+   },
+   {
+    "cite": "Commonwealth v. Mumford, 2026 PA Super 31",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S42021-25o%20-%20106686252347699820.pdf?cb=1"
+   }
+  ]
+ },
+ {
+  "id": "records",
+  "title": "Clearing a record",
+  "group": "After the sentence",
+  "body": [
+   "Four paths are separate, and each has its own conditions and its own clock: automatic limited access, limited access by petition, a pardon, and expungement. Limited access, also called sealing, hides a record from most people and does not erase it. A record that one path leaves closed can be open on another. The app gives no date for any of them.",
+   "Automatic limited access, § 9122.2. A misdemeanor punishable by 2 years or less: 7 years free of conviction for an offense punishable by a year or more. A Drug Act offense sentenced to under 30 months minimum and under 60 months maximum: 10 such years. A summary offense: 5 years after the judgment. Court-ordered restitution must be paid. For the first two, § 9122.3 adds bars that rest on other convictions, on the record or in the same case. Charges that ended without a conviction are also covered.",
+   "Petition, § 9122.1. A qualifying misdemeanor, or an ungraded offense punishable by 5 years or less: 7 years free of such a conviction. A qualifying Drug Act offense, or a third-degree felony such as theft, forgery, criminal mischief or criminal trespass: 10 years. Restitution must be paid, and the $132 fee is due at filing. Murder, a first-degree felony or an offense punishable by 20 years or more bars every petition. Other convictions bar one for 10 or 15 years. The prosecutor can object, and the court may refuse.",
+   "Pardon. An unconditional pardon requires expungement, § 9122(a)(2.1). A conditional pardon makes the conviction subject to limited access, § 9122.2(a)(4). Neither section states a waiting period.",
+   "Expungement, § 9122(b). A court may expunge the record of a person who is 70 or older and has been free of arrest or prosecution for 10 years following final release from confinement or supervision. A prosecution counts even without an arrest. For a summary offense, the person needs 5 years free of arrest or prosecution after the conviction. The $132 fee applies to these petitions too, and the court may refuse them.",
+   "Facts to get for each count: docket and offense tracking number, grade and maximum, sentence imposed, and date of conviction. For the person: restitution and fees, every later arrest, prosecution and conviction, the last day of confinement or supervision, age, and any pardon and its type. After a new misdemeanor or felony conviction, the prosecutor can have a limited access order undone. An automatic order entered by mistake can be undone too, § 9122.4."
+  ],
+  "bullets": [
+   "Drug Act sentence: 29 months minimum and 59 months maximum fits the 10-year paths. A minimum of 30 months does not, and a maximum of 60 months does not.",
+   "Age 70: with 10 full years since the last day of supervision and no arrest or prosecution since, a court may expunge. At 69, or with supervision still open, this path is not open yet.",
+   "It is not settled whether a Drug Act felony with no stated degree, punishable by 5 years or less, can be petitioned after 7 years or only after 10.",
+   "It is not settled whether the words “shall not apply to a qualifying offense” in § 9122.3(b) protect the drug record, the record beside it, or both.",
+   "It is not settled whether a conviction that ends the 7-year automatic path for good, such as indecent exposure, also closes the 10-year path for a Drug Act record.",
+   "It is not settled whether a full 7 or 10 years that ended before a later conviction still counts.",
+   "It is not settled from which day the years run: the plea or verdict, the sentence, or the last disposition. Count from the latest."
+  ],
+  "authority": [
+   {
+    "cite": "18 Pa.C.S. § 9102",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122.1",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122.2",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122.3",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122.4",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.004..HTM"
+   },
+   {
+    "cite": "42 Pa.C.S. § 1725.7",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.017.025.007..HTM"
+   }
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colloquy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pennsylvania sentencing exposure and collateral consequences by charge">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f1f4f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f10" media="(prefers-color-scheme: dark)">
+</head>
+<body><div id="app"></div><script type="module" src="/src/app/main.jsx"></script></body>
+</html>

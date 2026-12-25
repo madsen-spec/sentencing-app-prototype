@@ -1,0 +1,1620 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+{
+ "area": "registration",
+ "checked": "2026-12-23",
+ "rules": [
+  {
+   "id": "reg-tier3",
+   "area": "registration",
+   "subject": "registration",
+   "status": "yes",
+   "match": [
+    {
+     "tier": [
+      3
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Sex offender registration for life (Tier III)",
+   "text": "This is a Tier III sexual offense. The person must register with the State Police for life and appear in person four times a year, or monthly with no residence. A new name, address, job, school, phone, vehicle, temporary lodging, internet names or professional license must be reported in person within three business days, and travel abroad 21 days ahead. The rule covers offenses on or after December 20, 2012.",
+   "duration": "Life, in person four times a year",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse. Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Changes must still be reported in person. Confirm eligibility with the State Police.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(3), (a.2), (c), (e)(3), (g), (h)(1), (i)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.25(a), (a.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(d)(1) to (9). The 25 years in § 9799.15(a.2) runs from the later of the triggers in (a.2)(1), including release from custody after the most recent conviction for any offense, and requires clear and convincing evidence of no likely threat. Telephone checks depend on a State Police notice, § 9799.25(a.2), published June 3, 2023, 53 Pa.B. 3067. A person with no residence, and a sexually violent predator, should not rely on them: § 9799.25(a.1) refers only to persons who appear under (a)(2) or (3)."
+  },
+  {
+   "id": "reg-tier2",
+   "area": "registration",
+   "subject": "registration",
+   "status": "yes",
+   "match": [
+    {
+     "tier": [
+      2
+     ],
+     "tierSure": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Sex offender registration for 25 years (Tier II)",
+   "text": "This is a Tier II sexual offense. The person must register with the State Police for 25 years and appear in person twice a year. A person with no residence appears monthly. Most changes, including address, job, phone, vehicle and email, must be reported in person within three business days. The rule covers offenses committed on or after December 20, 2012.",
+   "duration": "25 years, in person twice a year",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2), (g), (h)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.25(a), (a.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(c)(1), (1.1), (1.2), (1.3), (2), (3), (4), (5), (6). § 3124.3 has its own rule because it joined the list in 2025. § 3027(b) exists only for conduct on or after its effective date (Commission lists September 18, 2026).",
+   "except": [
+    {
+     "cite": [
+      "18:5902(b.1)",
+      "18:3012",
+      "18:3124.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reg-tier2-former-5902",
+   "area": "registration",
+   "subject": "registration",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:5902(b.1)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Sex offender registration for 25 years (Tier II, former law)",
+   "text": "Section 5902(b.1) was a listed Tier II offense until Act 41 of 2026 replaced it with § 3027(b), effective September 18, 2026. Tier II still includes a similar offense under a former Pennsylvania law. The person must register for 25 years and appear in person twice a year. No appellate decision applying that clause to § 5902(b.1) after Act 41 was found.",
+   "duration": "25 years, in person twice a year",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(c)(2), (17)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 41 of 2026, P.L. 492 (eff. 60 days after July 20, 2026)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "1 Pa.C.S. § 1962",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.062.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Act 41 has no savings clause for § 9799.14(c)(2). The conclusion rests on (c)(17), similar offense under a former law of this Commonwealth. The eight promoting acts in former (b.1) were compared with § 3027(b) and are nearly word for word the same; the grade rose from F-3 to F-1. 1 Pa.C.S. § 1962 treats a statute repealed and reenacted at the same time in substantially the same terms as continued. The State Police list still showed § 5902(b.1) as Tier II when checked."
+  },
+  {
+   "id": "reg-tier1",
+   "area": "registration",
+   "subject": "registration",
+   "status": "yes",
+   "match": [
+    {
+     "tier": [
+      1
+     ],
+     "tierSure": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Sex offender registration for 15 years (Tier I)",
+   "text": "This is a Tier I sexual offense. The person must register with the State Police for 15 years and appear in person once a year. A person with no residence appears monthly. Most changes, including address, job, phone, vehicle and email, must be reported in person within three business days. The rule covers offenses committed on or after December 20, 2012.",
+   "duration": "15 years, in person once a year",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.25(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(b)(1), (2), (4), (5), (6), (8), (9), (10). §§ 3011(a)(1), (2) and 3013 are in reg-tier1-trafficking because they joined the list in January 2023. § 2904 is in reg-custody. The 15 years is tolled during incarceration, § 9799.15(c). Osman (Pa. 2026) footnote 2 describes Tier I as a ten-year period; the statute says 15. Torsilieri upheld Subchapter H against irrebuttable-presumption and punishment challenges on its record.",
+   "except": [
+    {
+     "cite": [
+      "18:2904",
+      "18:3011",
+      "18:3013"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reg-tier1-trafficking",
+   "area": "registration",
+   "subject": "registration",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:3011(a)(1)",
+      "18:3011(a)(2)",
+      "18:3013"
+     ],
+     "tier": [
+      1
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Sex offender registration for 15 years (Tier I)",
+   "text": "This is a Tier I sexual offense. Act 144 of 2022 added it to the list effective in January 2023. The person must register with the State Police for 15 years and appear in person once a year. A person with no residence appears monthly. Most changes must be reported in person within three business days. The act does not say whether it reaches earlier conduct, and no appellate decision on that question was found.",
+   "duration": "15 years, in person once a year",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(b)(4.1), (4.2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 144 of 2022, P.L. 2066 (eff. 60 days after Nov. 3, 2022)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2022/0/0144..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "1 Pa.C.S. § 1926",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.026.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 16 of 2024, P.L. 360 (eff. May 8, 2024)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The date in reg-tier1, December 20, 2012, does not fit these two sections. The app covers offenses on or after January 1, 2024, so the 2023 date is always met there. For earlier conduct the definition of sexually violent offense (§ 9799.12) points one way and 1 Pa.C.S. §§ 1926 and 1953 point the other. The 60th day after November 3, 2022 was January 2, 2023, the observed New Year holiday, so the exact day is left out.",
+   "needs": "the attempt, conspiracy or solicitation was committed on or after May 8, 2024",
+   "inchoateNote": "Act 16 of 2024 put an attempt, conspiracy or solicitation to commit this offense on the list effective May 8, 2024. Whether it reaches earlier conduct is not settled."
+  },
+  {
+   "id": "reg-servitude",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3012"
+     ],
+     "tier": [
+      2
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Tier II registration for 25 years if sexual servitude",
+   "text": "Involuntary servitude is a Tier II sexual offense only as it relates to sexual servitude. The listing line does not separate sexual servitude from labor servitude. Act 144 of 2022 added it to the list effective in January 2023. If Tier II applies, the person registers for 25 years and appears in person twice a year.",
+   "duration": "25 years, in person twice a year",
+   "needs": "the conviction relates to sexual servitude and not only labor servitude",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(c)(1.4)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 144 of 2022, P.L. 2066 (eff. 60 days after Nov. 3, 2022)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2022/0/0144..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 16 of 2024, P.L. 360 (eff. May 8, 2024)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "inchoateNote": "Act 16 of 2024 put an attempt, conspiracy or solicitation to commit this offense on the list effective May 8, 2024. Whether it reaches earlier conduct is not settled.",
+   "metBy": "tier"
+  },
+  {
+   "id": "reg-trafficking-minor",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3011(a)(1)",
+      "18:3011(a)(2)"
+     ],
+     "notDesc": "3011\\(b\\)"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Tier II registration for 25 years if § 3011(b) applies",
+   "text": "Trafficking for sexual servitude under § 3011(a)(1) or (2) is Tier I. It is Tier II when § 3011(b) applies. The person then registers for 25 years and appears in person twice a year. The course of conduct requirement in § 3011(b) dates from April 2020. Before that, it was enough that a minor was subjected to sexual servitude.",
+   "duration": "25 years, in person twice a year",
+   "needs": "the violation resulted in a minor being subjected to sexual servitude and was part of a course of conduct subjecting minors to sexual servitude",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(b)(4.1), (c)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3011(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 1 of 2020, P.L. 1 (eff. 60 days after Feb. 5, 2020)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2020/0/0001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "reg-sports",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3124.3"
+     ],
+     "tier": [
+      2
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Tier II registration for 25 years for conduct since June 30, 2025",
+   "text": "Act 22 of 2025 added this offense to Tier II effective June 30, 2025. The person registers for 25 years and appears in person twice a year. The act does not say whether it reaches earlier conduct, and no appellate decision on that question was found.",
+   "duration": "25 years, in person twice a year",
+   "needs": "the offense was committed on or after June 30, 2025",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(c)(1.5)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 22 of 2025, P.L. 75 (eff. June 30, 2025)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0022..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "1 Pa.C.S. § 1926",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.026.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "1 Pa.C.S. § 1953",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.053.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "The definition of sexually violent offense covers any listed offense committed on or after December 20, 2012, which supports reaching earlier conduct. Against that, the act has no retroactivity clause. No statute is retroactive unless clearly so intended (1 Pa.C.S. § 1926), and new provisions of an amended statute take effect only from the amendment (1 Pa.C.S. § 1953). Using the 2025 listing to apply § 9718.2 to earlier conduct raises an ex post facto question.",
+   "metBy": "tier"
+  },
+  {
+   "id": "reg-custody",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "tier": [
+      1
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Tier I registration for 15 years if not a parent or custodian",
+   "text": "Interference with custody of children is a Tier I sexual offense unless the defendant is the child’s parent, guardian or other lawful custodian. If Tier I applies, the person registers for 15 years and appears in person once a year. In 2020 the Superior Court held registration unconstitutional as applied to a defendant with no sexual act or aim (Muhammad). How far that holding still reaches is not settled.",
+   "duration": "15 years, in person once a year",
+   "needs": "the defendant is not the child’s parent, guardian or other lawful custodian",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(b)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(1), (e)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Muhammad, 241 A.3d 1149 (Pa. Super. 2020)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A16020-20o%20-%20104584404117816213.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Lines the Commission marks parent/guardian are left out because the statute excepts them. The F-2 line requires an actor who is not a parent or person in equivalent relation (18 Pa.C.S. § 2904(c)(1)), so the exception is unlikely there, but other lawful custodian is still a separate fact. Muhammad was convicted under this section and of conspiracy, had no record, and helped a father take a child. See reg-nonsexual for later cases.",
+   "metBy": "tier"
+  },
+  {
+   "id": "reg-inchoate-generic",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:901",
+      "18:902",
+      "18:903"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Registration follows the offense attempted, solicited or conspired",
+   "text": "An attempt, conspiracy or solicitation takes the same tier as the listed offense it aimed at. Tier I is 15 years with yearly visits. Tier II is 25 years with visits twice a year. Tier III is life with visits four times a year.",
+   "duration": "15 years, 25 years or life",
+   "needs": "the object of the attempt, solicitation or conspiracy is an offense listed in 42 Pa.C.S. § 9799.14",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(b), (c), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "reg-prior-lifetime",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "tier": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Registration for life if there is an earlier Tier I or II conviction",
+   "text": "Two or more Tier I or Tier II convictions are classified as Tier III. The order matters. There must be an act, a conviction and then a later act. Several counts from one case, with no earlier conviction, do not trigger it. Tier III means registration for life with four in-person visits a year.",
+   "duration": "Life, in person four times a year",
+   "needs": "this is a Tier I or II offense and it was committed after an earlier conviction of a Tier I or Tier II offense",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(d)(16)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(3), (a.2), (e)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Lutz-Morrison, 143 A.3d 891 (Pa. 2016)",
+     "url": "https://cases.justia.com/pennsylvania/supreme-court/2016-28-map-2015.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Osman, No. 81 MAP 2024 (Pa. July 21, 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2025mo%20-%20106858833366941913.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "metBy": "prior-registrable"
+  },
+  {
+   "id": "reg-prior-older",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "tier": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Registration for life if there is an older registration conviction",
+   "text": "One conviction of a current registration offense and one conviction of an offense covered by the older registration law, § 9799.55, are together classified as Tier III. That means registration for life with four in-person visits a year. The statute does not state whether the older conviction must come first.",
+   "duration": "Life, in person four times a year",
+   "needs": "the person also has a conviction of a sexually violent offense covered by 42 Pa.C.S. § 9799.55 (committed before December 20, 2012)",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(d)(17)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(3), (a.2), (e)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.55",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Lutz-Morrison and Osman construe (d)(16), not (d)(17). Whether the act, conviction, later act sequence also governs (d)(17) was not found decided.",
+   "metBy": "prior-older"
+  },
+  {
+   "id": "reg-juvenile",
+   "area": "registration",
+   "subject": "registration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3121",
+      "18:3123",
+      "18:3125"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Juvenile adjudication: statute requires life, but case law limits it",
+   "text": "The statute requires lifetime registration, with visits four times a year, for a person adjudicated delinquent of this offense who was 14 or older at the time. In 2014 the Pennsylvania Supreme Court held that lifetime registration as applied to juveniles was unconstitutional. The provision remains in the statute. A juvenile adjudication needs separate analysis.",
+   "duration": "Life under the statute, in person four times a year",
+   "relief": "The statute allows a petition to end juvenile registration after 25 years if every listed condition is met.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.12",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.012..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.13",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.013..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(4), (h)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.17",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.017..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "In re J.B., 107 A.3d 1 (Pa. 2014)",
+     "url": "https://jlc.org/sites/default/files/case_files/2015.01.28%20SORNA%20Opinion%20AFIRMED.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Juvenile offender is defined in § 9799.12 by §§ 3121, 3123 and 3125 and their inchoate forms. Torsilieri (Pa. 2024) distinguished adults and discussed J.B. without overruling it. A sexually violent delinquent child (§ 6402) is a separate lifetime category, § 9799.15(a)(5).",
+   "explains": true
+  },
+  {
+   "id": "reg-nonsexual",
+   "area": "registration",
+   "subject": "registration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910"
+     ]
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Possible limit on registration: no sexual act or aim",
+   "text": "This offense is on the tier list even if nothing sexual happened. In 2020 the Superior Court held registration unconstitutional as applied to a person with no record convicted of interference with custody (Muhammad). In 2024 the Pennsylvania Supreme Court upheld the law on the record before it (Torsilieri). In 2026 the Superior Court left open whether Muhammad still holds for a nonsexual offense (Shapiro).",
+   "authority": [
+    {
+     "cite": "Commonwealth v. Muhammad, 241 A.3d 1149 (Pa. Super. 2020)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A16020-20o%20-%20104584404117816213.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)",
+     "url": "https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Shapiro, 2026 PA Super 188 (Aug. 27, 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A10010-26%20CORR1.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Shapiro holds that Torsilieri forecloses as-applied challenges aimed at the presumption of reoffending, then says that if Muhammad differs because the conviction was not sexual, the difference was irrelevant there. §§ 2901(a.1), 2902(b), 2903(b), 2904 and 2910 have no sexual element. Muhammad was a Tier I case; no case applying it to Tier III kidnapping was found.",
+   "explains": true
+  },
+  {
+   "id": "reg-acts-as-juvenile",
+   "area": "registration",
+   "subject": "registration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3013",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1"
+     ]
+    },
+    {
+     "cite": [
+      "18:3011(a)(1)",
+      "18:3011(a)(2)"
+     ],
+     "notDesc": "3011\\(b\\)"
+    },
+    {
+     "cite": [
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:3011(a)(1)",
+      "18:3011(a)(2)"
+     ],
+     "desc": "3011\\(b\\)"
+    },
+    {
+     "cite": [
+      "18:5902(b.1)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "cite": [
+      "18:3012"
+     ],
+     "tier": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "cite": [
+      "18:3124.3"
+     ],
+     "tier": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "cite": [
+      "18:901",
+      "18:902",
+      "18:903"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Possible limit on registration: acts committed as a juvenile",
+   "text": "The Superior Court has held that a person convicted in criminal court of acts committed as a juvenile cannot be required to register (Haines, 2019; Zeno, 2020). It refused to extend that rule to a 16-year-old whose armed rape was by statute not a delinquent act (Asbury, 2023). These cases follow In re J.B. (Pa. 2014). The question is the age at the time of the offense, not at conviction.",
+   "authority": [
+    {
+     "cite": "Commonwealth v. Zeno, 232 A.3d 869 (Pa. Super. 2020)",
+     "url": "https://cases.justia.com/pennsylvania/superior-court/2020-880-mda-2019.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Asbury, 2023 PA Super 123 (July 12, 2023)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S17005-23o%20-%20105599447231330065.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "In re J.B., 107 A.3d 1 (Pa. 2014)",
+     "url": "https://jlc.org/sites/default/files/case_files/2015.01.28%20SORNA%20Opinion%20AFIRMED.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "An exception to every tier entry. Haines, 222 A.3d 756 (Pa. Super. 2019), is known here only through Zeno and Asbury, which quote it. Zeno involved lifetime registration under Subchapter I but states the rule for SORNA generally. Asbury limits Haines and Zeno to delinquent acts and describes them as lifetime registration cases. It also quotes J.B. footnote 14, which assumes that some juveniles prosecuted in criminal court will be subject to SORNA. No decision was found on whether they survive Torsilieri (Pa. 2024).",
+   "explains": true
+  },
+  {
+   "id": "reg-older-life",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3121",
+      "18:3123",
+      "18:3124.1",
+      "18:3125"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Older offense: life registration under the prior law",
+   "text": "Subchapter I applies in place of the tier system to offenses committed before December 20, 2012. The completed offense carries registration for life. An attempt, conspiracy or solicitation carries 10 years. The person appears in person once a year.",
+   "duration": "Life, or 10 years for an inchoate offense; in person once a year",
+   "needs": "the offense was committed on or after April 22, 1996 and before December 20, 2012",
+   "relief": "After at least 25 years with no conviction in that time punishable by more than one year, a lifetime registrant may petition the sentencing court (§ 9799.59). The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.55(a)(2), (b)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.54",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.054..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.60",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.060..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.59",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.059..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Arnett, 353 A.3d 705 (Pa. 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-34-2025mo%20-%20106726178352042048.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Subchapter I. Registration for periods still running; credit rules in § 9799.54. SVPs register for life and appear quarterly, § 9799.60(a). Two or more convictions of ten-year offenses also give life, § 9799.55(b)(1)."
+  },
+  {
+   "id": "reg-older-ten",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3126(a)(7)",
+      "18:5902(b.1)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312",
+      "18:6318",
+      "18:6320"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Older offense: 10-year registration under the prior law",
+   "text": "Subchapter I applies in place of the tier system to offenses committed before December 20, 2012. This offense then carries registration for 10 years, with one in-person visit a year. A second qualifying conviction can raise it to life.",
+   "duration": "10 years, in person once a year",
+   "needs": "the offense was committed on or after April 22, 1996 and before December 20, 2012",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.55(a)(1)(i), (a)(2), (b)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.54",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.054..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.60",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.060..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Arnett, 353 A.3d 705 (Pa. 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-34-2025mo%20-%20106726178352042048.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Subchapter I. Registration for periods still running; credit rules in § 9799.54. SVPs register for life and appear quarterly, § 9799.60(a). Two or more convictions of ten-year offenses also give life, § 9799.55(b)(1). Indecent assault qualifies only if graded M-1 or higher. § 3126(a)(7) had that grade for the whole period. §§ 3126(a)(2) to (6) are in reg-older-indecent because they were M-2 until January 2006. §§ 3126(a)(1) and (a)(8) are M-2 and are left out. Some current subsections did not exist for the whole period."
+  },
+  {
+   "id": "reg-older-indecent",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Older offense: 10-year registration if graded M-1 or higher",
+   "text": "Subchapter I applies in place of the tier system to offenses committed before December 20, 2012. It reaches indecent assault only if graded a first-degree misdemeanor or higher. This subsection has had that grade only since January 2006. Registration is for 10 years, with one in-person visit a year. A second qualifying conviction can raise it to life.",
+   "duration": "10 years, in person once a year",
+   "needs": "the offense was committed on or after April 22, 1996 and before December 20, 2012, and was graded a first-degree misdemeanor or higher",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.55(a)(1)(i), (a)(2), (b)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 76 of 2005, P.L. 412 (eff. in 60 days, January 2006)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2005/0/0076..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.54",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.054..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.60",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.060..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Arnett, 353 A.3d 705 (Pa. 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-34-2025mo%20-%20106726178352042048.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Subchapter I. Registration for periods still running; credit rules in § 9799.54. SVPs register for life and appear quarterly, § 9799.60(a). Two or more convictions of ten-year offenses also give life, § 9799.55(b)(1). Before Act 76 of 2005 only § 3126(a)(7) was M-1 and every other subsection was M-2."
+  },
+  {
+   "id": "reg-older-obscene",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:5903(a)(3)(i)",
+      "18:5903(a)(4)(i)",
+      "18:5903(a)(5)(i)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Older offense: 10-year registration if the victim was a minor",
+   "text": "This subparagraph is not on the current tier list. For offenses committed before December 20, 2012, Subchapter I requires registration for 10 years, with one in-person visit a year, under § 5903(a)(3), (4) or (5) where the victim is a minor. The separate subparagraphs for minors were added only in February 2012.",
+   "duration": "10 years, in person once a year",
+   "needs": "the offense was committed on or after April 22, 1996 and before December 20, 2012, and the victim was a minor",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.55(a)(1)(i), (a)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.54",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.054..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.60",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.060..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 111 of 2011, P.L. 446 (amending 18 Pa.C.S. § 5903)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2011/0/0111..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Subchapter I. Registration for periods still running; credit rules in § 9799.54. SVPs register for life and appear quarterly, § 9799.60(a). Two or more convictions of ten-year offenses also give life, § 9799.55(b)(1). § 9799.55 names § 5903(a)(3), (4), (5) and (6) without the (i) and (ii) split, which Act 111 of 2011 added. An older conviction may therefore match the (i) line in the current listing."
+  },
+  {
+   "id": "reg-older-ten-2005",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2910",
+      "18:3124.2(a)",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Older offense: 10-year registration under the prior law",
+   "text": "Subchapter I applies in place of the tier system to offenses committed before December 20, 2012. For this offense it reaches back to January 26, 2005. It carries registration for 10 years, with one in-person visit a year. A second qualifying conviction can raise it to life.",
+   "duration": "10 years, in person once a year",
+   "needs": "the offense was committed on or after January 26, 2005 and before December 20, 2012",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.55(a)(1)(ii), (a)(2), (b)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.54",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.054..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.60",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.060..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Arnett, 353 A.3d 705 (Pa. 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-34-2025mo%20-%20106726178352042048.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Subchapter I. Registration for periods still running; credit rules in § 9799.54. SVPs register for life and appear quarterly, § 9799.60(a). Two or more convictions of ten-year offenses also give life, § 9799.55(b)(1)."
+  },
+  {
+   "id": "reg-older-incest",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:4302(b)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Older offense: 10 years or life under the prior law",
+   "text": "Subchapter I applies in place of the tier system to offenses committed before December 20, 2012. Incest carries registration for 10 years if the victim was 12 or older but under 18. It carries life if the victim was under 12. An attempt, conspiracy or solicitation carries 10 years. The person appears in person once a year.",
+   "duration": "10 years or life, in person once a year",
+   "needs": "the offense was committed on or after April 22, 1996 and before December 20, 2012; the victim’s age then sets the term",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.55(a)(1)(i), (a)(2), (b)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.54",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.054..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.60",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.060..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Arnett, 353 A.3d 705 (Pa. 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-34-2025mo%20-%20106726178352042048.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Subchapter I. Registration for periods still running; credit rules in § 9799.54. SVPs register for life and appear quarterly, § 9799.60(a). Two or more convictions of ten-year offenses also give life, § 9799.55(b)(1)."
+  },
+  {
+   "id": "reg-older-promoting",
+   "area": "registration",
+   "subject": "registration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:5902(b)",
+      "18:5902(d)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Older offense: 10-year registration if a minor was promoted",
+   "text": "Promoting prostitution of an adult is not on the current tier list. For offenses committed before December 20, 2012, Subchapter I requires registration for 10 years, with one in-person visit a year, where the person promoted the prostitution of a minor.",
+   "duration": "10 years, in person once a year",
+   "needs": "the offense was committed on or after April 22, 1996 and before December 20, 2012, and the person promoted was a minor",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.55(a)(1)(i), (a)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.055..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.54",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.054..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.60",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.060..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Subchapter I. Registration for periods still running; credit rules in § 9799.54. SVPs register for life and appear quarterly, § 9799.60(a). Two or more convictions of ten-year offenses also give life, § 9799.55(b)(1). § 9799.55 names § 5902(b) and (b.1). § 5902(d) is included because former (d) deemed that conduct promoting prostitution in violation of (b). No attorney has confirmed this reading."
+  },
+  {
+   "id": "svp-assessment",
+   "area": "registration",
+   "subject": "svp",
+   "status": "yes",
+   "match": [
+    {
+     "tier": [
+      1,
+      2,
+      3
+     ],
+     "tierSure": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "State assessment for sexually violent predator status",
+   "text": "After conviction and before sentencing, the court must order an assessment by the Sexual Offenders Assessment Board. The order goes to the Board within 10 days of conviction. The Board has 90 days from conviction to report to the district attorney. A hearing is held if the district attorney files for one. This applies to every tier. Section 9799.58 has a matching rule for older offenses listed in § 9799.55.",
+   "duration": "Before sentencing",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.24(a), (b), (d), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.024..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.12",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.012..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.58(a), (d), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.058..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 16 of 2024, P.L. 360 (eff. May 8, 2024)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "A sexually violent offense is any Tier I, II or III offense committed on or after December 20, 2012 (§ 9799.12), and the tier list includes attempt, conspiracy and solicitation. Former § 5902(b.1) depends on the former-law clause, see reg-tier2-former-5902. Older offenses are assessed under Subchapter I, § 9799.58, with the same 10-day and 90-day periods. §§ 3011(a)(1), (2) and 3013 joined the tier list in January 2023. An attempt, conspiracy or solicitation for them joined on May 8, 2024 (Act 16 of 2024) and is in svp-assessment-conditional."
+  },
+  {
+   "id": "svp-assessment-conditional",
+   "area": "registration",
+   "subject": "svp",
+   "status": "depends",
+   "match": [
+    {
+     "tier": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "tierSure": false
+    }
+   ],
+   "inchoate": "yes",
+   "title": "State assessment for sexually violent predator status",
+   "text": "If this conviction is a tiered sexual offense, the court must order an assessment by the Sexual Offenders Assessment Board after conviction and before sentencing. The Board has 90 days from conviction to report to the district attorney.",
+   "duration": "Before sentencing",
+   "needs": "the conviction falls within the tier list in 42 Pa.C.S. § 9799.14 (see the registration entry)",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.24(a), (d), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.024..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.12",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.012..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 16 of 2024, P.L. 360 (eff. May 8, 2024)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "svp-designation",
+   "area": "registration",
+   "subject": "svp",
+   "status": "depends",
+   "match": [
+    {
+     "tier": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Lifetime registration and monthly counseling if found a predator",
+   "text": "A sexually violent predator registers for life whatever the tier and appears in person four times a year. While not incarcerated, the person must attend counseling at least monthly and pay for it unless unable to pay. Police give written notice to neighbors and others. The Pennsylvania Supreme Court has held these requirements are not criminal punishment.",
+   "duration": "Life, with counseling at least monthly",
+   "needs": "the conviction is a tiered sexual offense and the court finds, by clear and convincing evidence at a hearing before sentencing, that the person is a sexually violent predator",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.24(e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.024..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(6), (a.2), (d), (f)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.36",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.036..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.27",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.027..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Butler, 226 A.3d 972 (Pa. 2020)",
+     "url": "https://cases.justia.com/pennsylvania/supreme-court/2020-25-wap-2018.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The standard is a mental abnormality or personality disorder that makes the person likely to engage in predatory sexually violent offenses, § 9799.12. Missing counseling can be prosecuted under 18 Pa.C.S. § 4915.1. § 9799.36 sets no end date."
+  },
+  {
+   "id": "sexprob-tier3",
+   "area": "registration",
+   "subject": "sex-probation",
+   "status": "yes",
+   "match": [
+    {
+     "tier": [
+      3
+     ],
+     "tierSure": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Three added years of consecutive probation",
+   "text": "The court must impose three years of probation for a Tier III offense committed on or after April 23, 2018. It follows any other lawful sentence, may go beyond the maximum, and cannot be set below three years. Non-precedential Superior Court decisions hold it illegal for earlier offenses. For several Tier III counts, the Superior Court has called separate terms warranted but not expressly required (Kramer, 2025).",
+   "duration": "3 years, after any other sentence",
+   "relief": "It is not settled whether a court can later end these three years early. Section 9718.5(c) lets no court impose a lesser period, and § 9771(a) lets a court end supervision at any time.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9718.5",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.018.005..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14(d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 10 of 2018, P.L. 27, §§ 5.1, 20, 22 (§ 9718.5 eff. in 60 days)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2018/0/0010..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Kramer, 2025 PA Super 282 (Dec. 18, 2025)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S32038-25o%20-%20106616856340479508.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Verma, 2025 PA Super 87 (Apr. 15, 2025)",
+     "url": "https://www.pacourts.us/assets/opinions/superior/out/J-S48022-24o.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. J.A.B., No. 1190 WDA 2024 (Pa. Super. Sept. 19, 2025) (non-precedential)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A17035-25m%20-%20106515453327517247.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Osman, No. 81 MAP 2024 (Pa. July 21, 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2025mo%20-%20106858833366941913.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9771(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Added by Act 10 of 2018, effective in 60 days (section 22). The act has no applicability clause for § 9718.5 (section 20 covers Subchapters H and I). J.A.B. held the term an ex post facto violation for conduct ending in 2014 and cited Fluelling, No. 2986 EDA 2023 (Pa. Super. Apr. 7, 2025), which held the same for a 2017 offense. Both are non-precedential. The app covers offenses on or after January 1, 2024, so the 2018 date is always met there. One Tier III conviction is enough. Verma applied the term to an attempt. Kramer restored a single three-year term only because the increase came more than 30 days after sentencing. § 6137.2 reentry supervision does not also apply where § 9718.5 does."
+  },
+  {
+   "id": "sexprob-prior",
+   "area": "registration",
+   "subject": "sex-probation",
+   "status": "depends",
+   "match": [
+    {
+     "tier": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Three added years of consecutive probation if Tier III applies",
+   "text": "The mandatory three-year consecutive probation reaches only Tier III offenses committed on or after April 23, 2018. A Tier I or II conviction becomes Tier III under the two-conviction rule when there is an act, a conviction and then a later act. In July 2026 the Pennsylvania Supreme Court held the term illegal where all convictions came from one case with no earlier conviction.",
+   "duration": "3 years, after any other sentence",
+   "relief": "It is not settled whether a court can later end these three years early. Section 9718.5(c) lets no court impose a lesser period, and § 9771(a) lets a court end supervision at any time.",
+   "needs": "the offense is classified as Tier III, because it was committed after an earlier Tier I or II conviction, or because an inchoate count aimed at a Tier III offense",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9718.5",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.018.005..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14(d)(16), (17)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Osman, No. 81 MAP 2024 (Pa. July 21, 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2025mo%20-%20106858833366941913.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Lutz-Morrison, 143 A.3d 891 (Pa. 2016)",
+     "url": "https://cases.justia.com/pennsylvania/supreme-court/2016-28-map-2015.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9771(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Osman decided (d)(16). Whether (d)(17) also triggers § 9718.5, and in what order, was not decided there.",
+   "metBy": "prior-either"
+  },
+  {
+   "id": "sexrepeat",
+   "area": "registration",
+   "subject": "sex-repeat",
+   "status": "depends",
+   "match": [
+    {
+     "tier": [
+      1,
+      2,
+      3
+     ],
+     "tierSure": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "At least 25 years, or life, for a repeat sexual offender",
+   "text": "One earlier conviction for a listed or equivalent offense, entered before this offense, requires at least 25 years and twice that as the maximum. Two or more from separate criminal transactions require life if the second followed the first sentence and a chance to reform. Notice is due before sentencing or before a plea is entered. Whether a jury must find separate transactions is not settled (Erlinger, 2024).",
+   "duration": "At least 25 years, with a maximum of 50 on a 25-year minimum; life with two or more in sequence",
+   "needs": "at the time of this offense the person had already been convicted of an offense listed in § 9799.14 or an equivalent crime in Pennsylvania or elsewhere",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9718.2",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.018.002..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012)",
+     "url": "https://static.case.law/a3d/53/html/0906-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Gilliam, 2021 PA Super 40 (Mar. 12, 2021)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A03006-21o%20-%20104715716129806086.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Erlinger v. United States, No. 23-370 (U.S. June 21, 2024)",
+     "url": "https://www.supremecourt.gov/opinions/23pdf/23-370_8n59.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Erler, No. 1230 MDA 2025 (Pa. Super. Aug. 26, 2026) (non-precedential)",
+     "url": "https://wwwsecure.pacourts.us/assets/opinions/Superior/out/J-S14022-26m%20-%20106901885371549261.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Act 16 of 2024, P.L. 360 (eff. May 8, 2024)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Jennings, 2026 PA Super 8 (en banc)",
+     "url": "https://www.courtlistener.com/opinion/10774475/com-v-jennings-m/",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "All tiers count, including misdemeanors such as § 7507.1 and § 3126(a)(1), and inchoate forms. Erler rejected an ex post facto challenge based on a 1997 prior; it is non-precedential. For current offenses before December 20, 2012 the statute used the former § 9795.1 lists. Section 9718.2(c) sets a preponderance standard, decided by the court. Gilliam held that a jury need not find the prior conviction under (a)(1). Commonwealth v. Gordon (Pa. Dec. 28, 2007) let a judge decide separate criminal transactions under § 9714 from court records. Erlinger requires a jury for the similar federal question. No Pennsylvania appellate decision applying Erlinger to § 9718.2 was found. Commonwealth v. Jennings, 2026 PA Super 8 (en banc), slip op. 33–38, holds that a prior conviction under § 9718.2 need not go to a jury or be in the charging document. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012), applies the § 9714 sequence rule of Shiffler, 879 A.2d 185 (Pa. 2005), to § 9718.2(a)(2). Jennings does not mention Erlinger or subsection (a)(2).",
+   "metBy": "prior-sexual"
+  },
+  {
+   "id": "sexrepeat-conditional",
+   "area": "registration",
+   "subject": "sex-repeat",
+   "status": "depends",
+   "match": [
+    {
+     "tier": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "tierSure": false
+    }
+   ],
+   "inchoate": "yes",
+   "title": "At least 25 years, or life, for a repeat sexual offender",
+   "text": "One earlier conviction for a listed or equivalent offense, entered before this offense, requires at least 25 years and twice that as the maximum. Two or more from separate criminal transactions require life if the second followed the first sentence and a chance to reform. Notice is due before sentencing or before a plea is entered. Whether a jury must find separate transactions is not settled (Erlinger, 2024).",
+   "duration": "At least 25 years, with a maximum of 50 on a 25-year minimum; life with two or more in sequence",
+   "needs": "this conviction is listed in § 9799.14 (for § 2904, the person is not the child’s parent, guardian or other lawful custodian; for § 3012, the case involves sexual servitude; for § 3124.3, the offense was on or after June 30, 2025), and before this offense the person had already been convicted of a listed or equivalent offense",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9718.2",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.018.002..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012)",
+     "url": "https://static.case.law/a3d/53/html/0906-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Gilliam, 2021 PA Super 40 (Mar. 12, 2021)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A03006-21o%20-%20104715716129806086.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Erlinger v. United States, No. 23-370 (U.S. June 21, 2024)",
+     "url": "https://www.supremecourt.gov/opinions/23pdf/23-370_8n59.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 16 of 2024, P.L. 360 (eff. May 8, 2024)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "metBy": "prior-sexual"
+  }
+ ],
+ "coverage": "Covers Pennsylvania registration, predator assessment, mandatory Tier III probation and repeat sexual offender sentencing for the offenses in the listing. It does not cover federal registration, out-of-state or military convictions, residency or school rules, the penalties for failing to register, or prison treatment programs under 42 Pa.C.S. § 9718.1. Current-law entries assume an offense on or after December 20, 2012, unless an entry gives a later date. They also assume a person who lives, works, studies, is jailed or is supervised in Pennsylvania (42 Pa.C.S. § 9799.13)."
+}

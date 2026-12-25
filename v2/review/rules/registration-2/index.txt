@@ -1,0 +1,34 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Sex-offense registration, part 2 of 2
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/registration/) · Part 2 (this page)
+
+## Repeat-offense minimums
+
+### At least 25 years, or life, for a repeat sexual offender {#sexrepeat}
+
+**Depends.** One earlier conviction for a listed or equivalent offense, entered before this offense, requires at least 25 years and twice that as the maximum. Two or more from separate criminal transactions require life if the second followed the first sentence and a chance to reform. Notice is due before sentencing or before a plea is entered. Whether a jury must find separate transactions is not settled (Erlinger, 2024).
+
+- **Applies if:** at the time of this offense the person had already been convicted of an offense listed in § 9799.14 or an equivalent crime in Pennsylvania or elsewhere.
+- **How long:** At least 25 years, with a maximum of 50 on a 25-year minimum; life with two or more in sequence.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 182 of the 2,761 lines in the listing, under 22 sections: 18 Pa.C.S. §§ 2901 (8 lines), 2902 (2 lines), 2903, 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [42 Pa.C.S. § 9718.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.018.002..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [Commonwealth v. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012)](https://static.case.law/a3d/53/html/0906-01.html); [Commonwealth v. Gilliam, 2021 PA Super 40 (Mar. 12, 2021)](https://www.pacourts.us/assets/opinions/Superior/out/J-A03006-21o%20-%20104715716129806086.pdf); [Erlinger v. United States, No. 23-370 (U.S. June 21, 2024)](https://www.supremecourt.gov/opinions/23pdf/23-370_8n59.pdf); [Commonwealth v. Erler, No. 1230 MDA 2025 (Pa. Super. Aug. 26, 2026) (non-precedential)](https://wwwsecure.pacourts.us/assets/opinions/Superior/out/J-S14022-26m%20-%20106901885371549261.pdf) (persuasive); [Act 16 of 2024, P.L. 360 (eff. May 8, 2024)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM); [Commonwealth v. Jennings, 2026 PA Super 8 (en banc)](https://www.courtlistener.com/opinion/10774475/com-v-jennings-m/).
+- **Drafting confidence (not a legal opinion):** high. All tiers count, including misdemeanors such as § 7507.1 and § 3126(a)(1), and inchoate forms. Erler rejected an ex post facto challenge based on a 1997 prior; it is non-precedential. For current offenses before December 20, 2012 the statute used the former § 9795.1 lists. Section 9718.2(c) sets a preponderance standard, decided by the court. Gilliam held that a jury need not find the prior conviction under (a)(1). Commonwealth v. Gordon (Pa. Dec. 28, 2007) let a judge decide separate criminal transactions under § 9714 from court records. Erlinger requires a jury for the similar federal question. No Pennsylvania appellate decision applying Erlinger to § 9718.2 was found. Commonwealth v. Jennings, 2026 PA Super 8 (en banc), slip op. 33–38, holds that a prior conviction under § 9718.2 need not go to a jury or be in the charging document. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012), applies the § 9714 sequence rule of Shiffler, 879 A.2d 185 (Pa. 2005), to § 9718.2(a)(2). Jennings does not mention Erlinger or subsection (a)(2).
+- **Rule id:** `sexrepeat`
+
+### At least 25 years, or life, for a repeat sexual offender {#sexrepeat-conditional}
+
+**Depends.** One earlier conviction for a listed or equivalent offense, entered before this offense, requires at least 25 years and twice that as the maximum. Two or more from separate criminal transactions require life if the second followed the first sentence and a chance to reform. Notice is due before sentencing or before a plea is entered. Whether a jury must find separate transactions is not settled (Erlinger, 2024).
+
+- **Applies if:** this conviction is listed in § 9799.14 (for § 2904, the person is not the child’s parent, guardian or other lawful custodian; for § 3012, the case involves sexual servitude; for § 3124.3, the offense was on or after June 30, 2025), and before this offense the person had already been convicted of a listed or equivalent offense.
+- **How long:** At least 25 years, with a maximum of 50 on a 25-year minimum; life with two or more in sequence.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 26 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 901, 902, 903, 2904 (3 lines), 3012 (18 lines), 3124.3 (2 lines).
+- **Authority:** [42 Pa.C.S. § 9718.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.018.002..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [Commonwealth v. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012)](https://static.case.law/a3d/53/html/0906-01.html); [Commonwealth v. Gilliam, 2021 PA Super 40 (Mar. 12, 2021)](https://www.pacourts.us/assets/opinions/Superior/out/J-A03006-21o%20-%20104715716129806086.pdf); [Erlinger v. United States, No. 23-370 (U.S. June 21, 2024)](https://www.supremecourt.gov/opinions/23pdf/23-370_8n59.pdf); [Act 16 of 2024, P.L. 360 (eff. May 8, 2024)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `sexrepeat-conditional`
+

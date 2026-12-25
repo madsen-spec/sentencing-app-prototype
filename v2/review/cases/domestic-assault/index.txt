@@ -1,0 +1,203 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Simple assault on a spouse, gun owner in a custody case
+
+A worked example with made-up facts. Everything after the first list is the app’s own answer, printed as the app gives it. Check it; do not take it as right.
+
+- **Facts:** Bodily injury to a spouse, with no weapon. The defendant owns guns, has a custody case and has no record.
+- **Prior record score:** 0
+- **About the defendant:** Owns firearms; Custody case
+- **To see it in the app:** on Charges, type “simple assault” and choose the first result, then set “Family or household member: Yes, admitted”; add it to the case; in Case, set the prior record score to 0; enter the details under About the defendant.
+- **What to check, and where:** 204 Pa. Code § 303a.3(b)(5)(iv) for the two added points. 18 U.S.C. §§ 921(a)(33) and 922(g)(9) and 18 Pa.C.S. § 6105(c)(9) for the gun bans. 23 Pa.C.S. § 5329 for custody. The score counts any family or household member, and that covers relatives who are not on the federal list. So the app does not take that answer for the gun bans. It leaves both at Depends and says which relationships count. Here the victim is a spouse, so both bans would apply, if the federal conditions on counsel and jury trial were met.
+
+## Simple assault: Attempt/cause bodily injury
+
+| Figure | What the app says |
+| --- | --- |
+| Statute | 18 Pa.C.S. § 2701(a)(1) |
+| Grade | M-2 |
+| Offense gravity score | 9 (7 before the facts below) |
+| Prior offense group | 1 |
+| Prior record score used | 0 |
+| Facts that change the score | Family or household member, +2 |
+| Standard range for the minimum sentence | 3 to 6 months, or probation with restrictive conditions (RC), if eligible (sentence level C) |
+| Mitigated | RS (restorative sanctions) |
+| Aggravated | More than 6 up to 9 months |
+| Statutory maximum | 2 years |
+| Mandatory minimum | None found |
+| Fine | Up to $5,000 |
+
+Notes under the figures:
+
+- This subsection also has lines of other grades (M-1, M-3). Use the line whose facts match.
+- This score counts 2 points because the victim was a family or household member, as admitted. The court decides that at sentencing, by a preponderance of the evidence. [204 Pa. Code § 303a.3(b)(1), (5)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s303a.3.html)
+- Nobody has answered yet: deadly weapon. The figures here leave that out. A yes would raise the gravity score: a deadly weapon by 2 points if it was possessed or 3 if it was used. The court decides at sentencing, by a preponderance of the evidence. [204 Pa. Code § 303a.3(b)(1), (5)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s303a.3.html)
+- No release date is calculated. Credit for time in custody, another sentence, backtime or a detainer can change it. Where parole is possible, the Parole Board or the judge decides it. [42 Pa.C.S. § 9760; 61 Pa.C.S. §§ 6132, 6138](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.060.000..HTM)
+
+Other facts that bear on the score, not entered here:
+
+- **Deadly weapon:** the score would be 11 if possessed or 12 if used. Possessed adds 2 points. Used adds 3. Not when a weapon is an element of the offense. (204 Pa. Code § 303a.3(b)(5)(i))
+
+Other lines of the listing for 18 Pa.C.S. § 2701(a)(1): Cause bodily injury (against child under 12 by adult at least 18) (M-1, score 9); Attempt bodily injury (against child under 12 by adult at least 18) (M-1, score 8); Attempt/cause bodily injury (mutual consent) (M-3, score 5).
+
+Statutes behind the figures: [18 Pa.C.S. §§ 1101, 1103–1104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011..HTM); [42 Pa.C.S. § 9756(a)–(c.2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM); [42 Pa.C.S. § 9726(b)–(d); 18 Pa.C.S. § 1101(8)–(9)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.026.000..HTM).
+
+Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([the app’s copy as text](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#matrix)), adjusted to the legal limits for this charge: 0: 3–6 (RC); 1: 4–7 (RC); 2: 5–8 (RC); 3: 6–9 (RC); 4: 12. Figures are months. (RC) after a range means that many months in confinement, or an equal time on probation with restrictive conditions if the person is eligible.
+
+## For this defendant
+
+- **Firearms:** Depends. Pennsylvania and federal bans depend on the facts.
+- **Child custody:** Applies. Custody court must weigh this conviction.
+
+## If convicted
+
+### Firearms
+
+**Depends.** Pennsylvania and federal bans depend on the facts.
+
+- **Depends:** [Pennsylvania firearm ban if the victim was family or a partner](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms/#fa-pa-dv). A misdemeanor crime of domestic violence under federal law also triggers § 6105(c)(9). The relationship need not be an element. The court must order all guns given to police or a licensed dealer within 24 hours of conviction; only a gun that cannot be retrieved in time gets a later date. Any license to carry goes to the sheriff (§ 6105.2). Whether a dating partner counts under this state clause is not settled.
+  - Applies if: the victim was a current or former spouse, a co-parent, a child or ward, or someone who lived with the defendant as a spouse, parent or guardian (or similarly situated).
+  - How long: No end date; lasts until relief is granted.
+  - Relief: Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Depends:** [Pennsylvania firearm ban while a protection order is active](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms/#fa-pa-pfa). This ban comes from the order, not the conviction. An active final protection from abuse order, a temporary one that requires guns to be given up, or any order that triggers 18 U.S.C. § 922(g)(8) bars possession (§ 6105(c)(6)). Guns and gun licenses must be turned in within 24 hours as the order says (23 Pa.C.S. § 6108(a)(7)). The 60-day period does not apply. An agreed final order without gun terms is not settled.
+  - Applies if: the defendant is subject to an active final protection from abuse order, a temporary one that requires relinquishment, or an order that triggers 18 U.S.C. § 922(g)(8).
+  - How long: Ends when the order, or its firearm provision, expires or is vacated.
+  - Relief: Application under § 6105(f)(2), with notice to the person who obtained the order.
+- **Depends:** [Federal firearm ban if the victim was family or a partner](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-fed-g9). If the relationship fits, this is a misdemeanor crime of domestic violence. Under 18 U.S.C. § 922(g)(9) the person may not possess a firearm or ammunition. The grade and sentence do not matter. The person must have had or waived counsel, and had or waived a jury trial if entitled to one. If the only qualifying relationship is dating, a single conviction may stop counting after five years.
+  - Applies if: the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or a current or recent former dating partner.
+  - How long: No end date, except a single dating-partner conviction (five years).
+  - Relief: Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.
+- **Depends:** [No license to carry if the victim was family or a partner](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-ltcf-dv). A person barred from firearms by federal law cannot hold a Pennsylvania license to carry. If this is a misdemeanor crime of domestic violence, the federal bar applies. The person must then surrender any license to the sheriff.
+  - Applies if: the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or a current or recent former dating partner.
+  - How long: As long as the federal or state firearm ban lasts.
+  - Relief: A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Depends:** [No stun gun or similar device if the Pennsylvania gun ban applies](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-3/#fa-stun-conditional). A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. A violation is a first-degree misdemeanor.
+  - Applies if: the fact that brings this offense within § 6105 is present (see the Pennsylvania firearm entry).
+  - How long: As long as the Pennsylvania firearm ban lasts.
+- **Depends:** [No stun gun or similar device while a protection order is active](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-3/#fa-stun-order). A person barred from possessing a firearm under § 6105 cannot possess or use a stun gun or similar electric device. This ban comes from the order, not the conviction: § 6105(c)(6) covers an active final protection from abuse order, a temporary one that requires firearms to be given up, and an order that triggers 18 U.S.C. § 922(g)(8). A violation is a first-degree misdemeanor.
+  - Applies if: the defendant is subject to an active final protection from abuse order, a temporary one that requires relinquishment, or an order that triggers 18 U.S.C. § 922(g)(8).
+  - How long: Ends when the order, or its firearm provision, expires or is vacated.
+- **Review:** [License to carry may be denied on character and reputation](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-ltcf-character). A sheriff may not issue a license to a person whose character and reputation make the person likely to act in a manner dangerous to public safety. The conviction does not decide that question, but the sheriff may consider it. A license may also be revoked for good cause.
+
+### Driving
+
+**Depends.** 1-year loss of commercial privileges if a vehicle was used.
+
+- **Depends:** [1-year loss of commercial privileges if a vehicle was used](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-3/#cdl-felony-vehicle). A commercial driver is disqualified for one year if a court determines that a motor vehicle was essentially involved in a felony. For this rule a felony is any offense punishable by more than one year, so many misdemeanors qualify. A personal vehicle counts. The term is three years with placarded hazardous materials or a 16-passenger vehicle, and life for a second incident.
+  - Applies if: the person held a commercial license or learner’s permit, or was driving a commercial motor vehicle, at the time, the offense is punishable by more than one year, and a court determines that a motor vehicle was essentially involved.
+  - How long: 1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident.
+  - Relief: Federal rules let a state reinstate after 10 years, but no Pennsylvania program was found. PennDOT had adopted none as of October 2024, and a court cannot shorten a life term. § 1611(d); Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024).
+
+### Sex-offense registration
+
+**None found.** No rule found.
+
+### Immigration
+
+**Review.** Simple assault (a)(1) or (a)(2): the record can still create risk.
+
+- **Review:** [Simple assault (a)(1) or (a)(2): the record can still create risk](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-simple-a1). The Third Circuit held that § 2701(a)(1) is not a crime of violence, because reckless injury is enough, and that simple assault on a child under 12 does not involve moral turpitude. Subsection (a)(2) needs only negligence. A record stating intent, a weapon, or a partner or child victim needs review. Other circuits may differ. If moral turpitude were found, a maximum over a year would bar the petty offense exception.
+
+Listed for many convictions: [Travel abroad before the case ends is a risk of its own](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-travel) (Depends); [Violating a protection order is a separate deportation ground](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-2/#imm-protection-order) (Depends); [A noncitizen needs individual immigration advice before any plea](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-advice) (Review); [Immigration law uses its own definition of conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-conviction) (Review); [ARD is ordinarily not a conviction, but admissions can change that](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-ard) (Review); [The full maximum of the sentence counts, including suspended time](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-sentence) (Review).
+
+### Professional licenses
+
+**Review.** Not on a board’s list; still reviewed.
+
+Listed for many convictions: [Report within 30 days; every board may weigh this conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-3/#licensing-general) (Depends).
+
+### Work and public office
+
+**Depends.** Police certification, armed security and detectives, work with children and 3 more.
+
+- **Applies:** [Disqualified from municipal police certification](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#police-certification). A person convicted of an offense that can be punished by more than one year in prison cannot be certified as a municipal police officer. For a current officer, the Commission may revoke certification after notice and a hearing. The maximum possible sentence controls, not the sentence imposed. An uncertified officer may not be paid for police duty.
+- **Depends:** [Barred from staff jobs at federally funded child care](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#childcare-federal-funds). Federal law bars staff jobs with a child-care provider that receives Child Care and Development Fund money after a felony of these kinds: murder, child abuse or neglect, a crime against children, spousal abuse, sexual assault, kidnapping, arson, physical assault or battery, or a drug offense in the last five years. Sex offender registration, or a violent misdemeanor by an adult against a child, also bars the job.
+  - Applies if: the provider receives federal child-care funds and the offense fits a listed category (a drug felony only within five years; a misdemeanor only if an adult committed it against a child or it requires sex offender registration).
+  - Relief: A state may allow individual review of a drug felony under § 9858f(e)(4).
+- **Depends:** [Certificate revoked if this is a crime of moral turpitude](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#educator-moral-turpitude). An educator’s certificate must be revoked for a crime of moral turpitude once a certified copy of the verdict, judgment or sentence is filed. A guilty or no contest plea counts, and so does an attempt, solicitation or conspiracy to commit such a crime. The regulation looks only at the elements of the crime. Where they do not settle it, the Commonwealth Court has required a hearing.
+  - Applies if: the elements of the offense show an act done knowingly contrary to justice, honesty or good morals, or an intentional, knowing or reckless act that causes bodily injury or puts another in fear of imminent serious bodily injury, 22 Pa. Code § 237.9(a).
+- **Depends:** [Nursing facility may not employ after a finding of abuse or theft](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#eldercare-federal-nursing-facility). A nursing facility that takes part in Medicare or Medicaid may not employ or otherwise engage a person found guilty by a court of abuse, neglect, exploitation, misappropriation of property or mistreatment. Peake did not address this federal rule.
+  - Applies if: the conviction amounts to abuse, neglect, exploitation, misappropriation of property or mistreatment.
+- **Depends:** [Mandatory exclusion from Medicare and Medicaid for patient abuse](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#health-patient-abuse). A conviction related to neglect or abuse of a patient, in connection with delivery of a health care item or service, brings mandatory exclusion from all federal health care programs, whatever the grade. The Inspector General may look at the facts, so a plea to a lesser charge may not avoid it. A plea, a finding of guilt or a program that withholds judgment counts as a conviction, and expungement does not undo it.
+  - Applies if: the offense involved neglect or abuse of a patient in the delivery of health care. Care means any service for physical, mental or emotional needs, whoever pays.
+  - How long: At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once.
+  - Relief: The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled.
+- **Depends:** [A founded child abuse report ends a teaching certificate](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#educator-founded-report). If a child abuse report names the educator, a guilty or no contest plea or a finding of guilt on the same facts makes it founded. The Commission must then direct revocation of the certificate and employment eligibility. ARD on the same facts makes a report founded too, but whether revocation must follow is not settled. A juvenile consent decree or a final protection-from-abuse order can also make a report founded.
+  - Applies if: a child abuse report covers the same facts, names the educator as the perpetrator and is founded.
+  - Relief: The Commission must direct reinstatement if the report is reversed or determined to be unfounded.
+- **Depends:** [A founded child abuse report bars work with children](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#childcare-founded-report). A plea, a finding of guilt or ARD on the same facts makes a child abuse report founded. For five years after the abuse, the person it names may not be hired or approved for child-care work, other covered paid work with children or covered volunteer work. At a child day-care center, group day-care home or family child-care home, any listing as a perpetrator is a bar, with no time limit.
+  - Applies if: a child abuse report covers the same facts and names the person as the perpetrator.
+  - How long: Five years after the abuse. No time limit at a day-care center or home.
+
+Listed for many convictions: [Employers may weigh this conviction only if it relates to the job](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#hiring-general) (Applies); [Educator discipline can rest on the conduct](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#educator-other-discipline) (Review).
+
+Other licenses and jobs: Armed security and detectives: [Private detective license barred; guard job ban in dispute](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#police-private-detective) (Applies); Law license: [A Pennsylvania lawyer must report this conviction in 20 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#attorney-report) (Applies); Insurance and bail bonds: [Insurance licensees must report charges within 30 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-report-charges) (Applies); EMS certification: [EMS providers and vehicle operators must report this in 30 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#ems-report) (Applies); Insurance and bail bonds: [A court may end a bail bondsman’s authority in the county](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-bondsman-county) (Depends); Liquor license: [A liquor license can be refused at renewal over any conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#liquor-renewal) (Depends); Armed security and detectives: [Act 235 weapons certificate may be denied](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#police-act235-other) (Review).
+
+### Family, housing and civic life
+
+**Applies.** Child custody, jury service, DNA sample.
+
+- **Applies:** [Custody court must weigh this conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-custody-listed). This conviction triggers a required court review when the person, or someone in the person’s household, seeks any form of custody. Before awarding custody, the court must consider the conviction and find that the party seeking custody does not pose a threat of harm to the child. It must also evaluate the threat and decide whether counseling is needed. The conviction does not decide custody by itself.
+  - How long: No time limit in the statute.
+  - Relief: The court must look at all the circumstances and the best interest of the child. The conviction alone is not determinative.
+- **Applies:** [Disqualified from jury service in Pennsylvania](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-jury-pa). A person convicted of a crime punishable by more than one year in prison may not serve on a Pennsylvania jury. The test is the maximum sentence the law allows, not the sentence imposed. The bar lasts until a pardon or amnesty.
+  - How long: Until pardon or amnesty.
+  - Relief: A pardon or amnesty for the conviction.
+- **Applies:** [Disqualified from federal jury service](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-jury-federal). A person convicted in state or federal court of a crime punishable by more than one year in prison may not serve on a federal grand or petit jury unless civil rights have been restored. A pending charge of that kind also disqualifies.
+  - How long: Until civil rights are restored.
+  - Relief: Restoration of civil rights.
+- **Applies:** [Must give a DNA sample](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-dna-m2). A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.
+  - Relief: A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.
+- **Depends:** [Custody form: report the charge now, and update it](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-custody-form). Custody cases only. After the first in-person contact with the court, a party must serve an updated Criminal Record/Abuse History form no later than the fifth day after a change in circumstances, or one day before a proceeding, whichever is first. File it within 14 days of the change, or five days before a proceeding, whichever is first. Household members and pending listed charges count. It outlasts a final order.
+  - Applies if: the person, or someone in the person’s household, is a party to a custody case, or a custody order is still in force.
+  - How long: For as long as the court has jurisdiction over custody.
+- **Depends:** [Child abuse report becomes founded and counts in custody](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-custody-founded-report). A guilty or no contest plea, a finding of guilt, or ARD makes a child abuse report founded when it rests on the abuse described in the report. In any custody case, the court must determine whether a party or household member was named as the perpetrator in a founded report, and must give that substantial weight. For five years after the abuse, it also bars covered work and volunteering with children.
+  - Applies if: a child abuse report covers the same facts and the person is a perpetrator under 23 Pa.C.S. § 6303, such as a parent, relative, household member or caregiver.
+  - How long: The state database can keep the person’s name indefinitely.
+  - Relief: To challenge a founded report, the person must give the Department of Human Services a court order showing that the underlying adjudication was reversed or vacated.
+- **Depends:** [May be denied or lose federally assisted housing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-housing-violent). A housing agency or owner may deny admission for violent criminal activity by any household member within a reasonable time before the application. The same is true of other crimes that threaten the health, safety or peaceful enjoyment of residents. A voucher may be ended for the same conduct.
+  - Applies if: a household member lives in or applies for federally assisted housing and the agency or owner treats the conduct as violent or threatening.
+  - Relief: The agency must provide the criminal record and a chance to dispute its accuracy and relevance.
+- **Depends:** [No service weapon or enlistment waiver after domestic violence](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-military-dv). Federal law lets most people barred from firearms still use weapons issued by the government. That exemption does not cover a misdemeanor crime of domestic violence. A service member or officer with such a conviction may not possess a firearm or ammunition, even on duty. Defense Department rules also bar enlistment after such a conviction, with no waiver.
+  - Applies if: the victim was a current or former spouse, co-parent, child or ward, live-in partner, or a current or recent former dating partner.
+- **Depends:** [Full restitution to the victim is mandatory](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-restitution). The court must order full restitution when the crime directly caused personal injury, took property, or substantially reduced its value. Ability to pay does not reduce the amount. Payments by an insurer or a government agency do not reduce it either. The court may change the order at any time. No one may be jailed for a true inability to pay.
+  - Applies if: the crime directly caused personal injury, took property or substantially reduced its value.
+  - Relief: The amount must rest on loss caused by the crime. A later civil award is reduced by restitution already paid.
+- **Depends:** [Cannot inherit from an older victim of this offense](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-3/#civ-elder-abuser). A person convicted of this offense against a victim aged 60 or older may not acquire property or receive any benefit on the victim’s death. The rule covers assault, sexual, theft and fraud offenses, and attempts, solicitations and conspiracies.
+  - Applies if: the victim was 60 or older and the person would otherwise take from the victim at death.
+  - Relief: The bar lifts if clear and convincing evidence shows the victim knew and still intended the transfer, or the two reconciled.
+- **Depends:** [Conviction can prove the facts in a civil lawsuit](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-estoppel). In a later civil case, a conviction after trial can conclusively prove the facts necessary to it. The person may not deny them. Civil liability, causation and damages must still be proven. A guilty plea may be admitted against the person, but whether it is conclusive is less settled.
+  - Applies if: someone sues over the same conduct and the facts were necessarily decided in the criminal case.
+
+Listed for many convictions: [Costs, fines and restitution become a judgment](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-judgment) (Applies); [No cash assistance until the sentence is satisfied](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-benefits-sentence) (Depends); [Money can be taken from a jail or prison account](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-account-deductions) (Depends).
+
+### Programs and supervision
+
+**Applies.** Disqualifies from an RRRI minimum, plus 2 more.
+
+- **Applies:** [Disqualifies from an RRRI minimum](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#rrri-violent). This offense is a personal injury crime or a crime of violence under the RRRI statute. A conviction, including the one now being sentenced, takes away eligibility. The prosecutor may waive the bar after notice to the victim, and the court may refuse the waiver.
+  - Relief: Prosecutor waiver under 61 Pa.C.S. § 4505, with victim notice and court approval.
+- **Applies:** [Excluded from short sentence parole](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#short-parole-excluded). A person sent to state prison with a total minimum of 2 years or less can be paroled at the minimum date without an interview. This offense is on the list of exclusions, and so is an attempt, solicitation or conspiracy to commit it. A total sentence that contains it does not qualify, even for the other counts. The Parole Board then decides parole in the ordinary way.
+- **Applies:** [Family assault: not eligible for early probation review](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#pr-assault). Simple assault against a family or household member is excluded from the probation review statute. The person has no right to a review conference or to early termination under that section. The court keeps its separate power to end probation early. It is not settled whether another count sentenced to probation with it can still be reviewed. For any other victim, the assault itself is not excluded.
+- **Depends:** [State Drug Treatment Program possible on a state sentence](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#tp-available). This is a 24-month state program for a drug-related offense. The minimum must be 2 years or less, or 5 years or less with no more than 2 left to serve. The Department assesses and decides placement. A weapon enhancement or a violent history bars it. If the prosecutor objects, the judge must exclude the person.
+  - Applies if: the offense was drug-related, the sentence is to state prison, and the person consents and is found eligible.
+- **Depends:** [State prison if the maximum sentence imposed is 2 years or more](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#place-state). A maximum of 5 years or more is served in state prison. So is 2 to under 5 years, unless the county certifies space, the prosecutor consents and the court approves. Under 2 years is county. If every conviction is an M-3 or a misdemeanor with no stated degree, state prison needs the Secretary of Corrections’ consent. The Parole Board decides parole from state prison. The judge decides it for county sentences.
+  - Applies if: the total maximum imposed is 2 years or more, no county exception is approved, and either one conviction is graded M-2 or higher or the Secretary of Corrections consents.
+
+Listed for many convictions: [Crime victims cost: at least $60](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-victims) (Applies); [Criminal justice enhancement cost: $50](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-enhancement) (Applies); [Domestic violence services cost: $10](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-domestic) (Applies); [A fine needs findings on means and restitution](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#fine-findings) (Applies); [Listed misdemeanor: DNA sample and $250 cost](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-dna-m2) (Applies); [Restrictive probation possible in place of county jail](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#rp-available) (Depends); [ARD only if the prosecutor moves for it](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#ard-general) (Depends); [Crime lab fee at actual cost](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-lab) (Depends); [May merge with another count for sentencing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#merger-general) (Depends).
+
+### Record clearing
+
+**Depends.** Record can be sealed after 7 years, but only by petition.
+
+- **Depends:** [Record can be sealed after 7 years, but only by petition](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record/#rc-petition-only). This misdemeanor is excluded from automatic clean slate sealing. Because it is punishable by 2 years or less, a petition to seal is allowed after 7 years free of conviction for an offense punishable by a year or more. A court decides the petition.
+  - Applies if: there is no conviction in the waiting period for an offense punishable by a year or more, restitution and the $132 fee are paid, and no other conviction bars it.
+  - Bars a petition for good: murder, a first-degree felony or an offense punishable by 20 years or more.
+  - Bars a petition for 15 years: a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+  - Bars a petition for 10 years: any two offenses punishable by more than 2 years.
+  - How to count: this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction.
+  - How long: 7 years.
+
+Listed for many convictions: [A pardon is a separate path](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/#record-pardon) (Depends); [Expungement at age 70 is a separate path](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/#record-age-70) (Depends).
+
+[All worked examples](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/)

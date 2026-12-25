@@ -1,0 +1,153 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# A small amount of marijuana, noncitizen
+
+A worked example with made-up facts. Everything after the first list is the app’s own answer, printed as the app gives it. Check it; do not take it as right.
+
+- **Facts:** Under 30 grams for personal use. The defendant is not a U.S. citizen and has no record.
+- **Prior record score:** 0
+- **About the defendant:** Not a U.S. citizen
+- **To see it in the app:** on Charges, type “marijuana personal use” and choose the first result; add it to the case; in Case, set the prior record score to 0; enter the details under About the defendant.
+- **What to check, and where:** 35 P.S. § 780-113(g) for the 30 days and the fine. 8 U.S.C. § 1227(a)(2)(B)(i) for the one-time 30-gram exception. 75 Pa.C.S. § 1532(c) for the driver’s license: is the app right that this offense no longer suspends it?
+
+## Possession: Small amount of marijuana (up to 30 g/up to 8 g hashish): personal use
+
+| Figure | What the app says |
+| --- | --- |
+| Statute | 35 P.S. § 780-113(a)(31)(i) |
+| Grade | M |
+| Offense gravity score | 2 |
+| Prior offense group | 1 |
+| Prior record score used | 0 |
+| Standard range | Restorative sanctions, such as a fine or community service (sentence level A) |
+| Mitigated | None. The bottom of the range is restorative sanctions. |
+| Aggravated | Up to 30 days of general probation, this charge’s maximum |
+| Statutory maximum | 30 days |
+| Mandatory minimum | None found |
+| Fine | Up to $500 |
+
+Notes under the figures:
+
+- Community service guideline: 50 to 75 hours, or a comparable fine. 204 Pa. Code §§ 303a.14, 303a.5(c)(3)(i)(B)(II)
+- Nobody has answered yet: deadly weapon. The figures here leave that out. A yes would raise the gravity score: a deadly weapon by 2 points if it was possessed or 3 if it was used. The court decides at sentencing, by a preponderance of the evidence. [204 Pa. Code § 303a.3(b)(1), (5)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s303a.3.html)
+- No release date is calculated. Credit for time in custody, another sentence, backtime or a detainer can change it. Where parole is possible, the Parole Board or the judge decides it. [42 Pa.C.S. § 9760; 61 Pa.C.S. §§ 6132, 6138](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.060.000..HTM)
+
+Other facts that bear on the score, not entered here:
+
+- **Deadly weapon:** the score would be 4 if possessed or 5 if used. Possessed adds 2 points. Used adds 3. Not when a weapon is an element of the offense. (204 Pa. Code § 303a.3(b)(5)(i))
+
+Statutes behind the figures: [35 P.S. § 780-113(g)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM); [35 P.S. § 780-113(a)(31)(i)–(iii), (g)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM); [Commonwealth v. Vargas, 108 A.3d 858, 876–77 (Pa. Super. 2014) (en banc)](https://www.pacourts.us/assets/opinions/Superior/out/J-E01004-14o%20-%201020595552966808.pdf); [Commonwealth v. Newman, 99 A.3d 86, 98, 101–03 (Pa. Super. 2014) (en banc)](https://www.pacourts.us/assets/opinions/Superior/out/j-e01002-14o%20-%201019151762532003.pdf); [42 Pa.C.S. § 9756(a)–(c.2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM); [42 Pa.C.S. § 9726(b)–(d); 18 Pa.C.S. § 1101(8)–(9)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.026.000..HTM).
+
+Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([the app’s copy as text](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#matrix)), adjusted to the legal limits for this charge: 0: RS; 1: RS; 2: RS–30 days P; 3: 30 days P / 30 days RC; 4: 30 days P / 30 days RC. Figures are months. RS is restorative sanctions.
+
+## For this defendant
+
+- **Immigration:** Review. Before any plea, program or travel: immigration advice. Detention without bond can follow a conviction. Probation without verdict counts as a conviction, plus 2 more.
+
+## If convicted
+
+### Firearms
+
+**Applies.** No license to carry.
+
+- **Applies:** [No license to carry (any Drug Act conviction)](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-ltcf-drug). Any conviction under the Drug Act bars a license to carry a firearm. The grade and sentence do not matter. Drug paraphernalia and a small amount of marijuana count. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice. This is separate from the right to possess a firearm.
+  - How long: No end date in the statute.
+  - Relief: A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Depends:** [Federal firearm ban if the person is a current drug user](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-fed-g3). Federal law bars an unlawful user of a controlled substance, marijuana included, or a person addicted to one, from having a firearm or ammunition. It turns on regular use that continues into the present, not on this conviction. A similar rule bars a license to carry (18 Pa.C.S. § 6109(e)(1)(vi)). In June 2026 the Supreme Court held that the ban could not reach a man only because he used marijuana a few times a week.
+  - Applies if: the person regularly uses a controlled substance unlawfully, or is addicted to one.
+  - How long: While the unlawful use or addiction continues.
+
+### Driving
+
+**None found.** No rule found.
+
+### Sex-offense registration
+
+**None found.** No rule found.
+
+### Immigration
+
+**Review.** Probation without verdict counts as a conviction, plus 2 more.
+
+- **Review:** [Probation without verdict counts as a conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-3/#imm-pwv). The Third Circuit held that probation without verdict under 35 P.S. § 780-117, entered on a no contest plea, is a conviction for immigration purposes. The later discharge and dismissal did not change that, and state law does not control. The statute also requires proof that the person is drug dependent. Being a drug abuser or addict is a separate deportation ground that needs no conviction.
+- **Review:** [Small amount of marijuana: a deportation exception, not a safe plea](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-3/#imm-mj-small). The drug deportation ground has an exception for a single offense of possessing 30 grams or less of marijuana for one’s own use. A drug offense from a separate incident can defeat it. The exception does not apply to inadmissibility, so travel, a green card application or a new admission can still be affected. Other grounds may still apply. Hashish and the federal definition of marijuana need separate review.
+  - Relief: A § 1182(h) waiver may reach a single simple possession of 30 grams or less.
+- **Review:** [If removable on a criminal ground, detention without bond may follow](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-4/#imm-custody-general). Immigration custody is mandatory after release for a person inadmissible on criminal grounds, or deportable for an aggravated felony, a drug or firearm offense, two crimes involving moral turpitude, or one within five years of admission with a sentence of at least one year. The statute allows release only to protect witnesses, but the Third Circuit requires a bond hearing once detention becomes unreasonably long.
+
+Listed for many convictions: [Travel abroad before the case ends is a risk of its own](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-travel) (Depends); [A noncitizen needs individual immigration advice before any plea](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-advice) (Review); [Immigration law uses its own definition of conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-conviction) (Review); [ARD is ordinarily not a conviction, but admissions can change that](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-ard) (Review); [The full maximum of the sentence counts, including suspended time](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-sentence) (Review).
+
+### Professional licenses
+
+**Review.** Not on a board’s list; still reviewed.
+
+Listed for many convictions: [Report within 30 days; every board may weigh this conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-3/#licensing-general) (Depends).
+
+### Work and public office
+
+**Depends.** Rules for some jobs: medical marijuana work or caregiver, armed security and detectives, liquor license and 1 more.
+
+Listed for many convictions: [Employers may weigh this conviction only if it relates to the job](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#hiring-general) (Applies); [Educator discipline can rest on the conduct](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#educator-other-discipline) (Review); [Any offense tied to patient neglect or abuse can bring exclusion](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#health-any-offense) (Review).
+
+Other licenses and jobs: Law license: [A Pennsylvania lawyer must report this conviction in 20 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#attorney-report) (Applies); Insurance and bail bonds: [Insurance licensees must report charges within 30 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-report-charges) (Applies); EMS certification: [EMS providers and vehicle operators must report this in 30 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#ems-report) (Applies); Medical marijuana work or caregiver: [Cannot be a medical marijuana caregiver for 5 years after the offense](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#cannabis-caregiver) (Applies); Armed security and detectives: [Private detective bar may apply to this misdemeanor](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#police-private-detective-depends) (Depends); Insurance and bail bonds: [A court may end a bail bondsman’s authority in the county](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-bondsman-county) (Depends); Liquor license: [Liquor license at risk if the crime was tied to the premises](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#liquor-premises) (Depends); Liquor license: [A liquor license can be refused at renewal over any conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#liquor-renewal) (Depends); Pilot certificate: [Grounds to deny, suspend or revoke a pilot certificate](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#pilot-drug) (Depends).
+
+### Family, housing and civic life
+
+**Depends.** Public housing, public benefits, property forfeiture.
+
+- **Depends:** [May be denied or lose federally assisted housing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-housing-drug). A housing agency or owner may deny admission for drug-related criminal activity by any household member within a reasonable time before the application. A tenancy or voucher may be ended for the same reason. An eviction from federally assisted housing for drug-related activity bars readmission for three years unless the statute’s exceptions apply.
+  - Applies if: a household member lives in or applies for federally assisted housing and the agency or owner acts on the drug activity.
+  - Relief: Completing an approved rehabilitation program can shorten the three-year bar. The agency must allow a dispute of the criminal record.
+- **Depends:** [Court may deny federal grants and licenses (drug possession)](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-benefits-federal-possession). After a first conviction for drug possession the court may deny federal benefits for up to one year, require approved treatment with periodic testing, require community service, or combine these. After a later one it may deny them for up to five years. Federal benefits are grants, contracts, loans, and professional or commercial licenses. Welfare, Social Security, health and public housing benefits are not covered.
+  - Applies if: the offense involved possession of a controlled substance and the court orders it.
+  - How long: Up to 1 year, then up to 5.
+  - Relief: It does not apply to a person who cooperates or testifies for the Government, or who is in witness protection. It is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable. It is waived for a person who declares an addiction, supported by evidence, and enters long-term treatment, or who is deemed rehabilitated under federal rules. A person who is not a U.S. citizen needs immigration advice before declaring an addiction. After a later conviction the court may require treatment or service to be completed before benefits are restored.
+- **Depends:** [Cash and guns can be forfeited](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-3/#civ-forfeit-drug-marijuana). The Commonwealth may seek forfeiture of drugs, money and firearms used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both can be rebutted. A vehicle or real estate is exempt if a small amount of marijuana is the only violation.
+  - Applies if: the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+  - Relief: This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Review:** [Custody court review may apply to this drug conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-custody-drug). The custody statute requires review of certain drug convictions. It cites section 13(a)(1) of the Controlled Substance Act, which covers adulterated or misbranded drugs, but describes the manufacture, sale, delivery or possession of any controlled substance. The state custody form asks each party to disclose any such conviction. Whether the required review reaches this subsection is unsettled.
+
+Listed for many convictions: [Costs, fines and restitution become a judgment](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-judgment) (Applies); [No cash assistance until the sentence is satisfied](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-benefits-sentence) (Depends); [Money can be taken from a jail or prison account](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-account-deductions) (Depends).
+
+### Programs and supervision
+
+**Applies.** Jail on this count alone is served in county.
+
+- **Applies:** [Jail on this count alone is served in county](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#place-county). The maximum for this offense is under 2 years, so jail on this count alone is served in the county prison, and the court decides parole. Sentences are added together, so other counts or cases can move the person to state prison.
+- **Depends:** [Early probation review at 2 years or halfway](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#pr-misd). For probation imposed on or after June 11, 2024 for a misdemeanor, the person is eligible for a review conference after 2 years or half of the term, whichever is sooner. It is due within 60 days after that. The court ends probation unless the statute gives a reason to continue. Consecutive terms are added together, and 4 years applies instead of 2 with a felony or with separate conduct in separate episodes.
+  - Applies if: probation is imposed for this offense.
+  - How long: Not before 12 months from the original sentencing date.
+  - Relief: The conference comes 12 months earlier if probation follows state prison and the person served at least 12 months of state parole, the last 12 without a violation. It comes 6 months earlier for a diploma or degree earned on probation, or for a license, a training program or a court-approved goal that the probation office approves. § 9774.1(b)(4), (c). If no one objects to the probation office’s report within 30 days, and it was sent to everyone entitled to it, the court enters the recommendation without a conference. The court can also end probation or ease its conditions at any time under § 9771.
+- **Depends:** [Probation without verdict: conditions to check](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-3/#pwv-route). After a guilty or no contest plea to a nonviolent Drug Act offense the court may place the person on probation without a verdict. It may refuse even when every condition is met. Completion brings discharge and dismissal, which is not a conviction under state law. Federal immigration law still treats it as a conviction. After a violation the court may enter judgment and sentence, or continue the probation.
+  - Applies if: each condition below is met and the court agrees.
+  - Plea: a guilty or no contest plea.
+  - Drug dependency: proof through the testimony of a physician or psychologist trained in drug abuse.
+  - Earlier convictions: no drug conviction under state or federal law, and no misdemeanor or felony conviction in Pennsylvania or for an equivalent crime in another state, however old.
+  - Earlier ARD: no ARD placement, at any time, on a Drug Act charge or a Pennsylvania misdemeanor or felony charge.
+  - Other offenses: no charge or plea to offenses from separate conduct or episodes that could be tried separately under 18 Pa.C.S. § 110.
+  - Juvenile record: no adjudication for conduct that would violate clause (30) or (37) of § 780-113(a).
+  - Pending charges: no pending charge under clause (14), (30) or (37) of § 780-113(a), here or in another case.
+  - Earlier use: no earlier probation without verdict, because it is available once.
+  - How long: No longer than the maximum for this offense, 30 days here.
+  - Relief: After discharge the records are expunged, once, § 780-119(a). A person charged under clause (30) has no such right for that charge and has to file a petition, which the court weighs. Whether a possession charge filed beside it is expunged as of right is not settled. Section 780-118 is a separate treatment route before trial. A person who is not a U.S. citizen needs immigration advice before any plea, admission or testimony about drug dependency, because drug abuse or addiction can be a ground for deportation without a conviction.
+
+Listed for many convictions: [Crime victims cost: at least $60](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-victims) (Applies); [Domestic violence services cost: $10](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-domestic) (Applies); [Substance abuse education cost: $100](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-substance) (Applies); [A fine needs findings on means and restitution](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#fine-findings) (Applies); [Restrictive probation possible in place of county jail](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#rp-available) (Depends); [ARD only if the prosecutor moves for it](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#ard-general) (Depends); [Criminal justice enhancement cost of $50 if the case ends in ARD](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-enhancement-ard) (Depends); [Crime lab fee at actual cost](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-lab) (Depends); [May merge with another count for sentencing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#merger-general) (Depends).
+
+### Record clearing
+
+**Depends.** Record can seal automatically after 7 years.
+
+- **Depends:** [Record can seal automatically after 7 years](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record/#rc-automatic). A misdemeanor punishable by 2 years or less can seal automatically after 7 years free of conviction for an offense punishable by a year or more. A petition is a separate path with the same 7 years and its own bars. A prior felony, several other convictions, or certain convictions in the same case can block automatic sealing. A summary conviction can seal after 5 years.
+  - Applies if: there is no conviction in the waiting period for an offense punishable by a year or more, restitution is paid (for a petition, the $132 fee too), and no other conviction bars it.
+  - Bars the 7-year automatic path for good: a felony (a § 780-113 drug felony only if its sentence had a minimum of 30 months or more or a maximum of 60 months or more), an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515, any two offenses punishable by more than 2 years, or any four punishable by a year or more.
+  - Bars automatic sealing of this record: a conviction in the same case for an offense punishable by 5 years or more (not settled for a § 780-113 offense sentenced to under 30 months minimum and under 60 months maximum) or, at any grade, for one that involves danger to the person, the family, firearms, a registrable sexual offense, cruelty to an animal (§ 5533) or corruption of minors (§ 6301).
+  - Bars a petition for good: murder, a first-degree felony or an offense punishable by 20 years or more.
+  - Bars a petition for 15 years: a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+  - Bars a petition for 10 years: any two offenses punishable by more than 2 years.
+  - How to count: this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies.
+  - An order that a court vacated: an earlier order for limited access that a court vacated under § 9122.4 also keeps the record out of automatic sealing.
+  - A § 780-113 record: whether the same-case bar reaches it is not settled, § 9122.3(b). It also has a 10-year automatic path, § 9122.2(a)(1.1), and whether the convictions that end the 7-year path for good also end that one is not settled.
+  - How long: 7 years.
+
+Listed for many convictions: [A pardon is a separate path](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/#record-pardon) (Depends); [Expungement at age 70 is a separate path](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/#record-age-70) (Depends).
+
+[All worked examples](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/)

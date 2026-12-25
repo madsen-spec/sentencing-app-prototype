@@ -1,0 +1,402 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Family, housing and civic life, part 3 of 4
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/) · Part 3 (this page) · [Part 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/)
+
+## Property forfeiture
+
+### Cash, vehicles, guns and real estate can be forfeited {#civ-forfeit-drug}
+
+**Depends.** The Commonwealth may seek forfeiture of drugs and equipment, vehicles, money, firearms and real estate used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both can be rebutted. Forfeited weapons are destroyed.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 442 of the 2,761 lines in the listing, under 5 sections: 18 Pa.C.S. §§ 2506, 7508.2 (2 lines); 35 P.S. §§ 780-113 (431 lines), 780-113.1 (5 lines), 780-113.4 (3 lines).
+- **Authority:** [42 Pa.C.S. § 5802](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.002.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-drug`
+
+### Cash, vehicles and guns can be forfeited {#civ-forfeit-drug-simple}
+
+**Depends.** The Commonwealth may seek forfeiture of drugs, vehicles, money and firearms used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both can be rebutted. Real estate used only for simple possession or a small amount of marijuana is exempt.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 5 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. § 5123; 35 P.S. § 780-113 (4 lines).
+- **Authority:** [42 Pa.C.S. § 5802(4), (6), (7)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.002.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-drug-simple`
+
+### Cash and guns can be forfeited {#civ-forfeit-drug-marijuana}
+
+**Depends.** The Commonwealth may seek forfeiture of drugs, money and firearms used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both can be rebutted. A vehicle or real estate is exempt if a small amount of marijuana is the only violation.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (3 lines).
+- **Authority:** [42 Pa.C.S. § 5802(4), (6), (7)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.002.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The act of July 3, 1941 (P.L. 263, No. 121), § 1, still forfeits any vehicle in which unlawful drugs are stored or carried, and Act 13 of 2017, § 12(1), runs that forfeiture through 42 Pa.C.S. ch. 58. No decision was read on whether the exemption in § 5802(4)(ii) covers it.
+- **Rule id:** `civ-forfeit-drug-marijuana`
+
+### Cash, vehicles, guns and real estate can be forfeited {#civ-forfeit-drug-other}
+
+**Depends.** The Commonwealth may seek forfeiture of drugs and equipment, vehicles, money, firearms and real estate used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both presumptions can be rebutted. Forfeited weapons are destroyed.
+
+- **Applies if:** the offense involved a Drug Act violation, and the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 10 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 911 (4 lines), 3313, 3505, 5123, 6319 (2 lines), 7512.
+- **Authority:** [42 Pa.C.S. § 5802](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.002.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-drug-other`
+
+### All of the person’s assets can be forfeited {#civ-forfeit-trafficking}
+
+**Depends.** All assets of a person or group engaged in planning or committing trafficking or involuntary servitude are subject to forfeiture. So are assets acquired or kept to support or conceal it, and anything derived from it, involved in it, or used or meant to be used to commit it.
+
+- **Applies if:** the Commonwealth seeks forfeiture and produces evidence that the property is covered.
+- **Relief:** This is a separate civil case under § 3021, not 42 Pa.C.S. ch. 58, and needs no conviction. Without an answer within 30 days of service, the property is lost. Once the Commonwealth produces evidence that the property is covered, the claimant must prove ownership, lawful acquisition, and no unlawful use by the claimant, or a reasonable lack of knowledge of or consent to another’s unlawful use.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 26 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3011 (8 lines), 3012 (18 lines).
+- **Authority:** [18 Pa.C.S. § 3021(a), (f), (k)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.021.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-trafficking`
+
+### Property used to commit the offense can be forfeited {#civ-forfeit-sexual}
+
+**Depends.** A person convicted of a listed sexual offense, or required to register as a sexual offender, may be required to forfeit rights in any property or assets used to implement or facilitate the crime.
+
+- **Applies if:** the offense is one § 3141 names or one that requires registration (§ 3012 only if it involved sexual servitude; § 2904 only if the defendant is not the child’s parent, guardian or other lawful custodian), and the Commonwealth, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property was used to commit it.
+- **Relief:** This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. An attempt, solicitation or conspiracy is covered if it requires registration.
+- **Reach:** 206 of the 2,761 lines in the listing, under 25 sections: 18 Pa.C.S. §§ 2901 (8 lines), 2902 (2 lines), 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [18 Pa.C.S. § 3141](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.031.041.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM); [42 Pa.C.S. § 9799.14(b)(3), (c)(1.4)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-sexual`
+
+### All of the person’s assets can be forfeited {#civ-forfeit-terrorism}
+
+**Depends.** Assets of a person or group engaged in planning or committing terrorism are subject to forfeiture. So are assets acquired or kept to support, plan, conduct or conceal it, and assets derived from it, involved in it or used to commit it.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2717.
+- **Authority:** [18 Pa.C.S. § 2717(b.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.017.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-terrorism`
+
+### Property involved in the hazing can be forfeited {#civ-forfeit-hazing}
+
+**Depends.** On conviction the court may direct the defendant to forfeit property that was involved in the violation, in addition to any other sentence.
+
+- **Applies if:** the court orders it and the property was involved in the violation.
+- **Relief:** This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 4 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2803 (4 lines).
+- **Authority:** [18 Pa.C.S. § 2807](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.028.007.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-hazing`
+
+### Property and proceeds of the offense can be forfeited {#civ-forfeit-recording}
+
+**Depends.** Property used or meant to be used in the offense, and any proceeds traceable to it, are contraband and are to be forfeited. Recordings whose packaging does not show the manufacturer’s true name must be confiscated. The person they were taken from may ask for a hearing, and the district attorney may ask a court to order them destroyed.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers property “used or intended for use” in a violation. It requires no conviction and does not name an attempt, solicitation or conspiracy.
+- **Reach:** 20 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4116 (20 lines).
+- **Authority:** [18 Pa.C.S. § 4116(f), (i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.016.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-recording`
+
+### Goods, tools, vehicles and proceeds are subject to forfeiture {#civ-forfeit-trademark}
+
+**Depends.** Items with a counterfeit mark, property that came from the proceeds, and personal property used in the offense, including tools, equipment and vehicles, must be seized and are then forfeited through a court proceeding. The counterfeit items are destroyed unless the trademark owner and the prosecutor agree in writing to another disposal.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. Property disclaimed in the criminal case cannot be claimed later. The court must cut a grossly disproportional forfeiture. None of this covers items with a counterfeit mark (42 Pa.C.S. § 5808(a)(1)).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers property “used in connection with a violation.” It requires no conviction and does not name an attempt, solicitation or conspiracy.
+- **Reach:** 21 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4119 (21 lines).
+- **Authority:** [18 Pa.C.S. § 4119(f)(1), (2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.019.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM); [42 Pa.C.S. § 5808(a)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.008.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-trademark`
+
+### Unlawful telecommunication devices can be forfeited {#civ-forfeit-telecom}
+
+**Depends.** On conviction the court may direct the defendant to forfeit any unlawful telecommunication devices in the defendant’s possession or control that were involved in the violation, in addition to any other sentence.
+
+- **Applies if:** the court orders it and the devices were involved in the violation.
+- **Relief:** This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 20 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 910 (20 lines).
+- **Authority:** [18 Pa.C.S. § 910(c.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.010.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-telecom`
+
+### Recording and listening devices can be forfeited {#civ-forfeit-wiretap}
+
+**Depends.** Any electronic, mechanical or other device possessed, used, sent, distributed, manufactured or assembled in violation of the wiretap law is contraband. It may be seized and forfeited.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers a device possessed, used or made in violation of the chapter and requires no conviction. Endeavoring to intercept is itself a violation of § 5703(1).
+- **Reach:** 9 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 5703 (4 lines), 5705 (4 lines), 5771.
+- **Authority:** [18 Pa.C.S. § 5707](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.057.007.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-wiretap`
+
+### Gambling devices are seized and forfeited {#civ-forfeit-gambling}
+
+**Depends.** Any gambling device possessed or used in violation of § 5513(a) must be seized and forfeited. A slot machine at least 25 years old that no one used or tried to use unlawfully must be returned if the defendant proves both facts by a preponderance of the evidence. Otherwise it is destroyed.
+
+- **Applies if:** a gambling device was possessed or used in violation of the section.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers a device possessed or used in violation of subsection (a). It requires no conviction and does not name an attempt, solicitation or conspiracy.
+- **Reach:** 4 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5513 (4 lines).
+- **Authority:** [18 Pa.C.S. § 5513(b), (c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.013.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-gambling`
+
+### The phone or other device used can be forfeited {#civ-forfeit-phone}
+
+**Depends.** An electronic communication device used in violation of this section is subject to forfeiture.
+
+- **Applies if:** the Commonwealth seeks forfeiture and the device was used in the violation.
+- **Relief:** The section sets no forfeiture procedure, and 42 Pa.C.S. § 5803(a) does not list it. That chapter’s deadlines and protections may not apply.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers a device used in violation of the section. It requires no conviction and does not name an attempt, solicitation or conspiracy.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6321 (3 lines).
+- **Authority:** [18 Pa.C.S. § 6321(e)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.021.000..HTM); [42 Pa.C.S. § 5803(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.003.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-phone`
+
+### The firearm is forfeited {#civ-forfeit-gun-minor}
+
+**Applies.** A firearm possessed in violation of this section must be seized. On conviction or adjudication of delinquency it is forfeited or, if it was stolen, returned to its lawful owner.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6110.1.
+- **Authority:** [18 Pa.C.S. § 6110.1(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.010.001..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-gun-minor`
+
+### The firearm is forfeited {#civ-forfeit-gun-provider}
+
+**Depends.** A firearm that a person under 18 possessed in violation of this section must be seized. On conviction or adjudication of delinquency it is forfeited or, if it was stolen, returned to its lawful owner. The section does not say whose conviction it means.
+
+- **Applies if:** the firearm was seized from the person under 18 and the court treats this conviction as the one the statute requires.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers a firearm that a person under 18 had. It does not name an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6110.1.
+- **Authority:** [18 Pa.C.S. § 6110.1(c), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.010.001..HTM).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `civ-forfeit-gun-provider`
+
+### The vehicle used for the dumping can be forfeited {#civ-forfeit-vehicle-dumping}
+
+**Depends.** For a second or later offense, any vehicle, equipment or conveyance used to transport or dispose of trash, garbage or debris may be deemed contraband and forfeited.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the vehicle or equipment was used to transport or dispose of the trash.
+- **Relief:** This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers a vehicle or equipment used in the commission of a second or later offense under subsection (a)(3). It does not name an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6501.
+- **Authority:** [18 Pa.C.S. § 6501(b)(5)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.065.001.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-vehicle-dumping`
+
+### The vehicle or equipment used must be seized and forfeited {#civ-forfeit-waste}
+
+**Depends.** Any vehicle, equipment or conveyance used to transport or dispose of hazardous waste in the offense is contraband and must be seized and forfeited to the Department of Environmental Protection. A vehicle used to transport or dispose of solid waste in an offense of dumping it without a permit is also contraband and is forfeited.
+
+- **Applies if:** a vehicle or equipment was used to transport or dispose of hazardous waste, or a vehicle was used to transport or dispose of solid waste that was dumped without a permit.
+- **Relief:** This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statutes cover a vehicle or equipment used in the commission of an offense. They do not name an attempt, solicitation or conspiracy.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 6018.101 (3 lines).
+- **Authority:** [Act 97 of 1980 (Solid Waste Management Act), § 614](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1980/0/0097..HTM); [Act 101 of 1988, § 1715(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1988/0/0101..HTM); [Act 13 of 2017, § 12(3), (4)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2017/0/0013..HTM); [42 Pa.C.S. § 5805](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-waste`
+
+### The device is contraband and must be seized {#civ-seize-preemption}
+
+**Applies.** A traffic signal preemption device in the possession of a person who is not an authorized user is contraband and must be seized. The section does not say what happens to it next.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers a device in the possession of a person who is not an authorized user. It does not name an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3105.
+- **Authority:** [75 Pa.C.S. § 3105(g)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.031.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-seize-preemption`
+
+### The vehicle may be forfeited, but the procedure is unclear {#civ-forfeit-vehicle-leaving}
+
+**Review.** The Vehicle Code says the vehicle used may be deemed contraband and forfeited under the procedure in 18 Pa.C.S. § 6501(d). The legislature deleted that subsection in 2017, so it is unclear how such a forfeiture would proceed.
+
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 5 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3742.1 (5 lines).
+- **Authority:** [75 Pa.C.S. § 3742.1(b)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.037.042.001..HTM); [18 Pa.C.S. § 6501(d) (deleted)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.065.001.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Act 13 of 2017 moved most forfeiture procedure to 42 Pa.C.S. ch. 58 and deleted § 6501(d). Section 3742.1(b)(3) was not changed. Neither 42 Pa.C.S. § 5803(a) nor Act 13, § 12, lists § 3742.1. Under 1 Pa.C.S. § 1937(a) a reference to a statute includes one substituted for it, which supports using ch. 58.
+- **Rule id:** `civ-forfeit-vehicle-leaving`
+
+### Tools, vehicles, money and real estate can be forfeited {#civ-forfeit-chop-shop}
+
+**Depends.** Tools, vehicles and vehicle parts used or possessed in connection with a violation of the chop shop chapter are subject to forfeiture. So are materials, records, money and real property used or meant to be used in a violation, and any traceable proceeds.
+
+- **Applies if:** the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them.
+- **Relief:** This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute covers property used, possessed or “intended for use” in a violation of the chapter. It requires no conviction and does not name an attempt, solicitation or conspiracy.
+- **Reach:** 4 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 7702 (2 lines), 7703, 7704.
+- **Authority:** [18 Pa.C.S. § 7707(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.077.007.000..HTM); [42 Pa.C.S. § 5805(a), (b), (j) to (m)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-forfeit-chop-shop`
+
+## Inheritance
+
+### Cannot inherit from the person killed {#civ-slayer}
+
+**Depends.** A person who takes part, as principal or accessory before the fact, in a willful and unlawful killing may not acquire property or receive any benefit because of the death. This reaches inheritance, joint property and life insurance. The conviction is admissible in the estate case, and a murder conviction after trial is conclusive. Property is held in escrow once a homicide charge is filed.
+
+- **Applies if:** the killing was willful and unlawful and the person would otherwise take property or a benefit from the death.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. An attempt does not qualify if the victim lived. A conspiracy or solicitation may qualify if the killing took place.
+- **Reach:** 37 of the 2,761 lines in the listing, under 5 sections: 18 Pa.C.S. §§ 2502 (11 lines), 2503 (3 lines), 2505 (10 lines), 2507 (10 lines), 3301 (3 lines).
+- **Authority:** [20 Pa.C.S. §§ 8801, 8802](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.002.000..HTM); [20 Pa.C.S. §§ 8814, 8814.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.014.000..HTM); [20 Pa.C.S. § 2106(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.021.006.000..HTM); [Kravitz Estate, 211 A.2d 443 (Pa. 1965)](https://static.case.law/pa/418/html/0319-01.html).
+- **Drafting confidence (not a legal opinion):** high. Involuntary manslaughter, second-degree manslaughter of a law enforcement officer, drug delivery resulting in death and vehicular homicide are left out because the statute requires a willful killing. Kravitz gave a jury verdict of murder conclusive effect under the earlier slayer statute. The effect of a guilty plea was not decided there.
+- **Rule id:** `civ-slayer`
+
+### Cannot inherit from an older victim of this offense {#civ-elder-abuser}
+
+**Depends.** A person convicted of this offense against a victim aged 60 or older may not acquire property or receive any benefit on the victim’s death. The rule covers assault, sexual, theft and fraud offenses, and attempts, solicitations and conspiracies.
+
+- **Applies if:** the victim was 60 or older and the person would otherwise take from the victim at death.
+- **Relief:** The bar lifts if clear and convincing evidence shows the victim knew and still intended the transfer, or the two reconciled.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 629 of the 2,761 lines in the listing, under 80 sections.
+- **Authority:** [20 Pa.C.S. § 8801](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.001.000..HTM); [20 Pa.C.S. § 8802.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.002.001..HTM); [20 Pa.C.S. § 8816](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.016.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Added by Act 40 of 2024, effective 180 days after July 1, 2024. Application to earlier convictions was not researched.
+- **Rule id:** `civ-elder-abuser`
+
+### Parent loses the right to inherit from the child {#civ-parent-share}
+
+**Depends.** A parent convicted of this offense involving the parent’s own child has no right to an intestate share of that child’s estate. The rule applies when a minor or dependent child dies without a will. The statute’s opening words also refer to one year or more before the death. How that period applies to a conviction is unsettled.
+
+- **Applies if:** the offense involved the parent’s own child and that minor or dependent child later dies without a will.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 43 of the 2,761 lines in the listing, under 3 sections: 18 Pa.C.S. §§ 4303, 4304 (12 lines), 6312 (30 lines).
+- **Authority:** [20 Pa.C.S. § 2106(b)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.021.006.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The words are “for one year or upwards previous to the death” in 20 Pa.C.S. § 2106(b). No decision applying them to the conviction ground was found.
+- **Rule id:** `civ-parent-share`
+
+## Name change
+
+### No court-ordered name change {#civ-name-barred}
+
+**Applies.** A court may not order a change of name for a person convicted of this offense. The bar also covers an attempt, conspiracy or solicitation, and an equivalent crime in another place. The statute sets no end date.
+
+- **How long:** No time limit in the statute.
+- **Relief:** Taking back a prior surname under 54 Pa.C.S. § 704 is a separate process.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 102 of the 2,761 lines in the listing, under 14 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2505 (10 lines), 2507 (8 lines), 2702 (4 lines), 2901 (12 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3125 (14 lines), 3301 (11 lines), 3701 (2 lines), 3702 (2 lines).
+- **Authority:** [54 Pa.C.S. § 702(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/54/00.007.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The list is murder, voluntary manslaughter, rape, involuntary deviate sexual intercourse, statutory sexual assault, sexual assault, aggravated indecent assault, robbery under § 3701(a)(1)(i), aggravated assault under § 2702(a)(1) or (2), arson under § 3301(a), kidnapping and robbery of a motor vehicle. Murder of a law enforcement officer, a killing by aggravated arson (graded second-degree murder) and causing suicide sentenced as murder or voluntary manslaughter are read as those crimes. No court decision on the section was searched for.
+- **Rule id:** `civ-name-barred`
+
+### Name change limited after a felony {#civ-name-felony}
+
+**Applies.** A court may not order a change of name for a person convicted of a felony until two calendar years after the sentence is completed. No probation or parole supervision may remain. A pardon also allows it. When the court grants a change, it must notify the Attorney General, the State Police and the district attorney.
+
+- **How long:** Until two years after the sentence ends, or a pardon.
+- **Relief:** Taking back a prior surname under 54 Pa.C.S. § 704 is a separate process.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,648 of the 2,761 lines in the listing, under 177 sections.
+- **Authority:** [54 Pa.C.S. § 702(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/54/00.007.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The offenses in civ-name-barred have no two-year route.
+- **Rule id:** `civ-name-felony`
+
+### Name change may be limited or barred {#civ-name-felony-depends}
+
+**Depends.** If this conviction is graded as a felony, a court may not order a change of name until two calendar years after the sentence is completed. No probation or parole supervision may remain. A pardon also allows it. An attempt, solicitation or conspiracy to commit murder, rape, kidnapping or another offense listed in 54 Pa.C.S. § 702(c)(2) bars a change of name with no end date.
+
+- **Applies if:** the conviction is graded as a felony, or is an attempt, solicitation or conspiracy to commit an offense listed in § 702(c)(2).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [54 Pa.C.S. § 702(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/54/00.007.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. These seven lines take their grade from another offense.
+- **Rule id:** `civ-name-felony-depends`
+
+## Animal ownership
+
+### Court may ban owning or working with animals {#civ-animal-ban}
+
+**Depends.** On a conviction under the animal cruelty subchapter, the court may bar or limit the person’s ownership, possession or custody of animals. The order may also cover work caring for animals. It may last up to the statutory maximum term for the offense. The court may also order the owner to pay the cost of care.
+
+- **Applies if:** the sentencing court orders it.
+- **How long:** Up to the maximum sentence for the offense.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 28 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 5532 (4 lines), 5533 (6 lines), 5534 (3 lines), 5535, 5539, 5543 (7 lines), 5544, 5548 (4 lines), 5549.
+- **Authority:** [18 Pa.C.S. § 5555](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.055.000..HTM); [18 Pa.C.S. § 5553](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.053.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-animal-ban`
+
+### Abused or neglected animals must be forfeited {#civ-animal-forfeit-felony}
+
+**Depends.** On a felony conviction under the animal cruelty subchapter, the court must order the defendant’s abused or neglected animal forfeited or surrendered to an animal protection society.
+
+- **Applies if:** the defendant has an abused or neglected animal.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 14 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 5534 (3 lines), 5543 (7 lines), 5548 (3 lines), 5549.
+- **Authority:** [18 Pa.C.S. § 5554(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.054.000..HTM); [18 Pa.C.S. § 5552](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.052.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. For animal fighting, § 5552 also requires the owner to pay the cost of keeping and care.
+- **Rule id:** `civ-animal-forfeit-felony`
+
+### Court may order animals forfeited {#civ-animal-forfeit}
+
+**Depends.** On a misdemeanor conviction under the animal cruelty subchapter, the court may order the defendant’s abused or neglected animal forfeited or surrendered to an animal protection society.
+
+- **Applies if:** the defendant has an abused or neglected animal and the court orders it.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 14 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 5532 (4 lines), 5533 (6 lines), 5535, 5539, 5544, 5548.
+- **Authority:** [18 Pa.C.S. § 5554(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.054.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-animal-forfeit`
+
+## Contact with the victim
+
+### Victim may obtain a no-contact order {#civ-sv-order}
+
+**Depends.** A victim of sexual violence may ask a civil court for a protection order. The victim must show a continued risk of harm. The order can bar all contact and keep the person away from the victim’s home, work and school. It may last up to 36 months and can be extended without limit. No conviction is required. Violating the order can bring arrest and contempt.
+
+- **Applies if:** the victim is not a family or household member, and a continued risk of harm is shown.
+- **How long:** Up to 36 months, with extensions.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 124 of the 2,761 lines in the listing, under 16 sections: 18 Pa.C.S. §§ 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3124.2 (7 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 3127 (2 lines), 3131 (2 lines), 3132 (3 lines), 3133 (24 lines), 6301, 6312 (6 lines), 6318 (26 lines), 6320.
+- **Authority:** [42 Pa.C.S. §§ 62A03, 62A06, 62A07, 62A12, 62A14](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=62A&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high. A victim who is a family or household member proceeds under the Protection From Abuse Act, 23 Pa.C.S. Ch. 61, which is not covered here.
+- **Rule id:** `civ-sv-order`
+
+### Victim may obtain a no-contact order {#civ-sv-order-endangering}
+
+**Depends.** A victim of sexual violence may ask a civil court for a protection order. The victim must show a continued risk of harm. The order can bar all contact and keep the person away from the victim’s home, work and school. It may last up to 36 months and can be extended without limit. No conviction is required. Violating the order can bring arrest and contempt.
+
+- **Applies if:** the offense involved sexual contact with the victim, the victim is not a family or household member, and a continued risk of harm is shown.
+- **How long:** Up to 36 months, with extensions.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 8 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4304 (8 lines).
+- **Authority:** [42 Pa.C.S. §§ 62A03, 62A06, 62A07, 62A12, 62A14](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=62A&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high. A victim who is a family or household member proceeds under the Protection From Abuse Act, 23 Pa.C.S. Ch. 61, which is not covered here.
+- **Rule id:** `civ-sv-order-endangering`
+
+### Minor victim may obtain a no-contact order {#civ-intimidation-order}
+
+**Depends.** When an adult harasses or stalks a minor, a civil court may issue a protection order. The petitioner must show a continued risk of harm. The order can bar all contact and keep the person away from the victim’s home, work and school. It may last up to 36 months and can be extended without limit. No conviction is required. Violating the order can bring arrest and contempt.
+
+- **Applies if:** the offender was 18 or older, the victim was under 18, they are not family or household members, and a continued risk of harm is shown.
+- **How long:** Up to 36 months, with extensions.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 10 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2709 (4 lines), 2709.1 (6 lines).
+- **Authority:** [42 Pa.C.S. §§ 62A03, 62A06, 62A07, 62A12, 62A14](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=62A&iFrame=true).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `civ-intimidation-order`
+

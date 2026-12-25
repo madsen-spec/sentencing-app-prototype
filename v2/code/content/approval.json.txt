@@ -1,0 +1,8 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+{
+  "note": "Nothing here is approved. An approval belongs to one rule. It is an entry under rules with the rule ID, the attorney’s name, the date, and the prints that tools/versions.mjs shows for that rule: its legal text, its predicate, its client sentence, its linked tests and the engine. When any of these changes, the approval no longer holds and the draft notice comes back for that rule. A release is approved the same way under release, with the prints of the exact engine, rules and output text that were reviewed. The field date certifies nothing, and no page or PDF prints it. Leave it empty. Put the web address of the privacy policy in privacyPolicy and a link to it appears under Guide, Privacy and saved data. Apple asks for that link inside the app. maker and makerSite print a name and a site at the foot of Guide, Sources and limits. Empty, they print nothing.",
+  "date": "",
+  "privacyPolicy": "",
+  "maker": "",
+  "makerSite": ""
+}

@@ -1,0 +1,15 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+{
+  "appId": "com.example.colloquy",
+  "appName": "Colloquy",
+  "webDir": "dist",
+  "loggingBehavior": "none",
+  "server": { "errorPath": "update.html" },
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false, "minWebViewVersion": 111 },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "showSpinner": false, "androidSplashResourceName": "launch" },
+    "Keyboard": { "resize": "native" },
+    "SystemBars": { "initialViewportFitValueHint": "cover" }
+  }
+}

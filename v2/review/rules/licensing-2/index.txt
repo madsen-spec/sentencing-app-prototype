@@ -1,0 +1,307 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Professional licenses, part 2 of 3
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing/) · Part 2 (this page) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-3/)
+
+## Rules that several boards share (continued)
+
+### If a sexual offense: the Board may not license the person {#lic-chiropractic-sexual-contact}
+
+**Depends.** This offense counts as a sexual offense only on an added fact. If it does, the Board may not issue a license or otherwise allow the person to practice as a health care practitioner. The statute has no waiting period.
+
+- **The same rule for 12 boards.** They are listed at the end of this rule, because their sources differ.
+- **Applies if:** the offense involved sexual contact with the victim.
+- **How long:** No end date in the statute.
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach, the same for each board:** 9 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 4304 (8 lines), 6301.
+- **Authority for every board:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high.
+- **Board by board, with the rule id:**
+  - State Board of Chiropractic (`lic-chiropractic-sexual-contact`): [49 Pa. Code § 43b.428(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.428.html&d=reduce).
+  - State Board of Dentistry (`lic-dentistry-sexual-contact`): [49 Pa. Code § 43b.431(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.431.html&d=reduce).
+  - State Board of Medicine (`lic-medicine-sexual-contact`): [49 Pa. Code § 43b.436(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.436.html&d=reduce).
+  - State Board of Nursing (`lic-nursing-sexual-contact`): [49 Pa. Code § 43b.438(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.438.html&d=reduce).
+  - State Board of Occupational Therapy Education and Licensure (`lic-ot-sexual-contact`): [49 Pa. Code § 43b.440(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.440.html&d=reduce).
+  - State Board of Optometry (`lic-optometry-sexual-contact`): [49 Pa. Code § 43b.441(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.441.html&d=reduce).
+  - State Board of Osteopathic Medicine (`lic-osteopathic-sexual-contact`): [49 Pa. Code § 43b.442(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.442.html&d=reduce).
+  - State Board of Pharmacy (`lic-pharmacy-sexual-contact`): [49 Pa. Code § 43b.443(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.443.html&d=reduce).
+  - State Board of Physical Therapy (`lic-pt-sexual-contact`): [49 Pa. Code § 43b.444(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.444.html&d=reduce).
+  - State Board of Podiatry (`lic-podiatry-sexual-contact`): [49 Pa. Code § 43b.445(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.445.html&d=reduce).
+  - State Board of Psychology (`lic-psychology-sexual-contact`): [49 Pa. Code § 43b.446(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.446.html&d=reduce).
+  - State Board of Examiners in Speech-Language Pathology and Audiology (`lic-speech-sexual-contact`): [49 Pa. Code § 43b.449(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.449.html&d=reduce).
+
+### If a sexual offense: the Board may not license the person {#lic-chiropractic-sexual-minor}
+
+**Depends.** This offense counts as a sexual offense only on an added fact. If it does, the Board may not issue a license or otherwise allow the person to practice as a health care practitioner. The statute has no waiting period.
+
+- **The same rule for 12 boards.** They are listed at the end of this rule, because their sources differ.
+- **Applies if:** the offense involved a minor under 18.
+- **How long:** No end date in the statute.
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach, the same for each board:** 21 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 5901, 5903 (20 lines).
+- **Authority for every board:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high.
+- **Board by board, with the rule id:**
+  - State Board of Chiropractic (`lic-chiropractic-sexual-minor`): [49 Pa. Code § 43b.428(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.428.html&d=reduce).
+  - State Board of Dentistry (`lic-dentistry-sexual-minor`): [49 Pa. Code § 43b.431(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.431.html&d=reduce).
+  - State Board of Medicine (`lic-medicine-sexual-minor`): [49 Pa. Code § 43b.436(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.436.html&d=reduce).
+  - State Board of Nursing (`lic-nursing-sexual-minor`): [49 Pa. Code § 43b.438(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.438.html&d=reduce).
+  - State Board of Occupational Therapy Education and Licensure (`lic-ot-sexual-minor`): [49 Pa. Code § 43b.440(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.440.html&d=reduce).
+  - State Board of Optometry (`lic-optometry-sexual-minor`): [49 Pa. Code § 43b.441(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.441.html&d=reduce).
+  - State Board of Osteopathic Medicine (`lic-osteopathic-sexual-minor`): [49 Pa. Code § 43b.442(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.442.html&d=reduce).
+  - State Board of Pharmacy (`lic-pharmacy-sexual-minor`): [49 Pa. Code § 43b.443(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.443.html&d=reduce).
+  - State Board of Physical Therapy (`lic-pt-sexual-minor`): [49 Pa. Code § 43b.444(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.444.html&d=reduce).
+  - State Board of Podiatry (`lic-podiatry-sexual-minor`): [49 Pa. Code § 43b.445(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.445.html&d=reduce).
+  - State Board of Psychology (`lic-psychology-sexual-minor`): [49 Pa. Code § 43b.446(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.446.html&d=reduce).
+  - State Board of Examiners in Speech-Language Pathology and Audiology (`lic-speech-sexual-minor`): [49 Pa. Code § 43b.449(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.449.html&d=reduce).
+
+### Possible sexual offense barring licensure {#lic-chiropractic-sexual-5902b}
+
+**Review.** The regulation still lists former § 5902(b) and (b.1) as sexual offenses, which bar practice as a health care practitioner. Act 41 of 2026 removed them from the statute’s list and added § 3027, effective September 18, 2026. Whether the bar still reaches a conviction under the former section is unsettled.
+
+- **The same rule for 12 boards.** They are listed at the end of this rule, because their sources differ.
+- **How long:** No end date in the statute.
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach, the same for each board:** 39 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5902 (39 lines).
+- **Authority for every board:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1); [Act 41 of 2026, § 8](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Act 41, § 8, deleted § 3113(i) “sexual offense” (7) and added § 3027 to (2), with no savings clause. § 43b.421(7) was not updated. § 3102 defines criminal conviction to include an equivalent crime under earlier Pennsylvania law, which supports coverage. No decision was found.
+- **Board by board, with the rule id:**
+  - State Board of Chiropractic (`lic-chiropractic-sexual-5902b`): [49 Pa. Code § 43b.428(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.428.html&d=reduce).
+  - State Board of Dentistry (`lic-dentistry-sexual-5902b`): [49 Pa. Code § 43b.431(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.431.html&d=reduce).
+  - State Board of Medicine (`lic-medicine-sexual-5902b`): [49 Pa. Code § 43b.436(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.436.html&d=reduce).
+  - State Board of Nursing (`lic-nursing-sexual-5902b`): [49 Pa. Code § 43b.438(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.438.html&d=reduce).
+  - State Board of Occupational Therapy Education and Licensure (`lic-ot-sexual-5902b`): [49 Pa. Code § 43b.440(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.440.html&d=reduce).
+  - State Board of Optometry (`lic-optometry-sexual-5902b`): [49 Pa. Code § 43b.441(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.441.html&d=reduce).
+  - State Board of Osteopathic Medicine (`lic-osteopathic-sexual-5902b`): [49 Pa. Code § 43b.442(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.442.html&d=reduce).
+  - State Board of Pharmacy (`lic-pharmacy-sexual-5902b`): [49 Pa. Code § 43b.443(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.443.html&d=reduce).
+  - State Board of Physical Therapy (`lic-pt-sexual-5902b`): [49 Pa. Code § 43b.444(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.444.html&d=reduce).
+  - State Board of Podiatry (`lic-podiatry-sexual-5902b`): [49 Pa. Code § 43b.445(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.445.html&d=reduce).
+  - State Board of Psychology (`lic-psychology-sexual-5902b`): [49 Pa. Code § 43b.446(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.446.html&d=reduce).
+  - State Board of Examiners in Speech-Language Pathology and Audiology (`lic-speech-sexual-5902b`): [49 Pa. Code § 43b.449(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.449.html&d=reduce).
+
+### Possible sexual offense barring licensure {#lic-chiropractic-sexual-5902d}
+
+**Review.** Former § 5902(d), living off prostitutes, was never named as a sexual offense. Act 41 of 2026 moved similar conduct to § 3027(a)(4), which the statute now names. Whether the Board would treat the former offense as equivalent is unsettled.
+
+- **The same rule for 12 boards.** They are listed at the end of this rule, because their sources differ.
+- **How long:** No end date in the statute.
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach, the same for each board:** 4 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5902 (4 lines).
+- **Authority for every board:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Board by board, with the rule id:**
+  - State Board of Chiropractic (`lic-chiropractic-sexual-5902d`): [49 Pa. Code § 43b.428(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.428.html&d=reduce).
+  - State Board of Dentistry (`lic-dentistry-sexual-5902d`): [49 Pa. Code § 43b.431(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.431.html&d=reduce).
+  - State Board of Medicine (`lic-medicine-sexual-5902d`): [49 Pa. Code § 43b.436(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.436.html&d=reduce).
+  - State Board of Nursing (`lic-nursing-sexual-5902d`): [49 Pa. Code § 43b.438(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.438.html&d=reduce).
+  - State Board of Occupational Therapy Education and Licensure (`lic-ot-sexual-5902d`): [49 Pa. Code § 43b.440(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.440.html&d=reduce).
+  - State Board of Optometry (`lic-optometry-sexual-5902d`): [49 Pa. Code § 43b.441(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.441.html&d=reduce).
+  - State Board of Osteopathic Medicine (`lic-osteopathic-sexual-5902d`): [49 Pa. Code § 43b.442(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.442.html&d=reduce).
+  - State Board of Pharmacy (`lic-pharmacy-sexual-5902d`): [49 Pa. Code § 43b.443(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.443.html&d=reduce).
+  - State Board of Physical Therapy (`lic-pt-sexual-5902d`): [49 Pa. Code § 43b.444(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.444.html&d=reduce).
+  - State Board of Podiatry (`lic-podiatry-sexual-5902d`): [49 Pa. Code § 43b.445(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.445.html&d=reduce).
+  - State Board of Psychology (`lic-psychology-sexual-5902d`): [49 Pa. Code § 43b.446(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.446.html&d=reduce).
+  - State Board of Examiners in Speech-Language Pathology and Audiology (`lic-speech-sexual-5902d`): [49 Pa. Code § 43b.449(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.449.html&d=reduce).
+
+### Crime of violence: 3-year wait before a license may issue {#lic-chiropractic-violence}
+
+**Applies.** This is a listed crime of violence. No license may be granted until at least 3 years after release from incarceration, or 3 years after sentencing if the sentence was not confinement in a county or state facility. The Board may also suspend or revoke an existing license. If it is also a sexual offense, the bar on health care practice applies too and has no end date.
+
+- **The same rule for 13 boards:** State Board of Chiropractic; State Board of Dentistry; State Board of Medicine; State Board of Nursing; State Board of Occupational Therapy Education and Licensure; State Board of Optometry; State Board of Osteopathic Medicine; State Board of Pharmacy; State Board of Physical Therapy; State Board of Podiatry; State Board of Psychology; State Board of Social Workers, Marriage and Family Therapists and Professional Counselors; State Board of Examiners in Speech-Language Pathology and Audiology.
+- **How long:** 3 years, conviction-free.
+- **Relief:** After 3 conviction-free years, the person must show significant rehabilitation and no substantial risk. Parole violations toll the period.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach, the same for each board:** 119 of the 2,761 lines in the listing, under 21 sections: 18 Pa.C.S. §§ 2502 (6 lines), 2503 (3 lines), 2506, 2507 (6 lines), 2604 (3 lines), 2606 (2 lines), 2702 (4 lines), 2702.1 (2 lines), 2716 (4 lines), 2718 (4 lines), 2901 (12 lines), 3011 (6 lines), 3121 (12 lines), 3123 (8 lines), 3124.1, 3125 (14 lines), 3301 (18 lines), 3502 (2 lines), 3701 (6 lines), 3702 (2 lines), 4302 (3 lines).
+- **Authority:** [63 Pa.C.S. § 3113(e)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [42 Pa.C.S. § 9714(g)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=42&div=00.&chpt=097.&sctn=014.&subsctn=000.); [49 Pa. Code § 43b.422](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.422.html&d=reduce); [49 Pa. Code § 43b.404(c)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule ids:** `lic-chiropractic-violence`, `lic-dentistry-violence`, `lic-medicine-violence`, `lic-nursing-violence`, `lic-ot-violence`, `lic-optometry-violence`, `lic-osteopathic-violence`, `lic-pharmacy-violence`, `lic-pt-violence`, `lic-podiatry-violence`, `lic-psychology-violence`, `lic-social-work-violence`, `lic-speech-violence`
+
+### Drug trafficking offense: 10-year wait for a license {#lic-chiropractic-trafficking}
+
+**Depends.** If the amount makes this a drug trafficking offense, the Board may not grant a license until at least 10 years after the conviction. The person must then show significant progress in rehabilitation. The Board may prove the weight by a preponderance of the evidence.
+
+- **The same rule for 7 boards.** They are listed at the end of this rule, because their sources differ.
+- **Applies if:** the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **How long:** 10 years from conviction.
+- **Relief:** Below the listed weights, the 10-year rule does not apply. The Board makes the ordinary individual assessment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach, the same for each board:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority for every board:** [63 Pa.C.S. § 3113(f), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.).
+- **Drafting confidence (not a legal opinion):** high.
+- **Board by board, with the rule id:**
+  - State Board of Chiropractic (`lic-chiropractic-trafficking`): [49 Pa. Code § 43b.404(d)(1), (2)(i)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+  - State Board of Crane Operators (`lic-crane-trafficking`): [49 Pa. Code § 43b.404(d)(1), (2)(ii)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+  - State Board of Massage Therapy (`lic-massage-trafficking`): [49 Pa. Code § 43b.404(d)(1), (2)(iv)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+  - State Board of Nursing (`lic-nursing-trafficking`): [49 Pa. Code § 43b.404(d)(1), (2)(vi)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+  - State Board of Optometry (`lic-optometry-trafficking`): [49 Pa. Code § 43b.404(d)(1), (2)(vii)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+  - State Board of Pharmacy (`lic-pharmacy-trafficking`): [49 Pa. Code § 43b.404(d)(1), (2)(ix)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+  - State Board of Psychology (`lic-psychology-trafficking`): [49 Pa. Code § 43b.404(d)(1), (2)(xi)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+
+### Automatic suspension of an existing license {#lic-crane-automatic}
+
+**Depends.** The practice act suspends an existing license automatically on conviction of a felony under the Drug Act. A guilty or no contest plea counts. An appeal does not stay it. Since Act 53 of 2020, this reaches only a drug trafficking offense.
+
+- **The same rule for 8 boards.** They are listed at the end of this rule, because their sources differ.
+- **Applies if:** the offense is a felony, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Relief:** A felony drug conviction below the trafficking weights does not trigger automatic suspension. The Board may still bring an ordinary disciplinary case.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The practice act names a felony under the Drug Act. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach, the same for each board:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority for every board:** [63 Pa.C.S. § 3113(f)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Almusa v. State Bd. of Medicine, No. 25 MAP 2024 (Pa. Mar. 13, 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-71-2024mo%20-%20106303390303222046.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. Almusa construed § 3113(f) with the Medical Practice Act. § 3113(f) speaks of the respective practice acts, so the same reading is applied here.
+- **Board by board, with the rule id:**
+  - State Board of Crane Operators (`lic-crane-automatic`): [Crane Operator Licensure Act § 705(b), 63 P.S. § 2400.705(b)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2008/0/0100..HTM).
+  - State Board of Examiners of Nursing Home Administrators (`lic-nursing-home-automatic`): [Nursing Home Administrators License Act § 8.1(b) (Act of June 22, 1970, P.L. 378, No. 122)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1970/0/0122..HTM).
+  - State Board of Optometry (`lic-optometry-automatic`): [Optometric Practice and Licensure Act § 7(g) (Act of June 6, 1980, P.L. 197, No. 57)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1980/0/0057..HTM).
+  - State Board of Osteopathic Medicine (`lic-osteopathic-automatic`): [Osteopathic Medical Practice Act § 14(b), 63 P.S. § 271.14(b)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1978/0/0261..HTM).
+  - State Board of Physical Therapy (`lic-pt-automatic`): [Physical Therapy Practice Act § 11.1 (Act of Oct. 10, 1975, P.L. 383, No. 110)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1975/0/0110..HTM).
+  - State Board of Podiatry (`lic-podiatry-automatic`): [Podiatry Practice Act § 16.1(b) (Act of Mar. 2, 1956, P.L. (1955) 1206, No. 375)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1955/0/0375..HTM).
+  - State Board of Psychology (`lic-psychology-automatic`): [Professional Psychologists Practice Act § 8(e) (Act of Mar. 23, 1972, P.L. 136, No. 52)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0052..HTM).
+  - State Board of Social Workers, Marriage and Family Therapists and Professional Counselors (`lic-social-work-automatic`): [Social Workers, Marriage and Family Therapists and Professional Counselors Act § 11(e) (Act of July 9, 1987, P.L. 220, No. 39)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1987/0/0039..HTM).
+
+### Crime of violence: 3-year wait before a license may issue {#lic-navigation-violence}
+
+**Applies.** This is a listed crime of violence. No license may be granted until at least 3 years after release from incarceration, or 3 years after sentencing if the sentence was not confinement in a county or state facility. The Commission may also suspend or revoke an existing license.
+
+- **The same rule for 2 boards:** Navigation Commission for the Delaware River and its Navigable Tributaries; State Real Estate Commission.
+- **How long:** 3 years, conviction-free.
+- **Relief:** After 3 conviction-free years, the person must show significant rehabilitation and no substantial risk. Parole violations toll the period.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach, the same for each board:** 119 of the 2,761 lines in the listing, under 21 sections: 18 Pa.C.S. §§ 2502 (6 lines), 2503 (3 lines), 2506, 2507 (6 lines), 2604 (3 lines), 2606 (2 lines), 2702 (4 lines), 2702.1 (2 lines), 2716 (4 lines), 2718 (4 lines), 2901 (12 lines), 3011 (6 lines), 3121 (12 lines), 3123 (8 lines), 3124.1, 3125 (14 lines), 3301 (18 lines), 3502 (2 lines), 3701 (6 lines), 3702 (2 lines), 4302 (3 lines).
+- **Authority:** [63 Pa.C.S. § 3113(e)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [42 Pa.C.S. § 9714(g)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=42&div=00.&chpt=097.&sctn=014.&subsctn=000.); [49 Pa. Code § 43b.422](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.422.html&d=reduce); [49 Pa. Code § 43b.404(c)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule ids:** `lic-navigation-violence`, `lic-real-estate-violence`
+
+### Crime of violence: 3-year wait before a license may issue {#lic-navigation-violence-graded}
+
+**Depends.** This counts as a crime of violence only in its most serious form. If it does: no license may be granted until at least 3 years after release from incarceration, or 3 years after sentencing if the sentence was not confinement in a county or state facility. The Commission may also suspend or revoke an existing license.
+
+- **The same rule for 2 boards:** Navigation Commission for the Delaware River and its Navigable Tributaries; State Real Estate Commission.
+- **Applies if:** the underlying offense is a first degree felony (18 Pa.C.S. § 2717(b)(2) for terrorism, § 3311(b)(3) for ecoterrorism).
+- **How long:** 3 years, conviction-free.
+- **Relief:** After 3 conviction-free years, the person must show significant rehabilitation and no substantial risk. Parole violations toll the period.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach, the same for each board:** 2 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2717, 3311.
+- **Authority:** [63 Pa.C.S. § 3113(e)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [42 Pa.C.S. § 9714(g)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=42&div=00.&chpt=097.&sctn=014.&subsctn=000.); [49 Pa. Code § 43b.422](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.422.html&d=reduce); [49 Pa. Code § 43b.404(c)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high. § 43b.422(10) says terrorism “when graded as a felony of the first degree”. That could also reach terrorism raised one degree under § 2717(b)(1). 42 Pa.C.S. § 9714(g) names only § 2717(b)(2).
+- **Rule ids:** `lic-navigation-violence-graded`, `lic-real-estate-violence-graded`
+
+### On the Commission’s schedule: presumption against a license {#lic-navigation-schedule}
+
+**Applies.** The Commission lists this offense as directly related to the profession. That raises a rebuttable presumption that licensing the person poses a substantial risk. It is not automatic. The Commission must assess the person individually, and may refuse, suspend or revoke.
+
+- **The same rule for 2 boards.** They are listed at the end of this rule, because their sources and their reach differ.
+- **How long:** Presumption ends 5 years after conviction.
+- **Relief:** The presumption can be rebutted with proof of rehabilitation. After 5 years the offense is no longer treated as directly related.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Authority for every board:** [49 Pa. Code § 43b.404(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [49 Pa. Code § 43b.452](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.452.html&d=reduce); [63 Pa.C.S. § 3113(b), (c)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.).
+- **Drafting confidence (not a legal opinion):** high.
+- **Board by board, with the rule id:**
+  - Navigation Commission for the Delaware River and its Navigable Tributaries (`lic-navigation-schedule`): [49 Pa. Code § 43b.437(a)(2)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.437.html&d=reduce). 5 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3742.1 (5 lines).
+  - State Real Estate Commission (`lic-real-estate-schedule`): [49 Pa. Code § 43b.447(a)(2)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.447.html&d=reduce). 106 of the 2,761 lines in the listing, under 13 sections: 18 Pa.C.S. §§ 3927 (11 lines), 3932 (11 lines), 4101 (9 lines), 4103, 4104, 4107 (54 lines), 4108 (3 lines), 4110, 4111 (4 lines), 4114, 4911 (6 lines), 4913 (3 lines), 7310.
+
+## State Board of Auctioneer Examiners
+
+### Possible mandatory suspension or revocation of a current license {#lic-auctioneers-mandatory}
+
+**Depends.** Section 26(a) of the Auctioneer Act says the Board shall revoke or suspend a license after a conviction during its term for forgery, embezzlement, false pretenses, extortion or criminal conspiracy to defraud, once a certified record is filed. Since December 28, 2020, § 3113 has told boards to assess each person instead of using laws that disqualify for a conviction. Whether § 26(a) is still mandatory is unsettled.
+
+- **Applies if:** the conviction comes during the license term, and a certified or exemplified copy of the record is filed with the Board.
+- **What the app already asks:** for an auctioneer, the app asks if the conviction comes during the license term, if a certified record is filed and, for an attempt, a solicitation or a conspiracy, which one it is. An answer that takes the case out of § 26(a) leaves the rule out, and the app says why.
+- **Attempt, solicitation or conspiracy:** the same rule applies. Section 26(a) names criminal conspiracy to defraud. It does not name attempt or solicitation. Those count only if the Board finds a like offense.
+- **Reach:** 129 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 3922 (33 lines), 3923 (76 lines), 3927 (11 lines), 4101 (9 lines).
+- **Authority:** [Auctioneer Licensing and Trading Assistant Registration Act § 26(a) (Act of Dec. 22, 1983, P.L. 327, No. 85)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1983/0/0085..HTM); [63 Pa.C.S. § 3113(a), (a.1), (g)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [18 Pa.C.S. § 9124(a.1)(3)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=18&div=00.&chpt=091.&sctn=024.&subsctn=000.); [49 Pa. Code § 43b.425(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.425.html&d=reduce); [Bunch v. State Bd. of Auctioneer Examiners, 620 A.2d 578 (Pa. Cmwlth. 1993)](https://static.case.law/pa-commw/152/html/0616-01.html).
+- **Drafting confidence (not a legal opinion):** medium. 63 P.S. § 734.26(a). A license term ends on the last day of February of each odd-numbered year, § 5(e). The act does not say whether the plea, the verdict or the sentence is the conviction, so test each day. It speaks of a conviction “in this or any other state,” so a federal conviction is an open point. Bunch said the Board was required to revoke or suspend, then reversed on another ground. It predates Act 53 of 2020. The Board’s own schedule, 49 Pa. Code § 43b.425(a), says since 2024 that a listed conviction may be a ground to suspend or revoke. § 3113(g) keeps a board’s other disciplinary powers. No later decision was found.
+- **Rule id:** `lic-auctioneers-mandatory`
+
+### The Board may treat this as an offense like forgery or embezzlement {#lic-auctioneers-like}
+
+**Review.** Section 26(a) of the Auctioneer Act does not name this offense. It also reaches a like offense, and the Board decides what that is. If it finds one, the same rule applies: a conviction during the license term and a certified record filed with the Board. A taking by an employee may be argued to be embezzlement. Whether § 26(a) is still mandatory after § 3113 is unsettled.
+
+- **What the app already asks:** for an auctioneer, the app asks if the conviction comes during the license term, if a certified record is filed and, for an attempt, a solicitation or a conspiracy, which one it is. An answer that takes the case out of § 26(a) leaves the rule out, and the app says why.
+- **Attempt, solicitation or conspiracy:** the same rule applies. Section 26(a) names criminal conspiracy to defraud. It does not name attempt or solicitation. Those count only if the Board finds a like offense.
+- **Reach:** 119 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 3921 (24 lines), 4106 (14 lines), 4107 (54 lines), 4113 (2 lines), 4114, 4117 (12 lines), 4120 (12 lines).
+- **Authority:** [Auctioneer Licensing and Trading Assistant Registration Act § 26(a) (Act of Dec. 22, 1983, P.L. 327, No. 85)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1983/0/0085..HTM); [63 Pa.C.S. § 3113(a), (a.1), (g)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Bunch v. State Bd. of Auctioneer Examiners, 620 A.2d 578 (Pa. Cmwlth. 1993)](https://static.case.law/pa-commw/152/html/0616-01.html); [Pook v. State Bd. of Auctioneer Examiners, 735 A.2d 134 (Pa. Cmwlth. 1999)](https://cases.justia.com/pennsylvania/commonwealth-court/2428cd98.pdf).
+- **Drafting confidence (not a legal opinion):** medium. Bunch deferred to the Board’s view that federal bid pooling was a like offense, then was reversed on another ground. Pook only noted that the Board had used the comparison. Access device fraud, deceptive business practices, documents by deception, insurance fraud, identity theft and theft by unlawful taking are included as possible like offenses.
+- **Rule id:** `lic-auctioneers-like`
+
+### The Board has separate power over a license, now and later {#lic-auctioneers-discretion}
+
+**Review.** The Board may refuse, suspend or revoke a license, or fine up to $10,000, for a conviction of an offense the Act names within five years before the current license was issued. While a charge for one of these or another offense is pending, it may suspend the license. An applicant with a conviction gets an individual assessment under § 3113(a.1), so the five-year bar in § 28(b) of the Act is not automatic.
+
+- **How long:** After a revocation, the Act allows no new license for at least five years. Then the Board decides.
+- **Attempt, solicitation or conspiracy:** the same rule applies. Section 26(a) names criminal conspiracy to defraud. It does not name attempt or solicitation. Those count only if the Board finds a like offense.
+- **Reach:** 248 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 3921 (24 lines), 3922 (33 lines), 3923 (76 lines), 3927 (11 lines), 4101 (9 lines), 4106 (14 lines), 4107 (54 lines), 4113 (2 lines), 4114, 4117 (12 lines), 4120 (12 lines).
+- **Authority:** [Auctioneer Licensing and Trading Assistant Registration Act §§ 20(a)(4), 26(b), 28 (Act of Dec. 22, 1983, P.L. 327, No. 85)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1983/0/0085..HTM); [63 Pa.C.S. § 3113(a.1), (b), (c), (g)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [18 Pa.C.S. § 9124(a.1)(3)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=18&div=00.&chpt=091.&sctn=024.&subsctn=000.); [Pook v. State Bd. of Auctioneer Examiners, 735 A.2d 134 (Pa. Cmwlth. 1999)](https://cases.justia.com/pennsylvania/commonwealth-court/2428cd98.pdf).
+- **Drafting confidence (not a legal opinion):** medium. 63 P.S. §§ 734.20(a)(4), 734.26(b), 734.28(a), (b). § 26(b) speaks of a licensee “indicted.” Whether a Pennsylvania complaint or information counts is an open point. The five years in § 28(a) run from the revocation and do not turn on the conviction. Pook affirmed a denial after a revocation, before Act 53 of 2020.
+- **Rule id:** `lic-auctioneers-discretion`
+
+## State Board of Chiropractic
+
+### Automatic suspension of an existing license {#lic-chiropractic-automatic}
+
+**Depends.** The practice act suspends an existing license automatically on conviction of a felony under the Drug Act. A guilty or no contest plea counts. An appeal does not stay it. Since Act 53 of 2020, this reaches only a drug trafficking offense. Reinstatement may be sought after 10 years (§ 527(b)).
+
+- **Applies if:** the offense is a felony, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Relief:** A felony drug conviction below the trafficking weights does not trigger automatic suspension. The Board may still bring an ordinary disciplinary case.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The practice act names a felony under the Drug Act. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [Chiropractic Practice Act § 506(e), 63 P.S. § 625.506(e)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1986/0/0188..HTM); [63 Pa.C.S. § 3113(f)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Almusa v. State Bd. of Medicine, No. 25 MAP 2024 (Pa. Mar. 13, 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-71-2024mo%20-%20106303390303222046.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. Almusa construed § 3113(f) with the Medical Practice Act. § 3113(f) speaks of the respective practice acts, so the same reading is applied here.
+- **Rule id:** `lic-chiropractic-automatic`
+
+## State Board of Dentistry
+
+### Drug trafficking offense: 10-year wait for a license {#lic-dentistry-trafficking}
+
+**Depends.** If the amount makes this a drug trafficking offense, the Board may not grant a license until at least 10 years after the conviction. The person must then show significant progress in rehabilitation. The Board may prove the weight by a preponderance of the evidence.
+
+- **Applies if:** the license is as a dentist, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **How long:** 10 years from conviction.
+- **Relief:** Below the listed weights, the 10-year rule does not apply. The rule does not name dental hygienists or expanded function dental assistants. In those cases the Board makes the ordinary individual assessment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [63 Pa.C.S. § 3113(f), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.404(d)(1), (2)(iii)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-dentistry-trafficking`
+
+### Automatic suspension of an existing license {#lic-dentistry-automatic}
+
+**Depends.** The practice act suspends an existing license automatically on conviction of a felony under the Drug Act. A guilty or no contest plea counts. An appeal does not stay it. Since Act 53 of 2020, this reaches only a drug trafficking offense. Reinstatement may be sought after 10 years (§ 4.1(b)(3)).
+
+- **Applies if:** the offense is a felony, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Relief:** A felony drug conviction below the trafficking weights does not trigger automatic suspension. The Board may still bring an ordinary disciplinary case.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The practice act names a felony under the Drug Act. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [The Dental Law § 5.1 (Act of May 1, 1933, P.L. 216, No. 76)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1933/0/0076..HTM); [63 Pa.C.S. § 3113(f)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Almusa v. State Bd. of Medicine, No. 25 MAP 2024 (Pa. Mar. 13, 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-71-2024mo%20-%20106303390303222046.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. Almusa construed § 3113(f) with the Medical Practice Act. § 3113(f) speaks of the respective practice acts, so the same reading is applied here.
+- **Rule id:** `lic-dentistry-automatic`
+
+## State Registration Board for Professional Engineers, Land Surveyors and Geologists
+
+### Automatic suspension of an existing license {#lic-engineers-automatic}
+
+**Depends.** The practice act suspends an existing license automatically on conviction of a felony under the Drug Act. A guilty or no contest plea counts. An appeal does not stay it. Since Act 53 of 2020, this reaches only a drug trafficking offense.
+
+- **Applies if:** the offense is a felony, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Relief:** A felony drug conviction below the trafficking weights does not trigger automatic suspension. The Board may still bring an ordinary disciplinary case. The act says license. It does not name the in-training certificates.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The practice act names a felony under the Drug Act. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [Engineer, Land Surveyor and Geologist Registration Law § 10.1(b) (Act of May 23, 1945, P.L. 913, No. 367)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1945/0/0367..HTM); [63 Pa.C.S. § 3113(f)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Almusa v. State Bd. of Medicine, No. 25 MAP 2024 (Pa. Mar. 13, 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-71-2024mo%20-%20106303390303222046.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. Almusa construed § 3113(f) with the Medical Practice Act. § 3113(f) speaks of the respective practice acts, so the same reading is applied here.
+- **Rule id:** `lic-engineers-automatic`
+
+## State Board of Massage Therapy
+
+### Possible match to the Board’s schedule {#lic-massage-schedule-3027}
+
+**Review.** The Board’s schedule lists promoting prostitution under former § 5902(b) and (b.1). Act 41 of 2026 moved that offense to § 3027, and the schedule has not been updated. The schedule also lists an equivalent Pennsylvania crime in effect at the time of the offense, which may reach § 3027. Whether the presumption applies is unsettled. The Board may still weigh the offense on its nature.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 26 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3027 (26 lines).
+- **Authority:** [49 Pa. Code § 43b.435(a)(3)(viii), (xi)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.435.html&d=reduce); [18 Pa.C.S. § 3027](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=18&div=00.&chpt=030.&sctn=027.&subsctn=000.); [63 Pa.C.S. § 3113(b)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `lic-massage-schedule-3027`
+

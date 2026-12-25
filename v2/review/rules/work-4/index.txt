@@ -1,0 +1,259 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Work and public office, part 4 of 4
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/) · Part 4 (this page)
+
+## EMS certification
+
+### EMS providers and vehicle operators must report this in 30 days {#ems-report}
+
+**Applies.** An EMS provider or EMS vehicle operator must report every misdemeanor and felony conviction to the Department of Health within 30 days, with certified copies of the charging, judgment and sentencing documents. An applicant must report them too. A crime involving moral turpitude, or for a provider one related to the work, is also ground for discipline, whatever its grade.
+
+- **How long:** Report within 30 days.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,760 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [35 Pa.C.S. § 8113(i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.013.000..HTM); [35 Pa.C.S. § 8121(a)(14)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.021.000..HTM); [35 Pa.C.S. § 8122(d)(5), (f)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.022.000..HTM); [28 Pa. Code § 1023.21(b)(4)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/028/chapter1023/s1023.21.html).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `ems-report`
+
+### Grounds to deny, suspend or revoke EMS certification {#ems-felony}
+
+**Depends.** A felony is ground for discipline, and a guilty or no contest plea counts. The Department of Health may deny, revoke, suspend or restrict a provider’s certification, issue a public reprimand, order probation or impose a penalty of up to $1,000 for each incident. After a revocation, a provider may petition to apply again after five years. An EMS vehicle operator’s certification is at risk too.
+
+- **Applies if:** the Department of Health chooses to act on it.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,750 of the 2,761 lines in the listing, under 186 sections.
+- **Authority:** [35 Pa.C.S. § 8121(a)(14), (b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.021.000..HTM); [35 Pa.C.S. § 8122(d)(5)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `ems-felony`
+
+### EMS discipline if graded a felony or tied to the work {#ems-unclear}
+
+**Depends.** A felony, a crime related to a provider’s work or a crime involving moral turpitude is ground for discipline, and a guilty or no contest plea counts. The Department of Health may deny, revoke, suspend or restrict a provider’s certification, or impose a penalty of up to $1,000 for each incident. A felony or a crime involving moral turpitude also puts an EMS vehicle operator’s certification at risk.
+
+- **Applies if:** the offense was graded a felony, relates to the work or involves moral turpitude.
+- **Relief:** After a revocation, a provider may petition to apply again after five years.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [35 Pa.C.S. § 8121(a)(14), (b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.021.000..HTM); [35 Pa.C.S. § 8122(d)(5)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `ems-unclear`
+
+### EMS vehicle operator certification suspended for four years {#ems-vehicle-dui}
+
+**Applies.** A conviction for DUI, or for a crime that involves DUI, automatically suspends an EMS vehicle operator’s certification for four years. The operator must report the conviction to the Department of Health within 30 days. To be certified again, the operator must complete the emergency vehicle operator’s course again.
+
+- **How long:** Four years from the conviction.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 350 of the 2,761 lines in the listing, under 3 sections: 75 Pa.C.S. §§ 3735 (2 lines), 3735.1 (2 lines), 3802 (346 lines).
+- **Authority:** [35 Pa.C.S. § 8122(a)(7), (8), (f)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.022.000..HTM); [28 Pa. Code § 1031.5(c)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/028/chapter1031/s1031.5.html).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `ems-vehicle-dui`
+
+### Four-year EMS vehicle operator suspension if this counts as DUI {#ems-vehicle-alcohol}
+
+**Review.** A conviction for DUI, or for a crime that involves driving under the influence of alcohol or drugs, automatically suspends an EMS vehicle operator’s certification for four years. This offense turns on alcohol or drugs in the driver’s body (or, under § 1543, a refused test), not on proof of impairment. Whether it counts is not settled. The operator must report the conviction within 30 days either way.
+
+- **How long:** Four years from the conviction, if it counts.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 2 sections: 75 Pa.C.S. §§ 1543 (2 lines), 3808.
+- **Authority:** [35 Pa.C.S. § 8122(a)(7), (f)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.022.000..HTM); [28 Pa. Code § 1031.5(c)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/028/chapter1031/s1031.5.html).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `ems-vehicle-alcohol`
+
+### EMS vehicle operator certification suspended for two years {#ems-vehicle-license}
+
+**Depends.** A reckless driving conviction, or a driver’s license suspension for drugs, alcohol or a moving traffic violation, automatically suspends an EMS vehicle operator’s certification for two years. The operator must report the conviction or suspension to the Department of Health within 30 days. To be certified again, the operator must complete the emergency vehicle operator’s course again.
+
+- **Applies if:** the driver’s license is suspended for drugs, alcohol or a moving traffic violation, or the offense involved reckless driving.
+- **How long:** Two years from the conviction or license suspension.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 30 of the 2,761 lines in the listing, under 9 sections: 75 Pa.C.S. §§ 1543 (3 lines), 3367 (3 lines), 3732 (5 lines), 3732.1 (5 lines), 3733 (2 lines), 3742 (3 lines), 3742.1 (5 lines), 3743, 3808 (3 lines).
+- **Authority:** [35 Pa.C.S. § 8122(a)(7), (8), (f)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.022.000..HTM); [28 Pa. Code § 1031.5(c)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/028/chapter1031/s1031.5.html).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `ems-vehicle-license`
+
+### EMS vehicle operator certification suspended for two years {#ems-vehicle-reckless}
+
+**Applies.** A reckless driving conviction automatically suspends an EMS vehicle operator’s certification for two years. The operator must report the conviction to the Department of Health within 30 days. To be certified again, the operator must complete the emergency vehicle operator’s course again.
+
+- **How long:** Two years from the conviction.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** No line of the listing brings it by itself.
+- **Authority:** [35 Pa.C.S. § 8122(a)(7), (8), (f)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.022.000..HTM); [28 Pa. Code § 1031.5(c)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/028/chapter1031/s1031.5.html).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `ems-vehicle-reckless`
+
+## Medical marijuana work or caregiver
+
+### No job or stake in a medical marijuana business {#cannabis-work}
+
+**Applies.** A person convicted of a felony related to manufacturing, delivering or possessing a controlled substance with intent to deliver cannot be an employee, volunteer, principal or financial backer of a medical marijuana organization. The bar ends 10 years after the final disposition or one year after release from imprisonment, whichever is later.
+
+- **How long:** 10 years from the final disposition or one year from release, whichever is later.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute reaches any felony “related to” manufacture or delivery, and the Drug Act defines delivery to include an attempted transfer. It does not name solicitation or conspiracy.
+- **Reach:** 321 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 2506, 6319 (2 lines), 7508.2 (2 lines); 35 P.S. §§ 780-113 (310 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [35 P.S. § 10231.614 (Act 16 of 2016, § 614)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2016/0/0016..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `cannabis-work`
+
+### Possible bar to work in a medical marijuana business {#cannabis-work-depends}
+
+**Depends.** A felony related to the manufacture or delivery of a controlled substance bars work for, or a stake in, a medical marijuana organization. This offense qualifies only if the facts tie it to delivery or manufacture. The bar ends 10 years after the final disposition or one year after release from imprisonment, whichever is later.
+
+- **Applies if:** the felony was tied to the delivery or manufacture of a controlled substance.
+- **How long:** 10 years from the final disposition or one year from release, whichever is later.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute reaches any felony “related to” manufacture or delivery. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 8 of the 2,761 lines in the listing, under 5 sections: 18 Pa.C.S. §§ 911 (4 lines), 3313, 3505, 5123, 7512.
+- **Authority:** [35 P.S. § 10231.614 (Act 16 of 2016, § 614)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2016/0/0016..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `cannabis-work-depends`
+
+### Cannot be a medical marijuana caregiver for 5 years after the offense {#cannabis-caregiver}
+
+**Applies.** The Department of Health must deny a caregiver’s application if the person was convicted of an offense that occurred within the past five years relating to the sale or possession of drugs. It may also deny one for a history of drug abuse or of diverting drugs.
+
+- **How long:** Five years from the offense.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute reaches an offense “relating to” the sale or possession of drugs. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 404 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 2506, 5123 (2 lines), 6319 (2 lines); 35 P.S. § 780-113 (399 lines).
+- **Authority:** [35 P.S. § 10231.502(b) (Act 16 of 2016, § 502(b))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2016/0/0016..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `cannabis-caregiver`
+
+### Possible 5-year bar to approval as a medical marijuana caregiver {#cannabis-caregiver-depends}
+
+**Depends.** The Department of Health must deny a caregiver’s application if the person was convicted of an offense that occurred within the past five years relating to the sale or possession of drugs. This offense counts only if the facts tie it to the sale or possession of drugs. The Department may also deny an application for a history of drug abuse or of diverting drugs.
+
+- **Applies if:** the offense related to the sale or possession of drugs, narcotics or controlled substances.
+- **How long:** Five years from the offense.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute reaches an offense “relating to” the sale or possession of drugs. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 26 of the 2,761 lines in the listing, under 8 sections: 18 Pa.C.S. §§ 911 (4 lines), 3313, 3505, 7508.2 (2 lines), 7512; 35 P.S. §§ 780-113 (11 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [35 P.S. § 10231.502(b) (Act 16 of 2016, § 502(b))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2016/0/0016..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `cannabis-caregiver-depends`
+
+## Liquor license
+
+### A felony lets the Liquor Control Board refuse a license {#liquor-felony}
+
+**Depends.** The Board has discretion to refuse a license to a person convicted or found guilty of a felony within the five years before the application. The same is true if an officer or director of the corporation, or a member or partner of the partnership or association, has such a conviction.
+
+- **Applies if:** the Liquor Control Board chooses to refuse the license.
+- **How long:** Five years before the application.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,750 of the 2,761 lines in the listing, under 186 sections.
+- **Authority:** [47 P.S. §§ 4-404, 4-431(b), 4-432 (Liquor Code §§ 404, 431(b), 432)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0021..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `liquor-felony`
+
+### A liquor license can be refused if this was graded a felony {#liquor-grade-unclear}
+
+**Depends.** The Board has discretion to refuse a license to a person convicted or found guilty of a felony within the five years before the application. This offense takes its grade from another offense, so it can be a felony or a misdemeanor.
+
+- **Applies if:** the offense was graded a felony, and the Liquor Control Board chooses to refuse the license.
+- **How long:** Five years before the application.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [47 P.S. §§ 4-404, 4-431(b), 4-432 (Liquor Code §§ 404, 431(b), 432)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0021..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `liquor-grade-unclear`
+
+### Liquor license at risk if the crime was tied to the premises {#liquor-premises}
+
+**Depends.** If the owner, the operator or an authorized agent is convicted of a Drug Act violation, prostitution or corruption of minors at or relating to the licensed premises, the administrative law judge must immediately suspend or revoke the license, impose a fine of $1,000 to $5,000, or both.
+
+- **Applies if:** the person owns or operates licensed premises, or is an authorized agent, and the offense was at or relating to the premises.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 506 of the 2,761 lines in the listing, under 5 sections: 18 Pa.C.S. §§ 5902 (57 lines), 6301 (3 lines); 35 P.S. §§ 780-113 (438 lines), 780-113.1 (5 lines), 780-113.4 (3 lines).
+- **Authority:** [47 P.S. § 4-471(b) (Liquor Code § 471(b))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0021..HTM).
+- **Drafting confidence (not a legal opinion):** high. Section 471(b) still names 18 Pa.C.S. § 5902. Act 41 of 2026 moved part of that section to § 3027, and § 471(b) was not changed.
+- **Rule id:** `liquor-premises`
+
+### A liquor license can be refused at renewal over any conviction {#liquor-renewal}
+
+**Depends.** At renewal the Board may refuse a liquor license if the licensee, or any shareholder, director, officer, member, agent or employee, has violated any law of the Commonwealth. If the record is that person’s and not the licensee’s, the Board must instead order the business to part with the person within 30 days. A license renewed while charges are pending may be revoked on conviction.
+
+- **Applies if:** the defendant holds a liquor license, or owns part of, runs or works for a business that does, and the Board chooses to object.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [47 P.S. § 4-470(a.1), (a.3), (b) (Liquor Code § 470)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0021..HTM).
+- **Drafting confidence (not a legal opinion):** high. If the business does not part with the person within 30 days of the order, the Board may refuse the application.
+- **Rule id:** `liquor-renewal`
+
+## Securities
+
+### Disqualified from the securities business for ten years {#securities-felony}
+
+**Applies.** A felony conviction in the ten years before an application is a statutory disqualification from working for a broker-dealer that belongs to a self-regulatory organization. The securities association may bar the person. Pennsylvania may also refuse, suspend or revoke a state registration: within ten years for a listed offense such as theft, robbery, forgery or bribery, and with no time limit for any other felony.
+
+- **How long:** Ten years from the conviction under federal law. No limit under state law for some felonies.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,750 of the 2,761 lines in the listing, under 186 sections.
+- **Authority:** [15 U.S.C. § 78c(a)(39)(F)](https://www.law.cornell.edu/uscode/text/15/78c); [15 U.S.C. § 78o-3(g)(2)](https://www.law.cornell.edu/uscode/text/15/78o-3); [Pennsylvania Securities Act of 1972, § 305(a)(ii) (70 P.S. § 1-305(a)(ii))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0284..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `securities-felony`
+
+### Ten-year securities disqualification for listed offenses {#securities-misdemeanor}
+
+**Depends.** Some misdemeanors also disqualify a person from the securities business for ten years. The list covers offenses that involve securities, a false oath or report, bribery, perjury, burglary, theft, robbery, extortion, forgery, counterfeiting, embezzlement or misappropriation of funds, and offenses that arise from work for a broker, bank, insurer or fiduciary. Any felony within ten years counts.
+
+- **Applies if:** the offense is one listed in 15 U.S.C. § 78o(b)(4)(B), such as theft, forgery, bribery or perjury, or was graded a felony.
+- **How long:** Ten years from the conviction.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 283 of the 2,761 lines in the listing, under 84 sections.
+- **Authority:** [15 U.S.C. § 78c(a)(39)(F)](https://www.law.cornell.edu/uscode/text/15/78c); [15 U.S.C. § 78o(b)(4)(B)](https://www.law.cornell.edu/uscode/text/15/78o); [Pennsylvania Securities Act of 1972, § 305(a)(ii) (70 P.S. § 1-305(a)(ii))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0284..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `securities-misdemeanor`
+
+## Pilot certificate
+
+### Grounds to deny, suspend or revoke a pilot certificate {#pilot-drug}
+
+**Depends.** A conviction for the manufacture, sale, possession or transport of narcotics, marijuana, or depressant or stimulant drugs is grounds for the FAA to deny an application for up to one year after the final conviction, or to suspend or revoke a certificate. This covers drone pilots. The FAA must revoke if the person flew or was aboard an aircraft used in a drug crime, not simple possession, with a maximum over one year.
+
+- **Applies if:** the offense involved a narcotic, marijuana, a depressant or a stimulant, and the FAA chooses to act on it.
+- **How long:** A certificate revoked under 49 U.S.C. § 44710 cannot be issued again, with narrow exceptions.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 417 of the 2,761 lines in the listing, under 10 sections: 18 Pa.C.S. §§ 2506, 3313, 3505, 5123 (2 lines), 6319 (2 lines), 7508.2 (2 lines), 7512; 35 P.S. §§ 780-113 (401 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [14 C.F.R. § 61.15(a)](https://www.ecfr.gov/current/title-14/section-61.15) ([unofficial copy](https://www.law.cornell.edu/cfr/text/14/61.15)); [14 C.F.R. § 107.57(a)](https://www.ecfr.gov/current/title-14/section-107.57) ([unofficial copy](https://www.law.cornell.edu/cfr/text/14/107.57)); [49 U.S.C. § 44710(b)](https://www.law.cornell.edu/uscode/text/49/44710); [49 U.S.C. § 44703(f)](https://www.law.cornell.edu/uscode/text/49/44703).
+- **Drafting confidence (not a legal opinion):** high. § 7512 names no drug. The Third Circuit held that it does not relate to a controlled substance under the immigration categorical approach, Hillocks v. Att’y Gen., 934 F.3d 332 (3d Cir. 2019), so a pilot can contest its use here. No FAA or NTSB ruling on § 7512 or § 3505(a)(3) was found.
+- **Rule id:** `pilot-drug`
+
+### Pilots must report a DUI to the FAA within 60 days {#pilot-dui}
+
+**Applies.** A pilot must send the FAA a written report within 60 days of a conviction for DUI or an offense that includes it, and another within 60 days of a license suspension for drugs or alcohol. Failing to report is grounds to deny an application for up to one year, or to suspend or revoke a certificate. So is a second such action within three years from a different incident. A drone certificate alone carries no such duty.
+
+- **How long:** Report within 60 days.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 350 of the 2,761 lines in the listing, under 3 sections: 75 Pa.C.S. §§ 3735 (2 lines), 3735.1 (2 lines), 3802 (346 lines).
+- **Authority:** [14 C.F.R. § 61.15(c)–(f)](https://www.ecfr.gov/current/title-14/section-61.15) ([unofficial copy](https://www.law.cornell.edu/cfr/text/14/61.15)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `pilot-dui`
+
+### The FAA may count this as an alcohol or drug driving offense {#pilot-alcohol-driving}
+
+**Review.** A pilot must report to the FAA within 60 days a conviction under a state law on driving while intoxicated, impaired or under the influence. This offense turns on alcohol or drugs in the driver’s body (or, under § 1543, a refused test) while suspended or required to use an interlock, not on proof of impairment. The regulation does not say whether that counts. A license suspension for it may need its own report.
+
+- **How long:** Report within 60 days.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 2 sections: 75 Pa.C.S. §§ 1543 (2 lines), 3808.
+- **Authority:** [14 C.F.R. § 61.15(c)–(f)](https://www.ecfr.gov/current/title-14/section-61.15) ([unofficial copy](https://www.law.cornell.edu/cfr/text/14/61.15)).
+- **Drafting confidence (not a legal opinion):** low.
+- **Rule id:** `pilot-alcohol-driving`
+
+## Private hiring
+
+### Employers may weigh this conviction only if it relates to the job {#hiring-general}
+
+**Applies.** A Pennsylvania employer may consider a felony or misdemeanor conviction only to the extent it relates to the applicant’s suitability for the job. If the record is a reason not to hire, the employer must say so in writing. Expunged records and records under limited access generally may not be used, except where federal law requires.
+
+- **Relief:** An expunged or limited-access record is not treated as a conviction that bars employment under a Pennsylvania law (§ 9122.5(b)).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,760 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [18 Pa.C.S. § 9125](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.025.000..HTM); [18 Pa.C.S. § 9122.5](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.005..HTM).
+- **Drafting confidence (not a legal opinion):** high. Specific statutes control for the jobs covered elsewhere in this file.
+- **Rule id:** `hiring-general`
+

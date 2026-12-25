@@ -1,0 +1,260 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Professional licenses, part 3 of 3
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing/) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-2/) · Part 3 (this page)
+
+## State Board of Medicine
+
+### Drug trafficking offense: 10-year wait for a license {#lic-medicine-trafficking}
+
+**Depends.** If the amount makes this a drug trafficking offense, the Board may not grant a license until at least 10 years after the conviction. The person must then show significant progress in rehabilitation. The Board may prove the weight by a preponderance of the evidence.
+
+- **Applies if:** the license is as a physician, physician assistant, midwife, prosthetist, orthotist, pedorthist or orthotic fitter, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **How long:** 10 years from conviction.
+- **Relief:** Below the listed weights, the 10-year rule does not apply. The rule does not name the other licenses this Board issues. In those cases the Board makes the ordinary individual assessment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [63 Pa.C.S. § 3113(f), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.404(d)(1), (2)(v)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-medicine-trafficking`
+
+### Automatic suspension of an existing license {#lic-medicine-automatic}
+
+**Depends.** The practice act suspends an existing license automatically on conviction of a felony under the Drug Act. A guilty or no contest plea counts. An appeal does not stay it. Since Act 53 of 2020, this reaches only a drug trafficking offense. Reinstatement may be sought after 10 years (§ 43(b)).
+
+- **Applies if:** the offense is a felony, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Relief:** A felony drug conviction below the trafficking weights does not trigger automatic suspension. The Board may still bring an ordinary disciplinary case.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The practice act names a felony under the Drug Act. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [Medical Practice Act of 1985 § 40(b), 63 P.S. § 422.40(b)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1985/0/0112..HTM); [63 Pa.C.S. § 3113(f)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Almusa v. State Bd. of Medicine, No. 25 MAP 2024 (Pa. Mar. 13, 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-71-2024mo%20-%20106303390303222046.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-medicine-automatic`
+
+## State Board of Nursing
+
+### Felony: no multistate nursing license {#lic-nursing-multistate}
+
+**Depends.** Pennsylvania has issued multistate licenses to registered and practical nurses since July 7, 2025. A felony conviction, a guilty finding or an agreed disposition bars one, and a multistate license already held is revoked or deactivated. The Department of State counts ARD on a felony as an agreed disposition. A misdemeanor related to nursing is reviewed case by case.
+
+- **Applies if:** the offense is graded a felony and the person is a registered or practical nurse who holds or wants a multistate license.
+- **Relief:** The bar is on the multistate license. A Pennsylvania single-state license follows the Board’s ordinary rules.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,757 of the 2,761 lines in the listing, under 193 sections.
+- **Authority:** [Nurse Licensure Compact art. III(c)(7), (8), (g)(2) (Act 68 of 2021)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2021/0/0068..HTM); [Pa. Dept. of State, Nurse Licensure Compact](https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/nursing/nlc) (agency).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-nursing-multistate`
+
+### Automatic suspension of an existing license {#lic-nursing-automatic}
+
+**Depends.** The practice act suspends an existing license automatically on conviction of a felony under the Drug Act. A guilty or no contest plea counts. An appeal does not stay it. Since Act 53 of 2020, this reaches only a drug trafficking offense.
+
+- **Applies if:** the offense is a felony, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Relief:** The Nursing Law sets no fixed ten-year wait for reinstatement (McGrath). A felony drug conviction below the trafficking weights does not trigger the suspension.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The practice act names a felony under the Drug Act. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [Professional Nursing Law § 15.1(b), 63 P.S. § 225.1(b)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0069..HTM); [Practical Nurse Law § 17.1(b) (Act of Mar. 2, 1956, P.L. (1955) 1211, No. 376)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1955/0/0376..HTM); [McGrath v. Bureau of Prof. & Occupational Affairs, 173 A.3d 656 (Pa. 2017)](https://caselaw.findlaw.com/court/pa-supreme-court/1880624.html); [63 Pa.C.S. § 3113(f)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Almusa v. State Bd. of Medicine, No. 25 MAP 2024 (Pa. Mar. 13, 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-71-2024mo%20-%20106303390303222046.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. Almusa construed § 3113(f) with the Medical Practice Act. § 3113(f) speaks of the respective practice acts, so the same reading is applied here.
+- **Rule id:** `lic-nursing-automatic`
+
+## State Board of Osteopathic Medicine
+
+### Drug trafficking offense: 10-year wait for a license {#lic-osteopathic-trafficking}
+
+**Depends.** If the amount makes this a drug trafficking offense, the Board may not grant a license until at least 10 years after the conviction. The person must then show significant progress in rehabilitation. The Board may prove the weight by a preponderance of the evidence.
+
+- **Applies if:** the license is as an osteopathic physician, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **How long:** 10 years from conviction.
+- **Relief:** Below the listed weights, the 10-year rule does not apply. The rule does not name the other licenses this Board issues. In those cases the Board makes the ordinary individual assessment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [63 Pa.C.S. § 3113(f), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.404(d)(1), (2)(viii)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-osteopathic-trafficking`
+
+## State Board of Pharmacy
+
+### Automatic suspension of an existing license {#lic-pharmacy-automatic}
+
+**Depends.** The practice act suspends an existing license automatically on conviction of a felony under the Drug Act. A guilty or no contest plea counts. An appeal does not stay it. Since Act 53 of 2020, this reaches only a drug trafficking offense. Reinstatement may be sought after 10 years (§ 5(d)).
+
+- **Applies if:** the offense is a felony, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Relief:** A felony drug conviction below the trafficking weights does not trigger automatic suspension. The Board may still bring an ordinary disciplinary case. The act says license. It extends § 7 to technician and trainee registrations (§ 3.3(a)(5)). It does not name interns.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The practice act names a felony under the Drug Act. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [Pharmacy Act § 7(d.2) (Act of Sept. 27, 1961, P.L. 1700, No. 699)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1961/0/0699..HTM); [63 Pa.C.S. § 3113(f)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Almusa v. State Bd. of Medicine, No. 25 MAP 2024 (Pa. Mar. 13, 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-71-2024mo%20-%20106303390303222046.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. Almusa construed § 3113(f) with the Medical Practice Act. § 3113(f) speaks of the respective practice acts, so the same reading is applied here.
+- **Rule id:** `lic-pharmacy-automatic`
+
+## State Board of Physical Therapy
+
+### Drug trafficking offense: 10-year wait for a license {#lic-pt-trafficking}
+
+**Depends.** If the amount makes this a drug trafficking offense, the Board may not grant a license until at least 10 years after the conviction. The person must then show significant progress in rehabilitation. The Board may prove the weight by a preponderance of the evidence.
+
+- **Applies if:** the license is as a physical therapist, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **How long:** 10 years from conviction.
+- **Relief:** Below the listed weights, the 10-year rule does not apply. The rule does not name physical therapist assistants. In those cases the Board makes the ordinary individual assessment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [63 Pa.C.S. § 3113(f), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.404(d)(1), (2)(x)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-pt-trafficking`
+
+## State Board of Podiatry
+
+### Drug trafficking offense: ground to refuse or revoke {#lic-podiatry-trafficking}
+
+**Depends.** The Board’s schedule makes a drug trafficking offense a ground to refuse, suspend or revoke. It refers to the 10-year rule in § 43b.404(d), but that rule’s list of boards omits Podiatry, and the Podiatry Practice Act sets no waiting period for a new license. Whether a fixed 10-year wait applies here is unsettled.
+
+- **Applies if:** the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [49 Pa. Code § 43b.445(b)(2)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.445.html&d=reduce); [49 Pa. Code § 43b.404(d)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [63 Pa.C.S. § 3113(f), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Podiatry Practice Act § 16(a)(6) (Act of Mar. 2, 1956, P.L. (1955) 1206, No. 375)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1955/0/0375..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Appendix C of the Department of State’s Act 53 best practices guide lists 13 boards for the 10-year rule. It also omits Podiatry.
+- **Rule id:** `lic-podiatry-trafficking`
+
+## State Board of Social Workers, Marriage and Family Therapists and Professional Counselors
+
+### Sexual offense: the Board may not license the person to practice {#lic-social-work-sexual}
+
+**Depends.** This is a listed sexual offense. The Board may not issue a license or otherwise allow the person to practice as a health care practitioner. The bar covers current licensees as well as applicants, and the offense is a ground to suspend or revoke. This bar reaches clinical social workers, marriage and family therapists and professional counselors. The statute has no waiting period and no exception for rehabilitation.
+
+- **Applies if:** the license is as a clinical social worker, marriage and family therapist or professional counselor.
+- **How long:** No end date in the statute.
+- **Relief:** The bar names only those three licenses. For the Board’s other licenses, the schedule still makes the conviction a ground to refuse, suspend or revoke (§ 43b.448(a)).
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach:** 224 of the 2,761 lines in the listing, under 25 sections: 18 Pa.C.S. §§ 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (26 lines), 3121 (12 lines), 3122.1 (3 lines), 3123 (8 lines), 3124.1, 3124.2 (7 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 3127 (2 lines), 3129, 3130 (4 lines), 3131 (6 lines), 3132 (3 lines), 3133 (24 lines), 4302 (3 lines), 5903 (14 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
+- **Authority:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [49 Pa. Code § 43b.448(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.448.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. § 43b.402(13) names clinical social workers, marriage and family therapists and professional counselors. It does not name the associate licenses.
+- **Rule id:** `lic-social-work-sexual`
+
+### If a sexual offense: the Board may not license the person {#lic-social-work-sexual-servitude}
+
+**Depends.** This offense counts as a sexual offense only on an added fact. If it does, the Board may not issue a license or otherwise allow the person to practice as a health care practitioner. This bar reaches clinical social workers, marriage and family therapists and professional counselors. The statute has no waiting period.
+
+- **Applies if:** the offense involved sexual servitude, and the license is as a clinical social worker, marriage and family therapist or professional counselor.
+- **How long:** No end date in the statute.
+- **Relief:** The bar names only those three licenses. If this is a sexual offense, it is still a ground to refuse, suspend or revoke the Board’s other licenses (§ 43b.448(a)).
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach:** 33 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 3011 (2 lines), 3012 (18 lines), 3014 (2 lines), 3015 (4 lines), 3016, 3028 (6 lines).
+- **Authority:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [49 Pa. Code § 43b.448(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.448.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. § 43b.402(13) names clinical social workers, marriage and family therapists and professional counselors. It does not name the associate licenses.
+- **Rule id:** `lic-social-work-sexual-servitude`
+
+### If a sexual offense: the Board may not license the person {#lic-social-work-sexual-contact}
+
+**Depends.** This offense counts as a sexual offense only on an added fact. If it does, the Board may not issue a license or otherwise allow the person to practice as a health care practitioner. This bar reaches clinical social workers, marriage and family therapists and professional counselors. The statute has no waiting period.
+
+- **Applies if:** the offense involved sexual contact with the victim, and the license is as a clinical social worker, marriage and family therapist or professional counselor.
+- **How long:** No end date in the statute.
+- **Relief:** The bar names only those three licenses. If this is a sexual offense, it is still a ground to refuse, suspend or revoke the Board’s other licenses (§ 43b.448(a)).
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach:** 9 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 4304 (8 lines), 6301.
+- **Authority:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [49 Pa. Code § 43b.448(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.448.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. § 43b.402(13) names clinical social workers, marriage and family therapists and professional counselors. It does not name the associate licenses.
+- **Rule id:** `lic-social-work-sexual-contact`
+
+### If a sexual offense: the Board may not license the person {#lic-social-work-sexual-minor}
+
+**Depends.** This offense counts as a sexual offense only on an added fact. If it does, the Board may not issue a license or otherwise allow the person to practice as a health care practitioner. This bar reaches clinical social workers, marriage and family therapists and professional counselors. The statute has no waiting period.
+
+- **Applies if:** the offense involved a minor under 18, and the license is as a clinical social worker, marriage and family therapist or professional counselor.
+- **How long:** No end date in the statute.
+- **Relief:** The bar names only those three licenses. If this is a sexual offense, it is still a ground to refuse, suspend or revoke the Board’s other licenses (§ 43b.448(a)).
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach:** 21 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 5901, 5903 (20 lines).
+- **Authority:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [49 Pa. Code § 43b.448(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.448.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. § 43b.402(13) names clinical social workers, marriage and family therapists and professional counselors. It does not name the associate licenses.
+- **Rule id:** `lic-social-work-sexual-minor`
+
+### Possible sexual offense barring licensure {#lic-social-work-sexual-5902b}
+
+**Review.** The regulation still lists former § 5902(b) and (b.1) as sexual offenses, which bar practice as a health care practitioner. This bar reaches clinical social workers, marriage and family therapists and professional counselors. Act 41 of 2026 removed them from the statute’s list and added § 3027, effective September 18, 2026. Whether the bar still reaches a conviction under the former section is unsettled.
+
+- **How long:** No end date in the statute.
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach:** 39 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5902 (39 lines).
+- **Authority:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [49 Pa. Code § 43b.448(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.448.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1); [Act 41 of 2026, § 8](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Act 41, § 8, deleted § 3113(i) “sexual offense” (7) and added § 3027 to (2), with no savings clause. § 43b.421(7) was not updated. § 3102 defines criminal conviction to include an equivalent crime under earlier Pennsylvania law, which supports coverage. No decision was found.
+- **Rule id:** `lic-social-work-sexual-5902b`
+
+### Possible sexual offense barring licensure {#lic-social-work-sexual-5902d}
+
+**Review.** Former § 5902(d), living off prostitutes, was never named as a sexual offense. Act 41 of 2026 moved similar conduct to § 3027(a)(4), which the statute now names. Whether the Board would treat the former offense as equivalent is unsettled.
+
+- **How long:** No end date in the statute.
+- **Attempt, solicitation or conspiracy:** the same rule applies. The regulation reaches attempt, conspiracy and solicitation. The statute names only conspiracy and solicitation.
+- **Reach:** 4 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5902 (4 lines).
+- **Authority:** [63 Pa.C.S. § 3113(d), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.421](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.421.html&d=reduce); [49 Pa. Code § 43b.404(b)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [49 Pa. Code § 43b.448(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.448.html&d=reduce); [Ghaderi v. State Bd. of Osteopathic Medicine, 302 A.3d 240 (Pa. Cmwlth. 2023)](https://www.pacourts.us/assets/opinions/Commonwealth/out/515CD22_8-30-23.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** medium. § 43b.402(13) names clinical social workers, marriage and family therapists and professional counselors. It does not name the associate licenses.
+- **Rule id:** `lic-social-work-sexual-5902d`
+
+### Drug trafficking offense: 10-year wait for a license {#lic-social-work-trafficking}
+
+**Depends.** If the amount makes this a drug trafficking offense, the Board may not grant a license until at least 10 years after the conviction. The person must then show significant progress in rehabilitation. The Board may prove the weight by a preponderance of the evidence.
+
+- **Applies if:** the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **How long:** 10 years from conviction.
+- **Relief:** Below the listed weights, the 10-year rule does not apply. The Board makes the ordinary individual assessment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [63 Pa.C.S. § 3113(f), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.404(d)(1), (2)(xii)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [Social Workers, Marriage and Family Therapists and Professional Counselors Act § 7 (Act of July 9, 1987, P.L. 220, No. 39)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1987/0/0039..HTM).
+- **Drafting confidence (not a legal opinion):** high. § 43b.404(d)(2)(xii) does not name the associate licenses. Section 7(e.1)(1)(vii) and (f.1)(1)(vii) of the practice act set the same ten-year rule for them.
+- **Rule id:** `lic-social-work-trafficking`
+
+## State Board of Veterinary Medicine
+
+### Drug trafficking offense: 10-year wait for a license {#lic-veterinary-trafficking}
+
+**Depends.** If the amount makes this a drug trafficking offense, the Board may not grant a license until at least 10 years after the conviction. The person must then show significant progress in rehabilitation. The Board may prove the weight by a preponderance of the evidence.
+
+- **Applies if:** the license is as a veterinarian, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **How long:** 10 years from conviction.
+- **Relief:** Below the listed weights, the 10-year rule does not apply. The rule does not name veterinary technicians or euthanasia technicians. In those cases the Board makes the ordinary individual assessment.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [63 Pa.C.S. § 3113(f), (i)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [49 Pa. Code § 43b.404(d)(1), (2)(xiii)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `lic-veterinary-trafficking`
+
+### Automatic suspension of an existing license {#lic-veterinary-automatic}
+
+**Depends.** The practice act suspends an existing license automatically on conviction of a felony under the Drug Act. A guilty or no contest plea counts. An appeal does not stay it. Since Act 53 of 2020, this reaches only a drug trafficking offense.
+
+- **Applies if:** the offense is a felony, and the drug and amount meet 63 Pa.C.S. § 3113(i), such as heroin 50 g, fentanyl 10 g, carfentanil 1 g, cocaine, methamphetamine, PCP or a Schedule I or II narcotic 100 g, MDMA 300 g or 1,000 doses, marijuana 50 lbs. or 51 plants.
+- **Relief:** A felony drug conviction below the trafficking weights does not trigger automatic suspension. The Board may still bring an ordinary disciplinary case. The act says license. Whether it reaches a veterinary technician certificate is unsettled.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The practice act names a felony under the Drug Act. The definition names violations of 35 P.S. § 780-113(a)(14), (30) and (37). It does not name attempt, solicitation or conspiracy.
+- **Reach:** 128 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (128 lines).
+- **Authority:** [Veterinary Medicine Practice Act § 25(c) (Act of Dec. 27, 1974, P.L. 995, No. 326)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1974/0/0326..HTM); [63 Pa.C.S. § 3113(f)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [Almusa v. State Bd. of Medicine, No. 25 MAP 2024 (Pa. Mar. 13, 2025)](https://www.pacourts.us/assets/opinions/Supreme/out/J-71-2024mo%20-%20106303390303222046.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. Almusa construed § 3113(f) with the Medical Practice Act. § 3113(f) speaks of the respective practice acts, so the same reading is applied here.
+- **Rule id:** `lic-veterinary-automatic`
+
+## Every licensed profession
+
+### Report within 30 days; every board may weigh this conviction {#licensing-general}
+
+**Depends.** A licensee must report a felony or misdemeanor conviction, plea or ARD to the board in writing within 30 days. Failure to report is itself a ground for discipline. An offense on no schedule can still count if its nature shows a substantial risk, after an individual assessment. Boards may also discipline under each practice act.
+
+- **Applies if:** the person holds or seeks a license, certificate, registration or permit from a Pennsylvania licensing board.
+- **Relief:** Before applying, a person may ask the board for a preliminary determination. The board answers within 45 days. The fee is $45, with a waiver for indigence. A board may also issue a restricted license for 1 to 2 years instead of refusing one: for barbers and cosmetologists (§ 3112), and for any occupation in which a county correctional facility or the Department of Corrections offers training (§ 3112.1). In November 2022 the Commissioner reported no such training outside barbering and cosmetology (52 Pa.B. 7108).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [63 Pa.C.S. § 3104](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=004.&subsctn=000.); [63 Pa.C.S. § 3113(b), (c), (g)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.); [63 Pa.C.S. § 3115](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=015.&subsctn=000.); [63 Pa.C.S. § 3117(d)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=017.&subsctn=000.); [63 Pa.C.S. § 3112](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=012.&subsctn=000.); [63 Pa.C.S. § 3112.1](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=012.&subsctn=001.); [49 Pa. Code § 43b.201](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.201.html&d=reduce); [49 Pa. Code § 43b.403](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.403.html&d=reduce); [49 Pa. Code § 43b.404(a)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.404.html&d=reduce); [52 Pa.B. 7108 (Nov. 19, 2022) (proposed rulemaking)](https://www.pacodeandbulletin.gov/Display/pabull?file=/secure/pabulletin/data/vol52/52-47/1781.html) (agency).
+- **Drafting confidence (not a legal opinion):** high. § 3104(a)(2) also lists probation without verdict and disposition in lieu of trial. 18 Pa.C.S. § 9124(b) bars use of summary convictions, expunged or limited-access records and pardoned convictions on an application. 63 Pa.C.S. § 3114 bars use of juvenile adjudications.
+- **Rule id:** `licensing-general`
+
+## Health care licenses
+
+### The prosecutor must report this conviction to the licensing board {#licensing-4117}
+
+**Applies.** On conviction of a health care provider, the prosecutor must certify it to the licensing board in the Department of State. The statute says the board shall suspend or revoke the license. Since 2020, 63 Pa.C.S. § 3113(a) overrides laws that disqualify a person because of a conviction. Whether the board must still suspend or revoke is unsettled.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a conviction for a violation of the paragraph. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4117.
+- **Authority:** [18 Pa.C.S. § 4117(b)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.017.000..HTM); [63 Pa.C.S. § 3113(a)](https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=63&div=00.&chpt=031.&sctn=013.&subsctn=000.).
+- **Drafting confidence (not a legal opinion):** medium. The section does not define “health care provider.” It speaks of a patient, so the app shows this rule for the boards that license health care, and not for veterinary medicine.
+- **Rule id:** `licensing-4117`
+

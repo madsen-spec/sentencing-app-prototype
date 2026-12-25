@@ -1,0 +1,3 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+// The calculator's modules attach themselves to `self`. Node has no `self`, so tests need this first.
+if (typeof globalThis.self === 'undefined') globalThis.self = globalThis;

@@ -1,0 +1,275 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Colloquy: overview for a reviewer
+
+This page describes a test version of an app and asks for a critical review of it. It is for a person who wants the facts before trying the app, and for an AI tool that reads pages more easily than it runs them. The figures, screens, examples and rules in these pages were printed by the app’s own code, version 0.2.0, so they match what the app shows.
+
+**Status: draft.** An AI tool drafted the rules, the wording and the code. No attorney has approved the rules or the wording. “Colloquy” is a working name. Every case in these pages is made up. Nothing here is legal advice or an official calculator, and nothing here comes from a court or government office. Do not use it in a real case.
+
+## Where everything is
+
+| What | Address | What it is good for |
+| --- | --- | --- |
+| The app | [app](https://madsen-spec.github.io/sentencing-app-prototype/v2/app/) | Trying it. It needs JavaScript. There is no sign-in |
+| Screens | [review/screens](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/) | The main screens: a picture and how to reach each one. The phone screens also have the text a screen reader is given |
+| Worked examples | [review/cases](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/) | 16 made-up cases, each with every figure, note and consequence the app gives, and what to check |
+| Rules | [review/rules](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/) | All 837 rules on what follows a conviction, word for word, with their sources. A rule that several boards share is printed once |
+| Rules to check first | [review/rules/check](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/check/) | A short list of rules, for a reader who can check only some of them |
+| Listing | [review/offenses-draft.csv](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/offenses-draft.csv) | All 2,761 charge lines: grade, score, maximum, fine, mandatory minimum and the range at each prior record score. The codes are explained below this table |
+| Code | [code](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/) | The app’s source files as plain text |
+| Sample reports | [Short report](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/short-report.pdf), [Full report](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/full-report.pdf), [Client summary](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/client-summary.pdf) | The three PDFs the app makes, for one made-up case: aggravated assault, a second DUI and retail theft, with a prior record score of 1. That case is not among the screens or the worked examples |
+| Start page | [start page](https://madsen-spec.github.io/sentencing-app-prototype/v2/) | What a human tester is asked to do |
+
+**Codes in the listing.** A range is in months. P is probation. RS is restorative sanctions. (RC) after a range means that an eligible person may serve the same time on probation with restrictive conditions. RC after a slash means months of restrictive conditions during probation. 24-<30 means 24 to under 30. SL is the statutory limit. LWOP is life without parole. A plus sign means at least. Where days (d), hours (h) or years (y) appear, months are written mo.
+
+Each page under review/ and code/ also exists as plain text, at the same address with index.txt at the end. This page is [index.txt](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/index.txt). If your tool shows a page without its links, https://madsen-spec.github.io/sentencing-app-prototype/v2/llms.txt writes out the address of every review page, and https://madsen-spec.github.io/sentencing-app-prototype/v2/code/index.txt writes out the address of every code file.
+
+## What the app is for
+
+Colloquy is meant to be one app for iPhone, iPad and Android, for a lawyer in criminal court. It should:
+
+- be quick enough to use in court, and deep enough to prepare a case and advise a client;
+- give the guideline range, the statutory maximum, any mandatory minimum and the fine;
+- say what a conviction does beyond the sentence, such as firearm bans, license suspension, professional licenses and immigration;
+- put all of it in a report;
+- be easy for a lawyer, and perhaps useful to a judge;
+- look finished, and be easy to read and use.
+
+This web version runs the same code as the phone app. The iPhone and Android projects exist, but the app has not yet been installed on a phone.
+
+## What it covers
+
+- Pennsylvania felonies and misdemeanors on the Commission on Sentencing’s offense listing, for offenses on or after January 1, 2024, under the 8th Edition guidelines, 204 Pa. Code ch. 303a.
+- The listing includes the Commission’s corrections through June 12, 2025. The published Code still prints some of those lines the old way, so a line here can differ from the Code on purpose. The app says so on the charge, and two columns of the listing show both versions.
+- Two lines of the published Code are left out. They are a first and a later offense of retail sale of a product containing ephedrine, 35 P.S. § 780-113(a)(40). The Commission’s corrections take them off the listing.
+- The listing also has lines from two other Commission lists: newly enacted offenses, dated September 22, 2026, and a reference list of offenses with an omnibus score. The Commission says that neither list should be used in official court communications, and the app says so on each of those lines.
+- The Commission documents that were used are named at the top of [src/data/offenses.json](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/data/offenses.json.txt).
+- The app has a few entries of its own for offenses that are not on the listing: a willful failure to give the 72-hour notice in 23 Pa.C.S. § 6344.3, Medicaid provider fraud in 62 P.S. § 1407, contempt of a protection order, and some summary offenses (a first retail theft under $150, disorderly conduct, driving while suspended, reckless driving). A score on one of these is the default for an unlisted offense and is marked provisional. Summary offenses and contempt have no guideline range.
+- Not covered: all other summary offenses, juvenile cases, federal and out-of-state charges, and offenses before 2024.
+- The app does not decide whether offenses merge, does not recommend a sentence and does not predict what a judge will do. Where DUI counts may come from one drive, it asks, and shows the totals both ways until that is answered.
+- Pennsylvania acts of 2026 were read through No. 119, dated November 23, 2026. A later act is not in the app. These pages do not list the acts that were read.
+- The sources cited for the rules were opened and read while the rules were drafted, nearly all of them on or before December 23, 2026. [The rules index](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/) states any exceptions, and says what each area leaves out. The app has the same list under Guide, Sources and limits.
+
+## What changed since the first test version
+
+The first test version, 0.1.1, is still at [its old address](https://madsen-spec.github.io/sentencing-app-prototype/). A review of it on December 24, 2026, made with an AI tool, named 24 points. Tests and comments in the code carry its numbers, such as “item 9” and “B02.” The review itself is not among these pages. Cases kept in the first version do not carry over to this one.
+
+- **Repeat offenders.** The 25-year and life terms of 42 Pa.C.S. § 9718.2 reach only the offenses that § 9799.14 lists, with its exceptions. For §§ 9714 and 9718.2 the app asks for the earlier convictions and their dates. A prior record score does not stand in for them.
+- **One set of facts, one set of figures.** A minimum, a maximum and a range that stand together rest on the same facts. Where an age, an earlier conviction or a gain is open, each result stands beside the others with its own figures.
+- **Do first.** Duties that can start at an arrest, a listing or a plea come first, each with its own clock. Two examples are the 72-hour notice in 23 Pa.C.S. § 6344.3 and the 24 hours for giving up guns after a domestic violence conviction.
+- **The score.** Court view shows it and cannot change it. A change of the score for the whole case names every charge it moves, before and after, and can be undone.
+- **The plea.** The list of points to cover belongs to one side, its counts and terms, the hearing date, and the version of Pa.R.Crim.P. 590 in force on that date. The rule changes on January 1, 2027. A mark on the list does not show that a plea is valid.
+- **The counts.** Each keeps the number it was filed under and has an outcome of its own.
+- **Questions in place of notes.** The app asks for facts that raise the score of one offense, such as harm to an animal or a threat against a school. It also asks for the facts behind the rules on DUI treatment, guns, custody papers, protection orders, immigration, bank work and health care.
+- **Dates.** 59 dated changes in the law are in the app. Each goes by the event that counts, such as the offense, the plea or the sentence.
+- **Keeping and erasing.** New work stays in its window until someone chooses Keep. Two windows cannot overwrite each other in silence. The app checks an erasure before it reports one.
+- **The reports.** Page one holds the answer and what it rests on. Every page names the side and the version and says that it is a test. Before a PDF is made, the app shows what will be in it. The client summary can be saved here to look at, but not shared.
+
+Known to be unfinished:
+
+- On the screens, the side of the case and the open facts do not yet stand beside every number, as they do in the reports. In Court view the totals come after the charges.
+- The reports cannot yet be read as a web page. The PDFs have tags for headings, tables and reading order, but nobody has tried them with a screen reader. Do not count them as accessible.
+- On a tablet, the letter of the sentence level can touch the figures in the widest cells of the matrix.
+- Many points of law wait for an attorney’s decision. Where one is open, the app is meant to say so or to show both results. A place where it does neither is worth a report.
+
+## How to review it
+
+1. **If you can run a web page,** open [the app](https://madsen-spec.github.io/sentencing-app-prototype/v2/app/) and do the tasks on [the start page](https://madsen-spec.github.io/sentencing-app-prototype/v2/#try). Then read on.
+2. **If you cannot,** read [the screens](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/) in order. They follow one case from the first search through a plea colloquy and an offer, then show the Matrix and the Guide. Then read one worked example from start to finish. [Three counts](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/three-counts/) shows the most.
+3. **To check the law,** start with [the rules to check first](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/check/) and with examples from the table below. Open the official source for each figure or rule and compare it digit by digit. Each example page says what to check, and where.
+4. **To review the code,** start with the map below, then [the code index](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/).
+5. **If you reviewed the first version,** go back to each point you raised then. Say whether it is repaired, repaired in part, or still there, and what you checked.
+
+Some sources are hard to open. The official sentencing matrix, 204 Pa. Code § 303a.14, is a picture. [The screens page](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#matrix) has the app’s copy of it as text. If you cannot see pictures, say so, and do not judge the ranges. Some official sites turn away automated readers. Beside each link to the federal regulations, the rule pages give the address of an unofficial copy. If a source does not open, say so. Do not fill the gap from memory.
+
+## How the app decides
+
+1. **The line.** A search finds a line in the listing. A line has a statute, a description, a grade, an offense gravity score and a prior offense group. The search also reads courthouse shorthand, amounts and blood alcohol numbers.
+2. **The score.** Facts can change the gravity score: an attempt, solicitation or conspiracy; a deadly weapon; a school zone; a family or household member; a criminal gang. The app offers only the facts that 204 Pa. Code § 303a.3 allows for that line, and says what each one adds. Some facts count for one offense only, such as harm to an animal in a burglary or a school as the target of a threat. The app asks about each of them beside the score. A yes adds the points once. An open question shows the result both ways.
+3. **The range.** The matrix in 204 Pa. Code § 303a.14 gives the standard range at the prior record score, from 0 to 4. The aggravated and mitigated ranges depend on the sentence level.
+4. **The limits.** The range is held to what the law allows. The minimum may not pass half of the maximum, 42 Pa.C.S. § 9756(b)(1). One line is an exception: the five-year mandatory minimum in 18 Pa.C.S. § 6121(c) is longer than half of that charge’s seven-year maximum. Probation may not run past the maximum, § 9754(a). A mandatory minimum controls over a lower range, 204 Pa. Code §§ 303a.3(c)(1) and 303a.6(d)(5). When a limit changes the range, the charge says so.
+5. **The maximum and the fine** come from the grade, or from the offense’s own statute where it sets its own. **A mandatory minimum** comes from the offense’s own statute or from the Sentencing Code, such as 42 Pa.C.S. §§ 9714, 9717, 9718 and 9718.2. When a figure turns on a fact the line does not state, such as the victim’s age or an earlier conviction, the app names the fact and asks for it. Until it is known, the results stand side by side.
+6. **The consequences.** Each of the 837 rules names the charges it reaches, for example by statute, grade, words in the description or length of the maximum. A few reach every charge, and a few speak only beside another count. A rule is marked **Applies** when the conviction alone triggers it, **Depends** when it turns on a fact, which the rule names, and **Review** when the law is unsettled, or the charge alone cannot answer the question. **None found** means the app has no rule. It does not mean there is no consequence.
+7. **The case.** The app adds the terms of several charges two ways, concurrent and consecutive. Each count has an outcome: convicted or still open, merged for sentencing, withdrawn, acquitted or not known. The totals follow it, and a merged count keeps its consequences. Where DUI counts may come from one drive, the app asks, and shows the totals for one drive and for two until that is answered. Some rules replace or silence others when two charges stand in the same case.
+8. **The person.** Answers under About the defendant add a section, For this defendant, above the full list. An answer can turn a label from Depends to Applies. It can also take a rule out. That rule then stands under Left out because of an answer, with the reason.
+9. **The offer.** An offer is worked out the same way as the original charges, and the two are compared. The app says what ends, what stays and what is new. It lists separately what a plea to a different charge does not end by itself, such as a protection order.
+10. **What is due.** Duties with a clock of their own stand under Do first, above the consequences. They are in [rules/duties.json](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/rules/duties.json.txt), and the dates on which the law changes are in [rules/changes.json](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/rules/changes.json.txt). In the app, Guide lists the dates under Dates and changes in the law.
+
+The figures in steps 1 to 5 come mostly from the modules in src/engine. The rules in step 6 are in the rules folder.
+
+## What is on each screen
+
+| Screen | The way there | What to judge |
+| --- | --- | --- |
+| [Charges](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#home) | The app opens here. The bar at the bottom moves between Charges, Case, Matrix and Guide. | Whether a lawyer who has never seen the app knows what to do. The yellow parts are only in this test version. |
+| [Search results](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#search) | Type “aggravated assault.” | Whether the lines can be told apart quickly. The number on the right is the offense gravity score. |
+| [One charge](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#charge) | Type “2702(a)(1),” open the first result and choose a prior record score of 2. | Whether the range, the maximum and the mandatory minimum can be read in a few seconds, and whether the bar helps. |
+| [Firearms for one charge](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#firearms) | On the charge page, open Firearms under “If convicted.” | Whether “Applies” and “Depends” are clear, and whether each rule says what it rests on. |
+| [Immigration for one charge](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#immigration) | On the charge page, open Immigration under “If convicted.” | Whether unsettled law is shown as unsettled. |
+| [A case with three charges](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#case) | Add “2702(a)(1),” “persons not to possess within reach” and “dui 2nd offense highest” from the search, then choose Case in the bar at the bottom. Choose 2 as the prior record score and confirm the change. | Whether the totals are right, and whether the difference between concurrent and consecutive is plain. |
+| [About the defendant](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#about) | In Case, open “About the defendant.” Answer Yes to “Owns or keeps firearms” and to “Licensed or regulated work,” then choose Nursing. | Whether these are the right questions, and whether any is missing. |
+| [The same case for that defendant](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#case-for-client) | Choose Save. | Whether the new section, For this defendant, has what matters to this person. |
+| [Court view: one charge](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#court) | In Case, choose Court view. | Whether a judge’s question could be answered from this screen in a few seconds, at arm’s length. |
+| [Court view: all charges](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#court-total) | Swipe, or press the right arrow, until you reach the page for all charges. | Whether the totals are the ones a judge would ask for. |
+| [Court view: plea colloquy](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#court-plea) | Go one page further. Choose “Enter the hearing date,” enter December 28, 2026 and save. Then open Court view again and go to its last page. | Whether this list matches what a Pennsylvania court must put on the record on that day before it accepts a plea. |
+| [What an offer changes](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#offer) | Leave Court view. Choose “Compare with an offer,” open charge 2 and remove it from the offer, then open “What the offer changes.” | Whether this answers the client who asks what they gain, and whether it is careful about what a plea does not end. |
+| [Before a PDF is made](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#preview) | Close the sheet. At the bottom of Case, choose Client summary. | Whether the right side, the charges, the open points and the person it is written for can be checked at a glance. No file is made before “Save test PDF.” |
+| [Matrix](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#matrix) | Close the sheet and open Matrix. The cells for the two charges left in the offer are marked, further down the page. | Whether it matches the official matrix, 204 Pa. Code § 303a.14, and whether it can be read on a phone. The official one is a picture. The app’s copy is written out as text under this screen. |
+| [Guide](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#guide) | Open Guide. | Whether these are the questions that come up in court. |
+| [Prior record score helper](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#score) | In Guide, open “Work out the prior record score” and count two earlier convictions in one group. | Whether a person who does not do this every day could get the score right. |
+| [Privacy and saved data](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#privacy) | In Guide, open “Privacy and saved data.” | Whether it is plain what stays where, and what erasing does not reach. |
+| [Sources and limits](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#limits) | In Guide, open “Sources and limits.” | Whether the limits are stated where a lawyer would look for them. |
+| [iPad: the list and a charge side by side](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#ipad-charge) | On a tablet, type “2702(a)(1),” open the first result and choose a prior record score of 2. | Whether the wide screen is put to use. |
+| [iPad: a case](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#ipad-case) | Add the same three charges as on the phone, then open Case. | Whether the totals and the consequences can be read together. |
+| [iPad: Court view](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#ipad-court) | In Case, choose Court view. | Whether it can be read from a lectern. |
+| [Dark setting: a charge](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#dark-charge) | The app follows the phone’s light or dark setting. It can also be set in Guide, under Appearance. | Whether it holds up in a dim courtroom. |
+
+There are also three PDF reports. For the made-up case in the samples above, the short one has 6 pages. The full one has 40, and prints every rule that the case brings, with its source and the relief from it. The client summary has 10, in plain words.
+
+## The worked examples at a glance
+
+Every figure below is the app’s answer. A range is in months. RC is probation with restrictive conditions. RS is restorative sanctions. G1 is one of the separate scores for murder.
+
+| Example | Charge | Grade | Gravity score | Prior record score | Standard range | Mitigated / aggravated | Maximum | Mandatory minimum | Fine |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [First DUI, general impairment](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/dui-first/) | DUI: General impairment/incapable of safe driving (1st offense), 75 Pa.C.S. § 3802(a)(1) | M | 4 | 0 | 6 months of probation | None. The mandatory minimum is the lowest sentence allowed. / None. Probation is already at this charge’s 6-month maximum. | 6 months | 6 months of probation | $300 |
+| [Second DUI, highest rate, commercial driver](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/dui-second/) | DUI: Highest rate of alcohol: BAC at least .16 (2nd offense), 75 Pa.C.S. § 3802(c) | M-1 | 9 | 0 | 3 to 6 months or RC | None. The mandatory minimum is the lowest sentence allowed. / More than 6 up to 9 months | 5 years | 90 days, or restrictive probation | $1,500 to $10,000 |
+| [A small amount of marijuana, noncitizen](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/marijuana/) | Possession: Small amount of marijuana (up to 30 g/up to 8 g hashish): personal use, 35 P.S. § 780-113(a)(31)(i) | M | 2 | 0 | Restorative sanctions, such as a fine or community service | None. The bottom of the range is restorative sanctions. / Up to 30 days of general probation, this charge’s maximum | 30 days | None found | Up to $500 |
+| [Third retail theft, licensed nurse](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/retail-theft/) | Retail theft: Take merchandise (3rd or later offense), 18 Pa.C.S. § 3929(a)(1) | F-3 | 7 | 1 | 1 to 4 months or RC | RS (restorative sanctions) / More than 4 up to 7 months | 7 years | None found | Up to $15,000 |
+| [Theft of $8,000, noncitizen bank employee](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/theft-noncitizen/) | Theft by unlawful taking: Movable property (more than $2,000 to $25,000), 18 Pa.C.S. § 3921(a) | F-3 | 8 | 0 | 1 to 4 months or RC | RS (restorative sanctions) / More than 4 up to 7 months | 7 years | None found | Up to $15,000 |
+| [Simple assault on a spouse, gun owner in a custody case](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/domestic-assault/) | Simple assault: Attempt/cause bodily injury, 18 Pa.C.S. § 2701(a)(1) | M-2 | 9 | 0 | 3 to 6 months or RC | RS (restorative sanctions) / More than 6 up to 9 months | 2 years | None found | Up to $5,000 |
+| [Terroristic threats, public school teacher](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/threats-teacher/) | Terroristic threats: Intent to terrorize, 18 Pa.C.S. § 2706(a)(1) | M-1 | 7 | 0 | 24 months (2 years) of probation | 18 to under 24 months of general probation / More than 24 up to 30 months of general probation | 5 years | None found | Up to $10,000 |
+| [Fentanyl with intent to deliver, in a school zone](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/fentanyl-school/) | Possession with intent to deliver: Fentanyl and its derivatives and analogues (1 to under 10 g), 35 P.S. § 780-113(a)(30) | F | 17 | 2 | 54 to 66 months (4 years 6 months to 5 years 6 months) | 45 to under 54 months / More than 66 up to 75 months | 15 years | None found | Up to $250,000, or a larger amount sufficient to exhaust the assets used in and the profits from the illegal activity |
+| [Cocaine with intent to deliver, public housing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/cocaine/) | Possession with intent to deliver: Cocaine (2 to under 5 g), 35 P.S. § 780-113(a)(30) | F | 10 | 1 | 6 to 9 months or RC | 3 to under 6 months / More than 9 up to 12 months | 10 years | None found | Up to $100,000, or a larger amount sufficient to exhaust the assets used in and the profits from the illegal activity |
+| [Carrying a loaded firearm without a license](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/carry/) | Firearms: carried without license: Ineligible (loaded, or ammunition available), 18 Pa.C.S. § 6106(a)(1) | F-3 | 13 | 0 | 12 to 18 months | 6 to under 12 months / More than 18 up to 24 months | 7 years | None found | Up to $15,000 |
+| [Attempted burglary of an occupied home](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/burglary-attempt/) | Burglary: Home/person present (attempt, solicitation or conspiracy), 18 Pa.C.S. § 3502(a)(1)(ii) | F-1 | 12 | 3 | 20 to 26 months (1 year 8 months to 2 years 2 months) | 14 to under 20 months / More than 26 up to 32 months | 20 years | Depends | Up to $25,000 |
+| [Indecent assault, complainant under 13](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/indecent-assault/) | Indecent assault: Victim under 13 years, 18 Pa.C.S. § 3126(a)(7) | M-1 | 9 | 0 | 3 to 6 months | RS (restorative sanctions) / More than 6 up to 9 months | 5 years | Depends | Up to $10,000 |
+| [Homicide by vehicle while DUI](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/homicide-by-vehicle/), charge 1 | Homicide by vehicle while DUI, 75 Pa.C.S. § 3735(a)(1)(i) | F-2 | 17 | 0 | 36 to 42 months (3 years to 3 years 6 months) | None. The mandatory minimum is the lowest sentence allowed. / More than 42 up to 51 months | 10 years | 3 years | Up to $25,000 |
+| [Homicide by vehicle while DUI](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/homicide-by-vehicle/), charge 2 | DUI: Highest rate of alcohol: BAC at least .16 (1st offense), 75 Pa.C.S. § 3802(c) | M | 7 | 0 | At least 72 hours | None. The mandatory minimum is the lowest sentence allowed. / None. The mandatory minimum is higher. | 6 months | 72 hours, or restrictive probation | $1,000 to $5,000 |
+| [Three counts, licensed nurse who owns firearms](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/three-counts/), charge 1 | Aggravated assault: Cause serious bodily injury, 18 Pa.C.S. § 2702(a)(1) | F-1 | 21 | 2 | 78 to 90 months (6 years 6 months to 7 years 6 months) | 69 to under 78 months / More than 90 up to 99 months | 20 years | Depends | Up to $25,000 |
+| [Three counts, licensed nurse who owns firearms](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/three-counts/), charge 2 | Firearms: persons not to possess: Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach), 18 Pa.C.S. § 6105(a)(1) | F-1 | 18 | 2 | 60 to 72 months (5 to 6 years) | 51 to under 60 months / More than 72 up to 81 months | 20 years | None found | Up to $25,000 |
+| [Three counts, licensed nurse who owns firearms](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/three-counts/), charge 3 | DUI: Highest rate of alcohol: BAC at least .16 (2nd offense), 75 Pa.C.S. § 3802(c) | M-1 | 9 | 2 | 5 to 8 months | 90 days to under 5 months / More than 8 up to 11 months | 5 years | 90 days | $1,500 to $10,000 |
+| [Third-degree murder, no record](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/murder/) | Murder: 3rd degree, 18 Pa.C.S. § 2502(c) | F-1 | G1 | 0 | 72 to 240 months (6 to 20 years) | 60 to under 72 months / None. The standard range already includes the statutory limit. | 40 years | Depends | Up to $50,000 |
+| [As charged against an offer](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/offer/), charge 1 | Aggravated assault: Cause bodily injury with deadly weapon, 18 Pa.C.S. § 2702(a)(4) | F-2 | 14 | 1 | 20 to 26 months (1 year 8 months to 2 years 2 months) | 14 to under 20 months / More than 26 up to 32 months | 10 years | Depends | Up to $25,000 |
+| [As charged against an offer](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/offer/), charge 2 | Recklessly endangering another person, 18 Pa.C.S. § 2705 | M-2 | 10 | 1 | 6 to 9 months | 3 to under 6 months / More than 9 up to 12 months | 2 years | None found | Up to $5,000 |
+| [As charged against an offer](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/offer/), the offer | Simple assault: Attempt/cause bodily injury, 18 Pa.C.S. § 2701(a)(1) | M-2 | 10 | 1 | 6 to 9 months or RC | 3 to under 6 months / More than 9 up to 12 months | 2 years | None found | Up to $5,000 |
+
+What the app says in each area, at a glance:
+
+| Example | Firearms | Driving | Sex-offense registration | Immigration | Professional licenses | Work and public office | Family, housing and civic life | Programs and supervision | Record clearing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [First DUI, general impairment](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/dui-first/) | Review | Applies | None found | Review | Review | Depends | Applies | Applies | Depends |
+| [Second DUI, highest rate, commercial driver](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/dui-second/) | Applies | Applies | None found | Review | Depends | Depends | Applies | Depends | Depends |
+| [A small amount of marijuana, noncitizen](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/marijuana/) | Applies | None found | None found | Review | Review | Depends | Depends | Applies | Depends |
+| [Third retail theft, licensed nurse](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/retail-theft/) | Applies | Depends | None found | Depends | Depends | Applies | Applies | Depends | Depends |
+| [Theft of $8,000, noncitizen bank employee](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/theft-noncitizen/) | Applies | Depends | None found | Depends | Review | Applies | Applies | Depends | Depends |
+| [Simple assault on a spouse, gun owner in a custody case](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/domestic-assault/) | Depends | Depends | None found | Review | Review | Depends | Applies | Applies | Depends |
+| [Terroristic threats, public school teacher](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/threats-teacher/) | Applies | Depends | None found | Depends | Review | Applies | Applies | Applies | Depends |
+| [Fentanyl with intent to deliver, in a school zone](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/fentanyl-school/) | Applies | Depends | None found | Depends | Applies | Applies | Applies | Applies | Depends |
+| [Cocaine with intent to deliver, public housing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/cocaine/) | Applies | Depends | None found | Depends | Applies | Applies | Applies | Applies | Depends |
+| [Carrying a loaded firearm without a license](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/carry/) | Applies | Depends | None found | Depends | Depends | Applies | Applies | Applies | Applies |
+| [Attempted burglary of an occupied home](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/burglary-attempt/) | Applies | Depends | None found | Depends | Applies | Applies | Applies | Applies | Applies |
+| [Indecent assault, complainant under 13](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/indecent-assault/) | Applies | Depends | Applies | Depends | Applies | Applies | Applies | Applies | Applies |
+| [Homicide by vehicle while DUI](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/homicide-by-vehicle/) | Applies | Applies | None found | Depends | Depends | Applies | Applies | Applies | Applies |
+| [Three counts, licensed nurse who owns firearms](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/three-counts/) | Applies | Applies | None found | Depends | Applies | Applies | Applies | Applies | Applies |
+| [Third-degree murder, no record](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/murder/) | Applies | Depends | None found | Depends | Applies | Applies | Applies | Applies | Applies |
+| [As charged against an offer](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/offer/) | Applies | Depends | None found | Depends | Depends | Applies | Applies | Applies | Applies |
+
+## The design
+
+- **Structure.** Four tabs on a phone: Charges, Case, Matrix, Guide. On a wide screen the list and the charge stand side by side. Details open in a sheet over the page, so you can go back to the same place.
+- **Hierarchy.** One figure leads each charge: the standard range, in large type. Everything else is smaller and in the same order every time.
+- **Color.** One green accent marks the guideline range and what can be pressed. Red, amber and blue mark Applies, Depends and Review, always with the word beside them. Red also marks a mandatory minimum and a button that removes something, and amber marks a warning such as the test notice.
+- **Type.** The system typeface on Apple devices, and Public Sans everywhere else. Body text is 17 pixels at the default size. The phone app is written to follow the phone’s text size setting. In this web version, use Larger text in Guide, under Appearance.
+- **Light and dark.** Both are designed. The app follows the device, or a choice in Guide.
+- **Court view.** Large type, one charge to a page, with check marks for what has been covered on the record. The phone app is written to keep the screen awake. This web version does not, so the screen can go dark.
+
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| bg | #f1f4f4 | #0b0f10 | Page |
+| surface | #ffffff | #161c1d | Cards |
+| ink | #111819 | #eef3f3 | Text |
+| ink-2 | #4a5759 | #a8b5b7 | Second-line text |
+| accent | #0e5c54 | #7bd0c1 | Range, buttons, links |
+| yes | #96251f on #fae6e3 | #ffb4ab on #451c18 | Applies |
+| dep | #6d4900 on #faeed3 | #f3cd80 on #3b2d0f | Depends |
+| rev | #2f4c70 on #e3ebf5 | #b0cdee on #1c2e44 | Review |
+
+## The code
+
+It is a small Preact app built with Vite and wrapped for phones with Capacitor. There is no server. The rules are data, in JSON, and one file matches them to a charge.
+
+| Read this | For |
+| --- | --- |
+| [src/app/model.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/model.js.txt) | What a screen or report says about a charge, a case and an offer |
+| [src/engine/index.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/engine/index.mjs.txt) | How a charge is built and which parts of the calculator run on it |
+| [src/engine/branches.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/engine/branches.mjs.txt) and [scenarios.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/engine/scenarios.mjs.txt) | The other results that an open fact leaves, for a charge and for the totals |
+| [src/engine/consequences.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/engine/consequences.mjs.txt) | How a conviction is matched to the rules. Its first comment defines a rule |
+| [src/engine/answers.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/engine/answers.mjs.txt) | What an answer in the app does to a rule that waits for it |
+| [src/app/screens/Case.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Case.jsx.txt) | The largest screen |
+| [src/app/report.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/report.js.txt) | The PDF reports |
+| [src/app/keeping.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/keeping.js.txt) | What stays in the window, what is kept on the device, and how it is erased |
+| [src/app/merge.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/merge.js.txt) | What happens when two windows change one case |
+| [src/app/output.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/output.js.txt) | What the preview says before a PDF is made |
+
+[The code index](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/) lists the source files, with the purpose and size of each.
+
+## What has been tested, and what has not
+
+Tested by programs:
+
+- Every line of the listing at every prior record score: readable wording, and a range no higher than the maximum.
+- The figures, the matching of rules, totals, offers, search and the plain-words summary.
+- The app’s copy of the matrix, cell by cell, against a second copy typed from the printed one.
+- Points of the December 24, 2026 review, with figures worked out by hand from the statutes and the matrix, not copied from the app.
+- The layout of the reports, for sample cases and for 24 lines spread over the listing.
+- What one conviction does to the sealing of another, against a second reading of the same statutes written separately, on 4,000 random cases of two to four counts.
+- The main flows in WebKit, the engine on iPhone and iPad, and in Chromium, the engine on Android. That includes two windows open on one case, a browser that refuses to store or erase, and work with no connection.
+- The phone version, with the phone’s own functions simulated.
+- The main screens in 17 combinations of seven screen sizes, light or dark, and text up to 236 percent, for words cut off or overlapping, contrast below 4.5 to 1 (3 to 1 for large text), buttons smaller than 44 pixels (24 for citations and text links), controls with no name, and headings out of order.
+
+Not tested, or not done:
+
+- No attorney has approved the rules or the wording.
+- No citator was run, so a cited decision may have been limited or overruled since.
+- No lawyer or judge has used it in court.
+- It has been tested on a computer, in the browser software that iPhones, iPads and Android phones use. It has not been tested on a real phone or tablet.
+- No outsider has reviewed its security. New work stays in its window until someone chooses Keep. A case that is kept stays in the browser’s ordinary storage, without a password or encryption of its own, until it is erased or the browser drops it. The app asks for made-up facts only: no name, no initials, no docket number.
+
+## Points the app leaves open on purpose
+
+In the app, a note or a rule says that each of these is open or turns on a fact. The federal firearm ban is still marked Applies. A view on any of them, with authority, is worth more than general comments.
+
+- Whether an attempt, solicitation or conspiracy carries the longer term that some statutes set beyond their grade. The app shows both figures where it matters.
+- Whether the mandatory minimums in 42 Pa.C.S. § 9717 and 18 Pa.C.S. § 6314 can still be imposed after Alleyne and Hopkins.
+- How far the federal firearm ban in 18 U.S.C. § 922(g)(1) reaches people whose crime shows no risk of violence, under the Third Circuit’s decisions.
+- Whether a DUI adds its own license suspension to the one for homicide by vehicle while DUI.
+- How a past ARD counts in a later DUI.
+- Whether a jury must find the facts behind the longer repeat-offender terms in 42 Pa.C.S. §§ 9714 and 9718.2, after Erlinger v. United States, 602 U.S. 821 (2024).
+- Which DUI counts from one drive merge for sentencing.
+- When three kinds of old cases can be sealed: a drug felony without a grade, a drug conviction with another offense beside it, and a first possession beside indecent exposure.
+
+## Questions to answer
+
+1. **First use.** Could a lawyer who has never seen the app find a charge and read the sentence in under 30 seconds? What would slow them down?
+2. **In court.** Is Court view fast and legible enough to answer a judge’s question? What should be removed from it?
+3. **The case.** Are the totals right, and is it clear which figure is which?
+4. **The law.** Which figures or rules are wrong, out of date or overstated? Which consequences are missing that a careful Pennsylvania defense lawyer would expect?
+5. **Honesty.** Does any screen say more than the law supports? Are Applies, Depends and Review used correctly? Is it clear enough that this is a draft?
+6. **The client summary.** Is it plain, accurate and kind? Could it lead a client to a wrong decision?
+7. **The amount.** Does the app show too much? What could go one level down?
+8. **The design.** Are the order, spacing, type, color and movement clear and consistent? What looks unfinished?
+9. **Access.** What would fail a person using VoiceOver, large text or one hand?
+10. **The code.** Is it correct, clear and safe to change? Where would a change in the law be hard to make, and what is not tested that should be?
+11. **What is missing.** What would a lawyer still have to look up somewhere else?
+
+## How to report
+
+For each finding give the place (a screen, a rule id, an example or a file), what is wrong, the exact words or figure it should have, your source, how serious it is and how sure you are. Then:
+
+- separate what you checked in a primary source from what you suspect, and link the source;
+- say which pages you opened and which you could not open;
+- rank the findings, with anything that could mislead a lawyer, a client or a judge first;
+- say plainly if you did not run the app.
+
+Praise is not needed. The point of the review is to find what is wrong before anyone relies on it.

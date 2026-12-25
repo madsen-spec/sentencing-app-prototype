@@ -1,0 +1,550 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+import { useState, useLayoutEffect } from 'preact/hooks';
+import { ONLY_HERE, native } from './platform.js';
+import { newCharge, newUid, listOf, findCharge, own, withScore, scoreChange } from './model.js';
+import { blankHistory } from '../engine/history.mjs';
+import { childAnswer } from '../engine/duties.mjs';
+import { blankRisks } from '../engine/risks.mjs';
+import { blankPlea, blankSide } from './hearing.js';
+import { mark, renew, takeOff } from './checks.js';
+import { apart, mergeCase, settle } from './merge.js';
+import { LAW, accept, answer, differences, dropAside, pack, unpack } from './saved.js';
+import { openKeeping } from './keeping.js';
+
+const blank = () => ({
+  id: newUid(),
+  label: '',
+  prs: null,
+  prsBasis: '',
+  charges: [],
+  offer: null,
+  side: 'charged',
+  profile: {},
+  /* Facts that reach every charge on both sides. A blank date or answer means not known. */
+  dates: { offense: '', hearing: '', sentencing: '' },
+  history: blankHistory(),
+  /* The plea hearing and the agreement (plea.js), what has been gone over in court, and the sets of checks that were taken off (checks.js). */
+  plea: blankPlea(),
+  checks: {},
+  past: [],
+  /* What can start a deadline (duties.js), and the charges that were filed and later left the list: a notice their arrest started does not end with them. */
+  events: [],
+  was: [],
+  /* Guns, custody, protection orders and contempt cases: facts that stand apart from the charges (engine/risks.mjs). */
+  risks: blankRisks(),
+  page: 0,
+  updated: 0,
+  /* The version of the rules that worked it out (saved.js). */
+  law: LAW,
+});
+export const state = {
+  ready: false,
+  tab: 'charges',
+  open: null,
+  held: {},
+  court: false,
+  query: '',
+  view: {},
+  toast: null,
+  current: blank(),
+  /* The cases on the device, and those set aside in this window alone (keeping.js). */
+  cases: [],
+  loose: [],
+  recents: [],
+  /* What went wrong with saving or erasing and is still so. */
+  trouble: null,
+  refused: null,
+  left: null,
+  damaged: false,
+  fragile: false,
+  erasing: false,
+  waiting: '',
+  settings: { theme: 'auto', big: false, welcomed: false },
+};
+const subs = new Set();
+let changes = 0;
+const paint = () => {
+  changes++;
+  subs.forEach(f => f());
+};
+/* A change made between a screen's first drawing and its first listening is drawn as soon as it listens. */
+export function useStore() {
+  const [, set] = useState(0),
+    at = changes;
+  useLayoutEffect(() => {
+    const f = () => set(n => n + 1);
+    subs.add(f);
+    if (changes !== at) f();
+    return () => subs.delete(f);
+  }, []);
+  return state;
+}
+/* What is open, whatever facts are being tried on it. */
+export const whatIs = o => (o ? o.uid || JSON.stringify(o.spec) : '');
+export function set(patch) {
+  if (('tab' in patch && patch.tab !== state.tab) || ('open' in patch && whatIs(patch.open) !== whatIs(state.open)))
+    state.held = {};
+  if ('court' in patch && patch.court !== state.court) {
+    covered();
+    clearTimeout(toastTimer);
+    state.toast = null;
+  }
+  if (patch.tab === 'case' && state.tab !== 'case' && state.toast?.undo) fade(2000);
+  Object.assign(state, patch);
+  if (state.ready && ['tab', 'open', 'court', 'query'].some(k => k in patch)) keeping.turned();
+  paint();
+}
+/* An open sheet is held here, so turning a tablet or resizing its window does not close it. */
+export function useHeld(key, first) {
+  const s = useStore();
+  return [
+    key in s.held ? s.held[key] : first,
+    v => {
+      state.held = { ...state.held, [key]: v };
+      paint();
+    },
+  ];
+}
+/* What is being entered in an open sheet. It is held apart from the case until Save, and like the sheet it outlives a turned tablet. change(fn) lets fn alter a copy. from: the case as it was at the first change, for saveDraft. */
+export function useDraft(key, from) {
+  const [d, put] = useHeld(key, null),
+    now = d || from;
+  return [
+    now,
+    fn => {
+      const next = structuredClone(now);
+      fn(next);
+      if (!d) state.held = { ...state.held, from: { ...state.held.from, [key]: state.current } };
+      put(next);
+    },
+  ];
+}
+export const dropDraft = key => {
+  const { [key]: gone, ...rest } = state.held,
+    { [key]: old, ...from } = rest.from || {};
+  state.held = { ...rest, from };
+};
+/* Save in such a sheet. Its changes belong to the case it was opened on. What another window has changed since then stays (merge.js). */
+let ground = null;
+export function saveDraft(key, fn) {
+  ground = (state.held.from || {})[key] || null;
+  try {
+    fn();
+  } finally {
+    ground = null;
+  }
+}
+/* The filter and length of a result list belong to its search, so Back returns to the same list. */
+const VIEW = { grade: null, more: 40, plain: false };
+export const viewOf = q => (state.view.q === q ? state.view : { q, ...VIEW });
+export const setView = (q, patch) => {
+  state.view = { ...viewOf(q), ...patch };
+  paint();
+};
+
+/* ---- saving ---- */
+/* Said only when there is a case to lose. Said again a minute later if it is still true, or at the next change if something covered it before it could be read. */
+const NO_ROOM = native
+  ? 'This device did not save the case. It is lost when the app closes.'
+  : 'This browser did not save the case. It is lost when this page closes or reloads.';
+let warned = 0;
+const covered = () => {
+  if (state.toast?.text === NO_ROOM && Date.now() - warned < 2000) warned = 0;
+};
+const GONE = { true: 'Saved cases were erased in another window.', false: 'This case was deleted in another window.' };
+const SAY = {
+  fragile() {
+    if (Date.now() - warned < 6e4) return;
+    toast(NO_ROOM);
+    warned = Date.now();
+  },
+  unsaved: full =>
+    toast(
+      `This ${native ? 'device' : 'browser'} ${
+        full ? 'has no room for' : 'did not save'
+      } the last change. ${ONLY_HERE}`,
+    ),
+  moved: () => toast('Another window has just changed that case, so it was not deleted.'),
+  gone: erased => toast(GONE[!!erased]),
+  orphan: erased => toast(GONE[!!erased] + ' Your last change is in this window only.'),
+};
+const keeping = openKeeping({ state, blank, paint, say: (what, x) => SAY[what](x) }),
+  { persist } = keeping;
+const { isKept } = keeping;
+export const { boot, fresh, stored: isStored, isEmpty, mine, sameWork, find: caseById } = keeping,
+  /* Writes what the device has not taken yet. */
+  saveAgain = () => keeping.save();
+export { waitsFor } from './keeping.js';
+
+/* Undo takes back one change and nothing else, in whichever case it was made. */
+function onCase(id, fn) {
+  if (state.current.id === id) return edit(fn);
+  const old = keeping.find(id);
+  if (!old) return;
+  const c = structuredClone(old);
+  fn(c);
+  renew(c, old);
+  take(c);
+}
+/* Two versions are put together in the form of the store, where each line is named by its record. */
+const joined = (base, mine, theirs) =>
+  unpack(mergeCase(pack(base), pack(mine), pack(theirs), keeping.me).value, blank());
+/* Makes x, a copy, the same as c. */
+const become = (x, c) => {
+  Object.keys(x).forEach(k => delete x[k]);
+  return Object.assign(x, c);
+};
+const take = c => {
+  c.updated = Date.now();
+  keeping.put(c);
+  keeping.touch(c.id);
+  persist();
+  paint();
+};
+/* after: the case right after the change. What has changed since then stays. If another window has changed the same thing, both values wait for a choice. */
+const takeBack =
+  (before, after, { side, checks } = {}) =>
+  () =>
+    onCase(before.id, x =>
+      become(x, {
+        ...joined(after, before, x),
+        side: side || x.side,
+        page: x.page,
+        ...(!checks && { checks: x.checks, past: x.past }),
+      }),
+    );
+export function edit(fn) {
+  const old = state.current,
+    from = ground && ground.id === old.id ? ground : old;
+  let c = structuredClone(from);
+  fn(c);
+  if (from !== old) c = { ...joined(from, c, old), checks: old.checks, past: old.past };
+  renew(c, old);
+  take(c);
+}
+export function settings(patch) {
+  state.settings = { ...state.settings, ...patch };
+  keeping.settings(patch);
+  paint();
+}
+
+let toastTimer = 0;
+function fade(ms) {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    state.toast = null;
+    paint();
+  }, ms);
+}
+/* On Case a message lies over the totals, so it is gone sooner there. */
+export function toast(text, undo) {
+  covered();
+  state.toast = { text, undo };
+  paint();
+  fade(state.tab === 'case' ? 4000 : 5000);
+}
+export function clearToast() {
+  covered();
+  clearTimeout(toastTimer);
+  state.toast = null;
+  paint();
+}
+
+export function remember(id) {
+  state.recents = [id, ...state.recents.filter(x => x !== id)].slice(0, 8);
+  persist();
+}
+export function forgetRecents() {
+  keeping.forget();
+  paint();
+}
+/* ---- the prior record score ----
+ * A score belongs to a count, 204 Pa. Code § 303a.2(b)(1). The case holds one score for every charge that has none of its own, on both sides, so changing it can move figures that are not on the screen.
+ * askScore is the only way a screen changes it: with more than one charge in the case it opens the sheet that lists what would change (screens/Score.jsx), and nothing is written until someone says yes there.
+ * ask = { to, uid, basis, counts, duiTo } */
+
+const everyCharge = c => [...c.charges, ...(c.offer || [])];
+export function askScore(ask) {
+  const c = state.current;
+  if (ask.to === c.prs && !ask.counts) return;
+  if (everyCharge(c).length < 2 && !everyCharge(c).some(x => own(x) !== null)) return useScore(ask);
+  state.held = { ...state.held, 'score-ask': ask };
+  paint();
+}
+/* One score for the whole case. */
+export function useScore(ask) {
+  const c = state.current,
+    n = scoreChange(c, ask).hit.length;
+  edit(x => Object.assign(x, withScore(x, ask)));
+  state.tried = undefined;
+  if (everyCharge(c).length > 1)
+    toast(`Score ${ask.to} now applies to ${n} ${n === 1 ? 'charge' : 'charges'}`, takeBack(c, state.current));
+}
+/* A score for one charge. The case score and every other charge stay as they are. */
+export function useOwnScore(uid, p) {
+  const c = state.current,
+    x = findCharge(c, uid);
+  if (!x || own(x) === p) return;
+  edit(y => {
+    const z = findCharge(y, uid);
+    z.own = p;
+    delete z.ownBy;
+  });
+  toast(
+    p === null ? 'This charge takes the case score again' : `Score ${p} for this charge only`,
+    takeBack(c, state.current),
+  );
+}
+export function setBasis(b) {
+  edit(c => {
+    c.prsBasis = b;
+  });
+}
+const put = (c, side, l) => {
+  if (side === 'offer' && c.offer) c.offer = l;
+  else c.charges = l;
+};
+/* say(words, undo) shows what was done. A row that shows it itself gives its own; everything else has the message at the edge of the screen. */
+export function addCharge(spec, facts, { quiet, say = toast } = {}) {
+  const c = newCharge(spec, facts),
+    id = state.current.id,
+    side = state.current.side;
+  edit(x => {
+    listOf(x).push(c);
+  });
+  const undo = () => {
+    if (state.open?.uid === c.uid) state.open = { spec, facts: facts || {} };
+    onCase(id, x => {
+      put(
+        x,
+        side,
+        listOf(x, side).filter(k => k.uid !== c.uid),
+      );
+    });
+  };
+  /* The number the count keeps, which is not its place in the list once a count was taken out (counts.js). */
+  if (!quiet)
+    say(
+      (side === 'offer' ? 'Added to the offer as charge ' : 'Added as charge ') + findCharge(state.current, c.uid).n,
+      undo,
+    );
+  return c.uid;
+}
+/* order: the rows as they stand on the screen, with those that were taken out before. Undo puts the charge back between the neighbors that are still there. */
+export function removeCharge(uid, { say = toast, order = listOf(state.current).map(c => c.uid) } = {}) {
+  const id = state.current.id,
+    side = state.current.side,
+    place = order.indexOf(uid),
+    gone = listOf(state.current).find(c => c.uid === uid);
+  if (!gone) return;
+  if (state.open?.uid === uid) state.open = null;
+  /* Once an arrest or a role with children was entered, a charge that leaves the filed list is kept aside, because its notice may already have been due. */
+  const aside =
+    side === 'charged' &&
+    ((state.current.events || []).length > 0 || ['known', 'which'].includes(childAnswer(state.current.profile)));
+  edit(x => {
+    put(
+      x,
+      side,
+      listOf(x, side).filter(c => c.uid !== uid),
+    );
+    if (aside) x.was = [...(x.was || []).filter(c => c.uid !== uid), gone];
+  });
+  say('Charge removed', () =>
+    onCase(id, x => {
+      const l = [...listOf(x, side)];
+      if (l.some(c => c.uid === uid)) return;
+      const next = l.findIndex(c => order.indexOf(c.uid) > place),
+        before = l.findLastIndex(c => order.indexOf(c.uid) >= 0 && order.indexOf(c.uid) < place);
+      l.splice(next < 0 ? before + 1 : next, 0, gone);
+      put(x, side, l);
+      x.was = (x.was || []).filter(c => c.uid !== uid);
+    }),
+  );
+}
+export function patchCharge(uid, fn) {
+  edit(x => {
+    const c = findCharge(x, uid);
+    if (c) fn(c);
+  });
+}
+
+/* The offer starts as a copy of the charges. The charges as filed stay as they are. */
+export function setSide(side) {
+  state.open = null;
+  edit(x => {
+    if (side === 'offer' && !x.offer) {
+      const copy = l => structuredClone(l).map(c => ({ ...c, uid: newUid() })),
+        /* Counts that this version cannot calculate are copied with the others. */
+        far = (x.aside || []).filter(a => a.side === 'charges');
+      x.offer = copy(x.charges);
+      if (far.length) x.aside = [...x.aside, ...copy(far).map(a => ({ ...a, side: 'offer' }))];
+      /* A new offer has terms of its own. */
+      const p = { ...blankPlea(), ...x.plea };
+      x.plea = { ...p, offer: { ...blankSide(), rev: (p.offer.rev || 0) + 1 } };
+    }
+    x.side = side;
+    x.page = 0;
+  });
+}
+export function dropOffer() {
+  const was = state.current;
+  state.open = null;
+  edit(x => {
+    x.offer = null;
+    x.side = 'charged';
+    x.page = 0;
+    (x.aside || []).filter(a => a.side === 'offer').forEach(a => dropAside(x, a.uid));
+  });
+  toast('Offer removed', takeBack(was, state.current, { side: 'offer' }));
+}
+/* What has been gone over in court, for the side on the screen (checks.js). The key holds the figures too, so a line whose figure changes is a new line. */
+export function say(key, label) {
+  edit(x => mark(x, x.side, key, label));
+}
+export function clearSaid() {
+  const was = state.current;
+  edit(x => takeOff(x, x.side, ['cleared']));
+  toast('Checks cleared', takeBack(was, state.current, { checks: true }));
+}
+/* The plea hearing and the terms of one side. Every saved change of the terms is a new revision. */
+export function savePlea(side, { hearing, forum, counsel, written, ...own }) {
+  edit(x => {
+    const p = { ...blankPlea(), ...x.plea },
+      was = { ...blankSide(), ...p[side] },
+      next = { ...was, ...own };
+    if (JSON.stringify(next) !== JSON.stringify(was)) next.rev = (was.rev || 0) + 1;
+    x.dates = { ...x.dates, hearing };
+    x.plea = { ...p, forum, counsel, written, [side]: next };
+  });
+}
+export function setPage(n) {
+  if (state.current.page !== n)
+    edit(x => {
+      x.page = n;
+    });
+}
+
+/* A case with no name is listed by the time it was last changed. */
+export const caseName = c =>
+  c.label.trim() ||
+  'Unnamed, ' +
+    new Date(c.updated || Date.now()).toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+/* Turning to another case never loses the one on screen. A kept one is on the device. Any other one is set aside in this window. */
+function turnTo(next) {
+  const before = state.current,
+    aside = !isKept(before.id) && !isEmpty(before);
+  state.loose = [...(aside ? [before] : []), ...state.loose].filter(x => x.id !== next.id);
+  state.current = keeping.onScreen(next);
+  state.open = null;
+  persist();
+  paint();
+  return aside && before;
+}
+const turn = next => {
+  const before = turnTo(next);
+  if (before)
+    toast(
+      `Set aside ${native ? '' : 'in this window '}as “${caseName(before)}”${native ? ' until the app closes' : ''}`,
+      () => {
+        const c = keeping.find(before.id);
+        if (c) turnTo(c);
+      },
+    );
+};
+export const newCase = () => turn(blank());
+export function openCase(id) {
+  const c = keeping.find(id);
+  if (c && state.current.id !== id) turn(c);
+}
+/* Gives back the way to undo it. The list keeps the row in place, so a second tap cannot delete the next case. */
+export function deleteCase(id) {
+  const kept = isKept(id),
+    where = kept ? 'cases' : 'loose',
+    at = state[where].findIndex(c => c.id === id),
+    gone = keeping.find(id),
+    open = state.current.id === id;
+  if (!gone) return null;
+  keeping.drop(gone);
+  if (open) {
+    state.current = blank();
+    state.open = null;
+  }
+  paint();
+  return () => {
+    if (kept) keeping.restore(gone, Math.max(0, at));
+    if (open && isEmpty(state.current)) state.current = gone;
+    else if (!kept && !state.loose.some(c => c.id === id))
+      state.loose = [...state.loose.slice(0, Math.max(0, at)), gone, ...state.loose.slice(Math.max(0, at))];
+    persist();
+    paint();
+  };
+}
+/* Takes the case off the screen. A kept one leaves the device too, so the screen asks first. */
+export function clearCase() {
+  const kept = isKept(state.current.id),
+    undo = deleteCase(state.current.id);
+  toast(kept ? 'Deleted from this device' : 'Case cleared', undo);
+}
+/* Until then a case is in this window alone. */
+export async function keepCase(id = state.current.id) {
+  const ok = await keeping.keep(id);
+  if (ok) toast('Kept on this device until you erase it');
+  return ok;
+}
+/* Both return what is still there (keeping.js). The second takes out only what the first left behind. */
+export const eraseAll = () => keeping.erase(),
+  eraseRest = () => keeping.erase({ rest: true });
+
+/* ---- what waits for a person ---- */
+/* The sheet for it (screens/Settle.jsx): 'conflict', 'review', or 'earlier' for the results that were looked at before. */
+export const openWaiting = kind => set({ waiting: kind });
+/* Two windows changed one thing in two ways (merge.js). list: [id, the value that stays] for each. */
+export function settleAll(list) {
+  edit(c => {
+    const x = pack(c);
+    list.forEach(([id, was]) => settle(x, id, was, keeping.me));
+    become(c, { ...unpack(x, blank()), checks: c.checks, past: c.past });
+  });
+}
+/* Each version becomes a case of its own. The one that was stored first stays in this case. */
+export function keepBoth() {
+  const c = state.current,
+    [first, ...others] = apart(pack(c)).map(x => unpack(x, blank())),
+    kept = isKept(c.id),
+    more = others.map((x, i) => {
+      const end = ` (${i + 2})`,
+        { rev, seen, by, era, ...own } = x;
+      return {
+        ...own,
+        id: newUid(),
+        label: (x.label.trim() || 'Second version').slice(0, 40 - end.length) + end,
+        updated: Date.now(),
+      };
+    });
+  edit(x => void become(x, first));
+  if (kept) more.forEach(x => keeping.restore(x, state.cases.findIndex(y => y.id === c.id) + 1));
+  else state.loose = [...more, ...state.loose];
+  persist();
+  paint();
+  toast(`Both kept. The other one is in Saved cases as “${more.map(x => x.label).join('”, “')}”`);
+}
+/* The old result of the case on the screen beside the new one (saved.js). */
+export const changesIn = before => differences(before, blank());
+/* A person has looked at what a new version of the rules changes. The old result stays on record. lines: [uid, line or null] for each count that could be one of several lines. */
+export function acceptChanges(lines = []) {
+  edit(c => {
+    lines.forEach(([uid, line]) => answer(c, uid, line));
+    accept(c);
+  });
+}
+export function dropLine(uid) {
+  const was = state.current;
+  edit(c => dropAside(c, uid));
+  toast('Count removed', takeBack(was, state.current));
+}

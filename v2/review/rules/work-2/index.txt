@@ -1,0 +1,381 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Work and public office, part 2 of 4
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/) · Part 2 (this page) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/) · [Part 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/)
+
+## Medicare and Medicaid
+
+### Mandatory exclusion from Medicare and Medicaid for health fraud {#health-fraud-felony}
+
+**Depends.** A felony of fraud, theft, embezzlement, breach of fiduciary duty or other financial misconduct tied to health care brings mandatory exclusion from federal health care programs. So does any offense related to a Medicare or Medicaid item or service. A plea, a finding of guilt or a program that withholds judgment counts as a conviction, and expungement does not undo it.
+
+- **Applies if:** the offense was connected with health care delivery, a health care program or another government program.
+- **What the app already asks:** for a person who works in health or elder care, the app asks about earlier convictions of this kind. The answer sets the least time of the exclusion.
+- **How long:** At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once. For fraud or theft against another government program, exclusion is optional, with 3 years as a baseline.
+- **Relief:** The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute asks whether the offense relates to fraud or theft. It does not mention attempt or conspiracy.
+- **Reach:** 402 of the 2,761 lines in the listing, under 53 sections.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(1), (3)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.101](https://www.ecfr.gov/current/title-42/section-1001.101) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.101)); [42 C.F.R. § 1001.102](https://www.ecfr.gov/current/title-42/section-1001.102) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.102)); [42 C.F.R. § 1001.201](https://www.ecfr.gov/current/title-42/section-1001.201) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.201)); [Morgan v. Sebelius, 694 F.3d 535 (4th Cir. 2012)](https://www.ca4.uscourts.gov/Opinions/Published/102270.P.pdf) (persuasive); [42 U.S.C. § 1320a-7(c)(3), (g), (i)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005](https://www.ecfr.gov/current/title-42/section-1001.3001) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.3001)).
+- **Drafting confidence (not a legal opinion):** high. Burglary and robbery are issue lines: both can relate to a theft, and the statute reaches a felony “relating to” theft. Getting a controlled substance by fraud, forgery or deception, § 780-113(a)(12), is a felony relating to fraud. Morgan upheld mandatory exclusion for a plea to the matching federal crime, 21 U.S.C. § 843(a)(3). It rejected the argument that the fraud must be financial (537–39), but its holding is only that the Secretary’s reading was “at the very least, a permissible one to which we must defer” (539). That is deference under Chevron, which the Supreme Court has since overruled, and the decision does not bind Pennsylvania courts.
+- **Rule id:** `health-fraud-felony`
+
+### Separate exclusion from all federal health care programs {#mcare-federal-exclusion}
+
+**Applies.** This is a federal action apart from the state bar. The government must exclude the person from Medicare, Medicaid and every other federal health care program. For this bar, “convicted” includes a plea, a finding of guilt and a program where judgment was withheld. A diversion may still trigger it. An attorney must check.
+
+- **What the app already asks:** for a person who works in health or elder care, the app asks about earlier convictions of this kind. The answer sets the least time of the exclusion.
+- **How long:** At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once.
+- **Relief:** A waiver is possible in some cases, 42 U.S.C. § 1320a-7(c)(3)(B). The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Whether an attempt, solicitation or conspiracy is itself a listed offense turns on its tie to a health care program.
+- **Reach:** No line of the listing brings it by itself.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(1), (a)(3), (c)(3)(B), (c)(3)(G), (i)](https://uscode.house.gov/us/usc/t42/s1320a-7/).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `mcare-federal-exclusion`
+
+### Five-year bar from Pennsylvania’s Medical Assistance program {#mcare-state-bar}
+
+**Applies.** A convicted provider may not take part in Medical Assistance for five years from the date of conviction, and the provider agreement ends for that time. A guilty verdict and a guilty or no contest plea all count. The provider gets a hearing only on identity. The bar is lifted if the conviction is set aside on appeal. The department may also sue for twice the excess plus interest.
+
+- **How long:** 5 years from the date of conviction.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** No line of the listing brings it by itself.
+- **Authority:** [62 P.S. § 1407(b)(3), (5), (c)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM).
+- **Drafting confidence (not a legal opinion):** high. While terminated, a provider may not own, arrange for, render or order services for Medical Assistance recipients, or be paid by the program, directly or indirectly, § 1407(c)(2). The department also notifies the Medicaid Fraud Control Unit and the licensing board, § 1407(c)(3).
+- **Rule id:** `mcare-state-bar`
+
+### Possible exclusion from Medicare and Medicaid for fraud or theft {#health-fraud-misdemeanor}
+
+**Depends.** A fraud or theft misdemeanor connected with health care, or fraud or theft against any government program, allows exclusion from federal health care programs. If the offense relates to a Medicare or Medicaid item or service, exclusion is mandatory for at least five years even for a misdemeanor.
+
+- **Applies if:** the offense was connected with health care or a government-funded program.
+- **How long:** 3 years as a baseline. If program related, at least 5 years, and longer with an earlier occasion of conviction for a mandatory-exclusion offense.
+- **Relief:** The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 229 of the 2,761 lines in the listing, under 51 sections.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(1), (b)(1)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.201](https://www.ecfr.gov/current/title-42/section-1001.201) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.201)); [42 U.S.C. § 1320a-7(c)(3), (g), (i)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005](https://www.ecfr.gov/current/title-42/section-1001.3001) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.3001)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `health-fraud-misdemeanor`
+
+### Mandatory exclusion from Medicare and Medicaid for patient abuse {#health-patient-abuse}
+
+**Depends.** A conviction related to neglect or abuse of a patient, in connection with delivery of a health care item or service, brings mandatory exclusion from all federal health care programs, whatever the grade. The Inspector General may look at the facts, so a plea to a lesser charge may not avoid it. A plea, a finding of guilt or a program that withholds judgment counts as a conviction, and expungement does not undo it.
+
+- **Applies if:** the offense involved neglect or abuse of a patient in the delivery of health care. Care means any service for physical, mental or emotional needs, whoever pays.
+- **What the app already asks:** for a person who works in health or elder care, the app asks if the offense involved neglect or abuse of a patient in the delivery of health care, and about earlier convictions of this kind. Without that link it leaves the rule out.
+- **How long:** At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once.
+- **Relief:** The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 372 of the 2,761 lines in the listing, under 50 sections.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(2)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.101](https://www.ecfr.gov/current/title-42/section-1001.101) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.101)); [42 C.F.R. § 1001.102](https://www.ecfr.gov/current/title-42/section-1001.102) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.102)); [42 U.S.C. § 1320a-7(c)(3), (g), (i)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005](https://www.ecfr.gov/current/title-42/section-1001.3001) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.3001)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `health-patient-abuse`
+
+### Mandatory exclusion from Medicare and Medicaid for a drug felony {#health-drug-felony}
+
+**Depends.** A felony related to unlawful manufacture, distribution, prescription or dispensing of a controlled substance brings mandatory exclusion from all federal health care programs. By regulation this reaches people who work, or ever worked, in health care in any capacity, along with owners and managers. A plea, a finding of guilt or a program that withholds judgment counts as a conviction, and expungement does not undo it.
+
+- **Applies if:** the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the felony relates to one of those drug acts.
+- **What the app already asks:** for a person who works in health or elder care, the app asks about earlier convictions of this kind. The answer sets the least time of the exclusion.
+- **How long:** At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once.
+- **Relief:** The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 385 of the 2,761 lines in the listing, under 10 sections: 18 Pa.C.S. §§ 911 (4 lines), 2506, 3505, 5123, 6319 (2 lines), 7508.2 (2 lines), 7512; 35 P.S. §§ 780-113 (367 lines), 780-113.1 (3 lines), 780-113.4 (3 lines).
+- **Authority:** [42 U.S.C. § 1320a-7(a)(4)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.101](https://www.ecfr.gov/current/title-42/section-1001.101) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.101)); [42 C.F.R. § 1001.102](https://www.ecfr.gov/current/title-42/section-1001.102) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.102)); [42 U.S.C. § 1320a-7(c)(3), (g), (i)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005](https://www.ecfr.gov/current/title-42/section-1001.3001) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.3001)).
+- **Drafting confidence (not a legal opinion):** high. Acquisition by fraud, (a)(12), is included because it often involves prescriptions. Whether it relates to prescription or dispensing can be contested. §§ 911, 3505 and 7512 count only if the underlying crime was one of those drug acts.
+- **Rule id:** `health-drug-felony`
+
+### Possible exclusion from Medicare and Medicaid for a drug misdemeanor {#health-drug-misdemeanor}
+
+**Depends.** A misdemeanor related to unlawful manufacture, distribution, prescription or dispensing of a controlled substance allows exclusion from federal health care programs. By regulation this reaches people who work, or ever worked, in health care in any capacity. Simple possession is not named.
+
+- **Applies if:** the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the offense relates to one of those drug acts.
+- **How long:** 3 years as a baseline.
+- **Relief:** The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 27 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (27 lines).
+- **Authority:** [42 U.S.C. § 1320a-7(b)(3)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.401](https://www.ecfr.gov/current/title-42/section-1001.401) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.401)); [42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005](https://www.ecfr.gov/current/title-42/section-1001.3001) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.3001)).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `health-drug-misdemeanor`
+
+### Possible Medicare and Medicaid exclusion for obstructing an inquiry {#health-obstruction}
+
+**Depends.** A conviction connected with interference with or obstruction of an investigation or audit into health care fraud, patient abuse, a drug offense or the use of federal health care funds allows exclusion from federal health care programs.
+
+- **Applies if:** the investigation or audit concerned health care fraud, patient abuse, a covered drug offense or federal health care funds.
+- **How long:** 3 years as a baseline.
+- **Relief:** The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 63 of the 2,761 lines in the listing, under 11 sections: 18 Pa.C.S. §§ 4902, 4903 (3 lines), 4904 (4 lines), 4906 (9 lines), 4909, 4910 (2 lines), 4911 (6 lines), 4952 (24 lines), 4953 (2 lines), 5101, 5105 (10 lines).
+- **Authority:** [42 U.S.C. § 1320a-7(b)(2)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.301](https://www.ecfr.gov/current/title-42/section-1001.301) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.301)); [42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005](https://www.ecfr.gov/current/title-42/section-1001.3001) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.3001)).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `health-obstruction`
+
+### Any offense tied to patient neglect or abuse can bring exclusion {#health-any-offense}
+
+**Review.** Exclusion from federal health care programs is mandatory after “any offense” that the Inspector General finds entailed, or resulted in, neglect or abuse of a patient in the delivery of health care. Care means any service for physical, mental or emotional needs, whoever pays. The facts count, so a plea to a lesser charge may not avoid it. A plea or a program that withholds judgment counts as a conviction.
+
+- **What the app already asks:** for a person who works in health or elder care, the app asks if the offense involved neglect or abuse of a patient in the delivery of health care, and about earlier convictions of this kind. Without that link it leaves the rule out.
+- **How long:** At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once.
+- **Relief:** The exclusion does not end by itself, and expungement does not undo it. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,389 of the 2,761 lines in the listing, under 307 sections.
+- **Authority:** [42 U.S.C. § 1320a-7(a)(2)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. § 1001.101](https://www.ecfr.gov/current/title-42/section-1001.101) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.101)); [42 C.F.R. § 1001.102](https://www.ecfr.gov/current/title-42/section-1001.102) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.102)); [42 U.S.C. § 1320a-7(c)(3), (g), (i)](https://www.law.cornell.edu/uscode/text/42/1320a-7); [42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005](https://www.ecfr.gov/current/title-42/section-1001.3001) ([unofficial copy](https://www.law.cornell.edu/cfr/text/42/1001.3001)).
+- **Drafting confidence (not a legal opinion):** medium. The companion of health-patient-abuse for every other charge. In a case where another count brings that rule, the rule speaks for both. The quoted words and the definition of care are in 42 C.F.R. § 1001.101(b). § 1001.2 defines a patient as widely. A summary offense is taken in because the regulation says “any offense.” Whether it is a “criminal offense” under the statute was not checked against a decision.
+- **Rule id:** `health-any-offense`
+
+## Police certification
+
+### Disqualified from municipal police certification {#police-certification}
+
+**Applies.** A person convicted of an offense that can be punished by more than one year in prison cannot be certified as a municipal police officer. For a current officer, the Commission may revoke certification after notice and a hearing. The maximum possible sentence controls, not the sentence imposed. An uncertified officer may not be paid for police duty.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,491 of the 2,761 lines in the listing, under 284 sections.
+- **Authority:** [37 Pa. Code §§ 203.1, 203.11, 203.14](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/037/chapter203/chap203toc.html&d=reduce); [53 Pa.C.S. § 2167](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/53/00.021.067.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. “Conviction” under § 203.1 means an adjudication of guilt including the imposition of a sentence. Municipal and other MPOETC-covered officers only. State troopers, sheriffs’ deputies and constables are not covered here.
+- **Rule id:** `police-certification`
+
+### Police certification bar turns on the maximum sentence {#police-certification-unclear}
+
+**Depends.** A conviction disqualifies a person from municipal police certification if the offense can be punished by more than one year in prison. This line does not state a maximum by itself. The grade or the underlying offense decides it.
+
+- **Applies if:** the offense as graded carries a maximum of more than one year.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [37 Pa. Code §§ 203.1, 203.11, 203.14](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/037/chapter203/chap203toc.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `police-certification-unclear`
+
+## Armed security and detectives
+
+### No Act 235 certificate to carry a weapon in private security {#police-act235-violent}
+
+**Applies.** A privately employed guard, detective or patrol agent needs a Lethal Weapons Training Act certificate to carry a weapon on duty. State Police regulations bar one after conviction of a listed crime of violence. The list includes reckless endangerment and terroristic threats at any grade.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 128 of the 2,761 lines in the listing, under 13 sections: 18 Pa.C.S. §§ 2502 (12 lines), 2503 (3 lines), 2505 (10 lines), 2507 (8 lines), 2702 (16 lines), 2705, 2706 (6 lines), 2901 (12 lines), 3121 (12 lines), 3123 (8 lines), 3301 (23 lines), 3502 (6 lines), 3701 (11 lines).
+- **Authority:** [22 P.S. § 46(f)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1974/0/0235..HTM); [37 Pa. Code § 21.1](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/037/chapter21/chap21toc.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high. 37 Pa. Code § 21.1 names attempt, solicitation and conspiracy. A guilty or no contest plea counts under § 46(f). Causing suicide sentenced as murder or voluntary manslaughter is read as that crime. Robbery of a motor vehicle (§ 3702) is left in the discretionary rule, because the regulation says only “robbery” and gives no section numbers. The regulation says “arson” with no section number. Reckless burning (§ 3301(d)) and incendiary materials (§ 3301(f)) are under the discretionary rule.
+- **Rule id:** `police-act235-violent`
+
+### Act 235 weapons certificate may be denied {#police-act235-other}
+
+**Review.** State Police regulations say a conviction for any crime outside the listed crimes of violence may also be disqualifying for a Lethal Weapons Training Act certificate. The decision is discretionary.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,333 of the 2,761 lines in the listing, under 282 sections.
+- **Authority:** [22 P.S. § 46(f)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1974/0/0235..HTM); [37 Pa. Code § 21.1](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/037/chapter21/chap21toc.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high. The regulation reaches any other crime. This rule shows it for M2 and higher, and for lines with no listed grade.
+- **Rule id:** `police-act235-other`
+
+### Private detective license barred; guard job ban in dispute {#police-private-detective}
+
+**Applies.** A person convicted of any felony, or of a listed misdemeanor, cannot hold a private detective license. The Private Detective Act also covers investigators and watch, guard and patrol agencies. It also bars any job with a license holder. In 2026 a Philadelphia court held that job ban unconstitutional on its face and barred the District Attorney there from enforcing it. No appellate ruling was found.
+
+- **How long:** No time limit in the statute.
+- **Relief:** Only an executive pardon removes the bar under the Act.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. An attempt, solicitation or conspiracy graded a felony is a felony and is covered. The misdemeanor list mentions attempt only for picking pockets.
+- **Reach:** 1,802 of the 2,761 lines in the listing, under 193 sections.
+- **Authority:** [22 P.S. §§ 16(b), 23(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1953/0/0361..HTM); [Patterson v. Commonwealth, No. 250102726 (Phila. C.P. Feb. 24, 2026) (order)](https://pubintlaw.org/wp-content/uploads/2026/03/Private-Detective-Act-Order.pdf) (persuasive); [Patterson v. Commonwealth, No. 284 M.D. 2023 (Pa. Cmwlth. Nov. 15, 2024)](https://wwwsecure.pacourts.us/assets/opinions/Commonwealth/out/284MD23_11-15-24.pdf?cb=1) (persuasive).
+- **Drafting confidence (not a legal opinion):** high. Act sections 6(b) and 13(a). The 18 Pa.C.S. § 913 and § 912 lines are read as illegally possessing a dangerous weapon. The misdemeanor list includes simple assault (and so § 2712, assault on a sports official, which is committed by violating § 2701), reckless endangerment, terroristic threats, receiving stolen property and weapon offenses. Patterson struck 22 P.S. § 23(a), the job ban. It did not address the license bar in § 16(b). The order prints the year 2025, but it rules on a motion filed Nov. 3, 2025.
+- **Rule id:** `police-private-detective`
+
+### Private detective bar if this offense was graded a felony {#police-private-detective-unclear}
+
+**Depends.** The Private Detective Act bars a license, and any job with a license holder, after conviction of any felony. This offense takes its grade from another offense, so it can be a felony or a misdemeanor. In 2026 a Philadelphia court held the job ban unconstitutional. No appellate ruling was found.
+
+- **Applies if:** the offense as sentenced was graded a felony.
+- **How long:** No time limit in the statute.
+- **Relief:** Only an executive pardon removes the bar under the Act.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [22 P.S. §§ 16(b), 23(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1953/0/0361..HTM); [Patterson v. Commonwealth, No. 250102726 (Phila. C.P. Feb. 24, 2026) (order)](https://pubintlaw.org/wp-content/uploads/2026/03/Private-Detective-Act-Order.pdf) (persuasive); [Patterson v. Commonwealth, No. 284 M.D. 2023 (Pa. Cmwlth. Nov. 15, 2024)](https://wwwsecure.pacourts.us/assets/opinions/Commonwealth/out/284MD23_11-15-24.pdf?cb=1) (persuasive).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `police-private-detective-unclear`
+
+### Private detective bar may apply to this misdemeanor {#police-private-detective-depends}
+
+**Depends.** The Private Detective Act bars a license after conviction for making or possessing burglar’s instruments, unlawful entry of a building, aiding escape from prison, unlawful possession or distribution of habit-forming narcotic drugs, picking pockets, soliciting lewdness, terroristic threats or illegal weapon possession. This misdemeanor may fit one. In 2026 a Philadelphia court held the Act’s job ban unconstitutional.
+
+- **Applies if:** the offense as charged is one listed in 22 P.S. § 16(b), such as unlawful entry, burglar’s instruments, terroristic threats or illegal weapon possession.
+- **Relief:** Only an executive pardon removes the bar under the Act.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 78 of the 2,761 lines in the listing, under 17 sections: 18 Pa.C.S. §§ 907, 909, 2715 (2 lines), 3027 (10 lines), 3028 (4 lines), 3503 (10 lines), 3921 (8 lines), 5121 (2 lines), 5122 (2 lines), 5901, 5902 (17 lines), 6105 (5 lines), 6105.2, 6107, 6161, 7306; 35 P.S. § 780-113 (11 lines).
+- **Authority:** [22 P.S. §§ 16(b), 23(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1953/0/0361..HTM); [Patterson v. Commonwealth, No. 250102726 (Phila. C.P. Feb. 24, 2026) (order)](https://pubintlaw.org/wp-content/uploads/2026/03/Private-Detective-Act-Order.pdf) (persuasive).
+- **Drafting confidence (not a legal opinion):** medium. The 1953 drug phrase is “habit forming narcotic drugs.” Whether it reaches marijuana or non-narcotic drugs is unsettled.
+- **Rule id:** `police-private-detective-depends`
+
+## Law license
+
+### A Pennsylvania lawyer must report this conviction in 20 days {#attorney-report}
+
+**Applies.** An attorney convicted of a crime must report it to the Office of Disciplinary Counsel within 20 days, even if an appeal is pending. A crime is any offense punishable by imprisonment, whether or not jail is imposed. A verdict or an accepted guilty or no contest plea counts before sentencing. The Supreme Court may suspend the attorney while discipline is pending.
+
+- **How long:** Report within 20 days.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 2,760 of the 2,761 lines in the listing, under 356 sections.
+- **Authority:** [Pa.R.D.E. 214(a), (d), (h), (i)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter83/subchapBtoc.html&d=reduce).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `attorney-report`
+
+### A lawyer must report this summary offense if jailed {#attorney-report-summary}
+
+**Depends.** Rule 214 does not treat a summary offense as a crime unless a term of imprisonment is actually imposed. If one is, the attorney must report the conviction to the Office of Disciplinary Counsel within 20 days.
+
+- **Applies if:** a term of imprisonment is actually imposed.
+- **How long:** Report within 20 days.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 5 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. § 5503 (4 lines); 75 Pa.C.S. § 3367.
+- **Authority:** [Pa.R.D.E. 214(a), (d), (h), (i)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter83/subchapBtoc.html&d=reduce); [75 Pa.C.S. § 3367(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.067.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The offense list shows a repeat racing offense, 75 Pa.C.S. § 3367, as an ungraded misdemeanor. The current text of the statute grades it as a summary offense, with up to six months in jail.
+- **Rule id:** `attorney-report-summary`
+
+### The prosecutor must report this conviction to the Disciplinary Board {#attorney-insurance-referral}
+
+**Applies.** On conviction the prosecutor must certify it to the Disciplinary Board of the Supreme Court for appropriate action, which may include suspension or disbarment.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a conviction of an offense under the paragraph. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4117.
+- **Authority:** [18 Pa.C.S. § 4117(b)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.017.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `attorney-insurance-referral`
+
+## Public office
+
+### Barred from public office in Pennsylvania {#office-infamous-felony}
+
+**Applies.** The Pennsylvania Constitution bars a person convicted of embezzlement of public money, bribery, perjury or another infamous crime from the General Assembly and from any office of trust or profit. A felony is an infamous crime. A sitting officer can be removed by a quo warranto action.
+
+- **How long:** No time limit in the text.
+- **Relief:** A plea agreement cannot waive the bar (Richard).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,750 of the 2,761 lines in the listing, under 186 sections.
+- **Authority:** [Pa. Const. art. II, § 7](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/00/00.002..HTM); [Commonwealth ex rel. Baldwin v. Richard, 751 A.2d 647 (Pa. 2000)](https://cases.justia.com/pennsylvania/supreme-court/J039-98mo.pdf).
+- **Drafting confidence (not a legal opinion):** high. § 9122.5(c.1) of Title 18 requires disclosure of a limited-access record for this purpose. The effect of a pardon was not researched. Rambler (Pa. 2011) and Griffin (Pa. 2008) not read.
+- **Rule id:** `office-infamous-felony`
+
+### Public office bar if this offense was graded a felony {#office-infamous-unclear}
+
+**Depends.** The Pennsylvania Constitution bars a person convicted of an infamous crime from the General Assembly and from any office of trust or profit. A felony is an infamous crime. This offense takes its grade from another offense, so it can be a felony or a misdemeanor.
+
+- **Applies if:** the offense as sentenced was graded a felony.
+- **How long:** No time limit in the text.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [Pa. Const. art. II, § 7](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/00/00.002..HTM); [Commonwealth ex rel. Baldwin v. Richard, 751 A.2d 647 (Pa. 2000)](https://cases.justia.com/pennsylvania/supreme-court/J039-98mo.pdf).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `office-infamous-unclear`
+
+### Public office bar if this is an infamous crime {#office-infamous-falsehood}
+
+**Depends.** A misdemeanor bars public office if it is embezzlement of public money, a crimen falsi offense, or a like offense involving a charge of falsehood that affects the public administration of justice. Richard held that the misdemeanors before it did not qualify.
+
+- **Applies if:** the offense is crimen falsi, embezzlement of public money, or a falsehood affecting the administration of justice.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 299 of the 2,761 lines in the listing, under 78 sections.
+- **Authority:** [Pa. Const. art. II, § 7](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/00/00.002..HTM); [Commonwealth ex rel. Baldwin v. Richard, 751 A.2d 647 (Pa. 2000)](https://cases.justia.com/pennsylvania/supreme-court/J039-98mo.pdf).
+- **Drafting confidence (not a legal opinion):** medium.
+- **Rule id:** `office-infamous-falsehood`
+
+### Forfeits the office held {#office-public-works}
+
+**Applies.** A person who commits this offense forfeits the office, in addition to the criminal penalty. The section reaches architects and engineers who work for the state or a political subdivision, and officers in charge of awarding public work.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The statute speaks of a person who commits an offense under the section. It does not mention an attempt, solicitation or conspiracy.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 7503.
+- **Authority:** [18 Pa.C.S. § 7503(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.075.003.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `office-public-works`
+
+## Public pension
+
+### Public pension forfeited if the crime was tied to the job {#pension-forfeiture}
+
+**Depends.** A public official or employee forfeits retirement benefits on conviction of, or a plea to, a listed crime tied to the position. The list includes any Pennsylvania felony and any offense punishable by more than five years. Only the person’s own contributions come back, without interest, and they can be held to pay a court fine or repay public money. The forfeiture also reaches beneficiaries.
+
+- **Applies if:** a public official or employee committed the crime through the position, or the job put the person in a position to commit it.
+- **How long:** Forfeited at plea or verdict. An appeal does not stay it.
+- **Relief:** Benefits are restored if the conviction is vacated and the person is acquitted or the charge is dismissed.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The act does not mention attempt, solicitation or conspiracy. One graded a felony is covered as a felony.
+- **Reach:** 1,826 of the 2,761 lines in the listing, under 202 sections.
+- **Authority:** [43 P.S. §§ 1312, 1313](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1978/0/0140..HTM).
+- **Drafting confidence (not a legal opinion):** high. As amended by Act 1 of 2019. Judges are also subject to 42 Pa.C.S. § 3352, not covered here. Holding back contributions: § 1313(d), (e).
+- **Rule id:** `pension-forfeiture`
+
+### School pension forfeited for a sexual offense against a student {#pension-school-sexual-offense}
+
+**Depends.** A school employee forfeits retirement benefits for any offense in Title 18, Chapter 31, Subchapter B, committed against a student, when it was committed through the position. A misdemeanor is enough. Only the person’s own contributions come back, without interest, and they can be held to pay a court fine or repay public money.
+
+- **Applies if:** the person was a school employee, the victim was a student, and the job was the means of or opportunity for the offense.
+- **How long:** Forfeited at plea or verdict. An appeal does not stay it.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 21 of the 2,761 lines in the listing, under 5 sections: 18 Pa.C.S. §§ 3126 (8 lines), 3127 (2 lines), 3129, 3131 (6 lines), 3133 (4 lines).
+- **Authority:** [43 P.S. §§ 1312, 1313](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1978/0/0140..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Felonies in Chapter 31 are covered by pension-forfeiture. Subchapter B is §§ 3121 to 3133.
+- **Rule id:** `pension-school-sexual-offense`
+
+## Banking
+
+### Barred from work at an FDIC-insured bank without written consent {#banking-dishonesty-felony}
+
+**Applies.** A person convicted of an offense involving dishonesty, breach of trust or money laundering may not work for, own, control or take part in the affairs of an FDIC-insured bank without the FDIC’s prior written consent. A similar rule covers insured credit unions. The test is the elements of the offense. A covered diversion program has the same effect.
+
+- **What the app already asks:** for a person who works at a bank, the app asks about written consent from the FDIC, the day of release and the age at the offense. It prints the day the bar ends from the days entered. With consent it leaves the rule out.
+- **How long:** Ends seven years after the offense or, if the person was incarcerated for it, five years after release, whichever comes first.
+- **Relief:** The FDIC may consent, but it takes an application only after the sentence is complete. If the person was 21 or younger at the offense, the bar ends when more than 30 months have passed since sentencing. An expunged, sealed or dismissed conviction is excluded only if the order, or the law behind it, is meant to destroy or seal the record. Whether Pennsylvania limited access is enough is unsettled. A pardon alone is not enough. A conviction for an offense that is not covered is outside the rule even if the charge was covered, unless a program reduced it. With several covered offenses, the seven years run from the last one. None of these time limits applies to the federal offenses in § 1829(a)(2).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 132 of the 2,761 lines in the listing, under 23 sections: 18 Pa.C.S. §§ 3921 (8 lines), 3922 (21 lines), 3922.1 (3 lines), 3923 (28 lines), 3924 (4 lines), 3925 (4 lines), 3926 (12 lines), 3927 (4 lines), 3929.3 (5 lines), 3930 (3 lines), 3932 (4 lines), 3936 (2 lines), 4101 (6 lines), 4101.1, 4105 (2 lines), 4106 (5 lines), 4106.1, 4107.2 (3 lines), 4117 (7 lines), 4118, 4121 (4 lines), 4902, 5111 (3 lines).
+- **Authority:** [12 U.S.C. § 1829](https://www.law.cornell.edu/uscode/text/12/1829); [12 C.F.R. § 303.222](https://www.ecfr.gov/current/title-12/section-303.222) ([unofficial copy](https://www.law.cornell.edu/cfr/text/12/303.222)); [12 C.F.R. § 303.223](https://www.ecfr.gov/current/title-12/section-303.223) ([unofficial copy](https://www.law.cornell.edu/cfr/text/12/303.223)); [12 C.F.R. § 303.226](https://www.ecfr.gov/current/title-12/section-303.226) ([unofficial copy](https://www.law.cornell.edu/cfr/text/12/303.226)); [12 U.S.C. § 1785(d)](https://www.law.cornell.edu/uscode/text/12/1785).
+- **Drafting confidence (not a legal opinion):** medium. Written consent must come before the work starts: § 1829(a)(1). The seventh and the fifth anniversary each satisfy the time test. Exactly 30 months after sentencing does not: § 1829(c)(1). With several covered offenses, the seven years run from the last misconduct in any of them: 12 C.F.R. § 303.222(c)(1)(iii). Arrests, open charges, acquittals, juvenile adjudications and convictions reversed for more than a new sentence are outside the rule: § 303.223. A foreign conviction counts: § 303.222(d). Time limits do not apply to the Title 18 federal offenses in § 1829(a)(2). Statute names no attempt or conspiracy, but the elements test reaches an offense “involving” dishonesty. Felony thefts graded without regard to an amount over $1,225 are in the depends rule because the small-theft exception may fit. § 4107 is in the review rule: most of its paragraphs state no mental state, and lack of knowing or reckless deception is only a defense.
+- **Rule id:** `banking-dishonesty-felony`
+
+### Bank employment bar applies unless an exception fits {#banking-dishonesty-misdemeanor}
+
+**Depends.** An offense involving dishonesty bars work at an FDIC-insured bank without the FDIC’s prior written consent. The test is the elements of the offense. A covered diversion program has the same effect. The law leaves out some old and small offenses.
+
+- **Applies if:** dishonesty or breach of trust is an element and none of these exceptions fits.
+- **What the app already asks:** for a person who works at a bank, the app asks about written consent from the FDIC, the day of release and the age at the offense. It prints the day the bar ends from the days entered. With consent it leaves the rule out.
+- **Older misdemeanor:** committed more than one year before a consent application, not counting time in jail, unless the offense is a breach of trust or money laundering.
+- **Low-level offense:** a third degree misdemeanor, not against an insured bank or credit union, with three days or less served in jail and the sentence complete. A second degree misdemeanor is an open point, because its maximum fine is over $3,500.
+- **Small theft:** a simple theft of $1,225 or less that was not from an insured bank or credit union.
+- **Bad checks:** $2,000 or less in total, and none written to an insured bank or credit union.
+- **Minor offenses:** shoplifting, using a fake ID, trespass, fare evasion or driving with an expired license or tag, once one year has passed since the conviction or the program entry.
+- **Other limits:** each exception has limits of its own in 12 C.F.R. § 303.227, such as the number of offenses. The dollar limits can change on October 1, 2027.
+- **How long:** Ends seven years after the offense or, if the person was incarcerated for it, five years after release, whichever comes first.
+- **Relief:** The FDIC may consent, but it takes an application only after the sentence is complete. If the person was 21 or younger at the offense, the bar ends when more than 30 months have passed since sentencing. An expunged, sealed or dismissed conviction is excluded only if the order, or the law behind it, is meant to destroy or seal the record. Whether Pennsylvania limited access is enough is unsettled. A pardon alone is not enough. A conviction for an offense that is not covered is outside the rule even if the charge was covered, unless a program reduced it. With several covered offenses, the seven years run from the last one. None of these time limits applies to the federal offenses in § 1829(a)(2).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 328 of the 2,761 lines in the listing, under 65 sections.
+- **Authority:** [12 U.S.C. § 1829](https://www.law.cornell.edu/uscode/text/12/1829); [12 C.F.R. § 303.227](https://www.ecfr.gov/current/title-12/section-303.227) ([unofficial copy](https://www.law.cornell.edu/cfr/text/12/303.227)); [12 C.F.R. § 303.222](https://www.ecfr.gov/current/title-12/section-303.222) ([unofficial copy](https://www.law.cornell.edu/cfr/text/12/303.222)).
+- **Drafting confidence (not a legal opinion):** medium. De minimis limits as amended Dec. 4, 2025 (90 FR 55809). The $3,500 and $1,225 figures first adjust on October 1, 2027, 12 C.F.R. § 314.1(b)(2). § 303.227(a)(2) asks for a maximum term of three years or less “and/or” a fine of $3,500 or less. A third degree misdemeanor (one year, $2,500) meets both limits. A second degree misdemeanor (two years, $5,000) meets only the first. The small-theft exception in (b)(3) does not say whether the sentence must be complete. Includes felony thefts graded by the kind of property or a prior record, where the amount can be $1,225 or less.
+- **Rule id:** `banking-dishonesty-misdemeanor`
+
+### Bank employment bar needs an elements review {#banking-elements-unclear}
+
+**Review.** The FDIC bar reaches offenses whose elements involve dishonesty, breach of trust, wrongful taking or money laundering. This offense may qualify depending on the element proved. Possession of drugs and possession with intent to distribute are excluded by rule. Drug crimes built on fraud are not expressly excluded.
+
+- **What the app already asks:** for a person who works at a bank, the app asks about written consent from the FDIC, the day of release and the age at the offense. It prints the day the bar ends from the days entered. With consent it leaves the rule out.
+- **How long:** If it applies: ends seven years after the offense or, if the person was incarcerated for it, five years after release, whichever comes first.
+- **Relief:** The FDIC may consent, but it takes an application only after the sentence is complete. If the person was 21 or younger at the offense, the bar ends when more than 30 months have passed since sentencing. An expunged, sealed or dismissed conviction is excluded only if the order, or the law behind it, is meant to destroy or seal the record. Whether Pennsylvania limited access is enough is unsettled. A pardon alone is not enough. A conviction for an offense that is not covered is outside the rule even if the charge was covered, unless a program reduced it. With several covered offenses, the seven years run from the last one. None of these time limits applies to the federal offenses in § 1829(a)(2).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 357 of the 2,761 lines in the listing, under 50 sections.
+- **Authority:** [12 U.S.C. § 1829](https://www.law.cornell.edu/uscode/text/12/1829); [12 C.F.R. § 303.222](https://www.ecfr.gov/current/title-12/section-303.222) ([unofficial copy](https://www.law.cornell.edu/cfr/text/12/303.222)).
+- **Drafting confidence (not a legal opinion):** medium. § 7512 and § 5107 turn on the underlying crime. Washing vehicle titles (§ 4118) is in the felony rule because a deception and a materially false application are elements. Identity theft (§ 4120) needs only an unlawful purpose, not fraud. 12 C.F.R. § 303.227(b)(3)(v) keeps identity theft out of the small-theft exemption, which suggests the FDIC treats it as covered.
+- **Rule id:** `banking-elements-unclear`
+
+### A diversion program can bring the same bank bar {#banking-diversion}
+
+**Depends.** A pretrial diversion or similar program counts like a conviction if it suspends or ends the prosecution in exchange for restitution, drug or alcohol rehabilitation, anger management or community service. Finishing the program does not by itself end the bar. An expungement order may. Pennsylvania ARD with one of these conditions fits those words. No decision on ARD was found.
+
+- **Applies if:** the person agrees to enter such a program for an offense involving dishonesty, breach of trust or money laundering. A program that asks for none of the four needs a separate review.
+- **What the app already asks:** for a person who works at a bank, the app asks about written consent from the FDIC. With consent it leaves the rule out.
+- **How long:** Ends seven years after the offense. Whether the 30-month rule for a person aged 21 or younger runs without a sentence is not settled.
+- **Relief:** The FDIC may give prior written consent, but it takes an application only after the program is complete. A judge who dismisses the charges after ARD also orders expungement unless the Commonwealth objects within 30 days, Pa.R.Crim.P. 320. Ask if that order was entered. It ends the bar only if it is meant to destroy or seal the record, 12 C.F.R. § 303.224(c), and 18 Pa.C.S. § 9122(c) lets a list of ARD cases be kept. The attorney should confirm the point with the FDIC.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 817 of the 2,761 lines in the listing, under 105 sections.
+- **Authority:** [12 U.S.C. § 1829(a)(1)(A), (g)(3)](https://www.law.cornell.edu/uscode/text/12/1829); [12 C.F.R. § 303.224](https://www.ecfr.gov/current/title-12/section-303.224) ([unofficial copy](https://www.law.cornell.edu/cfr/text/12/303.224)); [12 C.F.R. § 303.223(c)](https://www.ecfr.gov/current/title-12/section-303.223) ([unofficial copy](https://www.law.cornell.edu/cfr/text/12/303.223)); [Pa.R.Crim.P. 320](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter3/s320.html&d=reduce); [18 Pa.C.S. § 9122(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. The four conditions are in § 1829(g)(3) and § 303.224(a). Where a program has none of them, the FDIC looks to local law and decides case by case. A program entered before November 29, 1990 is outside the rule. § 303.222(c)(2) counts the 30 months from the day “a court imposed the sentence.”
+- **Rule id:** `banking-diversion`
+

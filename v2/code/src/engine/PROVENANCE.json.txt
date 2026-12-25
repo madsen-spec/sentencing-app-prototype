@@ -1,0 +1,39 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+{
+ "note": "The SHA-256 fingerprint of each module of the calculator. A test stops if one changes.",
+ "modules": {
+  "logic": {
+   "sha256": "0556624cac74c8df7ab84f32d805fb009e8653a7ce228218fc23064aa6edc397"
+  },
+  "enhancements": {
+   "sha256": "f7e05e0e7cbea9800bcfe7de6324a2253071360f76ad4444ecc166f17f92cac2"
+  },
+  "drug": {
+   "sha256": "9e28957cbe1bd0c97a514bcc9b35e8b6c6347662753a7dc57cfdf364a367ba9f"
+  },
+  "dui": {
+   "sha256": "52c5ce7d2da6c1ecc32f2a92ae08ae92f8fc831d86bb6d032e4d345e0e504131"
+  },
+  "specific": {
+   "sha256": "a5af6706625fa9c65dbeffa6d6f35f4eb0d25f2b9974d9373ae16a8da8c5d429"
+  },
+  "penalties": {
+   "sha256": "a9b50a88594f463cb53f113c64b0848a93a7ca2db8298c6bc228f68b4163baed"
+  },
+  "copy": {
+   "sha256": "73f6decd269a941e35c0d968e1a3d58c9a11ef5778cbdefc6dc0180defc60d44"
+  },
+  "short": {
+   "sha256": "77fb8e4c250bd72dc2906a52f6996a137769be48c42370d0d55041fd17977580"
+  },
+  "limits": {
+   "sha256": "1a3d0bafcb3d81073cf9363fe000e231abcd610bfd36c887a972f967301085d4"
+  },
+  "corrections": {
+   "sha256": "b1aefd1cb6e65f199c991933d293d3e1ea2c5bb67526d50dd413cb3f8ddde814"
+  },
+  "totals": {
+   "sha256": "9a3bb39b0a1774ec0e3078bcd1953cf612a1613c1d1f149b8e756dd80ade58e0"
+  }
+ }
+}

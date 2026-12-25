@@ -1,0 +1,171 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# First DUI, general impairment
+
+A worked example with made-up facts. Everything after the first list is the app’s own answer, printed as the app gives it. Check it; do not take it as right.
+
+- **Facts:** A driver with no record. No crash, no child in the car, no refusal of a test.
+- **Prior record score:** 0
+- **About the defendant:** nothing entered
+- **To see it in the app:** on Charges, type “dui 1st offense general impairment” and choose the first result; add it to the case; in Case, set the prior record score to 0.
+- **What to check, and where:** 75 Pa.C.S. §§ 3803 and 3804(a)(1) for the grade, the six months of probation and the fine. 204 Pa. Code § 303a.14 for the range. 75 Pa.C.S. § 3804(e)(2) for the license.
+- **Law that changes in 2027:** use 75 Pa.C.S. §§ 1556 and 3805 as they stand until November 20, 2027. The General Assembly’s pages may already show the later law: § 1556 repealed, and an interlock term of one year or 18 months in § 3805(e.1). The text in force is printed in [Act 36 of 2026](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM), in § 5 for § 1556 and in § 8 for § 3805, with the old words in brackets. § 12 sets the dates.
+
+## DUI: General impairment/incapable of safe driving (1st offense)
+
+| Figure | What the app says |
+| --- | --- |
+| Statute | 75 Pa.C.S. § 3802(a)(1) |
+| Grade | M |
+| Offense gravity score | 4 |
+| Prior offense group | 1 |
+| Prior record score used | 0 |
+| Standard range | 6 months of probation (sentence level B) |
+| Mitigated | None. The mandatory minimum is the lowest sentence allowed. |
+| Aggravated | None. Probation is already at this charge’s 6-month maximum. |
+| Statutory maximum | 6 months |
+| Mandatory minimum | 6 months of probation |
+| Fine | $300 |
+
+Notes under the figures:
+
+- 6 months of probation; no jail required. [75 Pa.C.S. § 3804(a)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM)
+- This subsection also has lines of other grades (M-1, F-3, M-2, F-2). Use the line whose facts match.
+- All offenses contained within this section (related to driving under influence of alcohol or controlled substance) are subject to a mandatory penalty under 75 Pa.C.S. § 3804 (relating to penalties). Note printed in 204 Pa. Code § 303a.10
+- Whether this is a first, second or later offense is decided under 75 Pa.C.S. § 3806, amended effective December 22, 2025. A past ARD cannot simply be counted as a prior offense to raise a DUI sentence. Prior DUI convictions are left out of the prior record score for a DUI sentence. Commonwealth v. Shifflett, 335 A.3d 1158 (Pa. 2025); 204 Pa. Code § 303a.4(b)(4)(ii)
+- Community service guideline: 100 to 125 hours, or a comparable fine. 204 Pa. Code §§ 303a.14, 303a.5(c)(3)(i)(B)(II)
+- Nobody has answered yet: deadly weapon. The figures here leave that out. A yes would raise the gravity score: a deadly weapon by 2 points if it was possessed or 3 if it was used. The court decides at sentencing, by a preponderance of the evidence. [204 Pa. Code § 303a.3(b)(1), (5)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s303a.3.html)
+
+Other facts that bear on the score, not entered here:
+
+- **Deadly weapon:** the score would be 6 if possessed or 7 if used. Possessed adds 2 points. Used adds 3. Not when a weapon is an element of the offense. (204 Pa. Code § 303a.3(b)(5)(i))
+
+The [listing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/offenses-draft.csv) has 69 other lines for 75 Pa.C.S. § 3802(a)(1).
+
+Statutes behind the figures: [75 Pa.C.S. §§ 3803–3804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038..HTM); [75 Pa.C.S. § 3806](https://www.palegis.us/WU01/LI/LI/CT/HTM/75/00.038.006.000..HTM); [18 Pa.C.S. § 1104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011..HTM); [75 Pa.C.S. § 3803](https://www.palegis.us/statutes/consolidated/view-statute?91=&chpt=038.&div=00.&iFrame=true&sctn=003.&subsctn=000.&ttl=75&txtType=HTM); [42 Pa.C.S. § 9756(a)–(c.2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM); [42 Pa.C.S. § 9726(b)–(d); 18 Pa.C.S. § 1101(8)–(9)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.026.000..HTM).
+
+Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([the app’s copy as text](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#matrix)), adjusted to the legal limits for this charge: 0: 6 P; 1: 6 P; 2: 6 P / 1–2 RC; 3: 6 P / 1–3 RC; 4: 1–3 (RC). Figures are months. P is probation. (RC) after a range means that many months in confinement, or an equal time on probation with restrictive conditions if the person is eligible. RC after a slash means months of restrictive conditions during probation.
+
+## If convicted
+
+### Firearms
+
+**Review.** License to carry may be denied on character and reputation.
+
+- **Review:** [License to carry may be denied on character and reputation](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-ltcf-character). A sheriff may not issue a license to a person whose character and reputation make the person likely to act in a manner dangerous to public safety. The conviction does not decide that question, but the sheriff may consider it. A license may also be revoked for good cause.
+
+### Driving
+
+**Applies.** CRN alcohol and drug evaluation before sentencing. No conviction suspension for a true first general-impairment DUI.
+
+- **Applies:** [CRN alcohol and drug evaluation before sentencing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-3/#dui-crn-evaluation). Every person convicted of DUI must be evaluated with the Court Reporting Network instrument before sentencing. The same evaluation is required before ARD.
+  - How long: Before sentencing.
+- **Applies:** [Alcohol highway safety school](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-3/#dui-safety-school). The sentence for a first or second DUI must include an alcohol highway safety school approved by PennDOT. The statute does not list the school for third and later offenses.
+- **Depends:** [No conviction suspension for a true first general-impairment DUI](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving/#lic-dui-first-general). There is no suspension for an ungraded misdemeanor under § 3802(a) when the § 3804(a) penalties apply and the driver has no prior offense. If any part of that test fails, the suspension is 12 months. For a DUI before Dec. 22, 2025, an earlier ARD may still count as a prior offense here, even if it did not at sentencing. A test refusal carries its own suspension under § 1547(b), whatever happens with this conviction.
+  - Applies if: the driver has no prior offense under § 3806 and the case is not one penalized under § 3804(b) or (c), such as an accident with injury or damage or a covered test refusal.
+  - How long: None, if the exemption applies.
+  - Relief: If a 12-month suspension is imposed, an ignition interlock limited license may be available. § 1556(f)(2). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.
+- **Depends:** [ARD instead of a conviction: 0, 30, 60 or 90-day suspension](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving/#lic-dui-ard). ARD replaces the conviction suspension with a court-ordered one. None if the BAC was under 0.10%. 30 days from 0.10% to under 0.16%. 60 days if the BAC was 0.16% or higher or is not known, if an accident caused injury or damage, or on a § 3802(d) charge. 90 days if the driver was under 21. More than one line can fit, and the statute does not rank them. A test refusal adds its own suspension.
+  - Applies if: the case ends in ARD, not a conviction. ARD is barred by a death or serious injury to another, a passenger under 14, or most DUI convictions or ARD acceptances in the prior 10 years.
+  - How long: 0 to 90 days.
+  - Relief: The driver may apply for an ignition interlock limited license for the length of the suspension. § 1556(f)(3). From November 20, 2027, an ignition interlock driver’s license takes its place. § 3805.1.
+- **Depends:** [5-year license revocation as a habitual offender](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-2/#habitual-offender). This offense counts toward habitual offender status. Three convictions from separate acts committed within five years bring a five-year revocation. Several convictions from one act count once. Accepting ARD for a listed offense counts as an offense. Each additional offense within five years of a previous one adds two years.
+  - Applies if: the PennDOT record shows three listed offenses from separate acts committed within a five-year period.
+  - How long: 5 years, plus 2 for each additional offense.
+  - Relief: No occupational license during revocation. § 1553(a)(2). A probationary license needs at least three years served. It is barred for seven years after a DUI, a DUI ARD, a test refusal, or a § 1543(b), § 3735.1 or § 3742.1 conviction, and permanently after a § 3732 or § 3735 conviction. § 1554(b)(2), (f).
+- **Depends:** [No interlock for most first general-impairment DUIs](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-2/#interlock-first-general). Interlock is not required if the § 3804(a)(1) penalties apply, the driver has no prior offense, and the driver has not completed ARD for DUI in the prior 10 years. All three are required through November 19, 2027. If one fails, the requirement is one year. From November 20, 2027 any one condition on a changed list is enough. § 3805(a.1).
+  - Applies if: no earlier conviction counts as a prior offense and no DUI ARD was completed in the prior 10 years, or the text in force from November 20, 2027 governs this case. There no prior offense is enough. Act 36 of 2026 does not say whether that text reaches an offense from before that day.
+  - How long: 1 year, if required.
+  - Relief: Entering ARD does not count against the driver. Completing it does. It is not settled whether the exception also lifts the interlock that follows a § 1547 refusal suspension, or which event chooses between the two texts: the offense, the conviction or the license step. An answer is given here only where both texts lead to it or one of them clearly governs. Act 36 counts 16 months from July 20, 2026, so confirm the day with PennDOT.
+- **Depends:** [1-year loss of commercial driving privileges, life on a second](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-3/#cdl-dui). A commercial driver is disqualified from commercial and school vehicles for one year, even if the DUI was in a personal vehicle. Three years applies if the vehicle carried placarded hazardous materials or was designed for 16 or more passengers. A second listed violation or refusal in a separate incident means life, if the person was a commercial driver each time. ARD counts as a conviction, with no 10-year limit.
+  - Applies if: the person held a commercial license or learner’s permit, or was driving a commercial motor vehicle, at the time.
+  - How long: 1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident.
+  - Relief: The three-year term names commercial vehicles only. § 1611(b). Terms run one after another. § 1611(n). An ignition interlock or a limited license does not restore commercial driving. § 1556(d)(5). Federal rules let a state reinstate after 10 years, but no Pennsylvania program was found. PennDOT had adopted none as of October 2024, and a court cannot shorten a life term. § 1611(d); Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024). Chappell also rejected an Eighth Amendment challenge to the life term for two DUIs.
+- **Depends:** [Full drug and alcohol assessment before sentencing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-3/#dui-full-assessment). A full assessment is mandatory if the driver was sentenced for DUI in the 10 years before this offense, the BAC at the time of the offense was at least 0.16%, or the evaluation shows a need for counseling or treatment. The judge, not the evaluator, decides whether more treatment is needed. If so, the maximum term must be the longest the law allows. That is the maximum term, not the time to be served. § 3804(d).
+  - Applies if: the driver was sentenced for DUI within 10 years before this offense, the BAC at the time of the offense was at least 0.16%, or the evaluation shows a need for counseling or treatment.
+  - Relief: A person who needs treatment is eligible for parole after the mandatory minimum. § 3815(b)(1). One who fails or leaves ordered treatment has no parole until the maximum ends, unless readmitted to a program. § 3815(d)(2). ARD has an assessment rule of its own. § 3807(b)(1)(ii), (b)(2). The license stays suspended until the court reports that ordered treatment is completed. § 3816(b).
+
+### Sex-offense registration
+
+**None found.** No rule found.
+
+### Immigration
+
+**Review.** DUI alone is not a named deportation ground, but risks remain.
+
+- **Review:** [DUI alone is not a named deportation ground, but risks remain](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-3/#imm-dui). Leocal held that a DUI offense requiring no more than negligence is not a crime of violence. A single DUI is not named as a ground of deportation. But the Board treats driving under the influence while knowingly barred from driving as a crime of moral turpitude. DUI convictions also affect bond, discretion and good moral character. Two or more in the relevant period raise a presumption against good moral character.
+
+Listed for many convictions: [Travel abroad before the case ends is a risk of its own](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-travel) (Depends); [A noncitizen needs individual immigration advice before any plea](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-advice) (Review); [Immigration law uses its own definition of conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-conviction) (Review); [ARD is ordinarily not a conviction, but admissions can change that](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-ard) (Review); [The full maximum of the sentence counts, including suspended time](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-sentence) (Review).
+
+### Professional licenses
+
+**Review.** Not on a board’s list; still reviewed.
+
+Listed for many convictions: [Report within 30 days; every board may weigh this conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-3/#licensing-general) (Depends).
+
+### Work and public office
+
+**Depends.** Rules for some jobs: ride-share driving, EMS certification, pilot certificate.
+
+Listed for many convictions: [Employers may weigh this conviction only if it relates to the job](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#hiring-general) (Applies); [Educator discipline can rest on the conduct](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#educator-other-discipline) (Review); [Any offense tied to patient neglect or abuse can bring exclusion](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#health-any-offense) (Review).
+
+Other licenses and jobs: Law license: [A Pennsylvania lawyer must report this conviction in 20 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#attorney-report) (Applies); Insurance and bail bonds: [Insurance licensees must report charges within 30 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-report-charges) (Applies); Ride-share driving: [No ride-share driving for seven years after a DUI](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#rideshare-dui) (Applies); EMS certification: [EMS providers and vehicle operators must report this in 30 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#ems-report) (Applies); EMS certification: [EMS vehicle operator certification suspended for four years](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#ems-vehicle-dui) (Applies); Pilot certificate: [Pilots must report a DUI to the FAA within 60 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#pilot-dui) (Applies); Insurance and bail bonds: [A court may end a bail bondsman’s authority in the county](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-bondsman-county) (Depends); Liquor license: [A liquor license can be refused at renewal over any conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#liquor-renewal) (Depends).
+
+### Family, housing and civic life
+
+**Applies.** Custody court must weigh this conviction.
+
+- **Applies:** [Custody court must weigh this conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-custody-listed). This conviction triggers a required court review when the person, or someone in the person’s household, seeks any form of custody. Before awarding custody, the court must consider the conviction and find that the party seeking custody does not pose a threat of harm to the child. It must also evaluate the threat and decide whether counseling is needed. The conviction does not decide custody by itself.
+  - How long: No time limit in the statute.
+  - Relief: The court must look at all the circumstances and the best interest of the child. The conviction alone is not determinative.
+- **Depends:** [Custody form: report the charge now, and update it](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-custody-form). Custody cases only. After the first in-person contact with the court, a party must serve an updated Criminal Record/Abuse History form no later than the fifth day after a change in circumstances, or one day before a proceeding, whichever is first. File it within 14 days of the change, or five days before a proceeding, whichever is first. Household members and pending listed charges count. It outlasts a final order.
+  - Applies if: the person, or someone in the person’s household, is a party to a custody case, or a custody order is still in force.
+  - How long: For as long as the court has jurisdiction over custody.
+- **Depends:** [Full restitution to the victim is mandatory](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-restitution). The court must order full restitution when the crime directly caused personal injury, took property, or substantially reduced its value. Ability to pay does not reduce the amount. Payments by an insurer or a government agency do not reduce it either. The court may change the order at any time. No one may be jailed for a true inability to pay.
+  - Applies if: the crime directly caused personal injury, took property or substantially reduced its value.
+  - Relief: The amount must rest on loss caused by the crime. A later civil award is reduced by restitution already paid.
+- **Review:** [Conviction may be used as evidence in a civil lawsuit](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-estoppel-lesser). In a later civil case, courts treat traffic violations and lesser misdemeanors differently from serious crimes. A conviction for one may not be conclusive. A 2026 non-precedential decision held a third-degree misdemeanor assault conviction after trial conclusive in a protection from abuse case. A misdemeanor DUI plea has been admitted as evidence, but a summary traffic plea was kept out.
+
+Listed for many convictions: [Costs, fines and restitution become a judgment](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-judgment) (Applies); [No cash assistance until the sentence is satisfied](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-benefits-sentence) (Depends); [Money can be taken from a jail or prison account](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-account-deductions) (Depends).
+
+### Programs and supervision
+
+**Applies.** Jail on this count alone is served in county.
+
+- **Applies:** [Jail on this count alone is served in county](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#place-county). The maximum for this offense is under 2 years, so jail on this count alone is served in the county prison, and the court decides parole. Sentences are added together, so other counts or cases can move the person to state prison.
+- **Depends:** [DUI with bodily injury: disqualifies from an RRRI minimum](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#rrri-dui). A drunk or drugged driving offense counts as a personal injury crime only when the case involved bodily injury. If it did, RRRI eligibility is lost. RRRI matters only when the sentence is to state prison.
+  - Applies if: the case involved bodily injury.
+- **Depends:** [Restrictive DUI probation possible in place of jail](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#rp-dui). For a first, second or third DUI, or driving under a DUI-related suspension, the court may impose restrictive DUI probation conditions. They must last at least as long as the mandatory minimum jail term. If the judge finds a need for more treatment, § 9763(c)(4) calls for a maximum equal to the longest term allowed. How that works with restrictive probation is not settled.
+  - Applies if: a drug and alcohol assessment is done and the person is otherwise eligible under § 9802.
+- **Depends:** [ARD is barred for a DUI or interlock charge in three situations](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#ard-dui). A § 3802 guilty finding or ARD acceptance within 10 years of this offense bars ARD, unless that charge was the person’s first § 3802 offense and an ungraded § 3802(a)(2). A crash that killed or seriously injured someone else, or a passenger under 14, also bars it. Otherwise the prosecutor may submit the case, the defendant must agree, and the judge may refuse. § 3807(a); Pa.R.Crim.P. 313.
+  - Applies if: a guilty finding or an ARD acceptance on a § 3802 charge within 10 years bars it, the accident killed or seriously injured someone else, or a passenger was under 14.
+- **Depends:** [License suspension with DUI ARD: none to 90 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#ard-dui-license). If ARD is granted, there is no suspension below .10. It is 30 days from .10 to below .16. It is 60 days at .16 or higher, when the level is unknown, for a drug DUI, or after an accident with injury or property damage. It is 90 days if the driver was a minor.
+  - Applies if: the person is accepted into ARD instead of being convicted.
+- **Depends:** [If the judge finds a treatment need: the longest maximum, in county](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#place-dui). After the assessment, the judge decides whether a DUI defendant needs more treatment. If the judge finds the need, the minimum is what the statute requires and the maximum is the longest term allowed. That is the maximum term, not the time to be served. The court may order that maximum served in the county.
+  - Applies if: the judge finds, after the assessment, that the person needs more treatment.
+- **Depends:** [Early probation review at 2 years or halfway](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#pr-misd). For probation imposed on or after June 11, 2024 for a misdemeanor, the person is eligible for a review conference after 2 years or half of the term, whichever is sooner. It is due within 60 days after that. The court ends probation unless the statute gives a reason to continue. Consecutive terms are added together, and 4 years applies instead of 2 with a felony or with separate conduct in separate episodes.
+  - Applies if: probation is imposed for this offense.
+  - How long: Not before 12 months from the original sentencing date.
+  - Relief: The conference comes 12 months earlier if probation follows state prison and the person served at least 12 months of state parole, the last 12 without a violation. It comes 6 months earlier for a diploma or degree earned on probation, or for a license, a training program or a court-approved goal that the probation office approves. § 9774.1(b)(4), (c). If no one objects to the probation office’s report within 30 days, and it was sent to everyone entitled to it, the court enters the recommendation without a conference. The court can also end probation or ease its conditions at any time under § 9771.
+
+Listed for many convictions: [Crime victims cost: at least $60](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-victims) (Applies); [Substance abuse education cost: $100](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-substance) (Applies); [A fine needs findings on means and restitution](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#fine-findings) (Applies); [Criminal justice enhancement cost of $50 if the case ends in ARD](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-enhancement-ard) (Depends); [Extra $200 cost if the alcohol level was .16 or higher](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-high-bac-other) (Depends); [DUI surcharge: $75 to $450](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-dui-surcharge) (Depends); [Emergency medical services cost of $50 if the case ends in ARD](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-ems-ard) (Depends); [Crime lab fee at actual cost](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-lab) (Depends); [May merge with another count for sentencing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#merger-general) (Depends); [Expect a $20 emergency medical services cost on a DUI conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-ems-dui) (Review).
+
+### Record clearing
+
+**Depends.** Record can seal automatically after 7 years.
+
+- **Depends:** [Record can seal automatically after 7 years](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record/#rc-automatic). A misdemeanor punishable by 2 years or less can seal automatically after 7 years free of conviction for an offense punishable by a year or more. A petition is a separate path with the same 7 years and its own bars. A prior felony, several other convictions, or certain convictions in the same case can block automatic sealing. A summary conviction can seal after 5 years.
+  - Applies if: there is no conviction in the waiting period for an offense punishable by a year or more, restitution is paid (for a petition, the $132 fee too), and no other conviction bars it.
+  - Bars the 7-year automatic path for good: a felony (a § 780-113 drug felony only if its sentence had a minimum of 30 months or more or a maximum of 60 months or more), an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515, any two offenses punishable by more than 2 years, or any four punishable by a year or more.
+  - Bars automatic sealing of this record: a conviction in the same case for an offense punishable by 5 years or more (not settled for a § 780-113 offense sentenced to under 30 months minimum and under 60 months maximum) or, at any grade, for one that involves danger to the person, the family, firearms, a registrable sexual offense, cruelty to an animal (§ 5533) or corruption of minors (§ 6301).
+  - Bars a petition for good: murder, a first-degree felony or an offense punishable by 20 years or more.
+  - Bars a petition for 15 years: a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+  - Bars a petition for 10 years: any two offenses punishable by more than 2 years.
+  - How to count: this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies.
+  - An order that a court vacated: an earlier order for limited access that a court vacated under § 9122.4 also keeps the record out of automatic sealing.
+  - A § 780-113 record: whether the same-case bar reaches it is not settled, § 9122.3(b). It also has a 10-year automatic path, § 9122.2(a)(1.1), and whether the convictions that end the 7-year path for good also end that one is not settled.
+  - How long: 7 years.
+
+Listed for many convictions: [A pardon is a separate path](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/#record-pardon) (Depends); [Expungement at age 70 is a separate path](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/#record-age-70) (Depends).
+
+[All worked examples](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/)

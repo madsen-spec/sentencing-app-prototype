@@ -1,0 +1,176 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Carrying a loaded firearm without a license
+
+A worked example with made-up facts. Everything after the first list is the app’s own answer, printed as the app gives it. Check it; do not take it as right.
+
+- **Facts:** A loaded pistol in a car. The defendant could not have been issued a license, owns other guns and has no record.
+- **Prior record score:** 0
+- **About the defendant:** Owns firearms
+- **To see it in the app:** on Charges, type “firearm without a license” and choose the first result; add it to the case; in Case, set the prior record score to 0; enter the details under About the defendant.
+- **What to check, and where:** 18 Pa.C.S. § 6106(a)(1) for the grade. 204 Pa. Code § 303a.9 for score 13. 18 Pa.C.S. §§ 6105(b) and 6109 and 18 U.S.C. § 922(g)(1) for the gun bans and the license to carry.
+
+## Firearms: carried without license: Ineligible (loaded, or ammunition available)
+
+| Figure | What the app says |
+| --- | --- |
+| Statute | 18 Pa.C.S. § 6106(a)(1) |
+| Grade | F-3 |
+| Offense gravity score | 13 |
+| Prior offense group | 3 |
+| Prior record score used | 0 |
+| Standard range for the minimum sentence | 12 to 18 months (sentence level D) |
+| Mitigated | 6 to under 12 months |
+| Aggravated | More than 18 up to 24 months |
+| Statutory maximum | 7 years |
+| Mandatory minimum | None found |
+| Fine | Up to $15,000 |
+
+Notes under the figures:
+
+- This statute has more than one line. The score depends on facts the court finds at sentencing, or on a mandatory-minimum provision. Use the line whose facts match. 204 Pa. Code § 303a.3(a)(2)
+- No release date is calculated. Credit for time in custody, another sentence, backtime or a detainer can change it. Where parole is possible, the Parole Board or the judge decides it. [42 Pa.C.S. § 9760; 61 Pa.C.S. §§ 6132, 6138](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.060.000..HTM)
+
+Other facts that bear on the score, not entered here:
+
+- **Deadly weapon:** Not added for this offense: the Uniform Firearms Act. (204 Pa. Code § 303a.3(b)(5)(i))
+
+Other lines of the listing for 18 Pa.C.S. § 6106(a)(1): Ineligible (unloaded, no ammunition available) (F-3, score 10); Eligible and criminal act (loaded, or ammunition available) (F-3, score 13); Eligible and criminal act (unloaded, no ammunition available) (F-3, score 10).
+
+Statutes behind the figures: [18 Pa.C.S. §§ 1101, 1103–1104](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011..HTM); [42 Pa.C.S. § 9756(a)–(c.2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM); [42 Pa.C.S. § 9726(b)–(d); 18 Pa.C.S. § 1101(8)–(9)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.026.000..HTM).
+
+Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([the app’s copy as text](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/#matrix)), adjusted to the legal limits for this charge: 0: 12–18; 1: 16–22; 2: 20–26; 3: 24–<30; 4: 30–42. Figures are months. 24–<30 means 24 to under 30.
+
+## For this defendant
+
+- **Firearms:** Applies. Federal ban; no license to carry.
+
+## If convicted
+
+### Firearms
+
+**Applies.** Federal ban; no license to carry.
+
+- **Applies:** [Federal firearm and ammunition ban](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-fed-g1). The maximum exceeds one year, and this is not a state misdemeanor capped at two years or less. Under 18 U.S.C. § 922(g)(1) the person may not possess a firearm or ammunition. The sentence imposed does not matter. The Third Circuit has held the ban unconstitutional for some people and upheld it for others. It asks whether the crime shows a risk of physical violence. The Supreme Court has not decided that question.
+  - How long: No end date; lasts until relief is granted.
+  - Relief: Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed for five years after sentence is served and paid; ten for most drug trafficking, threats and barred gun possession; no end date for a felony that involves a death, most violence (M-1 included), burglary, stalking, escape and more, or while on a sex offense registry for it (28 C.F.R. § 107.50).
+- **Applies:** [No license to carry (maximum over one year)](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-ltcf-year). A person charged with or convicted of a crime punishable by more than one year cannot hold a license to carry a firearm. A state misdemeanor capped at two years or less does not count. This offense exceeds that limit. A pending charge is enough. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice.
+  - How long: While charged; after conviction, no end date.
+  - Relief: A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).
+- **Applies:** [Federal ban on having explosives](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-3/#fa-ex-g1). Federal law bars a person who is under indictment or information for this offense, or convicted of it, from receiving, possessing, shipping or transporting explosives. The person also cannot get a federal explosives license or handle explosives for a licensed employer. Small arms ammunition is exempt. So is up to 50 pounds of commercial black powder for sporting, recreational or cultural use in antique firearms.
+  - How long: No end date after a conviction; before one, while the indictment or information is pending.
+  - Relief: A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
+- **Depends:** [While charged: federal ban on receiving firearms](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/#fa-fed-922n). Once an indictment or information charging this offense is filed, and until the case ends, 18 U.S.C. § 922(n) bars shipping or transporting guns or ammunition in interstate or foreign commerce, and receiving any that moved in it. A criminal complaint alone does not trigger it. It does not name possession. Bail terms, a protection order or another ban may. A license to carry must also be revoked (18 Pa.C.S. § 6109).
+  - Applies if: an indictment or information charging the offense has been filed and is still pending.
+  - How long: While the indictment or information is pending.
+
+### Driving
+
+**Depends.** 1-year suspension if a vehicle was essentially involved.
+
+- **Depends:** [1-year suspension if a vehicle was essentially involved](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving/#lic-felony-vehicle). PennDOT suspends the operating privilege for one year on any felony in the commission of which a court determines that a vehicle was essentially involved. The rule covers felonies outside the Vehicle Code.
+  - Applies if: the conviction is a felony and a court determines that a vehicle was essentially involved in it.
+  - How long: 1 year.
+- **Depends:** [1-year loss of commercial privileges if a vehicle was used](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-3/#cdl-felony-vehicle). A commercial driver is disqualified for one year if a court determines that a motor vehicle was essentially involved in a felony. For this rule a felony is any offense punishable by more than one year, so many misdemeanors qualify. A personal vehicle counts. The term is three years with placarded hazardous materials or a 16-passenger vehicle, and life for a second incident.
+  - Applies if: the person held a commercial license or learner’s permit, or was driving a commercial motor vehicle, at the time, the offense is punishable by more than one year, and a court determines that a motor vehicle was essentially involved.
+  - How long: 1 year; 3 years with hazardous materials or a 16-passenger vehicle; life for a second incident.
+  - Relief: Federal rules let a state reinstate after 10 years, but no Pennsylvania program was found. PennDOT had adopted none as of October 2024, and a court cannot shorten a life term. § 1611(d); Chappell v. PennDOT, 326 A.3d 160 (Pa. Cmwlth. 2024).
+
+### Sex-offense registration
+
+**None found.** No rule found.
+
+### Immigration
+
+**Depends.** Firearm or explosive device: deportation ground at any sentence, plus 1 more.
+
+- **Depends:** [Firearm or explosive device: deportation ground at any sentence](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-3/#imm-firearm-ground). A conviction for buying, selling, using, owning, possessing or carrying a firearm or destructive device in violation of any law is a ground of deportation at any time after admission. No minimum sentence is needed. One federal appeals court applied it to a false statement made to buy a gun. Antiques are excluded, but the Board makes the person charged prove that. Some sections also reach other weapons.
+  - Applies if: the elements and record establish a firearm or destructive device as federal law defines it.
+- **Review:** [If removable on a criminal ground, detention without bond may follow](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-4/#imm-custody-general). Immigration custody is mandatory after release for a person inadmissible on criminal grounds, or deportable for an aggravated felony, a drug or firearm offense, two crimes involving moral turpitude, or one within five years of admission with a sentence of at least one year. The statute allows release only to protect witnesses, but the Third Circuit requires a bond hearing once detention becomes unreasonably long.
+
+Listed for many convictions: [Travel abroad before the case ends is a risk of its own](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-travel) (Depends); [A noncitizen needs individual immigration advice before any plea](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-advice) (Review); [Immigration law uses its own definition of conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-conviction) (Review); [ARD is ordinarily not a conviction, but admissions can change that](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-ard) (Review); [The full maximum of the sentence counts, including suspended time](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/#imm-sentence) (Review).
+
+### Professional licenses
+
+**Depends.** A felony bars a multistate nursing license. Not on a board’s list.
+
+Listed for many convictions: [Report within 30 days; every board may weigh this conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-3/#licensing-general) (Depends).
+
+Boards with a rule on this charge: [Felony: no multistate nursing license](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-3/#lic-nursing-multistate) (Depends): Nursing.
+
+### Work and public office
+
+**Applies.** School employment, public office.
+
+- **Applies:** [Barred from school employment for ten years after the sentence](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#school-ten-year). A first-, second- or third-degree felony that is not on the Public School Code list bars covered school employment until ten years after the sentence expires. The time runs from the end of the whole sentence, including parole or probation, not from the conviction. A school employee must give the school written notice, on the required form, within 72 hours after an arrest or conviction. § 1-111(j)(4).
+  - How long: Until ten years after the sentence expires.
+  - Relief: Commonwealth Court held this bar unconstitutional as applied to a groundskeeper with a felony for a false statement in a gun purchase (Megraw, 2018, unreported). The bar otherwise stays in force.
+- **Applies:** [Disqualified from municipal police certification](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#police-certification). A person convicted of an offense that can be punished by more than one year in prison cannot be certified as a municipal police officer. For a current officer, the Commission may revoke certification after notice and a hearing. The maximum possible sentence controls, not the sentence imposed. An uncertified officer may not be paid for police duty.
+- **Applies:** [Barred from public office in Pennsylvania](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#office-infamous-felony). The Pennsylvania Constitution bars a person convicted of embezzlement of public money, bribery, perjury or another infamous crime from the General Assembly and from any office of trust or profit. A felony is an infamous crime. A sitting officer can be removed by a quo warranto action.
+  - How long: No time limit in the text.
+  - Relief: A plea agreement cannot waive the bar (Richard).
+- **Depends:** [Public pension forfeited if the crime was tied to the job](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#pension-forfeiture). A public official or employee forfeits retirement benefits on conviction of, or a plea to, a listed crime tied to the position. The list includes any Pennsylvania felony and any offense punishable by more than five years. Only the person’s own contributions come back, without interest, and they can be held to pay a court fine or repay public money. The forfeiture also reaches beneficiaries.
+  - Applies if: a public official or employee committed the crime through the position, or the job put the person in a position to commit it.
+  - How long: Forfeited at plea or verdict. An appeal does not stay it.
+  - Relief: Benefits are restored if the conviction is vacated and the person is acquitted or the charge is dismissed.
+
+Listed for many convictions: [Employers may weigh this conviction only if it relates to the job](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#hiring-general) (Applies); [Educator discipline can rest on the conduct](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/#educator-other-discipline) (Review); [Any offense tied to patient neglect or abuse can bring exclusion](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#health-any-offense) (Review).
+
+Other licenses and jobs: Armed security and detectives: [Private detective license barred; guard job ban in dispute](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#police-private-detective) (Applies); Law license: [A Pennsylvania lawyer must report this conviction in 20 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#attorney-report) (Applies); Ports, hazmat and airports: [Seven-year bar to a TWIC card and hazmat endorsement](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#transport-twic-interim) (Applies); Ports, hazmat and airports: [Ten-year bar to secured airport and airline jobs](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#transport-airport) (Applies); Insurance and bail bonds: [Insurance licensees must report charges within 30 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-report-charges) (Applies); Casinos and gaming: [Barred from casino licensing and permits](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#gaming-felony) (Applies); EMS certification: [EMS providers and vehicle operators must report this in 30 days](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#ems-report) (Applies); Securities: [Disqualified from the securities business for ten years](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#securities-felony) (Applies); Insurance and bail bonds: [Grounds to deny or revoke a Pennsylvania insurance license](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-license-pa) (Depends); Insurance and bail bonds: [A court may end a bail bondsman’s authority in the county](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#insurance-bondsman-county) (Depends); Ride-share driving: [Ten-year ride-share bar if a vehicle was used in the felony](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#rideshare-vehicle-felony) (Depends); Notary public: [Grounds to deny, suspend or revoke a notary commission](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/#notary-felony) (Depends); EMS certification: [Grounds to deny, suspend or revoke EMS certification](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#ems-felony) (Depends); Liquor license: [A felony lets the Liquor Control Board refuse a license](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#liquor-felony) (Depends); Liquor license: [A liquor license can be refused at renewal over any conviction](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/#liquor-renewal) (Depends); Armed security and detectives: [Act 235 weapons certificate may be denied](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/#police-act235-other) (Review).
+
+### Family, housing and civic life
+
+**Applies.** Jury service, DNA sample, military service and 1 more.
+
+- **Applies:** [Disqualified from jury service in Pennsylvania](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-jury-pa). A person convicted of a crime punishable by more than one year in prison may not serve on a Pennsylvania jury. The test is the maximum sentence the law allows, not the sentence imposed. The bar lasts until a pardon or amnesty.
+  - How long: Until pardon or amnesty.
+  - Relief: A pardon or amnesty for the conviction.
+- **Applies:** [Disqualified from federal jury service](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-jury-federal). A person convicted in state or federal court of a crime punishable by more than one year in prison may not serve on a federal grand or petit jury unless civil rights have been restored. A pending charge of that kind also disqualifies.
+  - How long: Until civil rights are restored.
+  - Relief: Restoration of civil rights.
+- **Applies:** [Must give a DNA sample](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-dna-felony). A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.
+  - Relief: A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.
+- **Applies:** [Barred from enlisting without a waiver](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-military-felony). A person convicted of a felony may not enlist in the armed forces. The service may grant an exception in a meritorious case. A waiver is not automatic and is decided case by case. A person on bond, probation, parole or in prison is also ineligible.
+  - Relief: A waiver from the service branch in a meritorious case. No waiver is allowed for sexual offenses.
+- **Applies:** [Name change limited after a felony](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-3/#civ-name-felony). A court may not order a change of name for a person convicted of a felony until two calendar years after the sentence is completed. No probation or parole supervision may remain. A pardon also allows it. When the court grants a change, it must notify the Attorney General, the State Police and the district attorney.
+  - How long: Until two years after the sentence ends, or a pardon.
+  - Relief: Taking back a prior surname under 54 Pa.C.S. § 704 is a separate process.
+- **Depends:** [No voting while confined on a felony sentence](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-voting-felony). A person serving a felony sentence in jail or prison may not vote if release will come after the next election. Voting returns on release. The Department of State says probation, parole, house arrest and a misdemeanor sentence do not bar voting. A statute still states a five-year bar on registration after release. Mixon held an earlier version of that bar unconstitutional, and the Department does not apply it.
+  - Applies if: the sentence is confinement for a felony and release will come after the next election.
+  - How long: Only while confined.
+  - Relief: Voting eligibility returns on release, including release on parole.
+- **Depends:** [May be denied or lose federally assisted housing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/#civ-housing-violent). A housing agency or owner may deny admission for violent criminal activity by any household member within a reasonable time before the application. The same is true of other crimes that threaten the health, safety or peaceful enjoyment of residents. A voucher may be ended for the same conduct.
+  - Applies if: a household member lives in or applies for federally assisted housing and the agency or owner treats the conduct as violent or threatening.
+  - Relief: The agency must provide the criminal record and a chance to dispute its accuracy and relevance.
+
+Listed for many convictions: [Costs, fines and restitution become a judgment](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-judgment) (Applies); [No cash assistance until the sentence is satisfied](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/#civ-benefits-sentence) (Depends); [Money can be taken from a jail or prison account](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/#civ-account-deductions) (Depends).
+
+### Programs and supervision
+
+**Applies.** Firearms Act offense: disqualifies from an RRRI minimum, plus 1 more.
+
+- **Applies:** [Firearms Act offense: disqualifies from an RRRI minimum](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#rrri-ch61). A conviction for any offense under Chapter 61 of the Crimes Code takes away RRRI eligibility. The statute lists Chapter 61 separately from deadly weapon offenses, so no finding that a weapon was used is needed. The prosecutor may waive the bar after notice to any victim, and the court may refuse the waiver.
+  - Relief: Prosecutor waiver under 61 Pa.C.S. § 4505, with court approval.
+- **Applies:** [Excluded from short sentence parole](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#short-parole-excluded). A person sent to state prison with a total minimum of 2 years or less can be paroled at the minimum date without an interview. This offense is on the list of exclusions, and so is an attempt, solicitation or conspiracy to commit it. A total sentence that contains it does not qualify, even for the other counts. The Parole Board then decides parole in the ordinary way.
+- **Depends:** [State Drug Treatment Program possible on a state sentence](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#tp-available). This is a 24-month state program for a drug-related offense. The minimum must be 2 years or less, or 5 years or less with no more than 2 left to serve. The Department assesses and decides placement. A weapon enhancement or a violent history bars it. If the prosecutor objects, the judge must exclude the person.
+  - Applies if: the offense was drug-related, the sentence is to state prison, and the person consents and is found eligible.
+- **Depends:** [State prison if the maximum sentence imposed is 2 years or more](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#place-state). A maximum of 5 years or more is served in state prison. So is 2 to under 5 years, unless the county certifies space, the prosecutor consents and the court approves. Under 2 years is county. If every conviction is an M-3 or a misdemeanor with no stated degree, state prison needs the Secretary of Corrections’ consent. The Parole Board decides parole from state prison. The judge decides it for county sentences.
+  - Applies if: the total maximum imposed is 2 years or more, no county exception is approved, and either one conviction is graded M-2 or higher or the Secretary of Corrections consents.
+- **Depends:** [Early probation review at 4 years or halfway](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#pr-felony). For probation imposed on or after June 11, 2024 for a felony, the person is eligible for a review conference after 4 years or half of the term, whichever is sooner. It is due within 60 days after that. The court ends probation unless the statute gives a reason to continue. Consecutive terms are added together, so half means half of the total.
+  - Applies if: the conviction is a felony and probation is imposed for it.
+  - How long: Not before 12 months from the original sentencing date.
+  - Relief: The conference comes 12 months earlier if probation follows state prison and the person served at least 12 months of state parole, the last 12 without a violation. It comes 6 months earlier for a diploma or degree earned on probation, or for a license, a training program or a court-approved goal that the probation office approves. A second one can take off up to 6 more. § 9774.1(b)(4), (c). If no one objects to the probation office’s report within 30 days, and it was sent to everyone entitled to it, the court enters the recommendation without a conference. The court can also end probation or ease its conditions at any time under § 9771.
+
+Listed for many convictions: [Crime victims cost: at least $60](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-victims) (Applies); [Criminal justice enhancement cost: $50](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-enhancement) (Applies); [Domestic violence services cost: $10](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-domestic) (Applies); [A fine needs findings on means and restitution](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#fine-findings) (Applies); [DNA sample and $250 cost](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-dna) (Applies); [Restrictive probation possible in place of county jail](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#rp-available) (Depends); [ARD only if the prosecutor moves for it](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/#ard-general) (Depends); [Crime lab fee at actual cost](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#cost-lab) (Depends); [May merge with another count for sentencing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/#merger-general) (Depends).
+
+### Record clearing
+
+**Applies.** Felony record cannot be sealed by waiting.
+
+- **Applies:** [Felony record cannot be sealed by waiting](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record/#rc-felony-never). This felony is outside the petition list and the automatic clean slate law. No waiting period opens sealing, by petition or automatically. The conviction stays public unless a pardon or a court order on another path changes that.
+  - How long: No waiting period opens sealing.
+  - Relief: A conditional pardon brings limited access and an unconditional pardon brings expungement. A court may expunge at age 70 or later. Each has its own entry.
+
+Listed for many convictions: [A pardon is a separate path](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/#record-pardon) (Depends); [Expungement at age 70 is a separate path](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/#record-age-70) (Depends).
+
+[All worked examples](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/)

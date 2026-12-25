@@ -1,0 +1,195 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Firearms, part 1 of 3
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-3/)
+
+## Pennsylvania firearm rights
+
+### Pennsylvania firearm ban (listed offense) {#fa-pa-enumerated}
+
+**Applies.** This offense is listed in § 6105(b). The person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the sentence. The ban starts at the verdict or plea (§ 6102). A reasonable time, at most 60 days, is allowed only to sell or transfer guns to an eligible person outside the home. It is not permission to keep or use them. The state Supreme Court is reviewing § 6105.
+
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 204 of the 2,761 lines in the listing, under 32 sections: 18 Pa.C.S. §§ 908, 911 (4 lines), 912, 2502 (10 lines), 2503 (3 lines), 2702 (16 lines), 2703 (4 lines), 2704, 2709.1 (6 lines), 2716 (6 lines), 2901 (12 lines), 2902 (6 lines), 2910 (2 lines), 3121 (12 lines), 3123 (8 lines), 3125 (14 lines), 3301 (29 lines), 3302 (3 lines), 3502 (6 lines), 3503, 3701 (11 lines), 3702 (2 lines), 4952 (24 lines), 4953 (2 lines), 5121 (6 lines), 5122 (2 lines), 5501, 5515 (2 lines), 5516 (4 lines), 6110.1 (2 lines), 6301 (2 lines), 6302.
+- **Authority:** [18 Pa.C.S. § 6105(a), (b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 6102 (“conviction”)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM); [Commonwealth v. Appleby, 856 A.2d 191 (Pa. Super. 2004)](https://static.case.law/a2d/856/html/0191-01.html); [Commonwealth v. Farmer, 329 A.3d 449 (Pa. Super. 2024), appeal pending, 41 MAP 2025 (Pa.)](https://www.pacourts.us/assets/opinions/superior/out/J-A07001-24o%20-%20106210326292422724.pdf); [Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)](https://www.pacourts.us/assets/opinions/supreme/out/J-92-2010mo.pdf); [Pennsylvania State Police v. Paulshock, 836 A.2d 110 (Pa. 2003)](https://cases.justia.com/pennsylvania/supreme-court/J-62-2003mo.pdf).
+- **Drafting confidence (not a legal opinion):** high. The rule does not reach attempts, because Clegg held that attempted burglary is not a § 6105(b) offense. The majority found a legislative intent to omit inchoate offenses from § 6105, though the case involved only attempt. Farmer (41 MAP 2025) was on the October 2026 argument list; no decision was found as of December 23, 2026. § 6105(i) uses a broad definition of firearm for this section. Section 6102 defines conviction to include a finding of guilt or a guilty or no contest plea, whether or not sentence has been imposed. Appleby, a jury case, ran the 60 days from the conviction, not from sentencing or release. It also says in passing “not a guilty plea” but does not cite § 6102, whose definition includes entry of a plea. Getkin, 251 A.3d 425 (Pa. Super. 2021), footnote 7, speaks of a conviction together with a final judgment of sentence for the Act 79 disqualifications. Whether the § 6105(d)(3)(i) waiver survives the 2026 reopening of § 925(c) relief is open.
+- **Rule id:** `fa-pa-enumerated`
+
+### Pennsylvania firearm ban if a firearm was used recklessly {#fa-pa-invol}
+
+**Depends.** Involuntary manslaughter is a listed offense under § 6105(b) only if it is based on the reckless use of a firearm. If it is, the person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the sentence.
+
+- **Applies if:** the involuntary manslaughter is based on the reckless use of a firearm.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 2 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 2504 (2 lines).
+- **Authority:** [18 Pa.C.S. § 6105(b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 2504](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.025.004.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The lines graded for a DUI or BUI conviction are left out.
+- **Rule id:** `fa-pa-invol`
+
+### Pennsylvania firearm ban on a second felony theft conviction {#fa-pa-theft2}
+
+**Depends.** Theft by unlawful taking (§ 3921) and receiving stolen property (§ 3925) are listed in § 6105(b) only upon conviction of the second felony offense. A first felony conviction does not trigger this Pennsylvania ban. It still triggers the federal ban. Whether one conviction under each section adds up to two is not settled.
+
+- **Applies if:** this is the second felony conviction for that theft offense.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 26 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3921 (16 lines), 3925 (10 lines).
+- **Authority:** [18 Pa.C.S. § 6105(b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [Commonwealth v. Easley, No. 1267 WDA 2024 (Pa. Super. Nov. 5, 2025) (non-precedential)](https://www.pacourts.us/assets/opinions/Superior/out/J-S24025-25m%20-%20106569873334776389.pdf) (persuasive).
+- **Drafting confidence (not a legal opinion):** medium. A mixed §§ 3921 and 3925 history is unresolved. No controlling decision was found. Easley counted two out-of-state felony convictions equivalent to receiving stolen property and rejected an as-applied challenge. It did not involve a mixed history.
+- **Rule id:** `fa-pa-theft2`
+
+### Pennsylvania firearm ban if extortion involved threats of violence {#fa-pa-extortion}
+
+**Depends.** Theft by extortion is a listed offense under § 6105(b) only when it is accompanied by threats of violence. If it was, the person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the grade or sentence.
+
+- **Applies if:** the offense was accompanied by threats of violence.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 76 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 3923 (76 lines).
+- **Authority:** [18 Pa.C.S. § 6105(b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 3923](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.039.023.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Twenty listing lines are marked “no threat”. That is a theft-grading factor from § 3903(b) (property not taken by threat). It points away from the § 6105(b) condition but does not decide it, so those lines stay.
+- **Rule id:** `fa-pa-extortion`
+
+### Pennsylvania firearm ban if a gun theft was falsely reported {#fa-pa-falsereport}
+
+**Depends.** False reports is a listed offense under § 6105(b) if the fictitious report involved the theft of a firearm. The grading provision, § 4906(c)(2), covers a report of theft or loss. Section 6105(b) says only theft. Whether a false report of a lost firearm counts is not settled.
+
+- **Applies if:** the fictitious report was of the theft of a firearm, not only its loss.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 3 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4906 (3 lines).
+- **Authority:** [18 Pa.C.S. § 6105(b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 4906](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.049.006.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. The listing line says “theft/loss”, so the line alone does not answer the question.
+- **Rule id:** `fa-pa-falsereport`
+
+### Pennsylvania firearm ban if a police officer was impersonated {#fa-pa-impersonate}
+
+**Depends.** Impersonating a public servant is a listed offense under § 6105(b) only if the person was impersonating a law enforcement officer. If so, the person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania.
+
+- **Applies if:** the public servant impersonated was a law enforcement officer.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 4912.
+- **Authority:** [18 Pa.C.S. § 6105(b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 4912](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.049.012.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-pa-impersonate`
+
+### Pennsylvania firearm ban (drug offense over two years) {#fa-pa-drug}
+
+**Applies.** Under § 6105(c)(2) a Drug Act offense punishable by more than two years bars possessing, using, controlling, selling, transferring or manufacturing a firearm. The maximum available controls. The ban starts at the verdict or plea (§ 6102). A reasonable time, at most 60 days, is only to sell or transfer guns to an eligible person outside the home. It is not permission to keep or use them. § 6105 is under review.
+
+- **Applies if:** an attempt, solicitation or conspiracy counts as an offense under the Drug Act, which is not settled.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Whether an attempt, solicitation or conspiracy is an offense under the Drug Act for § 6105(c)(2) is not settled.
+- **Reach:** 412 of the 2,761 lines in the listing, under 3 sections: 35 P.S. §§ 780-113 (404 lines), 780-113.1 (5 lines), 780-113.4 (3 lines).
+- **Authority:** [18 Pa.C.S. § 6105(a)(2), (c)(2), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 6102 (“conviction”)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM); [35 P.S. §§ 780-113(b) to (o), 780-113.1, 780-113.4 (Act 64 of 1972, §§ 13, 13.1, 13.4)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM); [35 P.S. §§ 780-114, 780-115 (Act 64 of 1972, §§ 14, 15)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM); [Commonwealth v. Randolph, 343 A.3d 1248 (Pa. Super. 2025)](https://www.pacourts.us/assets/opinions/Superior/out/J-A13003-25o%20-%20106457174321263037.pdf).
+- **Drafting confidence (not a legal opinion):** high. The condition printed is only for an inchoate charge. The listing cites 1st-offense lines under clauses (4), (6) to (9) and (19) at three years, which matches § 13(b). Repeat simple possession (three years) is a yes here.
+- **Rule id:** `fa-pa-drug`
+
+### Pennsylvania firearm ban if a prior drug conviction raises the maximum {#fa-pa-drug-prior}
+
+**Depends.** As a first offense this carries at most one year, so § 6105(c)(2) does not apply. The maximum becomes three years if the offense was committed after an earlier Drug Act conviction became final. An offense that may be punished by more than two years triggers the Pennsylvania firearm ban.
+
+- **Applies if:** an earlier Drug Act conviction was final before this offense, so the three-year maximum was available.
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 13 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (13 lines).
+- **Authority:** [18 Pa.C.S. § 6105(c)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [35 P.S. § 780-113(b) (Act 64 of 1972, § 13)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Whether the ban applies when a qualifying prior existed but the case was charged and graded as a first offense was not found in any decision.
+- **Rule id:** `fa-pa-drug-prior`
+
+### Pennsylvania ban on buying firearms after a third DUI in five years {#fa-pa-dui3}
+
+**Depends.** Three or more DUI convictions on separate occasions within five years trigger § 6105(c)(3). For this clause only, the ban covers transfers and purchases of firearms after the third conviction. It does not reach firearms already owned. A separate federal ban may, depending on the maximum sentence.
+
+- **Applies if:** this is at least the third DUI conviction on separate occasions within five years.
+- **How long:** Until relief; available after ten years not counting time in custody.
+- **Relief:** The court must grant relief once ten years, not counting time in custody, have passed since the most recent such conviction (§ 6105(e)(2)).
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 282 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (282 lines).
+- **Authority:** [18 Pa.C.S. § 6105(c)(3), (e)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Only 75 Pa.C.S. § 3802 and former § 3731 count. Boating under the influence does not. The clause does not say whether the five years runs from offense dates or conviction dates.
+- **Rule id:** `fa-pa-dui3`
+
+### Pennsylvania firearm ban if the victim was family or a partner {#fa-pa-dv}
+
+**Depends.** A misdemeanor crime of domestic violence under federal law also triggers § 6105(c)(9). The relationship need not be an element. The court must order all guns given to police or a licensed dealer within 24 hours of conviction; only a gun that cannot be retrieved in time gets a later date. Any license to carry goes to the sheriff (§ 6105.2). Whether a dating partner counts under this state clause is not settled.
+
+- **Applies if:** the victim was a current or former spouse, a co-parent, a child or ward, or someone who lived with the defendant as a spouse, parent or guardian (or similarly situated).
+- **How long:** No end date; lasts until relief is granted.
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 9 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 2701 (7 lines), 2718 (2 lines).
+- **Authority:** [18 Pa.C.S. § 6105(c)(9), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 Pa.C.S. § 6105.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.002..HTM); [18 U.S.C. § 921(a)(33)](https://www.law.cornell.edu/uscode/text/18/921); [Commonwealth v. Getkin, 251 A.3d 425 (Pa. Super. 2021)](https://www.courtlistener.com/opinion/10315996/com-v-getkin-k/); [Pennsylvania State Police v. Madden, No. 918 C.D. 2020 (Pa. Cmwlth. Oct. 21, 2022)](https://www.pacourts.us/assets/opinions/Commonwealth/out/918CD20_10-21-22.pdf); [LaMarche v. Pennsylvania State Police, No. 1847 C.D. 2016 (Pa. Cmwlth. Jan. 25, 2018) (unreported)](https://www.pacourts.us/assets/opinions/Commonwealth/out/1847CD16_1-25-18.pdf) (persuasive); [United States v. Castleman, 572 U.S. 157 (2014)](https://www.law.cornell.edu/supremecourt/text/12-1371).
+- **Drafting confidence (not a legal opinion):** high. LaMarche (unreported) treated a § 2701(a)(1) plea against a then-spouse as qualifying under both the federal and the state clause, using the complaint and docket. Getkin (2021 PA Super 64; listed as a published opinion on the official April 12, 2021 list, but the text was read on an unofficial copy) held that parties who were at most acquaintances do not qualify; it contrasted cohabitants and a romantic couple but did not decide dating partners. Madden: a person cannot violate § 6105(c)(9) without violating § 922(g)(9). The state list of relationships omits the federal dating-partner category, so whether § 6105(c)(9) reaches it is open; 1 Pa.C.S. § 1937(a) generally reads a reference to a statute to include later amendments. Victims under § 2701(a)(4) are officers or institution staff, so a family relationship is rare. Misdemeanor strangulation will rarely have a qualifying relationship because § 2718(d)(2) makes it a felony against a family or household member. Failure to relinquish is an M-2.
+- **Rule id:** `fa-pa-dv`
+
+### Possible Pennsylvania firearm ban if the victim was family {#fa-pa-dv-review}
+
+**Review.** If the victim was a spouse, partner, co-parent or child, this conviction may be a misdemeanor crime of domestic violence, which triggers § 6105(c)(9). The offense must have as an element the use or attempted use of physical force, or the threatened use of a deadly weapon. Courts may look to the charging document and plea record. The Commonwealth Court has found that two disorderly conduct pleas qualified.
+
+- **Relief:** Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 27 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 2504 (3 lines), 2701 (3 lines), 2706 (6 lines), 2709, 2713.1 (4 lines), 3126 (8 lines), 5503 (2 lines).
+- **Authority:** [18 Pa.C.S. § 6105(c)(9)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [18 U.S.C. § 921(a)(33)](https://www.law.cornell.edu/uscode/text/18/921); [United States v. Castleman, 572 U.S. 157 (2014)](https://www.law.cornell.edu/supremecourt/text/12-1371); [Voisine v. United States, 579 U.S. 686 (2016)](https://www.law.cornell.edu/supremecourt/text/14-10154); [Pennsylvania State Police v. McPherson, 831 A.2d 800 (Pa. Cmwlth. 2003)](https://static.case.law/a2d/831/html/0800-01.html); [Wolak v. Pennsylvania State Police, 898 A.2d 1176 (Pa. Cmwlth. 2006)](https://static.case.law/a2d/898/html/1176-01.html).
+- **Drafting confidence (not a legal opinion):** medium. § 2701(a)(2) (negligence with a deadly weapon) is left out, because negligence does not show use of force. Indecent assault and abuse of a care-dependent person are here for review only. § 2705 is left out: Hesse v. Pennsylvania State Police, 850 A.2d 829 (Pa. Cmwlth. 2004), held reckless endangerment is not such a crime. Its point that the offense needs a domestic element was overtaken by United States v. Hayes, 555 U.S. 415 (2009), but § 2705 also does not require force. Both cases below were license-to-carry denials after guilty pleas to M-3 disorderly conduct. McPherson: a plea under § 5503(a)(1) qualified where the complaint alleged he pushed or shoved the victim to the ground; if a statute covers both qualifying and other conduct, the court may look to documents in the state court record. Wolak: the record did not state the subsection; § 5503(a)(1) and (a)(4) could fit the definition, (a)(2) and (a)(3) do not, and the court looked to the complaint and information, which alleged a shot fired toward an estranged wife. Both decisions predate Castleman and Voisine. In Madden (Pa. Cmwlth. 2022) an M-3 § 5503(a)(1) plea involving a live-in girlfriend was found to qualify and that finding was not contested on appeal.
+- **Rule id:** `fa-pa-dv-review`
+
+### Pennsylvania firearm ban for five years (failure to relinquish) {#fa-pa-c10}
+
+**Applies.** A conviction for failing to give up firearms under a protection from abuse order, § 6105(a.1)(2), triggers its own ban under § 6105(c)(10). It ends five years after the latest of the conviction, final release from confinement or final release from supervision. The protection order may impose a separate ban while it is active.
+
+- **How long:** Five years from the latest of conviction, release or end of supervision.
+- **Relief:** None listed in § 6105(d) for this clause. It ends by its own terms.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 6105.
+- **Authority:** [18 Pa.C.S. § 6105(a.1)(2), (c)(10), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `fa-pa-c10`
+
+### Pennsylvania firearm ban while a protection order is active {#fa-pa-pfa}
+
+**Depends.** This ban comes from the order, not the conviction. An active final protection from abuse order, a temporary one that requires guns to be given up, or any order that triggers 18 U.S.C. § 922(g)(8) bars possession (§ 6105(c)(6)). Guns and gun licenses must be turned in within 24 hours as the order says (23 Pa.C.S. § 6108(a)(7)). The 60-day period does not apply. An agreed final order without gun terms is not settled.
+
+- **Applies if:** the defendant is subject to an active final protection from abuse order, a temporary one that requires relinquishment, or an order that triggers 18 U.S.C. § 922(g)(8).
+- **How long:** Ends when the order, or its firearm provision, expires or is vacated.
+- **Relief:** Application under § 6105(f)(2), with notice to the person who obtained the order.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 120 of the 2,761 lines in the listing, under 15 sections: 18 Pa.C.S. §§ 2701 (13 lines), 2702 (16 lines), 2705, 2706 (6 lines), 2709 (9 lines), 2709.1 (6 lines), 2718 (6 lines), 2901 (12 lines), 2902 (6 lines), 2903 (3 lines), 3121 (12 lines), 3124.1, 3125 (14 lines), 3126 (12 lines), 6105 (3 lines).
+- **Authority:** [18 Pa.C.S. § 6105(a)(2)(ii), (c)(6), (f)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [23 Pa.C.S. § 6108(a)(7), (a.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.008.000..HTM); [Pennsylvania State Police v. Gress, No. 711 C.D. 2023 (Pa. Cmwlth. Aug. 13, 2025) (unreported; evenly divided)](https://www.pacourts.us/assets/opinions/Commonwealth/out/711CD23_8-13-25.pdf) (persuasive).
+- **Drafting confidence (not a legal opinion):** high. Shown only on offenses that commonly arise with a protection order. The same order can also trigger 18 U.S.C. § 922(g)(8). Section 6105(c)(6) names an active final order without requiring firearm terms, but it ends the ban when the order or its firearm portion expires or is vacated. Under 23 Pa.C.S. § 6108(a.1)(2) a final agreement “may” include firearm terms. No decision was found on an agreed final order that omits them. Gress involved such an order, but the dispute was only about 18 U.S.C. § 922(g)(8); a dissent read § 6108(a.1)(2) as leaving room not to impose the state ban.
+- **Rule id:** `fa-pa-pfa`
+
+### Not listed by section number; related to a listed offense {#fa-pa-notlisted}
+
+**Review.** Section 6105(b) lists murder, voluntary manslaughter and aggravated assault by section number. It does not list this section. Penal statutes are strictly construed, and no decision was found on whether this offense is treated as a listed one. The federal ban is a separate question and covers most of these convictions.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 46 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 2505 (16 lines), 2507 (12 lines), 2604 (9 lines), 2605 (3 lines), 2606 (2 lines), 2702.1 (4 lines).
+- **Authority:** [18 Pa.C.S. § 6105(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM); [Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)](https://www.pacourts.us/assets/opinions/supreme/out/J-92-2010mo.pdf).
+- **Drafting confidence (not a legal opinion):** medium. Sections 2505(a), 2507, 2604, 2605, 2606 and 2702.1. An argument exists that causing suicide or killing an officer is a conviction for murder under § 2502.
+- **Rule id:** `fa-pa-notlisted`
+
+### Attempt is not a listed offense; conspiracy and solicitation unclear {#fa-pa-inchoate2}
+
+**Review.** The Pennsylvania Supreme Court held that attempted burglary is not a listed offense under § 6105(b), because the statute does not mention attempt. Its reasoning speaks of inchoate offenses generally, but the case involved only attempt. It did not decide the drug clause or the domestic violence clause. The underlying offense and its maximum decide the federal question.
+
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 7 of the 2,761 lines in the listing, under 5 sections: 18 Pa.C.S. §§ 901, 902, 903, 2502 (2 lines), 2704 (2 lines).
+- **Authority:** [Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)](https://www.pacourts.us/assets/opinions/supreme/out/J-92-2010mo.pdf); [18 Pa.C.S. § 6105(b), (c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. This rule covers the stand-alone lines for §§ 901 to 903 and the listed inchoate murder and life-prisoner lines. It also appears when the app marks a listed or conditionally listed offense as an attempt, solicitation or conspiracy, because the listed-offense rules then drop out. No appellate decision was found on whether a conspiracy or solicitation to commit a listed offense counts.
+- **Rule id:** `fa-pa-inchoate2`
+

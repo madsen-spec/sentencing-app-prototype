@@ -1,0 +1,588 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+[
+ {
+  "slug": "accountancy",
+  "name": "State Board of Accountancy",
+  "short": "Accountancy",
+  "licenses": [
+   "Certified public accountant",
+   "Public accountant",
+   "Accounting firm"
+  ],
+  "sec": "49 Pa. Code § 43b.423",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.423.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": [
+   "15 U.S.C. § 78j(b) (securities fraud)",
+   "26 U.S.C. §§ 7201-7207, 7212, 7213, 7215 and 7216 (federal tax offenses)"
+  ]
+ },
+ {
+  "slug": "architects",
+  "name": "State Architects Licensure Board",
+  "short": "Architects",
+  "licenses": [
+   "Architect",
+   "Certified interior designer"
+  ],
+  "sec": "49 Pa. Code § 43b.424",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.424.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": [
+   "73 P.S. § 517.8 (home improvement fraud)"
+  ]
+ },
+ {
+  "slug": "auctioneers",
+  "name": "State Board of Auctioneer Examiners",
+  "short": "Auctioneers",
+  "licenses": [
+   "Auctioneer",
+   "Apprentice auctioneer",
+   "Auction company",
+   "Trading assistant",
+   "Trading assistant company"
+  ],
+  "sec": "49 Pa. Code § 43b.425",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.425.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": [
+   "63 P.S. § 734.29(a) (unlicensed practice)"
+  ]
+ },
+ {
+  "slug": "barbers",
+  "name": "State Board of Barber Examiners",
+  "short": "Barbers",
+  "licenses": [
+   "Barber",
+   "Barber manager",
+   "Barber teacher"
+  ],
+  "sec": "49 Pa. Code § 43b.426",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.426.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": []
+ },
+ {
+  "slug": "appraisers",
+  "name": "State Board of Certified Real Estate Appraisers",
+  "short": "Real estate appraisers",
+  "licenses": [
+   "Certified general appraiser",
+   "Certified residential appraiser",
+   "Broker/appraiser",
+   "Licensed appraiser trainee",
+   "Certified Pennsylvania evaluator (assessor)",
+   "Appraisal management company"
+  ],
+  "sec": "49 Pa. Code § 43b.427",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.427.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": []
+ },
+ {
+  "slug": "chiropractic",
+  "name": "State Board of Chiropractic",
+  "short": "Chiropractic",
+  "licenses": [
+   "Chiropractor"
+  ],
+  "sec": "49 Pa. Code § 43b.428",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.428.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "63 P.S. §§ 625.701 and 625.702 (Chiropractic Practice Act offenses)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)"
+  ]
+ },
+ {
+  "slug": "cosmetology",
+  "name": "State Board of Cosmetology",
+  "short": "Cosmetology",
+  "licenses": [
+   "Cosmetologist",
+   "Esthetician",
+   "Nail technician",
+   "Cosmetology teacher",
+   "Esthetician teacher",
+   "Nail technology teacher"
+  ],
+  "sec": "49 Pa. Code § 43b.429",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.429.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": []
+ },
+ {
+  "slug": "crane",
+  "name": "State Board of Crane Operators",
+  "short": "Crane operators",
+  "licenses": [
+   "Crane operator"
+  ],
+  "sec": "49 Pa. Code § 43b.430",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.430.html&d=reduce",
+  "health": false,
+  "drug": true,
+  "automatic": true,
+  "unlisted": []
+ },
+ {
+  "slug": "dentistry",
+  "name": "State Board of Dentistry",
+  "short": "Dentistry",
+  "licenses": [
+   "Dentist (including restricted faculty license)",
+   "Dental hygienist",
+   "Public health dental hygiene practitioner",
+   "Expanded function dental assistant"
+  ],
+  "sec": "49 Pa. Code § 43b.431",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.431.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "63 P.S. § 129 (Dental Law offenses)",
+   "63 P.S. § 390-8 (Pharmacy Act offenses)"
+  ]
+ },
+ {
+  "slug": "engineers",
+  "name": "State Registration Board for Professional Engineers, Land Surveyors and Geologists",
+  "short": "Engineers, surveyors, geologists",
+  "licenses": [
+   "Professional engineer",
+   "Professional land surveyor",
+   "Professional geologist",
+   "Engineer-in-training (engineer intern)",
+   "Surveyor-in-training",
+   "Geologist-in-training"
+  ],
+  "sec": "49 Pa. Code § 43b.432",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.432.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": true,
+  "unlisted": [
+   "73 P.S. § 517.8 (home improvement fraud)"
+  ]
+ },
+ {
+  "slug": "funeral",
+  "name": "State Board of Funeral Directors",
+  "short": "Funeral directors",
+  "licenses": [
+   "Funeral director",
+   "Funeral supervisor",
+   "Resident intern",
+   "Funeral trainee"
+  ],
+  "sec": "49 Pa. Code § 43b.433",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.433.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": []
+ },
+ {
+  "slug": "landscape",
+  "name": "State Board of Landscape Architects",
+  "short": "Landscape architects",
+  "licenses": [
+   "Landscape architect"
+  ],
+  "sec": "49 Pa. Code § 43b.434",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.434.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": []
+ },
+ {
+  "slug": "massage",
+  "name": "State Board of Massage Therapy",
+  "short": "Massage therapy",
+  "licenses": [
+   "Massage therapist"
+  ],
+  "sec": "49 Pa. Code § 43b.435",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.435.html&d=reduce",
+  "health": false,
+  "drug": true,
+  "automatic": false,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)"
+  ]
+ },
+ {
+  "slug": "medicine",
+  "name": "State Board of Medicine",
+  "short": "Medicine",
+  "licenses": [
+   "Physician (M.D.)",
+   "Physician assistant",
+   "Nurse-midwife",
+   "Certified midwife",
+   "Athletic trainer",
+   "Respiratory therapist",
+   "Acupuncturist",
+   "Practitioner of Oriental medicine",
+   "Behavior specialist",
+   "Genetic counselor",
+   "Naturopathic doctor",
+   "Perfusionist",
+   "Prosthetist, orthotist, pedorthist or orthotic fitter"
+  ],
+  "sec": "49 Pa. Code § 43b.436",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.436.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "23 Pa.C.S. § 6346 (failure to cooperate in child abuse investigation)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "63 P.S. § 271.11(a) or (b), § 390-8 and § 422.39(a) (practice act offenses)"
+  ]
+ },
+ {
+  "slug": "navigation",
+  "name": "Navigation Commission for the Delaware River and its Navigable Tributaries",
+  "short": "River pilots",
+  "licenses": [
+   "Delaware River pilot"
+  ],
+  "sec": "49 Pa. Code § 43b.437",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.437.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": []
+ },
+ {
+  "slug": "nursing",
+  "name": "State Board of Nursing",
+  "short": "Nursing",
+  "licenses": [
+   "Registered nurse",
+   "Practical nurse",
+   "Certified registered nurse practitioner",
+   "Certified registered nurse anesthetist",
+   "Clinical nurse specialist",
+   "Dietitian-nutritionist"
+  ],
+  "sec": "49 Pa. Code § 43b.438",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.438.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "35 P.S. § 10231.1302 and § 10231.1306 (medical marijuana diversion and adulteration)",
+   "63 P.S. § 223(a), § 390-8(13) and (15), and § 665 (practice act offenses)"
+  ]
+ },
+ {
+  "slug": "nursing-home",
+  "name": "State Board of Examiners of Nursing Home Administrators",
+  "short": "Nursing home administrators",
+  "licenses": [
+   "Nursing home administrator"
+  ],
+  "sec": "49 Pa. Code § 43b.439",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.439.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": true,
+  "unlisted": [
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "63 P.S. § 390-8(13) (procuring a drug by fraud)",
+   "63 P.S. § 1111 (practice act offenses)"
+  ]
+ },
+ {
+  "slug": "ot",
+  "name": "State Board of Occupational Therapy Education and Licensure",
+  "short": "Occupational therapy",
+  "licenses": [
+   "Occupational therapist",
+   "Occupational therapy assistant"
+  ],
+  "sec": "49 Pa. Code § 43b.440",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.440.html&d=reduce",
+  "health": true,
+  "drug": false,
+  "automatic": false,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "63 P.S. § 1516 (practice act offenses)",
+   "77 P.S. § 1039.2 (workers' compensation fraud)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)"
+  ]
+ },
+ {
+  "slug": "optometry",
+  "name": "State Board of Optometry",
+  "short": "Optometry",
+  "licenses": [
+   "Optometrist"
+  ],
+  "sec": "49 Pa. Code § 43b.441",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.441.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "63 P.S. § 390-8(13) (procuring a drug by fraud)"
+  ]
+ },
+ {
+  "slug": "osteopathic",
+  "name": "State Board of Osteopathic Medicine",
+  "short": "Osteopathic medicine",
+  "licenses": [
+   "Osteopathic physician (D.O.)",
+   "Physician assistant",
+   "Athletic trainer",
+   "Respiratory therapist",
+   "Acupuncturist",
+   "Genetic counselor",
+   "Perfusionist"
+  ],
+  "sec": "49 Pa. Code § 43b.442",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.442.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "23 Pa.C.S. § 6346 (failure to cooperate in child abuse investigation)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "63 P.S. § 271.11(a) or (b), § 390-8 and § 422.39(a) (practice act offenses)"
+  ]
+ },
+ {
+  "slug": "pharmacy",
+  "name": "State Board of Pharmacy",
+  "short": "Pharmacy",
+  "licenses": [
+   "Pharmacist",
+   "Pharmacy intern",
+   "Pharmacy technician",
+   "Pharmacy technician trainee"
+  ],
+  "sec": "49 Pa. Code § 43b.443",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.443.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "35 P.S. § 10231.1302 and § 10231.1306 (medical marijuana diversion and adulteration)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "63 P.S. § 390-8 (Pharmacy Act offenses)"
+  ]
+ },
+ {
+  "slug": "pt",
+  "name": "State Board of Physical Therapy",
+  "short": "Physical therapy",
+  "licenses": [
+   "Physical therapist",
+   "Physical therapist assistant"
+  ],
+  "sec": "49 Pa. Code § 43b.444",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.444.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "63 P.S. § 1312(a) (practice act offenses)"
+  ]
+ },
+ {
+  "slug": "podiatry",
+  "name": "State Board of Podiatry",
+  "short": "Podiatry",
+  "licenses": [
+   "Podiatrist"
+  ],
+  "sec": "49 Pa. Code § 43b.445",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.445.html&d=reduce",
+  "health": true,
+  "drug": false,
+  "drugNote": "§ 43b.445(b)(2) lists drug trafficking, but § 43b.404(d)(2) does not name this board.",
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "63 P.S. § 42.13 and § 390-8 (practice act offenses)"
+  ]
+ },
+ {
+  "slug": "psychology",
+  "name": "State Board of Psychology",
+  "short": "Psychology",
+  "licenses": [
+   "Psychologist"
+  ],
+  "sec": "49 Pa. Code § 43b.446",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.446.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)",
+   "63 P.S. § 1211 (practice act offenses)"
+  ]
+ },
+ {
+  "slug": "real-estate",
+  "name": "State Real Estate Commission",
+  "short": "Real estate",
+  "licenses": [
+   "Real estate salesperson",
+   "Real estate broker",
+   "Associate broker",
+   "Builder-owner salesperson",
+   "Cemetery broker",
+   "Cemetery salesperson",
+   "Time-share salesperson",
+   "Campground membership salesperson",
+   "Rental listing referral agent"
+  ],
+  "sec": "49 Pa. Code § 43b.447",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.447.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": []
+ },
+ {
+  "slug": "social-work",
+  "name": "State Board of Social Workers, Marriage and Family Therapists and Professional Counselors",
+  "short": "Social work and counseling",
+  "licenses": [
+   "Social worker",
+   "Clinical social worker",
+   "Bachelor social worker",
+   "Marriage and family therapist",
+   "Associate marriage and family therapist",
+   "Professional counselor",
+   "Associate professional counselor"
+  ],
+  "sec": "49 Pa. Code § 43b.448",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.448.html&d=reduce",
+  "health": true,
+  "drug": true,
+  "healthNote": "Only clinical social workers, marriage and family therapists and professional counselors are health care practitioners under § 43b.402.",
+  "automatic": true,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "23 Pa.C.S. § 6346 (failure to cooperate in child abuse investigation)",
+   "62 P.S. § 1407 (Medicaid fraud)"
+  ]
+ },
+ {
+  "slug": "speech",
+  "name": "State Board of Examiners in Speech-Language Pathology and Audiology",
+  "short": "Speech-language and audiology",
+  "licenses": [
+   "Speech-language pathologist",
+   "Audiologist"
+  ],
+  "sec": "49 Pa. Code § 43b.449",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.449.html&d=reduce",
+  "health": true,
+  "drug": false,
+  "automatic": false,
+  "unlisted": [
+   "23 Pa.C.S. § 6319 (failure to report suspected child abuse)",
+   "62 P.S. § 1407 (Medicaid fraud)",
+   "63 P.S. § 1718(a) (practice act offenses)",
+   "77 P.S. § 1039.2 (workers' compensation fraud)",
+   "18 U.S.C. § 1035 (false statements, health care)",
+   "18 U.S.C. § 1347 (health care fraud)"
+  ]
+ },
+ {
+  "slug": "vehicle",
+  "name": "State Board of Vehicle Manufacturers, Dealers and Salespersons",
+  "short": "Vehicle sales",
+  "licenses": [
+   "Vehicle salesperson",
+   "Vehicle representative",
+   "Vehicle dealer",
+   "Vehicle manufacturer",
+   "Vehicle distributor",
+   "Vehicle auction"
+  ],
+  "sec": "49 Pa. Code § 43b.450",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.450.html&d=reduce",
+  "health": false,
+  "drug": false,
+  "automatic": false,
+  "unlisted": []
+ },
+ {
+  "slug": "veterinary",
+  "name": "State Board of Veterinary Medicine",
+  "short": "Veterinary medicine",
+  "licenses": [
+   "Veterinarian",
+   "Veterinary technician",
+   "Euthanasia technician"
+  ],
+  "sec": "49 Pa. Code § 43b.451",
+  "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.451.html&d=reduce",
+  "health": false,
+  "drug": true,
+  "automatic": true,
+  "unlisted": []
+ }
+]

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Colloquy: test a draft Pennsylvania sentencing app</title>
+<meta name="description" content="A test version of a Pennsylvania sentencing app for phones and tablets. Draft rules that no attorney has approved. Not legal advice.">
+<link rel="icon" type="image/svg+xml" href="./app/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/public-sans-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/public-sans-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/public-sans-700.woff2" crossorigin>
+<link rel="stylesheet" href="./site.css">
+<script src="./home.js" defer></script>
+</head>
+<body class="home" data-version="0.2.0">
+<header class="wrap bar"><a class="brand" href="./"><img src="./app/favicon.svg" alt="" width="32" height="32">Colloquy</a><nav aria-label="Pages"><a href="./app/">Open the app</a><a href="./review/">Overview</a><a href="./review/screens/">Screens</a><a href="./review/cases/">Examples</a><a href="./review/rules/">Rules</a><a href="./code/">Code</a></nav></header>
+<main class="wrap">
+  <div class="text">
+    <h1>Test a draft sentencing app for Pennsylvania lawyers</h1>
+    <p class="lead">
+      Type a Pennsylvania charge. Colloquy shows the guideline range, the maximum, any mandatory minimum and what a
+      conviction does.
+    </p>
+    <p class="note">
+      <strong>This is a draft.</strong> No attorney has approved the rules. Use made-up facts, never a client’s name, and
+      do not rely on it in a real case.
+    </p>
+    <div class="row">
+      <a class="btn" href="./app/">Open the app</a>
+      <a href="#home-screen">Put it on your phone</a>
+    </div>
+    <div class="more">
+      <p>
+        An AI tool drafted the rules, the wording and the code, and compared the rules with their sources on
+        December 23, 2026. The app does not give legal advice, and it is not a government site or an official calculator.
+      </p>
+      <p>
+        If you are facing a charge, talk to a lawyer. Using this page does not create an attorney-client relationship.
+      </p>
+    </div>
+    <p class="ask">
+      <a href="#try">Nine short things to try</a> are listed below. Please send your answers at the end.
+    </p>
+  </div>
+  <a class="peek" href="./app/"><picture>
+    <source media="(min-width: 1020px) and (prefers-color-scheme: dark)" srcset="./img/dark-charge.png" width="780" height="1688">
+    <source media="(min-width: 1020px)" srcset="./img/charge.png" width="780" height="1688">
+    <source media="(prefers-color-scheme: dark)" srcset="./img/start-dark.png" width="780" height="947">
+    <img src="./img/start-light.png" width="780" height="947" alt="The app on a phone, showing one charge. Opens the app.">
+  </picture></a>
+  <div class="phone" id="phone"></div>
+  <div class="text">
+    <h2 id="try">Nine things to try</h2>
+    <p>
+      Do them in order, or skip any you like. <span class="js-only" id="kept" tabindex="-1">Your answers stay in this
+      window until you close it.</span>
+    </p>
+    <div class="row js-only">
+      <button type="button" class="btn quiet" id="keep">Keep my answers in this browser</button>
+    </div>
+    <p class="said js-only" id="keep-said" role="status" tabindex="-1"></p>
+    <ol class="tries">
+      <li data-id="find">
+        <h3>Find a charge</h3>
+        <p>On <strong>Charges</strong>, search the way you would say it: a name, a statute number or a nickname. Try “dui second,” “pwid cocaine 12 grams” or “3929,” then one of your own.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Did the right charge come up?</legend><div class="picks"><label><input type="radio" name="find" value="Yes"><span>Yes</span></label><label><input type="radio" name="find" value="Partly"><span>Partly</span></label><label><input type="radio" name="find" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="find-note" rows="1" aria-label="Anything to add? Find a charge"></textarea></label>
+      </li>
+      <li data-id="range">
+        <h3>Read the sentence</h3>
+        <p>Open a charge and choose a <strong>prior record score</strong>. Find the standard range, the maximum and the mandatory minimum.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Could you read all three in a few seconds?</legend><div class="picks"><label><input type="radio" name="range" value="Yes"><span>Yes</span></label><label><input type="radio" name="range" value="Partly"><span>Partly</span></label><label><input type="radio" name="range" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="range-note" rows="1" aria-label="Anything to add? Read the sentence"></textarea></label>
+      </li>
+      <li data-id="after">
+        <h3>See what a conviction does</h3>
+        <p>Under <strong>If convicted</strong>, open <strong>Firearms</strong> and then <strong>Professional licenses</strong>.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Is it clear what applies, and why?</legend><div class="picks"><label><input type="radio" name="after" value="Yes"><span>Yes</span></label><label><input type="radio" name="after" value="Partly"><span>Partly</span></label><label><input type="radio" name="after" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="after-note" rows="1" aria-label="Anything to add? See what a conviction does"></textarea></label>
+      </li>
+      <li data-id="facts">
+        <h3>Change a fact</h3>
+        <p>Look up “2702(a)(1).” Under <strong>Facts that change the score</strong>, set the deadly weapon to <strong>Used</strong> and watch the range.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Did it do what you expected?</legend><div class="picks"><label><input type="radio" name="facts" value="Yes"><span>Yes</span></label><label><input type="radio" name="facts" value="Partly"><span>Partly</span></label><label><input type="radio" name="facts" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="facts-note" rows="1" aria-label="Anything to add? Change a fact"></textarea></label>
+      </li>
+      <li data-id="case">
+        <h3>Build a case</h3>
+        <p>Choose <strong>Add to case</strong> on three charges. If the app asks about the score you tried, use it for the case. Open <strong>Case</strong> and read <strong>Total exposure</strong>.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Are the totals easy to follow?</legend><div class="picks"><label><input type="radio" name="case" value="Yes"><span>Yes</span></label><label><input type="radio" name="case" value="Partly"><span>Partly</span></label><label><input type="radio" name="case" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="case-note" rows="1" aria-label="Anything to add? Build a case"></textarea></label>
+      </li>
+      <li data-id="about">
+        <h3>Say who the defendant is</h3>
+        <p>In Case, open <strong>About the defendant</strong>, answer <strong>Yes</strong> to two or three questions and choose <strong>Save</strong>. Then scroll past Total exposure to the new section, <strong>For this defendant</strong>.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Were these the right questions?</legend><div class="picks"><label><input type="radio" name="about" value="Yes"><span>Yes</span></label><label><input type="radio" name="about" value="Partly"><span>Partly</span></label><label><input type="radio" name="about" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="about-note" rows="1" aria-label="Anything to add? Say who the defendant is"></textarea></label>
+      </li>
+      <li data-id="offer">
+        <h3>Compare an offer</h3>
+        <p>Choose <strong>Compare with an offer</strong>. Open one charge and choose <strong>Remove from the offer</strong>. Then open <strong>What the offer changes</strong>.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Could you explain it to a client from this?</legend><div class="picks"><label><input type="radio" name="offer" value="Yes"><span>Yes</span></label><label><input type="radio" name="offer" value="Partly"><span>Partly</span></label><label><input type="radio" name="offer" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="offer-note" rows="1" aria-label="Anything to add? Compare an offer"></textarea></label>
+      </li>
+      <li data-id="court">
+        <h3>Try Court view</h3>
+        <p>Choose <strong>Court view</strong>, hold the phone at arm’s length and move through the pages.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Could you answer a judge’s question from it?</legend><div class="picks"><label><input type="radio" name="court" value="Yes"><span>Yes</span></label><label><input type="radio" name="court" value="Partly"><span>Partly</span></label><label><input type="radio" name="court" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="court-note" rows="1" aria-label="Anything to add? Try Court view"></textarea></label>
+      </li>
+      <li data-id="report">
+        <h3>Save a report</h3>
+        <p>At the bottom of Case, choose <strong>Client summary</strong> and look through the preview. Then choose <strong>Save test PDF</strong> and open the file. It goes to your downloads. Do not give it to a client.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Did the preview show what you would check, and would a client understand the PDF?</legend><div class="picks"><label><input type="radio" name="report" value="Yes"><span>Yes</span></label><label><input type="radio" name="report" value="Partly"><span>Partly</span></label><label><input type="radio" name="report" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="report-note" rows="1" aria-label="Anything to add? Save a report"></textarea></label>
+      </li>
+    </ol>
+
+    <h2 id="notes">When you are done</h2>
+    <p class="no-js">
+      The questions on this page need JavaScript. Send your remarks to the person who asked you to test.
+    </p>
+    <label class="say js-only"
+      >What would stop you from using this in court?<textarea data-note="stop" rows="3"></textarea
+    ></label>
+    <label class="say js-only">What is missing?<textarea data-note="missing" rows="3"></textarea></label>
+    <label class="say js-only"
+      >Anything wrong on the law? Name the charge and what the app said.<textarea data-note="law" rows="3"></textarea
+    ></label>
+    <p class="js-only">
+      Use made-up facts in your answers too: no real client, no initials, no docket number. Send them to the person who
+      asked you to test.
+    </p>
+    <label class="check js-only"
+      ><input type="checkbox" id="browser" autocomplete="off" /><span
+        >Add this line to my answers: <span class="line" id="browser-line"></span></span
+    ></label>
+    <div class="row js-only">
+      <button type="button" class="btn" id="copy">Copy my answers</button>
+      <button type="button" class="btn quiet" id="share" hidden>Share my answers</button>
+      <button type="button" class="btn quiet" id="clear">Start over</button>
+    </div>
+    <p class="said js-only" id="said" role="status" tabindex="-1"></p>
+
+    <h2 id="home-screen">Put it on your phone</h2>
+    <p>
+      From the Home Screen it opens full screen, the way the finished app would. Open it there once while you have a
+      signal. After that it works without one.
+    </p>
+    <div class="steps">
+      <div>
+        <h3>iPhone or iPad</h3>
+        <ol>
+          <li>Open this page in Safari and tap <strong>Open the app</strong>.</li>
+          <li>Tap the Share button. If you do not see it, tap the button with three dots first.</li>
+          <li>
+            Scroll down and choose <strong>Add to Home Screen</strong>. Leave <strong>Open as Web App</strong> on, then
+            tap <strong>Add</strong>.
+          </li>
+          <li>
+            Open it once from the Home Screen while you have a signal, and leave it open for a few seconds. A case you
+            began in Safari is not there.
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h3>Android</h3>
+        <ol>
+          <li>Open this page in Chrome and tap <strong>Open the app</strong>.</li>
+          <li>Tap the menu with three dots.</li>
+          <li>
+            Choose <strong>Install and create shortcut</strong>, then <strong>Install</strong>. An older Chrome says
+            <strong>Add to Home screen</strong> or <strong>Install app</strong>.
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="limits">What to know before you judge it</h2>
+    <ul>
+      <li>This is the second test version, 0.2.0. Cases you kept in the first one do not carry over.</li>
+      <li>
+        It covers Pennsylvania felonies and misdemeanors committed on or after January&nbsp;1, 2024, and a few summary
+        offenses. It does not cover juvenile cases or federal charges.
+      </li>
+      <li>A change in the law after December 23, 2026 is not in the app.</li>
+      <li>“None found” means the app has no rule. It does not mean there is no consequence.</li>
+      <li>
+        It has been tested on a computer, in the browser software that iPhones, iPads and Android phones use. It has not
+        been tested on a real phone or tablet.
+      </li>
+      <li>
+        It has no account and no tracking, and these pages do not send what you type. GitHub, which hosts them, records
+        the internet address of each visitor.
+      </li>
+      <li>
+        What you type stays in its window until you choose Keep. A browser that opens its last windows again can bring it
+        back. What you keep stays in the browser without a password, until you erase it: your answers with “Start over” on
+        this page, and your cases in the app, in Guide under “Privacy and saved data.” Neither reaches files you
+        downloaded, copies you sent, or a backup of your device.
+      </li>
+      <li>
+        Safari can drop what you kept if you use Safari for seven days without coming back. That should not happen on the
+        Home Screen, but cases you kept in Safari do not move there.
+      </li>
+    </ul>
+
+    <h2 id="review">Reviewing it closely, or with an AI tool</h2>
+    <p>
+      The main screens, every rule, and the figures for 16&nbsp;made-up cases are also written out as plain pages
+      that need no app. <a href="./review/">Start with the overview</a>, or go straight to one part:
+    </p>
+    <ul class="links">
+      <li><a href="./review/screens/">The main screens</a></li>
+      <li><a href="./review/cases/">Worked examples</a></li>
+      <li><a href="./review/rules/">The rules and their sources</a></li>
+      <li><a href="./code/">The code</a></li>
+    </ul>
+    <p>Three sample reports, on one made-up case:</p>
+    <ul class="links">
+      <li><a href="./samples/short-report.pdf">Short report</a></li>
+      <li><a href="./samples/full-report.pdf">Full report</a></li>
+      <li><a href="./samples/client-summary.pdf">Client summary</a></li>
+    </ul>
+  </div>
+</main>
+<footer class="wrap"><p>Test version 0.2.0. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="./THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
+</body>
+</html>

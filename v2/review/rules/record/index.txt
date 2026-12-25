@@ -1,0 +1,362 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Record clearing, part 1 of 2
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/)
+
+## Record clearing
+
+### Felony record cannot be sealed by waiting {#rc-felony-never}
+
+**Applies.** This felony is outside the petition list and the automatic clean slate law. No waiting period opens sealing, by petition or automatically. The conviction stays public unless a pardon or a court order on another path changes that.
+
+- **How long:** No waiting period opens sealing.
+- **Relief:** A conditional pardon brings limited access and an unconditional pardon brings expungement. A court may expunge at age 70 or later. Each has its own entry.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 1,219 of the 2,761 lines in the listing, under 170 sections.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. The petition statute excludes F-1 and F-2 theft, forgery, trespass and mischief grades, and does not list title 75, title 30 or most title 35 felonies. Human Services Code § 481 felonies can be petitioned but are not in the offense list.
+- **Rule id:** `rc-felony-never`
+
+### Misdemeanor record cannot be sealed by waiting {#rc-misd-never}
+
+**Applies.** This misdemeanor is punishable by more than 2 years and is in a barred group: danger to the person, offenses against the family, firearms, registrable sexual offenses or corruption of minors. Neither a petition nor automatic sealing reaches it, and no waiting period opens one. The conviction stays public unless a pardon or a court order on another path changes that.
+
+- **How long:** No waiting period opens sealing.
+- **Relief:** A conditional pardon brings limited access and an unconditional pardon brings expungement. A court may expunge at age 70 or later. Each has its own entry.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 104 of the 2,761 lines in the listing, under 39 sections: 18 Pa.C.S. §§ 2504 (3 lines), 2505 (4 lines), 2701 (5 lines), 2707, 2708, 2709.1 (2 lines), 2712, 2713 (2 lines), 2713.1 (4 lines), 2715 (2 lines), 2719 (2 lines), 2902 (2 lines), 2906 (4 lines), 2910, 3027 (5 lines), 3028 (2 lines), 3126 (6 lines), 3127, 3131 (3 lines), 3133 (4 lines), 3211, 3213, 3214, 3215, 4303, 4304 (2 lines), 4305, 5903 (4 lines), 6105 (20 lines), 6106 (2 lines), 6107, 6108 (2 lines), 6110.1, 6112, 6113 (6 lines), 6115, 6116, 6122, 6301.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 9122.1(b)(1). Misdemeanor terroristic threats is carved out and has its own rule. Act 41 of 2026 put promoting and patronizing prostitution into 18 Pa.C.S. §§ 3027 and 3028, inside Article B, for offenses from September 18, 2026. Former § 5902 is outside it. No decision on the move was found.
+- **Rule id:** `rc-misd-never`
+
+### Felony record can be sealed by petition after 10 years {#rc-felony-petition}
+
+**Depends.** Third-degree felony theft, forgery and fraud, criminal mischief and criminal trespass can be sealed by court petition after 10 years free of conviction for an offense punishable by a year or more. Time alone never seals these felonies. The prosecutor can object, and the court may refuse. Sealing limits who sees the record and does not erase it. A conditional pardon is a separate path, § 9122.2(a)(4).
+
+- **Applies if:** there is no conviction in the waiting period for an offense punishable by a year or more, restitution and the $132 fee are paid, and no other conviction bars it.
+- **Bars a petition for good:** murder, a first-degree felony or an offense punishable by 20 years or more.
+- **Bars a petition for 15 years:** a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+- **Bars a petition for 10 years:** any two offenses punishable by more than 2 years.
+- **How to count:** this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction.
+- **How long:** 10 years.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 158 of the 2,761 lines in the listing, under 34 sections: 18 Pa.C.S. §§ 3304 (6 lines), 3503, 3921 (6 lines), 3922 (9 lines), 3922.1, 3923 (21 lines), 3924 (3 lines), 3925 (4 lines), 3926 (9 lines), 3927 (3 lines), 3929 (10 lines), 3929.1, 3929.3 (2 lines), 3930 (2 lines), 3931, 3932 (3 lines), 3934, 3935.1 (2 lines), 3936 (4 lines), 4101 (3 lines), 4101.1, 4103, 4105 (2 lines), 4106 (5 lines), 4106.1, 4107 (18 lines), 4107.2 (4 lines), 4116 (10 lines), 4116.1, 4117 (8 lines), 4118, 4119 (7 lines), 4120 (4 lines), 4121 (3 lines).
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 9122.1(a.1), Act 36 of 2023. First and second degree felonies are excluded.
+- **Rule id:** `rc-felony-petition`
+
+### Drug Act record may seal automatically after 10 years {#rc-drug-felony}
+
+**Depends.** A Drug Act conviction can seal automatically after 10 years if the sentence on this count was under 30 months minimum and under 60 months maximum. A petition to seal a felony after 10 years has the same limits and leaves out an F-1, an F-2 and a 20-year offense. Section 9122.3(a) lists convictions that end the 7-year automatic path for good. Whether they also end this 10-year path is not settled.
+
+- **Applies if:** the sentence on this count was under 30 months minimum and under 60 months maximum, there is no conviction in the waiting period for an offense punishable by a year or more, restitution is paid (for a petition, the $132 fee too), and no bar based on the person’s other convictions applies.
+- **May end automatic sealing, not settled:** a felony (a § 780-113 drug felony only if its sentence had a minimum of 30 months or more or a maximum of 60 months or more), an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515, any two offenses punishable by more than 2 years, or any four punishable by a year or more.
+- **Bars a petition for good:** murder, a first-degree felony or an offense punishable by 20 years or more.
+- **Bars a petition for 15 years:** a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+- **How to count:** this conviction counts as one of the two and one of the four. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies.
+- **A drug felony with a maximum over 7 years:** where the Drug Act gives it no degree, whether 18 Pa.C.S. § 106(b) makes it a felony of the first or second degree, which a petition leaves out, is not settled.
+- **An order that a court vacated:** an earlier order for limited access that a court vacated under § 9122.4 also keeps the record out of automatic sealing.
+- **How long:** 10 years.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 404 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (404 lines).
+- **Authority:** [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9102](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM); [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.4](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.004..HTM); [18 Pa.C.S. § 106(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.001.006.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Qualifying offense, § 9102, means an offense under section 13 of the Drug Act, so 35 P.S. §§ 780-113.1 and 780-113.4 are not included. § 9122.2(a)(1.1) states no grade limit. The petition route excludes F-1 and F-2 grades, § 9122.1(a.1), and a person ever convicted of an offense punishable by 20 years or more, § 9122.1(b)(2)(i), which reaches many doubled drug lines. § 9122.2(a)(1.1) is subject to § 9122.3, but § 9122.3(a) names only § 9122.2(a)(1) records. No case applying § 9122.1(a) to an ungraded drug felony was found.
+- **Rule id:** `rc-drug-felony`
+
+### Seven-year petition is disputed for this Drug Act record {#rc-drug-ungraded-petition}
+
+**Review.** Section 9122.1(a) lets a court seal an “ungraded offense which carries a maximum penalty of no more than five years” after 7 years. Section 9122.1(a.1) puts a qualifying Drug Act offense among the felonies that need 10 years. Which one governs a Drug Act felony with no stated degree is not settled, and no decision was found. Do not rely on the 7-year date.
+
+- **How long:** Not settled: 7 or 10 years.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 43 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (43 lines).
+- **Authority:** [18 Pa.C.S. § 9122.1(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.1(a.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9102](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. § 9122.1(a) read word for word on the General Assembly site on December 23, 2026: “a qualifying misdemeanor or an ungraded offense which carries a maximum penalty of no more than five years.”
+- **Rule id:** `rc-drug-ungraded-petition`
+
+### Record can be sealed only by petition, after 15 years {#rc-fifteen}
+
+**Depends.** This conviction is on a special list. It ends the 7-year automatic path to sealing for good, for every record. Whether it also ends the 10-year path for Drug Act records is not settled. It bars every petition to seal for 15 years. After that a petition is possible if the other conditions are met, and the court may refuse it.
+
+- **Applies if:** this conviction is at least 15 years old, there is no conviction in the last 7 years for an offense punishable by a year or more, restitution and the $132 fee are paid, and no bar based on the person’s other convictions applies.
+- **How long:** 15 years.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The lists in §§ 9122.1(b)(2)(ii)(C) and 9122.3(a)(2)(iv) do not mention an attempt, solicitation or conspiracy, though §§ 9122.1(b)(1) and 9122.3(a)(1) do.
+- **Reach:** 11 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 3127, 3129, 4915.1 (2 lines), 4915.2 (2 lines), 5122 (2 lines), 5510, 5515 (2 lines).
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. §§ 9122.1(b)(2)(ii), 9122.3(a)(2)(iv).
+- **Rule id:** `rc-fifteen`
+
+### Record can be sealed after 7 years, but only by petition {#rc-petition-only}
+
+**Depends.** This misdemeanor is excluded from automatic clean slate sealing. Because it is punishable by 2 years or less, a petition to seal is allowed after 7 years free of conviction for an offense punishable by a year or more. A court decides the petition.
+
+- **Applies if:** there is no conviction in the waiting period for an offense punishable by a year or more, restitution and the $132 fee are paid, and no other conviction bars it.
+- **Bars a petition for good:** murder, a first-degree felony or an offense punishable by 20 years or more.
+- **Bars a petition for 15 years:** a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+- **Bars a petition for 10 years:** any two offenses punishable by more than 2 years.
+- **How to count:** this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction.
+- **How long:** 7 years.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 91 of the 2,761 lines in the listing, under 32 sections: 18 Pa.C.S. §§ 2505 (2 lines), 2701 (8 lines), 2705, 2707, 2709 (9 lines), 2713, 2713.1 (2 lines), 2718 (2 lines), 2802 (6 lines), 2903, 2904 (5 lines), 2905, 2906 (4 lines), 3015, 3027 (5 lines), 3028 (2 lines), 3126 (2 lines), 3131 (3 lines), 3205, 3210, 3211, 3213, 3214 (2 lines), 4301 (2 lines), 5533 (6 lines), 6105 (5 lines), 6105.2, 6111 (6 lines), 6161, 6162, 6301, 7507.1 (6 lines).
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 9122.1(b)(1) bars only offenses punishable by more than two years; § 9122.3(a)(1) has no such limit. Act 41 of 2026 put promoting and patronizing prostitution into 18 Pa.C.S. §§ 3027 and 3028, inside Article B, for offenses from September 18, 2026. Former § 5902 is outside it. No decision on the move was found.
+- **Rule id:** `rc-petition-only`
+
+### Record can seal automatically after 7 years {#rc-automatic}
+
+**Depends.** A misdemeanor punishable by 2 years or less can seal automatically after 7 years free of conviction for an offense punishable by a year or more. A petition is a separate path with the same 7 years and its own bars. A prior felony, several other convictions, or certain convictions in the same case can block automatic sealing. A summary conviction can seal after 5 years.
+
+- **Applies if:** there is no conviction in the waiting period for an offense punishable by a year or more, restitution is paid (for a petition, the $132 fee too), and no other conviction bars it.
+- **Bars the 7-year automatic path for good:** a felony (a § 780-113 drug felony only if its sentence had a minimum of 30 months or more or a maximum of 60 months or more), an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515, any two offenses punishable by more than 2 years, or any four punishable by a year or more.
+- **Bars automatic sealing of this record:** a conviction in the same case for an offense punishable by 5 years or more (not settled for a § 780-113 offense sentenced to under 30 months minimum and under 60 months maximum) or, at any grade, for one that involves danger to the person, the family, firearms, a registrable sexual offense, cruelty to an animal (§ 5533) or corruption of minors (§ 6301).
+- **Bars a petition for good:** murder, a first-degree felony or an offense punishable by 20 years or more.
+- **Bars a petition for 15 years:** a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+- **Bars a petition for 10 years:** any two offenses punishable by more than 2 years.
+- **How to count:** this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies.
+- **An order that a court vacated:** an earlier order for limited access that a court vacated under § 9122.4 also keeps the record out of automatic sealing.
+- **A § 780-113 record:** whether the same-case bar reaches it is not settled, § 9122.3(b). It also has a 10-year automatic path, § 9122.2(a)(1.1), and whether the convictions that end the 7-year path for good also end that one is not settled.
+- **How long:** 7 years.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 432 of the 2,761 lines in the listing, under 156 sections.
+- **Authority:** [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.4](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.004..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Same-case bar: a conviction in the case punishable by 5 years or more, or a § 9122.3(a) offense. Schedule V violations of 35 P.S. § 780-113(a)(14) and (30) are misdemeanors under § 780-113(f)(4). Sections 780-114 and 780-115 double the term to 2 years and do not change the grade. A second racing offense, 75 § 3367(d)(2), has a 6-month maximum and has been a summary offense since Act 103 of 2024; the Commission lists it as a misdemeanor. § 9799.55 names § 5902(b) where the actor promoted the prostitution of a minor, for offenses from 1996 to 2012. That record would be petition only.
+- **Rule id:** `rc-automatic`
+
+### Summary record can seal automatically after 5 years {#rc-summary}
+
+**Depends.** The Vehicle Code makes racing a summary offense, and a heavier penalty for a repeat offense does not change that. A summary conviction can seal automatically 5 years after the judgment, once restitution is paid. After 5 years free of arrest or prosecution, a person can also petition to expunge it. The sentencing list calls a repeat offense a misdemeanor, so confirm how the court graded it.
+
+- **Applies if:** the court graded the conviction as a summary offense, restitution and the fee are paid, and no more serious conviction in the same case blocks it.
+- **How long:** 5 years.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3367.
+- **Authority:** [75 Pa.C.S. § 3367(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.067.000..HTM); [75 Pa.C.S. § 6502(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.065.002.000..HTM); [18 Pa.C.S. § 9122.2(a)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122(b)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM); [18 Pa.C.S. § 9122.3(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** not stated. All four sections were read as raw text on the General Assembly’s site on December 23, 2026. This listing line covers offenses through September 15, 2025. Before Act 103 of 2024 the repeat penalty was in 75 Pa.C.S. § 6503(a), which did not name a grade.
+- **Rule id:** `rc-summary`
+
+### Summary record can seal automatically after 5 years {#rc-summary-offense}
+
+**Depends.** A summary conviction is sealed automatically 5 years after the judgment, once court-ordered restitution and the fee are paid. After 5 years free of arrest or prosecution following the conviction, a person can also petition to expunge it. A conviction in the same case for an offense punishable by 5 years or more, or for one listed in § 9122.3(a), stops automatic sealing.
+
+- **Applies if:** restitution and the fee are paid, and no other conviction in the same case blocks it.
+- **How long:** 5 years.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** 4 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5503 (4 lines).
+- **Authority:** [18 Pa.C.S. § 9122.2(a)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122(b)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM); [18 Pa.C.S. § 9122.3(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read on December 25, 2026. Section 9122.3(b) bars limited access to “an otherwise qualifying conviction” beside a conviction in the same case for an offense punishable by five or more years or one listed in subsection (a). The app follows those words. Section 9122.2(a)(3), for a summary offense, does not name the exceptions of § 9122.3, as (a)(1) and (1.1) do, and no decision on that difference was found.
+- **Rule id:** `rc-summary-offense`
+
+### Record can be sealed by petition after 7 years {#rc-misd-petition}
+
+**Depends.** This misdemeanor is punishable by more than 2 years and no more than 5, so it is not covered by the automatic 7-year rule. A court petition to seal is allowed after 7 years free of conviction for an offense punishable by a year or more.
+
+- **Applies if:** there is no conviction in the waiting period for an offense punishable by a year or more, restitution and the $132 fee are paid, and no other conviction bars it.
+- **Bars a petition for good:** murder, a first-degree felony or an offense punishable by 20 years or more.
+- **Bars a petition for 15 years:** a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+- **Bars a petition for 10 years:** any two offenses punishable by more than 2 years.
+- **How to count:** this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction.
+- **How long:** 7 years.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 447 of the 2,761 lines in the listing, under 80 sections.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Misdemeanor Drug Act offenses in this group may also seal automatically after 10 years as qualifying offenses, § 9122.2(a)(1.1). See rc-drug-felony.
+- **Rule id:** `rc-misd-petition`
+
+### Another conviction here bars sealing this record by waiting {#rc-other-never}
+
+**Applies.** A person convicted of murder, a first-degree felony, or an offense punishable by 20 years or more cannot petition to seal any record. A felony that is not a § 780-113 drug offense also ends automatic sealing. No waiting period changes either. The conviction stays public unless a pardon or a court order on another path changes that.
+
+- **How long:** No waiting period opens sealing.
+- **Relief:** A conditional pardon brings limited access and an unconditional pardon brings expungement. A court may expunge at age 70 or later. Each has its own entry.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. § 9122.1(b)(2)(i). It speaks only in a case that holds two or more convictions.
+- **Rule id:** `rc-other-never`
+
+### Another conviction here bars sealing this record by waiting {#rc-other-never-automatic}
+
+**Applies.** A person convicted of murder, a first-degree felony, or an offense punishable by 20 years or more cannot petition to seal any record. A felony that is not a § 780-113 drug offense also ends automatic sealing. No waiting period changes either. The conviction stays public unless a pardon or a court order on another path changes that.
+
+- **How long:** No waiting period opens sealing.
+- **Relief:** A conditional pardon brings limited access and an unconditional pardon brings expungement. A court may expunge at age 70 or later. Each has its own entry.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9122.1(b)(2)(i), 9122.3(a)(2)(i). A Drug Act felony punishable by 20 years or more bars the petition too, but whether it ends automatic sealing turns on the sentence imposed (§ 9102, “qualifying offense”), so beside one alone the app shows “Another conviction here bars a petition to seal this record.”
+- **Rule id:** `rc-other-never-automatic`
+
+### Another conviction here bars a petition to seal this record {#rc-other-drug-petition}
+
+**Applies.** A person convicted of murder, a first-degree felony, or an offense punishable by 20 years or more cannot petition to seal any record. That leaves only automatic sealing after 10 years, and whether another conviction blocks that for a Drug Act record is not settled.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9122.1(b)(2)(i), 9122.2(a)(1.1). § 9122.3(a) lists the bars on automatic sealing but names only § 9122.2(a)(1) records.
+- **Rule id:** `rc-other-drug-petition`
+
+### Another conviction here delays a petition to seal for 15 years {#rc-other-fifteen}
+
+**Depends.** A felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense blocks every petition to seal for 15 years. So does indecent exposure, failing to comply with registration, abuse of a corpse, or one of three rarer offenses. A first-degree felony bars a petition for good. Automatic sealing ends too, except perhaps for a Drug Act record.
+
+- **Applies if:** the conviction that brings the delay is at least 15 years old, there is no conviction in the last 7 years (10 for a felony record) for an offense punishable by a year or more, restitution and the $132 fee are paid, and no bar based on the person’s other convictions applies.
+- **How long:** 15 years.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9122.1(b)(2)(ii)(A), (C), 9122.3(a)(2)(i), (iv), (b). The three rarer offenses are 18 Pa.C.S. §§ 3129, 5122 and 5515.
+- **Rule id:** `rc-other-fifteen`
+
+### Another conviction here delays a petition to seal for 15 years {#rc-other-fifteen-automatic}
+
+**Depends.** A felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense blocks every petition to seal for 15 years. So does indecent exposure, failing to comply with registration, abuse of a corpse, or one of three rarer offenses. A first-degree felony bars a petition for good. Automatic sealing ends too, except perhaps for a Drug Act record.
+
+- **Applies if:** the conviction that brings the delay is at least 15 years old, there is no conviction in the last 7 years (10 for a felony record) for an offense punishable by a year or more, restitution and the $132 fee are paid, and no bar based on the person’s other convictions applies.
+- **How long:** 15 years.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. The same rule, for a record that could otherwise seal automatically.
+- **Rule id:** `rc-other-fifteen-automatic`
+
+### Another conviction here leaves only a petition to seal this record {#rc-other-petition}
+
+**Depends.** A felony that is not a § 780-113 drug offense ends automatic sealing of a person’s misdemeanors. So does a conviction in the same case for an offense punishable by 5 years or more, or for one that involves danger to the person, the family, firearms, registration, corruption of minors or cruelty to an animal. A petition is still allowed after 7 years free of conviction for an offense punishable by a year or more.
+
+- **Applies if:** there is no conviction in the waiting period for an offense punishable by a year or more, restitution and the $132 fee are paid, and no other conviction bars it.
+- **Bars a petition for good:** murder, a first-degree felony or an offense punishable by 20 years or more.
+- **Bars a petition for 15 years:** a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+- **Bars a petition for 10 years:** any two offenses punishable by more than 2 years.
+- **How to count:** this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction.
+- **How long:** 7 years.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. § 9122.3(a)(2)(i), (b), (c). A Drug Act offense punishable by 5 years or more has its own entry.
+- **Rule id:** `rc-other-petition`
+
+### Another conviction here bars automatic sealing of a summary record {#rc-other-summary}
+
+**Applies.** A summary conviction is not sealed automatically if the same case holds a conviction for an offense punishable by 5 years or more, or for one listed in § 9122.3(a), such as simple assault, indecent exposure or corruption of minors. After 5 years free of arrest or prosecution following the summary conviction, a person can still petition to expunge it.
+
+- **How long:** 5 years for a petition to expunge.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.3(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122(b)(3)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on a saved copy of the General Assembly page. § 9122.3(b). Beside a Drug Act offense punishable by 5 years or more the point is not settled and has its own entry.
+- **Rule id:** `rc-other-summary`
+
+### Other convictions here bar sealing this record by waiting {#rc-other-never-both}
+
+**Applies.** Two convictions here together bar sealing. The Drug Act offense punishable by 20 years or more bars every petition to seal, and another conviction in this case ends automatic sealing. No waiting period changes either. The conviction stays public unless a pardon or a court order on another path changes that.
+
+- **How long:** No waiting period opens sealing.
+- **Relief:** A conditional pardon brings limited access and an unconditional pardon brings expungement. A court may expunge at age 70 or later. Each has its own entry.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9122.1(b)(2)(i), 9122.3(a)(2), (b). It speaks only in a case with three or more convictions.
+- **Rule id:** `rc-other-never-both`
+
+### Another conviction here bars a petition to seal this record {#rc-other-drug-twenty}
+
+**Applies.** A person convicted of an offense punishable by 20 years or more cannot petition to seal any record. That leaves only automatic sealing. A drug sentence with a minimum of 30 months or more, or a maximum of 60 months or more, ends that too. So do three or more felonies on the docket, and other convictions can. Otherwise it is not settled whether this record can still seal automatically.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9102](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9102 (“qualifying offense”), 9122.1(b)(2)(i), 9122.3(a)(2)(i), (b). It speaks where the drug offense is the only conviction here that touches automatic sealing. Where another one ends it, see “Other convictions here bar sealing this record.” No decision on the point was found. A docket with more than two felony convictions is never counted as one conviction, § 9122.3(a.1), so three felonies end the 7-year automatic path under (a)(2)(ii), whatever the drug sentence.
+- **Rule id:** `rc-other-drug-twenty`
+
+### Automatic sealing is unsettled beside the drug conviction here {#rc-other-beside-drug}
+
+**Review.** An offense here carrying 5 years or more ends automatic sealing. Section 9122.3(b) says this “shall not apply to a qualifying offense.” This record does not inherit that drug exception. Whether the words reach it is not settled. A drug sentence of 30 months or more minimum or 60 or more maximum ends it for good. So do three or more felonies on the docket, or two on different tracking numbers. A petition is separate.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9102](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM); [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9102 (“qualifying offense”), 9122.1(a), (b)(2)(i), 9122.3(a)(2)(i), (b). No decision on the point was found. A docket with more than two felony convictions is never counted as one conviction, § 9122.3(a.1), so three felonies end the 7-year automatic path under (a)(2)(ii), whatever the drug sentence.
+- **Rule id:** `rc-other-beside-drug`
+
+### Automatic sealing is unsettled because of another conviction here {#rc-other-drug-automatic}
+
+**Review.** A non-drug felony, or one of six offenses such as indecent exposure, ends the 7-year automatic path for good. Whether it also closes the separate 10-year path for Drug Act records is not settled. A petition after 7 years is separate. One of the six, or a violent, family, firearm or registration felony, bars every petition for 15 years. Whether § 9122.3(c) lifts that bar is not settled.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9122.1(b)(2), 9122.2(a)(1), (1.1), 9122.3(a). The six are 18 Pa.C.S. §§ 3127, 3129, 4915.1 or 4915.2, 5122, 5510 and 5515. No decision on the point was found.
+- **Rule id:** `rc-other-drug-automatic`
+
+### Another conviction here bars a petition to seal this record {#rc-other-drug-petition-both}
+
+**Applies.** A person convicted of murder, a first-degree felony, or an offense punishable by 20 years or more cannot petition to seal any record. That leaves only automatic sealing after 10 years, and whether another conviction blocks that for a Drug Act record is not settled.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9102, 9122.1(b)(2)(i), 9122.2(a)(1.1), 9122.3(a), (b). The same words as the entry for a longer Drug Act misdemeanor. Here a conviction in the case also ends the 7-year automatic path, so only the 10-year path is left.
+- **Rule id:** `rc-other-drug-petition-both`
+
+### Another conviction here bars a petition to seal this record {#rc-other-drug-twenty-drug}
+
+**Applies.** A person convicted of an offense punishable by 20 years or more cannot petition to seal any record. Automatic sealing after 7 years stays open only if that drug offense was sentenced to under 30 months minimum and under 60 months maximum, and never with three or more felonies on the docket. If it is closed, whether the 10-year automatic path for Drug Act records stays open is not settled.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9102](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** high. Read word for word on the General Assembly site on December 24, 2026. §§ 9102, 9122.1(b)(2)(i), 9122.2(a)(1), (1.1), 9122.3(a)(2)(i). § 9122.3(c) says that an offense eligible for clean slate is also eligible for a petition. The app reads the bar on the person in § 9122.1(b)(2)(i) to control. A docket with more than two felony convictions is never counted as one conviction, § 9122.3(a.1), so three felonies end the 7-year automatic path under (a)(2)(ii), whatever the drug sentence.
+- **Rule id:** `rc-other-drug-twenty-drug`
+
+### Automatic sealing is unsettled beside another offense here {#rc-other-drug-same-case}
+
+**Review.** Another offense in this case is punishable by 5 years or more, or is in a group listed in § 9122.3(a). That ends automatic sealing for other records here. Section 9122.3(b) adds that it “shall not apply to a qualifying offense.” Whether those words protect this Drug Act record, or only keep a drug conviction from blocking other records, is not settled. A petition is separate, and some convictions bar or delay it.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.3(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9102](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM); [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM).
+- **Drafting confidence (not a legal opinion):** medium. §§ 9102 (“qualifying offense”), 9122.3(b), read in the official text in December 2026. No decision on the last sentence of § 9122.3(b) was found. Question R29 for the attorney.
+- **Rule id:** `rc-other-drug-same-case`
+
+### Automatic sealing turns on the sentence for the drug felony here {#rc-other-drug-sentence}
+
+**Depends.** This record can seal automatically after 7 years only if the drug felony here was sentenced to under 30 months minimum and under 60 months maximum. A longer sentence ends the 7-year path for good, and so do three or more felonies on the docket or two on different tracking numbers. Whether the 10-year path for Drug Act records then stays open is not settled. A petition after 7 years is separate and has its own bars.
+
+- **Applies if:** the sentence for the drug felony here was under 30 months minimum and under 60 months maximum, there is no conviction in the waiting period for an offense punishable by a year or more, restitution is paid (for a petition, the $132 fee too), and no other bar based on the person’s convictions applies.
+- **Bars the 7-year automatic path for good:** a felony (a § 780-113 drug felony only if its sentence had a minimum of 30 months or more or a maximum of 60 months or more), an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515, any two offenses punishable by more than 2 years, or any four punishable by a year or more.
+- **Bars a petition for good:** murder, a first-degree felony or an offense punishable by 20 years or more.
+- **Bars a petition for 15 years:** a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more.
+- **Bars a petition for 10 years:** any two offenses punishable by more than 2 years.
+- **How to count:** this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies.
+- **How long:** 7 years.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9102](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM).
+- **Drafting confidence (not a legal opinion):** not stated. A docket with more than two felony convictions is never counted as one conviction, § 9122.3(a.1), so three felonies end the 7-year automatic path under (a)(2)(ii), whatever the drug sentence.
+- **Rule id:** `rc-other-drug-sentence`
+
+### 10-year automatic sealing is unsettled beside a conviction here {#rc-drug-ten-unsettled}
+
+**Review.** A Drug Act record can seal automatically after 10 years if the sentence on this count was under 30 months minimum and under 60 months maximum. Another conviction here is of a kind that § 9122.3 treats as a bar, and whether that closes this path is not settled. A petition to seal a felony after 10 years has the same limits. Murder, a first-degree felony or a 20-year offense bars it for good, and others delay it.
+
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM); [18 Pa.C.S. § 9102](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM); [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM).
+- **Drafting confidence (not a legal opinion):** medium. § 9122.2(a)(1.1) is “subject to the exceptions under section 9122.3,” but § 9122.3(a) names only § 9122.2(a)(1) records, and § 9122.3(b) “shall not apply to a qualifying offense.” No decision was found. Questions R29 and R30 for the attorney. This path and the petition are two answers for one record.
+- **Rule id:** `rc-drug-ten-unsettled`
+
+### Sealing turns on the grade of the underlying offense {#rc-unknown}
+
+**Depends.** The grade and maximum follow another offense. Most felonies cannot be sealed by waiting. A misdemeanor punishable by 5 years or less may be sealed after 7 years, but not if it is punishable by more than 2 years and involves danger to the person (except terroristic threats), the family, firearms, a registrable sexual offense or § 6301(a)(1). Murder, an F-1 or a 20-year offense on the record bars every petition.
+
+- **Applies if:** the underlying offense is of a kind and grade that can be sealed, and no other conviction bars it.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 7 of the 2,761 lines in the listing, under 7 sections: 18 Pa.C.S. §§ 901, 902, 903, 2710, 2717, 3016, 3311.
+- **Authority:** [18 Pa.C.S. § 9122.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM); [18 Pa.C.S. § 9122.2](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM); [18 Pa.C.S. § 9122.3](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM).
+- **Drafting confidence (not a legal opinion):** high.
+- **Rule id:** `rc-unknown`
+

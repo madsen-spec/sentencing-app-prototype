@@ -1,0 +1,47 @@
+﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+
+# Programs and supervision, part 3 of 3
+
+These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
+
+[Part 1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/) · Part 3 (this page)
+
+## Probation without verdict
+
+### No probation without verdict while this charge is open {#pwv-charge}
+
+**Applies.** The court may not place a person on probation without verdict while a charge under clause (14), (30) or (37) of § 780-113(a) is pending. The bar follows the person, so a plea to simple possession does not open this route as long as this charge stands. Whether it opens once this charge is withdrawn, dismissed or amended is not settled.
+
+- **Applies if:** the bar reaches an attempt, a solicitation or a conspiracy, which is charged under the Crimes Code and which the statute does not mention.
+- **Relief:** Section 780-118 is a separate treatment route before trial for a nonviolent crime. It needs a request, a court-appointed physician, and the agreement of the Commonwealth and the court. It does not list this clause as a bar.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 315 of the 2,761 lines in the listing, under 1 section: 35 P.S. § 780-113 (315 lines).
+- **Authority:** [35 P.S. § 780-117(1)(vi)](https://codes.findlaw.com/pa/title-35-ps-health-and-safety/pa-st-sect-35-780-117/); [35 P.S. § 780-118](https://codes.findlaw.com/pa/title-35-ps-health-and-safety/pa-st-sect-35-780-118/); [Commonwealth v. Berryman, 437 Pa. Super. 258, 270–71, 276–77, 312–13, 649 A.2d 961 (1994) (en banc)](https://static.case.law/pa-super/437/html/0258-01.html) (persuasive).
+- **Drafting confidence (not a legal opinion):** high. The present words are “is charged with violating.” Berryman and Weris (en banc, November 1, 1994) read the former words “was charged” and barred people who pleaded to the clause (30) count itself. The section was last amended on December 28, 1994 (P.L.1406, No.164). Read in the official act text and on a mirror on December 25, 2026. No citator was used.
+- **Rule id:** `pwv-charge`
+
+### Probation without verdict: conditions to check {#pwv-route}
+
+**Depends.** After a guilty or no contest plea to a nonviolent Drug Act offense the court may place the person on probation without a verdict. It may refuse even when every condition is met. Completion brings discharge and dismissal, which is not a conviction under state law. Federal immigration law still treats it as a conviction. After a violation the court may enter judgment and sentence, or continue the probation.
+
+- **Applies if:** the plea, the proof of drug dependency, the person’s earlier record and every pending charge meet § 780-117, and the court agrees.
+- **What the app already asks:** the app asks if probation without verdict is being considered. Then it asks about the plea, the proof of drug dependency, earlier convictions, earlier ARD, separate episodes, juvenile adjudications, a pending charge under clause (14), (30) or (37), and earlier use. An answer that closes the route makes the rule say so, with the reason. With every answer in favor it says that the court may consider it, and never that the person will get it.
+- **How long:** No longer than the maximum for this offense.
+- **Relief:** After discharge the records are expunged, once, § 780-119(a). A person charged under clause (30) has no such right for that charge and has to file a petition, which the court weighs. Whether a possession charge filed beside it is expunged as of right is not settled. Section 780-118 is a separate treatment route before trial. A person who is not a U.S. citizen needs immigration advice before any plea, admission or testimony about drug dependency, because drug abuse or addiction can be a ground for deportation without a conviction.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 131 of the 2,761 lines in the listing, under 3 sections: 35 P.S. §§ 780-113 (123 lines), 780-113.1 (5 lines), 780-113.4 (3 lines).
+- **Authority:** [35 P.S. § 780-117](https://codes.findlaw.com/pa/title-35-ps-health-and-safety/pa-st-sect-35-780-117/); [35 P.S. § 780-119(a), (c)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM); [35 P.S. § 780-118](https://codes.findlaw.com/pa/title-35-ps-health-and-safety/pa-st-sect-35-780-118/); [Commonwealth v. Severns, 444 Pa. Super. 47, 49–51, 663 A.2d 210 (1995)](https://static.case.law/pa-super/444/html/0047-01.html); [Commonwealth v. Iacino, 270 Pa. Super. 350, 353–54, 411 A.2d 754 (1979)](https://static.case.law/pa-super/270/html/0350-01.html); [8 U.S.C. §§ 1101(a)(48)(A), 1227(a)(2)(B)(ii)](https://www.law.cornell.edu/uscode/text/8/1101); [Acosta v. Ashcroft, 341 F.3d 218 (3d Cir. 2003)](https://www2.ca3.uscourts.gov/opinarch/012316p.pdf).
+- **Drafting confidence (not a legal opinion):** medium. The act does not define “nonviolent” (§ 780-102). The clause (16) maximum of three years needs a final prior conviction under the act, which closes this route. The section was last amended on December 28, 1994 (P.L.1406, No.164). Read in the official act text and on a mirror on December 25, 2026. No citator was used.
+- **Rule id:** `pwv-route`
+
+### No probation without verdict beside the other drug charge {#pwv-beside}
+
+**Applies.** Another charge in this case is under clause (14), (30) or (37) of § 780-113(a). While that charge is pending the court may not place the person on probation without verdict, for this offense either. Whether the route opens once that charge is withdrawn, dismissed or amended is not settled.
+
+- **Relief:** Section 780-118 is a separate treatment route before trial for a nonviolent crime. It needs the agreement of the Commonwealth and the court.
+- **Attempt, solicitation or conspiracy:** the app checks the charges in the case together.
+- **Reach:** Shown only when a certain other charge is in the same case.
+- **Authority:** [35 P.S. § 780-117(1)(vi)](https://codes.findlaw.com/pa/title-35-ps-health-and-safety/pa-st-sect-35-780-117/); [35 P.S. § 780-118](https://codes.findlaw.com/pa/title-35-ps-health-and-safety/pa-st-sect-35-780-118/); [Commonwealth v. Berryman, 437 Pa. Super. 258, 270–71, 276–77, 312–13, 649 A.2d 961 (1994) (en banc)](https://static.case.law/pa-super/437/html/0258-01.html) (persuasive).
+- **Drafting confidence (not a legal opinion):** high. The section was last amended on December 28, 1994 (P.L.1406, No.164). Read in the official act text and on a mirror on December 25, 2026. No citator was used.
+- **Rule id:** `pwv-beside`
+

@@ -1,0 +1,45 @@
+/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+# The omnibus scores of 204 Pa. Code § 303a.11, copied by hand.
+#
+# Source: the official Pennsylvania Code page of § 303a.11, read on December 25, 2026 (effective through 56 Pa.B. 6640, October 3, 2026).
+# The same three tables stand on page 13 of the Commission's list of unpublished offenses. Both were read, and they agree.
+# This file is not made from the app and is never regenerated from it. If the two differ, look at the page.
+#
+# The tables are a fallback. § 303a.3(a)(4) uses them for "any offense not listed in § 303a.9 or § 303a.10".
+
+[a] General: statutory class | score | prior offense group
+F-1 + (max > 20 years) | 22 | POG3/POG4
+F-1 | 14 | POG3
+F-2 | 11 | POG3
+F-3 | 9 | POG2
+Felony Not Classified | 9 | POG2
+M-1 | 7 | POG1
+M-2 | 4 | POG1
+M-3 | 2 | POG1
+Misdemeanor Not Classified | 2 | POG1
+
+[b] Boating under the influence, 30 Pa.C.S. § 5502: mandatory minimum | score. A later offense at the first step adds 1, up to 15.
+1 year or more | 13
+90 days to under 1 year | 9
+30 days to under 90 days | 8
+under 30 days | 7
+6 months of probation | 4
+
+[b class] The score of the class, where it is higher
+M-1 | 7
+M-2 | 4
+M | 2
+
+[c] Driving under the influence, 75 Pa.C.S. § 3802: mandatory minimum | score. A later offense at the first step adds 1, up to 15.
+1 year or more | 13
+90 days to under 1 year | 9
+30 days to under 90 days | 8
+under 30 days | 7
+6 months of probation | 4
+
+[c class] The score of the class, where it is higher
+F-2 | 11
+F-3 | 9
+M-1 | 7
+M-2 | 4
+M | 2
