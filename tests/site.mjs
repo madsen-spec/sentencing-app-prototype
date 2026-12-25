@@ -4,6 +4,7 @@
    The exit code is 1 when a test fails and 2 when no test has the name asked for. */
 import { spawn } from 'node:child_process';
 import http from 'node:http';
+import net from 'node:net';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { serve } from '../tools/site/screens.mjs';
@@ -376,22 +377,49 @@ test('tasks: all of them, one after another', async () => {
 });
 const NO_WORKER = 'this build of the engine has no service worker',
   worker = p => p.evaluate(() => 'serviceWorker' in navigator);
-/* The connection is really cut: this test has a server of its own, and shuts it. */
+/* A relay between the browser and the site that is online. */
+async function relay() {
+  const open = new Set(),
+    keep = s => {
+      open.add(s);
+      s.on('error', () => {}).on('close', () => open.delete(s));
+    },
+    srv = http.createServer((q, r) => r.writeHead(502).end());
+  srv.on('connection', keep);
+  srv.on('connect', (q, s, head) => {
+    const [host, port] = q.url.split(':'),
+      up = net.connect(+port, host, () => {
+        s.write('HTTP/1.1 200 OK\r\n\r\n');
+        up.write(head);
+        up.pipe(s).pipe(up);
+      });
+    keep(up);
+    up.on('close', () => s.destroy());
+  });
+  await new Promise(done => srv.listen(0, '127.0.0.1', done));
+  return {
+    proxy: { server: `http://127.0.0.1:${srv.address().port}` },
+    close: () => {
+      srv.close();
+      open.forEach(s => s.destroy());
+    },
+  };
+}
+/* The connection is really cut: this test has a server of its own, or online a relay, and shuts it. */
 test('app: opens and works with no connection', async () => {
-  const own = local && (await serve('dist-site', new URL(address).pathname)),
-    p = await visit('', 'phone', { serviceWorkers: 'allow' }, own?.url);
-  await p.goto((own?.url || url) + 'app/');
+  const own = local ? await serve('dist-site', new URL(address).pathname) : await relay(),
+    p = await visit('', 'phone', { serviceWorkers: 'allow', ...(own.proxy && { proxy: own.proxy }) }, own.url);
+  await p.goto((own.url || url) + 'app/');
   await p.waitForSelector('.tabs');
   if (!(await worker(p))) {
-    own?.close();
+    own.close();
     await close(p);
     return NO_WORKER;
   }
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => 1));
   await p.waitForFunction(async () => (await caches.keys()).length > 0);
   await p.waitForTimeout(1500);
-  if (own) own.close();
-  else await p.context().setOffline(true);
+  own.close();
   await p.reload();
   await p.waitForSelector('.tabs');
   await add(p, 'burglary');
