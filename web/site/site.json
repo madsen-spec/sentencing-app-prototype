@@ -1,0 +1,4 @@
+{
+  "note": "The public address of the test site, with a slash at the end. tools/site.mjs prints it in the plain-text copies, where a short link would lead nowhere.",
+  "address": "https://madsen-spec.github.io/sentencing-app-prototype/"
+}

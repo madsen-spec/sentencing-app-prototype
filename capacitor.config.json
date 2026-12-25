@@ -1,0 +1,13 @@
+{
+  "appId": "com.example.colloquy",
+  "appName": "Colloquy",
+  "webDir": "dist",
+  "server": { "errorPath": "update.html" },
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false, "minWebViewVersion": 111 },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "showSpinner": false, "androidSplashResourceName": "launch" },
+    "Keyboard": { "resize": "native" },
+    "SystemBars": { "initialViewportFitValueHint": "cover" }
+  }
+}

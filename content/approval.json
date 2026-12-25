@@ -1,0 +1,7 @@
+{
+  "note": "Leave date empty until an attorney has approved the consequence rules. Once it holds a date (YYYY-MM-DD), every draft notice in the app and the PDFs changes to that review date. Put the web address of the privacy policy in privacyPolicy and a link to it appears under Guide, Privacy and saved data. Apple asks for that link inside the app. maker and makerSite print a name and a site at the foot of Guide, Sources and limits. Empty, they print nothing.",
+  "date": "",
+  "privacyPolicy": "",
+  "maker": "",
+  "makerSite": ""
+}

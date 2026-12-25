@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark from tools/icons.mjs in the accent color. Keep the two in step. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="116dp"
+    android:height="116dp"
+    android:viewportWidth="652"
+    android:viewportHeight="652">
+    <group
+        android:translateX="-186"
+        android:translateY="-186">
+        <path
+            android:pathData="M687.3 706.7A262 262 0 1 1 687.3 317.3"
+            android:strokeWidth="128"
+            android:strokeColor="@color/colorAccent"
+            android:strokeAlpha="0.4"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M260.1 439.8A262 262 0 0 1 502.9 250.2"
+            android:strokeWidth="128"
+            android:strokeColor="@color/colorAccent" />
+    </group>
+</vector>

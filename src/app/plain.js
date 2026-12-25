@@ -1,0 +1,493 @@
+/* The client summary in its own words. Every sentence is in content/plain.json, so the wording can be read and changed there. This file only decides which ones print, and in what order. */
+import plain from '../../content/plain.json';
+import {
+  NOT_BY_CONVICTION,
+  boards,
+  byArea,
+  cap,
+  chargesOf,
+  conditionsOf,
+  forClient,
+  isDui,
+  minimums,
+  needs,
+} from './model.js';
+import { RANK } from './areas.js';
+
+/* ---- figures ---- */
+const shape = (s, whole) =>
+  new RegExp(
+    (whole ? '^' : '') + s.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '(.+?)') + (whole ? '$' : ''),
+    whole ? '' : 'g',
+  );
+const WHOLE = plain.figures.whole.map(([a, b]) => [shape(a, true), b]),
+  PARTS = plain.figures.parts.map(([a, b]) => [shape(a), b]);
+/* A phrase the app prints, in the client's words. “Charge 2” loses its capital when it no longer opens the sentence. */
+export function tell(text) {
+  const hit = WHOLE.find(([re]) => re.test(text)),
+    out = hit
+      ? text.replace(hit[0], (...m) =>
+          hit[1].replace(/\{(\d)\}/g, (_, n, at) => (at ? m[n].replace(/^Charge/, 'charge') : m[n])),
+        )
+      : text;
+  return PARTS.reduce((t, [re, to]) => t.replace(re, to), out);
+}
+export const known = text =>
+  WHOLE.some(([re]) => re.test(text)) || PARTS.some(([re]) => new RegExp(re.source).test(text));
+/* A sentence ends with a period. A bare figure does not. */
+export const ended = t =>
+  /[.”]$/.test(t) ||
+  !/\. |\b(?:is|are|was|were|has|have|had|must|may|could|depends?|appl(?:y|ies)|injured|weighed)\b/.test(t)
+    ? t
+    : t + '.';
+const low = t => t.charAt(0).toLowerCase() + t.slice(1);
+/* “(charge 1)” goes inside the sentence, so the period before it comes out, even one that stands before a closing quotation mark. */
+export const tagged = (text, charges) => (charges ? text.replace(/\.(”?)$/, '$1') + ` (${charges}).` : text);
+/* What may help speaks of “this record” and “other convictions,” so there the charge comes first. */
+export const led = (text, charges, side = '') => (charges ? `${cap(charges)}${side}: ${low(text)}` : text);
+/* An offense that was chosen by its grade, and the facts that moved a score. */
+export const clientName = v => plain.figures.grades[v.row.grade] || `An offense with a gravity score of ${v.row.ogs}`;
+export const clientFacts = v => {
+  const l = v.applied.map(a => plain.figures.facts[a.replace(/, [+−]\d+$/, '')]).filter(Boolean);
+  return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
+};
+/* The guideline range is a range for the minimum, and the sheet always says so. */
+export const rangeWords = (words, min) =>
+  !min
+    ? tell(words)
+    : /^At least /.test(words)
+    ? `A minimum of ${words.slice(9)} or more`
+    : /^\d/.test(words)
+    ? 'A minimum of ' + words
+    : tell(words);
+export const clientRange = v =>
+  !v.range
+    ? tell(needs(v))
+    : rangeWords(v.range.words, v.range.min) +
+      (v.range.rc && !v.noRc ? ', or probation with strict conditions such as house arrest, if you qualify' : '');
+/* The shortest sentence the law requires, first as an answer, then each one that turns on a fact. */
+export function clientMinimum(v) {
+  const list = minimums(v),
+    facts = conditionsOf(v).length > 0 && list[0].status === 'depends' && !v.info.minimum.note;
+  const l = [
+    facts && 'It depends on the facts.',
+    ...list.map(k => (k.caution ? tell(k.text).replace(/\.?$/, '. ') + tell(k.caution) : tell(k.text))),
+  ].filter(Boolean);
+  return l.length > 1 ? l.map(t => t.replace(/\.?$/, '.')) : [ended(l[0])];
+}
+/* What the law adds to the totals. Notes on which charges merge are for the lawyer, so the client gets one line that covers them. */
+export function clientNotes(v) {
+  const merges = n => plain.figures.merge.starts.some(s => n.text.startsWith(s)),
+    out = v.notes.filter(n => !n.lawyer && !merges(n)).map(n => tell(n.text));
+  /* What a statute says about release, for a charge that is counted. An attempt is not named there. */
+  const own = plain.figures.notes.flatMap(([cite, say]) => {
+    const at = v.live
+      .filter(x => x.counted && x.row.entry && !x.row.adjustments?.inchoate && x.row.entry.cite.startsWith(cite))
+      .map(x => x.id);
+    return at.length ? [tagged(say, at.length < v.live.length ? chargesOf(at) : '')] : [];
+  });
+  return [...own, ...out, ...(v.notes.some(merges) ? [plain.figures.merge.say] : [])];
+}
+
+/* ---- consequences ---- */
+/* Work rules that reach people who have not said what they do. The rest appear once the lawyer says the client does that work. */
+export const WORK_FOR_ALL = new Set(['childcare', 'school', 'eldercare', 'hiring']);
+export const GROUPS = {
+  firearms: 'Firearms',
+  driving: 'Driving',
+  registration: 'Sex offender registration',
+  work: 'Work',
+  civic: 'Family, housing and civic life',
+  record: 'Your record',
+};
+const FIRST = [
+  'custody',
+  'housing',
+  'benefits',
+  'voting',
+  'jury',
+  'military',
+  'travel',
+  'victims',
+  'dna',
+  'name',
+  'victim-contact',
+  'civil-liability',
+  'animals',
+  'estate',
+];
+export const isBoard = r => r.subject.startsWith('lic:') || r.subject === 'licensing' || r.subject === 'health-license';
+/* Boards share one sentence for each rule title. A variant is for the boards, or the facts, that need their own. Two of the boards are commissions. */
+const VARIANTS = plain.variants.map(v => [new RegExp(v.rules), v.say]),
+  COMMISSIONS = new Set(boards.filter(b => /Commission/.test(b.name)).map(b => 'lic:' + b.slug));
+export const variantOf = r => VARIANTS.findIndex(([re]) => re.test(r.id));
+export function entryOf(r) {
+  const e = isBoard(r) ? plain.boards[r.title] : plain.rules[r.id];
+  if (!e) return null;
+  const full = typeof e === 'string' ? { say: e } : { ...e };
+  if (!isBoard(r)) return full;
+  const own = VARIANTS[variantOf(r)];
+  if (own) full.say = own[1];
+  if (COMMISSIONS.has(r.subject)) full.say = full.say.replace(/\b([Tt])he Board\b/g, '$1he Commission');
+  return full;
+}
+/* Terms the client may not know, explained only on a sheet that uses them. */
+export const wordsFor = said => plain.words.filter(([re]) => new RegExp(re).test(said)).map(([, t]) => t);
+/* One line for each sentence, naming the charges that carry its strongest label. */
+function rowsOf(list) {
+  const rows = new Map();
+  list.forEach(m => {
+    const e = entryOf(m.rule);
+    if (!e || !e.say) return;
+    const scope = m.rule.subject.startsWith('lic:') ? m.rule.subject : '',
+      key = scope + '|' + e.say,
+      each = m.each || m.ids.map(id => ({ id, status: m.status })),
+      old = rows.get(key);
+    if (old) {
+      old.each.push(...each);
+      old.rules.push(m.rule.id);
+      old.general = old.general && m.general;
+    } else
+      rows.set(key, {
+        key,
+        scope,
+        say: e.say,
+        stacks: !!m.rule.stacks,
+        help: !!e.help,
+        topic: e.topic || '',
+        weight: e.weight || 0,
+        subject: m.rule.subject,
+        general: m.general,
+        each: [...each],
+        rules: [m.rule.id],
+      });
+  });
+  return [...rows.values()].map(r => {
+    const status = r.each.reduce((s, x) => (RANK[x.status] > RANK[s] ? x.status : s), 'review'),
+      at = [...new Set(r.each.filter(x => x.status === status).map(x => x.id))].sort((a, b) => a - b);
+    return { ...r, status, at, all: [...new Set(r.each.map(x => x.id))] };
+  });
+}
+/* A license or job the client has, with nothing found for it. Silence would read as good news. */
+function unlisted(v, job, body) {
+  const read = v.live.filter(x => x.row.entry).map(x => x.id),
+    one = v.live.length === 1,
+    these = one ? 'this charge' : v.bare.length ? chargesOf(read) : 'these charges',
+    skipped = v.bare.length ? `, and ${chargesOf(v.bare)} ${v.bare.length > 1 ? 'were' : 'was'} not checked` : '';
+  return job
+    ? `No rule was found that ties ${these} to your job${skipped}. That does not mean your job is safe. Ask your lawyer before you decide.`
+    : `${cap(these)} ${one || read.length === 1 ? 'is' : 'are'} not on this ${body}’s list${
+        skipped
+          ? `${skipped}. The ${body} can still weigh ${v.live.length > 2 ? 'all of them' : 'both'}.`
+          : `, but the ${body} can still weigh ${one ? 'it' : 'them'}.`
+      } Ask your lawyer before you decide.`;
+}
+/* “You could lose it” adds nothing below “You lose it” for the same charge. */
+const covered = (r, rows) =>
+  !!r.topic &&
+  rows.some(
+    q =>
+      q !== r &&
+      q.topic === r.topic &&
+      q.scope === r.scope &&
+      q.status === 'yes' &&
+      q.weight > r.weight &&
+      r.all.every(id => q.at.includes(id)),
+  );
+/* Every group on the sheet after immigration: what the lawyer said about the client first, then each area, then what may help. A row that speaks to every board repeats under each one the client named, so nothing is said once and missed. */
+const SHARED = new Set(['licensing', 'health-license']);
+/* What a DUI conviction would add to a crash charge. Beside a DUI charge that is entered, that charge’s own lines say it. */
+const COMPANION = new Set(['lic-dui-companion', 'interlock-companion']);
+export function clientLines(v, profile) {
+  const dui = v.live.some(isDui),
+    every = rowsOf(
+      v.consequences.filter(m => !['immigration', 'sentencing'].includes(m.area) && !(dui && COMPANION.has(m.rule.id))),
+    ),
+    rows = every.filter(r => !covered(r, every)),
+    live = v.live.length,
+    used = new Set(),
+    groups = [];
+  const at = r => {
+      const i = FIRST.indexOf(r.subject);
+      return i < 0 ? 99 : i;
+    },
+    order = l => [...l].sort((a, b) => a.general - b.general || at(a) - at(b) || RANK[b.status] - RANK[a.status]);
+  const take = (name, test, board = '', note = '') => {
+    const l = order(rows.filter(r => (!used.has(r.key) || (board && SHARED.has(r.subject))) && !r.help && test(r)));
+    l.forEach(r => used.add(r.key));
+    if (l.length || note)
+      groups.push({
+        name,
+        board,
+        note,
+        rows: l.map(r => ({
+          status: r.status,
+          text: r.say,
+          charges: r.at.length < live ? chargesOf(r.at) : '',
+          rules: r.rules,
+          topic: r.topic,
+          weight: r.weight,
+          own: !!r.scope,
+          times: r.stacks ? r.at.length : 1,
+        })),
+      });
+  };
+  /* The military row brings the federal gun ban with it for the lawyer. On this sheet the ban stays under Firearms, where the client will look for it. */
+  if (live)
+    forClient(v.consequences, profile)
+      .filter(k => k.id !== 'noncitizen')
+      .forEach(k => {
+        const ids = new Set(
+            k.list
+              .filter(m => k.id !== 'military' || m.rule.subject === 'military')
+              .map(m => (m.rule.subject.startsWith('lic:') ? m.rule.subject : '') + '|' + (entryOf(m.rule) || {}).say),
+          ),
+          board = k.id.startsWith('lic:'),
+          job = k.id.startsWith('job:');
+        take(
+          board ? 'Your license: ' + low(k.label) : k.id === 'licensed' ? 'Your license or job' : k.label,
+          r => ids.has(r.key) && (k.id !== 'licensed' || r.general),
+          board ? k.label : '',
+          (board || job) && !k.top && v.consequences.length
+            ? unlisted(v, job, COMMISSIONS.has(k.id) ? 'commission' : 'board')
+            : '',
+        );
+      });
+  take('Your health care license', r => r.subject === 'health-license');
+  byArea(v.consequences, profile)
+    .filter(k => GROUPS[k.id])
+    .forEach(k => {
+      const mine = new Set(k.list.map(m => m.rule.id));
+      take(GROUPS[k.id], r => r.rules.some(id => mine.has(id)) && (k.id !== 'work' || WORK_FOR_ALL.has(r.subject)));
+    });
+  const help = order(rows.filter(r => r.help)).map(r => ({
+    text: r.say,
+    charges: r.at.length < live ? chargesOf(r.at) : '',
+    rules: r.rules,
+  }));
+  return { groups, help };
+}
+
+/* ---- the offer ---- */
+const sentences = s => (s.match(/.+?\.”?(?= [A-Z“]|$)/g) || [s]).map(t => t.trim()),
+  strength = r => RANK[r.status] * 10 + r.weight,
+  BEFORE = { yes: 'would apply', depends: 'could apply', review: 'is an open question' };
+/* Two sentences that open with the same condition, “If the victim was your spouse, …”: what the first one says after it, so the condition is read once. */
+function after(a, b) {
+  let n = 0;
+  while (n < a.length && a[n] === b[n]) n++;
+  const at = a.slice(0, n).lastIndexOf(', ') + 2,
+    whole = s => /^(?:you|federal law|it|the (?:judge|court|state|board|law|sheriff))\b/.test(s.slice(at));
+  return at > 1 && /^If /.test(a) && whole(a) && whole(b) ? a.slice(at) : '';
+}
+/* A side where no record can be sealed. */
+const ENDLESS = /^school-(?:lifetime|drug-felony)$/,
+  NEVER = /^rc-(?:felony|misd|other)-never/,
+  shut = v => v.live.every(x => v.consequences.some(m => NEVER.test(m.rule.id) && m.ids.includes(x.id)));
+/* A line, and the rules that bring the same thing more surely. Beside one of them in the offer it is never read as something new, or as something that ended. */
+export const SURER = {
+  'fa-pa-dv-review': ['fa-pa-dv'],
+  'fa-fed-g9-review': ['fa-fed-g9'],
+  'fa-ltcf-dv-review': ['fa-ltcf-dv'],
+  'civ-military-dv-review': ['civ-military-dv'],
+  'civ-military-sexual-depends': ['civ-military-sexual'],
+  'civ-dependency-aggravated-review': ['civ-dependency-aggravated'],
+  'health-any-offense': ['health-patient-abuse'],
+  'educator-other-discipline': ['educator-moral-turpitude'],
+  'civ-housing-registrant': ['civ-housing-lifetime'],
+  'childcare-daycare-registry': ['childcare-daycare-violence'],
+  'cdl-felony-vehicle': ['cdl-dui', 'cdl-leaving-scene'],
+  'cdl-fatal': ['cdl-dui', 'cdl-leaving-scene'],
+};
+const surer = (r, l) => l.some(z => z.rules.some(id => (SURER[r.rules[0]] || []).includes(id)));
+/* What the two sides say about the same subject. A topic, such as the federal gun ban, is one subject however many rules speak to it, so a ban that stays in other words is never shown as both gone and new.
+   Each line is followed on its own, by the sentence it opens with. Where the strongest line as filed ends, the client reads everything the offer brings on that subject and then what would apply without the offer. Where it stays, a further line is told if the offer brings it, and beside a line as filed that was at least as strong and has ended or grown less certain, if there is one. A line that only the charges as filed bring is told as gone when it weighs more than the strongest one the offer brings there.
+   x.lasting holds the rules a plea does not end by itself, and those are never listed as gone. Where a side holds a charge that was not checked, nothing is said to go away or to grow less certain because of the offer, or to be new with it. */
+export function clientOffer(x, profile) {
+  const lasting = new Set(x.lasting),
+    [gapA, gapB] = x.gaps,
+    [p, q] = [x.a, x.b].map(v => clientLines(v, profile)),
+    out = { gone: [], added: [], other: [], sure: [], maybe: [] },
+    named = new Set();
+  const first = r => sentences(r.said)[0],
+    twin = (r, l) => l.find(z => first(z) === first(r)),
+    lasts = r => r.rules.some(id => lasting.has(id));
+  /* Heard on a subject: every line but one that a sure and heavier line already covers. */
+  const heard = l => l.filter(r => twin(r, l) === r && !l.some(z => z.status === 'yes' && z.weight > r.weight));
+  const side = v => {
+      const g = new Map();
+      v.groups.forEach(q =>
+        q.rows
+          .filter(r => r.topic !== 'lawsuit' && !r.rules.every(id => NOT_BY_CONVICTION.has(id)))
+          .forEach(r => {
+            const board = r.own ? q.board : '',
+              key = board + '|' + (r.topic || r.text);
+            if (!g.has(key)) g.set(key, []);
+            if (!g.get(key).some(z => z.said === r.text)) g.get(key).push({ ...r, said: r.text, board });
+          }),
+      );
+      return g;
+    },
+    A = side(p),
+    B = side(q);
+  /* The strongest line stands first and, of two that weigh the same, the one that is on both sides. */
+  const sort = (g, other) =>
+    g.forEach((l, k) => {
+      const o = other.get(k) || [];
+      l.sort((m, n) => strength(n) - strength(m) || !!twin(n, o) - !!twin(m, o));
+    });
+  sort(A, B);
+  sort(B, A);
+  /* Each conviction has its own record and the two sides number their charges apart, so what is said about a record names its charge. */
+  const at = (was, now) =>
+      cap(
+        [was?.charges && was.charges + ' as filed', now?.charges && now.charges + ' of the offer']
+          .filter(Boolean)
+          .join(', '),
+      ),
+    name = (r, s) => (r.board ? `${r.board}: ${low(s)}` : s);
+  const line = (r, was, now, s = r.said) => {
+    const text = name(r, s),
+      of = /^rc-/.test(r.rules[0]) && at(was, now);
+    return { status: r.status, text: of ? `${of}: ${low(text)}` : text, rules: r.rules };
+  };
+  /* A bar that one count brought on the record of another is not said to end, or to be new, where the other side leaves no record that can be sealed. The same goes for a school ban that could have no end date, where the other side brings one that has none. */
+  const same = (r, other) =>
+    (NEVER.test(r.rules[0]) && shut(other)) ||
+    (r.rules[0] === 'school-promoting-prostitution-new' && other.consequences.some(m => ENDLESS.test(m.rule.id)));
+  /* Lines of the offer in one item share its label, so each of the others has the same label or says in its own words that it is not certain. A charge that was not checked could still bring the line as filed. */
+  const unsure = r => /\b(?:[Ii]f|could|might|may)\b/.test(first(r)) || /not clear|struck down/.test(r.said);
+  const instead = (l, z, too = '') => {
+    const a = sentences(z.said),
+      two = a
+        .slice(0, 2)
+        .filter((s, i) => !i || s.length < 40 || !l.some(r => sentences(r.said).includes(s)))
+        .join(' '),
+      rest = !too && l.length < 2 && after(a[0], first(l[0]));
+    return gapB && strength(l[0]) <= strength(z)
+      ? `This could still apply too: ${two}`
+      : `Without the offer, ${rest ? `if that is true, ${rest}` : `this ${BEFORE[z.status]}${too}: ${two}`}`;
+  };
+  /* A last sentence that two lines share, such as “The ban has no end date,” is said once, after both. */
+  const joined = l => {
+    const s = l.map(r => sentences(r.said)),
+      end = a => a[a.length - 1];
+    return s
+      .flatMap((a, i) => (a.length > 1 && s.slice(i + 1).some(b => end(b) === end(a)) ? a.slice(0, -1) : a))
+      .join(' ');
+  };
+  B.forEach((l, k) => {
+    const kin = A.get(k) || [],
+      was = kin[0],
+      told = heard(l),
+      over = heard(kin).filter(z => !twin(z, told)),
+      ends = over.filter(z => !lasts(z)),
+      lost = over.includes(was) && !(gapA && strength(told[0]) >= strength(was)),
+      pairs = new Map();
+    const fresh = r => out.added.push(line(r, null, r)),
+      beside = (r, t) => {
+        const o = line(r);
+        out.other.push({ ...o, text: `${o.text} ${t}` });
+      };
+    if (lost) told.sort((m, n) => strength(n) - strength(m) || !!twin(m, kin) - !!twin(n, kin));
+    told.forEach((r, i) => {
+      const old = twin(r, kin);
+      if (!old && surer(r, l)) return;
+      const z = lost
+        ? was
+        : !old &&
+          was &&
+          heard(kin).find(z => {
+            const t = twin(z, told);
+            return (!t || RANK[t.status] < RANK[z.status]) && strength(z) >= strength(r) + gapA;
+          });
+      if (z) return pairs.set(z, [...(pairs.get(z) || []), r]);
+      if (!old) return !was && same(r, x.a) ? 0 : fresh(r);
+      if (old.status !== r.status) {
+        const up = RANK[r.status] > RANK[old.status];
+        return up && gapA
+          ? fresh(r)
+          : beside(
+              r,
+              !up && gapB
+                ? 'It could still be certain, because part of the offer was not checked.'
+                : `Without the offer, it ${BEFORE[old.status]}.`,
+            );
+      }
+      /* A suspension that comes once for each conviction is shorter with one conviction than with two. */
+      if (old.said === r.said && old.times !== r.times && !(r.times < old.times ? gapB : gapA))
+        return beside(
+          r,
+          `With the offer, that is ${r.times} conviction${r.times > 1 ? 's' : ''} instead of ${old.times}.`,
+        );
+      /* The same with or without the offer. An open question that stays, and a lesser line, are only in the list that follows. */
+      if (r.status === 'review' || (i && old !== was)) return;
+      /* Two lines as filed that weigh the same, and one of them ends. */
+      const even = ends[0];
+      if (!i && even && !gapB && strength(even) >= strength(r) && told.every(q => twin(q, kin))) {
+        named.add(even);
+        return beside(r, instead([r], even, ' too'));
+      }
+      const a = sentences(old.said),
+        both = sentences(r.said).filter(s => a.includes(s));
+      (r.status === 'yes' ? out.sure : out.maybe).push(line(r, old, r, both.join(' ')));
+    });
+    pairs.forEach((l, z) => {
+      const items = [];
+      named.add(z);
+      l.forEach(r => {
+        const i = items.find(i => i[0].status === r.status || unsure(r));
+        if (i) i.push(r);
+        else items.push([r]);
+      });
+      items.forEach(i =>
+        out.other.push({
+          status: i[0].status,
+          text: `${name(i[0], joined(i))} ${instead(i, z)}`,
+          rules: i.flatMap(r => r.rules),
+        }),
+      );
+    });
+  });
+  if (!gapB)
+    A.forEach((l, k) => {
+      const left = heard(B.get(k) || []),
+        stay = Math.max(0, ...l.filter(lasts).map(strength)),
+        ends = heard(l).filter(
+          z => !twin(z, left) && !named.has(z) && !lasts(z) && !surer(z, left) && strength(z) > stay && !same(z, x.b),
+        );
+      ends
+        .filter((z, i) => (left.length ? z.weight > left[0].weight : !i || z.weight > ends[0].weight))
+        .forEach(z => out.gone.push(line(z, z)));
+    });
+  const order = l => l.sort((m, n) => RANK[n.status] - RANK[m.status]);
+  [out.gone, out.added, out.other].forEach(order);
+  /* What may help with the offer and not with the charges as filed, such as asking a court to seal the record later. A charge that was not checked could block it, so nothing is then said. */
+  const had = new Set(p.help.map(r => r.text)),
+    help = gapB
+      ? []
+      : q.help
+          .filter(r => !had.has(r.text))
+          .map(r => ({ text: led(r.text, r.charges, ' of the offer'), rules: r.rules }));
+  /* The rest of the sheet is called the same only when every line on it is. */
+  const all = v =>
+      [
+        ...v.groups.flatMap(g => [...g.rows.map(r => [g.name, r.status, r.text].join('|')), g.name + '|' + g.note]),
+        ...v.help.map(r => r.text),
+      ]
+        .sort()
+        .join('\n'),
+    filed = x.a.live.length > 1 ? 'the original charges' : 'the original charge';
+  /* A refused test has a second line for a pilot. */
+  const pilot = profile.licensed && (profile.boards || []).includes('job:pilot');
+  return {
+    ...out,
+    help,
+    still: x.kinds
+      .flatMap(k => (k === 'refusal' && pilot ? [k, 'refusal-pilot'] : [k]))
+      .map(k => plain.stays[k])
+      .filter(Boolean)
+      .map(t => t.replace('the original charge', filed)),
+    same: !gapA && !gapB && !x.kinds.length && all(p) === all(q),
+  };
+}

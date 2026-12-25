@@ -1,0 +1,5089 @@
+{
+ "area": "civic",
+ "checked": "2026-12-23",
+ "rules": [
+  {
+   "id": "civ-custody-listed",
+   "area": "civic",
+   "subject": "custody",
+   "status": "yes",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507",
+      "18:3011-3028"
+     ]
+    },
+    {
+     "cite": [
+      "18:2701",
+      "18:2702",
+      "18:2705",
+      "18:2706",
+      "18:2709.1",
+      "18:2718",
+      "18:2901",
+      "18:2902",
+      "18:2903",
+      "18:2904",
+      "18:2910",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3125",
+      "18:3126",
+      "18:3127",
+      "18:3129",
+      "18:3130",
+      "18:3301",
+      "18:4302",
+      "18:4303",
+      "18:4304",
+      "18:4305",
+      "18:5533",
+      "18:5534",
+      "18:5543",
+      "18:5544",
+      "18:5902(b)",
+      "18:5902(b.1)",
+      "18:5902(d)",
+      "18:5903(c)",
+      "18:5903(d)",
+      "18:6301",
+      "18:6312",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "range": [
+      "75:3801-3817"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113(a)(1)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "inchoateNote": "The custody statute does not mention attempt, solicitation or conspiracy.",
+   "title": "Custody court must weigh this conviction",
+   "text": "This conviction triggers a required court review when the person, or someone in the person’s household, seeks any form of custody. Before awarding custody, the court must consider the conviction and find that the party seeking custody does not pose a threat of harm to the child. It must also evaluate the threat and decide whether counseling is needed. The conviction does not decide custody by itself.",
+   "duration": "No time limit in the statute",
+   "relief": "The court must look at all the circumstances and the best interest of the child. The conviction alone is not determinative.",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 5329(a), (a.1), (c)-(e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Gregro v. Gonzalez, 2026 PA Super 86 (Apr. 27, 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A04004-26o%20-%20106763165356247349.pdf?cb=1",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Section 5329(a) still lists 18 § 5902(b) and (b.1). Former § 5902(d), living off prostitutes, called its offense a violation of subsection (b), so it is matched too. Act 41 of 2026 moved those offenses to 18 §§ 3027 and 3028, which the statute reaches through its reference to all of Chapter 30. Also listed but not in the offense data: PFA contempt (23 § 6114) and former 75 § 3731. The list does not name 18 §§ 2709, 2713, 3124.2, 3124.3, 3131, 3132, 3133 or 75 § 3735. Gregro holds that the review of a listed conviction is mandatory and is not limited by when the conviction happened, even if it was before the child was born.",
+   "partly": "family"
+  },
+  {
+   "id": "civ-custody-drug",
+   "area": "civic",
+   "subject": "custody",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(12)",
+      "35:780-113(a)(13)",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(15)",
+      "35:780-113(a)(16)",
+      "35:780-113(a)(19)",
+      "35:780-113(a)(25)",
+      "35:780-113(a)(26)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(31)",
+      "35:780-113(a)(36)",
+      "35:780-113(a)(37)",
+      "35:780-113(a)(38)"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113.4"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Custody court review may apply to this drug conviction",
+   "text": "The custody statute requires review of certain drug convictions. It cites section 13(a)(1) of the Controlled Substance Act, which covers adulterated or misbranded drugs, but describes the manufacture, sale, delivery or possession of any controlled substance. The state custody form asks each party to disclose any such conviction. Whether the required review reaches this subsection is unsettled.",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 5329(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.Civ.P. 1915.3-2(c) (criminal record or abuse history form)",
+     "url": "https://www.pacourts.us/Storage/media/pdfs/20250425/164922-1of2020-ruletext.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Open legal question, not a factual one, so it is marked review. No precedential decision on the point was found. Gregro v. Gonzalez, 2026 PA Super 86, does not decide it either."
+  },
+  {
+   "id": "civ-custody-murder",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2502(a)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Barred from custody after murder of the other parent",
+   "text": "A parent convicted of first-degree murder of the other parent may not be awarded custody, partial custody or supervised physical custody of their child. The only exception is a child of suitable age who consents to the order.",
+   "needs": "the person killed was the other parent of the child",
+   "relief": "A child of suitable age may consent to the order.",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 5329(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-custody-conceived",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3121",
+      "18:3122.1",
+      "18:3124.1",
+      "18:3124.2",
+      "18:4302"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Barred from custody of a child conceived by the offense",
+   "text": "If a child was conceived as a result of this offense and the victim parent objects, the court may not award any type of custody to the convicted parent. For sexual assault and institutional sexual assault, the offense must have involved sexual intercourse.",
+   "needs": "a child was conceived as a result of the offense and the victim parent objects to custody",
+   "relief": "Custody is possible only if the victim could address the court, a child of suitable age consents, and the award is in the child’s best interest.",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 5329(b.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-custody-founded-report",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2502-2506"
+     ]
+    },
+    {
+     "cite": [
+      "18:2701",
+      "18:2702",
+      "18:2705",
+      "18:2718",
+      "18:2901(a.1)",
+      "18:2902(b)",
+      "18:2902(c)",
+      "18:2903(b)",
+      "18:2903(c)",
+      "18:2910",
+      "18:3011",
+      "18:3012",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2",
+      "18:3124.3",
+      "18:3125",
+      "18:3126",
+      "18:3127",
+      "18:3132",
+      "18:3133",
+      "18:4302(b)",
+      "18:4304",
+      "18:6301",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7507.1",
+      "18:7508.2"
+     ]
+    },
+    {
+     "cite": [
+      "18:3013",
+      "18:3028",
+      "18:3131"
+     ],
+     "desc": "minor victim|victim <18|is minor|minor <18"
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:2702(a)(2)",
+      "18:2702(a)(3)",
+      "18:2702(a)(5)",
+      "18:2702(a)(6)",
+      "18:2702(a)(7)",
+      "18:3124.2(a.4)(1)",
+      "18:3124.2(a.6)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Child abuse report becomes founded and counts in custody",
+   "text": "A guilty or no contest plea, a finding of guilt, or ARD makes a child abuse report founded when it rests on the abuse described in the report. In any custody case, the court must determine whether a party or household member was named as the perpetrator in a founded report, and must give that substantial weight. A founded report for abuse within the last five years also bars child-care hiring.",
+   "needs": "a child abuse report covers the same facts and the person is a perpetrator under 23 Pa.C.S. § 6303, such as a parent, relative, household member or caregiver",
+   "duration": "The state database can keep the person’s name indefinitely",
+   "relief": "To challenge a founded report, the person must give the Department of Human Services a court order showing that the underlying adjudication was reversed or vacated.",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6303 (founded report; perpetrator; child abuse)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 5329.1(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 5328(a)(2.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.028.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6338(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.038.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6341(c.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.041.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6344(c)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The lines are a practical selection of offenses that can rest on child abuse as § 6303(b.1) defines it. Any conviction on the same facts can make a report founded. Driving offenses are left out, because most do not find intent, knowledge or recklessness toward the child. The database keeps a name indefinitely only if the department has a birth date or Social Security number. An indicated report also counts under § 5329.1 and needs no conviction, but it can be challenged at a hearing.",
+   "outlasts": "family"
+  },
+  {
+   "id": "civ-termination-conceived",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3121",
+      "18:4302"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Ground to terminate the father’s parental rights",
+   "text": "Parental rights may be terminated involuntarily when the parent is the father of a child conceived as a result of rape or incest. If the other parent files on this ground and all other legal requirements are met, the rights must be terminated. No planned adoption is required.",
+   "needs": "the convicted person is the father of a child conceived as a result of the offense",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 2511(a)(7)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 2514",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.014.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Parental-rights rules are filed under custody because the app has no separate subject for them.",
+   "outlasts": "family"
+  },
+  {
+   "id": "civ-termination-victim",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507"
+     ]
+    },
+    {
+     "cite": [
+      "18:2702"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Ground to terminate parental rights",
+   "text": "A conviction of any offense in the homicide chapter of the Crimes Code, or of felony aggravated assault, is a ground for involuntary termination of parental rights when the victim was a child of the parent. An attempt, solicitation or conspiracy also counts. The court still gives primary consideration to the needs and welfare of the child.",
+   "needs": "the victim was a child of the convicted parent",
+   "relief": "Termination requires a petition and a hearing. The needs and welfare of the child remain the primary consideration.",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 2511(a)(9), (b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "partly": "family"
+  },
+  {
+   "id": "civ-termination-abuse",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3127"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Sexual abuse of own child is a ground to end parental rights",
+   "text": "A parent’s guilty or no contest plea, or a finding of guilt, is a ground for involuntary termination of parental rights when it rests on sexual abuse or exploitation of the parent’s own child. Indecent exposure to the child counts. The offense does not have to require registration. The court still gives primary consideration to the needs and welfare of the child.",
+   "needs": "the victim was a child of the convicted parent and a termination petition is filed",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 2511(a)(10), (b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6303(a) (sexual abuse or exploitation)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The other listed sexual offenses against a child show the registration ground, § 2511(a)(11). Indecent exposure does not require registration, so it needs this one.",
+   "outlasts": "family"
+  },
+  {
+   "id": "civ-termination-registrant",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3011(a)(1)",
+      "18:3011(a)(2)",
+      "18:3013",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1",
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian"
+    },
+    {
+     "cite": [
+      "18:3012",
+      "18:3124.3",
+      "18:901",
+      "18:902",
+      "18:903"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Sex offender registration is a ground to end parental rights",
+   "text": "A parent who must register as a sexual offender meets one of the statutory grounds for involuntary termination of parental rights. The victim does not have to be the parent’s own child. The court still gives primary consideration to the needs and welfare of the child.",
+   "needs": "the person is a parent, must register for this offense, and a termination petition is filed",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 2511(a)(11), (b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-dependency-aggravated",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507"
+     ]
+    },
+    {
+     "cite": [
+      "18:2702",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3125"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:3126"
+     ],
+     "grade": [
+      "m-1",
+      "m-2"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:2505(b)",
+      "18:2506",
+      "18:2507"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Aggravated circumstances in a dependency case",
+   "text": "In a dependency case, this conviction counts as an aggravated circumstance when the victim was a child. The court then decides whether the county agency must keep making reasonable efforts to reunify the family. An attempt, solicitation or conspiracy also counts.",
+   "needs": "the victim was a child, the convicted person is a parent, and the parent’s child is found dependent",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 6302 (aggravated circumstances)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 6341(c.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.041.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2501(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.025.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Section 6302 reaches criminal homicide, which 18 § 2501(b) classifies as murder, voluntary manslaughter or involuntary manslaughter. Aiding suicide (§ 2505(b)) and drug delivery resulting in death (§ 2506) are in a separate review rule. Section 2507 is left out because a law enforcement officer cannot be a child under section 6302. Section 6302 lists indecent assault only as a misdemeanor.",
+   "outlasts": "family"
+  },
+  {
+   "id": "civ-dependency-registrant",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3011(a)(1)",
+      "18:3011(a)(2)",
+      "18:3013",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1",
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian"
+    },
+    {
+     "cite": [
+      "18:3012",
+      "18:3124.3",
+      "18:901",
+      "18:902",
+      "18:903"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Registration is an aggravated circumstance in a dependency case",
+   "text": "In a dependency case, a parent’s duty to register as a sexual offender is an aggravated circumstance. The victim does not have to be the parent’s own child. The court then decides whether the county agency must keep making reasonable efforts to reunify the family.",
+   "needs": "the person is a parent who must register for this offense and the parent’s child is found dependent",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 6302 (aggravated circumstances, para. (6))",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 6341(c.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.041.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-dependency-aggravated-review",
+   "area": "civic",
+   "subject": "custody",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2505(b)",
+      "18:2506"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "May be an aggravated circumstance in a dependency case",
+   "text": "In a dependency case, a parent’s conviction for the criminal homicide of a child is an aggravated circumstance. This offense is in the homicide chapter, but the chapter defines criminal homicide as murder, voluntary manslaughter or involuntary manslaughter. Whether this offense counts is not settled.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 6302 (aggravated circumstances)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.063.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2501(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.025.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Compare 23 Pa.C.S. § 2511(a)(9), which reaches any offense under Chapter 25. Section 6302 says criminal homicide under Chapter 25. No decision on the point was found."
+  },
+  {
+   "id": "civ-jury-pa",
+   "area": "civic",
+   "subject": "jury",
+   "status": "yes",
+   "match": [
+    {
+     "maxOver": 12
+    },
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:2502Inchoate",
+      "18:2507Inchoate",
+      "18:2604Inchoate",
+      "18:2704Inchoate",
+      "18:6318"
+     ],
+     "grade": [
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      ""
+     ],
+     "notDesc": "Sched V\\b"
+    },
+    {
+     "cite": [
+      "18:2717"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Disqualified from jury service in Pennsylvania",
+   "text": "A person convicted of a crime punishable by more than one year in prison may not serve on a Pennsylvania jury. The test is the maximum sentence the law allows, not the sentence imposed. The bar lasts until a pardon or amnesty.",
+   "duration": "Until pardon or amnesty",
+   "relief": "A pardon or amnesty for the conviction.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 4502(a)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.045.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 905(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Uses the maximum the app calculates for the line. Expungement and Clean Slate are not mentioned in section 4502. Terrorism (18 § 2717) has no fixed grade, but section 2717(b) always puts it at least one degree above an offense punishable by more than one year, so it always qualifies."
+  },
+  {
+   "id": "civ-jury-pa-depends",
+   "area": "civic",
+   "subject": "jury",
+   "status": "depends",
+   "match": [
+    {
+     "maxUnknown": true
+    }
+   ],
+   "except": [
+    {
+     "maxOver": 12
+    },
+    {
+     "maxAtMost": 12
+    },
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:2502Inchoate",
+      "18:2507Inchoate",
+      "18:2604Inchoate",
+      "18:2704Inchoate",
+      "18:6318"
+     ],
+     "grade": [
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      ""
+     ],
+     "notDesc": "Sched V\\b"
+    },
+    {
+     "cite": [
+      "18:2717",
+      "75:3367"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "May be disqualified from jury service",
+   "text": "A person convicted of a crime punishable by more than one year in prison may not serve on a Pennsylvania jury until pardoned or granted amnesty. The same conviction bars federal jury service until civil rights are restored. The maximum for this line is not fixed by the listing, so the result turns on the grade of the conviction.",
+   "needs": "the offense as graded carries a maximum of more than one year",
+   "duration": "Until pardon or amnesty. Federal: until civil rights are restored.",
+   "relief": "A pardon or amnesty for the conviction. For federal service, restoration of civil rights.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 4502(a)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.045.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "28 U.S.C. § 1865(b)(5)",
+     "url": "https://www.law.cornell.edu/uscode/text/28/1865",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The ungraded listing for repeat racing (75 § 3367) is left out. Section 3367(d) makes that a summary offense with a maximum of six months."
+  },
+  {
+   "id": "civ-jury-federal",
+   "area": "civic",
+   "subject": "jury",
+   "status": "yes",
+   "match": [
+    {
+     "maxOver": 12
+    },
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:2502Inchoate",
+      "18:2507Inchoate",
+      "18:2604Inchoate",
+      "18:2704Inchoate",
+      "18:6318"
+     ],
+     "grade": [
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      ""
+     ],
+     "notDesc": "Sched V\\b"
+    },
+    {
+     "cite": [
+      "18:2717"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Disqualified from federal jury service",
+   "text": "A person convicted in state or federal court of a crime punishable by more than one year in prison may not serve on a federal grand or petit jury unless civil rights have been restored. A pending charge of that kind also disqualifies.",
+   "duration": "Until civil rights are restored",
+   "relief": "Restoration of civil rights.",
+   "authority": [
+    {
+     "cite": "28 U.S.C. § 1865(b)(5)",
+     "url": "https://www.law.cornell.edu/uscode/text/28/1865",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Terrorism (18 § 2717) has no fixed grade, but section 2717(b) always puts it at least one degree above an offense punishable by more than one year, so it always qualifies."
+  },
+  {
+   "id": "civ-dna-felony",
+   "area": "civic",
+   "subject": "dna",
+   "status": "yes",
+   "match": [
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:2502Inchoate",
+      "18:2507Inchoate",
+      "18:2604Inchoate",
+      "18:2704Inchoate",
+      "18:6318"
+     ],
+     "grade": [
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      ""
+     ],
+     "notDesc": "Sched V\\b"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Must give a DNA sample",
+   "text": "A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.",
+   "relief": "A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.",
+   "authority": [
+    {
+     "cite": "44 Pa.C.S. § 2303",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2316",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2321",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Inchoate felonies are felonies under 18 Pa.C.S. § 905 and so fall in paragraph (1). Section 2303 was amended by Act 41 of 2026, effective 60 days after July 20, 2026."
+  },
+  {
+   "id": "civ-dna-m1",
+   "area": "civic",
+   "subject": "dna",
+   "status": "yes",
+   "match": [
+    {
+     "range": [
+      "18:100-9999",
+      "75:100-9999"
+     ],
+     "grade": [
+      "m-1"
+     ]
+    },
+    {
+     "cite": [
+      "18:2717"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Must give a DNA sample",
+   "text": "A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.",
+   "relief": "A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.",
+   "authority": [
+    {
+     "cite": "44 Pa.C.S. § 2303",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2316",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2321",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Paragraph (4) is limited to Titles 18 and 75. A first-degree misdemeanor under the Fish and Boat Code (Title 30) is not covered. First-degree misdemeanor DUI is covered. Terrorism (18 § 2717) is here because section 2717(b) always makes it at least a first-degree misdemeanor."
+  },
+  {
+   "id": "civ-dna-m2",
+   "area": "civic",
+   "subject": "dna",
+   "status": "yes",
+   "match": [
+    {
+     "range": [
+      "18:3901-3936",
+      "18:5531-5561"
+     ],
+     "grade": [
+      "m-2"
+     ]
+    },
+    {
+     "cite": [
+      "18:2701",
+      "18:2903",
+      "18:3127",
+      "18:4105",
+      "18:4106",
+      "18:4952",
+      "18:4953",
+      "18:4958",
+      "18:5121",
+      "18:5126",
+      "18:5131",
+      "18:5510",
+      "18:5902"
+     ],
+     "grade": [
+      "m-2"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "inchoateNote": "The list of second-degree misdemeanors does not mention attempt, solicitation or conspiracy.",
+   "title": "Must give a DNA sample",
+   "text": "A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.",
+   "relief": "A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.",
+   "authority": [
+    {
+     "cite": "44 Pa.C.S. § 2303",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2316",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2321",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Second-degree misdemeanor promoting prostitution is now 18 § 3027, which this list does not name. It names only § 5902. See civ-dna-promoting-new."
+  },
+  {
+   "id": "civ-dna-promoting-new",
+   "area": "civic",
+   "subject": "dna",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3027"
+     ],
+     "grade": [
+      "m-2"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "DNA sample may be required for this charge",
+   "text": "The DNA list names second-degree misdemeanors under 18 Pa.C.S. § 5902. Act 41 of 2026 moved promoting prostitution to new § 3027, and this part of the list was not updated. A reference to a replaced statute can carry over to the new one. Whether it does here is unsettled. If it does, the person must give a DNA sample and pay a $250 cost.",
+   "authority": [
+    {
+     "cite": "44 Pa.C.S. § 2303",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2322",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.022.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "1 Pa.C.S. § 1937(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.037.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3027",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.027.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "civ-dna-registration",
+   "area": "civic",
+   "subject": "dna",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:3126(a)(1)",
+      "18:3126(a)(8)",
+      "18:7507.1"
+     ],
+     "grade": [
+      "m-2",
+      "m-3"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Must give a DNA sample",
+   "text": "A DNA sample for the State DNA Data Base is required for every felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. The sample is taken at intake if the sentence is confinement, and as a condition of any other sentence. The person may not be released until it is collected.",
+   "relief": "A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.",
+   "authority": [
+    {
+     "cite": "44 Pa.C.S. § 2303",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2316",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2321",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-dna-depends",
+   "area": "civic",
+   "subject": "dna",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:901",
+      "18:902",
+      "18:903",
+      "18:2710",
+      "18:3016",
+      "18:3311"
+     ],
+     "maxUnknown": true
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "grade": [
+      "m-2"
+     ],
+     "notDesc": "parent/guardian"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "May have to give a DNA sample",
+   "text": "A DNA sample is required for any felony, for a first-degree misdemeanor under the Crimes Code or the Vehicle Code, for a misdemeanor that requires sex offender registration, and for certain listed second-degree misdemeanors. This line does not settle whether one of those applies.",
+   "needs": "the conviction is a felony, a first-degree misdemeanor, a registration offense or a listed second-degree misdemeanor",
+   "relief": "A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.",
+   "authority": [
+    {
+     "cite": "44 Pa.C.S. § 2303",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2316",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "44 Pa.C.S. § 2321",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Repeat racing (75 § 3367) is left out. Section 3367(d) makes it a summary offense, and section 2303 does not reach it."
+  },
+  {
+   "id": "civ-voting-felony",
+   "area": "civic",
+   "subject": "voting",
+   "status": "depends",
+   "match": [
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:2502Inchoate",
+      "18:2507Inchoate",
+      "18:2604Inchoate",
+      "18:2704Inchoate",
+      "18:6318"
+     ],
+     "grade": [
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      ""
+     ],
+     "notDesc": "Sched V\\b"
+    },
+    {
+     "cite": [
+      "18:901",
+      "18:902",
+      "18:903",
+      "18:2710",
+      "18:2717",
+      "18:3016",
+      "18:3311"
+     ],
+     "maxUnknown": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "No voting while confined on a felony sentence",
+   "text": "A person serving a felony sentence in jail or prison may not vote if release will come after the next election. Voting returns on release. The Department of State says probation, parole, house arrest and a misdemeanor sentence do not bar voting. A statute still states a five-year bar on registration after release. Mixon held an earlier version of that bar unconstitutional, and the Department does not apply it.",
+   "needs": "the sentence is confinement for a felony and release will come after the next election",
+   "duration": "Only while confined",
+   "relief": "Voting eligibility returns on release, including release on parole.",
+   "authority": [
+    {
+     "cite": "25 P.S. § 2602(w) (Election Code § 102(w))",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa. Department of State, Criminal Status and Voting",
+     "url": "https://www.pa.gov/agencies/vote/voter-support/your-rights-and-the-law/criminal-status-and-voting",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "25 Pa.C.S. § 1301(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/25/00.013.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Mixon v. Commonwealth, 759 A.2d 442 (Pa. Cmwlth. 2000) (en banc), aff’d, 783 A.2d 763 (Pa. 2001)",
+     "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/384MD99.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Gray v. Department of State, No. 442 M.D. 2023 (Pa. Cmwlth. Dec. 20, 2024) (unreported), aff’d, No. 2 WAP 2025 (Pa. Oct. 23, 2025)",
+     "url": "https://wwwsecure.pacourts.us/assets/opinions/Commonwealth/out/442MD23_12-20-24.pdf?cb=1",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Mixon was read in full. It upheld the rule against voting while confined for a felony. It held the five-year registration bar in former 25 P.S. § 961.501 had no rational basis. It was decided on preliminary objections and affirmed in a one-line order. The legislature repeated the same words in 25 Pa.C.S. § 1301(a) in 2002, and no decision striking that section by name was found. Gray followed Mixon on voting while confined and was affirmed in a one-line order. The U.S. Supreme Court denied review (No. 25-6770). Election Code § 1852 (25 P.S. § 3552) separately removes the vote for four years after a willful Election Code violation. The offense data has no Title 25 lines."
+  },
+  {
+   "id": "civ-housing-lifetime",
+   "area": "civic",
+   "subject": "housing",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Barred from federally assisted housing",
+   "text": "This offense carries lifetime sex offender registration. A household that includes a lifetime registrant may not be admitted to public housing, the voucher program or other federally assisted housing. The bar covers the whole household, not only the registrant.",
+   "duration": "As long as lifetime registration applies",
+   "relief": "The housing agency must provide the registration record and a chance to dispute its accuracy and relevance.",
+   "authority": [
+    {
+     "cite": "42 U.S.C. § 13663(a), (d)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/13663",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 960.204(a)(4)",
+     "url": "https://www.ecfr.gov/current/title-24/section-960.204",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 982.553(a)(2)(i)",
+     "url": "https://www.ecfr.gov/current/title-24/section-982.553",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15(a)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "These are the Tier III lines. The rule governs admission. A petition to end registration is possible after 25 years under § 9799.15(a.2). Offenses before December 20, 2012 fall under Subchapter I, which has its own lifetime list."
+  },
+  {
+   "id": "civ-housing-registrant",
+   "area": "civic",
+   "subject": "housing",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3011(a)(1)",
+      "18:3011(a)(2)",
+      "18:3013",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1",
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian"
+    },
+    {
+     "cite": [
+      "18:3012",
+      "18:3124.3",
+      "18:901",
+      "18:902",
+      "18:903"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Barred from assisted housing if registration is for life",
+   "text": "A household that includes a person subject to lifetime sex offender registration may not be admitted to federally assisted housing. This offense carries a term of years by itself. Registration becomes lifetime if the person is found to be a sexually violent predator or has two or more registration convictions.",
+   "needs": "registration is for life because of a sexually violent predator finding or an earlier registration conviction",
+   "relief": "The housing agency must provide the registration record and a chance to dispute its accuracy and relevance.",
+   "authority": [
+    {
+     "cite": "42 U.S.C. § 13663(a), (d)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/13663",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 982.553(a)(2)(i)",
+     "url": "https://www.ecfr.gov/current/title-24/section-982.553",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.15",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-housing-meth",
+   "area": "civic",
+   "subject": "housing",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:7508.2",
+      "35:780-113(a)(38)",
+      "35:780-113.4(a)"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113(a)(30)"
+     ],
+     "desc": "methamphetamine"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Permanent bar from public housing and vouchers",
+   "text": "A person convicted of manufacturing or producing methamphetamine on the premises of federally assisted housing is permanently barred from public housing and from Section 8 assistance. An existing tenancy or voucher must be ended at once.",
+   "needs": "the conviction was for making methamphetamine on the premises of federally assisted housing",
+   "duration": "Permanent",
+   "authority": [
+    {
+     "cite": "42 U.S.C. § 1437n(f)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1437n",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 960.204(a)(3)",
+     "url": "https://www.ecfr.gov/current/title-24/section-960.204",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 982.553(a)(1)(ii)(C), (b)(1)(ii)",
+     "url": "https://www.ecfr.gov/current/title-24/section-982.553",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-housing-drug",
+   "area": "civic",
+   "subject": "housing",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(1)",
+      "35:780-113(a)(12)",
+      "35:780-113(a)(13)",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(15)",
+      "35:780-113(a)(16)",
+      "35:780-113(a)(19)",
+      "35:780-113(a)(26)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(31)",
+      "35:780-113(a)(36)",
+      "35:780-113(a)(37)",
+      "35:780-113(a)(38)",
+      "35:780-113.4",
+      "18:2506",
+      "18:5123(a)",
+      "18:5123(a.2)",
+      "18:7508.2",
+      "35:780-113(a)(25)",
+      "35:780-113(a)(39)",
+      "35:780-113.1(a)(2)",
+      "35:780-113.1(a)(3)",
+      "35:780-113.1(a)(4)",
+      "18:6319"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "May be denied or lose federally assisted housing",
+   "text": "A housing agency or owner may deny admission for drug-related criminal activity by any household member within a reasonable time before the application. A tenancy or voucher may be ended for the same reason. An eviction from federally assisted housing for drug-related activity bars readmission for three years unless the statute’s exceptions apply.",
+   "needs": "a household member lives in or applies for federally assisted housing and the agency or owner acts on the drug activity",
+   "relief": "Completing an approved rehabilitation program can shorten the three-year bar. The agency must allow a dispute of the criminal record.",
+   "authority": [
+    {
+     "cite": "42 U.S.C. § 13661",
+     "url": "https://www.law.cornell.edu/uscode/text/42/13661",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 982.553",
+     "url": "https://www.ecfr.gov/current/title-24/section-982.553",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 5.100",
+     "url": "https://www.ecfr.gov/current/title-24/section-5.100",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "No conviction is needed for a voucher termination. The standard is preponderance of the evidence, 24 CFR § 982.553(c). Paraphernalia offenses are left out because the definition in 24 CFR § 5.100 turns on a drug. An agency may still treat one as evidence of drug use.",
+   "outlasts": "housing"
+  },
+  {
+   "id": "civ-housing-violent",
+   "area": "civic",
+   "subject": "housing",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507",
+      "18:2603-2606",
+      "18:2701-2719",
+      "18:3701-3702"
+     ]
+    },
+    {
+     "cite": [
+      "18:2901",
+      "18:2902",
+      "18:2903",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2",
+      "18:3124.3",
+      "18:3125",
+      "18:3126",
+      "18:3127",
+      "18:3132",
+      "18:3133",
+      "18:3301",
+      "18:3302",
+      "18:3304",
+      "18:3307",
+      "18:3502",
+      "18:5501",
+      "18:6105",
+      "18:6106",
+      "18:6108",
+      "18:6110.2"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:2708",
+      "18:2713",
+      "18:2713.1(a)(3)",
+      "18:3307(a.1)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "May be denied or lose federally assisted housing",
+   "text": "A housing agency or owner may deny admission for violent criminal activity by any household member within a reasonable time before the application. The same is true of other crimes that threaten the health, safety or peaceful enjoyment of residents. A voucher may be ended for the same conduct.",
+   "needs": "a household member lives in or applies for federally assisted housing and the agency or owner treats the conduct as violent or threatening",
+   "relief": "The agency must provide the criminal record and a chance to dispute its accuracy and relevance.",
+   "authority": [
+    {
+     "cite": "42 U.S.C. § 13661",
+     "url": "https://www.law.cornell.edu/uscode/text/42/13661",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 982.553",
+     "url": "https://www.ecfr.gov/current/title-24/section-982.553",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 CFR § 5.100",
+     "url": "https://www.ecfr.gov/current/title-24/section-5.100",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Violent criminal activity is defined by elements in 24 CFR § 5.100. It includes force likely to cause serious bodily injury or property damage. The second group, other crimes that threaten residents or staff, comes from 42 U.S.C. § 13661(c) and 24 CFR § 982.553(a)(2)(ii). The lines are a practical selection, not a statutory list. Another offense may qualify on its facts.",
+   "outlasts": "housing"
+  },
+  {
+   "id": "civ-benefits-drug",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(12)",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(16)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(31)",
+      "35:780-113(a)(36)",
+      "35:780-113(a)(37)"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder",
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "18:2506",
+      "18:5123(a)",
+      "18:5123(a.2)"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "desc": "Sched V\\b"
+    }
+   ],
+   "inchoate": "depends",
+   "inchoateNote": "The definition of drug offense names conspiracy but not attempt or solicitation.",
+   "title": "Cash aid carries treatment conditions after a drug felony",
+   "text": "Pennsylvania opted out of the federal lifetime ban on TANF and SNAP for drug felons. A drug felony is not a bar by itself. A person who gets TANF must take part in a drug and alcohol assessment, if one is required, and in needed treatment. A separate law adds compliance with the criminal court, court-ordered treatment and periodic drug screens for TANF and SNAP, but the Department decides when to put it into effect.",
+   "needs": "the person receives or applies for TANF, SNAP or the State supplement",
+   "duration": "If drug screens are in use, five years or the length of probation, whichever is longer",
+   "authority": [
+    {
+     "cite": "21 U.S.C. § 862a",
+     "url": "https://www.law.cornell.edu/uscode/text/21/862a",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "62 P.S. § 405.1(i)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "62 P.S. § 432.24",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa. TANF State Plan (eff. Oct. 1, 2024)",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Section 432.24(e) leaves it to the Department to decide when the screens are cost effective. Its cash assistance handbook (sections 104.48 and 107.4, both updated in 2025) and its TANF State Plan describe assessment and treatment and do not mention screens. Section 432.24 also names general assistance, a cash program that ended Aug. 1, 2019 (62 P.S. § 403.2, upheld in Weeks v. DHS, No. 22 EAP 2021, Pa. Sept. 28, 2023). Drug offense is defined as possession, use or distribution, so methamphetamine manufacturing lines are left out."
+  },
+  {
+   "id": "civ-benefits-trafficking",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "desc": "(heroin \\((50-<100|100-1,000|>1,000) g\\)|(cocaine|methamphetamine|PCP) \\((100-1,000|>1,000) g\\)|other narcotics,? Sched I & II \\((100-1,000|>1,000) g\\)|fentanyl.*\\(>=100 g\\)|marijuana \\((50-1,000 lbs\\.|>1,000 lbs\\.|51-5,000 plants|>5,000 plants)\\)|MDMA \\(>1,000 g\\))"
+    }
+   ],
+   "inchoate": "no",
+   "title": "Cash assistance may stop after a large drug delivery conviction",
+   "text": "A person convicted of this offense while receiving cash assistance is ineligible for TANF and the State supplement unless the person complies with the criminal court, any court-ordered treatment and periodic drug tests. A second such conviction brings a ten-year suspension. SNAP and benefits for minor children are not affected. The Department decides when to put this law into effect.",
+   "needs": "the person was receiving cash assistance and the drug weight met the statutory amount",
+   "duration": "Drug tests for ten years or the length of probation, whichever is longer",
+   "authority": [
+    {
+     "cite": "62 P.S. § 432.25",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 7508(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.075.008.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Weights: marijuana 50 pounds or 51 plants; other Schedule I or II narcotics, cocaine, methamphetamine or PCP 100 grams; heroin 50 grams; MDMA 1,000 units or 300 grams. The MDMA 100-1,000 gram line straddles the threshold and is not matched. The § 7508 mandatory terms are not enforceable, but this statute borrows only the weights. Section 432.25(d) leaves the start date to the Department. Its handbook list of people who may not receive cash assistance (section 104.48, updated Aug. 28, 2025) does not include this bar. The statute also names general assistance, a cash program that ended Aug. 1, 2019 (62 P.S. § 403.2). Section 432.25 also names section 13(a)(37) of the Controlled Substance Act (steroids), but § 7508(a) sets no weight for steroids, so those lines are not matched."
+  },
+  {
+   "id": "civ-benefits-snap",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:7313",
+      "18:7314"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Permanent SNAP ban for trafficking $500 or more in benefits",
+   "text": "A person convicted in federal, state or local court of trafficking SNAP benefits worth $500 or more in total is permanently ineligible for SNAP. For a smaller amount, an intentional program violation brings 12 months for a first, 24 months for a second and a permanent bar for a third. Only that person is disqualified, not the household.",
+   "needs": "the benefits were traded for cash or something other than food and were worth $500 or more in total",
+   "duration": "Permanent at $500 or more; otherwise 12 months, 24 months, then permanent",
+   "inchoateNote": "The rule does not mention attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "7 CFR § 273.16(b)",
+     "url": "https://www.law.cornell.edu/cfr/text/7/273.16",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "7 U.S.C. § 2015(b)",
+     "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The statute ties the $500 rule to a conviction under 7 U.S.C. § 2024(b) or (c). The regulation reaches a state conviction. Trading benefits for drugs or firearms has its own penalties."
+  },
+  {
+   "id": "civ-benefits-registrant",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3011(a)(1)",
+      "18:3011(a)(2)",
+      "18:3013",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1",
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian"
+    },
+    {
+     "cite": [
+      "18:3012",
+      "18:3124.3",
+      "18:901",
+      "18:902",
+      "18:903"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "No assistance while out of compliance with registration",
+   "text": "A person who must register as a sexual offender and is not in compliance is ineligible for assistance until compliance is proven. Minor children in the household keep their eligibility. The statute is subject to federal approval.",
+   "needs": "the person must register and is not in compliance with the registration requirements",
+   "duration": "Until compliance is proven",
+   "authority": [
+    {
+     "cite": "62 P.S. § 432.26",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Whether federal approval was given was not confirmed. The handbook list of people who may not receive cash assistance (section 104.48, updated Aug. 28, 2025) does not include this bar."
+  },
+  {
+   "id": "civ-benefits-federal-distribution",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(36)",
+      "18:2506",
+      "18:5123(a)",
+      "35:780-113(a)(1)",
+      "35:780-113(a)(13)",
+      "35:780-113(a)(15)",
+      "35:780-113(a)(25)",
+      "35:780-113(a)(26)",
+      "35:780-113(a)(31)(iii)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Court may deny federal grants and licenses (drug distribution)",
+   "text": "After a conviction for distributing a controlled substance, the court may deny federal benefits. These include grants, contracts, loans, and professional or commercial licenses. The limit is five years for a first conviction and ten for a second. A third brings permanent ineligibility. Welfare, Social Security, health, public housing and veterans benefits are not included. Possession alone carries shorter limits.",
+   "needs": "the offense involved distribution of a controlled substance and, for a first or second conviction, the court orders the denial",
+   "duration": "Up to 5 years, then up to 10, then permanent",
+   "relief": "The period is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable.",
+   "authority": [
+    {
+     "cite": "21 U.S.C. § 862(a), (c), (d)",
+     "url": "https://www.law.cornell.edu/uscode/text/21/862",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-benefits-federal-possession",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(16)",
+      "35:780-113(a)(31)(i)",
+      "35:780-113(a)(37)",
+      "18:5123(a.2)",
+      "35:780-113(a)(12)",
+      "35:780-113(a)(19)",
+      "35:780-113(a)(31)(ii)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Court may deny federal grants and licenses (drug possession)",
+   "text": "After a conviction for possessing a controlled substance, the court may deny federal benefits. These include grants, contracts, loans, and professional or commercial licenses. The limit is one year for a first conviction and five years for a later one. Welfare, Social Security, health, public housing and veterans benefits are not included.",
+   "needs": "the offense involved possession of a controlled substance and the court orders the denial",
+   "relief": "The period is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable. It is waived for a person who declares an addiction, supported by evidence, and enters long-term treatment.",
+   "duration": "Up to 1 year, then up to 5",
+   "authority": [
+    {
+     "cite": "21 U.S.C. § 862(b)-(d)",
+     "url": "https://www.law.cornell.edu/uscode/text/21/862",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Federal student aid is not affected by a drug conviction. The former suspension in 20 U.S.C. § 1091(r) was removed by Pub. L. 116-260."
+  },
+  {
+   "id": "civ-benefits-sentence",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "match": [
+    {
+     "all": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "No cash assistance until the sentence is satisfied",
+   "text": "A person sentenced for a felony or misdemeanor may not get cash assistance until the penalty is satisfied. That means any jail term is finished and all fines, costs and restitution are paid. A person on parole, or in compliance with probation, may get it after full payment or while keeping to an approved payment plan. The Department applies this bar to cash assistance, not to SNAP or Medical Assistance.",
+   "needs": "the person seeks or receives cash assistance such as TANF and the jail term, fines, costs or restitution are not yet satisfied",
+   "relief": "The Department accepts an approved payment plan that is being followed, even with money still owed. The court or agency that set the plan decides whether the person is in compliance.",
+   "duration": "Until the penalty is satisfied",
+   "authority": [
+    {
+     "cite": "62 P.S. § 432(9)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa. TANF State Plan (eff. Oct. 1, 2024)",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The handbook, section 104.48 (updated Aug. 28, 2025), treats a payment plan that is being followed as satisfying the penalty, bars a person who is violating probation or parole, and says ARD is not a conviction or sentence. The Criminal History Desk Guide (reissued June 2025) lists this bar under cash assistance only, although 62 P.S. § 402 defines assistance to include payment for medical coverage. The rule does not reach summary offenses, and the listing has none."
+  },
+  {
+   "id": "civ-passport-drug",
+   "area": "civic",
+   "subject": "travel",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(1)",
+      "35:780-113(a)(12)",
+      "35:780-113(a)(13)",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(15)",
+      "35:780-113(a)(16)",
+      "35:780-113(a)(19)",
+      "35:780-113(a)(26)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(31)",
+      "35:780-113(a)(36)",
+      "35:780-113(a)(37)",
+      "35:780-113(a)(38)",
+      "35:780-113.4",
+      "18:2506",
+      "18:5123(a)",
+      "18:5123(a.2)",
+      "18:7508.2",
+      "35:780-113(a)(25)",
+      "35:780-113(a)(39)",
+      "35:780-113.1(a)(2)",
+      "35:780-113.1(a)(3)",
+      "35:780-113.1(a)(4)",
+      "18:6319"
+     ],
+     "maxOver": 12
+    }
+   ],
+   "inchoate": "depends",
+   "title": "No passport during a drug sentence with a border crossing",
+   "text": "A passport may not be issued to a person convicted of a drug offense punishable by more than one year if the person used a passport or crossed an international border in committing it. An existing passport must be revoked. The bar lasts while the person is imprisoned, or on parole or other supervised release after imprisonment.",
+   "needs": "a passport was used or an international border was crossed in committing the offense",
+   "duration": "During imprisonment and supervised release that follows it",
+   "relief": "The Secretary of State may make an exception for an emergency or for humanitarian reasons.",
+   "authority": [
+    {
+     "cite": "22 U.S.C. § 2714",
+     "url": "https://www.law.cornell.edu/uscode/text/22/2714",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "22 CFR § 51.61",
+     "url": "https://www.ecfr.gov/current/title-22/section-51.61",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The Secretary of State may also apply the bar to a drug misdemeanor, but not to a first conviction for possession only. 22 U.S.C. § 2714(b)(2)."
+  },
+  {
+   "id": "civ-passport-registrant",
+   "area": "civic",
+   "subject": "travel",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3011(a)(1)",
+      "18:3011(a)(2)",
+      "18:3013",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1",
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian"
+    },
+    {
+     "cite": [
+      "18:3012",
+      "18:3124.3",
+      "18:901",
+      "18:902",
+      "18:903"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Passport marked for a sex offense against a minor",
+   "text": "A person who must currently register for a sex offense against a minor may receive a passport only with a printed identifier. A passport without it may be revoked. The federal Angel Watch Center may also notify the destination country of planned travel.",
+   "needs": "the victim was a minor and the person is currently required to register",
+   "duration": "As long as registration is required",
+   "authority": [
+    {
+     "cite": "22 U.S.C. § 212b",
+     "url": "https://www.law.cornell.edu/uscode/text/22/212b",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "34 U.S.C. § 21503",
+     "url": "https://www.law.cornell.edu/uscode/text/34/21503",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-military-sexual",
+   "area": "civic",
+   "subject": "military",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3011(a)(1)",
+      "18:3011(a)(2)",
+      "18:3013",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1",
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:4302(a)"
+     ]
+    },
+    {
+     "cite": [
+      "18:3122.1(a)(1)",
+      "18:3124.2(a.6)",
+      "18:3124.3"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Barred from military service with no waiver",
+   "text": "Department of Defense rules bar enlistment, appointment and induction after a felony sexual offense or any conviction that requires sex offender registration. No waiver is allowed. A federal statute separately bars anyone convicted of felony rape, sexual assault, forcible sodomy or incest, or an attempt.",
+   "duration": "Permanent",
+   "authority": [
+    {
+     "cite": "10 U.S.C. § 657",
+     "url": "https://www.law.cornell.edu/uscode/text/10/657",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "32 CFR § 66.6(b)(8)(iii)",
+     "url": "https://www.ecfr.gov/current/title-32/section-66.6",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The last group is felony sexual assault by name. 32 CFR § 66.6(b)(8)(iii) bars any felony sexual offense, whether or not it requires registration."
+  },
+  {
+   "id": "civ-military-felony",
+   "area": "civic",
+   "subject": "military",
+   "status": "yes",
+   "match": [
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:2502Inchoate",
+      "18:2507Inchoate",
+      "18:2604Inchoate",
+      "18:2704Inchoate",
+      "18:6318"
+     ],
+     "grade": [
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      ""
+     ],
+     "notDesc": "Sched V\\b"
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3011(a)(1)",
+      "18:3011(a)(2)",
+      "18:3013",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1",
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:4302(a)"
+     ]
+    },
+    {
+     "cite": [
+      "18:3122.1(a)(1)",
+      "18:3124.2(a.6)",
+      "18:3124.3"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Barred from enlisting without a waiver",
+   "text": "A person convicted of a felony may not enlist in the armed forces. The service may grant an exception in a meritorious case. A waiver is not automatic and is decided case by case. A person on bond, probation, parole or in prison is also ineligible.",
+   "relief": "A waiver from the service branch in a meritorious case. No waiver is allowed for sexual offenses.",
+   "authority": [
+    {
+     "cite": "10 U.S.C. § 504(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/10/504",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "32 CFR § 66.6(b)(8)",
+     "url": "https://www.ecfr.gov/current/title-32/section-66.6",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Felony sexual offenses are left out because no waiver is allowed for them. They have their own rule."
+  },
+  {
+   "id": "civ-military-felony-depends",
+   "area": "civic",
+   "subject": "military",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:901",
+      "18:902",
+      "18:903",
+      "18:2710",
+      "18:2717",
+      "18:3016",
+      "18:3311"
+     ],
+     "maxUnknown": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "May be barred from enlisting without a waiver",
+   "text": "A person convicted of a felony may not enlist in the armed forces unless the service grants an exception in a meritorious case. The grade of this line follows another offense, so the result turns on the grade of the conviction.",
+   "needs": "the conviction is graded as a felony",
+   "relief": "A waiver from the service branch in a meritorious case. No waiver is allowed for sexual offenses.",
+   "authority": [
+    {
+     "cite": "10 U.S.C. § 504(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/10/504",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "32 CFR § 66.6(b)(8)",
+     "url": "https://www.ecfr.gov/current/title-32/section-66.6",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-military-sexual-depends",
+   "area": "civic",
+   "subject": "military",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian"
+    },
+    {
+     "cite": [
+      "18:3012",
+      "18:901",
+      "18:902",
+      "18:903"
+     ]
+    },
+    {
+     "cite": [
+      "18:3133",
+      "18:3132"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:3027(a)",
+      "18:3028",
+      "18:5902(b)",
+      "18:5902(d)",
+      "18:5902(e)"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "May be barred from military service with no waiver",
+   "text": "Department of Defense rules bar enlistment, appointment and induction after a felony sexual offense or any conviction that requires sex offender registration. No waiver is allowed. This line does not settle whether the offense falls in either group.",
+   "needs": "the military treats the offense as a felony sexual offense or the conviction requires sex offender registration",
+   "authority": [
+    {
+     "cite": "32 CFR § 66.6(b)(8)(iii)",
+     "url": "https://www.ecfr.gov/current/title-32/section-66.6",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "10 U.S.C. § 657",
+     "url": "https://www.law.cornell.edu/uscode/text/10/657",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "civ-military-dv",
+   "area": "civic",
+   "subject": "military",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2701(a)(1)",
+      "18:2701(a)(4)",
+      "18:2718"
+     ],
+     "grade": [
+      "m-1",
+      "m-2",
+      "m-3"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "No service weapon or enlistment waiver after domestic violence",
+   "text": "Federal law lets most people barred from firearms still use weapons issued by the government. That exemption does not cover a misdemeanor crime of domestic violence. A service member or officer with such a conviction may not possess a firearm or ammunition, even on duty. Defense Department rules also bar enlistment after such a conviction, with no waiver.",
+   "needs": "the victim was a current or former spouse, co-parent, child or ward, live-in partner, or a current or recent former dating partner",
+   "authority": [
+    {
+     "cite": "18 U.S.C. § 925(a)(1)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/925",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 921(a)(33)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/921",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "32 CFR § 66.7 (offense table, code 414)",
+     "url": "https://www.ecfr.gov/current/title-32/section-66.7",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The underlying ban is 18 U.S.C. § 922(g)(9). See the firearms rules. This also affects police and other government employees who carry an issued weapon. Negligent injury with a weapon, 18 § 2701(a)(2), is left out because negligence is not a use of force."
+  },
+  {
+   "id": "civ-military-dv-review",
+   "area": "civic",
+   "subject": "military",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2504",
+      "18:2701(a)(3)",
+      "18:2706",
+      "18:2709(a)(1)",
+      "18:2713.1(a)(1)",
+      "18:3126",
+      "18:5503(a)(1)",
+      "18:2709.1",
+      "18:2902",
+      "18:4952",
+      "18:4953"
+     ],
+     "grade": [
+      "m-1",
+      "m-2",
+      "m-3",
+      "m"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Possible military limits if the victim was family or a partner",
+   "text": "If the victim was family, a live-in partner or a dating partner, this conviction may be a misdemeanor crime of domestic violence. If so, the person may not possess even a government-issued weapon and may not enlist, with no waiver. The offense must have force, or the threatened use of a deadly weapon, as an element. Whether this offense does is not settled.",
+   "authority": [
+    {
+     "cite": "18 U.S.C. § 925(a)(1)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/925",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 921(a)(33)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/921",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "32 CFR § 66.7 (offense table, code 414)",
+     "url": "https://www.ecfr.gov/current/title-32/section-66.7",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Uses the same lines as the federal firearm review rule for 18 U.S.C. § 922(g)(9)."
+  },
+  {
+   "id": "civ-restitution",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507",
+      "18:2601-2609",
+      "18:2701-2719",
+      "18:2802-2803",
+      "18:2901-2910",
+      "18:3011-3028",
+      "18:3121-3133",
+      "18:3301-3314",
+      "18:3501-3507",
+      "18:3701-3702",
+      "18:3901-3936",
+      "18:4101-4121",
+      "18:5531-5561",
+      "18:7611-7616"
+     ]
+    },
+    {
+     "cite": [
+      "18:910",
+      "18:4302",
+      "18:4303",
+      "18:4304",
+      "18:4703",
+      "18:4952",
+      "18:4953",
+      "18:4953.1",
+      "18:4958",
+      "18:5104.1",
+      "18:5301",
+      "18:5501",
+      "18:5510",
+      "18:5516",
+      "18:5902(b)",
+      "18:5902(b.1)",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7507.1"
+     ]
+    },
+    {
+     "cite": [
+      "75:3723",
+      "75:3732",
+      "75:3732.1",
+      "75:3735",
+      "75:3735.1",
+      "75:3736",
+      "75:3742",
+      "75:3743",
+      "75:3802",
+      "30:5502",
+      "30:5502.1",
+      "30:5502.2",
+      "30:5502.3",
+      "30:5502.4"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Full restitution to the victim is mandatory",
+   "text": "The court must order full restitution when the crime directly caused personal injury, took property, or substantially reduced its value. Ability to pay does not reduce the amount. Payments by an insurer or a government agency do not reduce it either. The court may change the order at any time. No one may be jailed for a true inability to pay.",
+   "needs": "the crime directly caused personal injury, took property or substantially reduced its value",
+   "relief": "The amount must rest on loss caused by the crime. A later civil award is reduced by restitution already paid.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 1106",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9721(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 910(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.010.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Section 1106 covers crimes under Title 18. For Title 75 and Title 30 lines the authority is 42 § 9721(c). Section 910(c) requires restitution under § 1106 or 42 § 9721(c) for that offense. The other lines are those where injury or loss is typical. Restitution can follow any crime that meets the test.",
+   "outlasts": "harm"
+  },
+  {
+   "id": "civ-restitution-evacuation",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2706",
+      "18:2715",
+      "18:2716",
+      "18:5516"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution for the cost of an evacuation",
+   "text": "The sentence must include restitution equal to the cost of the evacuation. That covers the fire, police and medical response, emergency services, and moving people out. This is in addition to the general restitution statute.",
+   "needs": "the threat, the device or the weapon caused an evacuation",
+   "inchoateNote": "The statutes speak of a person convicted of violating the section. They do not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 2706(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2715(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.015.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2716(d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 5516(b.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-threat-costs",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2706"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution for supplies, equipment and wages",
+   "text": "For a terroristic threat made on or after December 21, 2026, the court may also order restitution for the cost of supplies, equipment and materials, including the pay of affected employees and first responders. The statute does not tie these costs to an evacuation.",
+   "needs": "the threat was made on or after December 21, 2026, and it caused those costs",
+   "inchoateNote": "The statutes speak of a person convicted of violating the section. They do not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 2706(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 75 of 2026",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0075..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Act 75 of 2026, approved October 22, 2026, effective in 60 days, added the last sentence of § 2706(b). Sections 2715(c), 2716(d) and 5516(b.1) have no such sentence."
+  },
+  {
+   "id": "civ-restitution-trafficking",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:3011-3028"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Added restitution for a trafficking victim",
+   "text": "A restitution order for a human trafficking offense may include the value of the victim’s time or services during the period of involuntary servitude. It may also include the return, repair or replacement of the victim’s property. These items add to the general restitution statute.",
+   "needs": "a victim was held in involuntary servitude or lost property because of the trafficking",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3020",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.020.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 1106",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-identity",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:4106",
+      "18:4120"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Added restitution for identity theft",
+   "text": "The court must also order restitution for the reasonable expenses the victim had to investigate the theft of their identity, to bring or defend related court actions, and to correct credit records. That includes attorney and accountant fees, credit bureau fees, court costs and filing fees. It adds to any other restitution.",
+   "needs": "the victim had expenses from the theft of their identity",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 1107.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.007.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-check",
+   "area": "civic",
+   "subject": "victims",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:4105"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution for a bad check, with interest and any service charge",
+   "text": "The sentence must include an order to repay the payee, or another proper party, the face amount of the check and interest at the legal rate from the date of dishonor. It also covers a service charge if written notice of it was conspicuously displayed on the payee’s premises. That charge cannot exceed $50 unless the payee’s own bank fees were higher. Then it cannot exceed those fees.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 4105(e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-trademark",
+   "area": "civic",
+   "subject": "victims",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:4119"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution to the trademark owner",
+   "text": "On conviction the court must order restitution to the trademark owner and to any other victim. For the trademark owner it covers all amounts, including the owner’s expenses in investigating and prosecuting the offense, and giving up any profits the person made.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 4119(f)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.019.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-computer",
+   "area": "civic",
+   "subject": "victims",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:7611",
+      "18:7612",
+      "18:7616"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution for computer repair, lost profits or lost data",
+   "text": "The sentence must include restitution to the victim for the cost of repairing or replacing the computer, network, software, website or device, for lost profits while it could not be used, or for the cost of replacing or restoring lost or damaged data.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 7603",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.076.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-police-animal",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:5548",
+      "18:5104.3"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution for the police animal and its handler",
+   "text": "The court must order restitution to the agency or person who owns the animal. It covers veterinary bills, the cost of replacing the animal if it is disabled or killed, and the handler’s salary for the time the agency loses the handler’s services.",
+   "needs": "the animal needed care or had to be replaced, or the handler’s services were lost",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5548(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.048.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 5104.3(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.051.004.003..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-service-dog",
+   "area": "civic",
+   "subject": "victims",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:5535"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Payment for the injured service dog, and a possible civil penalty",
+   "text": "The court must order reparations for the dog’s veterinary costs and, if necessary, the cost of obtaining and training a replacement. Separately, if the person knew the attacking dog had a propensity to attack and failed to restrain it, a court of common pleas may impose a civil penalty of up to $15,000, those same costs or the cost of retraining the dog, and the lost income of the person with the disability.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5535(c), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.035.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-cleanup-lab",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(30)",
+      "35:780-113(a)(38)",
+      "35:780-113.4",
+      "35:780-113.1(a)(2)",
+      "35:780-113.1(a)(3)",
+      "35:780-113.1(a)(4)",
+      "18:7508.2",
+      "35:780-113(a)(39)",
+      "18:3313"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution and reimbursement for cleaning up a drug laboratory",
+   "text": "For a Drug Act conviction that involves manufacturing a controlled substance, the court must order restitution for cleaning up any clandestine laboratory the person used. Section 7508.2 is subject to the same statute. Separately, for a methamphetamine laboratory, its waste or its precursors, the court must order the person to reimburse police, EMS, fire companies and others for cleaning up the environmental hazards.",
+   "needs": "the person used a clandestine laboratory, or a methamphetamine laboratory, its waste or its precursors left a hazard that had to be cleaned up",
+   "inchoateNote": "Section 1110 speaks of a Drug Act offense “involving the manufacture of a controlled substance.” Neither it nor the Drug Act’s own sections name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 1110",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.010.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 7508.2(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.075.008.002..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "35 P.S. §§ 780-113.4(c), 780-113.5",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-snap-penalty",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:7314"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Two to three times the restitution, paid to the benefit agency",
+   "text": "Besides the other penalties and any restitution, the court must order the defendant to pay the agency that issued the SNAP benefit at least two and not more than three times the restitution. If the defendant is commercially licensed by the state or a local government, the Office of State Inspector General may refer the case to the licensing body.",
+   "needs": "the court orders restitution",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 7314(b), (b.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.073.014.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-crops",
+   "area": "civic",
+   "subject": "victims",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:3310"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution for damaged crops",
+   "text": "The person must be sentenced to pay the owner restitution equal to the financial damages, including the value and disposal of the damaged crop, cleanup of the property and the owner’s lost revenue.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3310(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.033.010.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-ecoterrorism",
+   "area": "civic",
+   "subject": "victims",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3311"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution of up to triple the property damage",
+   "text": "The person must be sentenced to pay the owner of any damaged property up to triple the value of the damage. The court must count the property’s market value before the violation, and the production, research, testing, replacement and development costs directly related to it.",
+   "needs": "property was damaged",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3311(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.033.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-survey",
+   "area": "civic",
+   "subject": "victims",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:3312"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Cost of replacing the survey marker, and attorney fees",
+   "text": "A person convicted is also liable for the cost of having a professional land surveyor reestablish the permanent survey monuments or markers, and for all reasonable attorney fees.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3312(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.033.012.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-restitution-biological",
+   "area": "civic",
+   "subject": "victims",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:5549"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Restitution for the infected animals and the cleanup",
+   "text": "The person must be sentenced to pay the owner restitution equal to the financial damages. That includes the value and disposal of the animals, disease testing, cleanup and sanitizing, liability insurance for the cleanup workers, soil testing and lost revenue.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5549(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.049.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-forfeit-drug",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113",
+      "35:780-113.1",
+      "35:780-113.4",
+      "18:2506",
+      "18:7508.2"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "35:780-113(a)(16)",
+      "35:780-113(a)(31)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Cash, vehicles, guns and real estate can be forfeited",
+   "text": "The Commonwealth may seek forfeiture of drugs and equipment, vehicles, money, firearms and real estate used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both can be rebutted. Forfeited weapons are destroyed.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 5802",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-drug-simple",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(16)",
+      "18:5123(a.2)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Cash, vehicles and guns can be forfeited",
+   "text": "The Commonwealth may seek forfeiture of drugs, vehicles, money and firearms used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both can be rebutted. Real estate used only for simple possession or a small amount of marijuana is exempt.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 5802(4), (6), (7)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-drug-marijuana",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(31)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Cash and guns can be forfeited",
+   "text": "The Commonwealth may seek forfeiture of drugs, money and firearms used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both can be rebutted. A vehicle or real estate is exempt if a small amount of marijuana is the only violation.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 5802(4), (6), (7)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The act of July 3, 1941 (P.L. 263, No. 121), § 1, still forfeits any vehicle in which unlawful drugs are stored or carried, and Act 13 of 2017, § 12(1), runs that forfeiture through 42 Pa.C.S. ch. 58. No decision was read on whether the exemption in § 5802(4)(ii) covers it.",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-drug-other",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:7512",
+      "18:5123(a)",
+      "18:6319",
+      "18:3313",
+      "18:3505(a)(3)",
+      "18:911"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Cash, vehicles, guns and real estate can be forfeited",
+   "text": "The Commonwealth may seek forfeiture of drugs and equipment, vehicles, money, firearms and real estate used or meant to be used in a Drug Act violation, and of its proceeds. Money found close to illegally possessed drugs is presumed to come from drug sales, and firearms found close to them are presumed to be used for the violation. Both presumptions can be rebutted. Forfeited weapons are destroyed.",
+   "needs": "the offense involved a Drug Act violation, and the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 5802",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-trafficking",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3011",
+      "18:3012"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "All of the person’s assets can be forfeited",
+   "text": "All assets of a person or group engaged in planning or committing trafficking or involuntary servitude are subject to forfeiture. So are assets acquired or kept to support or conceal it, and anything derived from it, involved in it, or used or meant to be used to commit it.",
+   "needs": "the Commonwealth seeks forfeiture and produces evidence that the property is covered",
+   "relief": "This is a separate civil case under § 3021, not 42 Pa.C.S. ch. 58, and needs no conviction. Without an answer within 30 days of service, the property is lost. Once the Commonwealth produces evidence that the property is covered, the claimant must prove ownership, lawful acquisition, and no unlawful use by the claimant, or a reasonable lack of knowledge of or consent to another’s unlawful use.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3021(a), (f), (k)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-sexual",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3125",
+      "18:3126"
+     ]
+    },
+    {
+     "cite": [
+      "18:2902(b)",
+      "18:2903(b)",
+      "18:2910",
+      "18:3124.2(a)",
+      "18:3124.2(a.4)(1)",
+      "18:3126(a)(1)",
+      "18:6301(a)(1)(ii)",
+      "18:6312(d)",
+      "18:7507.1"
+     ]
+    },
+    {
+     "cite": [
+      "18:3013"
+     ]
+    },
+    {
+     "cite": [
+      "18:3011(a)(1)",
+      "18:3011(a)(2)"
+     ],
+     "notDesc": "3011\\(b\\)"
+    },
+    {
+     "cite": [
+      "18:3122.1(a)(2)",
+      "18:3124.2(a.2)",
+      "18:3124.2(a.3)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)",
+      "18:3126(a)(8)",
+      "18:3027(b)",
+      "18:5903(a)(3)(ii)",
+      "18:5903(a)(4)(ii)",
+      "18:5903(a)(5)(ii)",
+      "18:5903(a)(6)",
+      "18:6312(b)",
+      "18:6312(c)",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:3011(a)(1)",
+      "18:3011(a)(2)"
+     ],
+     "desc": "3011\\(b\\)"
+    },
+    {
+     "cite": [
+      "18:5902(b.1)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2901(a.1)",
+      "18:3121",
+      "18:3122.1(b)",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2(a.1)",
+      "18:3124.2(a.4)(2)",
+      "18:3125",
+      "18:3126(a)(7)",
+      "18:4302(b)"
+     ]
+    },
+    {
+     "cite": [
+      "18:3012"
+     ]
+    },
+    {
+     "cite": [
+      "18:3124.3"
+     ]
+    },
+    {
+     "cite": [
+      "18:2904"
+     ],
+     "notDesc": "parent/guardian"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Property used to commit the offense can be forfeited",
+   "text": "A person convicted of a listed sexual offense, or required to register as a sexual offender, may be required to forfeit rights in any property or assets used to implement or facilitate the crime.",
+   "needs": "the offense is one § 3141 names or one that requires registration (§ 3012 only if it involved sexual servitude; § 2904 only if the defendant is not the child’s parent, guardian or other lawful custodian), and the Commonwealth, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property was used to commit it",
+   "relief": "This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "An attempt, solicitation or conspiracy is covered if it requires registration.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3141",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.031.041.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.14(b)(3), (c)(1.4)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-forfeit-terrorism",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2717"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "All of the person’s assets can be forfeited",
+   "text": "Assets of a person or group engaged in planning or committing terrorism are subject to forfeiture. So are assets acquired or kept to support, plan, conduct or conceal it, and assets derived from it, involved in it or used to commit it.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 2717(b.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.017.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-hazing",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2803"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Property involved in the hazing can be forfeited",
+   "text": "On conviction the court may direct the defendant to forfeit property that was involved in the violation, in addition to any other sentence.",
+   "needs": "the court orders it and the property was involved in the violation",
+   "relief": "This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 2807",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.028.007.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-forfeit-recording",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:4116"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Property and proceeds of the offense can be forfeited",
+   "text": "Property used or meant to be used in the offense, and any proceeds traceable to it, are contraband and are to be forfeited. Recordings whose packaging does not show the manufacturer’s true name must be confiscated. The person they were taken from may ask for a hearing, and the district attorney may ask a court to order them destroyed.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "The statute covers property “used or intended for use” in a violation. It requires no conviction and does not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 4116(f), (i)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-trademark",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:4119"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Goods, tools, vehicles and proceeds are subject to forfeiture",
+   "text": "Items with a counterfeit mark, property that came from the proceeds, and personal property used in the offense, including tools, equipment and vehicles, must be seized and are then forfeited through a court proceeding. The counterfeit items are destroyed unless the trademark owner and the prosecutor agree in writing to another disposal.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. Property disclaimed in the criminal case cannot be claimed later. The court must cut a grossly disproportional forfeiture. None of this covers items with a counterfeit mark (42 Pa.C.S. § 5808(a)(1)).",
+   "inchoateNote": "The statute covers property “used in connection with a violation.” It requires no conviction and does not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 4119(f)(1), (2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.019.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5808(a)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.008.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-telecom",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:910"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Unlawful telecommunication devices can be forfeited",
+   "text": "On conviction the court may direct the defendant to forfeit any unlawful telecommunication devices in the defendant’s possession or control that were involved in the violation, in addition to any other sentence.",
+   "needs": "the court orders it and the devices were involved in the violation",
+   "relief": "This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 910(c.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.010.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-forfeit-wiretap",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:5703",
+      "18:5705",
+      "18:5771"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Recording and listening devices can be forfeited",
+   "text": "Any electronic, mechanical or other device possessed, used, sent, distributed, manufactured or assembled in violation of the wiretap law is contraband. It may be seized and forfeited.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "The statute covers a device possessed, used or made in violation of the chapter and requires no conviction. Endeavoring to intercept is itself a violation of § 5703(1).",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5707",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.057.007.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-gambling",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:5513(a)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Gambling devices are seized and forfeited",
+   "text": "Any gambling device possessed or used in violation of § 5513(a) must be seized and forfeited. A slot machine at least 25 years old that no one used or tried to use unlawfully must be returned if the defendant proves both facts by a preponderance of the evidence. Otherwise it is destroyed.",
+   "needs": "a gambling device was possessed or used in violation of the section",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "The statute covers a device possessed or used in violation of subsection (a). It requires no conviction and does not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5513(b), (c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.013.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-phone",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6321"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "The phone or other device used can be forfeited",
+   "text": "An electronic communication device used in violation of this section is subject to forfeiture.",
+   "needs": "the Commonwealth seeks forfeiture and the device was used in the violation",
+   "relief": "The section sets no forfeiture procedure, and 42 Pa.C.S. § 5803(a) does not list it. That chapter’s deadlines and protections may not apply.",
+   "inchoateNote": "The statute covers a device used in violation of the section. It requires no conviction and does not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6321(e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5803(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-gun-minor",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:6110.1(a)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "The firearm is forfeited",
+   "text": "A firearm possessed in violation of this section must be seized. On conviction or adjudication of delinquency it is forfeited or, if it was stolen, returned to its lawful owner.",
+   "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6110.1(d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.010.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-forfeit-gun-provider",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6110.1(c)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "The firearm is forfeited",
+   "text": "A firearm that a person under 18 possessed in violation of this section must be seized. On conviction or adjudication of delinquency it is forfeited or, if it was stolen, returned to its lawful owner. The section does not say whose conviction it means.",
+   "needs": "the firearm was seized from the person under 18 and the court treats this conviction as the one the statute requires",
+   "inchoateNote": "The statute covers a firearm that a person under 18 had. It does not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6110.1(c), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.010.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "civ-forfeit-vehicle-dumping",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6501(a)(3)"
+     ],
+     "desc": "2nd/subsq"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "The vehicle used for the dumping can be forfeited",
+   "text": "For a second or later offense, any vehicle, equipment or conveyance used to transport or dispose of trash, garbage or debris may be deemed contraband and forfeited.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the vehicle or equipment was used to transport or dispose of the trash",
+   "relief": "This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "The statute covers a vehicle or equipment used in the commission of a second or later offense under subsection (a)(3). It does not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6501(b)(5)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.065.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-waste",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:6018.101—6018.1002"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "The vehicle or equipment used must be seized and forfeited",
+   "text": "Any vehicle, equipment or conveyance used to transport or dispose of hazardous waste in the offense is contraband and must be seized and forfeited to the Department of Environmental Protection. A vehicle used to transport or dispose of solid waste in an offense of dumping it without a permit is also contraband and is forfeited.",
+   "needs": "a vehicle or equipment was used to transport or dispose of hazardous waste, or a vehicle was used to transport or dispose of solid waste that was dumped without a permit",
+   "relief": "This is a separate civil case against the property. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "The statutes cover a vehicle or equipment used in the commission of an offense. They do not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "Act 97 of 1980 (Solid Waste Management Act), § 614",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1980/0/0097..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 101 of 1988, § 1715(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1988/0/0101..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 13 of 2017, § 12(3), (4)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2017/0/0013..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-seize-preemption",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3105"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "The device is contraband and must be seized",
+   "text": "A traffic signal preemption device in the possession of a person who is not an authorized user is contraband and must be seized. The section does not say what happens to it next.",
+   "inchoateNote": "The statute covers a device in the possession of a person who is not an authorized user. It does not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3105(g)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.031.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-vehicle-leaving",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "75:3742.1"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "The vehicle may be forfeited, but the procedure is unclear",
+   "text": "The Vehicle Code says the vehicle used may be deemed contraband and forfeited under the procedure in 18 Pa.C.S. § 6501(d). The legislature deleted that subsection in 2017, so it is unclear how such a forfeiture would proceed.",
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3742.1(b)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.037.042.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6501(d) (deleted)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.065.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Act 13 of 2017 moved most forfeiture procedure to 42 Pa.C.S. ch. 58 and deleted § 6501(d). Section 3742.1(b)(3) was not changed. Neither 42 Pa.C.S. § 5803(a) nor Act 13, § 12, lists § 3742.1. Under 1 Pa.C.S. § 1937(a) a reference to a statute includes one substituted for it, which supports using ch. 58.",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-forfeit-chop-shop",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:7702",
+      "18:7703",
+      "18:7704"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Tools, vehicles, money and real estate can be forfeited",
+   "text": "Tools, vehicles and vehicle parts used or possessed in connection with a violation of the chop shop chapter are subject to forfeiture. So are materials, records, money and real property used or meant to be used in a violation, and any traceable proceeds.",
+   "needs": "the Commonwealth files a forfeiture petition and, once the claimant proves ownership and lawful acquisition, proves by clear and convincing evidence that the property is covered. For property someone else used, it must also prove the owner’s knowledge and consent if the owner denies them",
+   "relief": "This is a separate civil case against the property and needs no conviction. Without an answer within 30 days of service, the property is lost. A claimant charged in a related case may first move for a stay, which must be granted if proper. A defendant who disclaims property in the criminal case cannot claim it later. On a petition made before the order, the court must cut a grossly disproportional forfeiture.",
+   "inchoateNote": "The statute covers property used, possessed or “intended for use” in a violation of the chapter. It requires no conviction and does not name an attempt, solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 7707(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.077.007.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 5805(a), (b), (j) to (m)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.058.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "property"
+  },
+  {
+   "id": "civ-slayer",
+   "area": "civic",
+   "subject": "estate",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2502-2503",
+      "18:2507-2507"
+     ]
+    },
+    {
+     "cite": [
+      "18:2505(a)"
+     ]
+    },
+    {
+     "cite": [
+      "18:3301(a)(2)",
+      "18:3301(a.1)(2)"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "desc": "invol\\. manslaughter"
+    },
+    {
+     "cite": [
+      "18:2502Inchoate",
+      "18:2507Inchoate"
+     ],
+     "desc": "No SBI"
+    },
+    {
+     "cite": [
+      "18:2507(d)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "inchoateNote": "An attempt does not qualify if the victim lived. A conspiracy or solicitation may qualify if the killing took place.",
+   "title": "Cannot inherit from the person killed",
+   "text": "A person who takes part, as principal or accessory before the fact, in a willful and unlawful killing may not acquire property or receive any benefit because of the death. This reaches inheritance, joint property and life insurance. The conviction is admissible in the estate case, and a murder conviction after trial is conclusive. Property is held in escrow once a homicide charge is filed.",
+   "needs": "the killing was willful and unlawful and the person would otherwise take property or a benefit from the death",
+   "authority": [
+    {
+     "cite": "20 Pa.C.S. §§ 8801, 8802",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "20 Pa.C.S. §§ 8814, 8814.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.014.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "20 Pa.C.S. § 2106(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.021.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Kravitz Estate, 211 A.2d 443 (Pa. 1965)",
+     "url": "https://static.case.law/pa/418/html/0319-01.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Involuntary manslaughter, second-degree manslaughter of a law enforcement officer, drug delivery resulting in death and vehicular homicide are left out because the statute requires a willful killing. Kravitz gave a jury verdict of murder conclusive effect under the earlier slayer statute. The effect of a guilty plea was not decided there.",
+   "turnsOn": "killing"
+  },
+  {
+   "id": "civ-elder-abuser",
+   "area": "civic",
+   "subject": "estate",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2701-2719",
+      "18:3121-3133",
+      "18:3901-3936",
+      "18:4101-4121"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Cannot inherit from an older victim of this offense",
+   "text": "A person convicted of this offense against a victim aged 60 or older may not acquire property or receive any benefit on the victim’s death. The rule covers assault, sexual, theft and fraud offenses, and attempts, solicitations and conspiracies.",
+   "needs": "the victim was 60 or older and the person would otherwise take from the victim at death",
+   "relief": "The bar lifts if clear and convincing evidence shows the victim knew and still intended the transfer, or the two reconciled.",
+   "authority": [
+    {
+     "cite": "20 Pa.C.S. § 8801",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "20 Pa.C.S. § 8802.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.002.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "20 Pa.C.S. § 8816",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.088.016.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Added by Act 40 of 2024, effective 180 days after July 1, 2024. Application to earlier convictions was not researched.",
+   "except": [
+    {
+     "range": [
+      "18:2701-2719",
+      "18:3121-3133",
+      "18:4120-4120"
+     ],
+     "desc": "[Vv]ictim ?<1[0-9]|child <|\\(<13 yrs|minor <18|of a child;|by childcare|sports official of non-profit"
+    },
+    {
+     "cite": [
+      "18:3132"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "civ-parent-share",
+   "area": "civic",
+   "subject": "estate",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:4303",
+      "18:4304",
+      "18:6312"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Parent loses the right to inherit from the child",
+   "text": "A parent convicted of this offense involving the parent’s own child has no right to an intestate share of that child’s estate. The rule applies when a minor or dependent child dies without a will. The statute’s opening words also refer to one year or more before the death. How that period applies to a conviction is unsettled.",
+   "needs": "the offense involved the parent’s own child and that minor or dependent child later dies without a will",
+   "authority": [
+    {
+     "cite": "20 Pa.C.S. § 2106(b)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.021.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The words are “for one year or upwards previous to the death” in 20 Pa.C.S. § 2106(b). No decision applying them to the conviction ground was found."
+  },
+  {
+   "id": "civ-name-barred",
+   "area": "civic",
+   "subject": "name",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "18:2502",
+      "18:2503",
+      "18:2507Inchoate",
+      "18:2507(a)",
+      "18:2507(b)",
+      "18:2702(a)(1)",
+      "18:2702(a)(2)",
+      "18:2901",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3125",
+      "18:3301(a)",
+      "18:3301(a.1)(2)",
+      "18:3701(a)(1)(i)",
+      "18:3702"
+     ]
+    },
+    {
+     "cite": [
+      "18:2505(a)"
+     ],
+     "desc": "homicide/(murder|vol\\.)"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "No court-ordered name change",
+   "text": "A court may not order a change of name for a person convicted of this offense. The bar also covers an attempt, conspiracy or solicitation, and an equivalent crime in another place. The statute sets no end date.",
+   "duration": "No time limit in the statute",
+   "relief": "Taking back a prior surname under 54 Pa.C.S. § 704 is a separate process.",
+   "authority": [
+    {
+     "cite": "54 Pa.C.S. § 702(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/54/00.007.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The list is murder, voluntary manslaughter, rape, involuntary deviate sexual intercourse, statutory sexual assault, sexual assault, aggravated indecent assault, robbery under § 3701(a)(1)(i), aggravated assault under § 2702(a)(1) or (2), arson under § 3301(a), kidnapping and robbery of a motor vehicle. Murder of a law enforcement officer, a killing by aggravated arson (graded second-degree murder) and causing suicide sentenced as murder or voluntary manslaughter are read as those crimes. No court decision on the section was searched for."
+  },
+  {
+   "id": "civ-name-felony",
+   "area": "civic",
+   "subject": "name",
+   "status": "yes",
+   "match": [
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    },
+    {
+     "cite": [
+      "18:2502Inchoate",
+      "18:2507Inchoate",
+      "18:2604Inchoate",
+      "18:2704Inchoate",
+      "18:6318"
+     ],
+     "grade": [
+      ""
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      ""
+     ],
+     "notDesc": "Sched V\\b"
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:2502",
+      "18:2503",
+      "18:2507Inchoate",
+      "18:2507(a)",
+      "18:2507(b)",
+      "18:2702(a)(1)",
+      "18:2702(a)(2)",
+      "18:2901",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3125",
+      "18:3301(a)",
+      "18:3301(a.1)(2)",
+      "18:3701(a)(1)(i)",
+      "18:3702"
+     ]
+    },
+    {
+     "cite": [
+      "18:2505(a)"
+     ],
+     "desc": "homicide/(murder|vol\\.)"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Name change limited after a felony",
+   "text": "A court may not order a change of name for a person convicted of a felony until two calendar years after the sentence is completed. No probation or parole supervision may remain. A pardon also allows it. When the court grants a change, it must notify the Attorney General, the State Police and the district attorney.",
+   "duration": "Until two years after the sentence ends, or a pardon",
+   "relief": "Taking back a prior surname under 54 Pa.C.S. § 704 is a separate process.",
+   "authority": [
+    {
+     "cite": "54 Pa.C.S. § 702(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/54/00.007.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The offenses in civ-name-barred have no two-year route."
+  },
+  {
+   "id": "civ-name-felony-depends",
+   "area": "civic",
+   "subject": "name",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:901",
+      "18:902",
+      "18:903",
+      "18:2710",
+      "18:2717",
+      "18:3016",
+      "18:3311"
+     ],
+     "maxUnknown": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Name change may be limited or barred",
+   "text": "If this conviction is graded as a felony, a court may not order a change of name until two calendar years after the sentence is completed. No probation or parole supervision may remain. A pardon also allows it. An attempt, solicitation or conspiracy to commit murder, rape, kidnapping or another offense listed in 54 Pa.C.S. § 702(c)(2) bars a change of name with no end date.",
+   "needs": "the conviction is graded as a felony, or is an attempt, solicitation or conspiracy to commit an offense listed in § 702(c)(2)",
+   "authority": [
+    {
+     "cite": "54 Pa.C.S. § 702(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/54/00.007.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "These seven lines take their grade from another offense."
+  },
+  {
+   "id": "civ-animal-ban",
+   "area": "civic",
+   "subject": "animals",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:5531-5549"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Court may ban owning or working with animals",
+   "text": "On a conviction under the animal cruelty subchapter, the court may bar or limit the person’s ownership, possession or custody of animals. The order may also cover work caring for animals. It may last up to the statutory maximum term for the offense. The court may also order the owner to pay the cost of care.",
+   "needs": "the sentencing court orders it",
+   "duration": "Up to the maximum sentence for the offense",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5555",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.055.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 5553",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.053.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-animal-forfeit-felony",
+   "area": "civic",
+   "subject": "animals",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:5531-5549"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Abused or neglected animals must be forfeited",
+   "text": "On a felony conviction under the animal cruelty subchapter, the court must order the defendant’s abused or neglected animal forfeited or surrendered to an animal protection society.",
+   "needs": "the defendant has an abused or neglected animal",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5554(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.054.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 5552",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.052.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "For animal fighting, § 5552 also requires the owner to pay the cost of keeping and care."
+  },
+  {
+   "id": "civ-animal-forfeit",
+   "area": "civic",
+   "subject": "animals",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:5531-5549"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "murder"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Court may order animals forfeited",
+   "text": "On a misdemeanor conviction under the animal cruelty subchapter, the court may order the defendant’s abused or neglected animal forfeited or surrendered to an animal protection society.",
+   "needs": "the defendant has an abused or neglected animal and the court orders it",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5554(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.054.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "civ-sv-order",
+   "area": "civic",
+   "subject": "victim-contact",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:3121-3133"
+     ]
+    },
+    {
+     "cite": [
+      "18:6301(a)(1)(ii)",
+      "18:6312(b)",
+      "18:6318",
+      "18:6320"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:3129",
+      "18:3130"
+     ]
+    },
+    {
+     "cite": [
+      "18:3131"
+     ],
+     "notDesc": "artificially generated"
+    },
+    {
+     "cite": [
+      "18:6318(a)(1.3)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Victim may obtain a no-contact order",
+   "text": "A victim of sexual violence may ask a civil court for a protection order. The victim must show a continued risk of harm. The order can bar all contact and keep the person away from the victim’s home, work and school. It may last up to 36 months and can be extended without limit. No conviction is required. Violating the order can bring arrest and contempt.",
+   "needs": "the victim is not a family or household member, and a continued risk of harm is shown",
+   "duration": "Up to 36 months, with extensions",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. §§ 62A03, 62A06, 62A07, 62A12, 62A14",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=62A&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "A victim who is a family or household member proceeds under the Protection From Abuse Act, 23 Pa.C.S. Ch. 61, which is not covered here.",
+   "turnsOn": "petition"
+  },
+  {
+   "id": "civ-sv-order-endangering",
+   "area": "civic",
+   "subject": "victim-contact",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:4304"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Victim may obtain a no-contact order",
+   "text": "A victim of sexual violence may ask a civil court for a protection order. The victim must show a continued risk of harm. The order can bar all contact and keep the person away from the victim’s home, work and school. It may last up to 36 months and can be extended without limit. No conviction is required. Violating the order can bring arrest and contempt.",
+   "needs": "the offense involved sexual contact with the victim, the victim is not a family or household member, and a continued risk of harm is shown",
+   "duration": "Up to 36 months, with extensions",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. §§ 62A03, 62A06, 62A07, 62A12, 62A14",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=62A&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "A victim who is a family or household member proceeds under the Protection From Abuse Act, 23 Pa.C.S. Ch. 61, which is not covered here.",
+   "turnsOn": "petition",
+   "except": [
+    {
+     "cite": [
+      "18:4304(a)(2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "civ-intimidation-order",
+   "area": "civic",
+   "subject": "victim-contact",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2709(a)(4)",
+      "18:2709(a)(5)",
+      "18:2709(a)(6)",
+      "18:2709(a)(7)",
+      "18:2709.1"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Minor victim may obtain a no-contact order",
+   "text": "When an adult harasses or stalks a minor, a civil court may issue a protection order. The petitioner must show a continued risk of harm. The order can bar all contact and keep the person away from the victim’s home, work and school. It may last up to 36 months and can be extended without limit. No conviction is required. Violating the order can bring arrest and contempt.",
+   "needs": "the offender was 18 or older, the victim was under 18, they are not family or household members, and a continued risk of harm is shown",
+   "duration": "Up to 36 months, with extensions",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. §§ 62A03, 62A06, 62A07, 62A12, 62A14",
+     "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chpt=62A&iFrame=true",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "petition"
+  },
+  {
+   "id": "civ-judgment",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "yes",
+   "match": [
+    {
+     "all": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Costs, fines and restitution become a judgment",
+   "text": "A convicted person is liable for court costs even without a court order. Costs, fines and restitution are a judgment in favor of the county probation department. A total over $1,000 must be recorded as a judgment against the person’s property. State prison accounts are reduced by at least 25 percent of deposits until the amount is paid.",
+   "duration": "Until paid",
+   "relief": "The statute preserves the court’s discretion over fines and costs under Pa.R.Crim.P. 706(C). Restitution is separate.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9721(c.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9728(a), (b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.028.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.Crim.P. 706",
+     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter7/s706.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Rule 706(C) has the court weigh the burden on the person, including the ability to pay restitution, when it sets the amount and method of payment of a fine or costs. Rule 706(A) allows no jail for nonpayment without a hearing that shows ability to pay."
+  },
+  {
+   "id": "civ-estoppel",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507",
+      "18:2601-2609",
+      "18:2701-2719",
+      "18:2802-2803",
+      "18:2901-2910",
+      "18:3011-3028",
+      "18:3121-3133",
+      "18:3301-3314",
+      "18:3501-3507",
+      "18:3701-3702",
+      "18:3901-3936",
+      "18:4101-4121",
+      "18:5531-5561",
+      "18:7611-7616"
+     ],
+     "maxOver": 12
+    },
+    {
+     "cite": [
+      "18:4302",
+      "18:4303",
+      "18:4304",
+      "18:4703",
+      "18:4952",
+      "18:4953",
+      "18:4953.1",
+      "18:4958",
+      "18:5104.1",
+      "18:5301",
+      "18:5501",
+      "18:5510",
+      "18:5516",
+      "18:5902(b)",
+      "18:5902(b.1)",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7507.1"
+     ],
+     "maxOver": 12
+    },
+    {
+     "cite": [
+      "75:3723",
+      "75:3732",
+      "75:3732.1",
+      "75:3735",
+      "75:3735.1",
+      "75:3736",
+      "75:3742",
+      "75:3743",
+      "75:3802",
+      "30:5502",
+      "30:5502.1",
+      "30:5502.2",
+      "30:5502.3",
+      "30:5502.4"
+     ],
+     "maxOver": 12
+    },
+    {
+     "range": [
+      "18:2501-2507",
+      "18:2601-2609",
+      "18:2701-2719",
+      "18:2802-2803",
+      "18:2901-2910",
+      "18:3011-3028",
+      "18:3121-3133",
+      "18:3301-3314",
+      "18:3501-3507",
+      "18:3701-3702",
+      "18:3901-3936",
+      "18:4101-4121",
+      "18:5531-5561",
+      "18:7611-7616"
+     ],
+     "maxUnknown": true
+    },
+    {
+     "cite": [
+      "18:4302",
+      "18:4303",
+      "18:4304",
+      "18:4703",
+      "18:4952",
+      "18:4953",
+      "18:4953.1",
+      "18:4958",
+      "18:5104.1",
+      "18:5301",
+      "18:5501",
+      "18:5510",
+      "18:5516",
+      "18:5902(b)",
+      "18:5902(b.1)",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7507.1"
+     ],
+     "maxUnknown": true
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Conviction can prove the facts in a civil lawsuit",
+   "text": "In a later civil case, a conviction after trial can conclusively prove the facts necessary to it. The person may not deny them. Civil liability, causation and damages must still be proven. A guilty plea may be admitted against the person, but whether it is conclusive is less settled.",
+   "needs": "someone sues over the same conduct and the facts were necessarily decided in the criminal case",
+   "authority": [
+    {
+     "cite": "Rogers v. Thomas, 291 A.3d 865 (Pa. Super. 2023) (en banc)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-E03006-21o%20-%20105451538214310641.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Hurtt v. Stirone, 206 A.2d 624 (Pa. 1965)",
+     "url": "https://static.case.law/pa/416/html/0493-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Folino v. Young, 568 A.2d 171 (Pa. 1990)",
+     "url": "https://static.case.law/pa/523/html/0532-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Shaffer v. Smith, 673 A.2d 872 (Pa. 1996)",
+     "url": "https://static.case.law/pa/543/html/0526-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Vetter v. Miller, 157 A.3d 943 (Pa. Super. 2017)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S91023-16o%20-%2010302290016349769.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bazzano v. Spade, No. 99 WDA 2024 (Pa. Super. Dec. 23, 2024) (non-precedential)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A22025-24m%20-%20106209945292399291.pdf?cb=1",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "All of the opinions were read. Folino gives conclusive effect to facts necessary to a non-summary conviction. This rule covers offenses with a maximum over one year, and lines whose maximum the listing leaves open. Lesser offenses are in a review rule. Bazzano affirmed the exclusion of a misdemeanor plea where liability was admitted. These cases do not settle the effect of a no contest plea. No later history was found for Rogers.",
+   "partly": "conduct"
+  },
+  {
+   "id": "civ-estoppel-lesser",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "review",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507",
+      "18:2601-2609",
+      "18:2701-2719",
+      "18:2802-2803",
+      "18:2901-2910",
+      "18:3011-3028",
+      "18:3121-3133",
+      "18:3301-3314",
+      "18:3501-3507",
+      "18:3701-3702",
+      "18:3901-3936",
+      "18:4101-4121",
+      "18:5531-5561",
+      "18:7611-7616"
+     ],
+     "maxAtMost": 12
+    },
+    {
+     "cite": [
+      "18:4302",
+      "18:4303",
+      "18:4304",
+      "18:4703",
+      "18:4952",
+      "18:4953",
+      "18:4953.1",
+      "18:4958",
+      "18:5104.1",
+      "18:5301",
+      "18:5501",
+      "18:5510",
+      "18:5516",
+      "18:5902(b)",
+      "18:5902(b.1)",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7507.1"
+     ],
+     "maxAtMost": 12
+    },
+    {
+     "cite": [
+      "75:3723",
+      "75:3732",
+      "75:3732.1",
+      "75:3735",
+      "75:3735.1",
+      "75:3736",
+      "75:3742",
+      "75:3743",
+      "75:3802",
+      "30:5502",
+      "30:5502.1",
+      "30:5502.2",
+      "30:5502.3",
+      "30:5502.4"
+     ],
+     "maxAtMost": 12
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Conviction may be used as evidence in a civil lawsuit",
+   "text": "In a later civil case, courts treat traffic violations and lesser misdemeanors differently from serious crimes. A conviction for one may not be conclusive. A 2026 non-precedential decision held a third-degree misdemeanor assault conviction after trial conclusive in a protection from abuse case. A misdemeanor DUI plea has been admitted as evidence, but a summary traffic plea was kept out.",
+   "authority": [
+    {
+     "cite": "Hurtt v. Stirone, 206 A.2d 624 (Pa. 1965)",
+     "url": "https://static.case.law/pa/416/html/0493-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Vetter v. Miller, 157 A.3d 943 (Pa. Super. 2017)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S91023-16o%20-%2010302290016349769.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Dougherty v. Mays, No. 1171 EDA 2025 (Pa. Super. June 10, 2026) (non-precedential)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A03006-26m%20-%20106814075362054990.pdf?cb=1",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 6142",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.061.042.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Covers lines with a maximum of one year or less. Hurtt sets apart traffic violations and lesser misdemeanors without drawing an exact line. Folino keeps out a summary conviction standing alone. Section 6142 keeps a plea in a summary Vehicle Code case out of a civil case about the same facts.",
+   "partly": "conduct"
+  },
+  {
+   "id": "civ-retail-theft",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3929"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Store may sue for a civil penalty",
+   "text": "The store may bring a civil action for retail theft. If it wins, the court must order the merchandise returned in its original condition, or award its value. The court must also award actual damages, reasonable attorney fees and court costs, and a civil penalty equal to the value of the merchandise plus $150. No criminal case is required.",
+   "needs": "the store gives 20 days written notice, is not paid the statutory amount, and sues",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 8308",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.083.008.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "relief": "No suit may proceed if the person has paid the retail value, up to $500, plus $150.",
+   "turnsOn": "conduct"
+  },
+  {
+   "id": "civ-bias-damages",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2710",
+      "18:3307"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Victim may sue for damages and an injunction",
+   "text": "A person injured by ethnic intimidation or institutional vandalism may sue. The court may award actual damages or $500, whichever is greater. It may add punitive damages, attorney fees and an injunction. A prosecutor may also seek an injunction.",
+   "needs": "a person was injured or lost property because of the conduct and sues",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 8309",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.083.009.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "conduct"
+  },
+  {
+   "id": "civ-identity-theft",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:4120"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Victim may sue for up to triple damages",
+   "text": "A victim of identity theft may recover actual damages or $500, whichever is greater. The court may award up to three times the actual damages, along with attorney fees and costs.",
+   "needs": "the victim brings a civil action",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 8315",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.083.015.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "conduct"
+  },
+  {
+   "id": "civ-intimate-image",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3131"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Victim may sue for up to triple damages",
+   "text": "A person whose intimate image was unlawfully shared may recover actual damages or $500, whichever is greater. The court may award up to three times the actual damages, along with attorney fees and costs.",
+   "needs": "the person depicted, or a guardian, brings a civil action",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 8316.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.083.016.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "conduct"
+  },
+  {
+   "id": "civ-trafficking-suit",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:3011-3028"
+     ]
+    },
+    {
+     "cite": [
+      "18:5902(b)",
+      "18:5902(b.1)",
+      "18:5902(d)",
+      "18:6312(b)",
+      "18:5903(a)(2)",
+      "18:5903(a)(3)",
+      "18:5903(a)(5)",
+      "18:5903(a)(6)",
+      "18:6312(c)",
+      "18:5902(e)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Victim may sue, with possible triple damages",
+   "text": "A victim of human trafficking may sue any person who took part. The court may award actual, compensatory and punitive damages and an injunction. A trafficking victim who wins recovers attorney fees, and triple damages if the acts were willful and malicious. A sex trade victim, including a child shown in abuse material, may also sue. The statute joins recruiting or profiting, abuse, and advertising with “and.”",
+   "needs": "a victim of trafficking or of the sex trade brings a civil action",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3051",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.051.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Section 3051 defines the sex trade by Chapter 59 and § 6312. Act 41 of 2026 moved promoting and patronizing prostitution from § 5902 to 18 §§ 3027 and 3028, and section 3051 does not name them, so its reach to those lines is uncertain.",
+   "turnsOn": "conduct"
+  },
+  {
+   "id": "civ-laundering-penalty",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:5111"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "The state may also sue for a civil penalty",
+   "text": "Apart from the criminal fine, the defendant is liable to the Commonwealth for a civil penalty: the value of the property involved in the transaction or $10,000, whichever is greater. The Attorney General sues to recover it. An attempted transaction is covered too.",
+   "needs": "the Attorney General brings a civil case",
+   "inchoateNote": "The civil penalty reaches a person who “attempts to conduct” a transaction. It does not name a solicitation or conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 5111(c), (e)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.051.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "conduct"
+  },
+  {
+   "id": "civ-corrupt-divest",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:911"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "A court can order loss of any interest in the business",
+   "text": "In a separate civil case, a court can order a person to give up any interest in the enterprise, restrict future business activities, dissolve the enterprise, and suspend or revoke its licenses and permits. A judgment in the criminal case stops the defendant from denying the essential allegations of the offense in that civil case.",
+   "needs": "the Attorney General brings a civil case under § 911(d)",
+   "inchoateNote": "The civil case can “prevent and restrain violations.” The statute does not name an attempt or solicitation. Conspiring to violate § 911(b)(1) to (3) is itself a violation, § 911(b)(4).",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 911(d), (e)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "turnsOn": "conduct"
+  }
+ ],
+ "coverage": "Does not cover Canadian or other foreign entry rules, benefits during incarceration, Protection From Abuse orders, military discipline of current members, the conduct waiver the military may require for some misdemeanors, or Election Code convictions, which are not in the offense listing. Property forfeiture covers the state statutes tied to a listed offense, including the waste laws and the ban on traffic signal devices. It does not cover federal forfeiture, contraband fishing and boating gear, or the return of property held as evidence."
+}

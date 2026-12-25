@@ -1,0 +1,11 @@
+# The calculator's modules keep their own layout. A test compares their fingerprints.
+src/engine/*.js
+src/data
+# Data files with a layout of their own.
+*.json
+# Built or generated files.
+dist
+dist-*
+android
+ios
+node_modules

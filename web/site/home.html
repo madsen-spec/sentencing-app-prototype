@@ -1,0 +1,136 @@
+<main class="wrap">
+  <div class="text">
+    <h1>Test a draft sentencing app for Pennsylvania lawyers</h1>
+    <p class="lead">
+      Type a Pennsylvania charge. Colloquy shows the guideline range, the maximum, any mandatory minimum and what a
+      conviction does.
+    </p>
+    <div class="note">
+      <p>
+        <strong>This is a draft.</strong> No attorney has approved the rules. An AI tool drafted the rules, the wording
+        and the code, and compared the rules with their sources on {{checkedDay}}.
+      </p>
+      <p>
+        Use made-up facts, never a client’s name, and do not rely on it in a real case. It is not legal advice, a
+        government site or an official calculator.
+      </p>
+      <p>
+        If you are facing a charge, talk to a lawyer. Using this page does not create an attorney-client relationship.
+      </p>
+    </div>
+    <p class="ask">
+      <a href="#try">{{Tasks}} short things to try</a> are listed below. Please send your answers at the end.
+    </p>
+    <div class="row">
+      <a class="btn" href="./app/">Open the app</a>
+      <a href="#home-screen">Put it on your phone</a>
+    </div>
+  </div>
+  <a class="peek" href="./app/">{{picture}}</a>
+  <div class="phone" id="phone"></div>
+  <div class="text">
+    <h2 id="try">{{Tasks}} things to try</h2>
+    <p>
+      Do them in order, or skip any you like. <span class="js-only" id="kept">Your answers stay in this browser until
+      you copy them at the end and send them to the person who asked you to test.</span>
+    </p>
+    <ol class="tries">
+      {{tries}}
+    </ol>
+
+    <h2 id="notes">When you are done</h2>
+    <p class="no-js">
+      The questions on this page need JavaScript. Send your remarks to the person who asked you to test.
+    </p>
+    <label class="say js-only"
+      >What would stop you from using this in court?<textarea data-note="stop" rows="3"></textarea
+    ></label>
+    <label class="say js-only">What is missing?<textarea data-note="missing" rows="3"></textarea></label>
+    <label class="say js-only"
+      >Anything wrong on the law? Name the charge and what the app said.<textarea data-note="law" rows="3"></textarea
+    ></label>
+    <p class="js-only">
+      Do not name a real client or case in your answers. The copy also names your browser and the size of its window.
+    </p>
+    <div class="row js-only">
+      <button type="button" class="btn" id="copy">Copy my answers</button>
+      <button type="button" class="btn quiet" id="share" hidden>Share my answers</button>
+      <button type="button" class="btn quiet" id="clear">Start over</button>
+    </div>
+    <p class="said js-only" id="said" role="status"></p>
+
+    <h2 id="home-screen">Put it on your phone</h2>
+    <p>
+      From the Home Screen it opens full screen, the way the finished app would. Open it there once while you have a
+      signal. After that it works without one.
+    </p>
+    <div class="steps">
+      <div>
+        <h3>iPhone or iPad</h3>
+        <ol>
+          <li>Open this page in Safari and tap <strong>Open the app</strong>.</li>
+          <li>Tap the Share button. If you do not see it, tap the button with three dots first.</li>
+          <li>
+            Scroll down and choose <strong>Add to Home Screen</strong>. Leave <strong>Open as Web App</strong> on, then
+            tap <strong>Add</strong>.
+          </li>
+          <li>
+            Open it once from the Home Screen while you have a signal, and leave it open for a few seconds. A case you
+            began in Safari is not there.
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h3>Android</h3>
+        <ol>
+          <li>Open this page in Chrome and tap <strong>Open the app</strong>.</li>
+          <li>Tap the menu with three dots.</li>
+          <li>
+            Choose <strong>Install and create shortcut</strong>, then <strong>Install</strong>. An older Chrome says
+            <strong>Add to Home screen</strong> or <strong>Install app</strong>.
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="limits">What to know before you judge it</h2>
+    <ul>
+      <li>
+        It covers Pennsylvania felonies and misdemeanors committed on or after January&nbsp;1, 2024. It does not cover
+        summary offenses, juvenile cases or federal charges.
+      </li>
+      <li>A change in the law after {{checkedDay}} is not in the app.</li>
+      <li>“None found” means the app has no rule. It does not mean there is no consequence.</li>
+      <li>
+        It has been tested on a computer, in the browser software that iPhones, iPads and Android phones use. It has not
+        been tested on a real phone or tablet.
+      </li>
+      <li>
+        It has no account and no tracking. What you type stays on your device. GitHub, which hosts these pages, records
+        the internet address of each visitor.
+      </li>
+      <li>
+        Safari can erase what this site has saved if you use Safari for seven days without coming back. That should not
+        happen on the Home Screen, but cases you saved in Safari do not move there.
+      </li>
+    </ul>
+
+    <h2 id="review">Reviewing it closely, or with an AI tool</h2>
+    <p>
+      The main screens, every rule, and the figures for {{cases}}&nbsp;made-up cases are also written out as plain pages
+      that need no app. <a href="./review/">Start with the overview</a>, or go straight to one part:
+    </p>
+    <ul class="links">
+      <li><a href="./review/screens/">The main screens</a></li>
+      <li><a href="./review/cases/">Worked examples</a></li>
+      <li><a href="./review/rules/">The rules and their sources</a></li>
+      <li><a href="./code/">The code</a></li>
+    </ul>
+    <p>Three sample reports, on one made-up case:</p>
+    <ul class="links">
+      <li><a href="./samples/short-report.pdf">Short report</a></li>
+      <li><a href="./samples/full-report.pdf">Full report</a></li>
+      <li><a href="./samples/client-summary.pdf">Client summary</a></li>
+    </ul>
+  </div>
+</main>

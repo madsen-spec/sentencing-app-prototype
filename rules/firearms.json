@@ -1,0 +1,3388 @@
+{
+  "area": "firearms",
+  "checked": "2026-12-23",
+  "rules": [
+    {
+      "id": "fa-pa-enumerated",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "18:908",
+            "18:911",
+            "18:912",
+            "18:2502",
+            "18:2503",
+            "18:2702",
+            "18:2703",
+            "18:2704",
+            "18:2709.1",
+            "18:2716",
+            "18:2901",
+            "18:2902",
+            "18:2910",
+            "18:3121",
+            "18:3123",
+            "18:3125",
+            "18:3301",
+            "18:3302",
+            "18:3502",
+            "18:3701",
+            "18:3702",
+            "18:4952",
+            "18:4953",
+            "18:5121",
+            "18:5122",
+            "18:5501(3)",
+            "18:5515",
+            "18:5516",
+            "18:6110.1",
+            "18:6301(a)(1)",
+            "18:6302"
+          ]
+        },
+        {
+          "cite": [
+            "18:3503"
+          ],
+          "grade": [
+            "f-2",
+            "f-1"
+          ]
+        }
+      ],
+      "inchoate": "no",
+      "title": "Pennsylvania firearm ban (listed offense)",
+      "text": "This offense is listed in § 6105(b). The person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the sentence. The ban starts at the verdict or plea, not at sentencing (§ 6102). Firearms must go to an eligible person outside the household within a reasonable time, at most 60 days. The Superior Court has upheld § 6105 as applied; the state Supreme Court is reviewing it.",
+      "duration": "No end date; lasts until relief is granted",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(a), (b), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6102 (“conviction”)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Commonwealth v. Appleby, 856 A.2d 191 (Pa. Super. 2004)",
+          "url": "https://static.case.law/a2d/856/html/0191-01.html",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Commonwealth v. Farmer, 329 A.3d 449 (Pa. Super. 2024), appeal pending, 41 MAP 2025 (Pa.)",
+          "url": "https://www.pacourts.us/assets/opinions/superior/out/J-A07001-24o%20-%20106210326292422724.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)",
+          "url": "https://www.pacourts.us/assets/opinions/supreme/out/J-92-2010mo.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Pennsylvania State Police v. Paulshock, 836 A.2d 110 (Pa. 2003)",
+          "url": "https://cases.justia.com/pennsylvania/supreme-court/J-62-2003mo.pdf",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "The rule does not reach attempts, because Clegg held that attempted burglary is not a § 6105(b) offense. The majority found a legislative intent to omit inchoate offenses from § 6105, though the case involved only attempt. Farmer (41 MAP 2025) was on the October 2026 argument list; no decision was found as of December 23, 2026. § 6105(i) uses a broad definition of firearm for this section. Section 6102 defines conviction to include a finding of guilt or a guilty or no contest plea, whether or not sentence has been imposed. Appleby, a jury case, ran the 60 days from the conviction, not from sentencing or release. It also says in passing “not a guilty plea” but does not cite § 6102, whose definition includes entry of a plea. Getkin, 251 A.3d 425 (Pa. Super. 2021), footnote 7, speaks of a conviction together with a final judgment of sentence for the Act 79 disqualifications. Whether the § 6105(d)(3)(i) waiver survives the 2026 reopening of § 925(c) relief is open."
+    },
+    {
+      "id": "fa-pa-invol",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:2504"
+          ],
+          "notDesc": "DUI|BUI"
+        }
+      ],
+      "inchoate": "no",
+      "title": "Pennsylvania firearm ban if a firearm was used recklessly",
+      "text": "Involuntary manslaughter is a listed offense under § 6105(b) only if it is based on the reckless use of a firearm. If it is, the person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the sentence.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "the involuntary manslaughter is based on the reckless use of a firearm",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 2504",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.025.004.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "The lines graded for a DUI or BUI conviction are left out."
+    },
+    {
+      "id": "fa-pa-theft2",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:3921",
+            "18:3925"
+          ],
+          "grade": [
+            "f-1",
+            "f-2",
+            "f-3"
+          ]
+        }
+      ],
+      "inchoate": "no",
+      "title": "Pennsylvania firearm ban on a second felony theft conviction",
+      "text": "Theft by unlawful taking (§ 3921) and receiving stolen property (§ 3925) are listed in § 6105(b) only upon conviction of the second felony offense. A first felony conviction does not trigger this Pennsylvania ban. It still triggers the federal ban. Whether one conviction under each section adds up to two is not settled.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "this is the second felony conviction for that theft offense",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Commonwealth v. Easley, No. 1267 WDA 2024 (Pa. Super. Nov. 5, 2025) (non-precedential)",
+          "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S24025-25m%20-%20106569873334776389.pdf",
+          "weight": "persuasive",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "A mixed §§ 3921 and 3925 history is unresolved. No controlling decision was found. Easley counted two out-of-state felony convictions equivalent to receiving stolen property and rejected an as-applied challenge. It did not involve a mixed history."
+    },
+    {
+      "id": "fa-pa-extortion",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:3923"
+          ]
+        }
+      ],
+      "inchoate": "no",
+      "title": "Pennsylvania firearm ban if extortion involved threats of violence",
+      "text": "Theft by extortion is a listed offense under § 6105(b) only when it is accompanied by threats of violence. If it was, the person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the grade or sentence.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "the offense was accompanied by threats of violence",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 3923",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.039.023.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Twenty listing lines are marked “no threat”. That is a theft-grading factor from § 3903(b) (property not taken by threat). It points away from the § 6105(b) condition but does not decide it, so those lines stay."
+    },
+    {
+      "id": "fa-pa-falsereport",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:4906"
+          ],
+          "desc": "theft/loss of firearm"
+        }
+      ],
+      "inchoate": "no",
+      "title": "Pennsylvania firearm ban if a gun theft was falsely reported",
+      "text": "False reports is a listed offense under § 6105(b) if the fictitious report involved the theft of a firearm. The grading provision, § 4906(c)(2), covers a report of theft or loss. Section 6105(b) says only theft. Whether a false report of a lost firearm counts is not settled.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "the fictitious report was of the theft of a firearm, not only its loss",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 4906",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.049.006.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "The listing line says “theft/loss”, so the line alone does not answer the question."
+    },
+    {
+      "id": "fa-pa-impersonate",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:4912"
+          ]
+        }
+      ],
+      "inchoate": "no",
+      "title": "Pennsylvania firearm ban if a police officer was impersonated",
+      "text": "Impersonating a public servant is a listed offense under § 6105(b) only if the person was impersonating a law enforcement officer. If so, the person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "the public servant impersonated was a law enforcement officer",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 4912",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.049.012.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-pa-drug",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "35:780-113",
+            "35:780-113.1",
+            "35:780-113.4"
+          ],
+          "maxOver": 24
+        }
+      ],
+      "inchoate": "depends",
+      "title": "Pennsylvania firearm ban (drug offense over two years)",
+      "text": "Under § 6105(c)(2) a Drug Act offense punishable by more than two years bars possessing, using, controlling, selling, transferring or manufacturing a firearm. The maximum available controls, not the sentence. The ban starts at the verdict or plea (§ 6102). Firearms must go to an eligible person outside the household within 60 days at most. The Superior Court has upheld it; the state Supreme Court is reviewing § 6105.",
+      "duration": "No end date; lasts until relief is granted",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "needs": "an attempt, solicitation or conspiracy counts as an offense under the Drug Act, which is not settled",
+      "inchoateNote": "Whether an attempt, solicitation or conspiracy is an offense under the Drug Act for § 6105(c)(2) is not settled.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(a)(2), (c)(2), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6102 (“conviction”)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "35 P.S. §§ 780-113(b) to (o), 780-113.1, 780-113.4 (Act 64 of 1972, §§ 13, 13.1, 13.4)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "35 P.S. §§ 780-114, 780-115 (Act 64 of 1972, §§ 14, 15)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Commonwealth v. Randolph, 343 A.3d 1248 (Pa. Super. 2025)",
+          "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A13003-25o%20-%20106457174321263037.pdf",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "The condition printed is only for an inchoate charge. The listing cites 1st-offense lines under clauses (4), (6) to (9) and (19) at three years, which matches § 13(b). Repeat simple possession (three years) is a yes here."
+    },
+    {
+      "id": "fa-pa-drug-prior",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "35:780-113(a)(1)",
+            "35:780-113(a)(2)",
+            "35:780-113(a)(3)",
+            "35:780-113(a)(5)",
+            "35:780-113(a)(10)",
+            "35:780-113(a)(11)",
+            "35:780-113(a)(13)",
+            "35:780-113(a)(15)",
+            "35:780-113(a)(16)",
+            "35:780-113(a)(17)",
+            "35:780-113(a)(18)",
+            "35:780-113(a)(20)",
+            "35:780-113(a)(37)"
+          ],
+          "desc": "1st off",
+          "grade": [
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "Pennsylvania firearm ban if a prior drug conviction raises the maximum",
+      "text": "As a first offense this carries at most one year, so § 6105(c)(2) does not apply. The maximum becomes three years if the offense was committed after an earlier Drug Act conviction became final. An offense that may be punished by more than two years triggers the Pennsylvania firearm ban.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "an earlier Drug Act conviction was final before this offense, so the three-year maximum was available",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(c)(2)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "35 P.S. § 780-113(b) (Act 64 of 1972, § 13)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "Whether the ban applies when a qualifying prior existed but the case was charged and graded as a first offense was not found in any decision."
+    },
+    {
+      "id": "fa-pa-dui3",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "75:3802"
+          ],
+          "notDesc": "1st off|following diversion"
+        }
+      ],
+      "inchoate": "no",
+      "title": "Pennsylvania ban on buying firearms after a third DUI in five years",
+      "text": "Three or more DUI convictions on separate occasions within five years trigger § 6105(c)(3). For this clause only, the ban covers transfers and purchases of firearms after the third conviction. It does not reach firearms already owned. A separate federal ban may, depending on the maximum sentence.",
+      "duration": "Until relief; available after ten years not counting time in custody",
+      "needs": "this is at least the third DUI conviction on separate occasions within five years",
+      "relief": "The court must grant relief once ten years, not counting time in custody, have passed since the most recent such conviction (§ 6105(e)(2)).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(c)(3), (e)(2)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Only 75 Pa.C.S. § 3802 and former § 3731 count. Boating under the influence does not. The clause does not say whether the five years runs from offense dates or conviction dates."
+    },
+    {
+      "id": "fa-pa-dv",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:2701(a)(1)",
+            "18:2701(a)(4)",
+            "18:2718"
+          ],
+          "grade": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "Pennsylvania firearm ban if the victim was family or a partner",
+      "text": "A misdemeanor crime of domestic violence under federal law also triggers § 6105(c)(9). The relationship need not be an element of the offense. The court must order the person to give up firearms, normally within 24 hours of conviction, to police or a licensed dealer. Any license to carry must also be surrendered. Whether a dating partner counts under this state clause is not settled.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "the victim was a current or former spouse, a co-parent, a child or ward, or someone who lived with the defendant as a spouse, parent or guardian (or similarly situated)",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(c)(9), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105.2",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.002..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(33)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Commonwealth v. Getkin, 251 A.3d 425 (Pa. Super. 2021)",
+          "url": "https://www.courtlistener.com/opinion/10315996/com-v-getkin-k/",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Pennsylvania State Police v. Madden, No. 918 C.D. 2020 (Pa. Cmwlth. Oct. 21, 2022)",
+          "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/918CD20_10-21-22.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "LaMarche v. Pennsylvania State Police, No. 1847 C.D. 2016 (Pa. Cmwlth. Jan. 25, 2018) (unreported)",
+          "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/1847CD16_1-25-18.pdf",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "United States v. Castleman, 572 U.S. 157 (2014)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/12-1371",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "LaMarche (unreported) treated a § 2701(a)(1) plea against a then-spouse as qualifying under both the federal and the state clause, using the complaint and docket. Getkin (2021 PA Super 64; listed as a published opinion on the official April 12, 2021 list, but the text was read on an unofficial copy) held that parties who were at most acquaintances do not qualify; it contrasted cohabitants and a romantic couple but did not decide dating partners. Madden: a person cannot violate § 6105(c)(9) without violating § 922(g)(9). The state list of relationships omits the federal dating-partner category, so whether § 6105(c)(9) reaches it is open; 1 Pa.C.S. § 1937(a) generally reads a reference to a statute to include later amendments. Victims under § 2701(a)(4) are officers or institution staff, so a family relationship is rare. Misdemeanor strangulation will rarely have a qualifying relationship because § 2718(d)(2) makes it a felony against a family or household member. Failure to relinquish is an M-2."
+    },
+    {
+      "id": "fa-pa-dv-review",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:2504",
+            "18:2701(a)(3)",
+            "18:2706",
+            "18:2709(a)(1)",
+            "18:2713.1(a)(1)",
+            "18:3126",
+            "18:5503(a)(1)",
+            "18:5503(a)(4)"
+          ],
+          "grade": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Possible Pennsylvania firearm ban if the victim was family",
+      "text": "If the victim was a spouse, partner, co-parent or child, this conviction may be a misdemeanor crime of domestic violence, which triggers § 6105(c)(9). The offense must have as an element the use or attempted use of physical force, or the threatened use of a deadly weapon. Courts may look to the charging document and plea record. The Commonwealth Court has found that two disorderly conduct pleas qualified.",
+      "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(c)(9)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(33)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Castleman, 572 U.S. 157 (2014)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/12-1371",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Voisine v. United States, 579 U.S. 686 (2016)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/14-10154",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Pennsylvania State Police v. McPherson, 831 A.2d 800 (Pa. Cmwlth. 2003)",
+          "url": "https://static.case.law/a2d/831/html/0800-01.html",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Wolak v. Pennsylvania State Police, 898 A.2d 1176 (Pa. Cmwlth. 2006)",
+          "url": "https://static.case.law/a2d/898/html/1176-01.html",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "§ 2701(a)(2) (negligence with a deadly weapon) is left out, because negligence does not show use of force. Indecent assault and abuse of a care-dependent person are here for review only. § 2705 is left out: Hesse v. Pennsylvania State Police, 850 A.2d 829 (Pa. Cmwlth. 2004), held reckless endangerment is not such a crime. Its point that the offense needs a domestic element was overtaken by United States v. Hayes, 555 U.S. 415 (2009), but § 2705 also does not require force. Both cases below were license-to-carry denials after guilty pleas to M-3 disorderly conduct. McPherson: a plea under § 5503(a)(1) qualified where the complaint alleged he pushed or shoved the victim to the ground; if a statute covers both qualifying and other conduct, the court may look to documents in the state court record. Wolak: the record did not state the subsection; § 5503(a)(1) and (a)(4) could fit the definition, (a)(2) and (a)(3) do not, and the court looked to the complaint and information, which alleged a shot fired toward an estranged wife. Both decisions predate Castleman and Voisine. In Madden (Pa. Cmwlth. 2022) an M-3 § 5503(a)(1) plea involving a live-in girlfriend was found to qualify and that finding was not contested on appeal."
+    },
+    {
+      "id": "fa-pa-c10",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "18:6105"
+          ],
+          "desc": "fail to relinquish w/PFA"
+        }
+      ],
+      "inchoate": "no",
+      "title": "Pennsylvania firearm ban for five years (failure to relinquish)",
+      "text": "A conviction for failing to give up firearms under a protection from abuse order, § 6105(a.1)(2), triggers its own ban under § 6105(c)(10). It ends five years after the latest of the conviction, final release from confinement or final release from supervision. The protection order may impose a separate ban while it is active.",
+      "duration": "Five years from the latest of conviction, release or end of supervision",
+      "relief": "None listed in § 6105(d) for this clause. It ends by its own terms.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(a.1)(2), (c)(10), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-pa-pfa",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:2701",
+            "18:2702",
+            "18:2705",
+            "18:2706",
+            "18:2709",
+            "18:2709.1",
+            "18:2718",
+            "18:2901",
+            "18:2902",
+            "18:2903",
+            "18:3121",
+            "18:3124.1",
+            "18:3125",
+            "18:3126"
+          ]
+        },
+        {
+          "cite": [
+            "18:6105"
+          ],
+          "desc": "PFA",
+          "notDesc": "accept w/PFA|return to person w/PFA"
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Pennsylvania firearm ban while a protection order is active",
+      "text": "This ban comes from the order, not the conviction. A person subject to an active final protection from abuse order may not possess firearms under § 6105(c)(6). An agreed final order may leave out the firearm terms, and its effect then is not settled. The ban covers a temporary order that requires firearms to be given up, and any order that triggers 18 U.S.C. § 922(g)(8). The 60-day transfer period does not apply.",
+      "duration": "Ends when the order, or its firearm provision, expires or is vacated",
+      "needs": "the defendant is subject to an active final protection from abuse order, a temporary one that requires relinquishment, or an order that triggers 18 U.S.C. § 922(g)(8)",
+      "relief": "Application under § 6105(f)(2), with notice to the person who obtained the order.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(a)(2)(ii), (c)(6), (f)(2)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "23 Pa.C.S. § 6108(a)(7), (a.1)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.008.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Pennsylvania State Police v. Gress, No. 711 C.D. 2023 (Pa. Cmwlth. Aug. 13, 2025) (unreported; evenly divided)",
+          "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/711CD23_8-13-25.pdf",
+          "weight": "persuasive",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Shown only on offenses that commonly arise with a protection order. The same order can also trigger 18 U.S.C. § 922(g)(8). Section 6105(c)(6) names an active final order without requiring firearm terms, but it ends the ban when the order or its firearm portion expires or is vacated. Under 23 Pa.C.S. § 6108(a.1)(2) a final agreement “may” include firearm terms. No decision was found on an agreed final order that omits them. Gress involved such an order, but the dispute was only about 18 U.S.C. § 922(g)(8); a dissent read § 6108(a.1)(2) as leaving room not to impose the state ban.",
+      "turnsOn": "order"
+    },
+    {
+      "id": "fa-pa-notlisted",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:2505(a)",
+            "18:2507",
+            "18:2507Inchoate",
+            "18:2604",
+            "18:2604Inchoate",
+            "18:2605",
+            "18:2606",
+            "18:2702.1"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Not listed by section number; related to a listed offense",
+      "text": "Section 6105(b) lists murder, voluntary manslaughter and aggravated assault by section number. It does not list this section. Penal statutes are strictly construed, and no decision was found on whether this offense is treated as a listed one. The federal ban is a separate question and covers most of these convictions.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(b)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)",
+          "url": "https://www.pacourts.us/assets/opinions/supreme/out/J-92-2010mo.pdf",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "Sections 2505(a), 2507, 2604, 2605, 2606 and 2702.1. An argument exists that causing suicide or killing an officer is a conviction for murder under § 2502."
+    },
+    {
+      "id": "fa-pa-inchoate2",
+      "area": "firearms",
+      "subject": "pa-firearms",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:901",
+            "18:902",
+            "18:903",
+            "18:2502Inchoate",
+            "18:2704Inchoate"
+          ]
+        },
+        {
+          "cite": [
+            "18:908",
+            "18:911",
+            "18:912",
+            "18:2502",
+            "18:2503",
+            "18:2702",
+            "18:2703",
+            "18:2704",
+            "18:2709.1",
+            "18:2716",
+            "18:2901",
+            "18:2902",
+            "18:2910",
+            "18:3121",
+            "18:3123",
+            "18:3125",
+            "18:3301",
+            "18:3302",
+            "18:3502",
+            "18:3701",
+            "18:3702",
+            "18:4952",
+            "18:4953",
+            "18:5121",
+            "18:5122",
+            "18:5501(3)",
+            "18:5515",
+            "18:5516",
+            "18:6110.1",
+            "18:6301(a)(1)",
+            "18:6302"
+          ],
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:3503"
+          ],
+          "grade": [
+            "f-2",
+            "f-1"
+          ],
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:2504"
+          ],
+          "notDesc": "DUI|BUI",
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:3921",
+            "18:3925"
+          ],
+          "grade": [
+            "f-1",
+            "f-2",
+            "f-3"
+          ],
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:4906"
+          ],
+          "desc": "theft/loss of firearm",
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:3923",
+            "18:4912"
+          ],
+          "inchoate": true
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Attempt is not a listed offense; conspiracy and solicitation unclear",
+      "text": "The Pennsylvania Supreme Court held that attempted burglary is not a listed offense under § 6105(b), because the statute does not mention attempt. Its reasoning speaks of inchoate offenses generally, but the case involved only attempt. It did not decide the drug clause or the domestic violence clause. The underlying offense and its maximum decide the federal question.",
+      "authority": [
+        {
+          "cite": "Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)",
+          "url": "https://www.pacourts.us/assets/opinions/supreme/out/J-92-2010mo.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (c)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "This rule covers the stand-alone lines for §§ 901 to 903 and the listed inchoate murder and life-prisoner lines. It also appears when the app marks a listed or conditionally listed offense as an attempt, solicitation or conspiracy, because the listed-offense rules then drop out. No appellate decision was found on whether a conspiracy or solicitation to commit a listed offense counts.",
+      "explains": true
+    },
+    {
+      "id": "fa-fed-g1",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "yes",
+      "match": [
+        {
+          "maxOver": 24
+        },
+        {
+          "cite": [
+            "18:2704",
+            "18:2704Inchoate",
+            "18:2717",
+            "18:6318"
+          ]
+        }
+      ],
+      "except": [
+        {
+          "cite": [
+            "35:780-113(a)(1)",
+            "35:780-113(a)(2)",
+            "35:780-113(a)(3)",
+            "35:780-113(a)(5)",
+            "35:780-113(a)(10)",
+            "35:780-113(a)(11)",
+            "35:780-113(a)(13)",
+            "35:780-113(a)(15)",
+            "35:780-113(a)(16)",
+            "35:780-113(a)(17)",
+            "35:780-113(a)(18)",
+            "35:780-113(a)(20)",
+            "35:780-113(a)(37)"
+          ],
+          "desc": "2nd/subsq",
+          "grade": [
+            "m"
+          ]
+        },
+        {
+          "cite": [
+            "18:4107",
+            "18:4119",
+            "18:7309"
+          ],
+          "maxOver": 24
+        },
+        {
+          "cite": [
+            "75:3802"
+          ]
+        },
+        {
+          "cite": [
+            "18:7107"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal firearm and ammunition ban",
+      "text": "The maximum exceeds one year, and this is not a state misdemeanor capped at two years or less. Under 18 U.S.C. § 922(g)(1) the person may not possess a firearm or ammunition. The sentence imposed does not matter. The Third Circuit has held the ban unconstitutional for some people and upheld it for others. It asks whether the crime shows a risk of physical violence. The Supreme Court has not decided that question.",
+      "duration": "No end date; lasts until relief is granted",
+      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed for five years after sentence is served and paid; ten for most drug trafficking, threats and barred gun possession; no end date for a felony that involves a death, most violence (M-1 included), burglary, stalking, escape and more, or while on a sex offense registry for it (28 C.F.R. § 107.50).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(20)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Ray v. Office of Attorney General, 65 A.3d 473 (Pa. Cmwlth. 2013)",
+          "url": "https://static.case.law/a3d/65/html/0473-01.html",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "Range v. Attorney General, 124 F.4th 218 (3d Cir. 2024) (en banc)",
+          "url": "https://www.justice.gov/oip/media/1398046/dl",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Williams v. Attorney General, No. 24-1091 (3d Cir. Oct. 13, 2026) (en banc)",
+          "url": "https://www2.ca3.uscourts.gov/opinarch/241091p.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Bost, No. 24-1719 (3d Cir. Oct. 13, 2026) (en banc)",
+          "url": "https://www2.ca3.uscourts.gov/opinarch/241719p.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)",
+          "url": "https://www.justice.gov/ffrr",
+          "weight": "agency",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 905(a)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)",
+          "url": "https://www.justice.gov/ffrr/application",
+          "weight": "agency",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Range: 1995 false statement to get food stamps, ban unconstitutional as applied. Williams: DUI at the highest rate, same result. Bost: upheld where a prior first-degree misdemeanor terroristic threats conviction showed danger. As of December 23, 2026 the Supreme Court had no merits decision on as-applied § 922(g)(1) challenges; more petitions are set for the January 8, 2027 conference (secondary source). § 905 gives inchoate offenses the same grade as the target. § 6318 is at least an F-3. § 2704 carries the penalty for second degree murder. § 2717 is at least a first-degree misdemeanor: the underlying offense must be punishable by more than one year, and the grade is one step higher. § 7107 is graded M-1 but sets its own maximum of one year, so it is left out. Ray: an M-1 counts by its five-year maximum, not by the sentence or the guidelines. Williams says an offense without threats or violence was likely never a basis to disarm (slip op. at 14). Bost leaves closer calls open (slip op. at 13). Restored civil rights (§ 921(a)(20)) rarely help here: United States v. Leuschen, 395 F.3d 155 (3d Cir. 2005), requires the rights to vote, hold office and sit on a jury, and 42 Pa.C.S. § 4502(a)(3) bars jury service after a conviction punishable by more than one year unless pardoned. The Justice Department page says the first 5,000 public applicants could apply from November 4, 2026, and 500 more from January 4, 2027. On December 23, 2026 its application page said that the 5,000 places were taken and that no new application would be accepted until January 2027. In 28 C.F.R. § 107.1 “felony” means any crime that counts under § 921(a)(20), so a Pennsylvania first-degree misdemeanor is one, and a sentence runs until fines and restitution are paid. The ten-year class also takes in stolen or defaced guns, explosives, a weapon on school property and animal abuse. The class with no end date also takes in witness tampering, human trafficking, arson, and a felony with a firearm brandished or discharged."
+    },
+    {
+      "id": "fa-fed-g1-dui",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "75:3802"
+          ],
+          "maxOver": 24
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal firearm ban (DUI with a maximum over two years)",
+      "text": "This DUI has a maximum over two years, so 18 U.S.C. § 922(g)(1) bars possession of firearms and ammunition. In October 2026 the en banc Third Circuit held the ban unconstitutional as applied to one man with a first-degree misdemeanor DUI. It found no threat or violence in the elements and no present danger in his record. The statute remains in force, and further review is possible.",
+      "duration": "No end date; lasts until relief is granted",
+      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. For an offense of this kind denial is presumed for five years after the sentence is served and paid (28 C.F.R. § 107.50(b)(3)).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(20)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Williams v. Attorney General, No. 24-1091 (3d Cir. Oct. 13, 2026) (en banc)",
+          "url": "https://www2.ca3.uscourts.gov/opinarch/241091p.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Bost, No. 24-1719 (3d Cir. Oct. 13, 2026) (en banc)",
+          "url": "https://www2.ca3.uscourts.gov/opinarch/241719p.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)",
+          "url": "https://www.justice.gov/ffrr",
+          "weight": "agency",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)",
+          "url": "https://www.justice.gov/ffrr/application",
+          "weight": "agency",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "DUI graded M (six months) or M-2 (two years) falls within the state-misdemeanor exclusion. Williams: 75 Pa.C.S. § 3802(c) with one prior offense; slip op. at 14 to 15 (elements) and 19 to 20 (no present danger). “Yes” here means the statute applies by its terms. A person with a similar record can make the same as-applied argument."
+    },
+    {
+      "id": "fa-fed-g1-repeat",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "35:780-113(a)(1)",
+            "35:780-113(a)(2)",
+            "35:780-113(a)(3)",
+            "35:780-113(a)(5)",
+            "35:780-113(a)(10)",
+            "35:780-113(a)(11)",
+            "35:780-113(a)(13)",
+            "35:780-113(a)(15)",
+            "35:780-113(a)(16)",
+            "35:780-113(a)(17)",
+            "35:780-113(a)(18)",
+            "35:780-113(a)(20)",
+            "35:780-113(a)(37)"
+          ],
+          "desc": "2nd/subsq",
+          "grade": [
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "Federal firearm ban if the three-year repeat maximum applied",
+      "text": "A first offense of this kind carries one year, which does not trigger 18 U.S.C. § 922(g)(1). A repeat offense carries up to three years, which does. The Supreme Court counts a higher repeat-offender maximum when it actually applied to the case. The court record should show that the case was treated as a second or subsequent offense.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "the record shows the case was treated as a second or subsequent offense with a three-year maximum",
+      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed for five years after sentence is served and paid; ten for most drug trafficking, threats and barred gun possession; no end date for a felony that involves a death, most violence (M-1 included), burglary, stalking, escape and more, or while on a sex offense registry for it (28 C.F.R. § 107.50).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(20)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "35 P.S. § 780-113(b) (Act 64 of 1972, § 13)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Rodriquez, 553 U.S. 377 (2008)",
+          "url": "https://www.law.cornell.edu/supct/html/06-1646.ZO.html",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "Carachuri-Rosendo v. Holder, 560 U.S. 563 (2010)",
+          "url": "https://www.law.cornell.edu/supct/html/09-60.ZO.html",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)",
+          "url": "https://www.justice.gov/ffrr",
+          "weight": "agency",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)",
+          "url": "https://www.justice.gov/ffrr/application",
+          "weight": "agency",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "Rodriquez arose under the Armed Career Criminal Act. It counts a recidivist maximum, but says the Government may be unable to prove a qualifying offense if the records do not show that the defendant faced one. Carachuri-Rosendo, an immigration case, rejects reliance on a mere possibility: a recidivist finding counts only if it is part of the record of conviction (n.12)."
+    },
+    {
+      "id": "fa-fed-g1-business",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:4107",
+            "18:4119",
+            "18:7309"
+          ],
+          "maxOver": 24
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal firearm ban unless the business-offense exclusion applies",
+      "text": "The maximum exceeds two years, which normally triggers 18 U.S.C. § 922(g)(1), and § 922(n) while charges are pending. Federal law excludes offenses pertaining to antitrust violations, unfair trade practices, restraints of trade and similar regulation of business practices. Courts ask whether an effect on competition or consumers is an element. No decision on this offense was found. The ban remains a real risk.",
+      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. For an offense of this kind denial is presumed for five years after the sentence is served and paid (28 C.F.R. § 107.50(b)(3)).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(20)(A)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Boniella v. Commonwealth, 958 A.2d 1069 (Pa. Cmwlth. 2008)",
+          "url": "https://static.case.law/a2d/958/html/1069-01.html",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "Pitsilides v. Barr, 128 F.4th 203 (3d Cir. 2025)",
+          "url": "https://www2.ca3.uscourts.gov/opinarch/213320p.pdf",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)",
+          "url": "https://www.justice.gov/ffrr",
+          "weight": "agency",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)",
+          "url": "https://www.justice.gov/ffrr/application",
+          "weight": "agency",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "Covers §§ 4107, 4119 and 7309. Section 7309 (a lender requiring insurance through a particular agent) is a trade-practice offense graded M-1. Boniella (counterfeiting currency) asks whether the primary purpose of the statute is to protect consumers and competition from economic harm, and whether an effect on them is an element. Pitsilides (§ 5514 bookmaking) applied the same elements test and followed United States v. Schultz, 586 F.3d 526 (7th Cir. 2009). Pitsilides is marked persuasive because Williams, slip op. at 14 n.16, says in discussing the constitutional test that it “does not provide precedential value moving forward”; neither en banc opinion discusses its statutory holding. Applying the elements test, other fraud, gambling and labeling offenses were kept in the main federal rule. Section 4119 was rewritten in 2010 after Commonwealth v. Omar, 981 A.2d 179 (Pa. 2009), struck down the earlier version."
+    },
+    {
+      "id": "fa-fed-g1-unknown",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:901",
+            "18:902",
+            "18:903",
+            "18:2710",
+            "18:3016",
+            "18:3311"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal firearm ban depends on the underlying offense",
+      "text": "The grade and maximum of this offense follow another offense. The federal ban in 18 U.S.C. § 922(g)(1) applies if the maximum is more than one year. A state misdemeanor capped at two years or less is excluded.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "the maximum, as graded from the underlying offense, is over two years for a misdemeanor or over one year for a felony",
+      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed for five years after sentence is served and paid; ten for most drug trafficking, threats and barred gun possession; no end date for a felony that involves a death, most violence (M-1 included), burglary, stalking, escape and more, or while on a sex offense registry for it (28 C.F.R. § 107.50).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(20)(B)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 905(a)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)",
+          "url": "https://www.justice.gov/ffrr",
+          "weight": "agency",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)",
+          "url": "https://www.justice.gov/ffrr/application",
+          "weight": "agency",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-fed-g1-drug2",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "35:780-113"
+          ],
+          "maxOver": 23,
+          "maxAtMost": 24,
+          "desc": "780-11[45]"
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal firearm ban: two-year maximum, no stated grade",
+      "text": "The maximum here is two years because § 780-114 or § 780-115 doubles a one-year misdemeanor. Federal law excludes a state offense that the state classifies as a misdemeanor and punishes by two years or less. The listing shows no grade for this line. If the offense remains a misdemeanor, 18 U.S.C. § 922(g)(1) does not apply.",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 921(a)(20)(B)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "35 P.S. §§ 780-114, 780-115 (Act 64 of 1972, §§ 14, 15)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "The doubling sections do not state a grade. The underlying Schedule V offense is a misdemeanor under § 13(f)(4)."
+    },
+    {
+      "id": "fa-fed-g9",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:2701(a)(1)",
+            "18:2701(a)(4)",
+            "18:2718"
+          ],
+          "grade": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "Federal firearm ban if the victim was family or a partner",
+      "text": "If the relationship fits, this is a misdemeanor crime of domestic violence. Under 18 U.S.C. § 922(g)(9) the person may not possess a firearm or ammunition. The grade and sentence do not matter. The person must have had or waived counsel, and had or waived a jury trial if entitled to one. If the only qualifying relationship is dating, a single conviction may stop counting after five years.",
+      "duration": "No end date, except a single dating-partner conviction (five years)",
+      "needs": "the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or a current or recent former dating partner",
+      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(9)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(33)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Hayes, 555 U.S. 415 (2009)",
+          "url": "https://www.law.cornell.edu/supct/html/07-608.ZS.html",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Castleman, 572 U.S. 157 (2014)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/12-1371",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Voisine v. United States, 579 U.S. 686 (2016)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/14-10154",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "LaMarche v. Pennsylvania State Police, No. 1847 C.D. 2016 (Pa. Cmwlth. Jan. 25, 2018) (unreported)",
+          "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/1847CD16_1-25-18.pdf",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)",
+          "url": "https://www.justice.gov/ffrr/application",
+          "weight": "agency",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)",
+          "url": "https://www.justice.gov/ffrr",
+          "weight": "agency",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Hayes: the relationship need not be an element of the offense, but it must be proved in a § 922(g)(9) case. The five-year dating rule has conditions, including no later disqualifying conviction; the five years run from the later of the judgment or the end of the custodial or supervisory sentence (§ 921(a)(33)(C)). Castleman: common-law force, including offensive touching, is enough. Voisine: reckless conduct can qualify. No Third Circuit decision directly applying § 922(g)(9) to § 2701(a)(1) was found. The ten years start again after a new federal firearm disability, or after an arrest for a felony, for a misdemeanor crime of domestic violence or for an offense said to involve violence, a threat of violence, a firearm brandished or discharged or an explosive, unless the applicant shows that a court found no misconduct or dismissed the charges on the merits (28 C.F.R. § 107.50(b)(2)(ii), (iii)). The class with no end date is § 107.50(a)(1)."
+    },
+    {
+      "id": "fa-fed-g9-review",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:2504",
+            "18:2701(a)(3)",
+            "18:2706",
+            "18:2709(a)(1)",
+            "18:2713.1(a)(1)",
+            "18:3126",
+            "18:5503(a)(1)",
+            "18:5503(a)(4)",
+            "18:2709.1",
+            "18:2902",
+            "18:4952",
+            "18:4953"
+          ],
+          "grade": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Possible federal domestic violence firearm ban",
+      "text": "If the victim was family, a live-in partner or a dating partner, this conviction may be a misdemeanor crime of domestic violence under 18 U.S.C. § 922(g)(9). The offense must have as an element the use or attempted use of physical force, or the threatened use of a deadly weapon. Courts may look to the charging document and plea record. The Commonwealth Court has found that two disorderly conduct pleas qualified.",
+      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(9)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(33)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Castleman, 572 U.S. 157 (2014)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/12-1371",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Voisine v. United States, 579 U.S. 686 (2016)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/14-10154",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Pennsylvania State Police v. McPherson, 831 A.2d 800 (Pa. Cmwlth. 2003)",
+          "url": "https://static.case.law/a2d/831/html/0800-01.html",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "Wolak v. Pennsylvania State Police, 898 A.2d 1176 (Pa. Cmwlth. 2006)",
+          "url": "https://static.case.law/a2d/898/html/1176-01.html",
+          "weight": "persuasive",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration, application page (closed until January 2027)",
+          "url": "https://www.justice.gov/ffrr/application",
+          "weight": "agency",
+          "read": true
+        },
+        {
+          "cite": "U.S. Department of Justice, Federal Firearm Rights Restoration (application dates)",
+          "url": "https://www.justice.gov/ffrr",
+          "weight": "agency",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 925(c); 28 C.F.R. part 107, 91 Fed. Reg. 54054 (Aug. 20, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "The ten years start again after a new federal firearm disability, or after an arrest for a felony, for a misdemeanor crime of domestic violence or for an offense said to involve violence, a threat of violence, a firearm brandished or discharged or an explosive, unless the applicant shows that a court found no misconduct or dismissed the charges on the merits (28 C.F.R. § 107.50(b)(2)(ii), (iii)). The class with no end date is § 107.50(a)(1)."
+    },
+    {
+      "id": "fa-fed-922n",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "depends",
+      "match": [
+        {
+          "maxOver": 24
+        },
+        {
+          "cite": [
+            "18:2704",
+            "18:2704Inchoate",
+            "18:2717",
+            "18:6318"
+          ]
+        }
+      ],
+      "except": [
+        {
+          "cite": [
+            "18:4107",
+            "18:4119",
+            "18:7309"
+          ],
+          "maxOver": 24
+        },
+        {
+          "cite": [
+            "18:7107"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "While charged: federal ban on receiving firearms",
+      "text": "Before any conviction, 18 U.S.C. § 922(n) bars a person under indictment for this offense from receiving, shipping or transporting firearms or ammunition. Indictment includes an information. A criminal complaint alone is not named. Section 922(n) does not by its terms bar keeping firearms already owned. Bail conditions may.",
+      "duration": "While the indictment or information is pending",
+      "needs": "an indictment or information charging the offense has been filed and is still pending",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(n)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(14), (a)(20)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Repeat simple possession and similar drug lines are included: an information that charges a second or subsequent offense alleges a three-year maximum (35 P.S. § 780-113(b)). Sections 4107, 4119 and 7309 are left to the business-exclusion entry, which mentions § 922(n). § 7107 is left out because its maximum is one year.",
+      "turnsOn": "case"
+    },
+    {
+      "id": "fa-fed-g3",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "depends",
+      "turnsOn": "use",
+      "match": [
+        {
+          "cite": [
+            "35:780-113(a)(12)",
+            "35:780-113(a)(16)",
+            "35:780-113(a)(19)",
+            "35:780-113(a)(30)",
+            "35:780-113(a)(31)",
+            "35:780-113(a)(32)",
+            "35:780-113(a)(36)",
+            "35:780-113(a)(37)",
+            "18:5123(a.2)",
+            "75:3802(d)",
+            "75:3802(f)(3)",
+            "75:3802(f)(4)",
+            "30:5502(a.3)"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal firearm ban if the person is a current drug user",
+      "text": "Federal law bars an unlawful user of a controlled substance, marijuana included, or a person addicted to one, from having a firearm or ammunition. It turns on regular use that continues into the present, not on this conviction. A similar rule bars a license to carry (18 Pa.C.S. § 6109(e)(1)(vi)). In June 2026 the Supreme Court held that the ban could not reach a man only because he used marijuana a few times a week.",
+      "duration": "While the unlawful use or addiction continues",
+      "needs": "the person regularly uses a controlled substance unlawfully, or is addicted to one",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(3)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. § 478.11 (unlawful user), as amended, 91 Fed. Reg. 2698 (Jan. 22, 2026)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-22/html/2026-01141.htm",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Hemani, 608 U.S. 772, 779–95 (2026)",
+          "url": "https://www.supremecourt.gov/opinions/25pdf/608us2r51_k4lo.pdf",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(vi)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Hemani calls itself narrow (608 U.S. at 794–95). It leaves open people who are addicted or intoxicated at the time, laws about particular drugs, § 922(g)(1), and a prosecution with proof that this person’s use, or a certain drug, is dangerous. The definition in 27 C.F.R. § 478.11 is an interim final rule in force since January 22, 2026. It dropped the old inference of current use from one conviction within a year. No final rule was found through December 24, 2026. This entry does not say how the ban treats state-licensed medical marijuana, which a final rule moved to Schedule III on April 28, 2026 (91 Fed. Reg. 22714). It is shown only on charges of getting, having or delivering drugs and on driving or boating under the influence of drugs."
+    },
+    {
+      "id": "fa-ltcf-drug",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "35:780-113",
+            "35:780-113.1",
+            "35:780-113.4"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "No license to carry (any Drug Act conviction)",
+      "text": "Any conviction under the Drug Act bars a license to carry a firearm. The grade and sentence do not matter. Drug paraphernalia and a small amount of marijuana count. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice. This is separate from the right to possess a firearm.",
+      "duration": "No end date in the statute",
+      "needs": "an attempt, solicitation or conspiracy counts as an offense under the Drug Act, which is not settled",
+      "inchoateNote": "Whether an attempt, solicitation or conspiracy is an offense under the Drug Act for § 6109(e)(1)(ii) is not settled.",
+      "relief": "A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(ii); § 6109(i)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "35 P.S. § 780-113 (Act 64 of 1972, § 13)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6123",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.023.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "The condition printed is only for an inchoate charge. A felony drug conspiracy is still caught by § 6109(e)(1)(viii)."
+    },
+    {
+      "id": "fa-ltcf-enumerated",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "18:908",
+            "18:911",
+            "18:912",
+            "18:2502",
+            "18:2503",
+            "18:2702",
+            "18:2703",
+            "18:2704",
+            "18:2709.1",
+            "18:2716",
+            "18:2901",
+            "18:2902",
+            "18:2910",
+            "18:3121",
+            "18:3123",
+            "18:3125",
+            "18:3301",
+            "18:3302",
+            "18:3502",
+            "18:3701",
+            "18:3702",
+            "18:4952",
+            "18:4953",
+            "18:5121",
+            "18:5122",
+            "18:5501(3)",
+            "18:5515",
+            "18:5516",
+            "18:6110.1",
+            "18:6301(a)(1)",
+            "18:6302"
+          ]
+        },
+        {
+          "cite": [
+            "18:3503"
+          ],
+          "grade": [
+            "f-2",
+            "f-1"
+          ]
+        }
+      ],
+      "inchoate": "no",
+      "title": "No license to carry (listed offense)",
+      "text": "A conviction of an offense listed in § 6105 bars a license to carry a firearm. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice. If the person holds a license, the court must notify the sheriff within seven days of the conviction.",
+      "duration": "No end date; lasts until relief is granted",
+      "relief": "A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(iii), (xiii); § 6109(i), (i.1)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (h)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6123",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.023.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-ltcf-year",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "yes",
+      "match": [
+        {
+          "maxOver": 24
+        },
+        {
+          "cite": [
+            "18:2704",
+            "18:2704Inchoate",
+            "18:2717",
+            "18:6318"
+          ]
+        }
+      ],
+      "except": [
+        {
+          "cite": [
+            "18:4107",
+            "18:4119",
+            "18:7309"
+          ],
+          "maxOver": 24
+        },
+        {
+          "cite": [
+            "35:780-113",
+            "35:780-113.1",
+            "35:780-113.4"
+          ]
+        },
+        {
+          "cite": [
+            "18:7107"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "No license to carry (maximum over one year)",
+      "text": "A person charged with or convicted of a crime punishable by more than one year cannot hold a license to carry a firearm. A state misdemeanor capped at two years or less does not count. This offense exceeds that limit. A pending charge is enough. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice.",
+      "duration": "While charged; after conviction, no end date",
+      "relief": "A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(viii); § 6109(i)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6123",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.023.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "§ 2717 is at least a first-degree misdemeanor. § 7107 is left out because its maximum is one year. Section 6102 also excludes offenses pertaining to “regulation of business”, which is broader wording than the federal exclusion. After a conviction that rarely matters, because § 6109(e)(1)(xiv) bars anyone the federal ban reaches."
+    },
+    {
+      "id": "fa-ltcf-drug-year",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "35:780-113",
+            "35:780-113.1",
+            "35:780-113.4"
+          ],
+          "maxOver": 24
+        }
+      ],
+      "inchoate": "yes",
+      "title": "No license to carry (maximum over one year)",
+      "text": "A person charged with or convicted of a crime punishable by more than one year cannot hold a license to carry a firearm. A state misdemeanor capped at two years or less does not count. This offense exceeds that limit. A pending charge is enough. The sheriff must revoke an existing license, and it must be surrendered within five days of the notice.",
+      "duration": "While charged; after conviction, no end date",
+      "relief": "A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(viii); § 6109(i)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6123",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.023.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Repeat simple possession and similar lines (three-year maximum) are included, consistent with the Pennsylvania drug-offense entry."
+    },
+    {
+      "id": "fa-ltcf-conditional",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:2504"
+          ],
+          "notDesc": "DUI|BUI"
+        },
+        {
+          "cite": [
+            "18:3921",
+            "18:3925"
+          ],
+          "grade": [
+            "f-1",
+            "f-2",
+            "f-3"
+          ]
+        },
+        {
+          "cite": [
+            "18:4906"
+          ],
+          "desc": "theft/loss of firearm"
+        },
+        {
+          "cite": [
+            "18:3923",
+            "18:4912"
+          ]
+        }
+      ],
+      "inchoate": "no",
+      "title": "No license to carry if the § 6105 condition is met",
+      "text": "Section 6105 lists this offense only when an added fact is present. If that fact is present, the conviction also bars a license to carry a firearm and requires revocation of an existing one. A separate rule bars the license whenever the maximum is over two years.",
+      "duration": "No end date; lasts until relief is granted",
+      "needs": "the fact that brings this offense within § 6105(b) is present (see the Pennsylvania firearm entry)",
+      "relief": "A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(iii), (xiii)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (h)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-ltcf-dui3",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "75:3802"
+          ],
+          "notDesc": "1st off|following diversion",
+          "maxAtMost": 24
+        }
+      ],
+      "inchoate": "no",
+      "title": "No license to carry after a third DUI in five years",
+      "text": "A person barred from purchasing firearms under § 6105(c)(3), for three DUI convictions within five years, is not eligible for a license to carry. This DUI is not itself punishable by enough time to bar a license.",
+      "duration": "Until relief; available after ten years not counting time in custody",
+      "needs": "this is at least the third DUI conviction on separate occasions within five years",
+      "relief": "Relief under § 6105(e)(2) after ten years, not counting time in custody.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(c)(3), (e)(2), (h)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(xiii)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-ltcf-dv",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:2701(a)(1)",
+            "18:2701(a)(4)",
+            "18:2718"
+          ],
+          "grade": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "No license to carry if the victim was family or a partner",
+      "text": "A person barred from firearms by federal law cannot hold a Pennsylvania license to carry. If this is a misdemeanor crime of domestic violence, the federal bar applies. The person must then surrender any license to the sheriff.",
+      "duration": "As long as the federal or state firearm ban lasts",
+      "needs": "the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or a current or recent former dating partner",
+      "relief": "A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(xiii), (xiv)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 922(g)(9)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105.2",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.002..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-ltcf-dv-review",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:2504",
+            "18:2701(a)(3)",
+            "18:2706",
+            "18:2709(a)(1)",
+            "18:2713.1(a)(1)",
+            "18:3126",
+            "18:5503(a)(1)",
+            "18:5503(a)(4)"
+          ],
+          "grade": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "License to carry at risk if the victim was family or a partner",
+      "text": "If this conviction is a misdemeanor crime of domestic violence, the federal bar also blocks a license to carry. Whether this offense has the required element of force, or threat with a deadly weapon, can turn on the charging document and plea record. The Commonwealth Court has upheld two license denials that rested on disorderly conduct pleas.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(xiv)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(33)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Pennsylvania State Police v. McPherson, 831 A.2d 800 (Pa. Cmwlth. 2003)",
+          "url": "https://static.case.law/a2d/831/html/0800-01.html",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Wolak v. Pennsylvania State Police, 898 A.2d 1176 (Pa. Cmwlth. 2006)",
+          "url": "https://static.case.law/a2d/898/html/1176-01.html",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "fa-ltcf-c10",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "18:6105"
+          ],
+          "desc": "fail to relinquish w/PFA"
+        }
+      ],
+      "inchoate": "no",
+      "title": "No license to carry for at least five years",
+      "text": "A conviction for failing to give up firearms under a protection from abuse order triggers a ban under § 6105(c)(10). A person under that ban is not eligible for a license to carry. The ban ends five years after the latest of the conviction, final release from confinement or final release from supervision.",
+      "duration": "Five years from the latest of conviction, release or end of supervision",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6105(c)(10), (h)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(xiii)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-ltcf-truancy",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:6301(a)(2)"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "License to carry: truancy conviction unclear",
+      "text": "Section 6301(a)(2) says a truancy conviction is not a prohibition under § 6105. The license statute separately bars anyone convicted of a crime enumerated in § 6105, and § 6105 lists § 6301. No decision was found on how the two fit together.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6301(a)(2)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.001.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(iii)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "The point is left open."
+    },
+    {
+      "id": "fa-ltcf-unknown",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:901",
+            "18:902",
+            "18:903",
+            "18:2710",
+            "18:3016",
+            "18:3311"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "License to carry depends on the underlying offense",
+      "text": "The grade and maximum of this offense follow another offense. A person charged with or convicted of a crime punishable by more than one year cannot hold a license to carry. A state misdemeanor capped at two years or less does not count.",
+      "duration": "While charged; after conviction, no end date",
+      "needs": "the maximum, as graded from the underlying offense, is over two years for a misdemeanor or over one year for a felony",
+      "relief": "A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(viii)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-ltcf-business",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:4107",
+            "18:4119",
+            "18:7309"
+          ],
+          "maxOver": 24
+        }
+      ],
+      "inchoate": "yes",
+      "title": "License to carry barred unless the business exclusion applies",
+      "text": "The maximum exceeds two years, which normally bars a license to carry, even while charges are pending. Section 6102 excludes offenses pertaining to antitrust, unfair trade practices, restraints on trade or regulation of business. No decision applying that exclusion to this offense was found. After a conviction, the federal ban, if it applies, bars the license on its own.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(viii)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(xiv)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6102 (“crime punishable by imprisonment exceeding one year”)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Pennsylvania State Police v. Pecora, 862 A.2d 734 (Pa. Cmwlth. 2004)",
+          "url": "https://static.case.law/a2d/862/html/0734-01.html",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "Covers §§ 4107, 4119 and 7309. Pecora (federal tax evasion): a trial court had applied the § 6102 exclusion; the Commonwealth Court did not decide that point and upheld the denial because the federal disability remained. See the federal business-exclusion entry for the federal test."
+    },
+    {
+      "id": "fa-ltcf-character",
+      "area": "firearms",
+      "subject": "ltcf",
+      "status": "review",
+      "match": [
+        {
+          "range": [
+            "18:2701-2720",
+            "18:6101-6127"
+          ],
+          "maxAtMost": 24
+        },
+        {
+          "cite": [
+            "75:3802",
+            "18:907",
+            "18:5503",
+            "18:913"
+          ],
+          "maxAtMost": 24
+        }
+      ],
+      "except": [
+        {
+          "cite": [
+            "18:908",
+            "18:911",
+            "18:912",
+            "18:2502",
+            "18:2503",
+            "18:2702",
+            "18:2703",
+            "18:2704",
+            "18:2709.1",
+            "18:2716",
+            "18:2901",
+            "18:2902",
+            "18:2910",
+            "18:3121",
+            "18:3123",
+            "18:3125",
+            "18:3301",
+            "18:3302",
+            "18:3502",
+            "18:3701",
+            "18:3702",
+            "18:4952",
+            "18:4953",
+            "18:5121",
+            "18:5122",
+            "18:5501(3)",
+            "18:5515",
+            "18:5516",
+            "18:6110.1",
+            "18:6301(a)(1)",
+            "18:6302"
+          ]
+        },
+        {
+          "cite": [
+            "18:3503"
+          ],
+          "grade": [
+            "f-2",
+            "f-1"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "License to carry may be denied on character and reputation",
+      "text": "A sheriff may not issue a license to a person whose character and reputation make the person likely to act in a manner dangerous to public safety. The conviction does not decide that question, but the sheriff may consider it. A license may also be revoked for good cause.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6109(e)(1)(i); § 6109(i)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "Shown only on lower-level assault, weapons, disorderly conduct and DUI lines. The standard could be applied to other conduct.",
+      "outlasts": "sheriff"
+    },
+    {
+      "id": "fa-stun",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "18:908",
+            "18:911",
+            "18:912",
+            "18:2502",
+            "18:2503",
+            "18:2702",
+            "18:2703",
+            "18:2704",
+            "18:2709.1",
+            "18:2716",
+            "18:2901",
+            "18:2902",
+            "18:2910",
+            "18:3121",
+            "18:3123",
+            "18:3125",
+            "18:3301",
+            "18:3302",
+            "18:3502",
+            "18:3701",
+            "18:3702",
+            "18:4952",
+            "18:4953",
+            "18:5121",
+            "18:5122",
+            "18:5501(3)",
+            "18:5515",
+            "18:5516",
+            "18:6110.1",
+            "18:6301(a)(1)",
+            "18:6302"
+          ]
+        },
+        {
+          "cite": [
+            "18:3503"
+          ],
+          "grade": [
+            "f-2",
+            "f-1"
+          ]
+        },
+        {
+          "cite": [
+            "18:6105"
+          ],
+          "desc": "fail to relinquish w/PFA"
+        }
+      ],
+      "inchoate": "no",
+      "title": "Cannot have a stun gun or similar device",
+      "text": "A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. A violation is a first-degree misdemeanor.",
+      "duration": "As long as the Pennsylvania firearm ban lasts",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 908.1(c), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-stun-drug",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "35:780-113",
+            "35:780-113.1",
+            "35:780-113.4"
+          ],
+          "maxOver": 24
+        }
+      ],
+      "inchoate": "depends",
+      "title": "Cannot have a stun gun or similar device",
+      "text": "A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. A violation is a first-degree misdemeanor.",
+      "duration": "As long as the Pennsylvania firearm ban lasts",
+      "needs": "an attempt, solicitation or conspiracy counts as an offense under the Drug Act, which is not settled",
+      "inchoateNote": "Whether an attempt, solicitation or conspiracy is an offense under the Drug Act for § 6105(c)(2) is not settled.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 908.1(c), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-stun-conditional",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:2504"
+          ],
+          "notDesc": "DUI|BUI",
+          "inchoate": false
+        },
+        {
+          "cite": [
+            "18:3921",
+            "18:3925"
+          ],
+          "grade": [
+            "f-1",
+            "f-2",
+            "f-3"
+          ],
+          "inchoate": false
+        },
+        {
+          "cite": [
+            "18:3923"
+          ],
+          "inchoate": false
+        },
+        {
+          "cite": [
+            "18:4906"
+          ],
+          "desc": "theft/loss of firearm",
+          "inchoate": false
+        },
+        {
+          "cite": [
+            "18:4912"
+          ],
+          "inchoate": false
+        },
+        {
+          "cite": [
+            "35:780-113(a)(1)",
+            "35:780-113(a)(2)",
+            "35:780-113(a)(3)",
+            "35:780-113(a)(5)",
+            "35:780-113(a)(10)",
+            "35:780-113(a)(11)",
+            "35:780-113(a)(13)",
+            "35:780-113(a)(15)",
+            "35:780-113(a)(16)",
+            "35:780-113(a)(17)",
+            "35:780-113(a)(18)",
+            "35:780-113(a)(20)",
+            "35:780-113(a)(37)"
+          ],
+          "desc": "1st off",
+          "grade": [
+            "m"
+          ]
+        },
+        {
+          "cite": [
+            "18:2701(a)(1)",
+            "18:2701(a)(4)",
+            "18:2718"
+          ],
+          "grade": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "No stun gun or similar device if the Pennsylvania gun ban applies",
+      "text": "A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. A violation is a first-degree misdemeanor.",
+      "duration": "As long as the Pennsylvania firearm ban lasts",
+      "needs": "the fact that brings this offense within § 6105 is present (see the Pennsylvania firearm entry)",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 908.1(c), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (c)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "inchoateNote": "It follows the Pennsylvania firearm ban, so it depends on whether § 6105 reaches the attempt, solicitation or conspiracy."
+    },
+    {
+      "id": "fa-stun-review",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:2504",
+            "18:2701(a)(3)",
+            "18:2706",
+            "18:2709(a)(1)",
+            "18:2713.1(a)(1)",
+            "18:3126",
+            "18:5503(a)(1)",
+            "18:5503(a)(4)"
+          ],
+          "grade": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m"
+          ]
+        },
+        {
+          "cite": [
+            "18:2505(a)",
+            "18:2507",
+            "18:2507Inchoate",
+            "18:2604",
+            "18:2604Inchoate",
+            "18:2605",
+            "18:2606",
+            "18:2702.1"
+          ]
+        },
+        {
+          "cite": [
+            "18:901",
+            "18:902",
+            "18:903",
+            "18:2502Inchoate",
+            "18:2704Inchoate"
+          ]
+        },
+        {
+          "cite": [
+            "18:908",
+            "18:911",
+            "18:912",
+            "18:2502",
+            "18:2503",
+            "18:2702",
+            "18:2703",
+            "18:2704",
+            "18:2709.1",
+            "18:2716",
+            "18:2901",
+            "18:2902",
+            "18:2910",
+            "18:3121",
+            "18:3123",
+            "18:3125",
+            "18:3301",
+            "18:3302",
+            "18:3502",
+            "18:3701",
+            "18:3702",
+            "18:4952",
+            "18:4953",
+            "18:5121",
+            "18:5122",
+            "18:5501(3)",
+            "18:5515",
+            "18:5516",
+            "18:6110.1",
+            "18:6301(a)(1)",
+            "18:6302"
+          ],
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:3503"
+          ],
+          "grade": [
+            "f-2",
+            "f-1"
+          ],
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:2504"
+          ],
+          "notDesc": "DUI|BUI",
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:3921",
+            "18:3925"
+          ],
+          "grade": [
+            "f-1",
+            "f-2",
+            "f-3"
+          ],
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:4906"
+          ],
+          "desc": "theft/loss of firearm",
+          "inchoate": true
+        },
+        {
+          "cite": [
+            "18:3923",
+            "18:4912"
+          ],
+          "inchoate": true
+        }
+      ],
+      "except": [
+        {
+          "cite": [
+            "18:2504"
+          ],
+          "notDesc": "DUI|BUI",
+          "inchoate": false
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Possible stun gun ban if § 6105 reaches this offense",
+      "text": "A person barred from possessing a firearm under § 6105 cannot possess or use an electric or electronic incapacitation device, such as a stun gun. Whether § 6105 reaches this offense is not settled (see the Pennsylvania firearm entry). A violation is a first-degree misdemeanor.",
+      "duration": "As long as the Pennsylvania firearm ban lasts",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 908.1(c), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (c)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)",
+          "url": "https://www.pacourts.us/assets/opinions/supreme/out/J-92-2010mo.pdf",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "inchoateNote": "For a listed offense, an attempt does not count: the state Supreme Court so held for attempted burglary (Commonwealth v. Clegg, 27 A.3d 1266 (Pa. 2011)). Whether § 6105 reaches a solicitation or conspiracy is not settled (see the Pennsylvania firearm entry)."
+    },
+    {
+      "id": "fa-stun-order",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "depends",
+      "turnsOn": "order",
+      "match": [
+        {
+          "cite": [
+            "18:2701",
+            "18:2702",
+            "18:2705",
+            "18:2706",
+            "18:2709",
+            "18:2709.1",
+            "18:2718",
+            "18:2901",
+            "18:2902",
+            "18:2903",
+            "18:3121",
+            "18:3124.1",
+            "18:3125",
+            "18:3126"
+          ]
+        },
+        {
+          "cite": [
+            "18:6105"
+          ],
+          "desc": "PFA",
+          "notDesc": "accept w/PFA|return to person w/PFA"
+        }
+      ],
+      "except": [
+        {
+          "cite": [
+            "18:908",
+            "18:911",
+            "18:912",
+            "18:2502",
+            "18:2503",
+            "18:2702",
+            "18:2703",
+            "18:2704",
+            "18:2709.1",
+            "18:2716",
+            "18:2901",
+            "18:2902",
+            "18:2910",
+            "18:3121",
+            "18:3123",
+            "18:3125",
+            "18:3301",
+            "18:3302",
+            "18:3502",
+            "18:3701",
+            "18:3702",
+            "18:4952",
+            "18:4953",
+            "18:5121",
+            "18:5122",
+            "18:5501(3)",
+            "18:5515",
+            "18:5516",
+            "18:6110.1",
+            "18:6301(a)(1)",
+            "18:6302"
+          ],
+          "inchoate": false
+        },
+        {
+          "cite": [
+            "18:3503"
+          ],
+          "grade": [
+            "f-2",
+            "f-1"
+          ],
+          "inchoate": false
+        },
+        {
+          "cite": [
+            "18:6105"
+          ],
+          "desc": "fail to relinquish w/PFA",
+          "inchoate": false
+        }
+      ],
+      "inchoate": "yes",
+      "title": "No stun gun or similar device while a protection order is active",
+      "text": "A person barred from possessing a firearm under § 6105 cannot possess or use a stun gun or similar electric device. This ban comes from the order, not the conviction: § 6105(c)(6) covers an active final protection from abuse order, a temporary one that requires firearms to be given up, and an order that triggers 18 U.S.C. § 922(g)(8). A violation is a first-degree misdemeanor.",
+      "needs": "the defendant is subject to an active final protection from abuse order, a temporary one that requires relinquishment, or an order that triggers 18 U.S.C. § 922(g)(8)",
+      "duration": "Ends when the order, or its firearm provision, expires or is vacated",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 908.1(c), (d)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.001..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105(b), (c)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-ex-g1",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "yes",
+      "match": [
+        {
+          "maxOver": 24
+        },
+        {
+          "cite": [
+            "18:2704",
+            "18:2704Inchoate",
+            "18:2717",
+            "18:6318"
+          ]
+        }
+      ],
+      "except": [
+        {
+          "cite": [
+            "35:780-113(a)(1)",
+            "35:780-113(a)(2)",
+            "35:780-113(a)(3)",
+            "35:780-113(a)(5)",
+            "35:780-113(a)(10)",
+            "35:780-113(a)(11)",
+            "35:780-113(a)(13)",
+            "35:780-113(a)(15)",
+            "35:780-113(a)(16)",
+            "35:780-113(a)(17)",
+            "35:780-113(a)(18)",
+            "35:780-113(a)(20)",
+            "35:780-113(a)(37)"
+          ],
+          "desc": "2nd/subsq",
+          "grade": [
+            "m"
+          ]
+        },
+        {
+          "cite": [
+            "18:4107",
+            "18:4119",
+            "18:7309"
+          ],
+          "maxOver": 24
+        },
+        {
+          "cite": [
+            "18:7107"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal ban on having explosives",
+      "text": "Federal law bars a person who is under indictment or information for this offense, or convicted of it, from receiving, possessing, shipping or transporting explosives. The person also cannot get a federal explosives license or handle explosives for a licensed employer. Small arms ammunition is exempt. So is up to 50 pounds of commercial black powder for sporting, recreational or cultural use in antique firearms.",
+      "duration": "No end date after a conviction; before one, while the indictment or information is pending",
+      "relief": "A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 842(i)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/842",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 841(l)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/841",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 845(a)(4), (5), (b)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/845",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 843(b)(1), (6)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/843",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. §§ 555.11, 555.26(c)(1)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.26",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. § 555.142(c)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.142",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-ex-gun-misdemeanor",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "yes",
+      "match": [
+        {
+          "cite": [
+            "18:6105",
+            "18:6105.2",
+            "18:6111",
+            "18:6161"
+          ],
+          "grade": [
+            "m-2"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal ban on having explosives",
+      "text": "Federal law bars a person who is under indictment or information for this offense, or convicted of it, from receiving, possessing, shipping or transporting explosives. Small arms ammunition is exempt. So is up to 50 pounds of commercial black powder for sporting, recreational or cultural use in antique firearms. A two-year state misdemeanor counts if it involves a firearm or an explosive.",
+      "duration": "No end date after a conviction; before one, while the indictment or information is pending",
+      "relief": "A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 842(i)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/842",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 841(l)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/841",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 845(a)(4), (5), (b)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/845",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 843(b)(1), (6)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/843",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. §§ 555.11, 555.26(c)(1)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.26",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. § 555.142(c)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.142",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Left out: § 4906(b) false reports about a firearm (M-2), and M-2 lines of §§ 2701 and 2705 where only the facts supply the gun. No decision was found on how far “involving a firearm” in § 841(l) reaches."
+    },
+    {
+      "id": "fa-ex-repeat",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "35:780-113(a)(1)",
+            "35:780-113(a)(2)",
+            "35:780-113(a)(3)",
+            "35:780-113(a)(5)",
+            "35:780-113(a)(10)",
+            "35:780-113(a)(11)",
+            "35:780-113(a)(13)",
+            "35:780-113(a)(15)",
+            "35:780-113(a)(16)",
+            "35:780-113(a)(17)",
+            "35:780-113(a)(18)",
+            "35:780-113(a)(20)",
+            "35:780-113(a)(37)"
+          ],
+          "desc": "2nd/subsq",
+          "grade": [
+            "m"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "Federal explosives ban if the three-year repeat maximum applied",
+      "text": "Federal law bars a person who is under indictment or information for this offense, or convicted of it, from receiving, possessing, shipping or transporting explosives. Small arms ammunition is exempt. So is up to 50 pounds of commercial black powder for sporting, recreational or cultural use in antique firearms.",
+      "duration": "No end date after a conviction; before one, while the indictment or information is pending",
+      "needs": "the record shows the case was treated as a second or subsequent offense with a three-year maximum",
+      "relief": "A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 842(i)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/842",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 841(l)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/841",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 845(a)(4), (5), (b)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/845",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 843(b)(1), (6)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/843",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. §§ 555.11, 555.26(c)(1)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.26",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. § 555.142(c)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.142",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Same reading as fa-fed-g1-repeat. Section 841(l) is close to the gun law but not the same. A state misdemeanor of two years or less still counts if it involves a firearm or explosive, and business-regulation offenses beyond antitrust, unfair trade practices and restraints of trade are excluded only if a regulation designates them. 27 C.F.R. § 555.11 designates none."
+    },
+    {
+      "id": "fa-ex-business",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:4107",
+            "18:4119",
+            "18:7309"
+          ],
+          "maxOver": 24
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal explosives ban unless a business-offense exclusion applies",
+      "text": "The maximum exceeds two years. That normally bars a person under indictment or information, or convicted, from receiving, possessing, shipping or transporting explosives. Federal law excludes antitrust offenses, unfair trade practices and restraints of trade. Unlike the gun law, it excludes other business offenses only if a regulation names them, and none does. The ban remains a real risk.",
+      "duration": "No end date after a conviction; before one, while the indictment or information is pending",
+      "relief": "A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 842(i)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/842",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 841(l)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/841",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 845(a)(4), (5), (b)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/845",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 843(b)(1), (6)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/843",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. §§ 555.11, 555.26(c)(1)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.26",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. § 555.142(c)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.142",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Same reading as fa-fed-g1-business. Section 841(l) is close to the gun law but not the same. A state misdemeanor of two years or less still counts if it involves a firearm or explosive, and business-regulation offenses beyond antitrust, unfair trade practices and restraints of trade are excluded only if a regulation designates them. 27 C.F.R. § 555.11 designates none."
+    },
+    {
+      "id": "fa-ex-unknown",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:901",
+            "18:902",
+            "18:903",
+            "18:2710",
+            "18:3016",
+            "18:3311"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal explosives ban depends on the underlying offense",
+      "text": "The grade and maximum of this offense follow another offense. If the maximum is high enough, federal law bars a person under indictment or information for it, or convicted of it, from receiving, possessing, shipping or transporting explosives. A two-year misdemeanor counts only if it involves a firearm or explosive. Small arms ammunition is exempt.",
+      "duration": "No end date after a conviction; before one, while the indictment or information is pending",
+      "needs": "the maximum, as graded from the underlying offense, is over one year for a felony, over two years for a misdemeanor, or over one year for a misdemeanor that involves a firearm or explosive",
+      "relief": "A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 842(i)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/842",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 841(l)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/841",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 845(a)(4), (5), (b)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/845",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 843(b)(1), (6)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/843",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. §§ 555.11, 555.26(c)(1)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.26",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. § 555.142(c)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.142",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Same reading as fa-fed-g1-unknown. Section 841(l) is close to the gun law but not the same. A state misdemeanor of two years or less still counts if it involves a firearm or explosive, and business-regulation offenses beyond antitrust, unfair trade practices and restraints of trade are excluded only if a regulation designates them. 27 C.F.R. § 555.11 designates none."
+    },
+    {
+      "id": "fa-ex-drug2",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "35:780-113"
+          ],
+          "maxOver": 23,
+          "maxAtMost": 24,
+          "desc": "780-11[45]"
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal explosives ban: two-year maximum, no stated grade",
+      "text": "The maximum here is two years because § 780-114 or § 780-115 doubles a one-year misdemeanor. A state misdemeanor capped at two years does not count unless it involves a firearm or explosive. The listing shows no grade for this line. If it is not a misdemeanor, a person under indictment or information for it, or convicted of it, cannot receive, possess, ship or transport explosives.",
+      "duration": "No end date after a conviction; before one, while the indictment or information is pending",
+      "relief": "A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 842(i)(1)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/842",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 841(l)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/841",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 845(a)(4), (5), (b)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/845",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 843(b)(1), (6)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/843",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. §§ 555.11, 555.26(c)(1)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.26",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "27 C.F.R. § 555.142(c)",
+          "url": "https://www.ecfr.gov/current/title-27/section-555.142",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "note": "Same reading as fa-fed-g1-drug2. Section 841(l) is close to the gun law but not the same. A state misdemeanor of two years or less still counts if it involves a firearm or explosive, and business-regulation offenses beyond antitrust, unfair trade practices and restraints of trade are excluded only if a regulation designates them. 27 C.F.R. § 555.11 designates none."
+    },
+    {
+      "id": "fa-armor",
+      "area": "firearms",
+      "subject": "other-weapons",
+      "status": "depends",
+      "match": [
+        {
+          "cov": true
+        },
+        {
+          "cite": [
+            "18:2702",
+            "18:2703",
+            "18:2704",
+            "18:2706",
+            "18:2717",
+            "18:2718",
+            "18:2901",
+            "18:3701",
+            "18:3702",
+            "18:3121",
+            "18:3123",
+            "18:3124.1",
+            "18:3125",
+            "18:3301",
+            "18:5122",
+            "18:4952",
+            "18:4953"
+          ],
+          "grade": [
+            "f",
+            "f-1",
+            "f-2",
+            "f-3",
+            "murder"
+          ]
+        },
+        {
+          "cite": [
+            "18:2502",
+            "18:2507",
+            "18:2604",
+            "18:2704",
+            "18:2717"
+          ]
+        },
+        {
+          "cite": [
+            "18:2605",
+            "18:2707.1",
+            "18:3012(b)(1)",
+            "18:3012(b)(2)",
+            "18:3012(b)(3)",
+            "18:3012(b)(10)",
+            "18:4953.1",
+            "18:5104.1",
+            "18:5131(a)(2)",
+            "18:5131(a)(3)",
+            "42:4583.1(a)(1)"
+          ],
+          "grade": [
+            "f-1",
+            "f-2",
+            "f-3"
+          ]
+        },
+        {
+          "cite": [
+            "18:4958"
+          ],
+          "desc": "force",
+          "grade": [
+            "f-2"
+          ]
+        },
+        {
+          "cite": [
+            "18:3930(a)(1)"
+          ],
+          "grade": [
+            "f-2"
+          ]
+        },
+        {
+          "cite": [
+            "18:2715(a)(4)"
+          ],
+          "grade": [
+            "f-2",
+            "f-3"
+          ]
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal body armor ban if the felony was violent",
+      "text": "Federal law bars a person convicted of a felony that is a crime of violence from buying, owning or possessing body armor. After Sessions v. Dimaya, only a felony with force or threatened force as an element counts. It is a defense that the employer certified in writing beforehand that the armor was necessary for safe work and that the person used and kept it only for that work.",
+      "duration": "No end date",
+      "needs": "an element of the felony is the use, attempted use or threatened use of physical force against another’s person or property",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 931",
+          "url": "https://www.law.cornell.edu/uscode/text/18/931",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 16",
+          "url": "https://www.law.cornell.edu/uscode/text/18/16",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Sessions v. Dimaya, 584 U.S. 148 (2018)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/15-1498",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "Delligatti v. United States, 604 U.S. 423 (2025)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/23-825",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "United States v. Taylor, 596 U.S. 845 (2022)",
+          "url": "https://www.law.cornell.edu/supremecourt/text/20-1459",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(20)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high",
+      "except": [
+        {
+          "cite": [
+            "18:2506",
+            "18:3011",
+            "18:3121(c)",
+            "18:3123(a)(7)",
+            "18:3123(b)",
+            "18:3125(a)(7)",
+            "18:3125(a)(8)",
+            "18:4302"
+          ]
+        }
+      ],
+      "relief": "A pardon, expungement or set-aside may lift the ban. Section 921(a)(20) says that a conviction relieved in one of those ways does not count “for purposes of this chapter,” and § 931 is in the same chapter.",
+      "inchoateNote": "The attempt, solicitation or conspiracy must itself have force as an element. In United States v. Taylor, 596 U.S. 845 (2022), attempted Hobbs Act robbery did not, under the same words in 18 U.S.C. § 924(c)(3)(A).",
+      "note": "Offenses that rest only on the victim’s age, trafficking under § 3011, drug delivery resulting in death and incest are left out because no force element appears in the statute. Pennsylvania first-degree misdemeanors with a force element are an open question: § 931 says “felony” and chapter 44 does not define it. No decision applying § 921(a)(20) to § 931 was looked for. Section 3304(a)(5) (damage to property) and section 3302(a) (causing a catastrophe, which covers “potentially widespread injury or damage”) are left out: whether force is an element is arguable, and no decision was found."
+    },
+    {
+      "id": "fa-dealer-sale",
+      "area": "firearms",
+      "subject": "gun-dealer",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:6111"
+          ],
+          "grade": [
+            "f-3"
+          ],
+          "desc": "ineligible"
+        }
+      ],
+      "inchoate": "depends",
+      "title": "License to sell firearms revoked for three years",
+      "text": "A person convicted of selling or transferring a firearm to someone who is not eligible is also subject to revocation of the license to sell firearms for three years. Separately, a sale in violation of the firearms subchapter breaks a condition of the license, and the statute says the license shall be forfeited.",
+      "duration": "Three years for the revocation. The statute sets no end date for the forfeiture",
+      "needs": "the person holds a license to sell firearms",
+      "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6111(g)(2)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.011.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6113(a)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.013.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fa-dealer-forfeit",
+      "area": "firearms",
+      "subject": "gun-dealer",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:6113"
+          ]
+        },
+        {
+          "cite": [
+            "18:6111"
+          ],
+          "grade": [
+            "m-2"
+          ]
+        },
+        {
+          "cite": [
+            "18:6111"
+          ],
+          "grade": [
+            "f-3"
+          ],
+          "desc": "inappropriate use|unlawful criminal"
+        }
+      ],
+      "inchoate": "depends",
+      "title": "License to sell firearms forfeited for breaking a condition",
+      "text": "A license to sell firearms carries the conditions in § 6111 and § 6113(a). One is that no firearm be sold in violation of the firearms subchapter. The statute says that for breach of any condition the license shall be forfeited. It does not say for how long. The sheriff or police chief who issued the license may also revoke it for cause on written notice.",
+      "needs": "the person holds a license to sell firearms",
+      "duration": "The statute sets no end date",
+      "inchoateNote": "The statute speaks of a breach of a license condition. It does not mention an attempt, solicitation or conspiracy.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6113(a), (c)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.013.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6111",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.011.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "medium",
+      "note": "No decision was looked for on whether the forfeiture takes effect without a further step."
+    },
+    {
+      "id": "fa-dealer-repeat",
+      "area": "firearms",
+      "subject": "gun-dealer",
+      "status": "depends",
+      "match": [
+        {
+          "cite": [
+            "18:6111"
+          ],
+          "grade": [
+            "f-2"
+          ]
+        }
+      ],
+      "inchoate": "depends",
+      "title": "License to sell, import or make firearms permanently revoked",
+      "text": "A second or later violation of § 6111 permanently revokes any license to sell, import or manufacture a firearm.",
+      "duration": "Permanent",
+      "needs": "the person holds a license to sell, import or manufacture firearms",
+      "inchoateNote": "The statute speaks of a person convicted under the section. It does not mention an attempt, solicitation or conspiracy.",
+      "authority": [
+        {
+          "cite": "18 Pa.C.S. § 6111(h)(1)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.011.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "coverage": "Covers bars that follow a conviction: firearms, the license to carry, the license to sell firearms, stun guns, explosives and body armor. The federal explosives ban also reaches a two-year misdemeanor that involved a firearm or an explosive; the app shows it only where the section itself concerns one. The federal ban on a current drug user is shown only on drug charges and on driving or boating under the influence of drugs. It does not cover bars from mental health commitments, juvenile adjudications, immigration status, fugitive status, probation or bail conditions, prior-law convictions, or carry permits in other states. No Pennsylvania entry means § 6105 does not list the offense; the federal ban may still apply."
+}

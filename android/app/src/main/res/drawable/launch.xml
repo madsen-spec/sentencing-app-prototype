@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8 to 11 stretch a picture that fills the window, so the mark is placed at its own size. Android 12 and later draw the app icon instead. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/paper" />
+    <item
+        android:drawable="@drawable/launch_mark"
+        android:width="116dp"
+        android:height="116dp"
+        android:gravity="center" />
+</layer-list>

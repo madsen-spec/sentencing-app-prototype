@@ -1,0 +1,4783 @@
+{
+ "area": "immigration",
+ "checked": "2026-12-23",
+ "rules": [
+  {
+   "id": "imm-advice",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "all": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "A noncitizen needs individual immigration advice before any plea",
+   "text": "Any conviction can carry immigration consequences for a noncitizen, including a lawful permanent resident. Counsel must tell the client whether a plea risks deportation. Status, date of admission, prior record, plea wording and sentence all matter. An aggravated felony supports deportation. For pleas after September 17, 2026, the Board also treats it as a bar to immigrant admission. No plea is cleared as safe here.",
+   "authority": [
+    {
+     "cite": "Padilla v. Kentucky, 559 U.S. 356 (2010)",
+     "url": "https://www.law.cornell.edu/supct/html/08-651.ZO.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A)(iii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of A-V-O-, 30 I&N Dec. 44 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1461651/dl?inline",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "A-V-O- reads 8 U.S.C. § 1182(a)(8)(A) to make an immigrant with an aggravated felony inadmissible, for pleas made or jury verdicts entered after September 17, 2026. The Third Circuit has not addressed it."
+  },
+  {
+   "id": "imm-conviction",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "all": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Immigration law uses its own definition of conviction",
+   "text": "A formal judgment of guilt is a conviction, even with no further penalty. So is a case with adjudication withheld if there was a finding of guilt, a guilty or no contest plea, or an admission of facts sufficient for guilt, and the judge ordered any punishment, penalty or restraint on liberty. A state label or a later dismissal does not control by itself.",
+   "relief": "A conviction vacated for a legal or procedural defect does not count. One vacated to avoid immigration consequences still does. The Third Circuit treats a judgment as not final while a direct appeal as of right is pending. A later collateral attack does not have that effect.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(48)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Frias-Camilo v. Att’y Gen., 826 F.3d 699 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/153733p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Acosta v. Ashcroft, 341 F.3d 218 (3d Cir. 2003)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/012316p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Rodriguez v. Att’y Gen., 844 F.3d 392 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/161354p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Orabi v. Att’y Gen., 738 F.3d 535 (3d Cir. 2014)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/124025p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Acosta applied § 1101(a)(48)(A) to 35 P.S. § 780-117 probation without verdict after a no contest plea. Frias-Camilo: guilt without further penalty is a conviction. Rodriguez left open whether a deferral on stipulated evidence is a conviction. Orabi keeps the finality rule for direct appeals only, not for deferred adjudications. Other circuits disagree with it."
+  },
+  {
+   "id": "imm-ard",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "maxAtMost": 120
+    }
+   ],
+   "inchoate": "yes",
+   "title": "ARD is ordinarily not a conviction, but admissions can change that",
+   "text": "The ARD rules call for no plea, admission or finding of guilt, so ARD ordinarily falls outside the federal definition of conviction. Admitting facts sufficient for guilt can change that. An admission alone can also make a person inadmissible, and some custody rules start at arrest or charge. The ARD rules limit use of a statement only in criminal cases. No published Third Circuit or Board ruling on ARD was found.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(48)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.Crim.P. 312 cmt., 313, 316",
+     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter3/s313.html&d=reduce",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mohamed, 27 I&N Dec. 92 (BIA 2017)",
+     "url": "https://www.justice.gov/eoir/page/file/994641/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mendez Maldonado, 30 I&N Dec. 62 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1462126/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1226(c)(1)(E)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1226",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Shown where the line maximum is ten years or less. It does not say the offense is ARD eligible. Mohamed treated a pretrial intervention agreement as a conviction where the respondent admitted sufficient facts and a judge authorized conditions. Rule 313(B) has the judge hear the facts from the Commonwealth and bars later use of the defendant's statement in criminal proceedings only. Mendez Maldonado found a drug admission enough for inadmissibility without a warning about the elements. Leguessir v. Att'y Gen., No. 19-1879 (3d Cir. Feb. 14, 2020) (non-precedential), mentions ARD charges without deciding the point."
+  },
+  {
+   "id": "imm-sentence",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "all": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "The full maximum of the sentence counts, including suspended time",
+   "text": "A sentence includes all confinement ordered, even if suspended. A Pennsylvania minimum and maximum sentence is measured by its maximum, so 11 1/2 to 23 months is more than one year. Exactly one year meets a one-year test. House arrest with electronic monitoring, or confinement served on probation, can count. Two or more convictions totaling five years or more of confinement are a separate ground of inadmissibility.",
+   "relief": "Under a 2019 Attorney General decision, a later order that changes a sentence counts only if it corrects a legal or procedural defect in the criminal case.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(48)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bovkun v. Ashcroft, 283 F.3d 166 (3d Cir. 2002)",
+     "url": "https://law.resource.org/pub/us/case/reporter/F3/283/283.F3d.166.01-2180.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Drakes v. Zimski, 240 F.3d 246 (3d Cir. 2001)",
+     "url": "https://law.resource.org/pub/us/case/reporter/F3/240/240.F3d.246.00-3232.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Ilchuk v. Att’y Gen., 434 F.3d 618 (3d Cir. 2006)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/043094p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Boye, 29 I&N Dec. 826 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1457656/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Thomas & Thompson, 27 I&N Dec. 674 (A.G. 2019)",
+     "url": "https://www.justice.gov/eoir/page/file/1213201/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Bovkun: 11 1/2 to 23 months for terroristic threats met the one-year requirement. Drakes: one year is at least one year. Ilchuk: six to 23 months of house arrest with electronic monitoring was a term of imprisonment. Boye: a sentence to confinement for 12 months served on probation counted, and a late order clarifying it did not change that."
+  },
+  {
+   "id": "imm-cimt-long",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "range": [
+      "18:2502-2507",
+      "18:2604-2606",
+      "18:2901-2901",
+      "18:3011-3013",
+      "18:3121-3133",
+      "18:3301-3301",
+      "18:3502-3502",
+      "18:3701-3702",
+      "18:3921-3936",
+      "18:4101-4121",
+      "18:4701-4703",
+      "18:4902-4906",
+      "18:4909-4914",
+      "18:4952-4953",
+      "18:7702-7704"
+     ],
+     "cite": [
+      "18:2702",
+      "18:2702.1",
+      "18:2703",
+      "18:2703.1",
+      "18:2704",
+      "18:2706",
+      "18:2709.1",
+      "18:2718",
+      "18:2910",
+      "18:3027",
+      "18:3028",
+      "18:4302",
+      "18:4304",
+      "18:4953.1",
+      "18:4958",
+      "18:5111",
+      "18:5902",
+      "18:5903",
+      "18:6301",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7313",
+      "18:7314",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)",
+      "75:3733",
+      "75:3723",
+      "42:4583.1",
+      "18:907",
+      "18:908.1(a)(1)",
+      "18:908.1(a)(2)",
+      "18:910",
+      "18:2701(a)(3)",
+      "18:2701(a)(4)",
+      "18:2713.1(a)(2)",
+      "18:2714",
+      "18:3015",
+      "18:3302",
+      "18:3304(a)(3)",
+      "18:4915.1(a)",
+      "18:4915.1(a.1)",
+      "18:4915.2(a)",
+      "18:5105",
+      "18:5107",
+      "18:5126",
+      "18:5543",
+      "18:5901",
+      "18:6116",
+      "18:6310.2",
+      "18:7507.1",
+      "18:7611(a)(1)",
+      "18:7613",
+      "30:5502.4",
+      "35:780-113(a)(6)",
+      "35:780-113(a)(7)",
+      "35:780-113(a)(8)",
+      "35:780-113(a)(9)",
+      "35:780-113(a)(12)",
+      "35:780-113(a)(29)",
+      "75:1571(a)(5)",
+      "75:1571(a.1)",
+      "75:3732",
+      "75:3732.1",
+      "75:7111",
+      "75:7112",
+      "75:7121",
+      "75:7122"
+     ],
+     "maxOver": 12
+    },
+    {
+     "cite": [
+      "18:2704",
+      "18:6318"
+     ],
+     "maxUnknown": true
+    }
+   ],
+   "inchoate": "depends",
+   "title": "If it is a crime involving moral turpitude, no petty offense exception",
+   "text": "If this offense is a crime involving moral turpitude, one conviction supports deportation when the crime was committed within five years after admission, because a sentence of one year or longer is possible. Two such crimes support it at any time unless they arose from a single scheme, and crimes close in time can still count as two. One also supports inadmissibility. The petty offense exception is not available.",
+   "relief": "Some people can seek a waiver under 8 U.S.C. § 1182(h) or a full pardon. Section 1182(h) waives inadmissibility, not deportation. An aggravated felony or short residence bars it for some permanent residents.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A)(i), (ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Baeza-Galindo, 29 I&N Dec. 1 (BIA 2025)",
+     "url": "https://www.justice.gov/d9/2025-01/4085.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vo, 25 I&N Dec. 426 (BIA 2011)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol25/3706_correction.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(h)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The charges listed here raise the issue. They are not a finding that each offense is a CIMT. The five-year period is ten years for certain residents admitted under § 1255(j). The pardon waiver is § 1227(a)(2)(A)(vi). The Third Circuit makes its own reading of moral turpitude and owes the Board no deference on it, Ndungu v. Att'y Gen., 126 F.4th 150 (3d Cir. 2025). Section 4701 is listed because the Board agrees that bribery involves moral turpitude, Matter of Gruenangerl, 25 I&N Dec. 351, 358 n.8 (BIA 2010). Section 5543 is listed because the Board held the federal animal fighting offense to be one, Matter of Ortega-Lopez, 27 I&N Dec. 382 (BIA 2018). Sections 2704 and 6318 have lines with no stated maximum, so they are matched separately.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-cimt-short",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "range": [
+      "18:2502-2507",
+      "18:2604-2606",
+      "18:2901-2901",
+      "18:3011-3013",
+      "18:3121-3133",
+      "18:3301-3301",
+      "18:3502-3502",
+      "18:3701-3702",
+      "18:3921-3936",
+      "18:4101-4121",
+      "18:4701-4703",
+      "18:4902-4906",
+      "18:4909-4914",
+      "18:4952-4953",
+      "18:7702-7704"
+     ],
+     "cite": [
+      "18:2702",
+      "18:2702.1",
+      "18:2703",
+      "18:2703.1",
+      "18:2704",
+      "18:2706",
+      "18:2709.1",
+      "18:2718",
+      "18:2910",
+      "18:3027",
+      "18:3028",
+      "18:4302",
+      "18:4304",
+      "18:4953.1",
+      "18:4958",
+      "18:5111",
+      "18:5902",
+      "18:5903",
+      "18:6301",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7313",
+      "18:7314",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)",
+      "75:3733",
+      "75:3723",
+      "42:4583.1",
+      "18:907",
+      "18:908.1(a)(1)",
+      "18:908.1(a)(2)",
+      "18:910",
+      "18:2701(a)(3)",
+      "18:2701(a)(4)",
+      "18:2713.1(a)(2)",
+      "18:2714",
+      "18:3015",
+      "18:3302",
+      "18:3304(a)(3)",
+      "18:4915.1(a)",
+      "18:4915.1(a.1)",
+      "18:4915.2(a)",
+      "18:5105",
+      "18:5107",
+      "18:5126",
+      "18:5543",
+      "18:5901",
+      "18:6116",
+      "18:6310.2",
+      "18:7507.1",
+      "18:7611(a)(1)",
+      "18:7613",
+      "30:5502.4",
+      "35:780-113(a)(6)",
+      "35:780-113(a)(7)",
+      "35:780-113(a)(8)",
+      "35:780-113(a)(9)",
+      "35:780-113(a)(12)",
+      "35:780-113(a)(29)",
+      "75:1571(a)(5)",
+      "75:1571(a.1)",
+      "75:3732",
+      "75:3732.1",
+      "75:7111",
+      "75:7112",
+      "75:7121",
+      "75:7122"
+     ],
+     "maxAtMost": 12
+    }
+   ],
+   "inchoate": "depends",
+   "title": "A short maximum does not end the moral turpitude question",
+   "text": "If this offense is a crime involving moral turpitude, the petty offense exception helps only with inadmissibility. It needs one such crime, a maximum penalty of one year or less, and a sentence of six months or less, counting suspended time. It does not protect against deportation. A possible sentence of exactly one year still meets the five-year deportation ground, and two such crimes can support it at any time.",
+   "relief": "The petty offense exception, 8 U.S.C. § 1182(a)(2)(A)(ii)(II), covers inadmissibility only.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A)(i), (ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Smriko v. Ashcroft, 387 F.3d 279 (3d Cir. 2004)",
+     "url": "https://law.resource.org/pub/us/case/reporter/F3/387/387.F3d.279.03-1085.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vo, 25 I&N Dec. 426 (BIA 2011)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol25/3706_correction.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Smriko upheld deportation on a third-degree misdemeanor under § 3925(a), with a one-year maximum and a sentence of probation.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-theft-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3921",
+      "18:3922",
+      "18:3922.1",
+      "18:3923",
+      "18:3924",
+      "18:3925",
+      "18:3926",
+      "18:3927",
+      "18:3929",
+      "18:3929.1",
+      "18:3929.3",
+      "18:3930",
+      "18:3931",
+      "18:3932",
+      "18:3934",
+      "18:3935.1",
+      "18:3936",
+      "75:3723",
+      "18:7613",
+      "18:7702"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Theft with a one-year sentence is an aggravated felony risk",
+   "text": "A theft offense, including receiving stolen property, is an aggravated felony when the term of imprisonment is at least one year. The Third Circuit has applied this to retail theft under § 3929(a)(1), receiving under § 3925(a) and diversion of services under § 3926(b), and has called theft by deception a theft offense. An intent to deprive that is not permanent can be enough. Other theft sections are at risk too.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(G)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Baghdad v. Att’y Gen., 50 F.4th 386 (3d Cir. 2022)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/212094p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Barradas Jacome v. Att’y Gen., 39 F.4th 111 (3d Cir. 2022)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/202439p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Ilchuk v. Att’y Gen., 434 F.3d 618 (3d Cir. 2006)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/043094p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Nugent v. Ashcroft, 367 F.3d 162 (3d Cir. 2004) (overruled in part by Al-Sharif)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/024329p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "K.A. v. Att’y Gen., 997 F.3d 99 (3d Cir. 2021)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/173640p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "K.A. (New Jersey robbery) supplies the current generic definition. Nugent called § 3922 a theft offense but also required a loss over $10,000. Al-Sharif, 734 F.3d 207, removed that second requirement. Non-precedential: Cummings v. Att'y Gen., No. 06-4667 (3d Cir. Feb. 20, 2008) (§ 3927), Mariazza v. Att'y Gen., No. 21-2606 (3d Cir. Oct. 7, 2022). Library theft, trade secrets, secondary metal, catalytic converters, computer theft and chop shops are included by analogy. The Board uses a narrower theft definition elsewhere in the country."
+  },
+  {
+   "id": "imm-theft-cimt",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3921",
+      "18:3922",
+      "18:3923",
+      "18:3924",
+      "18:3925",
+      "18:3926",
+      "18:3927",
+      "18:3929.1",
+      "18:3929.3",
+      "18:3930",
+      "18:3931",
+      "18:3932",
+      "18:3934",
+      "18:3935.1",
+      "18:3936",
+      "75:3723",
+      "18:7613",
+      "18:7702"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Theft is a moral turpitude risk; receiving has been held to qualify",
+   "text": "The Board treats theft as a crime involving moral turpitude when the intent is to deprive the owner permanently or in a way that substantially erodes property rights. That test governs convictions since November 16, 2016. The Third Circuit has held that receiving under § 3925(a) qualifies, and non-precedential rulings say the same of theft by deception. Pennsylvania also punishes some lesser takings.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "Matter of Diaz-Lizarraga, 26 I&N Dec. 847 (BIA 2016)",
+     "url": "https://www.justice.gov/eoir/page/file/910821/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "De Leon-Reynoso v. Ashcroft, 293 F.3d 633 (3d Cir. 2002)",
+     "url": "https://law.resource.org/pub/us/case/reporter/F3/293/293.F3d.633.01-2774.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Smriko v. Ashcroft, 387 F.3d 279 (3d Cir. 2004)",
+     "url": "https://law.resource.org/pub/us/case/reporter/F3/387/387.F3d.279.03-1085.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Sheriff v. Att’y Gen., No. 17-1613 (3d Cir. Oct. 21, 2019) (non-precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/171613np.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Francisco-Lopez v. Att’y Gen., 970 F.3d 431 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/192700p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3901",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.039.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vo, 25 I&N Dec. 426 (BIA 2011)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol25/3706_correction.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "De Leon-Reynoso and Smriko are precedential holdings on § 3925(a). Sheriff is one of the non-precedential rulings on § 3922(a). Francisco-Lopez refused to apply Diaz-Lizarraga to a conviction that came before it.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-retail-cimt",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3929"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Retail theft today carries a moral turpitude risk",
+   "text": "For convictions since November 16, 2016, the Board applies a broad test that reaches takings that substantially erode property rights, and it has applied that test to shoplifting. Its ruling that § 3929(a)(1) is not categorically a crime involving moral turpitude covers only earlier convictions under that paragraph. It does not protect a current plea. The aggravated felony theft ground is separate.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "Matter of Diaz-Lizarraga, 26 I&N Dec. 847 (BIA 2016)",
+     "url": "https://www.justice.gov/eoir/page/file/910821/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Thakker, 28 I&N Dec. 843 (BIA 2024)",
+     "url": "https://www.justice.gov/d9/2024-09/4080.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Francisco-Lopez v. Att’y Gen., 970 F.3d 431 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/192700p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vo, 25 I&N Dec. 426 (BIA 2011)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol25/3706_correction.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Thakker decided the earlier period only. Whether § 3929 is categorically a crime involving moral turpitude under Diaz-Lizarraga was not found decided in a published opinion. Paragraphs (a)(2) to (a)(5) are not addressed.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-unauth-use",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3928"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Unauthorized use of a vehicle may be charged as theft",
+   "text": "Section 3928 punishes operating a vehicle without the consent of the owner and states no intent to deprive. The federal theft definition reaches takings that are less than permanent. No published decision was found on whether § 3928 is an aggravated felony theft offense or a crime involving moral turpitude. The moral turpitude question does not depend on the sentence.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the offense counts as theft under federal law",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(G)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3928",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.039.028.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "K.A. v. Att’y Gen., 997 F.3d 99 (3d Cir. 2021)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/173640p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "imm-burglary-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3502"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Burglary with a one-year sentence is an aggravated felony risk",
+   "text": "Burglary is an aggravated felony when the term of imprisonment is at least one year. Section 3502(a)(1) and (2) require a place adapted for overnight accommodation, which the Supreme Court counts in generic burglary. Subsections (a)(3) and (4) also reach vehicles adapted for business, which may be broader. A Third Circuit ruling of overbreadth involved an older version. Theft and violence categories are separate.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the elements match generic burglary",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(G)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3502",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.035.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3501",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.035.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Stitt, 586 U.S. 27 (2018)",
+     "url": "https://www.supremecourt.gov/opinions/18pdf/586us1r03_3204.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Steiner, 847 F.3d 103 (3d Cir. 2017)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/144628p1.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Steiner read the 1992 version of § 3502. The current § 3502(a) divides offenses by overnight accommodation and presence, which may change the divisibility answer. No ruling on the current version was found. License, privilege and premises open to the public are defenses in § 3502(b), which is a possible overbreadth argument."
+  },
+  {
+   "id": "imm-burglary-cimt-home",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3502(a)(1)",
+      "18:3502(a)(2)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Burglary of a home is a moral turpitude risk",
+   "text": "The Board holds that burglary of a dwelling that is at least intermittently occupied is a crime involving moral turpitude, even if no one was present. These subsections involve a structure adapted for overnight accommodation. No published decision was found that applies the rule to the current Pennsylvania statute.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "Matter of J-G-D-F-, 27 I&N Dec. 82 (BIA 2017)",
+     "url": "https://www.justice.gov/media/909521/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3502(a)(1), (2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.035.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vo, 25 I&N Dec. 426 (BIA 2011)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol25/3706_correction.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-burglary-cimt-other",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3502(a)(3)",
+      "18:3502(a)(4)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Non-residential burglary: moral turpitude depends on the record",
+   "text": "These subsections involve a structure not adapted for overnight accommodation. The Board rule on home burglary rests on the dwelling. For other buildings the Board has looked to the crime intended inside, so a record naming an intended theft or assault adds risk. A record that names no crime does not settle the question.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "Matter of J-G-D-F-, 27 I&N Dec. 82 (BIA 2017)",
+     "url": "https://www.justice.gov/media/909521/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3502(a)(3), (4)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.035.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vo, 25 I&N Dec. 426 (BIA 2011)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol25/3706_correction.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "J-G-D-F- describes the older Board rule on other buildings, Matter of M-, 2 I&N Dec. 721 (BIA, A.G. 1946), which was not opened.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-trespass",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3503"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Criminal trespass: the record and the other grounds still matter",
+   "text": "Section 3503(a) and (b) state no intent to commit another crime inside, which generic burglary requires. That answers only the burglary category. The Board held a trespass that required intent to steal to be a crime involving moral turpitude. No published decision on a Pennsylvania trespass subsection was found. Force, or plea facts about theft, violence or a protected person, can raise other grounds.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 3503",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.035.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(G)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Stitt, 586 U.S. 27 (2018)",
+     "url": "https://www.supremecourt.gov/opinions/18pdf/586us1r03_3204.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Esfandiary, 16 I&N Dec. 659 (BIA 1979)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol16/2685.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vo, 25 I&N Dec. 426 (BIA 2011)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol25/3706_correction.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Esfandiary: Florida malicious trespass that required intent to commit petty larceny. Section 3503(b.1), not on the guideline list, does name purposes such as threatening an occupant, starting a fire or damaging the premises."
+  },
+  {
+   "id": "imm-robbery-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3701",
+      "18:3702"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Robbery with a one-year sentence is an aggravated felony risk",
+   "text": "Robbery can be an aggravated felony as a theft offense or a crime of violence when the term of imprisonment is at least one year. In federal sentencing cases the Third Circuit held § 3701(a)(1)(ii), threat or fear of serious injury, a crime of violence, and paragraph (v), force however slight, not one. It held New Jersey robbery a theft offense, so paragraph (v) is not cleared. Moral turpitude is a separate risk.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the paragraph of conviction fits the theft or crime of violence category",
+   "inchoateNote": "Attempt or conspiracy to commit any listed offense is covered, so conspiracy to commit robbery can qualify through the theft category. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(F), (G)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Henderson, 80 F.4th 207 (3d Cir. 2023)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/222613p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Peppers, 899 F.3d 211 (3d Cir. 2018)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/171029p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. White, No. 22-2197 (3d Cir. Nov. 6, 2026)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/222197p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "K.A. v. Att’y Gen., 997 F.3d 99 (3d Cir. 2021)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/173640p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Toussaint v. Att’y Gen., No. 22-2094 (3d Cir. July 1, 2026) (non-precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/222094np.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3701",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.037.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Henderson, 80 F.4th 207, holds the paragraphs of § 3701(a)(1) to be separate offenses. It does not hold that conspiracy to rob falls outside the guidelines; that point is United States v. Henderson, 64 F.4th 111 (3d Cir. 2023), a guidelines case. Peppers held that paragraph (v) does not meet an elements clause like the one in 18 U.S.C. § 16(a). White held that it is also broader than generic robbery. United States v. Payo, 135 F.4th 99 (3d Cir. 2025), was read. Toussaint upheld removal on § 3701(a)(1)(ii). 18 U.S.C. § 16(a) also covers force against property, which the guideline cases did not decide. No ruling on § 3702 was found."
+  },
+  {
+   "id": "imm-fraud-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3922",
+      "18:3922.1",
+      "18:3926",
+      "18:3927",
+      "18:4101",
+      "18:4101.1",
+      "18:4105",
+      "18:4106",
+      "18:4107",
+      "18:4107.2",
+      "18:4110",
+      "18:4111",
+      "18:4112",
+      "18:4113",
+      "18:4114",
+      "18:4117",
+      "18:4119",
+      "18:4120",
+      "18:4121",
+      "18:7313",
+      "18:7314",
+      "18:3015",
+      "18:3304(a)(3)",
+      "18:3929(a)(2)",
+      "18:3929(a)(3)",
+      "18:4102",
+      "18:4103",
+      "18:4104",
+      "18:4107.1",
+      "18:4118",
+      "18:4904",
+      "18:4906",
+      "18:4911",
+      "18:4912",
+      "18:4913",
+      "18:7611(a)(1)",
+      "75:7111",
+      "75:7121",
+      "75:7122"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Fraud with a loss over $10,000 is an aggravated felony risk",
+   "text": "An offense that involves fraud or deceit is an aggravated felony when the loss to the victim or victims exceeds $10,000. Deceit alone is enough. No minimum sentence is needed. The loss need not be an element. The immigration court can look at the plea record, the sentencing record, restitution and forfeiture to find it. The loss must be an actual loss tied to the count of conviction.",
+   "needs": "the offense involves fraud or deceit and the victim loss tied to this count exceeds $10,000",
+   "inchoateNote": "Attempt and conspiracy are covered. For an attempt the Board counts the loss the person intended, even if no money was lost. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(M)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Nijhawan v. Holder, 557 U.S. 29 (2009)",
+     "url": "https://www.law.cornell.edu/supct/html/08-495.ZO.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Lanoue v. Att’y Gen., 142 F.4th 121 (3d Cir. 2025)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242583p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Singh v. Att’y Gen., 677 F.3d 503 (3d Cir. 2012)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/111988p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Al-Sharif v. USCIS, 734 F.3d 207 (3d Cir. 2013) (en banc)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/122767p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of F-R-A-, 28 I&N Dec. 460 (BIA 2022)",
+     "url": "https://www.justice.gov/media/1189536/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Onyido, 22 I&N Dec. 552 (BIA 1999)",
+     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3379.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Al-Sharif overruled Nugent v. Ashcroft in part, so a conviction that fits both the theft and fraud categories need satisfy only one. Restitution that covers uncharged conduct may not count, because Nijhawan ties the loss to the count of conviction. Mirat v. Att'y Gen., No. 05-2808 (3d Cir. June 8, 2006) (non-precedential), held that bad checks under § 4105(a)(1) did not involve fraud or deceit. The false statement and false report sections are included because deceit is an element, though a loss on those counts is uncommon. Perjury and false swearing, §§ 4902 and 4903, are left to the obstruction rule, but a loss over $10,000 on such a count raises this ground too. Section 3015 (wages withheld in trafficking) and § 7611(a)(1) (computer access in a scheme to defraud) name fraud among other ways to commit the offense."
+  },
+  {
+   "id": "imm-fraud-cimt",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:4101",
+      "18:4101.1",
+      "18:4105",
+      "18:4106",
+      "18:4106.1",
+      "18:4107",
+      "18:4107.2",
+      "18:4110",
+      "18:4111",
+      "18:4114",
+      "18:4117",
+      "18:4119",
+      "18:4120",
+      "18:4121",
+      "18:4104",
+      "18:4911",
+      "18:7313",
+      "18:7314",
+      "18:3922.1",
+      "18:3015",
+      "18:3304(a)(3)",
+      "18:4102",
+      "18:4103",
+      "18:4107.1",
+      "18:4118",
+      "18:4904(a)",
+      "18:4912",
+      "18:4913",
+      "18:7611(a)(1)",
+      "18:7703",
+      "18:7704",
+      "35:780-113(a)(7)",
+      "35:780-113(a)(9)",
+      "35:780-113(a)(12)",
+      "75:7111",
+      "75:7121",
+      "75:7122"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Fraud offenses are commonly charged as moral turpitude",
+   "text": "Crimes in which fraud is an ingredient have long been treated as crimes involving moral turpitude. The Board extends this to written falsehoods meant to mislead a public servant under § 4904(a). It held that bad checks under § 4105(a)(1) do not qualify, because intent to defraud is not an element. That ruling covers only that paragraph and this ground. An offense with a lesser mental state needs its own review.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "Jordan v. De George, 341 U.S. 223 (1951)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/341/223",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Jurado-Delgado, 24 I&N Dec. 29 (BIA 2006)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol24/3543.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Balao, 20 I&N Dec. 440 (BIA 1992)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol20/3167.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vo, 25 I&N Dec. 426 (BIA 2011)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol25/3706_correction.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Jurado-Delgado was overruled by Thakker only on retail theft. The § 4904(a) holding stands. Mahn v. Att'y Gen., 767 F.3d 170 (3d Cir. 2014), decided § 2705; forgery was only conceded there.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-forgery-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:4101",
+      "18:4101.1",
+      "18:4108",
+      "18:4119",
+      "18:7703",
+      "18:7704",
+      "18:4104",
+      "18:4116",
+      "18:4911",
+      "18:7702",
+      "35:780-113(a)(6)",
+      "35:780-113(a)(7)",
+      "35:780-113(a)(8)",
+      "35:780-113(a)(9)",
+      "35:780-113(a)(29)",
+      "75:1571(a)(5)",
+      "75:1571(a.1)",
+      "75:7122"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Forgery-type offenses with a one-year sentence: aggravated felony risk",
+   "text": "An offense relating to forgery, counterfeiting, commercial bribery or trafficking in vehicles with altered identification numbers is an aggravated felony when the term of imprisonment is at least one year. The Third Circuit reads the category broadly. That includes goods with counterfeit marks and, in non-precedential rulings, § 4101(a) and 75 Pa.C.S. § 7122(3). Fraud with a loss over $10,000 needs no such sentence.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the elements fit the federal category",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(R)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Drakes v. Zimski, 240 F.3d 246 (3d Cir. 2001)",
+     "url": "https://law.resource.org/pub/us/case/reporter/F3/240/240.F3d.246.00-3232.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Park v. Att’y Gen., 472 F.3d 66 (3d Cir. 2006)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/052054p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Williams v. Att’y Gen., 880 F.3d 100 (3d Cir. 2018)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/163816p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Carrington v. Att’y Gen., No. 10-2398 (3d Cir. Apr. 5, 2011) (non-precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/102398np.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Gomez v. Att’y Gen., No. 13-3953 (3d Cir. Feb. 18, 2015) (non-precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/133953np.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4101",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Williams: a Georgia forgery statute that also reached genuine documents still related to forgery. Bobb v. Att'y Gen., 458 F.3d 213 (3d Cir. 2006), is similar. Section 4116 (recordings) is listed because Perez-Paredes v. Holder, No. 13-9593 (10th Cir. May 28, 2014) (unpublished), upheld a Board ruling that a Utah recording offense related to counterfeiting. Sections 4104, 4911, 7702, 75 Pa.C.S. § 1571 and the 35 P.S. § 780-113 paragraphs are listed on their wording. No ruling on them was found."
+  },
+  {
+   "id": "imm-access-device",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:4106",
+      "18:4106.1"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Access device fraud raises fraud, theft and counterfeiting grounds",
+   "text": "Sections 4106 and 4106.1 cover unauthorized card use, altered or counterfeit devices, and equipment to make them. The conduct in the plea decides which federal category is closest. A loss over $10,000 or a sentence with a maximum of one year or more raises the risk. In 2026 the Board upheld the fraud ground for a federal access device conviction. No published Third Circuit decision on either section was found.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(G), (M), (R)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of A-V-O-, 30 I&N Dec. 44 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1461651/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4106",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4106.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.006.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "In A-V-O- the respondent did not dispute that 18 U.S.C. §§ 1029(a)(2) and 1028A involve fraud. The dispute was the loss amount. Cummings v. Att'y Gen., No. 06-4667 (3d Cir. Feb. 20, 2008) (non-precedential), left § 4106 undecided."
+  },
+  {
+   "id": "imm-laundering-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:5111"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Dealing in unlawful proceeds over $10,000: aggravated felony risk",
+   "text": "An offense described in the federal money laundering statutes is an aggravated felony when the funds exceed $10,000. No minimum sentence is needed. Each branch of § 5111, promoting, concealing and avoiding reports, must be compared with the federal statutes. Separately, a person can be inadmissible at any amount, without a conviction, if an officer has reason to believe the person engaged in money laundering.",
+   "needs": "the funds involved exceeded $10,000 and the offense matches a federal money laundering statute",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(D)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(I)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 1956",
+     "url": "https://www.law.cornell.edu/uscode/text/18/1956",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 5111",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.051.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "18 U.S.C. § 1956 also covers transactions designed to avoid reports, but it requires knowing that the property is proceeds of unlawful activity, which § 5111(a)(3) does not state in the same way. 18 U.S.C. § 1957 was read.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-simple-a1",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2701(a)(1)",
+      "18:2701(a)(2)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Simple assault (a)(1) or (a)(2): the record can still create risk",
+   "text": "The Third Circuit held that § 2701(a)(1) is not a crime of violence, because reckless injury is enough, and that simple assault on a child under 12 does not involve moral turpitude. Subsection (a)(2) needs only negligence. A record stating intent, a weapon, or a partner or child victim needs review. Other circuits may differ. If moral turpitude were found, a maximum over a year would bar the petty offense exception.",
+   "authority": [
+    {
+     "cite": "Popal v. Gonzales, 416 F.3d 249 (3d Cir. 2005)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/042048p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Jean-Louis v. Att’y Gen., 582 F.3d 462 (3d Cir. 2009)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/073311p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2701",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(ii)(II)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Popal held § 2701(a)(1) not a crime of violence under 18 U.S.C. § 16(a), with recklessness as the minimum. Its footnote 4 leaves room to look at a record that shows intent. The domestic violence ground also needs a crime of violence, so Popal bears on it. Jean-Louis decided only moral turpitude, for § 2701(b)(2). Removability under the domestic violence and child abuse provision was conceded there. A fact that raises the maximum, such as the child victim grading, can be an element: Matter of German Santos, 28 I&N Dec. 552 (BIA 2022). Matter of Mercader, 30 I&N Dec. 185 (BIA 2026), found moral turpitude in reckless assault with moderate injury. The law of the circuit where the immigration court sits controls: Matter of Garcia, 28 I&N Dec. 693 (BIA 2023)."
+  },
+  {
+   "id": "imm-simple-a3",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2701(a)(3)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Simple assault by menace: crime of violence and removal risk",
+   "text": "The Third Circuit held that § 2701(a)(3), attempting by physical menace to put another in fear of imminent serious bodily injury, is a crime of violence. It is an aggravated felony when the term of imprisonment is at least one year. A partner or protected family victim raises the domestic violence ground at any sentence. In 2019 the Board held a similar Oregon menacing law to be a crime involving moral turpitude.",
+   "needs": "the sentence on this count has a maximum of one year or more (suspended time counts), the victim is a partner or protected family member, or a moral turpitude ground is met",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "Singh v. Gonzales, 432 F.3d 533 (3d Cir. 2006)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/044261p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(F)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of J-G-P-, 27 I&N Dec. 642 (BIA 2019)",
+     "url": "https://www.justice.gov/eoir/file/1208861/dl",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Singh decided the crime of violence question only. Tomlinson v. Att'y Gen., No. 20-3479 (3d Cir. Dec. 1, 2021) (non-precedential), applied Singh and rejected an argument based on the mutual consent grading. J-G-P- concerned Oregon menacing, which comes from the same Model Penal Code source. No decision was found on whether § 2701(a)(3) itself is a crime involving moral turpitude."
+  },
+  {
+   "id": "imm-simple-a4",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2701(a)(4)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Simple assault with a concealed needle: no controlling decision found",
+   "text": "This subsection covers a person who conceals or tries to conceal a hypodermic needle and intentionally or knowingly penetrates an officer or employee with it during an arrest or search. No published decision was found on whether it is a crime of violence or a crime involving moral turpitude. The intent required, the injury and the officer victim point toward both risks.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 2701(a)(4)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 16(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/16",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "imm-agg-force",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2702(a)(3)",
+      "18:2702(a)(4)",
+      "18:2702(a)(5)",
+      "18:2702(a)(6)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Aggravated assault with a one-year sentence: aggravated felony risk",
+   "text": "A crime of violence is an aggravated felony when the term of imprisonment is at least one year. In sentencing cases the Third Circuit has held that § 2702(a)(4) and (a)(6) are crimes of violence. Older rulings put (a)(3) outside the definition because it can be committed by a failure to act. In 2026 the court said that reasoning is no longer good law. Other grounds can apply to a shorter sentence.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(F)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Ramos, 892 F.3d 599 (3d Cir. 2018)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/172720p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Hurtt, 105 F.4th 520 (3d Cir. 2024)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/231961p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Minter, 164 F.4th 243 (3d Cir. 2026)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242220p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Amos, No. 24-3367 (3d Cir. Jan. 21, 2026) (non-precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/243367np.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Delligatti v. United States, 604 U.S. 423 (2025)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/23-825",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Ramos (a)(4) and Hurtt (a)(6) read sentencing definitions limited to force against a person. An offense that meets them also meets 18 U.S.C. § 16(a). The older (a)(3) rulings are United States v. Jenkins, 68 F.4th 148 (3d Cir. 2023) (not opened, described in later opinions) and United States v. Amos, 88 F.4th 446 (3d Cir. 2023). Minter concerned a Virginia offense and said the failure to act holding of United States v. Mayo, 901 F.3d 218 (3d Cir. 2018), is no longer good law. The 2026 Amos opinion says Jenkins no longer controls, but it did not decide whether (a)(3) is a crime of violence. Subsection (a)(5) uses the same terms as (a)(3)."
+  },
+  {
+   "id": "imm-agg-reckless",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2702(a)(1)",
+      "18:2702(a)(2)",
+      "18:2702(a)(7)",
+      "18:2702(a)(8)",
+      "18:2702(a)(9)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Aggravated assault: crime of violence question is unsettled",
+   "text": "A crime of violence with a prison term of at least one year is an aggravated felony. Ordinary recklessness is not enough, and (a)(1), (2), (8) and (9) cover recklessness. Whether the extreme indifference in (a)(1) is enough is open. The Ninth Circuit says yes for murder. Mayo (2018), which excluded (a)(1), is no longer good law. Attempt requires intent, which adds risk. Subsection (a)(7) covers gas or stun devices.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the subsection is a crime of violence",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(F)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Borden v. United States, 593 U.S. 420 (2021) (plurality opinion)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/19-5410",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Minter, 164 F.4th 243 (3d Cir. 2026)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242220p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Delligatti v. United States, 604 U.S. 423 (2025)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/23-825",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Begay, 33 F.4th 1081 (9th Cir. 2022) (en banc)",
+     "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2022/05/05/14-10080.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2702",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Borden left extreme recklessness open. United States v. Mayo, 901 F.3d 218 (3d Cir. 2018), excluded (a)(1) because serious injury can be caused by a failure to act. Minter says that holding is no longer good law after Delligatti. No Third Circuit ruling after Borden was found that decides whether extreme indifference recklessness is enough. Begay held that it is, for federal second-degree murder, and relied on a First Circuit ruling, United States v. Báez-Martínez, 950 F.3d 119 (1st Cir. 2020). No decision was found on (a)(7)."
+  },
+  {
+   "id": "imm-agg-cimt",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2702",
+      "18:2606",
+      "18:2702.1(a)(1)",
+      "18:2718",
+      "18:2713",
+      "18:2713.1"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Assault and neglect that can be crimes involving moral turpitude",
+   "text": "The Third Circuit held that a New Jersey assault with reckless serious injury and extreme indifference to human life is a crime involving moral turpitude. Section 2702(a)(1) is similar. In October 2026 the Board held the same for a reckless South Carolina assault with moderate injury. A deadly weapon, a known officer victim or strangulation adds risk. Other circuits include knowing abuse or neglect of a dependent.",
+   "authority": [
+    {
+     "cite": "Baptiste v. Att’y Gen., 841 F.3d 601 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/144476p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mercader, 30 I&N Dec. 185 (BIA 2026)",
+     "url": "https://justice.gov/eoir/media/1468861/dl?inline=",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Danesh, 19 I&N Dec. 669 (BIA 1988)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol19/3068.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Wu, 27 I&N Dec. 8 (BIA 2017)",
+     "url": "https://www.justice.gov/eoir/page/file/957431/download",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Sunuwar v. Att’y Gen., 989 F.3d 239 (3d Cir. 2021)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/202091p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Murillo-Chavez v. Bondi, 128 F.4th 1076 (9th Cir. 2025)",
+     "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/02/13/21-1422.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Gelin v. U.S. Att’y Gen., 837 F.3d 1236 (11th Cir. 2016)",
+     "url": "https://media.ca11.uscourts.gov/opinions/pub/files/201512497.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2702(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Danesh turned on knowledge that the victim was an officer. Section 2702.1(a)(1) requires that knowledge. Section 2702(a)(3) does not: Commonwealth v. Flemings, 652 A.2d 1282 (Pa. 1995), read as quoted in a 2025 Superior Court memorandum. Wu concerned a deadly weapon or force likely to cause great injury (California). Matter of Solon, 24 I&N Dec. 239 (BIA 2007), concerned intentional assault with injury (New York). In Sunuwar the immigration judge sustained a moral turpitude charge on § 2718(a), and the Third Circuit did not reach it. Section 2606 uses the terms of § 2702(a)(1) for an unborn child. Sections 2713 and 2713.1 (neglect and abuse of a care-dependent person) are issue lines. Murillo-Chavez concerned Oregon first-degree criminal mistreatment, and Gelin concerned Florida abuse of an elderly or disabled adult. Zaragoza v. Garland, 52 F.4th 1006 (7th Cir. 2022), is similar (Indiana neglect of a dependent). All three laws require at least knowing conduct. Section 2713(a)(1) and (a)(3) can be committed recklessly, and Hernandez-Cruz v. Att'y Gen., 764 F.3d 281 (3d Cir. 2014), held that endangering a child under § 4304(a)(1) is not a crime involving moral turpitude. No decision was found on §§ 2606, 2702.1, 2713, 2713.1 or 2718 as a crime involving moral turpitude.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-reap",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2705"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Recklessly endangering: two favorable rulings, but review the record",
+   "text": "The Third Circuit has held that § 2705 is not a crime involving moral turpitude, because it reaches conduct that only may place a person in danger, and that it is not a crime of violence. Other circuits may differ, and the Board has found moral turpitude in other reckless conduct laws. If the record names a child, the child abuse ground needs separate review. No published decision on that point was found.",
+   "authority": [
+    {
+     "cite": "Mahn v. Att’y Gen., 767 F.3d 170 (3d Cir. 2014)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/124377p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Singh v. Gonzales, 432 F.3d 533 (3d Cir. 2006)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/044261p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Mahn (moral turpitude) and Singh (crime of violence) are both directly on § 2705. The Board described its reckless conduct rulings on other state laws in Matter of Mercader, 30 I&N Dec. 185 (BIA 2026). Circuit law follows the immigration court where venue lies: Matter of Garcia, 28 I&N Dec. 693 (BIA 2023)."
+  },
+  {
+   "id": "imm-threats-a1",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2706(a)(1)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Terroristic threats (a)(1): moral turpitude, and violence risk",
+   "text": "The Third Circuit held that § 2706(a)(1) is a crime involving moral turpitude. In 2002 it also held that terroristic threats is a crime of violence, which is an aggravated felony with a term of imprisonment of at least one year. A 2014 sentencing case went the other way because the threat can concern property, but the immigration definition covers property too. Whether later law undercuts the 2002 ruling is open.",
+   "needs": "the sentence on this count has a maximum of one year or more (suspended time counts), or a moral turpitude ground is met, such as an offense within five years after admission, a second such conviction, or an application for admission or a green card",
+   "authority": [
+    {
+     "cite": "Javier v. Att’y Gen., 826 F.3d 127 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/152781p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bovkun v. Ashcroft, 283 F.3d 166 (3d Cir. 2002)",
+     "url": "https://law.resource.org/pub/us/case/reporter/F3/283/283.F3d.166.01-2180.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Brown, 765 F.3d 185 (3d Cir. 2014)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/134442p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(F)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A)(i), (ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Bovkun predates Borden, Dimaya and the current § 2706 text, and it has not been overruled. Singh v. Gonzales, 432 F.3d 533 (3d Cir. 2006), relied on it. Brown read a sentencing definition limited to force against a person. The domestic violence ground needs a crime of violence against a person. In Liao v. Att'y Gen., No. 19-2477 (3d Cir. May 7, 2021) (non-precedential), the government conceded that § 2706(a)(1) is not a removable crime of domestic violence. A concession is not a holding."
+  },
+  {
+   "id": "imm-threats-other",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2706(a)(2)",
+      "18:2706(a)(3)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Terroristic threats (a)(2) or (a)(3): the subsection matters",
+   "text": "The Third Circuit has treated § 2706 as divisible and held only that (a)(1) is a crime involving moral turpitude. Subsection (a)(2) is a threat to cause evacuation of a building or place. Subsection (a)(3) concerns terror or serious public inconvenience and can be committed recklessly. A 2002 ruling that terroristic threats is a crime of violence came under earlier wording. That risk needs review too.",
+   "authority": [
+    {
+     "cite": "Javier v. Att’y Gen., 826 F.3d 127 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/152781p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bovkun v. Ashcroft, 283 F.3d 166 (3d Cir. 2002)",
+     "url": "https://law.resource.org/pub/us/case/reporter/F3/283/283.F3d.166.01-2180.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2706",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Larios v. Att'y Gen., 978 F.3d 62 (3d Cir. 2020), also discusses how § 2706 divides. No decision was found that (a)(2) or (a)(3) is or is not a crime involving moral turpitude."
+  },
+  {
+   "id": "imm-harassment",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2709",
+      "18:2713.1(a)(1)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Harassment: check the victim relationship and any protection order",
+   "text": "No published Third Circuit or Board decision on § 2709 was found. It requires intent to harass, annoy or alarm. Subsection (a)(1) reaches minor physical contact, which may fall short of the force a crime of violence requires. Subsection (a)(4) covers threatening words, and (a.1) involves a child. A partner or child victim or a violated protection order adds risk. Section 2713.1(a)(1) raises the same questions.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i), (ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 16(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/16",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Dang, 28 I&N Dec. 541 (BIA 2022)",
+     "url": "https://justice.gov/eoir/page/file/1497716/download",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2709",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.009.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2713.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.013.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Section 2713.1(a)(1) is the same conduct by a caretaker toward a care-dependent person. Dang held that a Louisiana domestic abuse battery law reaching offensive touching does not require the physical force of 18 U.S.C. § 16(a)."
+  },
+  {
+   "id": "imm-stalking",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2709.1",
+      "18:2713.1(a)(2)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Stalking: one ground was rejected, others remain",
+   "text": "The Third Circuit held that § 2709.1(a)(1) is broader than the federal crime of stalking ground, because intent to cause substantial emotional distress is enough, and that it cannot be divided by intent. It resolved no other ground. The Board has held aggravated stalking with threats to be a crime involving moral turpitude. Crime of violence, domestic violence, child abuse and protection order grounds need review.",
+   "authority": [
+    {
+     "cite": "Vurimindi v. Att’y Gen., 46 F.4th 134 (3d Cir. 2022)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191848p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Ajami, 22 I&N Dec. 949 (BIA 1999)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol22/3405.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 2709.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.009.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Vurimindi addressed (a)(1). Subsection (a)(2) uses the same alternative mental states. Ajami concerned Michigan aggravated stalking with a credible threat. Section 2713.1(a)(2) is § 2709.1 conduct toward a care-dependent person."
+  },
+  {
+   "id": "imm-cov-general",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2502",
+      "18:2503",
+      "18:2507",
+      "18:2604",
+      "18:2606",
+      "18:2702.1",
+      "18:2703",
+      "18:2703.1",
+      "18:2704",
+      "18:2707",
+      "18:2707.1",
+      "18:2716",
+      "18:2717",
+      "18:2718",
+      "18:2901",
+      "18:2902",
+      "18:3121",
+      "18:3123",
+      "18:3124.1",
+      "18:3125",
+      "18:3301",
+      "18:4952",
+      "18:4953",
+      "18:4953.1",
+      "18:5104.1",
+      "42:4583.1(a)(1)",
+      "18:2605",
+      "18:2708",
+      "18:2710",
+      "18:2712",
+      "18:2715(a)(4)",
+      "18:5131(a)(2)",
+      "18:5131(a)(3)"
+     ]
+    },
+    {
+     "cite": [
+      "18:4958"
+     ],
+     "desc": "force|retaliation"
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:3121(c)",
+      "18:3121(d)",
+      "18:3123(a)(7)",
+      "18:3123(b)",
+      "18:3123(c)",
+      "18:3125(a)(7)",
+      "18:3125(a)(8)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "If a crime of violence, one year makes it an aggravated felony risk",
+   "text": "A crime of violence is an aggravated felony when the term of imprisonment is at least one year. It must have as an element the use, attempted use or threatened use of physical force against a person or property. Ordinary recklessness is not enough. Extreme recklessness is open in the Third Circuit, and the Ninth Circuit held it enough for murder. Knowingly or intentionally causing injury or death is enough.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the elements require physical force",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(F)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 16(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/16",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Borden v. United States, 593 U.S. 420 (2021) (plurality opinion)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/19-5410",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Delligatti v. United States, 604 U.S. 423 (2025)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/23-825",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Begay, 33 F.4th 1081 (9th Cir. 2022) (en banc)",
+     "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2022/05/05/14-10080.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Sessions v. Dimaya, 584 U.S. 148 (2018)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/15-1498",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "The charges listed here raise the issue. They are not a finding on each offense. No published immigration decision on these Pennsylvania sections was found except where another rule says so. 18 U.S.C. § 16(b) is void for vagueness (Dimaya), so only § 16(a) counts. Aguilar v. Att'y Gen., 663 F.3d 692 (3d Cir. 2011), found § 3124.1 a crime of violence under § 16(b) and no longer supports that result. McDonald v. Att'y Gen., No. 24-2738 (3d Cir. June 18, 2025) (non-precedential), treats § 2503(b) as a crime of violence. The government has charged § 2718 strangulation as a crime of violence (Sunuwar, 989 F.3d 239). Subsections that turn on the age of the victim have no force element and are left to the child abuse, sexual abuse of a minor and moral turpitude rules."
+  },
+  {
+   "id": "imm-dv",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2502",
+      "18:2503",
+      "18:2702",
+      "18:2703",
+      "18:2706",
+      "18:2709.1",
+      "18:2718",
+      "18:2901",
+      "18:2902",
+      "18:2903",
+      "18:3121",
+      "18:3123",
+      "18:3124.1",
+      "18:3125",
+      "18:3126",
+      "18:3701",
+      "18:4952",
+      "18:4953"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:3121(c)",
+      "18:3121(d)",
+      "18:3123(a)(7)",
+      "18:3123(b)",
+      "18:3123(c)",
+      "18:3125(a)(7)",
+      "18:3125(a)(8)",
+      "18:3126(a)(7)",
+      "18:3126(a)(8)",
+      "18:3701(a)(1)(v)",
+      "18:3701(a)(1)(vi)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Domestic violence deportation ground may apply",
+   "text": "A crime of violence against a current or former spouse, a co-parent, a person who lives or lived with the defendant as a spouse, or another person protected by family violence law is a ground of deportation at any sentence. The offense must first be a crime of violence against a person, which depends on its elements. The Board allows the relationship to be proved with evidence outside the record of conviction.",
+   "needs": "the offense is a crime of violence against a person and the victim is a spouse, partner, co-parent or other person protected by family violence law",
+   "relief": "A limited waiver exists for certain victims of domestic violence and needs specialist review.",
+   "inchoateNote": "The ground does not name attempts. The Board held in 2024 that the child abuse part of the same provision includes them. An attempt may itself be a crime of violence. Conspiracy and solicitation need separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 16(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/16",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of H. Estrada, 26 I&N Dec. 749 (BIA 2016)",
+     "url": "https://www.justice.gov/eoir/file/862581/download",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of D. Rodriguez, 28 I&N Dec. 815 (BIA 2024)",
+     "url": "https://justice.gov/d9/2024-08/4078.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Simple assault (a)(1) and (a)(2) are excluded because of Popal; (a)(3) is handled in imm-simple-a3. Subsections that turn on the age of the victim have no force element. The waiver is 8 U.S.C. § 1227(a)(7), now read: it is for a victim who was not the primary perpetrator in the relationship. Offensive touching is not enough force: Matter of Dang, 28 I&N Dec. 541 (BIA 2022). For § 2706(a)(1), the government conceded in Liao v. Att'y Gen., No. 19-2477 (3d Cir. May 7, 2021) (non-precedential), that the offense is not a removable crime of domestic violence. Sections 2502, 2503, 3701(a)(1)(i) to (iv), 4952 and 4953 are issue lines. Section 3701(a)(1)(v) is left out because the Third Circuit held that it has no element of violent force (Peppers), and (vi) because it needs no force. No search was made for decisions applying this ground to these sections."
+  },
+  {
+   "id": "imm-child-abuse",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2702(a)(8)",
+      "18:2702(a)(9)",
+      "18:2901(a.1)",
+      "18:2902(b)",
+      "18:2902(c)",
+      "18:2903(b)",
+      "18:2903(c)",
+      "18:2910",
+      "18:3121(c)",
+      "18:3121(d)",
+      "18:3122.1",
+      "18:3123(b)",
+      "18:3123(c)",
+      "18:3125(b)",
+      "18:3125(a)(7)",
+      "18:3125(a)(8)",
+      "18:3123(a)(7)",
+      "18:3126(a)(7)",
+      "18:3126(a)(8)",
+      "18:3132",
+      "18:4302(b)",
+      "18:4302(b.1)",
+      "18:5902(b.1)",
+      "18:6301(a)(1)",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:2709(a.1)",
+      "18:3027(b)",
+      "18:3124.2(a.2)",
+      "18:3124.3",
+      "18:3212"
+     ]
+    },
+    {
+     "cite": [
+      "18:2701"
+     ],
+     "desc": "child ?<"
+    },
+    {
+     "cite": [
+      "18:3124.2",
+      "18:3133",
+      "18:3011",
+      "18:3012",
+      "18:3013"
+     ],
+     "desc": "minor|child|<18"
+    },
+    {
+     "cite": [
+      "18:3131"
+     ],
+     "desc": "<18"
+    },
+    {
+     "cite": [
+      "18:2502",
+      "18:2504",
+      "18:2505"
+     ],
+     "desc": "victim <1[23]"
+    },
+    {
+     "cite": [
+      "18:3125"
+     ],
+     "desc": "of a child"
+    },
+    {
+     "cite": [
+      "18:3127"
+     ],
+     "desc": "<16"
+    },
+    {
+     "cite": [
+      "18:3028",
+      "18:5903"
+     ],
+     "desc": "minor"
+    },
+    {
+     "cite": [
+      "18:5131"
+     ],
+     "desc": "<16"
+    },
+    {
+     "cite": [
+      "18:4304"
+     ],
+     "desc": "substantial risk"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Child abuse, neglect or abandonment deportation ground may apply",
+   "text": "A conviction for a crime of child abuse, neglect or abandonment is a ground of deportation with no minimum sentence. The Board’s definition is broad. It covers any victim under 18, criminal negligence, slight physical harm, mental harm, acts injurious to morals, sexual exploitation, using a child to traffic drugs, and some endangerment without actual harm. The Third Circuit has followed it. The elements control.",
+   "needs": "the elements of the offense match the federal definition of child abuse, neglect or abandonment",
+   "inchoateNote": "The Board held in 2024 that an attempt can be a crime of child abuse, although the ground does not name attempts. Conspiracy and solicitation need separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Velazquez-Herrera, 24 I&N Dec. 503 (BIA 2008)",
+     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3610.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Soram, 25 I&N Dec. 378 (BIA 2010)",
+     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3701.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Mondragon-Gonzalez v. Att’y Gen., 884 F.3d 155 (3d Cir. 2018)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/171710p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Nunez v. Att’y Gen., 35 F.4th 134 (3d Cir. 2022)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/202651p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Aguilar-Barajas, 28 I&N Dec. 354 (BIA 2021)",
+     "url": "https://justice.gov/eoir/page/file/1419101/dl?inline=",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of D. Rodriguez, 28 I&N Dec. 815 (BIA 2024)",
+     "url": "https://justice.gov/d9/2024-08/4078.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "The charges listed here raise the issue. They are not a finding on each offense. Mondragon-Gonzalez (§ 6318(a)(5)) deferred to the Board under Chevron, and Nunez applied the same definition. Islam (3d Cir. Oct. 14, 2026) holds that Loper Bright does not free a panel from earlier decisions that deferred to the Board. It concerned sexual abuse of a minor. No later Third Circuit decision on child abuse was found. Other circuits reach the broad reading on their own, without deferring to the Board: Cruz v. Garland, 101 F.4th 361 (4th Cir. 2024); Sandoval Argueta v. Bondi, 137 F.4th 265 (5th Cir. 2025); Leon-Briviesca v. Blanche, 179 F.4th 1180 (9th Cir. 2026); Reynoso-Salgado v. Blanche, 191 F.4th 521 (7th Cir. 2026); and Saavedra-Villanueva v. Blanche, No. 24-2918 (8th Cir. Nov. 10, 2026). The Eleventh Circuit denied review in three separate opinions: Bastias v. U.S. Att’y Gen., 158 F.4th 1188 (11th Cir. 2025). The Tenth Circuit leaves out criminal negligence that causes no injury: Ibarra v. Holder, 736 F.3d 903 (10th Cir. 2013). Lines graded on a child victim or a minor passenger rest on facts that raise the maximum, which can be elements: Matter of German Santos, 28 I&N Dec. 552 (BIA 2022). For drunk driving with a child in the car, Florez v. Holder, 779 F.3d 207 (2d Cir. 2015), upheld removal under a New York child endangerment law. No decision was found on a DUI or boating law graded for a minor passenger. Hazing can involve an adult student. D. Rodriguez left attempted endangerment open. The other § 4304 lines are in imm-ewoc. Sections 2904, 2909 and 4305 are left out because no authority was found that reaches them. The definition names using a child as a tool in drug trafficking, which is what § 6319 punishes. The lines for making methamphetamine with a child present or hurt, 35 P.S. § 780-113(a)(38), and for distribution to minors, 35 P.S. § 780-114, are issue lines. No decision on these three was found."
+  },
+  {
+   "id": "imm-child-abuse-review",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "75:3802"
+     ],
+     "desc": "minor occupant"
+    },
+    {
+     "cite": [
+      "30:5502"
+     ],
+     "desc": "minor <18"
+    },
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "desc": "distribution to minors"
+    },
+    {
+     "cite": [
+      "35:780-113(a)(38)",
+      "18:2802",
+      "18:2803",
+      "18:6319"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Child put at risk: the child abuse ground may reach this offense",
+   "text": "This line names a child or a person under 18 who was put at risk or drawn into the offense. The Board reads the child abuse ground broadly. It has applied it to some laws that punish endangering a child with no actual harm, and it lists using a child to traffic drugs. No decision on this Pennsylvania offense was found. The ground needs no minimum sentence, and the elements control.",
+   "inchoateNote": "The Board held in 2024 that an attempt can be a crime of child abuse, although the ground does not name attempts. Conspiracy and solicitation need separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Velazquez-Herrera, 24 I&N Dec. 503 (BIA 2008)",
+     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3610.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Soram, 25 I&N Dec. 378 (BIA 2010)",
+     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3701.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of D. Rodriguez, 28 I&N Dec. 815 (BIA 2024)",
+     "url": "https://justice.gov/d9/2024-08/4078.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Lines graded on a minor passenger rest on facts that raise the maximum, which can be elements: Matter of German Santos, 28 I&N Dec. 552 (BIA 2022). Florez v. Holder, 779 F.3d 207 (2d Cir. 2015), upheld removal for drunk driving with a child in the car, under a New York child endangerment law. Hazing can involve an adult student."
+  },
+  {
+   "id": "imm-ewoc",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:4304"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Endangering children: favorable rulings do not cover every grade",
+   "text": "The Third Circuit held in 2014 that § 4304(a)(1) is not a crime involving moral turpitude, and in 2018 that § 4304(a)(1), before the 2017 grading change, is not a crime of child abuse. It added that a felony graded for substantial risk of death or serious bodily injury would be one. Subsection (a)(2) and the other grading factors were not decided. The Board treats some similar laws of other states as child abuse.",
+   "authority": [
+    {
+     "cite": "Zhi Fei Liao v. Att’y Gen., 910 F.3d 714 (3d Cir. 2018)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/171825p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Hernandez-Cruz v. Att’y Gen., 764 F.3d 281 (3d Cir. 2014)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/133288p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mendoza Osorio, 26 I&N Dec. 703 (BIA 2016)",
+     "url": "https://www.justice.gov/sites/default/files/pages/attachments/2016/02/09/3856.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Rivera-Mendoza, 28 I&N Dec. 184 (BIA 2020)",
+     "url": "https://www.justice.gov/eoir/page/file/1347841/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4304",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.043.004.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The statement on the felony grade is in footnote 8 of Zhi Fei Liao. It is not the holding, but it is a clear warning. Mendoza Osorio (New York) and Rivera-Mendoza (Oregon) show how the Board treats endangerment and neglect laws. Nunez, 35 F.4th 134 (3d Cir. 2022), repeats that the offense must require a particular likelihood of harm to the child."
+  },
+  {
+   "id": "imm-corruption",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:6301"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Corruption of minors: child abuse ground and other risks",
+   "text": "Subsection (a)(1)(i) reaches any act that tends to corrupt the morals of a minor. The Third Circuit held that a New Jersey law on sexual conduct that would impair a child’s morals is a crime of child abuse. The Board held the same for a New York law on harm to a child’s moral welfare. No published decision on § 6301 was found. Subsection (a)(1)(ii) adds moral turpitude and sexual abuse of a minor risk.",
+   "authority": [
+    {
+     "cite": "Nunez v. Att’y Gen., 35 F.4th 134 (3d Cir. 2022)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/202651p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mendoza Osorio, 26 I&N Dec. 703 (BIA 2016)",
+     "url": "https://www.justice.gov/sites/default/files/pages/attachments/2016/02/09/3856.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6301",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Subah v. Att'y Gen., No. 05-5525 (3d Cir. 2007) (non-precedential), now read, held that § 6301(a)(1) as it then stood is not a crime involving moral turpitude. It did not decide child abuse. Nunez said that proof of a tendency to harm meets the required likelihood, which is close to the wording of § 6301(a)(1)(i). Subsection (a)(2) concerns truancy."
+  },
+  {
+   "id": "imm-protection-order",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:2701",
+      "18:2702",
+      "18:2706",
+      "18:2709",
+      "18:2709.1",
+      "18:2718",
+      "18:4952",
+      "18:4953",
+      "23:6114"
+     ]
+    },
+    {
+     "cite": [
+      "18:6105"
+     ],
+     "desc": "active PFA|relinquish w/PFA"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Violating a protection order is a separate deportation ground",
+   "text": "A person under a protection order is deportable if a court determines that the person violated a part of the order that protects against credible threats of violence, repeated harassment or bodily injury. No criminal conviction is needed. The Third Circuit held that contempt for sending letters in breach of a no-contact term was enough, whether or not the letters made threats.",
+   "needs": "a court finds the conduct violated a protective term of the order, which includes a no-contact term",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Sunuwar v. Att’y Gen., 989 F.3d 239 (3d Cir. 2021)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/202091p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Obshatko, 27 I&N Dec. 173 (BIA 2017)",
+     "url": "https://www.justice.gov/eoir/page/file/1012211/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6114",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.014.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Sunuwar concerned contempt under 23 Pa.C.S. § 6114. Obshatko holds that the categorical approach does not apply, so reliable evidence of what the state court determined can be used. The § 6105 lines are limited to a person who is under the order. Lines for another person who accepts or returns the firearm are left out."
+  },
+  {
+   "id": "imm-murder-rape",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2502",
+      "18:2604",
+      "18:3121",
+      "18:3123(a)(1)",
+      "18:3123(a)(2)",
+      "18:3123(a)(3)",
+      "18:3123(a)(4)",
+      "18:3123(a)(5)",
+      "18:3124.1",
+      "18:3125(a)(1)",
+      "18:3125(a)(2)",
+      "18:3125(a)(3)",
+      "18:3125(a)(4)",
+      "18:3125(a)(5)",
+      "18:3125(a)(6)"
+     ]
+    },
+    {
+     "cite": [
+      "18:2505(a)",
+      "18:2507"
+     ],
+     "desc": "murder"
+    },
+    {
+     "cite": [
+      "18:3301(a)(2)",
+      "18:3301(a.1)(2)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Murder, rape and similar offenses: aggravated felony risk",
+   "text": "Murder and rape are named aggravated felonies at any sentence. The Board reads murder to include a killing with extreme recklessness and no intent to kill, and has suggested that felony murder counts. It read rape to include any penetration without consent, even slight or by hand. Four circuits reject the by-hand part; the Ninth does not. No Third Circuit ruling was found. The government has charged § 3124.1 as rape.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of M-W-, 25 I&N Dec. 748 (BIA 2012)",
+     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3746.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Keeley, 27 I&N Dec. 146 (BIA 2017), rev’d sub nom. Keeley v. Whitaker, 910 F.3d 878 (6th Cir. 2018)",
+     "url": "https://www.justice.gov/eoir/page/file/1005701/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Barrie v. U.S. Att’y Gen., No. 24-12504 (11th Cir. Feb. 19, 2026)",
+     "url": "https://media.ca11.uscourts.gov/opinions/pub/files/202412504.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A)(iii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(h)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Aberha v. Blanche, No. 24-3126 (9th Cir. Dec. 10, 2026)",
+     "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/10/24-3126.pdf",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "M-W- did not decide felony murder. It said that most states treat a killing during certain felonies as murder, and it rejected an argument because it would have left felony murder out. Arson that causes a death (§ 3301(a)(2) and (a.1)(2)) is graded as murder by statute. § 1182(h) bars the waiver for murder and for attempt or conspiracy to commit it. The four circuits are the Fifth (Perez-Gonzalez v. Holder, 667 F.3d 622 (5th Cir. 2012)), the Sixth (Keeley v. Whitaker), the Eighth (Quito-Guachichulca v. Garland, 122 F.4th 732 (8th Cir. 2024)) and the Eleventh (Barrie). All four were read. The Ninth Circuit reached the Board’s result on December 10, 2026 (Aberha v. Blanche). The § 3124.1 charge appears in Nyamwange v. Att'y Gen., No. 11-3924 (3d Cir. Sept. 12, 2012) (non-precedential), which did not decide it. Whether murder of an unborn child (§ 2604) is murder under federal immigration law is an open question. No Pennsylvania-specific decision was found."
+  },
+  {
+   "id": "imm-3126-a7",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3126(a)(7)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Indecent assault, child under 13: aggravated felony risk",
+   "text": "The Third Circuit held that § 3126(a)(7) is categorically sexual abuse of a minor, which is an aggravated felony with no minimum sentence. It reaffirmed the governing definition in October 2026. The child abuse and moral turpitude grounds are also at risk.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "Cadapan v. Att’y Gen., 749 F.3d 157 (3d Cir. 2014)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/131944p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Islam v. Att’y Gen., No. 25-1101 (3d Cir. Oct. 14, 2026)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/251101p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Status stays review by design, although Cadapan is directly on point. Cabeda, 971 F.3d 165 (3d Cir. 2020), said in passing that § 3126 can be committed recklessly. Islam (Oct. 14, 2026) followed Cadapan and read the words \"for the purpose of\" sexual gratification to require a knowing or intentional touching.",
+   "needs": "the person is not a U.S. citizen"
+  },
+  {
+   "id": "imm-3126-a8",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3126(a)(8)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Indecent assault of a person under 16: serious immigration risk",
+   "text": "The Third Circuit held that § 3126(a)(8) is a crime involving moral turpitude. In a 2015 nonprecedential opinion it also held that (a)(8) is sexual abuse of a minor, an aggravated felony with no minimum sentence. In 2020 it reached that result for a New Jersey sexual contact offense with a victim aged 13 to 15 and an actor at least four years older. The child abuse ground is also at risk.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "Mehboob v. Att’y Gen., 549 F.3d 272 (3d Cir. 2008)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/071799p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Ngaruiya v. Att’y Gen., No. 14-3742 (3d Cir. Feb. 20, 2015) (non-precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/143742np.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Grijalva Martinez v. Att’y Gen., 978 F.3d 860 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191740p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Cadapan v. Att’y Gen., 749 F.3d 157 (3d Cir. 2014)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/131944p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Islam v. Att’y Gen., No. 25-1101 (3d Cir. Oct. 14, 2026)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/251101p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Ngaruiya is not binding, but it is directly on (a)(8) and follows Cadapan. Islam (Oct. 14, 2026) compared a New York statute with § 3126 and followed Cadapan.",
+   "needs": "the person is not a U.S. citizen"
+  },
+  {
+   "id": "imm-3126-other",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3126(a)(1)",
+      "18:3126(a)(2)",
+      "18:3126(a)(3)",
+      "18:3126(a)(4)",
+      "18:3126(a)(5)",
+      "18:3126(a)(6)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Indecent assault is a moral turpitude risk",
+   "text": "Section 3126(a) is divisible, so the subsection in the plea controls. The Third Circuit held subsection (a)(8) to be a crime involving moral turpitude, and treated it as the least culpable form when the record named none. The subsections here involve lack of consent, force, threat or incapacity, so the same charge is likely. The force and threat subsections also raise the crime of violence ground.",
+   "authority": [
+    {
+     "cite": "Mehboob v. Att’y Gen., 549 F.3d 272 (3d Cir. 2008)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/071799p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3126",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.031.026.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A)(i), (ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "imm-sex-minor-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3121(c)",
+      "18:3121(d)",
+      "18:3122.1",
+      "18:3123(a)(7)",
+      "18:3123(b)",
+      "18:3123(c)",
+      "18:3125(a)(7)",
+      "18:3125(a)(8)",
+      "18:3125(b)",
+      "18:4302(b)",
+      "18:6301(a)(1)(ii)",
+      "18:6318",
+      "18:6320",
+      "18:3027(b)",
+      "18:3124.2(a.2)",
+      "18:3124.3",
+      "18:5902(b.1)"
+     ]
+    },
+    {
+     "cite": [
+      "18:3124.2"
+     ],
+     "desc": "minor|child"
+    },
+    {
+     "cite": [
+      "18:3125"
+     ],
+     "desc": "of a child"
+    },
+    {
+     "cite": [
+      "18:3133(a)"
+     ],
+     "desc": "victim<18"
+    },
+    {
+     "cite": [
+      "18:3028"
+     ],
+     "desc": "minor"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Sexual abuse of a minor: aggravated felony risk at any sentence",
+   "text": "Sexual abuse of a minor is an aggravated felony with no minimum sentence. When the offense rests only on age, the Supreme Court requires a victim under 16. The Third Circuit held that § 3123(a)(7) does not qualify because recklessness is enough, but a child abuse finding in that case still supported removal. Sexual contact offenses that require a sexual purpose have qualified. Other subsections need review.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Esquivel-Quintana v. Sessions, 581 U.S. 385 (2017)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/16-54",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Cabeda v. Att’y Gen., 971 F.3d 165 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191835p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Grijalva Martinez v. Att’y Gen., 978 F.3d 860 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191740p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Islam v. Att’y Gen., No. 25-1101 (3d Cir. Oct. 14, 2026)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/251101p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Several lines are issue lines. The victim can be 16 or 17 under §§ 3027(b), 3028, 3124.2, 3124.3, 3133 and 5902(b.1), and Esquivel-Quintana left open offenses that rest on a relationship of trust. The child abuse ground is not limited to victims under 16: Matter of Aguilar-Barajas, 28 I&N Dec. 354 (BIA 2021)."
+  },
+  {
+   "id": "imm-sex-cimt",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2",
+      "18:3124.3",
+      "18:3125",
+      "18:3127",
+      "18:3129",
+      "18:3131",
+      "18:3133",
+      "18:4302",
+      "18:5901",
+      "18:6320",
+      "18:7507.1",
+      "18:2910",
+      "18:2714"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Sexual offenses are commonly charged as moral turpitude",
+   "text": "The government commonly charges sexual offenses as crimes involving moral turpitude. The Third Circuit has applied the label to one indecent assault subsection. The Board applies it to a sexual offense against a child under 14, or under 16 with a significant age gap, even if the person did not know the age. It also applies it to indecent exposure with lewd intent. Other offenses need review of the elements.",
+   "authority": [
+    {
+     "cite": "Mehboob v. Att’y Gen., 549 F.3d 272 (3d Cir. 2008)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/071799p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Jimenez-Cedillo, 27 I&N Dec. 782 (BIA 2020)",
+     "url": "https://www.justice.gov/eoir/page/file/1252591/download",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mayorga Ipina, 29 I&N Dec. 110 (BIA 2025)",
+     "url": "https://www.justice.gov/eoir/media/1404721/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A)(i), (ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Mayorga Ipina concerned a Virginia law that requires an obscene display. Section 3127 has no lewd intent element, so the match is not certain. Section 2714 (secretly giving an intoxicant) requires intent to commit a sexual offense.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-unlawful-contact",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:6318"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Unlawful contact with a minor: the underlying offense matters",
+   "text": "The Third Circuit held that contact under § 6318(a)(5), for sexual abuse of children, is a crime of child abuse. The other paragraphs depend on the purpose of the contact. The law also covers an officer posing as a minor or, since February 2024, as a person having direct contact with children. The Fifth Circuit held a Texas sting conviction to be child abuse. The Board found moral turpitude in a similar Maryland law.",
+   "authority": [
+    {
+     "cite": "Mondragon-Gonzalez v. Att’y Gen., 884 F.3d 155 (3d Cir. 2018)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/171710p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Sandoval Argueta v. Bondi, 137 F.4th 265 (5th Cir. 2025)",
+     "url": "https://www.ca5.uscourts.gov/opinions/pub/23/23-60080-CV0.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "McKoy v. Att’y Gen., No. 20-3626 (3d Cir. Oct. 26, 2021) (non-precedential)",
+     "url": "https://cases.justia.com/federal/appellate-courts/ca3/20-3626/20-3626-2021-10-26.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "Matter of Jimenez-Cedillo, 27 I&N Dec. 782 (BIA 2020)",
+     "url": "https://www.justice.gov/eoir/page/file/1252591/download",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6318",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.018.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "McKoy (non-precedential) held that former § 6318(a)(1), now (a)(1.2), is divisible between a minor and an officer posing as one, and it relied on a charge that named a 15-year-old. That leaves an argument in the Third Circuit when the record shows an officer. Sandoval Argueta rejected the argument because attempts count, and Hsieh v. Bondi, 139 F.4th 337 (4th Cir. 2025), agreed for 18 U.S.C. § 2422(b). In Jimenez-Cedillo (Maryland) the Board declined to find child abuse because no actual child was involved, but in 2024 it held that attempts count: Matter of D. Rodriguez, 28 I&N Dec. 815."
+  },
+  {
+   "id": "imm-child-porn-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:6312"
+     ]
+    },
+    {
+     "cite": [
+      "18:5903"
+     ],
+     "desc": "minor (depicted|included)|use minor"
+    },
+    {
+     "cite": [
+      "18:3131"
+     ],
+     "desc": "minor <18"
+    },
+    {
+     "cite": [
+      "18:3133(a)(2)"
+     ],
+     "desc": "victim<18"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Child sexual abuse material: aggravated felony risk at any sentence",
+   "text": "An offense described in federal child pornography law is an aggravated felony at any sentence. The state and federal definitions must be compared. Since December 28, 2024, § 6312(c) and (d) also reach artificially generated material. In 2018 the Third Circuit held § 6312(d) possession a crime involving moral turpitude. It held a New Jersey possession law too broad for the aggravated felony but still child abuse.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(I)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Salmoran v. Att’y Gen., 909 F.3d 73 (3d Cir. 2018)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/172683p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Moreno v. Att’y Gen., 887 F.3d 160 (3d Cir. 2018)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/171974p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Salmoran (New Jersey) and Moreno (§ 6312(d)) are now read. No published decision was found on whether § 6312 matches the federal child pornography statutes. The § 3131 and § 3133(a)(2) lines are issue lines for images of a person under 18."
+  },
+  {
+   "id": "imm-registration",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:4915.1",
+      "18:4915.2"
+     ],
+     "notDesc": "counsel"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Failure to register: favorable ruling on another state’s law only",
+   "text": "The Third Circuit held that a Minnesota offense of knowingly violating registration duties is not a crime involving moral turpitude. It left open the part on intentionally giving false information. The Board had ruled the other way on a California law. No published decision was found on the Pennsylvania offenses. A separate ground covers convictions under 18 U.S.C. § 2250, the federal registration law.",
+   "authority": [
+    {
+     "cite": "Totimeh v. Att’y Gen., 666 F.3d 109 (3d Cir. 2012)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/103939p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A)(v)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "The Board ruling is Matter of Tobar-Lobo, 24 I&N Dec. 143 (BIA 2007), read only as Totimeh describes it. It may still be followed outside the Third Circuit. The lines for failing to attend counseling are left out because they are not registration duties."
+  },
+  {
+   "id": "imm-drug-traffic",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "notDesc": "marij|hashish"
+    },
+    {
+     "cite": [
+      "35:780-113(a)(12)",
+      "35:780-113(a)(26)",
+      "35:780-113(a)(27)",
+      "35:780-113(a)(28)",
+      "35:780-113(a)(29)",
+      "35:780-113(a)(36)",
+      "35:780-113(a)(38)",
+      "35:780-113(a)(39)",
+      "35:780-113.1(a)(2)",
+      "35:780-113.1(a)(3)",
+      "35:780-113.1(a)(4)",
+      "35:780-113.4(a)",
+      "18:2506(a)",
+      "18:5123(a)",
+      "18:6319",
+      "18:7508.2"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Drug offense may be an aggravated felony at any sentence",
+   "text": "Illicit trafficking in a federally controlled substance is an aggravated felony with no minimum sentence. So is a state offense that matches a federal drug felony, which can include getting a drug by fraud. The Third Circuit treats § 780-113(a)(30) as divisible by conduct and drug, and held that intent to deliver cocaine qualifies. Reason to believe a person is a trafficker also bars admission without a conviction.",
+   "needs": "the elements match trafficking or a federal drug felony, and the record ties the conviction to a drug that federal law also controls",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Avila v. Att’y Gen., 826 F.3d 662 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/151860p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Singh v. Att’y Gen., 839 F.3d 273 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/152274p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Rosa v. Att’y Gen., 950 F.3d 67 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/181765p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "21 U.S.C. § 843(a)(3)",
+     "url": "https://www.law.cornell.edu/uscode/text/21/843",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(i)(II), (C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "High confidence for (a)(30). No decision was found applying the aggravated felony definition to (a)(12), (a)(14), (a)(26) to (a)(29), (a)(36), (a)(38), (a)(39), §§ 780-113.1 and 780-113.4, or 18 Pa.C.S. §§ 2506, 5123, 6319 and 7508.2. They are included because their elements track 21 U.S.C. §§ 841, 843 or 861. Paragraph (a)(36) also covers simple possession of a designer drug, and § 5123(a) covers bringing a drug into a prison. Mismatch: the Board puts a realistic probability burden on the respondent, Matter of Felix-Figueroa, 29 I&N Dec. 157 (BIA 2025). The Third Circuit limits that test where the elements are plainly broader, Singh, 839 F.3d at 286 n.10. Schedules are compared at the time of conviction, Matter of Dor and Martinez v. Att'y Gen., 906 F.3d 281 (3d Cir. 2018). Divisibility by drug has been questioned since Commonwealth v. Beatty, 227 A.3d 1277, and Commonwealth v. Ramsey, 214 A.3d 274. See the concurrence in German Santos v. Att'y Gen., No. 22-2072 (3d Cir. Sept. 22, 2025) (nonprecedential), and Matter of German Santos, 28 I&N Dec. 552 (BIA 2022). Solicitation: Rivers v. Att'y Gen., No. 19-1395 (3d Cir. July 9, 2020) (nonprecedential), put an Arizona solicitation offense outside § 1101(a)(43)(B).",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-mj-traffic",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "desc": "marij|hashish"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Marijuana delivery: aggravated felony risk turns on the record",
+   "text": "Marijuana trafficking can be an aggravated felony at any sentence, but not if the conviction fails to establish payment or more than a small amount. The Third Circuit held 120.5 grams is not small. Other drug grounds remain at risk either way. The Board held that one (a)(30) marijuana conviction barred asylum and withholding. The state drug act has no hemp exception, so a mismatch may exist after December 20, 2018.",
+   "needs": "the conviction establishes payment or more than a small amount, and the drug matches the federal definition",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Moncrieffe v. Holder, 569 U.S. 184 (2013)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/11-702",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Evanson v. Att’y Gen., 550 F.3d 284 (3d Cir. 2008)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/072509p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Catwell v. Att’y Gen., 623 F.3d 199 (3d Cir. 2010)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/084208p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of G-L-C-, 29 I&N Dec. 717 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1449211/dl?inline=",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "United States v. Brown, 47 F.4th 147 (3d Cir. 2022), aff’d, 602 U.S. 101 (2024)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/211510p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Evanson: a § 780-113(a)(30) marijuana conviction is not automatically an aggravated felony, and facts found only in the judgment of sentence cannot supply what is missing. Catwell described a small amount as one or two cigarettes or a few grams. Nonprecedential panels have used 30 grams as a guide, for example Harve v. Att'y Gen., 787 F. App'x 803 (3d Cir. 2019), so the line is not settled. G-L-C- had agreed the conviction was not an aggravated felony. It relied on a large quantity and a sentence of 3 to 5 years. Brown is a federal sentencing case. The government agreed there that the state marijuana definition was broader, so the court did not decide the point. Congress narrowed the federal hemp definition in Pub. L. 119-37, § 781, delayed mostly to December 11, 2026 by Pub. L. 119-103, § 2019, so any mismatch is narrower for later convictions. Dor compares schedules at the time of conviction. The April 2026 rule, 91 Fed. Reg. 22714 (Apr. 28, 2026), moved only FDA-approved products and state-licensed medical marijuana to Schedule III. Marijuana is still a federally controlled substance.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-drug-ground",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113.4",
+      "18:2506(a)",
+      "18:3313(a)",
+      "18:6319",
+      "18:7508.2",
+      "18:5123(a)",
+      "18:5123(a.2)"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113.1"
+     ],
+     "desc": "manufacture"
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "35:780-113(a)(3)",
+      "35:780-113(a)(11)",
+      "35:780-113(a)(20)",
+      "35:780-113(a)(22)",
+      "35:780-113(a)(31)",
+      "35:780-113(a)(32)",
+      "35:780-113(a)(33)",
+      "35:780-113(a)(34)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Controlled substance conviction: deportation and inadmissibility risk",
+   "text": "A conviction relating to a federally controlled substance is a ground of deportation at any time after admission and a ground of inadmissibility. Simple possession is enough. No minimum sentence is needed. To deport, the government must tie the conviction to a drug on the federal list. A person seeking relief carries the burden, so a vague record can hurt. Pennsylvania controls some drugs that federal law does not.",
+   "needs": "the record ties the conviction to a drug on the federal list, or the person has the burden of proof and cannot rule that out",
+   "relief": "The § 1182(h) waiver reaches only a single offense of simple possession of 30 grams or less of marijuana.",
+   "inchoateNote": "Attempt and conspiracy are named in both grounds. The Board also applies the deportation ground to solicitation of a drug offense, Matter of Zorilla-Vidal, 24 I&N Dec. 768 (BIA 2009).",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(i)(II), (C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Mellouli v. Lynch, 575 U.S. 798 (2015)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/13-1034",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Singh v. Att’y Gen., 839 F.3d 273 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/152274p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pereida v. Wilkinson, 592 U.S. 224 (2021)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/19-438",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Dor, 29 I&N Dec. 20 (BIA 2025)",
+     "url": "https://www.justice.gov/eoir/media/1395581/dl",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Many regulatory paragraphs of § 780-113(a) also reach other drugs, devices and cosmetics. Paragraphs (3), (11), (20) and (22) are left out because they have no controlled substance element. Paragraph (a)(35), on look-alike and imitation drugs, is included because the Board treated delivery of a simulated drug as relating to a controlled substance, Matter of Sanchez-Cornejo, 25 I&N Dec. 273 (BIA 2010). That point was not disputed there, and the decision came before Mellouli. 18 Pa.C.S. § 3313 and § 780-113.4(b) concern methamphetamine waste. No decision on them was found.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-possession",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(16)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Simple possession: the drug named in the record is critical",
+   "text": "One simple possession conviction can make a person deportable and inadmissible. The deportation exception covers only a single offense of possessing 30 grams or less of marijuana for one’s own use. A conviction enhanced for a prior drug conviction may be an aggravated felony. Admitting drug possession or use can bar admission without a conviction. A record that does not name the drug can still block relief.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(i)(II), (C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Carachuri-Rosendo v. Holder, 560 U.S. 563 (2010)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/09-60",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "21 U.S.C. § 844(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/21/844",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pereida v. Wilkinson, 592 U.S. 224 (2021)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/19-438",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mendez Maldonado, 30 I&N Dec. 62 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1462126/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Singh v. Att’y Gen., 839 F.3d 273 (3d Cir. 2016)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/152274p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Singh concerned (a)(30). Gonzalez Espinoza v. Att'y Gen., No. 17-2571 (3d Cir. July 26, 2018) (nonprecedential), held (a)(16) divisible by drug. Harriott v. Att'y Gen., No. 20-2144 (3d Cir. May 8, 2025) (nonprecedential), did not decide that point. Section 780-113(b) raises the maximum to three years after a prior final conviction under the act. Carachuri-Rosendo protects a repeat possession conviction only when it was not based on the fact of the prior conviction. Under 21 U.S.C. § 844(a), possession of flunitrazepam carries up to three years without a prior.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-pwv",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(37)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Probation without verdict counts as a conviction",
+   "text": "The Third Circuit held that probation without verdict under 35 P.S. § 780-117, entered on a no contest plea, is a conviction for immigration purposes. The later discharge and dismissal did not change that, and state law does not control. The statute also requires proof that the person is drug dependent. Being a drug abuser or addict is a separate deportation ground that needs no conviction.",
+   "authority": [
+    {
+     "cite": "Acosta v. Ashcroft, 341 F.3d 218 (3d Cir. 2003)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/012316p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(48)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "35 P.S. § 780-117",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(B)(ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "§ 780-117 is open to a drug dependent person who pleads guilty or no contest to a nonviolent offense under the act. It is not available for (a)(14), (a)(30) or (a)(37). Dependency must be shown by a physician or psychologist, so the record may contain that evidence. No decision was found using it for the drug abuser or addict ground."
+  },
+  {
+   "id": "imm-mj-small",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(31)(i)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Small amount of marijuana: a deportation exception, not a safe plea",
+   "text": "The drug deportation ground has an exception for a single offense of possessing 30 grams or less of marijuana for one’s own use. A drug offense from a separate incident can defeat it. The exception does not apply to inadmissibility, so travel, a green card application or a new admission can still be affected. Other grounds may still apply. Hashish and the federal definition of marijuana need separate review.",
+   "relief": "A § 1182(h) waiver may reach a single simple possession of 30 grams or less.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(i)(II), (C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(h)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Davey, 26 I&N Dec. 37 (BIA 2012)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol26/3770.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "United States v. Brown, 47 F.4th 147 (3d Cir. 2022), aff’d, 602 U.S. 101 (2024)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/211510p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Davey: a single offense can include more than one crime from one incident, such as marijuana and its pipe, if none is more serious than simple possession. A mismatch argument may exist for convictions after December 20, 2018, because the state drug act has no hemp exception. In Brown the government agreed the state definition was broader, so the court did not decide it. The federal hemp definition narrowed again in December 2026. The hashish limit of 8 grams in (a)(31) has no federal counterpart in the exception. Refugees not yet admitted as residents face the inadmissibility grounds, so the deportation exception may not help them, Matter of V-I-, 30 I&N Dec. 305 (A.G. 2026) (headnote only).",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-mj-small-dist",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(31)(ii)",
+      "35:780-113(a)(31)(iii)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Sharing marijuana may fall outside the personal use exception",
+   "text": "The 30 gram deportation exception covers possession for one’s own use. These subsections involve distribution or intent to distribute without sale, so the exception may not apply. Moncrieffe held that sharing a small amount for no payment is not an aggravated felony, but it did not define small. The Third Circuit has described it as a few grams. The controlled substance grounds remain at risk.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Moncrieffe v. Holder, 569 U.S. 184 (2013)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/11-702",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "21 U.S.C. § 841(b)(4)",
+     "url": "https://www.law.cornell.edu/uscode/text/21/841",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Catwell v. Att’y Gen., 623 F.3d 199 (3d Cir. 2010)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/084208p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(i)(II), (C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "These subsections reach up to 30 grams of marijuana or 8 grams of hashish. The few grams description is from Catwell. Nonprecedential Third Circuit panels have used 30 grams as a guide, so the line is not settled."
+  },
+  {
+   "id": "imm-paraphernalia",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(32)",
+      "35:780-113(a)(33)",
+      "35:780-113(a)(34)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Drug paraphernalia: risk depends on a tie to a federal drug",
+   "text": "A paraphernalia conviction supports deportation only if an element ties it to a drug on the federal list, under Mellouli. A person seeking relief or admission carries the burden, so a vague record can hurt. Selling paraphernalia is also a federal felony, so delivery under (a)(33) may raise an aggravated felony question. Companion drug counts and admissions of drug use need separate review.",
+   "needs": "an element of the conviction ties the paraphernalia to a drug that federal law also controls, or the person has the burden of proof and cannot rule that out",
+   "authority": [
+    {
+     "cite": "Mellouli v. Lynch, 575 U.S. 798 (2015)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/13-1034",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Hillocks v. Att’y Gen., 934 F.3d 332 (3d Cir. 2019)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/172384p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Syblis v. Att’y Gen., 763 F.3d 348 (3d Cir. 2014)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/114478p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "21 U.S.C. § 863(a), (b)",
+     "url": "https://www.law.cornell.edu/uscode/text/21/863",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Rojas v. Att’y Gen., 728 F.3d 203 (3d Cir. 2013) (en banc)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/121227p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Hillocks says Mellouli abrogated the test Rojas used to decide whether a crime relates to a controlled substance. Syblis used that same test. Rojas otherwise remains good law in the circuit. It addressed (a)(32) only and requires the government to show the drug is on the federal list. The burden holding in Syblis matches Pereida v. Wilkinson, 592 U.S. 224 (2021). Paraphernalia possession can also make a person inadmissible, Matter of Martinez Espinoza, 25 I&N Dec. 118 (BIA 2009), decided before Mellouli. 21 U.S.C. § 863 punishes sale, not possession, by up to three years. Section 780-113(a)(33) is broader than sale. No decision applying § 863 to it was found.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-7512",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:7512"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Communication facility: favorable ruling, but review other counts",
+   "text": "The Third Circuit held that § 7512(a) cannot be divided by the underlying felony, so a conviction was not a drug trafficking aggravated felony or a controlled substance ground of deportation. The ruling covers that count only. It did not decide moral turpitude or inadmissibility. Companion drug counts, factual admissions and reason to believe a person is a trafficker need separate review.",
+   "authority": [
+    {
+     "cite": "Hillocks v. Att’y Gen., 934 F.3d 332 (3d Cir. 2019)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/172384p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(i)(II), (C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mendez Maldonado, 30 I&N Dec. 62 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1462126/dl?inline",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Hillocks compared § 7512(a) with federal drug felonies. The separate illicit trafficking route to an aggravated felony was not before the court."
+  },
+  {
+   "id": "imm-dui",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "75:3802",
+      "75:1543(b)(1.1)",
+      "30:5502"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "30:5502.1",
+      "30:5502.2",
+      "30:5502.3",
+      "30:5502.4"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "DUI alone is not a named deportation ground, but risks remain",
+   "text": "Leocal held that a DUI offense requiring no more than negligence is not a crime of violence. A single DUI is not named as a ground of deportation. But the Board treats driving under the influence while knowingly barred from driving as a crime of moral turpitude. DUI convictions also affect bond, discretion and good moral character. Two or more in the relevant period raise a presumption against good moral character.",
+   "authority": [
+    {
+     "cite": "Leocal v. Ashcroft, 543 U.S. 1 (2004)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/03-583",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vucetic, 28 I&N Dec. 276 (BIA 2021)",
+     "url": "https://www.justice.gov/eoir/file/1381766/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Castillo-Perez, 27 I&N Dec. 664 (A.G. 2019)",
+     "url": "https://www.justice.gov/eoir/page/file/1213196/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Roman Sanchez v. Att’y Gen., No. 24-2279 (3d Cir. Aug. 15, 2025)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242279p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Palma-Olvera, 29 I&N Dec. 355 (BIA 2025)",
+     "url": "https://www.justice.gov/eoir/media/1421101/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Morales Cuxun, 30 I&N Dec. 121 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1463806/dl?inline",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Vucetic concerned a New York offense and follows Matter of Lopez-Meza, 22 I&N Dec. 1188 (BIA 1999). Matter of Torres-Varela, 23 I&N Dec. 78 (BIA 2001), held that an Arizona DUI with two or more priors is not a crime involving moral turpitude. It did not involve a suspended license. Section 1543(b)(1.1) uses a .02 level or a test refusal and does not state a knowledge element, so its match with the Board cases is not settled. Castillo-Perez sets the presumption, and Roman Sanchez applied it to Pennsylvania and New Jersey DUIs. H.R. 875 (119th Cong.), which would add a DUI ground, passed the House in June 2025. No enactment was found as of December 23, 2026."
+  },
+  {
+   "id": "imm-dui-drug",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "75:3802(d)(1)",
+      "75:3802(d)(2)",
+      "75:3802(d)(3)",
+      "75:3802(f)(3)",
+      "75:3802(f)(4)",
+      "30:5502(a.3)(1)",
+      "30:5502(a.3)(2)",
+      "30:5502(a.3)(3)"
+     ]
+    },
+    {
+     "cite": [
+      "75:3802(h)"
+     ],
+     "desc": "\\(d\\)|\\(f\\)"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Drug DUI: one subsection held outside the drug deportation ground",
+   "text": "The Third Circuit held that a § 3802(d)(1)(i) conviction is not a controlled substance ground of deportation, because the subsection is broader than federal law and cannot be divided by drug. It did not decide inadmissibility, the other drug DUI subsections or the boating statute. Admitting drug use can bar admission without a conviction. A companion possession count carries its own risk.",
+   "authority": [
+    {
+     "cite": "Pesikan v. Att’y Gen., 83 F.4th 222 (3d Cir. 2023)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/203307p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)(i)(II), (C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mendez Maldonado, 30 I&N Dec. 62 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1462126/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3802(d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "30 Pa.C.S. § 5502(a.3)(1) to (3) are the boating counterparts of § 3802(d)(1) to (3). Pesikan also had a marijuana possession conviction, which was not at issue in the appeal."
+  },
+  {
+   "id": "imm-vehicle-injury",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "75:3732",
+      "75:3732.1",
+      "75:3735",
+      "75:3735.1",
+      "30:5502.1",
+      "30:5502.2",
+      "30:5502.3",
+      "30:5502.4"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Vehicle death or injury offense: violence and custody issues",
+   "text": "An offense that requires only negligence is not a crime of violence, and ordinary recklessness is also not enough. The Third Circuit held in 2001 that a former version of homicide by vehicle was not a crime of violence. Moral turpitude for reckless conduct causing death or serious injury needs review. For some people, an arrest for an offense resulting in death or serious bodily injury brings mandatory custody.",
+   "authority": [
+    {
+     "cite": "Leocal v. Ashcroft, 543 U.S. 1 (2004)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/03-583",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Borden v. United States, 593 U.S. 420 (2021) (plurality opinion)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/19-5410",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Francis v. Reno, 269 F.3d 162 (3d Cir. 2001)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/002375.PDF",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1226(c)(1)(E), (c)(2)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1226",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Francis, now read, rested on 18 U.S.C. § 16(b), since held void, and on the criminal negligence standard then in § 3732. It addressed only the crime of violence question. On moral turpitude and causing death, see Matter of Tavdidishvili, 27 I&N Dec. 142 (BIA 2017) (criminally negligent homicide is not one)."
+  },
+  {
+   "id": "imm-fleeing",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "75:3733"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Fleeing police: the felony factor decides the moral turpitude risk",
+   "text": "The Third Circuit held that felony fleeing based on a high-speed chase that endangers others does not necessarily involve moral turpitude. The statute is divisible, so the record decides which felony factor applies. The court did not decide the DUI or state line factors, or the misdemeanor. Other grounds still need review.",
+   "authority": [
+    {
+     "cite": "Ndungu v. Att’y Gen., 126 F.4th 150 (3d Cir. 2025)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/202562p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 3733",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.037.033.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Rosario-Ovando v. Att'y Gen., No. 21-1810 (3d Cir. June 21, 2022) (nonprecedential), held that the state line factor is not a crime involving moral turpitude. The Board found a Washington eluding offense to be one, Matter of Ruiz-Lopez, 25 I&N Dec. 551 (BIA 2011). That statute required wanton or willful disregard for others. The offense list merges all three felony factors into one line."
+  },
+  {
+   "id": "imm-firearm-ground",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6105",
+      "18:6105.2",
+      "18:6106",
+      "18:6107",
+      "18:6110.1",
+      "18:6110.2",
+      "18:6111",
+      "18:6112",
+      "18:6113",
+      "18:6115",
+      "18:6116",
+      "18:6117",
+      "18:6122",
+      "18:2702.1(a)(1)",
+      "18:2707.1",
+      "18:2716",
+      "18:3301(f)",
+      "18:907(b)",
+      "18:908",
+      "18:912",
+      "18:913",
+      "18:6302",
+      "18:6303",
+      "18:7306"
+     ]
+    },
+    {
+     "cite": [
+      "18:3921(a)",
+      "18:3925"
+     ],
+     "desc": "\\(firearm"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Firearm or explosive device: deportation ground at any sentence",
+   "text": "A conviction for buying, selling, using, owning, possessing or carrying a firearm or destructive device in violation of any law is a ground of deportation at any time after admission. No minimum sentence is needed. One federal appeals court applied it to a false statement made to buy a gun. Antiques are excluded, but the Board makes the person charged prove that. Some sections also reach other weapons.",
+   "needs": "the elements and record establish a firearm or destructive device as federal law defines it",
+   "inchoateNote": "Attempt and conspiracy are named. Solicitation is not named, so it needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 921(a)(3), (4), (16)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/921",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Mendez-Orellana, 25 I&N Dec. 254 (BIA 2010)",
+     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3682.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Chairez, 26 I&N Dec. 349 (BIA 2014)",
+     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3807.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Hall v. INS, 167 F.3d 852 (4th Cir. 1999)",
+     "url": "https://openjurist.org/167/f3d/852",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6118",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.018.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Section 6118 exempts antiques from the subchapter but not for concealed carry under § 6106 or, for antiques suitable for use, § 6105. Chairez requires proof that the state actually prosecutes antique cases. Singh, 839 F.3d at 286 n.10, limits that kind of test where the elements are plainly broader, so the Third Circuit may not follow the Board. No precedential decision on §§ 6105, 6106 or 6111 was found. The Board reads the ground to cover all types of firearms offenses, Matter of Flores-Abarca, 26 I&N Dec. 922 (BIA 2017), so the dealer license lines are kept. Ammunition alone is outside the federal definition, Matter of Ortega-Quezada, 28 I&N Dec. 598 (BIA 2022). Sections 907(b), 908, 912, 913, 2716 and 6302 also reach other weapons or items. Sections 3921(a) and 3925 are included only for lines graded on a firearm. No decision on those lines was found."
+  },
+  {
+   "id": "imm-6108",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6108"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Carrying a firearm in Philadelphia: firearm deportation ground",
+   "text": "Section 6108 covers carrying a firearm, rifle or shotgun in public in Philadelphia without a license. A firearm conviction is a ground of deportation at any sentence. The antique exemption appears to apply to this section, so a mismatch argument is weaker than for § 6106. In 2025 the Superior Court held § 6108 unconstitutional as applied to open carry (Sumpter), which does not by itself erase a conviction.",
+   "inchoateNote": "Attempt and conspiracy are named. Solicitation is not named, so it needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6108",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.008.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6118",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.018.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Sumpter, 340 A.3d 977, 988 (Pa. Super. 2025)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A14011-24o%20-%20106412769315932961.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Caruso, 2026 PA Super 112",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S09008-26o%20-%20106802848360738264.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "In Javier v. Att'y Gen., 826 F.3d 127 (3d Cir. 2016), the immigration judge treated § 6108 as a firearm offense. The Board and the Third Circuit did not decide that point. The label “Depends” is therefore a judgment. It matches the general firearm rule. Sumpter rests on equal protection and concerns a person who carried openly without a license. One judge dissented. Caruso rejected an equal protection claim where the gun was concealed. No ruling by the Pennsylvania Supreme Court on either was found. A conviction stops counting for immigration purposes when it is vacated for a substantive or procedural defect, Rodriguez v. Att'y Gen., No. 16-1354 (3d Cir. Dec. 19, 2016), citing Matter of Pickering, 23 I&N Dec. 621 (BIA 2003).",
+   "needs": "the elements and record establish a firearm as federal law defines it"
+  },
+  {
+   "id": "imm-6105-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6105"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Prohibited possession may be an aggravated felony at any sentence",
+   "text": "A state offense described in 18 U.S.C. § 922(g)(1) to (5) is an aggravated felony with no minimum sentence. Those paragraphs cover a prior conviction punishable by more than one year, fugitives, unlawful drug users, certain mental health findings, and people unlawfully present or here on most temporary visas. A missing interstate commerce element does not matter. The Pennsylvania disqualifying fact must match.",
+   "needs": "the disqualifying fact, the conduct and the weapon match 18 U.S.C. § 922(g)(1) to (5)",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(E)(ii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 922(g)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/922",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Luna Torres v. Lynch, 578 U.S. 452 (2016)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/14-1096",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vasquez-Muniz, 23 I&N Dec. 207 (BIA 2002)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol23/3461.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6105",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Under 18 U.S.C. § 921(a)(20)(B), a prior state misdemeanor punishable by two years or less does not count for § 922(g)(1). A second-degree misdemeanor prior does not count, and a first-degree one does. Lines based on a protection order, a domestic violence misdemeanor under § 6105(c)(9), DUI, a juvenile adjudication or an enumerated misdemeanor may not match, because § 922(g)(8) and (9) are outside § 1101(a)(43)(E)(ii). Section 6105(i) has its own firearm definition. The antique argument applies here too."
+  },
+  {
+   "id": "imm-weapon-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3925"
+     ],
+     "desc": "\\(firearm"
+    },
+    {
+     "cite": [
+      "18:908",
+      "18:2716",
+      "18:7306"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Stolen or restricted weapon: aggravated felony risk at any sentence",
+   "text": "A state offense described in certain federal gun laws is an aggravated felony with no minimum sentence. Those laws cover possessing a stolen firearm, a machine gun, or an unregistered weapon such as a short-barreled shotgun, silencer or bomb. The one-year sentence rule for theft offenses does not apply to this ground. Sections 908, 2716 and 7306 also reach items outside the federal laws.",
+   "needs": "the elements and record establish a weapon and conduct covered by 18 U.S.C. § 922(j) or (o) or 26 U.S.C. § 5861",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(E)(ii), (iii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 922(j), (o)",
+     "url": "https://www.law.cornell.edu/uscode/text/18/922",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "26 U.S.C. § 5861",
+     "url": "https://www.law.cornell.edu/uscode/text/26/5861",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Luna Torres v. Lynch, 578 U.S. 452 (2016)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/14-1096",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 908",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.008.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "No decision was found applying § 1101(a)(43)(E) to these Pennsylvania sections. 18 U.S.C. § 922(j) requires knowing or having reasonable cause to believe the firearm was stolen. Section 3925 requires knowing or believing it has probably been stolen. Section 908 treats compliance with the National Firearms Act as a defense, not an element, so the match with § 5861 is open."
+  },
+  {
+   "id": "imm-gun-traffic-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:6110.1(c)",
+      "18:6111",
+      "18:6112",
+      "18:6113(a)(1)",
+      "18:6113(a)(3)",
+      "18:6113(a)(4)",
+      "18:6115",
+      "18:6302"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Firearm transfer offenses: trafficking aggravated felony risk",
+   "text": "Illicit trafficking in firearms, destructive devices or explosives is an aggravated felony with no minimum sentence. The Third Circuit requires some element of illegal trading or dealing in firearms. A sale offense is a closer match than a loan, a gift or a paperwork violation. No precedential decision on these Pennsylvania sections was found. The firearm deportation ground can apply even if this one does not.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Joseph v. Att’y Gen., 465 F.3d 123 (3d Cir. 2006)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/051047p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Joseph held that bringing a gun into the state of residence, 18 U.S.C. § 922(a)(3), is not illicit trafficking. Section 6111(g)(4) covers false statements by a buyer and § 6111(g)(3) covers misuse of record checks. Neither requires a sale by the person charged. Section 6110.1(a), possession by a minor, is left out because it has no transfer element."
+  },
+  {
+   "id": "imm-pic",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:907"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Instrument of crime: the object and the intended crime matter",
+   "text": "Section 907(a) covers any instrument possessed with intent to use it criminally. Section 907(b) covers a concealed firearm or other weapon, and § 907(c) covers body armor used in a felony. If the conviction rests on a firearm, the firearm deportation ground is at risk. The crime the person intended can bear on moral turpitude. No precedential Third Circuit removal decision on § 907 was found.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(C)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 907",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.009.007.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "imm-arson-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3301"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:3301(e)",
+      "18:3301(g)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Arson: aggravated felony risk at any sentence",
+   "text": "A state arson offense that matches the federal arson statute is an aggravated felony with no minimum sentence. The Supreme Court held that a missing interstate commerce element does not matter. Each Pennsylvania subsection must be compared, since the federal and state mental states and property covered can differ.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(E)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Luna Torres v. Lynch, 578 U.S. 452 (2016)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/14-1096",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3301",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.033.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "18 U.S.C. § 844(i) was read. It requires malicious damage or destruction by fire or explosive. Reckless burning under § 3301(d) may not match. Failure to control or report a fire, § 3301(e), and failure to disclose a true owner, § 3301(g), are left out. Possession of explosive material, § 3301(f), stays in because § 1101(a)(43)(E) also names other explosives offenses."
+  },
+  {
+   "id": "imm-obstruction-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:4902-4902"
+     ],
+     "cite": [
+      "18:3016",
+      "18:4903",
+      "18:4909",
+      "18:4910",
+      "18:4952",
+      "18:4953",
+      "18:4953.1",
+      "18:4958",
+      "18:5105",
+      "18:5107",
+      "42:4583.1",
+      "18:3130",
+      "18:4701(a)(2)",
+      "18:4702(a)(2)",
+      "18:4906(a)",
+      "18:4911(a)(3)",
+      "18:5102",
+      "18:5103",
+      "18:5126"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Obstruction or perjury: one-year sentence is aggravated felony risk",
+   "text": "An offense relating to obstruction of justice, perjury or bribery of a witness is an aggravated felony when the term of imprisonment is at least one year. No pending investigation is required. The Board looks for an intentional attempt to interfere with justice and in 2026 applied that to an accessory offense. A 2017 Third Circuit ruling excluded a South Carolina accessory offense under a narrower test.",
+   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the elements fit the federal category",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(S)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pugin v. Garland, 599 U.S. 600 (2023)",
+     "url": "https://www.law.cornell.edu/supremecourt/text/22-23",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Valenzuela Gallardo, 29 I&N Dec. 536 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1434026/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Denis v. Att’y Gen., 633 F.3d 201 (3d Cir. 2011)",
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca3-09-03520/pdf/USCOURTS-ca3-09-03520-0.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Flores v. Att’y Gen., 856 F.3d 280 (3d Cir. 2017)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/161979p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Alvarado, 26 I&N Dec. 895 (BIA 2016)",
+     "url": "https://www.justice.gov/eoir/page/file/921701/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Pichardo v. Att’y Gen., No. 17-2800 (3d Cir. Oct. 23, 2018) (non-precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/172800np.pdf",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Valenzuela Gallardo (2026) treats accessory after the fact with a one-year term as obstruction, which bears on §§ 3130 and 5105. Flores compared the South Carolina offense with 18 U.S.C. chapter 73. Whether it survives Pugin was not found decided. Denis held evidence tampering to be obstruction. Alvarado defines perjury and lists § 4902 in its survey; § 4903 does not require materiality. Pichardo: § 4952(a)(1). Sections 4701(a)(2), 4702(a)(2), 4906(a), 4911(a)(3), 5102, 5103 and 5126 are listed on their wording."
+  },
+  {
+   "id": "imm-5101",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:5101"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Obstructing administration of law: narrow ruling, other risks remain",
+   "text": "The Third Circuit held that § 5101 is not categorically a crime involving moral turpitude, because it reaches physical interference that is not fraudulent or violent. It did not decide whether the section can be divided, or whether it is obstruction of justice for the aggravated felony ground. A sentence of one year or more raises that question. The record still matters.",
+   "authority": [
+    {
+     "cite": "Ildefonso-Candelario v. Att’y Gen., 866 F.3d 102 (3d Cir. 2017)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/163625p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(S)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "imm-fta-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:5124"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Failure to appear on a felony charge: aggravated felony risk",
+   "text": "Failing to appear in court under a court order to answer or dispose of a felony charge is an aggravated felony if that charge allows two years or more. The sentence for the failure to appear does not matter. Section 5124 stays a misdemeanor on a felony charge unless the person fled or hid, so the grade does not settle it. The Board looks at the case facts. Not appearing to serve a sentence is a separate ground.",
+   "needs": "the missed appearance was ordered by a court on a felony charge that allows a sentence of two years or more",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(T), (Q)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Garza-Olivares, 26 I&N Dec. 736 (BIA 2016)",
+     "url": "https://www.justice.gov/media/830866/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 5124",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.051.024.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Garza-Olivares: the order, the felony charge and its maximum are found from the circumstances of the case, not only from the elements. Whether a Pennsylvania misdemeanor charge that allows two years or more is a felony charge for (T) was not found decided. Paragraph (Q) needs an underlying offense punishable by five years or more."
+  },
+  {
+   "id": "imm-prostitution",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:5902",
+      "18:3027",
+      "18:3028"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Prostitution offenses: inadmissibility and moral turpitude risk",
+   "text": "A person who engaged in prostitution within ten years of applying for a visa, admission or a green card is inadmissible. So is a person who procured prostitutes or received proceeds in that period. No conviction is needed. Patronizing is not named in that text but is commonly reviewed as a crime involving moral turpitude.",
+   "relief": "A waiver under 8 U.S.C. § 1182(h) can cover inadmissibility, not deportation. An aggravated felony or short residence bars it for some permanent residents.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(D)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3027",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.027.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3028",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.028.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 5902",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.059.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(h)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Act 41 of July 20, 2026 replaced parts of § 5902 with §§ 3027 and 3028, so the offense date decides which section applies. The Board uses its own meaning of prostitution for this inadmissibility ground, which can be narrower than the meaning in Matter of Ding, 27 I&N Dec. 295 (BIA 2018).",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-prostitution-af",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:5902(b)",
+      "18:5902(b.1)",
+      "18:3027",
+      "18:5902(d)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Prostitution business: aggravated felony risk at any sentence",
+   "text": "An offense that relates to owning, controlling, managing or supervising a prostitution business is an aggravated felony. No minimum sentence is needed. Section 3027(a)(1) uses nearly the same words. In 2018 the Board read prostitution to cover any sexual conduct for value and held that keeping a place of prostitution qualifies. Other promoting conduct needs review of the record.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(K)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of Ding, 27 I&N Dec. 295 (BIA 2018)",
+     "url": "https://www.justice.gov/eoir/page/file/1064651/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3027",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.027.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Ding, now read, concerned a Wisconsin law on keeping a place of prostitution. Its broad meaning of prostitution makes the match with Pennsylvania law stronger, not weaker. No published Third Circuit decision on § 5902 or § 3027 under this ground was found."
+  },
+  {
+   "id": "imm-trafficking",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:3011",
+      "18:3012",
+      "18:3013",
+      "18:3014",
+      "18:2902(a)(2)",
+      "18:2902(b)(2)",
+      "18:2902(c)(2)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Trafficking or servitude: aggravated felony, removal, admission risk",
+   "text": "Offenses described in the federal involuntary servitude and trafficking statutes are aggravated felonies with no minimum sentence. A person who commits or conspires to commit human trafficking, or is known or reasonably believed to have knowingly aided severe trafficking, is inadmissible and deportable. That ground does not require a conviction.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(K)(iii)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(H)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(F)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Unlawful restraint in involuntary servitude (§ 2902) is matched because § 1101(a)(43)(K)(iii) also names 18 U.S.C. § 1584. Section 3014 resembles 18 U.S.C. § 1592, which § 1101(a)(43)(K)(iii) does not list, so the aggravated felony match for § 3014 is weaker. The inadmissibility and deportation grounds for trafficking can still apply to it.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-rico-gambling",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:911",
+      "18:5512",
+      "18:5513",
+      "18:5514"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Racketeering or gambling business: aggravated felony risk",
+   "text": "An offense described in the federal racketeering statute, the illegal gambling business statute or, for a repeat offense, the wire wagering statute is an aggravated felony when a sentence of one year or more may be imposed. The sentence actually imposed does not matter. The Pennsylvania elements must be compared with the federal statutes. No published decision on these sections was found.",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(J)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 1962",
+     "url": "https://www.law.cornell.edu/uscode/text/18/1962",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 1955",
+     "url": "https://www.law.cornell.edu/uscode/text/18/1955",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 1084",
+     "url": "https://www.law.cornell.edu/uscode/text/18/1084",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "18 U.S.C. §§ 1084, 1955 and 1962 were read. Section 1955 needs a business of five or more people that runs more than 30 days or takes in $2,000 in a day."
+  },
+  {
+   "id": "imm-custody-act",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:3921",
+      "18:3922",
+      "18:3922.1",
+      "18:3923",
+      "18:3924",
+      "18:3925",
+      "18:3926",
+      "18:3927",
+      "18:3929",
+      "18:3929.1",
+      "18:3929.3",
+      "18:3930",
+      "18:3931",
+      "18:3932",
+      "18:3934",
+      "18:3935.1",
+      "18:3936",
+      "75:3723",
+      "18:3928",
+      "18:3502",
+      "18:2502",
+      "18:2503",
+      "18:2504",
+      "18:2505",
+      "18:2506",
+      "18:2507",
+      "18:2604",
+      "18:2606",
+      "18:3701",
+      "18:3702",
+      "18:2702(a)(2)",
+      "18:2702(a)(3)",
+      "18:2702(a)(6)",
+      "18:2702(a)(7)",
+      "18:2702.1",
+      "18:2704",
+      "75:3732",
+      "75:3732.1",
+      "75:3735",
+      "75:3735.1",
+      "30:5502.1",
+      "30:5502.2",
+      "30:5502.3",
+      "30:5502.4",
+      "18:2605",
+      "18:4120",
+      "18:7613"
+     ]
+    },
+    {
+     "cite": [
+      "18:2701"
+     ],
+     "desc": "penetrat"
+    },
+    {
+     "cite": [
+      "18:2702(a)(1)",
+      "18:2702(a)(9)"
+     ],
+     "desc": "cause SBI"
+    },
+    {
+     "cite": [
+      "75:3742",
+      "75:3742.1",
+      "30:5507"
+     ],
+     "desc": "\\((SBI|death)\\)"
+    },
+    {
+     "cite": [
+      "18:3301"
+     ],
+     "desc": "causes? (SBI|death)"
+    },
+    {
+     "cite": [
+      "18:2713",
+      "18:2716",
+      "18:2803",
+      "18:3121",
+      "18:3123",
+      "18:5131",
+      "75:3367"
+     ],
+     "desc": "SBI|death"
+    },
+    {
+     "cite": [
+      "18:5104.2"
+     ],
+     "desc": "suffers (bodily injury|death)"
+    },
+    {
+     "cite": [
+      "75:3802",
+      "30:5502"
+     ],
+     "desc": "BI/SBI/death|bodily injury"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Mandatory immigration custody can start at arrest or charge",
+   "text": "Custody without bond is mandatory for a person who is inadmissible on certain entry or document grounds and is arrested for, charged with, convicted of, or admits burglary, theft, larceny, shoplifting, assault of a law enforcement officer, or a crime resulting in death or serious bodily injury. A conviction is not required. The terms take their meaning from the place where the acts occurred.",
+   "needs": "the person is inadmissible for being here without admission or parole, for immigration fraud or a false claim to citizenship, or for lacking valid entry documents",
+   "relief": "Outside this rule, the Third Circuit held in August 2026 that people arrested inside the country years after entering without inspection are entitled to a bond hearing. The Supreme Court is reviewing that question in another case.",
+   "inchoateNote": "The text does not name attempt, conspiracy or solicitation.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1226(c)(1)(E), (c)(2)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1226",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Buele Morocho v. Warden Philadelphia FDC, Nos. 26-1150, 26-1454 (3d Cir. Aug. 28, 2026)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/261150p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Added by the Laken Riley Act, Pub. L. 119-1 (2025). The inadmissibility grounds are § 1182(a)(6)(A), (6)(C) and (7). Supreme Court review is in Sukmanowski v. Barbosa da Cunha, No. 26-104 (cert. granted Oct. 1, 2026). The question there is § 1225(b)(2)(A), not § 1226(c). Sections 4120 and 7613 are listed because Pennsylvania calls them identity theft and computer theft. Whether that is theft here was not found decided.",
+   "except": [
+    {
+     "cite": [
+      "18:2502",
+      "18:2505(b)",
+      "18:2604",
+      "18:2606",
+      "18:2704"
+     ],
+     "desc": "no SBI|no result|attempts to cause SBI"
+    }
+   ],
+   "outlasts": "admission"
+  },
+  {
+   "id": "imm-custody-general",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "range": [
+      "18:2502-2507",
+      "18:2604-2606",
+      "18:2702-2704",
+      "18:2716-2718",
+      "18:2901-2902",
+      "18:3011-3014",
+      "18:3121-3133",
+      "18:3301-3302",
+      "18:3502-3502",
+      "18:3701-3702",
+      "18:3921-3936",
+      "18:4101-4121",
+      "18:4701-4703",
+      "18:4902-4906",
+      "18:4909-4914",
+      "18:4952-4953",
+      "18:5512-5514",
+      "18:5901-5903",
+      "18:6105-6117",
+      "18:7702-7704"
+     ],
+     "cite": [
+      "18:907",
+      "18:908",
+      "18:908.1(a)(1)",
+      "18:908.1(a)(2)",
+      "18:910",
+      "18:911",
+      "18:912",
+      "18:913",
+      "18:2701(a)(3)",
+      "18:2701(a)(4)",
+      "18:2706",
+      "18:2707",
+      "18:2707.1",
+      "18:2708",
+      "18:2709.1",
+      "18:2710",
+      "18:2712",
+      "18:2713.1(a)(2)",
+      "18:2714",
+      "18:2715(a)(4)",
+      "18:2910",
+      "18:3015",
+      "18:3016",
+      "18:3027",
+      "18:3028",
+      "18:3304(a)(3)",
+      "18:3313",
+      "18:3503(a)",
+      "18:4302",
+      "18:4304",
+      "18:4915.1(a)",
+      "18:4915.1(a.1)",
+      "18:4915.2(a)",
+      "18:4958",
+      "18:5101",
+      "18:5102",
+      "18:5103",
+      "18:5104.1",
+      "18:5105",
+      "18:5107",
+      "18:5111",
+      "18:5123(a)",
+      "18:5123(a.2)",
+      "18:5124",
+      "18:5126",
+      "18:5131(a)(2)",
+      "18:5131(a)(3)",
+      "18:5543",
+      "18:6122",
+      "18:6301",
+      "18:6302",
+      "18:6303",
+      "18:6310.2",
+      "18:6312",
+      "18:6318",
+      "18:6319",
+      "18:6320",
+      "18:7306",
+      "18:7313",
+      "18:7314",
+      "18:7507.1",
+      "18:7508.2",
+      "18:7512",
+      "18:7611(a)(1)",
+      "18:7613",
+      "30:5502(a.3)(1)",
+      "30:5502(a.3)(2)",
+      "30:5502(a.3)(3)",
+      "30:5502.4",
+      "35:780-113",
+      "35:780-113.1(a)(2)",
+      "35:780-113.1(a)(3)",
+      "35:780-113.1(a)(4)",
+      "35:780-113.4",
+      "42:4583.1",
+      "75:1571(a)(5)",
+      "75:1571(a.1)",
+      "75:3723",
+      "75:3732",
+      "75:3732.1",
+      "75:3733",
+      "75:3802(d)(1)",
+      "75:3802(d)(2)",
+      "75:3802(d)(3)",
+      "75:3802(f)(3)",
+      "75:3802(f)(4)",
+      "75:7111",
+      "75:7112",
+      "75:7121",
+      "75:7122",
+      "18:2713",
+      "18:2713.1(a)(3)"
+     ]
+    },
+    {
+     "cite": [
+      "75:3802(h)"
+     ],
+     "desc": "\\(d\\)|\\(f\\)"
+    }
+   ],
+   "inchoate": "depends",
+   "title": "If removable on a criminal ground, detention without bond may follow",
+   "text": "Immigration custody is mandatory after release for a person inadmissible on criminal grounds, or deportable for an aggravated felony, a drug or firearm offense, two crimes involving moral turpitude, or one within five years of admission with a sentence of at least one year. The statute allows release only to protect witnesses, but the Third Circuit requires a bond hearing once detention becomes unreasonably long.",
+   "inchoateNote": "Custody follows if the attempt or conspiracy itself supports one of the listed grounds.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1226(c)(1)(A)-(C), (4)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1226",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "German Santos v. Warden Pike Cnty. Corr. Facility, 965 F.3d 203 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/192663p.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "It covers the lines that a criminal removal rule here flags. Offenses that raise only the domestic violence, child abuse or protection order grounds are left out, because § 1226(c) does not name those grounds. German Santos puts the burden on the government, by clear and convincing evidence, at the bond hearing.",
+   "except": [
+    {
+     "cite": [
+      "35:780-113(a)(3)",
+      "35:780-113(a)(11)",
+      "35:780-113(a)(20)",
+      "35:780-113(a)(22)"
+     ]
+    }
+   ]
+  }
+ ],
+ "coverage": "Names criminal grounds of deportation, inadmissibility and immigration custody for the more common Pennsylvania offenses. Does not cover relief from removal, naturalization, asylum bars, DACA, TPS or visa rules, juvenile adjudications, or the ransom category at § 1101(a)(43)(H), and says little about vacated or modified sentences. An offense that shows only the general entries has not been cleared as safe."
+}

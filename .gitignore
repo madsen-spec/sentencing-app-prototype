@@ -1,0 +1,23 @@
+node_modules
+dist
+dist-web
+dist-site
+dist-upload
+ios/App/build
+ios/App/App/public
+android/.gradle
+android/app/build
+android/app/src/main/assets/public
+failed.png
+# signing keys, passwords and service files
+.env*
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist

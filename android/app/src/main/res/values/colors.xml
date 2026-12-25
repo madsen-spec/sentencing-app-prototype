@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The same colors as src/app/styles.css. The accent marks the choice in Android's own pick lists. -->
+    <color name="colorPrimary">#0E5C54</color>
+    <color name="colorPrimaryDark">#0A443E</color>
+    <color name="colorAccent">#0E5C54</color>
+    <color name="paper">#F1F4F4</color>
+</resources>
