@@ -96,7 +96,7 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [tests/lines-3.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/code/tests/lines-3.test.mjs.txt) | The third part. | 1 KB |
 | [tests/lines-4.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/code/tests/lines-4.test.mjs.txt) | The fourth part. | 1 KB |
 | [tests/ui.mjs](https://madsen-spec.github.io/sentencing-app-prototype/code/tests/ui.mjs.txt) | The app in two browser engines: the main flows, then the main screens checked for overlaps, contrast, size and names. | 67 KB |
-| [tests/site.mjs](https://madsen-spec.github.io/sentencing-app-prototype/code/tests/site.mjs.txt) | This site: the start page, each task on it carried out in the app, and the app with no connection. | 31 KB |
+| [tests/site.mjs](https://madsen-spec.github.io/sentencing-app-prototype/code/tests/site.mjs.txt) | This site: the start page, each task on it carried out in the app, and the app with no connection. | 32 KB |
 | [tests/native.mjs](https://madsen-spec.github.io/sentencing-app-prototype/code/tests/native.mjs.txt) | The iPhone and Android parts, with the phone’s side played by a stand-in. | 22 KB |
 | [tests/setup.mjs](https://madsen-spec.github.io/sentencing-app-prototype/code/tests/setup.mjs.txt) | Shared by the tests. | 1 KB |
 
