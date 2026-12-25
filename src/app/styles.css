@@ -32,6 +32,7 @@
   --shade: 0 1px 2px rgb(17 24 25 / 0.05);
   --clock: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --strip: 0px;
+  --dock: 0px;
   --t: calc(var(--clock) + var(--strip));
   --b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --l: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
@@ -133,7 +134,7 @@
 html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
-  scroll-padding: calc(72px + var(--t)) 0 calc(84px + var(--b));
+  scroll-padding: calc(72px + var(--t)) 0 calc(84px + var(--b) + var(--dock));
   background: var(--bg);
 }
 html:has(.scrim) {
@@ -169,7 +170,6 @@ body {
 .desc,
 .court h1,
 .court h1 span,
-.beneath,
 .aggmit dd,
 .stats dd small {
   text-wrap: balance;
@@ -227,6 +227,12 @@ button,
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* At the end of the page it would make the page one pixel longer than the window. */
+[data-voice] {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
 :focus {
   outline: none;
 }
@@ -243,6 +249,7 @@ button,
 }
 a {
   color: var(--accent);
+  overflow-wrap: break-word;
 }
 cite {
   font-style: normal;
@@ -260,12 +267,20 @@ svg {
   height: var(--t);
   background: var(--bg);
 }
-/* The line of the public test version, under the clock and above everything else. main.jsx puts its height into --strip. */
-.strip {
+/* The lines under the clock and above everything else: what the public test version is, and how old this copy is. main.jsx puts their height into --strip. */
+.tops {
   position: fixed;
   z-index: 55;
   inset: 0 0 auto;
-  padding: var(--clock) calc(6px + var(--r)) 0 calc(6px + var(--l));
+  padding-top: var(--clock);
+  background: var(--bg);
+}
+.tops:has(.strip) {
+  background: var(--dep-bg);
+}
+.strip,
+.ages {
+  padding: 0 calc(6px + var(--r)) 0 calc(6px + var(--l));
   background: var(--dep-bg);
   color: var(--ink);
   font-size: min(0.8125rem, 18px);
@@ -273,23 +288,104 @@ svg {
   line-height: 1.35;
   text-align: center;
 }
-.strip p {
+.ages {
+  background: var(--fill);
+}
+.ages.stop {
+  background: var(--yes-bg);
+}
+/* One row on a narrow screen: what does not fit is said under Details. */
+.strip,
+.ages {
+  container-type: inline-size;
+}
+@container (max-width: 23rem) {
+  .ages .roomy {
+    display: none;
+  }
+}
+.strip p,
+.ages p {
   margin: 0;
-  padding: 5px 0;
   text-wrap: wrap;
 }
-.strip .link {
+/* As tall as the target of its link, which so takes nothing from the controls above and below it. */
+.ages p {
+  padding: 3.25px 0;
+}
+.strip p:not(:has(a)) {
+  padding: 5px 0;
+}
+/* The words and the link stand side by side, or one above the other on a narrow screen. Either way the whole line is one target. */
+.strip a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 0 0.35em;
+  min-height: 45px; /* the browser gives the last pixel to the line below */
+  color: inherit;
+  text-decoration: none;
+}
+.strip a:focus-visible {
+  outline-offset: -3px;
+}
+/* On the smallest phone in double type the link follows the last word, which saves a row. */
+@container (max-width: 10rem) {
+  .strip a {
+    display: block;
+  }
+  .strip .link {
+    white-space: nowrap;
+  }
+  /* Under it one row is left: “One change in the law. Details” or “Checked Dec. 23, 2026. Details”. */
+  .strip + .ages .spare {
+    display: none;
+  }
+  .strip + .ages p::first-letter {
+    text-transform: uppercase;
+  }
+}
+/* A low window has room for one line above an open sheet: how old this copy is. The other one comes back with the page. */
+@media (max-height: 600px) {
+  :root:has(.sheet) .strip {
+    display: none;
+  }
+}
+/* On a phone held on its side the two share one row, half of it each. */
+@media (min-width: 740px) and (max-height: 499px) {
+  .tops > div {
+    display: flex;
+  }
+  .strip,
+  .ages {
+    flex: 1 1 0;
+    display: grid;
+    align-content: center;
+  }
+}
+.strip .link,
+.ages .link {
+  min-height: 0;
   padding: 0;
   font-size: inherit;
 }
 .strip .link::after {
-  inset: -5px;
+  display: none;
+}
+/* WebKit cuts a line height to whole pixels. The button keeps the fraction, or its target falls short of 24. */
+.ages .link {
+  min-height: 1.35em;
+}
+.ages .link::after {
+  inset: -3.25px -5px;
 }
 @media print {
   :root {
     --strip: 0px !important;
   }
-  .strip {
+  .tops {
     display: none;
   }
 }
@@ -298,9 +394,13 @@ svg {
   display: none;
 }
 .narrow main {
-  padding: calc(var(--t) + 8px) calc(16px + var(--r)) calc(96px + var(--b)) calc(16px + var(--l));
-  max-width: 720px;
+  padding: calc(var(--t) + 8px) calc(16px + var(--r)) calc(96px + var(--b) + var(--dock)) calc(16px + var(--l));
+  max-width: 45rem;
   margin: 0 auto;
+}
+/* A tablet held upright: the tabs stay below, and the Case screen has two columns. */
+.narrow main.broad {
+  max-width: 67rem;
 }
 /* The tab bar and a sheet reach one pixel past the bottom edge: a height in fractions of a pixel would let a line of the page show under them. */
 .tabs {
@@ -326,8 +426,18 @@ svg {
   border-radius: 12px;
 }
 .tabs button[aria-current] {
+  position: relative;
   color: var(--accent);
   font-weight: 600;
+}
+.tabs button[aria-current]::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 18px);
+  width: 36px;
+  border: solid;
+  border-width: 4px 0 0;
 }
 .ti {
   position: relative;
@@ -356,8 +466,12 @@ svg {
   justify-content: space-between;
   gap: 4px 12px;
 }
+/* No larger than its longest word allows in a narrow column. --long is the number of its letters (room.js). */
+:is(.large, .charge-head, .court) h1 {
+  --fits: max(0.82rem, 100cqi / (var(--long, 6) * 0.65));
+}
 .large h1 {
-  font-size: 2.125rem;
+  font-size: min(2.125rem, var(--fits));
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.022em;
@@ -398,6 +512,7 @@ section > h2,
   font-weight: 600;
   font-size: 0.9375rem;
   min-height: 32px;
+  min-width: 34px;
   padding: 4px;
 }
 .link,
@@ -410,7 +525,8 @@ a.cite {
   text-align: left;
 }
 .hint .link,
-.notice .link {
+.notice .link,
+.foot .link {
   white-space: normal;
 }
 .link::after,
@@ -513,8 +629,10 @@ a.cite::after {
 .row.flat {
   padding-right: 44px;
 }
-.row[aria-current] {
-  background: var(--soft);
+/* The row whose page stands beside the list. */
+.row[aria-current],
+.line-main[aria-current] {
+  background: linear-gradient(var(--accent), var(--accent)) left / 5px 100% no-repeat var(--soft);
 }
 .chev {
   color: var(--ink-2);
@@ -749,19 +867,56 @@ input::placeholder {
   color: var(--on-accent);
   font-weight: 600;
 }
-.chips.scroll {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  margin: 0 -16px 14px;
-  padding: 2px 16px;
-  scrollbar-width: none;
+/* What is chosen carries a check mark, so nobody has to tell two colors apart. It is drawn, so it is not read twice: the control itself says that it is checked or pressed. */
+.chip[aria-pressed='true'],
+.prs .n {
+  position: relative;
 }
-.chips.scroll .chip {
-  flex: none;
+.chip[aria-pressed='true']::before,
+.segmented [aria-checked='true']::before,
+.prs :is([aria-checked='true'], .on) .n::before {
+  content: '';
+  display: inline-block;
+  width: min(0.28em, 7px);
+  height: min(0.54em, 13px);
+  border: solid;
+  border-width: 0 min(0.15em, 3px) min(0.15em, 3px) 0;
+  transform: rotate(42deg);
+}
+/* As wide as before, so the chips after it stay where they are. */
+.chip[aria-pressed='true'] {
+  padding-left: 19px;
+  padding-right: 7px;
+}
+.chip[aria-pressed='true']::before {
+  position: absolute;
+  left: 6px;
+  top: calc(50% - min(0.36em, 8px));
+}
+.prs :is([aria-checked='true'], .on) .n::before {
+  position: absolute;
+  right: calc(100% + 5px);
+  top: calc(50% - min(0.32em, 8px));
+  width: min(0.24em, 6px);
+  height: min(0.46em, 12px);
+}
+.segmented [aria-checked='true']::before {
+  margin-right: 0.45em;
+  vertical-align: 0.08em;
+}
+/* The choice over a list of results. Every one of its chips is in view: they wrap and never scroll sideways. */
+.narrow-by {
+  margin: 0 0 14px;
+}
+.narrow-by > p {
+  margin: 0 4px 8px;
+  font-weight: 600;
+}
+.narrow-by .chip:not([aria-pressed='true']) {
   background: var(--surface);
 }
-.chips.scroll .chip[aria-pressed='true'] {
-  background: var(--accent);
+.asks {
+  margin-bottom: 14px;
 }
 .count,
 .hint {
@@ -772,12 +927,23 @@ input::placeholder {
 .hit {
   margin-bottom: 18px;
 }
-.hit h2 {
+.hit :is(h2, h3) {
   font-size: 1rem;
   font-weight: 600;
   color: var(--ink-2);
-  margin-bottom: 7px;
+  margin: 0 4px 7px;
   letter-spacing: 0;
+}
+/* Lines that fit one answer, under the words that say which. */
+.part > h2 {
+  margin-bottom: 4px;
+}
+.part > .foot {
+  margin: 0 4px 10px;
+}
+.part + .part,
+.hit + .part {
+  margin-top: 26px;
 }
 .line {
   padding: 0;
@@ -810,14 +976,77 @@ input::placeholder {
 .line .add {
   border-left: 1px solid var(--line);
 }
+/* What was just added, under its row and part of the page. The Undo stands beside the words and not under the plus, so a second tap on the plus never lands on it. */
+.line:has(.added) {
+  flex-wrap: wrap;
+}
+.added {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  min-height: 48px;
+  padding: 0 10px 0 16px;
+  background: var(--soft);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.added svg {
+  color: var(--accent);
+}
+.added .link {
+  min-height: 44px;
+  padding: 0 10px;
+}
+/* A charge that was taken out keeps its row for the Undo. */
+.taken-out {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 56px;
+}
+.taken-out .rt {
+  padding: 10px 10px 10px 16px;
+  align-self: center;
+}
+.taken-out .rt b {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.rows > * + *::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.taken-out .add {
+  border-left: 1px solid var(--line);
+}
+.head-acts {
+  display: flex;
+  gap: 14px;
+}
+/* The links take a touch up to 8 points below their words. What follows the heading begins after that. */
+.head:has(.head-acts) {
+  margin-bottom: 3px;
+}
+.copied {
+  margin: 10px 4px;
+  color: var(--ink-2);
+}
+.copied .link {
+  white-space: normal;
+}
 .add.undo {
   width: auto;
   padding: 0 16px;
   font-weight: 600;
 }
-.line-main[aria-current] {
-  background: var(--soft);
-}
+
 .keys {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -865,7 +1094,7 @@ input::placeholder {
   box-shadow: 0 1px 0 var(--line);
 }
 @media (max-width: 480px) {
-  .bar.past .back span {
+  .bar.past :is(.back, .again) span {
     display: none;
   }
   .bar.past .back {
@@ -882,6 +1111,38 @@ input::placeholder {
   color: var(--accent);
   font-weight: 600;
   font-size: min(1.0625rem, 25px);
+}
+.bar-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bar:has(.again) {
+  gap: 4px;
+}
+/* A new search from an open charge: words where there is room, and always the sign. */
+.again {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 22px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: min(0.9375rem, 23px);
+  white-space: nowrap;
+}
+.again svg {
+  width: min(1.0625rem, 25px);
+  height: auto;
+}
+.back,
+.act {
+  flex: none;
+  white-space: nowrap;
 }
 .act {
   gap: 7px;
@@ -904,7 +1165,7 @@ input::placeholder {
   font-size: 1rem;
 }
 .charge-head h1 {
-  font-size: 1.75rem;
+  font-size: min(1.75rem, var(--fits));
   line-height: 1.17;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -919,8 +1180,8 @@ input::placeholder {
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
-  margin-top: 12px;
+  gap: 4px 16px;
+  margin: 0 2px 18px;
 }
 .facts dt,
 .facts dd {
@@ -993,6 +1254,15 @@ dt {
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
+/* The five ranges do not fit side by side: see PrsStrip. */
+.prs.down {
+  grid-template-columns: 1fr;
+}
+.prs.down button {
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 7px 16px;
+}
 .prs [aria-checked='true'] {
   background: var(--accent);
   color: var(--on-accent);
@@ -1000,8 +1270,145 @@ dt {
 .prs [aria-checked='true'] .t {
   color: inherit;
 }
+/* The same row where nothing can be changed. */
+.prs.fixed {
+  list-style: none;
+  margin: 0;
+  background: none;
+  padding: 4px 0;
+}
+.prs li {
+  position: relative;
+  padding: 7px 1px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  border-bottom: 3px solid var(--line);
+}
+.prs li .n {
+  color: var(--ink-2);
+}
+.prs li.on {
+  border-bottom-color: var(--accent);
+}
+.prs li.on .n,
+.prs li.on .t {
+  color: var(--ink);
+  font-weight: 700;
+}
+.prs.down li {
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 7px 4px;
+}
+/* What a new score would change: each charge with its range before and after. */
+.score-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+/* The two ranges stand beside the name where that leaves it room, and otherwise below it. */
+.score-list li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 11px 16px;
+}
+.score-list li + li {
+  border-top: 1px solid var(--line);
+}
+.score-list .rt {
+  flex: 1 1 7rem;
+  min-width: 0;
+}
+.score-list .rt b {
+  display: block;
+  font-weight: 600;
+}
+.score-list .rt small,
+.score-list .num {
+  color: var(--ink-2);
+}
+.from-to {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.score-list .kept {
+  color: var(--ink-2);
+}
+h3.side {
+  margin: 14px 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.basis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.basis span {
+  color: var(--ink-2);
+}
+.basis select {
+  max-width: 65%;
+}
+.stepper.of {
+  padding-left: 18px;
+}
+.score-facts.shown dl {
+  margin: 0 0 8px;
+}
+.score-facts.shown dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.score-facts.shown dt {
+  color: var(--ink-2);
+}
+.score-facts.shown dd {
+  margin: 0;
+  text-align: right;
+}
+.score-facts.shown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 16px;
+}
+.score-facts.shown li {
+  position: relative;
+  color: var(--ink-2);
+}
+.score-facts.shown li.on {
+  color: var(--ink);
+  font-weight: 700;
+}
+.score-facts.shown small {
+  display: block;
+  font-weight: 400;
+}
+.score-facts.shown dd > small {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
 .range {
-  padding: 20px 2px 14px;
+  padding: 0 2px 16px;
 }
 .cap {
   font-size: 1rem;
@@ -1351,12 +1758,47 @@ input[role='switch']:checked::after {
 .key-notes p:first-child {
   margin-top: 0;
 }
-/* the maximum and the minimum, one line under the range */
-.beneath {
+/* the range a fact that is still open would bring, beside the ordinary one */
+.other-ranges {
+  margin: 10px 0 2px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+.other-ranges div + div {
   margin-top: 8px;
-  font-size: 1rem;
+}
+.other-ranges dt {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+.other-ranges dd {
+  margin: 1px 0 0;
+  font-size: min(1.25rem, 12.5cqi);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.3;
+}
+/* The three figures under the range (figures.jsx). The names begin on one line and the figures on another. */
+.figures {
+  display: grid;
+  grid-template-columns: fit-content(10rem) 1fr;
+  gap: 7px 12px;
+  margin-top: 12px;
+}
+.figures > div {
+  display: contents;
+}
+.figures dt,
+.figures dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.figures dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.figures .yes dd {
+  color: var(--yes);
 }
 .facts small {
   font-size: 0.9375rem;
@@ -1427,6 +1869,27 @@ input[role='switch']:checked::after {
 .segmented [aria-checked='true'] small {
   color: inherit;
 }
+/* How a weapon is known, and the two numbers that a count of images rests on. */
+.how-known,
+.numbers label {
+  display: block;
+}
+.how-known > span,
+.numbers label > span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+.switch-row .how-known select,
+.ask-row .numbers input[type='text'] {
+  width: 100%;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 10px 14px;
+}
 .segmented:not(.weapon *) + .group {
   margin-top: 10px;
 }
@@ -1449,9 +1912,25 @@ input[role='switch']:checked::after {
   padding: 4px 6px;
 }
 .segmented [aria-checked='true'] {
+  padding-inline: 2px;
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
+}
+/* The four answers about a weapon stand two by two where they do not fit side by side, and one below the other in the largest type. */
+.weapon {
+  container: weapon / inline-size;
+}
+@container weapon (max-width: 19.99rem) {
+  .weapon .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@container weapon (max-width: 12rem) {
+  .weapon .segmented {
+    grid-template-columns: 1fr;
+  }
 }
 select,
 input[type='text'] {
@@ -1463,8 +1942,12 @@ input[type='text'] {
   padding: 8px 12px;
   font-size: max(16px, 1.0625rem);
 }
+/* A choice whose words are wider than its box goes on to a second line. */
 select {
   appearance: none;
+  height: auto;
+  line-height: 1.3;
+  white-space: normal;
   padding-right: 36px;
   background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
     linear-gradient(-45deg, transparent 50%, var(--ink-2) 50%);
@@ -1474,6 +1957,77 @@ select {
 }
 .switch-row select {
   width: 112px;
+}
+input[type='date'] {
+  min-height: 46px;
+  min-width: min(10.5rem, 100%);
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: max(16px, 1.0625rem);
+  color: inherit;
+}
+.ask-row input[type='text'] {
+  width: 8.5rem;
+}
+.ask-row textarea {
+  display: block;
+  width: 100%;
+  min-height: 6.5rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: max(16px, 1.0625rem);
+  color: inherit;
+  resize: vertical;
+}
+.ask-row select {
+  width: 100%;
+}
+.ask-row.to {
+  width: 100%;
+  text-align: left;
+}
+label.ask-row {
+  flex-wrap: wrap;
+}
+label.ask-row > span {
+  flex: 1 1 11rem;
+}
+/* Save and Cancel stay in reach however long the sheet is: they stand under the part that scrolls. */
+.sheet-acts .btn {
+  padding-inline: 10px;
+  font-size: max(0.8125rem, min(1.0625rem, 26px));
+}
+.sheet-acts {
+  flex: none;
+  margin: 0;
+  padding: 10px 16px calc(14px + var(--b));
+  border-top: 1px solid var(--line);
+}
+.sheet-body.footed {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding-bottom: 20px;
+}
+.sheet-body > h2,
+.sheet-body > section > h2,
+.sheet-body > section > .head > h2 {
+  margin-top: 22px;
+}
+.sheet-body > section > .head {
+  margin-top: 22px;
+}
+.sheet-body > section > .head > h2 {
+  margin-top: 0;
+}
+.btn:disabled {
+  opacity: 0.45;
 }
 .field {
   display: block;
@@ -1500,6 +2054,130 @@ select {
 .chips + .field {
   margin-top: 16px;
 }
+/* What comes first: a notice with a deadline, and what has to be asked in private. */
+.first .row.due {
+  align-items: flex-start;
+}
+.first .row.due .ri {
+  margin-top: 1px;
+}
+.first .row.yes .ri {
+  color: var(--yes);
+}
+.first .row.review .ri {
+  color: var(--rev);
+}
+.first .rl {
+  flex-wrap: wrap;
+}
+.first em {
+  display: block;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.38;
+  margin-top: 3px;
+}
+.stand {
+  margin: 0 4px 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.stand.yes {
+  color: var(--yes);
+}
+.stand.depends {
+  color: var(--dep);
+}
+.stand.review {
+  color: var(--rev);
+}
+/* Yes, no and not asked, small enough to stand beside the question. */
+.tri > span {
+  flex: 1;
+}
+.tri .segmented {
+  flex: none;
+}
+.tri .segmented button {
+  flex: none;
+  min-width: 46px;
+}
+.tri .segmented button:last-child {
+  color: var(--ink-2);
+}
+/* Not asked is where a question starts. It has a ring and no check mark, or it would look like an answer. */
+.tri .segmented button:last-child[aria-checked='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink-2);
+}
+.tri .segmented button:last-child::before {
+  display: none;
+}
+/* The questions that follow a yes. Only in a sheet: under a figure the same class holds its notes. */
+.sheet-body .under {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-body .under > .foot {
+  margin: 0 0 10px;
+}
+.sheet-body .under > * + .foot {
+  margin: 14px 0 2px;
+}
+.sheet-body .under .switch-row:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+/* One of several orders or cases, each with facts of its own. */
+.one-of {
+  margin: 0 0 12px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+/* The list of cases starts after the button that adds another order. */
+.under > .btn + .one-of,
+.under > .btn + .btn {
+  margin-top: 20px;
+}
+.when {
+  flex-wrap: wrap;
+}
+.when > span:first-child {
+  flex: 1 1 100%;
+}
+.when-in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.when-in input {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.when-in input[type='date'] {
+  flex-basis: 9.5rem;
+}
+input[type='time'] {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: max(16px, 1.0625rem);
+  color: inherit;
+}
+input[type='time']:disabled {
+  opacity: 0.5;
+}
+.law p + p {
+  margin-top: 10px;
+}
 
 .dated {
   font-style: normal;
@@ -1511,17 +2189,21 @@ select {
 
 /* the case */
 .num {
+  --side: max(26px, min(1.55rem, 42px));
   flex: none;
   align-self: flex-start;
-  width: 26px;
-  height: 26px;
+  width: var(--side);
+  height: var(--side);
   border-radius: 8px;
   background: var(--soft);
   color: var(--accent);
   text-align: center;
   font-weight: 700;
   font-size: 0.9375rem;
-  line-height: 26px;
+  line-height: var(--side);
+}
+.count-of i {
+  font-style: normal;
 }
 .mini {
   display: flex;
@@ -1556,36 +2238,76 @@ select {
 .rt .twin {
   margin-top: 5px;
 }
-.tick {
+/* How a charge ended: one quiet mark at the end of its line, and the way to change it. */
+.state {
   width: 52px;
   border-left: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--accent);
 }
-.tick input {
-  appearance: none;
+.state:is(.merged, .withdrawn, .acquitted, .twin) {
+  color: var(--ink-2);
+}
+.state.unknown {
+  color: var(--dep);
+}
+.event-ask {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--dep-bg);
+}
+.event-ask p {
+  margin: 0 0 12px;
+}
+.event-ask .link {
+  margin-top: 6px;
+}
+.choices {
   margin: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  border: 2px solid color-mix(in srgb, var(--ink-2) 65%, var(--surface));
-  display: grid;
-  place-items: center;
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
-.tick input:checked {
-  background: var(--accent);
-  border-color: var(--accent);
+.choice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 13px 16px;
+  min-height: 44px;
+  position: relative;
+  cursor: pointer;
 }
-.tick input:checked::after {
+.choice + .choice::before {
   content: '';
-  width: 6px;
-  height: 12px;
-  margin-top: -3px;
-  border: solid var(--on-accent);
-  border-width: 0 2.5px 2.5px 0;
-  border-radius: 1px;
-  transform: rotate(43deg);
+  position: absolute;
+  inset: 0 0 auto 52px;
+  height: 1px;
+  background: var(--line);
+}
+.choice b {
+  display: block;
+  font-weight: 600;
+}
+.choice small {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.38;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.choice input {
+  appearance: none;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--ink-2) 65%, var(--surface));
+}
+.choice input:checked {
+  border: 7px solid var(--accent);
 }
 .total-card {
   background: var(--surface);
@@ -1634,6 +2356,18 @@ select {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
+}
+/* Another result, on a fact that is open or was entered. It is smaller than the figure it would replace, and stands under it. */
+.tr.alt {
+  border-top: 0;
+  padding: 0 0 12px;
+}
+.tr.alt .k {
+  font-size: 0.9375rem;
+  line-height: 1.38;
+}
+.tr.alt .v {
+  font-size: 1rem;
 }
 .gap {
   grid-column: 1 / -1;
@@ -1722,7 +2456,7 @@ select {
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
-  padding: 24px 16px 12px 20px;
+  padding: 22px 16px 4px 20px;
   touch-action: none;
 }
 .grab {
@@ -1736,15 +2470,35 @@ select {
   background: color-mix(in srgb, var(--ink-2) 40%, transparent);
 }
 .sheet-head h2 {
-  font-size: 1.5rem;
+  padding: 7px 0;
+  font-size: min(1.5rem, 36px);
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.018em;
 }
-.sheet-head p {
+.sheet-sub {
+  margin: 0 4px 14px;
   color: var(--ink-2);
   font-size: 1rem;
-  margin-top: 3px;
+}
+/* A low window with large type: the head of a sheet and the lines at the top give way a little, so what the sheet says keeps its room. */
+@media (max-height: 600px) {
+  .sheet {
+    max-height: calc(100dvh - var(--t) - clamp(6px, 50px - 1.4rem, 28px));
+  }
+  .sheet-head {
+    padding-block: 20px 10px;
+  }
+  .sheet-head h2 {
+    font-size: min(1.5rem, max(28px, 0.8125rem));
+  }
+  .sheet-head p {
+    font-size: min(1rem, max(0.875rem, 4.2vh));
+    line-height: 1.3;
+  }
+  .strip p:not(:has(a)) {
+    padding: 2px 0;
+  }
 }
 .sheet-body {
   overflow-y: auto;
@@ -1821,6 +2575,29 @@ select {
 .folds .prose {
   padding: 2px 16px 6px;
 }
+/* Changes in the law, decisions and sources, in the sheet about dates. */
+.laws {
+  margin: 0;
+  padding: 0 16px 6px;
+}
+.laws li {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.laws li:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+.laws b,
+.laws small {
+  display: block;
+}
+.laws small {
+  color: var(--ink-2);
+}
+.laws p {
+  margin: 5px 0 0;
+}
 .rule {
   background: var(--surface);
   border-radius: 16px;
@@ -1846,6 +2623,13 @@ select {
 .rule p {
   margin-top: 8px;
   font-size: 1rem;
+}
+/* The version of a rule or a notice, and its approval. */
+.rule .stands,
+.law .stands {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
 }
 .rule .needs {
   margin-top: 8px;
@@ -1948,7 +2732,8 @@ select {
 }
 .made a {
   display: inline-block;
-  padding: 4px 0;
+  max-width: 100%;
+  padding: max(4px, 23px - 0.75em) 0;
 }
 .stepper {
   display: grid;
@@ -2048,14 +2833,18 @@ select {
 .two-up b + b {
   margin-top: 8px;
 }
-.two-up small {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.9375rem;
-  line-height: 1.38;
-  color: var(--ink-2);
+.cmp .two-up b {
+  font-variant-numeric: tabular-nums;
 }
-.cmp-row.maximum b {
+.note-of {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.42;
+}
+.note-of b {
+  font-weight: 600;
+}
+.cmp-row.maximum .two-up b {
   font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -2146,6 +2935,24 @@ select {
 }
 
 /* the matrix */
+.mx-form {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.mx-form > * {
+  min-width: 0;
+}
+.mx-form .chips {
+  margin: 0;
+}
+.mx-form .chip:not([aria-pressed='true']) {
+  background: var(--surface);
+}
+
+.mx-more {
+  margin: 0 0 8px;
+}
 .mx-wrap {
   margin: 0 -8px 18px;
 }
@@ -2176,8 +2983,16 @@ select {
   color: var(--ink-2);
   line-height: 1;
 }
-.mx thead .on {
-  color: var(--accent);
+/* The row and the column of the chosen cell: their numbers stand in the colors of the page the other way round, so the shape alone tells them apart. */
+.mx .on span {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  line-height: 1.5;
+  text-align: center;
 }
 .mx th:first-child {
   width: 2.75rem;
@@ -2215,17 +3030,81 @@ select {
   box-shadow: 0 0 0 3px var(--ink);
   z-index: 1;
 }
+.mx [aria-current] {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  z-index: 2;
+}
+/* One score: a list in one column, with the range in words. The five scores stay above it. */
+.mx-score {
+  position: sticky;
+  top: var(--t);
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 3px 4px;
+  max-width: 36rem;
+  margin: 0 -8px;
+  padding: 6px 4px;
+  background: var(--bg);
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+.mx-score > .prs {
+  grid-column: 1 / -1;
+  color: var(--ink);
+}
+ul.mx {
+  list-style: none;
+  max-width: 36rem;
+  margin: 0 -8px 18px;
+  padding: 0 4px;
+}
+.mx li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  text-align: center;
+}
+.mx li button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--lt);
+  scroll-margin-top: calc(1rem + 14px);
+}
+.mx li .lvl {
+  position: static;
+  width: 1.4em;
+}
+.mx li button > span {
+  flex: 1;
+  min-width: 0;
+}
 .mx em {
   display: block;
   font-style: normal;
   font-size: 0.8125rem;
   font-weight: 700;
 }
-.mx em::before {
+.mx td em::before {
   content: 'Charge ';
 }
 @media (max-width: 599px) {
-  .mx em::before {
+  .mx td em::before {
     content: '#';
   }
 }
@@ -2287,11 +3166,52 @@ i.lvH {
   color: var(--ink-2);
   font-size: 0.9375rem;
 }
+/* The scores for unlisted offenses, under the matrix and under the grades to choose from */
+.omni {
+  margin-top: 16px;
+}
+.omni table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+}
+.omni th,
+.omni td {
+  padding: 8px 0 8px 12px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: 400;
+}
+.omni thead th {
+  border-top: 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.omni th:first-child {
+  padding-left: 0;
+}
+.omni td:nth-child(2),
+.omni thead th:nth-child(2) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.omni th small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.omni-notes p + p {
+  margin-top: 8px;
+}
 
 /* court */
+/* The head of Court view stays while the page under it scrolls, so its type grows more slowly than the page's. */
 .court > header p {
   min-width: 0;
   text-align: center;
+  font-size: max(0.8125rem, min(1.0625rem, 24px));
   line-height: 1.25;
 }
 .court > header b {
@@ -2300,12 +3220,19 @@ i.lvH {
 }
 .court > header small {
   display: block;
-  font-size: 0.9375rem;
+  font-size: max(0.8125rem, min(0.9375rem, 19px));
   font-weight: 500;
   color: var(--ink-2);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* A deadline is never cut short: it has a line of its own, and a second one if it needs it. */
+.court > header small.soon {
+  grid-column: 1 / -1;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
 }
 .court .cap {
   margin: 0 2px 7px;
@@ -2327,7 +3254,7 @@ i.lvH {
 .court .under p {
   font-size: 1rem;
 }
-.court .beneath {
+.court :is(.figures dt, .figures dd) {
   font-size: 1.125rem;
 }
 .court .aggmit {
@@ -2386,7 +3313,7 @@ i.lvH {
   padding: 8px calc(20px + var(--r)) calc(32px + var(--b)) calc(20px + var(--l));
 }
 .court h1 {
-  font-size: 1.875rem;
+  font-size: min(1.875rem, var(--fits));
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -2405,7 +3332,7 @@ i.lvH {
   font-size: 1.0625rem;
 }
 .giant {
-  padding: 22px 2px 14px;
+  padding: 8px 2px 16px;
 }
 .giant .cap {
   margin: 0 0 4px;
@@ -2478,6 +3405,35 @@ i.lvH {
   color: var(--ink-2);
   margin-top: 3px;
 }
+.say.plea cite {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+.taken {
+  margin: 0 0 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+.taken summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+.taken summary::-webkit-details-marker {
+  display: none;
+}
+.taken summary b {
+  color: var(--accent);
+  font-weight: 600;
+}
+.taken ul {
+  margin: 8px 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink-2);
+}
 .court h2 cite {
   font-weight: 500;
   font-size: 0.9375rem;
@@ -2511,8 +3467,13 @@ i.lvH {
   font-weight: 500;
   color: var(--ink-2);
 }
+/* On the smallest phone the tag goes under the label before a word of the label breaks. */
 .say .rl {
   min-height: 28px;
+  flex-wrap: wrap;
+}
+.say .rl b {
+  min-width: min-content;
 }
 .court-totals p {
   font-size: min(2.1875rem, 9vw);
@@ -2532,6 +3493,13 @@ i.lvH {
   font-weight: 400;
   letter-spacing: 0;
 }
+.court-totals .alt {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+.court-totals .alt > span {
+  display: block;
+}
 .court-totals small {
   display: block;
   font-size: 1rem;
@@ -2540,35 +3508,51 @@ i.lvH {
   color: var(--ink-2);
 }
 
+/* A message stands above the tabs, or under the bar at the top if it would cover what was pressed or the control after it (toast.jsx). */
 .toast-box {
   position: fixed;
   z-index: 60;
   left: 16px;
   right: 16px;
-  bottom: calc(82px + var(--b));
+  bottom: calc(76px + var(--b));
   display: flex;
   justify-content: center;
   pointer-events: none;
 }
+.toast-box.top {
+  top: calc(66px + var(--t));
+  bottom: auto;
+}
 .toast {
   pointer-events: auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 0 18px;
+  min-width: min(100%, 19.5rem);
   padding: 6px 8px 6px 18px;
   min-height: 52px;
   border-radius: 16px;
   background: var(--ink);
   color: var(--bg);
+  /* Large type grows here more slowly than on the page, so that the words and the Undo stay on the screen. */
+  font-size: min(1rem, max(25px, 0.81rem));
+  line-height: 1.35;
   font-weight: 500;
   box-shadow: 0 8px 28px rgb(0 0 0 / 0.25);
   animation: rise 0.25s;
+}
+/* In large type the Undo stands under the words. */
+.toast span {
+  flex: 1 1 10.5rem;
+  padding: 6px 0;
 }
 .toast button {
   display: flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
+  margin-left: auto;
   padding: 0 12px;
   font-weight: 700;
 }
@@ -2631,9 +3615,6 @@ i.lvH {
   .grab {
     display: none;
   }
-  .common-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .big strong {
     font-size: min(4.5rem, 17cqi);
   }
@@ -2656,6 +3637,16 @@ i.lvH {
   .total-card .tr.th + .tr {
     padding-top: 4px;
   }
+  .total-card .tr.alt {
+    padding-top: 0;
+  }
+  /* A condition is a sentence, not a name. It has the whole width, and its figures stay in their columns. */
+  .total-card .tr.alt .k {
+    grid-column: 1 / -1;
+  }
+  .total-card .tr.alt .k + .v {
+    grid-column-start: 2;
+  }
   .total-card .tr:not(:has(.both)) .v i {
     position: absolute;
     width: 1px;
@@ -2665,17 +3656,34 @@ i.lvH {
   }
 }
 @media (min-width: 700px) and (min-device-width: 500px) and (min-device-height: 500px) {
-  .court-totals {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 40px;
-  }
-  .court-totals p {
-    font-size: min(2.75rem, 4.8vw);
-  }
   .court h1 {
-    font-size: 2.375rem;
+    font-size: min(2.375rem, var(--fits));
   }
+}
+/* Two columns of the Case screen, where both can be read (room.js). */
+.two .total-card .tr {
+  grid-template-columns: 7.25rem 1fr 1fr;
+  column-gap: 10px;
+}
+.two .tr .v {
+  font-size: 1rem;
+}
+.two .tr.maximum .v {
+  font-size: 1.375rem;
+}
+.two .cols {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 0 26px;
+  align-items: start;
+}
+.two .cols[data-pin='column'] > .col:first-child,
+.two .cols[data-pin='list'] .pinned {
+  position: sticky;
+  top: calc(var(--t) + 4px);
+}
+.two .cols[data-pin='list'] > .col:first-child {
+  align-self: stretch;
 }
 @media (min-width: 900px) and (min-device-width: 500px) and (min-device-height: 500px) {
   .wide .behind {
@@ -2716,6 +3724,13 @@ i.lvH {
   .wide .tabs [aria-current] {
     background: var(--soft);
   }
+  .wide .tabs [aria-current]::before {
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    width: 0;
+    border-width: 0 0 0 4px;
+  }
   .wide .tabs button {
     position: relative;
   }
@@ -2733,17 +3748,24 @@ i.lvH {
   .large-acts .act {
     font-size: min(1.0625rem, 36px);
   }
-  .key-link {
+  .wide .key-link {
     display: none;
   }
+  .wide main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+  }
+  /* A pane holds what is placed in it: hidden words that escaped it made the page taller than the window, and a turned tablet showed the empty part. */
   .pane {
+    position: relative;
     overflow-y: auto;
     min-width: 0;
     padding: calc(var(--t) + 8px) 24px 48px;
     scroll-padding: calc(72px + var(--t)) 0 24px;
   }
   .pane.list {
-    flex: 0 0 clamp(340px, 33%, 430px);
+    flex: 0 0 clamp(21.5rem, 40%, 27rem);
     border-right: 1px solid var(--line);
     padding: calc(var(--t) + 8px) 16px 48px;
   }
@@ -2751,11 +3773,11 @@ i.lvH {
     flex: 1;
   }
   .pane.main > .detail {
-    max-width: 760px;
+    max-width: 47.5rem;
     margin: 0 auto;
   }
   .pane.solo > .screen {
-    max-width: 1040px;
+    max-width: 65rem;
     margin: 0 auto;
   }
   .pane.list .common-grid {
@@ -2763,30 +3785,33 @@ i.lvH {
   }
   .pane .searchbar,
   .pane .bar,
+  .pane .mx-score,
   .pane .mx thead th {
     top: -8px;
   }
   .pane.main .bar {
     padding-top: 14px;
   }
-  .two .total-card .tr {
-    grid-template-columns: 7.75rem 1fr 1fr;
-    column-gap: 10px;
+  /* The column of the tabs is empty below them, so a message there covers nothing. */
+  .toast-box.side {
+    left: calc(12px + var(--l));
+    right: auto;
+    bottom: calc(20px + var(--b));
+    width: 184px;
   }
-  .two .tr .v {
-    font-size: 1rem;
+  .toast-box.side .toast {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: min(1rem, 21px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
-  .two .tr.maximum .v {
-    font-size: 1.375rem;
-  }
-  .two .cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 0 26px;
-    align-items: start;
-  }
-  .wide .toast-box {
-    bottom: calc(28px + var(--b));
+  .toast-box.side .toast :is(span, button) {
+    flex: none;
+    padding: 0;
   }
   .court-cols {
     display: grid;
@@ -2807,8 +3832,15 @@ i.lvH {
 @media (min-width: 740px) and (max-height: 499px) {
   .court-cols {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 32px;
+  }
+  .court-cols .prs.long {
+    gap: 2px;
+    padding: 3px;
+  }
+  .court-cols .prs.long .t {
+    letter-spacing: -0.04em;
   }
   .court-cols h2 {
     margin-top: 0;
@@ -2842,13 +3874,27 @@ i.lvH {
   .sheet {
     margin: 0 0 -1px;
     border-radius: 22px 22px 0 0;
-    max-height: calc(100dvh - var(--t) - 10px);
+    max-height: calc(100dvh - var(--t) - 6px);
   }
   .sheet-head {
     padding: 14px 16px 8px 20px;
   }
   .sheet-head h2 {
-    font-size: 1.25rem;
+    font-size: min(1.25rem, max(28px, 0.8125rem));
+  }
+}
+/* On the smallest phone the number of a charge stays in the first view of Court view. */
+@media (max-width: 499px) and (max-height: 600px) {
+  .court > header {
+    row-gap: 4px;
+    padding-top: calc(var(--t) + 4px);
+    padding-bottom: 4px;
+  }
+  .court .page-in {
+    padding-top: 2px;
+  }
+  .court h1 {
+    margin-bottom: 10px;
   }
 }
 /* Larger text: once a column is narrow measured in its own type, rows stack instead of squeezing. */
@@ -2858,7 +3904,108 @@ main,
 .page-in {
   container-type: inline-size;
 }
+/* Where there is room, “Restrictive conditions (RC)” stands on one line. */
+@container (min-width: 24rem) {
+  .figures {
+    grid-template-columns: auto 1fr;
+    column-gap: 22px;
+  }
+}
+/* Two columns of nicknames, and of totals in Court view, only where each is wide enough to read. */
+@container (min-width: 26rem) {
+  .common-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@container (min-width: 36rem) {
+  .court-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+  .court-totals p {
+    font-size: min(2.75rem, 4.8vw);
+  }
+}
+/* The bar over an open charge. Its type stops growing before the page's does, so the words of Back go by the width as well. */
+@container (max-width: 22.2rem) {
+  .again span {
+    display: none;
+  }
+  .again svg {
+    width: min(1.25rem, 27px);
+  }
+}
+@container (max-width: 17.4rem) and (max-width: 350px) {
+  .back {
+    min-width: 44px;
+  }
+  .back span {
+    display: none;
+  }
+}
+@container (max-width: 17.4rem) and (max-width: 270px) {
+  .act {
+    flex: 0 1 auto;
+    white-space: normal;
+  }
+}
+/* How the score is known stands under its question before its words would be cut off. */
+@container (max-width: 19rem) {
+  .basis {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .basis select {
+    max-width: none;
+  }
+}
 @container (max-width: 17.4rem) {
+  /* Keep and the bin stand under the words of a case that is not kept. */
+  .line:has(.add.undo) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .line:has(.add.undo) .line-main {
+    flex: 1 1 100%;
+  }
+  .line .add {
+    min-height: 44px;
+  }
+  .head {
+    flex-wrap: wrap;
+    column-gap: 14px;
+  }
+  .link {
+    white-space: normal;
+  }
+  /* The count has a line of its own, or its dot would end one. */
+  .count-of {
+    display: block;
+  }
+  .count-of i {
+    display: none;
+  }
+  .score-facts.shown dl > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .score-facts.shown dd {
+    text-align: left;
+  }
+  .score-facts.shown ul {
+    justify-content: flex-start;
+  }
+  .from-to {
+    flex-wrap: wrap;
+  }
+  .figures {
+    grid-template-columns: 1fr;
+    row-gap: 1px;
+  }
+  .figures dd {
+    margin-bottom: 7px;
+  }
   .stats > div {
     flex-direction: column;
     gap: 1px;
@@ -2871,16 +4018,68 @@ main,
   .tr {
     grid-template-columns: 1fr;
   }
-  .prs {
-    grid-template-columns: 1fr;
+  .hero-prs h2 {
+    white-space: normal;
   }
-  .prs button {
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 7px 16px;
+  /* The number comes first, so what stands above it in Court view takes less room. */
+  .court h1 {
+    margin-bottom: 10px;
+    font-size: min(1.5rem, var(--fits));
+  }
+  .court h1 span {
+    font-size: 1.0625rem;
+  }
+  .court .where {
+    font-size: 0.9375rem;
+  }
+  /* The words of the list in Court view have the whole width. The box and the button for the details stand in its upper corners. */
+  .say li {
+    position: relative;
+  }
+  .say-main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    gap: 2px 10px;
+    padding-inline: 11px;
+  }
+  .say .rt {
+    display: contents;
+  }
+  .say .rl b {
+    font-size: min(1rem, 9.3vw);
+  }
+  .say li:has(.say-more) .rl {
+    padding-right: 36px;
+  }
+  .say em,
+  .say small {
+    grid-column: 1 / -1;
+  }
+  .say-more {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 48px;
+    border: 0;
+  }
+  /* Side by side, “42 months” broke in two and ran into the line below. Here each figure has a line of its own, with its words. */
+  .scale {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .scale > :first-child {
+    display: none;
+  }
+  .scale .half,
+  .scale .end {
+    position: static;
+    padding: 0;
+    text-align: left;
   }
   .scale small {
-    display: none;
+    display: inline;
   }
   .row {
     flex-wrap: wrap;
@@ -2897,6 +4096,17 @@ main,
   .rl .pill.none,
   .rl .pill.off {
     padding-left: 0;
+  }
+  /* A day such as “December 26, 2026” stays in one piece, so what has to be done first gets the full width. */
+  .first .row.due .ri {
+    flex: 1;
+  }
+  .first .row.due .rt {
+    order: 1;
+    flex: 1 1 100%;
+  }
+  .first .row.due:has(.ri) + .row.due:has(.ri)::before {
+    left: 16px;
   }
   .row.told .chev {
     display: none;
@@ -2939,7 +4149,7 @@ main,
     grid-area: 3 / 1;
   }
   .rule dl {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
   .rule dd {
@@ -2957,12 +4167,26 @@ main,
   .pair {
     flex-direction: column;
   }
+  .key-link {
+    white-space: normal;
+  }
+  .mx-score,
+  .mx li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+  /* One below the other. As a wrapping row, WebKit kept the height that a narrower window had given it. */
+  .mx li button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    padding-inline: 8px;
+  }
   .mx-wrap {
     overflow: auto;
     max-height: calc(100dvh - var(--t) - var(--b) - 110px);
     scroll-padding: 4rem 8px 8px 3.5rem;
   }
-  .mx {
+  table.mx {
     min-width: 23rem;
   }
   .mx thead th,
@@ -2981,11 +4205,37 @@ main,
   .legend {
     grid-template-columns: 1fr;
   }
-  .court-totals {
-    grid-template-columns: 1fr;
+}
+/* The smallest phone in twice the usual type: a long word such as “Aggravated” needs the whole width. The number or the sign of a row stands above its words. */
+@container (max-width: 10rem) {
+  /* A word of the text that is longer than the line, such as “misrepresentation”, gets a hyphen where the device knows how to set one. */
+  p,
+  li,
+  h1 span {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 5 5;
+  }
+  .row .rt,
+  .line-main .rt {
+    flex-basis: 100%;
+  }
+  .row > .chev {
+    display: none;
+  }
+  /* “Professional” has to fit between the box and the i. */
+  .say {
+    margin-inline: -8px;
+  }
+  .say-main {
+    gap: 8px;
+    padding-inline: 9px 6px;
   }
 }
 @media (max-width: 380px) {
+  .court-totals .alt {
+    font-size: 1.0625rem;
+  }
   .big strong {
     font-size: min(3.25rem, 17cqi);
   }
@@ -3110,13 +4360,13 @@ main,
   .prs [aria-checked='true'],
   .segmented [aria-checked='true'],
   .chip[aria-pressed='true'],
-  .chips.scroll .chip[aria-pressed='true'],
   .chip.on {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
   }
-  .tabs [aria-current] {
+  .tabs [aria-current],
+  :is(.row, .line-main)[aria-current] {
     outline: 2px solid Highlight;
     outline-offset: -3px;
   }
@@ -3131,7 +4381,8 @@ main,
   .sheet {
     border: 1px solid;
   }
-  .strip p {
+  .strip p,
+  .ages p {
     border-bottom: 1px solid;
   }
   input[role='switch'] {
@@ -3179,4 +4430,112 @@ main,
     background: CanvasText;
     box-shadow: 0 0 0 2px Canvas;
   }
+}
+
+.pair .btn {
+  text-align: center;
+}
+/* Where the case is kept, under its label, with Keep and Clear. */
+.label-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.38;
+  color: var(--ink-2);
+}
+.keeps {
+  margin-top: 12px;
+}
+.keeps .foot {
+  margin-top: 0;
+}
+.keeps .foot + .foot {
+  margin-top: 8px;
+}
+.keeps .chips {
+  margin-top: 8px;
+}
+.keeps + .field {
+  margin-top: 16px;
+}
+.chip.red {
+  background: var(--yes);
+  color: var(--surface);
+  font-weight: 600;
+}
+.notice p > svg {
+  vertical-align: -3px;
+}
+/* One of several, with a mark at the left. Nothing is marked at the start. */
+.picks .row {
+  align-items: flex-start;
+  text-align: left;
+}
+.picks .row > i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 2px solid var(--ink-2);
+  border-radius: 50%;
+}
+.picks .row[aria-checked='true'] {
+  background: var(--soft);
+}
+.picks .row[aria-checked='true'] > i {
+  border: 7px solid var(--accent);
+}
+.sheet-body > section > h3.side {
+  margin-left: 4px;
+}
+/* A name and its value on one line, or on two where they do not fit. */
+.sum,
+.sum dd {
+  margin: 0;
+}
+.sum > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 8px 0;
+}
+.sum > div + div {
+  border-top: 1px solid var(--line);
+}
+.sum dt {
+  color: var(--ink-2);
+}
+.sum dd {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.open-points,
+.moved .plain {
+  margin: 0;
+  padding-left: 2.1rem;
+}
+.moved .plain {
+  padding-left: 1.1rem;
+}
+.open-points li + li,
+.moved .plain li + li {
+  margin-top: 8px;
+}
+.cmp.after {
+  margin-top: 8px;
+}
+/* What a later version changes about one count: its name, then each field. */
+.change > h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.change .cmp-row h4 {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-bottom: 6px;
 }

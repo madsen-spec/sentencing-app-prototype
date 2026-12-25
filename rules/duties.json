@@ -1,0 +1,931 @@
+{
+ "checked": "2026-12-25",
+ "duties": [
+  {
+   "id": "cps-notice",
+   "area": "children",
+   "roles": [
+    "employee",
+    "volunteer"
+   ],
+   "hours": 72,
+   "events": [
+    "arrest",
+    "summons",
+    "conviction",
+    "sentence",
+    "listing"
+   ],
+   "title": "Child-care and volunteer notice: 72 hours",
+   "to": "the administrator or designee of each employer and program",
+   "how": "In writing. Keep proof of delivery.",
+   "when": {
+    "sure": [
+     "childcare-permanent-list",
+     "childcare-aggravated-assault"
+    ],
+    "five": [
+     "childcare-drug-felony"
+    ],
+    "daycare": [
+     "childcare-daycare-violence",
+     "childcare-daycare-registry"
+    ],
+    "open": [
+     [
+      "childcare-promoting-prostitution-new",
+      "Whether the list reaches § 3027 is not settled. Give the notice as if it does."
+     ]
+    ]
+   },
+   "text": "An employee or volunteer covered by 23 Pa.C.S. § 6344 or § 6344.2 must give the administrator or designee written notice not later than 72 hours after an arrest for an offense that would bar the position, after a conviction for one, and after being told of a listing as a perpetrator in a founded or indicated report. Each event starts its own clock. Weekends and holidays count.",
+   "penalty": "A willful failure is a third-degree misdemeanor and a ground for discipline up to termination. § 6344.3(h).",
+   "after": "A withdrawn or reduced charge does not cancel a notice that was already due. The employer or program must then immediately require current clearances, at its own cost. § 6344.3(g)(2). An arrest alone is not a bar, but the employer decides whether the person keeps working in the meantime. § 6344.3(e).",
+   "short": "Written notice to the administrator or designee within 72 hours of an arrest, a conviction, or word of a founded or indicated listing. A withdrawn charge does not cancel it. A willful failure is a third-degree misdemeanor.",
+   "cite": "23 Pa.C.S. § 6344.3(g), (h)",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6344.3(g), (h)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.003..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6344(a), (c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6344.2(a), (c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.002..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "2014-12-31",
+   "version": "Act 153 of 2014, amended by Act 15 of 2015, eff. July 1, 2015",
+   "note": "No decision on § 6344.3 was found. Open for the attorney: whether 1 Pa.C.S. § 1908 leaves out a last day on a weekend, whether a conviction happens at the plea or verdict or at the sentence, whether a summons is an arrest, and who is covered at the edges."
+  },
+  {
+   "id": "school-notice",
+   "area": "children",
+   "roles": [
+    "school"
+   ],
+   "hours": 72,
+   "events": [
+    "arrest",
+    "summons",
+    "conviction",
+    "sentence"
+   ],
+   "title": "School employee notice: 72 hours",
+   "to": "the school’s administrator or designee",
+   "how": "In writing, on Form PDE-6004. Keep proof of delivery.",
+   "when": {
+    "sure": [
+     "school-lifetime",
+     "school-drug-felony",
+     "school-ten-year",
+     "school-five-year",
+     "school-dui-three-year"
+    ],
+    "open": [
+     [
+      "school-grade-unclear",
+      "The grade decides whether this offense is covered. Give the notice as if it is."
+     ],
+     [
+      "school-promoting-prostitution-new",
+      "Whether the School Code list reaches § 3027 is not settled. Give the notice as if it does."
+     ]
+    ]
+   },
+   "text": "A current or prospective school employee with direct contact with children must give written notice on Form PDE-6004 not later than 72 hours after an arrest for, and after a conviction of, an offense in § 1-111(e) or (f.1) of the Public School Code. That covers every first-, second- and third-degree felony, every first-degree misdemeanor, a repeat DUI graded as one, and the listed offenses whatever their grade.",
+   "penalty": "A willful failure is a ground for discipline up to termination or denial of employment, and it can be prosecuted under 18 Pa.C.S. § 4904. § 1-111(j)(6).",
+   "after": "Educators have the same 72 hours from a criminal complaint. § 2070.9a(c). Use the earliest event. The school must then require current clearances at its own cost, § 1-111(j)(5), and must report an educator’s misdemeanor or felony arrest to the state within 15 days of discovery. § 2070.9a(a)(2).",
+   "short": "Written notice on Form PDE-6004 within 72 hours of an arrest, and again of a conviction. A willful failure is a ground for termination and can be prosecuted.",
+   "cite": "24 P.S. § 1-111(j)(4), (6)",
+   "authority": [
+    {
+     "cite": "24 P.S. § 1-111(e), (f.1), (j)(4) to (6)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1949/0/0014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 P.S. § 2070.9a(a)(2), (c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa. Department of Education, Form PDE-6004",
+     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/educators/background-checks/arrest%20or%20conviction%20form-fillable.pdf",
+     "weight": "agency",
+     "read": true
+    }
+   ],
+   "from": "2012-06-30",
+   "version": "Act 82 of 2012; (j)(1) amended by Act 76 of 2019",
+   "note": "Unlike § 6344.3, this rule reaches a person who has only applied. The third-degree misdemeanor of § 6344.3(h) does not belong to it. Open for the attorney: whether § 6344.3 adds the listing notice for a school employee."
+  },
+  {
+   "id": "home-notice",
+   "area": "children",
+   "roles": [
+    "foster",
+    "host"
+   ],
+   "hours": 72,
+   "events": [
+    "arrest",
+    "summons",
+    "conviction",
+    "sentence",
+    "listing"
+   ],
+   "title": "Foster, adoptive or host home notice: 72 hours",
+   "to": "the agency that approved or placed the home",
+   "how": "In writing. Keep proof of delivery.",
+   "when": {
+    "sure": [
+     "childcare-permanent-list",
+     "childcare-aggravated-assault"
+    ],
+    "open": [
+     [
+      "childcare-drug-felony",
+      "Whether this rule reaches a drug felony without the five-year limit is not settled. Give the notice."
+     ],
+     [
+      "childcare-daycare-violence",
+      "Whether this rule reaches the offenses listed only for day care is not settled. Give the notice."
+     ],
+     [
+      "childcare-daycare-registry",
+      "Whether this rule reaches the offenses listed only for day care is not settled. Give the notice."
+     ],
+     [
+      "childcare-promoting-prostitution-new",
+      "Whether the list reaches § 3027 is not settled. Give the notice as if it does."
+     ]
+    ]
+   },
+   "text": "A foster parent or prospective adoptive parent must tell the agency in writing within 72 hours when the parent, or a person over 18 who lives in the home, is arrested for or convicted of a listed offense, or is told of a listing as a perpetrator in a founded or indicated report. Any other change in who lives in the home is due within 30 days.",
+   "penalty": "If a foster parent knowingly fails to submit material information that would disqualify the parent, the county agency must immediately seek court authorization to remove the child. § 6344(d)(6). The crime in § 6344.3(h) is not written for this notice.",
+   "after": "In a family living home, a community home for people with an intellectual disability, or a host home for children, the resident gives the notice.",
+   "short": "Written notice to the agency within 72 hours when a parent, or a person over 18 in the home, is arrested, convicted or listed. Other household changes are due within 30 days.",
+   "cite": "23 Pa.C.S. § 6344(d)(4.1), (5), (d.3)",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6344(d)(4.1), (5), (6), (d.3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "2014-12-31",
+   "version": "Act 153 of 2014, eff. Dec. 31, 2014; present wording and § 6344(d.3) from Act 15 of 2015, eff. July 1, 2015",
+   "note": "This notice has no 30-day test for the resident. The approval rules in § 6344(o) and (p) do. Open for the attorney: whether “over 18” reaches a person who is exactly 18."
+  },
+  {
+   "id": "gun-pending",
+   "area": "guns",
+   "title": "Guns while the case is open",
+   "starts": "The filing of an information or an indictment. A complaint alone does not start it.",
+   "last": "It lasts until the case ends.",
+   "who": "The person charged",
+   "to": "nobody: this is a ban, not a notice",
+   "how": "Look at the docket for the information or indictment. Ask today about guns the person already owns. Write down what was advised and when.",
+   "when": {
+    "sure": [
+     "fa-fed-922n"
+    ],
+    "open": [
+     [
+      "fa-fed-g1-business",
+      "business"
+     ],
+     [
+      "fa-fed-g1-unknown",
+      "grade"
+     ],
+     [
+      "fa-fed-g1-drug2",
+      "ungraded"
+     ]
+    ]
+   },
+   "text": "Once an information or an indictment for this offense is filed, and until the case ends, 18 U.S.C. § 922(n) bars shipping or transporting guns or ammunition in interstate or foreign commerce, and receiving any that moved in it. A criminal complaint alone does not start it. The statute does not name possession. Bail terms, a protection order or another ban may still bar it.",
+   "after": "The license to carry is a separate question under state law, and a pending charge can end it. 18 Pa.C.S. § 6109(e)(1)(viii), (i). A conviction starts other bans, on possession.",
+   "short": "While an information or indictment is pending, federal law bars shipping, transporting and receiving guns or ammunition. It does not name possession, and a complaint alone does not start it.",
+   "cite": "18 U.S.C. § 922(n)",
+   "authority": [
+    {
+     "cite": "18 U.S.C. § 922(n)",
+     "url": "https://uscode.house.gov/us/usc/t18/s922/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 921(a)(14), (a)(20)",
+     "url": "https://uscode.house.gov/us/usc/t18/s921/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6109(e)(1)(viii), (i)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Through P.L. 119-162 (Dec. 17, 2026)",
+   "note": "A state misdemeanor with a maximum of two years or less is outside, § 921(a)(20)(B). §§ 4107, 4119 and 7309 stay open under § 921(a)(20)(A) until the attorney decides. A case that has ended no longer counts, so the row leaves with a plea or verdict on the count."
+  },
+  {
+   "id": "gun-plea",
+   "area": "guns",
+   "title": "Gun bans at the plea or verdict",
+   "starts": "The plea or verdict. The maximum counts, whatever the sentence.",
+   "last": "There is no time afterward under federal law. Decide before the plea.",
+   "who": "The person charged",
+   "to": "nobody: this is a ban, not a notice",
+   "how": "Ask about every gun, all ammunition and every license before the plea. Plan the lawful transfer first, and keep the receipts.",
+   "when": {
+    "sure": [
+     "fa-fed-g1",
+     "fa-fed-g1-dui",
+     "fa-pa-enumerated",
+     "fa-pa-drug",
+     "fa-pa-c10"
+    ],
+    "open": [
+     [
+      "fa-fed-g1-business",
+      "business"
+     ],
+     [
+      "fa-fed-g1-unknown",
+      "grade"
+     ],
+     [
+      "fa-fed-g1-repeat",
+      "repeat"
+     ],
+     [
+      "fa-fed-g1-drug2",
+      "ungraded"
+     ]
+    ]
+   },
+   "text": "The bans start with the plea or verdict, before any sentence. Federal law bars possessing guns and ammunition if the statute allows more than one year, or more than two for a state misdemeanor, 18 U.S.C. § 922(g)(1). It has no transfer period. Pennsylvania has a ban of its own for listed offenses and for drug offenses over two years, 18 Pa.C.S. § 6105. Each ban has its own basis, start and relief.",
+   "after": "Federal: a conviction that was expunged, set aside or pardoned, or civil rights restored without a limit on guns, § 921(a)(20), or relief under § 925(c). Pennsylvania: relief under § 6105(d). Relief from one ban does not end the other.",
+   "short": "Federal law bars possession of guns and ammunition from the plea or verdict, with no transfer period. The Pennsylvania ban is separate and has its own relief.",
+   "cite": "18 U.S.C. § 922(g)(1); 18 Pa.C.S. § 6105",
+   "authority": [
+    {
+     "cite": "18 U.S.C. § 922(g)(1)",
+     "url": "https://uscode.house.gov/us/usc/t18/s922/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 921(a)(14), (a)(20)",
+     "url": "https://uscode.house.gov/us/usc/t18/s921/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6105(a), (b), (c), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6102 (“conviction”)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Through P.L. 119-162 (Dec. 17, 2026)",
+   "note": "Open for the attorney: Getkin, 251 A.3d 425 n.7, speaks of a conviction together with a judgment of sentence, and Appleby says in passing “not a guilty plea”. § 6102 counts the plea or verdict, so the earlier day is shown. A constitutional challenge to § 922(g)(1) is relief to litigate and never takes the ban off the page."
+  },
+  {
+   "id": "gun-domestic",
+   "area": "guns",
+   "title": "Domestic conviction: turn in guns in 24 hours",
+   "starts": "The plea or verdict for a misdemeanor crime of domestic violence.",
+   "last": "24 hours after the conviction, or the shorter time the court sets.",
+   "who": "The person convicted",
+   "to": "the municipal police (the State Police where there is none) or a licensed dealer, and licenses to the sheriff",
+   "how": "With counsel, on the terms of the court’s order. Keep the receipt or the dealer’s affidavit and file the proof that the order asks for.",
+   "when": {
+    "open": [
+     [
+      "fa-fed-g9",
+      "relation"
+     ],
+     [
+      "fa-pa-dv",
+      "relation"
+     ],
+     [
+      "fa-fed-g9-review",
+      "domestic",
+      "dv"
+     ],
+     [
+      "fa-pa-dv-review",
+      "domestic",
+      "dv"
+     ]
+    ]
+   },
+   "text": "A misdemeanor crime of domestic violence bars guns under 18 U.S.C. § 922(g)(9) and 18 Pa.C.S. § 6105(c)(9). The court must order every gun given to the police or a licensed dealer within 24 hours of conviction, or in a shorter time that it sets. Only a named gun that cannot be reached in that time gets a later date. Any license to carry goes to the sheriff in the same time. The 60-day period does not apply.",
+   "penalty": "Failing to give up a gun, another weapon or ammunition is a second-degree misdemeanor. 18 Pa.C.S. § 6105.2(h).",
+   "after": "Relief from the state ban is under 18 Pa.C.S. § 6105(d). Relief from the federal ban is separate, 18 U.S.C. § 921(a)(33).",
+   "short": "If the victim was a spouse, a co-parent or someone who lived with the person, every gun goes to the police or a licensed dealer within 24 hours of conviction, and any license to the sheriff.",
+   "cite": "18 Pa.C.S. § 6105.2",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6105.2",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.002..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6105(c)(9), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 922(g)(9)",
+     "url": "https://uscode.house.gov/us/usc/t18/s922/",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Read as in force January 1, 2026",
+   "note": "The app shows the date only when the charge says that the victim is family or a partner, and asks first when it does not. Whether a dating partner counts under § 6105(c)(9) is not settled."
+  },
+  {
+   "id": "gun-transfer",
+   "area": "guns",
+   "title": "Last day to sell or transfer guns under state law",
+   "starts": "The plea or verdict.",
+   "last": "Day 60 at the latest. A reasonable time may be shorter. It is not moved for a weekend.",
+   "who": "The person convicted, or another eligible person or counsel for them",
+   "to": "an eligible person outside the household, by a lawful transfer",
+   "how": "With counsel. Keep the record of the sale or transfer. The person does not handle a gun to do it.",
+   "when": {
+    "sure": [
+     "fa-pa-enumerated",
+     "fa-pa-drug"
+    ],
+    "open": [
+     [
+      "fa-pa-invol",
+      "fact"
+     ],
+     [
+      "fa-pa-theft2",
+      "second"
+     ],
+     [
+      "fa-pa-extortion",
+      "fact"
+     ],
+     [
+      "fa-pa-falsereport",
+      "fact"
+     ],
+     [
+      "fa-pa-impersonate",
+      "fact"
+     ],
+     [
+      "fa-pa-drug-prior",
+      "repeat"
+     ],
+     [
+      "fa-pa-inchoate2",
+      "fact"
+     ]
+    ]
+   },
+   "text": "After a conviction that brings the state ban, a reasonable time, at most 60 days, is allowed only to sell or transfer guns to an eligible person outside the household, 18 Pa.C.S. § 6105(a)(2)(i). It is not permission to keep or use them. A reasonable time may be shorter. Federal law has no such period. Jail does not extend it: another eligible person or counsel can arrange the transfer.",
+   "after": "The period never applies to a ban under a protection order or after a domestic violence conviction. There the time is 24 hours.",
+   "short": "At most 60 days, and only to sell or transfer guns to an eligible person outside the household. It is not permission to keep or use them, and federal law has no such period.",
+   "cite": "18 Pa.C.S. § 6105(a)(2)(i)",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6105(a)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Appleby, 856 A.2d 191 (Pa. Super. 2004)",
+     "url": "https://static.case.law/a2d/856/html/0191-01.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Read as in force December 25, 2026",
+   "note": "Appleby counts the 60 days from the conviction, not from the sentence or from release. Whether a person may hold a gun at all during the period is a question for the attorney. The app says no."
+  },
+  {
+   "id": "gun-license",
+   "area": "guns",
+   "title": "License to carry: turn it in",
+   "before": "License to carry: a plea can end it",
+   "starts": "The sheriff’s notice. For many offenses the charge alone is enough for it.",
+   "last": "The fifth day after the notice is received, or 24 hours where a protection order or a domestic conviction says so.",
+   "who": "The person who holds the license",
+   "to": "the sheriff",
+   "how": "Hand it in to the sheriff and keep a receipt.",
+   "when": {
+    "sure": [
+     "fa-ltcf-year",
+     "fa-ltcf-drug-year"
+    ],
+    "open": [
+     [
+      "fa-ltcf-business",
+      "business"
+     ],
+     [
+      "fa-ltcf-unknown",
+      "grade"
+     ],
+     [
+      "fa-fed-g1-drug2",
+      "ungraded"
+     ]
+    ],
+    "convicted": [
+     "fa-ltcf-drug",
+     "fa-ltcf-enumerated",
+     "fa-ltcf-c10"
+    ],
+    "convictedOpen": [
+     [
+      "fa-pa-extortion",
+      "fact"
+     ],
+     [
+      "fa-pa-falsereport",
+      "fact"
+     ],
+     [
+      "fa-pa-impersonate",
+      "fact"
+     ]
+    ]
+   },
+   "text": "A pending charge with a maximum over one year, or over two for a state misdemeanor, bars a license to carry. So does a conviction under the Drug Act, whatever the grade, or of an offense listed in § 6105. The sheriff must revoke the license, and it must be turned in within five days of receiving the notice. A protection order or a domestic violence conviction can require it within 24 hours. The earlier time controls.",
+   "after": "After a conviction that bars guns, the court tells the sheriff within seven days. 18 Pa.C.S. § 6109(i.1)(1).",
+   "short": "A charge over one year (over two for a misdemeanor) bars a license to carry, and so does any conviction under the Drug Act or of an offense listed in § 6105. It is due within five days of the sheriff’s notice, and sooner under some orders.",
+   "cite": "18 Pa.C.S. § 6109(e)(1)(ii), (iii), (viii), (i)",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6109(e)(1)(ii), (iii), (viii), (xiii), (i)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.009.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6102 (“conviction”)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Read as in force January 1, 2026",
+   "note": "Section 6102 takes out misdemeanors with a maximum of two years or less and offenses on the regulation of business. A conviction can still bar the license under another clause of § 6109(e)(1). A notice from the sheriff starts its five days whatever the reason in it."
+  },
+  {
+   "id": "order-surrender",
+   "area": "orders",
+   "title": "Protection order: turn in guns in 24 hours",
+   "starts": "Service of a temporary order, or entry of a final one.",
+   "last": "24 hours later, or the close of the next business day if the sheriff’s offices are closed. A time in the order controls.",
+   "who": "The person under the order",
+   "to": "the sheriff or the police, or by one of the routes below",
+   "how": "With counsel, as the order says. Get a receipt and file the proof that the order asks for.",
+   "when": {},
+   "text": "An active order that requires it means that guns and gun licenses must be turned in within 24 hours of service of a temporary order or entry of a final one, 23 Pa.C.S. § 6108(a)(7). If the sheriff’s offices are closed, the time runs to the close of the next business day. A time in the order controls. Other weapons and ammunition are due if the order lists them. The 60-day period does not apply.",
+   "penalty": "Keeping them against the order is a second-degree misdemeanor. 18 Pa.C.S. § 6105(a.1)(2).",
+   "after": "The sheriff or the police can always take them. A licensed dealer can under a final order, § 6108.2. An attorney can hold them under any order with a signed agreement and the sheriff’s permit, and so can a licensed commercial armory, § 6108.3. A friend or relative who takes them outside these routes may commit a crime, 18 Pa.C.S. § 6105(a.1)(3).",
+   "short": "Guns and licenses go in within 24 hours of service of a temporary order or entry of a final one. The sheriff or police, a dealer under a final order, or an attorney with an agreement and a permit can take them.",
+   "cite": "23 Pa.C.S. § 6108(a)(7)",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6108(a)(7), (a.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.008.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6108.2",
+     "url": "https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-6108-2/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6108.3",
+     "url": "https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-6108-3/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6105(a)(2)(ii), (a.1), (c)(6)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.Civ.P. 1905",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/231/chapter1900/s1905.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Read as in force January 1, 2026",
+   "note": "The statute counts a final order from its entry. The form in Pa.R.Civ.P. 1905 counts from service, so the earlier of the two leads. A safekeeper under § 6108.3 who gives guns back early commits a first-degree misdemeanor, § 6105(a.1)(5). One who took them outside the routes has a defense if the sheriff is told promptly, (a.1)(4)."
+  },
+  {
+   "id": "order-force",
+   "area": "orders",
+   "title": "A protection order is its own case",
+   "starts": "Service of the order.",
+   "last": "Its last day, or the day a court ends it.",
+   "who": "The person under the order",
+   "to": "nobody: it has to be obeyed",
+   "how": "Get the order, the proof of service and the docket. Read the terms on contact, home, children and guns. Only the court can change them.",
+   "when": {},
+   "text": "A protection from abuse order comes from a civil case of its own. Dropping, reducing or settling a charge here does not change it. It ends on its last day or when a court ends it. A contempt case that is filed before the last day and not yet decided carries it on, 23 Pa.C.S. § 6108(e)(1)(ii). Until then every part of it has to be obeyed.",
+   "after": "While an order is active, an arrest for violating it means that officers must seize the guns. 23 Pa.C.S. § 6113(b).",
+   "short": "The order stays in force whatever happens to a charge here. Only its last day or a court ends it, and an open contempt case carries it on.",
+   "cite": "23 Pa.C.S. §§ 6108(e), 6114(d)",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6108(a), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.008.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6114(d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.014.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6110",
+     "url": "https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-6110/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 922(g)(8)",
+     "url": "https://uscode.house.gov/us/usc/t18/s922/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 U.S.C. § 921(a)(32)",
+     "url": "https://uscode.house.gov/us/usc/t18/s921/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 6105(c)(6)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Read as in force January 1, 2026",
+   "note": "The federal ban needs all of § 922(g)(8): notice and a hearing, an intimate partner, a term against harassing, stalking or threatening, and a finding of a credible threat or a term that bars force. The state ban in § 6105(c)(6) is separate. Whether an agreed final order without gun terms brings the state ban is not settled."
+  },
+  {
+   "id": "contempt-case",
+   "area": "orders",
+   "title": "Contempt of a protection order",
+   "starts": "The filing of the complaint, the charge or the petition.",
+   "last": "The hearing is to be scheduled within ten days of filing.",
+   "who": "The person accused, with a lawyer",
+   "to": "the court that hears it",
+   "how": "Get the order, the proof of service, the docket and the paper that says what was done. Ask for the hearing date today.",
+   "when": {},
+   "text": "Contempt of a protection order is a case of its own, 23 Pa.C.S. § 6114. The sentence is a fine of $300 to $1,000 with up to six months in jail, or the same fine with up to six months of supervised probation. There is no jury, and there is a right to a lawyer. The hearing is to be scheduled within ten days of filing, § 6113(f). No guideline range applies. Dropping a charge here does not end it.",
+   "after": "After a conviction the court must extend the order if the plaintiff asks, § 6114(b)(4). Both the county of the order and the county of the violation can hear the case, § 6114(a.1).",
+   "short": "A fine of $300 to $1,000 with up to six months in jail or on supervised probation. The hearing is to be scheduled within ten days of filing. Dropping another charge does not end it.",
+   "cite": "23 Pa.C.S. §§ 6113(f), 6114",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6114(a.1), (b), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.014.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6113(b), (f)",
+     "url": "https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-6113/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6113.1",
+     "url": "https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-6113-1/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6114.1",
+     "url": "https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-6114-1/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "204 Pa. Code §§ 303a.2(a)(2), 303a.4(e)(7)(i)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/204/chapter303a/s303a.2.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Read as in force January 1, 2026",
+   "note": "Open for the attorney: whether the ten days are the time to schedule the hearing or to hold it, and whether the $300 can be left out, because § 6114(b) says that the sentence “may include” the fine."
+  },
+  {
+   "id": "contempt-approval",
+   "area": "orders",
+   "title": "Private complaint: the District Attorney’s answer",
+   "starts": "A private complaint of contempt. A charge by the police does not need this step.",
+   "last": "No day is set. The answer is due without unreasonable delay.",
+   "who": "The District Attorney of the county",
+   "to": "the person who filed the complaint, with reasons if it is disapproved",
+   "how": "Check the docket and ask the District Attorney’s office whether the complaint was approved, and on what day.",
+   "when": {},
+   "text": "In every county the District Attorney must approve a private complaint of contempt, Pa.R.Crim.P. 506, and only the Commonwealth may prosecute it, Commonwealth v. Fleissner, 2026 PA Super 260. If the complaint is disapproved, the person who filed it may petition the Court of Common Pleas, Rule 506(B)(2). The contempt case is not over until then.",
+   "after": "If a private person or a private lawyer is prosecuting the case, raise Fleissner at once. Its note 17 leaves open whether a court may ever appoint private counsel when the District Attorney refuses.",
+   "short": "In every county the District Attorney approves or disapproves a private complaint, and only the Commonwealth may prosecute it. After a disapproval the complainant may petition the Court of Common Pleas.",
+   "cite": "Pa.R.Crim.P. 506",
+   "authority": [
+    {
+     "cite": "Pa.R.Crim.P. 506",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/234/chapter5/s506.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Fleissner, 2026 PA Super 260 (Nov. 30, 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A13017-26o%20-%20107014631382956917.pdf",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "2026-11-30",
+   "version": "Fleissner was decided November 30, 2026",
+   "note": "The time to ask the Supreme Court of Pennsylvania for review of Fleissner runs to December 30, 2026. Check the docket before relying on it."
+  },
+  {
+   "id": "contempt-local",
+   "area": "orders",
+   "title": "Northampton County: where a contempt case starts",
+   "starts": "A private complaint of contempt for a noneconomic violation, or a civil contempt petition, filed on or after December 14, 2026.",
+   "last": "The hearing is to be scheduled within ten days of approval.",
+   "who": "The PFA Office, the District Attorney and the Motions Judge",
+   "to": "the PFA Office of Northampton County",
+   "how": "Check the date of filing, the approval and the service on the docket. Keep a copy of the local order.",
+   "when": {},
+   "text": "Northampton County only (Administrative Order 2026-13, 56 Pa.B. 8203). A private complaint of contempt for a noneconomic violation, or a civil petition for any violation, starts at the PFA Office. The District Attorney approves or disapproves a criminal complaint. If approved, the Motions Judge schedules a hearing within ten days and may approve a warrant, and the sheriff serves it. Police charges are not covered.",
+   "after": "The District Attorney prosecutes an approved complaint. A civil petition goes to the Motions Judge, who issues a rule to show cause, with no review by the District Attorney.",
+   "short": "Northampton County only, Administrative Order 2026-13: the PFA Office, then the District Attorney, then a hearing within ten days of approval. No other county’s local rule is in the app.",
+   "cite": "Northampton Cnty. Admin. Order 2026-13, 56 Pa.B. 8203",
+   "authority": [
+    {
+     "cite": "Northampton County Administrative Order 2026-13, 56 Pa.B. 8203 (Dec. 26, 2026)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-52/1902.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.Crim.P. 506",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/234/chapter5/s506.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.J.A. 103(d)(5)(iii), (8)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s103.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "2026-12-14",
+   "version": "Dated December 14, 2026, published December 26, 2026",
+   "note": "The order says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication, to January 25, 2027. Rule 103(d)(8) says that no paper may be refused because of a local rule. It covers temporary and final orders, not emergency ones. No local rule of another county is in the app."
+  },
+  {
+   "id": "custody-first-serve",
+   "area": "custody",
+   "title": "Custody form, first one: serve it",
+   "starts": "Service of the custody papers on the person.",
+   "last": "One day before the first in-person contact with the court, or day 30 after service, whichever is first.",
+   "who": "The person who answers the custody case. Only the party signs.",
+   "to": "every other party",
+   "how": "Serve the Criminal Record/Abuse History form, with counsel’s review of each answer. Keep proof of service.",
+   "when": {
+    "sure": [
+     "civ-custody-listed"
+    ],
+    "open": [
+     [
+      "civ-custody-drug",
+      "Whether the custody list reaches this drug offense is not settled. Report it as if it does."
+     ]
+    ]
+   },
+   "text": "Before the first in-person contact with the custody court, the party who answers the case must serve the Criminal Record/Abuse History form by one day before that contact or within 30 days of service of the pleading, whichever is first, Pa.R.Civ.P. 1915.3-2(a)(3)(i). The party who starts the case serves and files it with the pleading. Household members and pending listed charges count.",
+   "after": "Filing is a separate step with its own date. A change after the form is in, and before the first contact, calls for a corrected form at once.",
+   "short": "The answering party serves the first form one day before the first in-person contact or within 30 days of service of the pleading, whichever is first.",
+   "cite": "Pa.R.Civ.P. 1915.3-2(a)(3)(i)",
+   "authority": [
+    {
+     "cite": "Pa.R.Civ.P. 1915.3-2(a)(2), (3), (c)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/231/chapter1915/s1915.3-2.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 5329(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.J.A. 107(a), (b)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s107.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "2025-07-01",
+   "version": "In force since July 1, 2025",
+   "note": "The rule does not say what happens to a change between the first form and the first contact. The app tells the attorney to send a corrected form at once."
+  },
+  {
+   "id": "custody-first-file",
+   "area": "custody",
+   "title": "Custody form, first one: file it",
+   "starts": "Service of the custody papers on the person.",
+   "last": "The day of the first in-person contact with the court, or day 30 after service, whichever is first.",
+   "who": "The person who answers the custody case. Only the party signs.",
+   "to": "the custody court",
+   "how": "File the same form with the court. Keep the stamped copy.",
+   "when": {
+    "sure": [
+     "civ-custody-listed"
+    ],
+    "open": [
+     [
+      "civ-custody-drug",
+      "Whether the custody list reaches this drug offense is not settled. Report it as if it does."
+     ]
+    ]
+   },
+   "text": "The first Criminal Record/Abuse History form must also be filed with the court, by the first in-person contact or within 30 days of service of the pleading, whichever is first, Pa.R.Civ.P. 1915.3-2(a)(3)(ii). Serving it and filing it are two steps, each with its own date.",
+   "after": "The form asks about the person and about everyone in the household.",
+   "short": "The first form is filed by the first in-person contact or within 30 days of service of the pleading, whichever is first. Serving it is a separate step.",
+   "cite": "Pa.R.Civ.P. 1915.3-2(a)(3)(ii)",
+   "authority": [
+    {
+     "cite": "Pa.R.Civ.P. 1915.3-2(a)(3), (c)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/231/chapter1915/s1915.3-2.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.J.A. 107(a), (b)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s107.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "2025-07-01",
+   "version": "In force since July 1, 2025",
+   "note": "A last day on a weekend or a legal holiday moves forward under Pa.R.J.A. 107(b). The app prints the calendar day as the safe one."
+  },
+  {
+   "id": "custody-serve",
+   "area": "custody",
+   "title": "Custody form, update: serve it",
+   "starts": "A change that the form asks about: a listed charge, a plea, a conviction, a program, or a contempt case, of the person or of someone in the household.",
+   "last": "The fifth day after the change, or one day before a proceeding, whichever is first.",
+   "who": "The person in the custody case. Only the party signs.",
+   "to": "every other party",
+   "how": "Serve the updated form, with counsel’s review of each answer. Keep proof of service.",
+   "when": {
+    "sure": [
+     "civ-custody-listed"
+    ],
+    "open": [
+     [
+      "civ-custody-drug",
+      "Whether the custody list reaches this drug offense is not settled. Report it as if it does."
+     ]
+    ]
+   },
+   "text": "After the first in-person contact with the custody court, a party must serve an updated Criminal Record/Abuse History form no later than the fifth day after a change in circumstances, or at least one day before a proceeding, whichever is first, Pa.R.Civ.P. 1915.3-2(a)(4)(i). Household members and pending listed charges count. The duty goes on after a final order.",
+   "after": "Filing is a separate step with its own date. While a listed charge is pending, the other party can ask for an expedited hearing. 23 Pa.C.S. § 5330.",
+   "short": "Serve the updated form no later than the fifth day after the change, or one day before a proceeding, whichever is first. Household members count.",
+   "cite": "Pa.R.Civ.P. 1915.3-2(a)(4)(i)",
+   "authority": [
+    {
+     "cite": "Pa.R.Civ.P. 1915.3-2(a)(4), (5), (c)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/231/chapter1915/s1915.3-2.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 5329(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 5330",
+     "url": "https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-5330/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.J.A. 107(a), (b)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s107.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "2025-07-01",
+   "version": "In force since July 1, 2025",
+   "note": "The rule does not define a change in circumstances. A listed charge, plea, conviction, program or contempt case is treated as one. An arrest without a charge, or an offense that is not on the list, goes to the attorney. An action for a protection order that also seeks custody needs the form too."
+  },
+  {
+   "id": "custody-file",
+   "area": "custody",
+   "title": "Custody form, update: file it",
+   "starts": "The same change.",
+   "last": "Day 14 after the change, or five days before a proceeding, whichever is first.",
+   "who": "The person in the custody case. Only the party signs.",
+   "to": "the custody court",
+   "how": "File the updated form with the court. Keep the stamped copy.",
+   "when": {
+    "sure": [
+     "civ-custody-listed"
+    ],
+    "open": [
+     [
+      "civ-custody-drug",
+      "Whether the custody list reaches this drug offense is not settled. Report it as if it does."
+     ]
+    ]
+   },
+   "text": "The updated form must also be filed with the court within 14 days of the change, or five days before a proceeding, whichever is first, Pa.R.Civ.P. 1915.3-2(a)(4)(ii). Serving it and filing it are two steps, each with its own date. Close to a hearing the filing date can come before the serving date.",
+   "after": "The court may impose sanctions for a missing form, and the judge decides about good cause, Rule 1915.3-2(a)(5). A late form is still filed at once.",
+   "short": "File the updated form within 14 days of the change, or five days before a proceeding, whichever is first. Serving it is a separate step.",
+   "cite": "Pa.R.Civ.P. 1915.3-2(a)(4)(ii)",
+   "authority": [
+    {
+     "cite": "Pa.R.Civ.P. 1915.3-2(a)(4), (5), (c)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/231/chapter1915/s1915.3-2.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.J.A. 107(a), (b)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s107.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "2025-07-01",
+   "version": "In force since July 1, 2025",
+   "note": "Pa.R.J.A. 107 does not say what happens when a date counted back from a hearing falls on a weekend or holiday. The app prints the business day before and says so."
+  }
+ ]
+}

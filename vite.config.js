@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
+import { releasePrint, versionsPlugin } from './tools/prints.mjs';
 const { version } = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 /* The calculator's modules were written for a page and for Node. In a bundle they must take their browser branch and attach to `self`. */
 const engine = {
@@ -43,7 +44,7 @@ const webTest = {
   closeBundle() {
     const files = fs
         .readdirSync('dist-web', { recursive: true, withFileTypes: true })
-        .filter(f => f.isFile() && !/\.woff$|^sw\.js$/.test(f.name))
+        .filter(f => f.isFile() && !/\.woff$|^(sw\.js|version\.json)$/.test(f.name))
         .map(f => (f.parentPath + '/' + f.name).replace(/\\/g, '/').replace(/^dist-web\//, ''))
         .sort(),
       page = fs.readFileSync('dist-web/index.html', 'utf8'),
@@ -53,9 +54,14 @@ const webTest = {
     fs.writeFileSync(
       'dist-web/sw.js',
       worker
-        .replace("'KEY'", `'colloquy-${hash.digest('hex').slice(0, 12)}'`)
+        .replace("'KEY'", `'colloquy2-${hash.digest('hex').slice(0, 12)}'`)
         .replace("['FILES']", JSON.stringify(['./', ...files.filter(f => f !== 'index.html')]))
         .replace("['MAIN']", JSON.stringify(files.filter(f => f.startsWith('assets/') && page.includes(f)))),
+    );
+    /* A running copy asks for this file to learn whether another one has been published (src/app/update.js). The browser never keeps it. */
+    fs.writeFileSync(
+      'dist-web/version.json',
+      JSON.stringify({ version, release: releasePrint(import.meta.dirname).all }) + '\n',
     );
   },
 };
@@ -63,8 +69,13 @@ export default defineConfig(({ mode }) => ({
   base: './',
   publicDir: mode === 'web' ? 'web/app' : 'public',
   resolve: { alias: { html2canvas: '/src/app/empty.js', canvg: '/src/app/empty.js', dompurify: '/src/app/empty.js' } }, // jsPDF options this app does not use
-  plugins: [engine, preact(), ...(mode === 'web' ? [webTest] : [])],
-  define: { __WEB_TEST__: JSON.stringify(mode === 'web'), __VERSION__: JSON.stringify(version) },
+  plugins: [engine, versionsPlugin(import.meta.dirname), preact(), ...(mode === 'web' ? [webTest] : [])],
+  /* Only the web version has an address where it can ask for a newer copy (src/app/update.js). */
+  define: {
+    __WEB_TEST__: JSON.stringify(mode === 'web'),
+    __UPDATES__: JSON.stringify(mode === 'web'),
+    __VERSION__: JSON.stringify(version),
+  },
   build: {
     outDir: mode === 'web' ? 'dist-web' : 'dist',
     target: ['es2020', 'safari15'],

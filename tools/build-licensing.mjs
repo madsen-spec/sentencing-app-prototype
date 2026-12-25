@@ -1,6 +1,7 @@
 /* node tools/build-licensing.mjs  -> rules/licensing.json and rules/boards.json
  * Sources: 49 Pa. Code §§ 43b.401-.452 (current through 56 Pa.B. 6640), 63 Pa.C.S. ch. 31 as amended by Act 41 of 2026, 42 Pa.C.S. § 9714(g), the practice acts.
- * S(...) below is each board's schedule, item by item, with its paragraph number. Items the Commission's offense list does not carry are in "unlisted". */
+ * S(...) below is each board's schedule, item by item, with its paragraph number. Items the Commission's offense list does not carry are in "unlisted".
+ * 62 P.S. § 1407 is in both: the app has a line of its own for it (src/engine/unlisted.mjs), so the schedules that name it reach that line. */
 import fs from 'node:fs';
 const DATE = '2026-12-23';
 const code = n =>
@@ -139,7 +140,7 @@ const B = [
     health: true,
     drug: 'i',
     para: 3,
-    s: S('i 2713,ii 4913'),
+    s: S('i 2713,ii 4913,iv 62:1407'),
     unlisted: [...HC, '63 P.S. §§ 625.701 and 625.702 (Chiropractic Practice Act offenses)', ...FEDHC],
     auto: { cite: 'Chiropractic Practice Act § 506(e), 63 P.S. § 625.506(e)', url: act(1986, 188), ten: '§ 527(b)' },
   },
@@ -186,7 +187,7 @@ const B = [
     drug: 'iii',
     para: 3,
     tenFor: ['a dentist', 'dental hygienists or expanded function dental assistants'],
-    s: [...S('i 4913'), ...drug('v', [33])],
+    s: [...S('i 4913,vi 62:1407'), ...drug('v', [33])],
     unlisted: [...FEDHC, ...HC, '63 P.S. § 129 (Dental Law offenses)', '63 P.S. § 390-8 (Pharmacy Act offenses)'],
     auto: {
       cite: 'The Dental Law § 5.1 (Act of May 1, 1933, P.L. 216, No. 76)',
@@ -271,7 +272,7 @@ const B = [
       'a physician, physician assistant, midwife, prosthetist, orthotist, pedorthist or orthotic fitter',
       'the other licenses this Board issues',
     ],
-    s: [...S('i 2713,ii 2713.1,iii 3212,iv 3216,v 4305,vi 4913,vii 4958'), ...drug('x')],
+    s: [...S('i 2713,ii 2713.1,iii 3212,iv 3216,v 4305,vi 4913,vii 4958,xi 62:1407'), ...drug('x')],
     unlisted: [
       HC[0],
       '23 Pa.C.S. § 6346 (failure to cooperate in child abuse investigation)',
@@ -309,7 +310,7 @@ const B = [
     para: 3,
     s: [
       ...S(
-        'i 2505,ii 2605,iii 2713,iv 2713.1,v 3212,vi 3216,vii 4305,viii 4906.1,ix 4913,x 4958,xi 5106,xii 5112,xiii 5510,xiv 7508.2,xv 7509',
+        'i 2505,ii 2605,iii 2713,iv 2713.1,v 3212,vi 3216,vii 4305,viii 4906.1,ix 4913,x 4958,xi 5106,xii 5112,xiii 5510,xiv 7508.2,xv 7509,xxii 62:1407',
       ),
       ...drug('xix'),
     ],
@@ -336,7 +337,7 @@ const B = [
     short: 'Nursing home administrators',
     licenses: ['Nursing home administrator'],
     sec: 439,
-    s: S('i 2505,ii 2713,iii 2713.1,iv 4911,v 4913,vi 5106,vii 5112,viii 5510,ix 7509'),
+    s: S('i 2505,ii 2713,iii 2713.1,iv 4911,v 4913,vi 5106,vii 5112,viii 5510,ix 7509,xii 62:1407'),
     unlisted: [
       ...FEDHC,
       HC[1],
@@ -355,7 +356,7 @@ const B = [
     licenses: ['Occupational therapist', 'Occupational therapy assistant'],
     sec: 440,
     health: true,
-    s: S('i 2713,ii 4913'),
+    s: S('i 2713,ii 4913,iv 62:1407'),
     unlisted: [
       ...HC,
       '63 P.S. § 1516 (practice act offenses)',
@@ -397,7 +398,7 @@ const B = [
     drug: 'viii',
     para: 3,
     tenFor: ['an osteopathic physician', 'the other licenses this Board issues'],
-    s: [...S('i 2713,ii 2713.1,iii 3212,iv 3216,v 4305,vi 4913,vii 4958'), ...drug('x')],
+    s: [...S('i 2713,ii 2713.1,iii 3212,iv 3216,v 4305,vi 4913,vii 4958,xi 62:1407'), ...drug('x')],
     unlisted: [
       HC[0],
       '23 Pa.C.S. § 6346 (failure to cooperate in child abuse investigation)',
@@ -416,7 +417,7 @@ const B = [
     health: true,
     drug: 'ix',
     para: 3,
-    s: [...S('i 3313,ii 3929.3,iii 4913'), ...drug('v')],
+    s: [...S('i 3313,ii 3929.3,iii 4913,viii 62:1407'), ...drug('v')],
     unlisted: [
       HC[0],
       '35 P.S. § 10231.1302 and § 10231.1306 (medical marijuana diversion and adulteration)',
@@ -442,7 +443,7 @@ const B = [
     drug: 'x',
     para: 3,
     tenFor: ['a physical therapist', 'physical therapist assistants'],
-    s: S('i 2713,ii 2713.1'),
+    s: S('i 2713,ii 2713.1,iv 62:1407'),
     unlisted: [...HC, ...FEDHC, '63 P.S. § 1312(a) (practice act offenses)'],
     auto: {
       cite: 'Physical Therapy Practice Act § 11.1 (Act of Oct. 10, 1975, P.L. 383, No. 110)',
@@ -458,7 +459,7 @@ const B = [
     health: true,
     drug: 'schedule',
     para: 3,
-    s: drug('ii'),
+    s: [...drug('ii'), ...S('iii 62:1407')],
     unlisted: [...HC, ...FEDHC, '63 P.S. § 42.13 and § 390-8 (practice act offenses)'],
     auto: {
       cite: 'Podiatry Practice Act § 16.1(b) (Act of Mar. 2, 1956, P.L. (1955) 1206, No. 375)',
@@ -474,7 +475,7 @@ const B = [
     health: true,
     drug: 'xi',
     para: 3,
-    s: S('i 2505,ii 4906.1,iii 4958'),
+    s: S('i 2505,ii 4906.1,iii 4958,v 62:1407'),
     unlisted: [...HC, ...FEDHC, '63 P.S. § 1211 (practice act offenses)'],
     auto: {
       cite: 'Professional Psychologists Practice Act § 8(e) (Act of Mar. 23, 1972, P.L. 136, No. 52)',
@@ -524,7 +525,7 @@ const B = [
       'Social Workers, Marriage and Family Therapists and Professional Counselors Act § 7 (Act of July 9, 1987, P.L. 220, No. 39)',
     tenNote:
       '§ 43b.404(d)(2)(xii) does not name the associate licenses. Section 7(e.1)(1)(vii) and (f.1)(1)(vii) of the practice act set the same ten-year rule for them.',
-    s: S('i 2505,ii 2713,iii 2713.1,iv 4303,v 4958'),
+    s: S('i 2505,ii 2713,iii 2713.1,iv 4303,v 4958,viii 62:1407'),
     unlisted: [HC[0], '23 Pa.C.S. § 6346 (failure to cooperate in child abuse investigation)', HC[1]],
     auto: {
       cite: 'Social Workers, Marriage and Family Therapists and Professional Counselors Act § 11(e) (Act of July 9, 1987, P.L. 220, No. 39)',
@@ -538,7 +539,7 @@ const B = [
     licenses: ['Speech-language pathologist', 'Audiologist'],
     sec: 449,
     health: true,
-    s: S('i 2713,ii 4913'),
+    s: S('i 2713,ii 4913,iv 62:1407'),
     unlisted: [
       ...HC,
       '63 P.S. § 1718(a) (practice act offenses)',
@@ -867,41 +868,57 @@ for (const b of B) {
       pins,
     });
   }
-  if (b.slug === 'auctioneers')
-    add(b, 'mandatory', {
-      status: 'review',
-      confidence: 'medium',
-      match: [
-        {
-          cite: [
-            '18:3922',
-            '18:3923',
-            '18:3927',
-            '18:4101',
-            '18:4106',
-            '18:4107',
-            '18:4113',
-            '18:4114',
-            '18:4117',
-            '18:4120',
-          ],
-        },
-      ],
-      inchoate: 'yes',
-      inchoateNote: 'Section 26(a) names criminal conspiracy to defraud. It does not name attempt or solicitation.',
-      title: 'Possible mandatory suspension or revocation of a current license',
-      text: 'The Auctioneer Act says the Board shall revoke or suspend a current license after a conviction for forgery, embezzlement, false pretenses, extortion, conspiracy to defraud or a like offense (§ 26(a)), and shall not issue a new one for 5 years (§ 28(b)). Since 2020, 63 Pa.C.S. § 3113(a) overrides laws that disqualify a person because of a conviction. Whether § 26(a) still governs discipline is unsettled.',
-      authority: [
+  if (b.slug === 'auctioneers') {
+    /* The Act names forgery, embezzlement, false pretenses, extortion and criminal conspiracy to defraud, or a like offense. */
+    const named = ['18:3922', '18:3923', '18:3927', '18:4101'],
+      like = ['18:3921', '18:4106', '18:4107', '18:4113', '18:4114', '18:4117', '18:4120'],
+      AUCTION = p =>
         A(
-          'Auctioneer Licensing and Trading Assistant Registration Act §§ 26(a), 28(b) (Act of Dec. 22, 1983, P.L. 327, No. 85)',
+          `Auctioneer Licensing and Trading Assistant Registration Act ${p} (Act of Dec. 22, 1983, P.L. 327, No. 85)`,
           act(1983, 85),
         ),
-        S3113('(a), (a.1), (g)'),
-        BUNCH,
-        POOK,
-      ],
-      note: "§ 26(a) needs a conviction during the license term and a certified record filed with the Board. Bunch said the Board was required to revoke or suspend, and deferred to its view that bid pooling is a like offense, then reversed on another ground. Pook read § 28(b) as a five-year bar. Both predate Act 53 of 2020. § 3113(g) keeps a board's other disciplinary powers. No later decision was found. Access device fraud, deceptive business practices, documents by deception, insurance fraud and identity theft are included as possible like offenses.",
+      S9124 = A('18 Pa.C.S. § 9124(a.1)(3)', cons(18, 91, 24)),
+      inchoateNote =
+        'Section 26(a) names criminal conspiracy to defraud. It does not name attempt or solicitation. Those count only if the Board finds a like offense.';
+    add(b, 'mandatory', {
+      status: 'depends',
+      metBy: 'auction',
+      confidence: 'medium',
+      match: [{ cite: named }],
+      inchoate: 'yes',
+      inchoateNote,
+      title: 'Possible mandatory suspension or revocation of a current license',
+      text: 'Section 26(a) of the Auctioneer Act says the Board shall revoke or suspend a license after a conviction during its term for forgery, embezzlement, false pretenses, extortion or criminal conspiracy to defraud, once a certified record is filed. Since December 28, 2020, § 3113 has told boards to assess each person instead of using laws that disqualify for a conviction. Whether § 26(a) is still mandatory is unsettled.',
+      needs:
+        'the conviction comes during the license term, and a certified or exemplified copy of the record is filed with the Board',
+      authority: [AUCTION('§ 26(a)'), S3113('(a), (a.1), (g)'), S9124, R(425, '(a)'), BUNCH],
+      note: '63 P.S. § 734.26(a). A license term ends on the last day of February of each odd-numbered year, § 5(e). The act does not say whether the plea, the verdict or the sentence is the conviction, so test each day. It speaks of a conviction “in this or any other state,” so a federal conviction is an open point. Bunch said the Board was required to revoke or suspend, then reversed on another ground. It predates Act 53 of 2020. The Board’s own schedule, 49 Pa. Code § 43b.425(a), says since 2024 that a listed conviction may be a ground to suspend or revoke. § 3113(g) keeps a board’s other disciplinary powers. No later decision was found.',
     });
+    add(b, 'like', {
+      status: 'review',
+      metBy: 'auction',
+      confidence: 'medium',
+      match: [{ cite: like }],
+      inchoate: 'yes',
+      inchoateNote,
+      title: 'The Board may treat this as an offense like forgery or embezzlement',
+      text: 'Section 26(a) of the Auctioneer Act does not name this offense. It also reaches a like offense, and the Board decides what that is. If it finds one, the same rule applies: a conviction during the license term and a certified record filed with the Board. A taking by an employee may be argued to be embezzlement. Whether § 26(a) is still mandatory after § 3113 is unsettled.',
+      authority: [AUCTION('§ 26(a)'), S3113('(a), (a.1), (g)'), BUNCH, POOK],
+      note: 'Bunch deferred to the Board’s view that federal bid pooling was a like offense, then was reversed on another ground. Pook only noted that the Board had used the comparison. Access device fraud, deceptive business practices, documents by deception, insurance fraud, identity theft and theft by unlawful taking are included as possible like offenses.',
+    });
+    add(b, 'discretion', {
+      status: 'review',
+      confidence: 'medium',
+      match: [{ cite: [...named, ...like] }],
+      inchoate: 'yes',
+      inchoateNote,
+      title: 'The Board has separate power over a license, now and later',
+      text: 'The Board may refuse, suspend or revoke a license, or fine up to $10,000, for a conviction of an offense the Act names within five years before the current license was issued. While a charge for one of these or another offense is pending, it may suspend the license. An applicant with a conviction gets an individual assessment under § 3113(a.1), so the five-year bar in § 28(b) of the Act is not automatic.',
+      duration: 'After a revocation, the Act allows no new license for at least five years. Then the Board decides',
+      authority: [AUCTION('§§ 20(a)(4), 26(b), 28'), S3113('(a.1), (b), (c), (g)'), S9124, POOK],
+      note: '63 P.S. §§ 734.20(a)(4), 734.26(b), 734.28(a), (b). § 26(b) speaks of a licensee “indicted.” Whether a Pennsylvania complaint or information counts is an open point. The five years in § 28(a) run from the revocation and do not turn on the conviction. Pook affirmed a denial after a revocation, before Act 53 of 2020.',
+    });
+  }
   if (b.slug === 'nursing')
     add(b, 'multistate', {
       status: 'depends',
@@ -1061,7 +1078,7 @@ fs.writeFileSync(
     checked: DATE,
     rules,
     coverage:
-      'Covers the 29 boards and commissions of the Bureau of Professional and Occupational Affairs that have a conviction schedule in 49 Pa. Code ch. 43b. It does not cover the State Board of Electrical Licensure, created by Act 108 of 2026, which has no schedule yet. Lawyers, teachers, insurance, banking, securities, gaming, liquor, medical marijuana, EMS, notaries, pilots, ride-share drivers, security guards, facility employment bans and exclusion from federal health programs are under Work and public office. Commercial drivers are under Driving. Interstate compact licenses other than the multistate nursing license are not covered. Some schedules also list offenses that are not on the sentencing list, such as Medicaid fraud and federal health care fraud. Those are not matched here.',
+      'Covers the 29 boards and commissions of the Bureau of Professional and Occupational Affairs that have a conviction schedule in 49 Pa. Code ch. 43b. It does not cover the State Board of Electrical Licensure, created by Act 108 of 2026, which has no schedule yet. Lawyers, teachers, insurance, banking, securities, gaming, liquor, medical marijuana, EMS, notaries, pilots, ride-share drivers, security guards, facility employment bans and exclusion from federal health programs are under Work and public office. Commercial drivers are under Driving. Interstate compact licenses other than the multistate nursing license are not covered. Some schedules also list offenses that are not on the sentencing list. Medicaid provider fraud, 62 P.S. § 1407, is matched here. Others, such as federal health care fraud, are not.',
   }) + '\n',
 );
 fs.writeFileSync(

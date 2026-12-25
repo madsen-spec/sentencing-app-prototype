@@ -50,7 +50,7 @@
    ],
    "inchoate": "yes",
    "title": "Barred from jobs and volunteering with children",
-   "text": "This offense is on the Child Protective Services Law list. A person convicted of it may not be hired or approved for child-care work, for a paid job with responsibility for children or direct contact with them, or for volunteer work that requires clearances. The list has no time limit. It also blocks approval as a foster or adoptive parent, including when an adult household member has the conviction.",
+   "text": "This offense is on the child-protection list, with no time limit. It bars child-care work, paid work with children in a school, program, activity or service, and volunteer work that needs clearances. An applicant whose clearance shows it must be dismissed immediately. Expect the same for current staff. It also blocks approval as a foster or adoptive parent.",
    "authority": [
     {
      "cite": "23 Pa.C.S. § 6344(c)",
@@ -68,6 +68,12 @@
      "cite": "Johnson v. Allegheny Intermediate Unit, 59 A.3d 10 (Pa. Cmwlth. 2012) (en banc)",
      "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/789CD12_12-13-12.pdf",
      "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Nixon v. Commonwealth, 839 A.2d 277 (Pa. 2003)",
+     "url": "https://static.case.law/pa/576/html/0385-01.html",
+     "weight": "persuasive",
      "read": true
     },
     {
@@ -98,8 +104,71 @@
     }
    ],
    "duration": "No time limit in the statute",
-   "relief": "In 2004 Commonwealth Court held the lifetime hiring bar unconstitutional as it relates to aggravated assault (Warren County). A 2008 state bulletin read the ruling to cover every offense on this list and allowed hiring after five years of care work with no misconduct. The 2022 state bulletin still applies the list and does not mention that policy.",
-   "note": "§ 6344(c)(2) names attempt, solicitation and conspiracy. Foster and adoptive approval: § 6344(o), (p) (household member 18 or older, 30 days a year). Aggravated assault has its own rule because of Warren County. Bulletin 3490-08-03 asks for five years of aggregate care work since conviction or release, no misconduct and a documented character review, and does not extend to foster or adoptive parents. A June 2022 Community Legal Services report says the policy was reaffirmed in December 2015; that document was not found."
+   "relief": "In 2003 the Supreme Court of Pennsylvania held a similar lifetime bar on work with older adults unconstitutional as applied to five employees (Nixon). In 2004 Commonwealth Court held the lifetime hiring bar unconstitutional as it relates to aggravated assault (Warren County). A 2008 state bulletin read the ruling to cover every offense on this list for child-care employees and allowed hiring after five years of care work with no misconduct. It did not cover foster or adoptive parents. The 2022 state bulletin still applies the list and does not mention that policy. Do not treat five years as a cure.",
+   "note": "§ 6344(c)(2) names attempt, solicitation and conspiracy. Foster and adoptive approval, with the test for a person who lives in the home, is a rule of its own. Aggravated assault has its own rule because of Warren County. Bulletin 3490-08-03 asks for five years of aggregate care work since conviction or release, no misconduct and a documented character review, and does not extend to foster or adoptive parents. A June 2022 Community Legal Services report says the policy was reaffirmed in December 2015; that document was not found."
+  },
+  {
+   "id": "childcare-home-approval",
+   "area": "work",
+   "subject": "childcare",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507"
+     ]
+    },
+    {
+     "cite": [
+      "18:2702",
+      "18:2709.1",
+      "18:2901",
+      "18:2902",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3125",
+      "18:3126",
+      "18:3127",
+      "18:4302",
+      "18:4303",
+      "18:4304",
+      "18:4305",
+      "18:5903(c)",
+      "18:5903(d)",
+      "18:6301",
+      "18:6312"
+     ]
+    },
+    {
+     "cite": [
+      "18:5902(b)"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "metBy": "home",
+   "title": "Blocks approval of a foster or adoptive home",
+   "text": "A person found guilty of an offense on the child-protection list may not be approved as a foster parent or a prospective adoptive parent. An applicant is barred whatever the applicant’s age. Another person in the home counts only if that person is 18 or older and lives there at least 30 days in a calendar year. The days need not be in a row, and days of two years are not added together.",
+   "needs": "the person applies to foster or adopt, or is 18 or older and lives at least 30 days in a calendar year in a home that does",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6344(o), (p)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "duration": "No time limit in the statute",
+   "note": "Separate from this test: under § 6344(d)(1), (2) an applicant, or anyone over 18 in the home, who lived outside Pennsylvania in the past five years needs a certification from each such state, and no minimum of days is stated. A child day-care home has a like rule for residents, § 6344.1. The Warren County decision and the 2008 bulletin did not reach foster or adoptive approval."
   },
   {
    "id": "childcare-aggravated-assault",
@@ -130,6 +199,12 @@
      "read": true
     },
     {
+     "cite": "Nixon v. Commonwealth, 839 A.2d 277 (Pa. 2003)",
+     "url": "https://static.case.law/pa/576/html/0385-01.html",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
      "cite": "Warren Cnty. Human Servs. v. State Civil Serv. Comm’n (Roberts), 844 A.2d 70 (Pa. Cmwlth. 2004)",
      "url": "https://caselaw.findlaw.com/court/pa-commonwealth-court/1327161.html",
      "weight": "binding",
@@ -150,7 +225,7 @@
    ],
    "confidence": "medium",
    "duration": "No time limit in the statute",
-   "relief": "A 2008 state bulletin allowed hiring after five years of care work with no misconduct. The 2022 state bulletin does not mention that policy.",
+   "relief": "A 2008 state bulletin allowed hiring after five years of care work with no misconduct. The 2022 state bulletin does not mention that policy. Do not treat five years as a cure.",
    "note": "Roberts, 844 A.2d at 74, speaks of § 6344(c) “as it relates to aggravated assault”; the facts were a 1980 conviction and an exemplary employee, so a court could limit it to old convictions. § 6344 has been amended since and still lists § 2702. No later decision on the amended text was found."
   },
   {
@@ -235,7 +310,7 @@
    ],
    "inchoate": "depends",
    "title": "Five-year child-care hiring ban for a drug felony",
-   "text": "A felony under the Controlled Substance Act bars hiring or approval in child care if the offense was committed within the five years before the certification is verified. The five years run from the offense, not from the sentence.",
+   "text": "A felony under the Controlled Substance Act bars hiring or approval for child-care work, for paid work with responsibility for children or direct contact with them, and for covered volunteer work, if the offense was committed within the five years before the clearance is verified. The five years run from the offense, not from the sentence.",
    "authority": [
     {
      "cite": "23 Pa.C.S. § 6344(c)",
@@ -254,7 +329,7 @@
    "duration": "Five years from the offense",
    "needs": "the offense was committed within the five years before the clearance is verified",
    "inchoateNote": "The drug paragraph does not mention attempt, solicitation or conspiracy. The list in § 6344(c)(2) does.",
-   "note": "§ 6344(c)(3) omits the words about selecting volunteers, but § 6344.2(c) applies § 6344(c) to volunteers."
+   "note": "§ 6344(c)(3) omits the words about selecting volunteers, but § 6344.2(c) applies § 6344(c) to volunteers. Treat the fifth anniversary itself as still inside the five years."
   },
   {
    "id": "childcare-daycare-violence",
@@ -330,13 +405,23 @@
       "18:6318",
       "18:6320",
       "18:7507.1"
+     ],
+     "tier": [
+      1,
+      2,
+      3
      ]
     },
     {
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     }
    ],
    "inchoate": "depends",
@@ -519,7 +604,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     }
    ],
    "inchoate": "depends",
@@ -1169,7 +1259,7 @@
    ],
    "inchoate": "yes",
    "title": "Teaching certificate must be revoked",
-   "text": "The Professional Standards and Practices Commission must revoke a certificate and employment eligibility on conviction of an offense listed in § 1-111(e) of the Public School Code or a crime of moral turpitude. By regulation this offense is one of them. A guilty or no contest plea counts. An educator must report an arrest or conviction for an offense under § 1-111(e) or (f.1) to the school within 72 hours.",
+   "text": "This offense is listed. The Professional Standards and Practices Commission must direct revocation of the certificate and employment eligibility once a certified copy of the verdict, judgment or sentence is filed. A guilty or no contest plea counts, as does an attempt, solicitation or conspiracy. An educator must report an arrest or conviction for an offense under § 1-111(e) or (f.1) to the school within 72 hours.",
    "authority": [
     {
      "cite": "24 P.S. § 2070.9b",
@@ -1192,7 +1282,7 @@
    ],
    "confidence": "high",
    "relief": "Reinstated if the conviction is reversed. Otherwise reinstatement is limited by 24 P.S. § 2070.16.",
-   "note": "§ 2070.9b(a)(2) names attempt, solicitation and conspiracy. 22 Pa. Code § 237.9(c)(3) reaches any offense with an element of delivery or PWID, so Schedule V is included. (a)(30) by manufacture alone is not named for Schedule V.",
+   "note": "§ 2070.9b(a)(2) names crimes in § 1-111(e)(1) to (3) of the Public School Code, crimes of moral turpitude, and attempts, solicitations and conspiracies to commit one. 22 Pa. Code § 237.9(f) counts a guilty or no contest plea. 22 Pa. Code § 237.9(c)(3) reaches any offense with an element of delivery or PWID, so Schedule V is included. (a)(30) by manufacture alone is not named for Schedule V. ARD and an acquittal are outside this rule. The founded-report and conduct rules are separate.",
    "partly": "educator"
   },
   {
@@ -1302,7 +1392,8 @@
       "18:5126",
       "18:3929.2",
       "18:5125",
-      "75:3733"
+      "75:3733",
+      "62:1407(a)"
      ]
     },
     {
@@ -1382,7 +1473,7 @@
    ],
    "inchoate": "yes",
    "title": "Certificate revoked if this is a crime of moral turpitude",
-   "text": "An educator’s certificate must be revoked on conviction of a crime of moral turpitude. The regulation looks only at the elements of the crime. Where they do not settle it, the Commonwealth Court has required a hearing. It covers acts done knowingly contrary to justice, honesty or good morals, and intentional, knowing or reckless acts that cause bodily injury or put another in fear of imminent serious bodily injury.",
+   "text": "An educator’s certificate must be revoked for a crime of moral turpitude once a certified copy of the verdict, judgment or sentence is filed. A guilty or no contest plea counts, and so does an attempt, solicitation or conspiracy to commit such a crime. The regulation looks only at the elements of the crime. Where they do not settle it, the Commonwealth Court has required a hearing.",
    "authority": [
     {
      "cite": "24 P.S. § 2070.9b",
@@ -1476,9 +1567,14 @@
       "35:780-113(a)(14)",
       "35:780-113(a)(30)"
      ]
+    },
+    {
+     "cite": [
+      "62:1407(a)(11)"
+     ]
     }
    ],
-   "needs": "the elements of the offense meet the definition of moral turpitude in 22 Pa. Code § 237.9",
+   "needs": "the elements of the offense show an act done knowingly contrary to justice, honesty or good morals, or an intentional, knowing or reckless act that causes bodily injury or puts another in fear of imminent serious bodily injury, 22 Pa. Code § 237.9(a)",
    "note": "Bowalick: simple assault is not always a crime of moral turpitude, because its elements take in a fight by mutual consent. The certificate could not be revoked without a hearing. § 7512 turns on the underlying felony, which is an element. Resisting or evading arrest, escape, failing to appear, absconding as a witness and flight (§§ 5104 to 5104.3, 5121, 5122 and 5124 to 5126), and fleeing police in a vehicle, 75 Pa.C.S. § 3733, are issue lines under § 237.9(a)(2), conduct done knowingly contrary to justice. So is having a device for retail theft, § 3929.2. 75 Pa.C.S. §§ 3732 and 3732.1 and 30 Pa.C.S. § 5502.4 reach gross negligence as well as recklessness, so they are issue lines under § 237.9(a)(3). Contraband, § 5123, can include giving a drug to an inmate, and § 237.9(c)(3) names any offense with an element of delivery.",
    "partly": "educator"
   },
@@ -1489,272 +1585,33 @@
    "status": "review",
    "match": [
     {
-     "grade": [
-      "f",
-      "f-1",
-      "f-2",
-      "f-3",
-      "m-1",
-      "murder"
-     ]
+     "all": true
+    },
+    {
+     "all": true,
+     "summary": true
     }
    ],
    "inchoate": "yes",
-   "title": "Educator discipline is possible for this conviction",
-   "text": "This offense is not on the mandatory revocation list. The Department of Education can still seek discipline for immorality, intemperance, negligence or similar grounds based on the conduct. Some of these offenses may also be argued to be crimes of moral turpitude.",
+   "title": "Educator discipline can rest on the conduct",
+   "text": "The Professional Standards and Practices Commission must direct discipline if it finds that the conduct itself was immorality, incompetency, intemperance, cruelty, negligence or another listed ground. The grade does not matter. An acquittal, diversion, withdrawal or dismissal does not prevent it. A school must report a misdemeanor or felony arrest or conviction to the state within 15 days of discovery.",
    "authority": [
     {
-     "cite": "24 P.S. § 2070.9c",
+     "cite": "24 P.S. §§ 2070.9b(b), 2070.9c(a)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM",
      "weight": "binding",
      "read": true
     },
     {
-     "cite": "22 Pa. Code § 237.9",
-     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/022/chapter237/chap237toc.html&d=reduce",
+     "cite": "24 P.S. § 2070.9a(a)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM",
      "weight": "binding",
      "read": true
     }
    ],
    "confidence": "medium",
-   "except": [
-    {
-     "range": [
-      "18:2501-2507"
-     ]
-    },
-    {
-     "cite": [
-      "18:2702",
-      "18:2709.1",
-      "18:2901",
-      "18:2902",
-      "18:2910",
-      "18:3121",
-      "18:3122.1",
-      "18:3123",
-      "18:3124.1",
-      "18:3124.2",
-      "18:3125",
-      "18:3126",
-      "18:3127",
-      "18:3129",
-      "18:4302",
-      "18:4303",
-      "18:4304",
-      "18:4305",
-      "18:5903(c)",
-      "18:5903(d)",
-      "18:6301(a)(1)",
-      "18:6312",
-      "18:6318",
-      "18:6319",
-      "18:6320"
-     ]
-    },
-    {
-     "cite": [
-      "18:5902(b)"
-     ],
-     "grade": [
-      "f",
-      "f-1",
-      "f-2",
-      "f-3"
-     ]
-    },
-    {
-     "cite": [
-      "35:780-113",
-      "35:780-113.1",
-      "35:780-113.4"
-     ],
-     "grade": [
-      "f",
-      "f-1",
-      "f-2",
-      "f-3"
-     ]
-    },
-    {
-     "cite": [
-      "35:780-113(a)(14)",
-      "35:780-113(a)(30)"
-     ],
-     "desc": "Distribution to minors|Second or subsequent offense",
-     "notDesc": "Sched V\\b"
-    },
-    {
-     "cite": [
-      "35:780-113(a)(14)",
-      "35:780-113(a)(30)"
-     ]
-    },
-    {
-     "cite": [
-      "18:3921",
-      "18:3922",
-      "18:3922.1",
-      "18:3923",
-      "18:3924",
-      "18:3925",
-      "18:3926",
-      "18:3927",
-      "18:3929",
-      "18:3929.1",
-      "18:3929.3",
-      "18:3930",
-      "18:3931",
-      "18:3932",
-      "18:3934",
-      "18:3935.1",
-      "18:3936",
-      "75:3723",
-      "18:910",
-      "18:4101",
-      "18:4101.1",
-      "18:4103",
-      "18:4104",
-      "18:4105",
-      "18:4106",
-      "18:4106.1",
-      "18:4107",
-      "18:4107.2",
-      "18:4108",
-      "18:4110",
-      "18:4111",
-      "18:4112",
-      "18:4113",
-      "18:4114",
-      "18:4116",
-      "18:4117",
-      "18:4118",
-      "18:4119",
-      "18:4120",
-      "18:4121",
-      "18:5111",
-      "18:7313",
-      "18:7314",
-      "18:7613",
-      "18:3015",
-      "18:3214",
-      "18:4109",
-      "18:4115",
-      "18:4116.1",
-      "18:6116",
-      "75:1571",
-      "75:7111",
-      "75:7112",
-      "75:7121",
-      "75:7122",
-      "18:4701",
-      "18:4902",
-      "18:4903",
-      "18:4904",
-      "18:4906",
-      "18:4906.1",
-      "18:4909",
-      "18:4910",
-      "18:4911",
-      "18:4912",
-      "18:4913",
-      "18:4914",
-      "18:4952",
-      "18:4953",
-      "18:4958",
-      "18:5101",
-      "18:5301",
-      "18:5302",
-      "18:4102",
-      "18:4107.1",
-      "18:6309",
-      "18:6701",
-      "18:6707",
-      "18:7509",
-      "18:7661",
-      "18:6307",
-      "18:6310.2",
-      "18:6310.3",
-      "18:4905",
-      "18:5105",
-      "18:5107",
-      "18:5108",
-      "18:7512",
-      "18:5104",
-      "18:5104.1",
-      "18:5104.2",
-      "18:5104.3",
-      "18:5121",
-      "18:5122",
-      "18:5123",
-      "18:5124",
-      "18:5126",
-      "18:3929.2",
-      "18:5125",
-      "75:3733"
-     ]
-    },
-    {
-     "cite": [
-      "18:911",
-      "18:2604",
-      "18:2605",
-      "18:2606",
-      "18:2701",
-      "18:2702.1",
-      "18:2703",
-      "18:2703.1",
-      "18:2704",
-      "18:2705",
-      "18:2706",
-      "18:2707.1",
-      "18:2710",
-      "18:2713",
-      "18:2713.1",
-      "18:2714",
-      "18:2715",
-      "18:2716",
-      "18:2717",
-      "18:2718",
-      "18:2903",
-      "18:2904",
-      "18:2906",
-      "18:3011",
-      "18:3012",
-      "18:3013",
-      "18:3124.3",
-      "18:3131",
-      "18:3132",
-      "18:3133",
-      "18:3301",
-      "18:3502",
-      "18:3503(a)",
-      "18:3701",
-      "18:3702",
-      "18:3922.1",
-      "18:4702",
-      "18:4703",
-      "18:4953.1",
-      "18:5111",
-      "18:5534",
-      "18:5543",
-      "18:5901",
-      "18:5902",
-      "18:5903(a)",
-      "18:5903(a.1)",
-      "18:6301(a)(2)",
-      "18:7507.1",
-      "18:3027",
-      "18:3028",
-      "18:2712",
-      "18:2803",
-      "75:3732",
-      "75:3732.1",
-      "30:5502.4"
-     ]
-    }
-   ],
-   "outlasts": "educator"
+   "outlasts": "educator",
+   "note": "The conduct ground has no grade limit, so it reaches a third-degree misdemeanor and an ungraded offense. It is separate from revocation on a certified conviction: 24 P.S. § 2070.9b(a)(2). The kind of discipline is for the Commission. It reaches a summary offense for the same reason."
   },
   {
    "id": "eldercare-list-unconstitutional",
@@ -2040,6 +1897,7 @@
    "area": "work",
    "subject": "health-exclusion",
    "status": "depends",
+   "metBy": "exclusion",
    "match": [
     {
      "cite": [
@@ -2123,7 +1981,7 @@
    ],
    "inchoate": "depends",
    "title": "Mandatory exclusion from Medicare and Medicaid for health fraud",
-   "text": "A felony for fraud, theft, embezzlement, breach of fiduciary duty or other financial misconduct brings mandatory exclusion from all federal health care programs if it was connected to health care. An offense related to a Medicare or Medicaid item or service brings the same result at any grade. Fraud or theft against any other government program allows exclusion.",
+   "text": "A felony of fraud, theft, embezzlement, breach of fiduciary duty or other financial misconduct tied to health care brings mandatory exclusion from federal health care programs. So does any offense related to a Medicare or Medicaid item or service. A plea, a finding of guilt or a program that withholds judgment counts as a conviction, and expungement does not undo it.",
    "authority": [
     {
      "cite": "42 U.S.C. § 1320a-7(a)(1), (3)",
@@ -2154,14 +2012,97 @@
      "url": "https://www.ca4.uscourts.gov/Opinions/Published/102270.P.pdf",
      "weight": "persuasive",
      "read": true
+    },
+    {
+     "cite": "42 U.S.C. § 1320a-7(c)(3), (g), (i)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1320a-7",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005",
+     "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "high",
-   "duration": "At least 5 years; 10 with one prior; permanent with two. Other government program: 3 years as a baseline",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once. For fraud or theft against another government program, exclusion is optional, with 3 years as a baseline",
    "needs": "the offense was connected with health care delivery, a health care program or another government program",
    "inchoateNote": "The statute asks whether the offense relates to fraud or theft. It does not mention attempt or conspiracy.",
    "outlasts": "health",
-   "note": "Burglary and robbery are issue lines: both can relate to a theft, and the statute reaches a felony “relating to” theft. Getting a controlled substance by fraud, forgery or deception, § 780-113(a)(12), is a felony relating to fraud. Morgan upheld mandatory exclusion for a plea to the matching federal crime, 21 U.S.C. § 843(a)(3). It rejected the argument that the fraud must be financial (537–39), but its holding is only that the Secretary’s reading was “at the very least, a permissible one to which we must defer” (539). That is deference under Chevron, which the Supreme Court has since overruled, and the decision does not bind Pennsylvania courts."
+   "note": "Burglary and robbery are issue lines: both can relate to a theft, and the statute reaches a felony “relating to” theft. Getting a controlled substance by fraud, forgery or deception, § 780-113(a)(12), is a felony relating to fraud. Morgan upheld mandatory exclusion for a plea to the matching federal crime, 21 U.S.C. § 843(a)(3). It rejected the argument that the fraud must be financial (537–39), but its holding is only that the Secretary’s reading was “at the very least, a permissible one to which we must defer” (539). That is deference under Chevron, which the Supreme Court has since overruled, and the decision does not bind Pennsylvania courts.",
+   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled."
+  },
+  {
+   "id": "mcare-federal-exclusion",
+   "area": "work",
+   "subject": "health-exclusion",
+   "status": "yes",
+   "metBy": "exclusion",
+   "match": [
+    {
+     "cite": [
+      "62:1407(a)"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "62:1407(a)(11)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Separate exclusion from all federal health care programs",
+   "text": "This is a federal action apart from the state bar. The government must exclude the person from Medicare, Medicaid and every other federal health care program. For this bar, “convicted” includes a plea, a finding of guilt and a program where judgment was withheld. A diversion may still trigger it. An attorney must check.",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once",
+   "relief": "A waiver is possible in some cases, 42 U.S.C. § 1320a-7(c)(3)(B). The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled.",
+   "authority": [
+    {
+     "cite": "42 U.S.C. § 1320a-7(a)(1), (a)(3), (c)(3)(B), (c)(3)(G), (i)",
+     "url": "https://uscode.house.gov/us/usc/t42/s1320a-7/",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "inchoateNote": "Whether an attempt, solicitation or conspiracy is itself a listed offense turns on its tie to a health care program."
+  },
+  {
+   "id": "mcare-state-bar",
+   "area": "work",
+   "subject": "health-exclusion",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "62:1407(a)"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "62:1407(a)(11)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Five-year bar from Pennsylvania’s Medical Assistance program",
+   "text": "A convicted provider may not take part in Medical Assistance for five years from the date of conviction, and the provider agreement ends for that time. A guilty verdict and a guilty or no contest plea all count. The provider gets a hearing only on identity. The bar is lifted if the conviction is set aside on appeal. The department may also sue for twice the excess plus interest.",
+   "duration": "5 years from the date of conviction",
+   "authority": [
+    {
+     "cite": "62 P.S. § 1407(b)(3), (5), (c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "While terminated, a provider may not own, arrange for, render or order services for Medical Assistance recipients, or be paid by the program, directly or indirectly, § 1407(c)(2). The department also notifies the Medicaid Fraud Control Unit and the licensing board, § 1407(c)(3)."
   },
   {
    "id": "health-fraud-misdemeanor",
@@ -2262,18 +2203,32 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.201",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "42 U.S.C. § 1320a-7(c)(3), (g), (i)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1320a-7",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005",
+     "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "high",
-   "duration": "3 years as a baseline; 5 or more if program related",
+   "duration": "3 years as a baseline. If program related, at least 5 years, and longer with an earlier occasion of conviction for a mandatory-exclusion offense",
    "needs": "the offense was connected with health care or a government-funded program",
-   "outlasts": "health"
+   "outlasts": "health",
+   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion."
   },
   {
    "id": "health-patient-abuse",
    "area": "work",
    "subject": "health-exclusion",
    "status": "depends",
+   "metBy": "care",
    "match": [
     {
      "range": [
@@ -2331,7 +2286,7 @@
    ],
    "inchoate": "depends",
    "title": "Mandatory exclusion from Medicare and Medicaid for patient abuse",
-   "text": "A conviction related to neglect or abuse of a patient, in connection with delivery of a health care item or service, brings mandatory exclusion from all federal health care programs. A misdemeanor is enough. The Inspector General may look at the facts behind the conviction, so any offense can qualify, even one not flagged here, and a plea to a lesser charge may not avoid exclusion.",
+   "text": "A conviction related to neglect or abuse of a patient, in connection with delivery of a health care item or service, brings mandatory exclusion from all federal health care programs, whatever the grade. The Inspector General may look at the facts, so a plea to a lesser charge may not avoid it. A plea, a finding of guilt or a program that withholds judgment counts as a conviction, and expungement does not undo it.",
    "authority": [
     {
      "cite": "42 U.S.C. § 1320a-7(a)(2)",
@@ -2350,18 +2305,32 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.102",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "42 U.S.C. § 1320a-7(c)(3), (g), (i)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1320a-7",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005",
+     "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "high",
-   "duration": "At least 5 years; 10 with one prior; permanent with two",
-   "needs": "the victim was a patient and the offense was connected with delivery of health care",
-   "outlasts": "health"
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once",
+   "needs": "the offense involved neglect or abuse of a patient in the delivery of health care. Care means any service for physical, mental or emotional needs, whoever pays",
+   "outlasts": "health",
+   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled."
   },
   {
    "id": "health-drug-felony",
    "area": "work",
    "subject": "health-exclusion",
    "status": "depends",
+   "metBy": "exclusion",
    "match": [
     {
      "cite": [
@@ -2402,7 +2371,7 @@
    ],
    "inchoate": "depends",
    "title": "Mandatory exclusion from Medicare and Medicaid for a drug felony",
-   "text": "A felony related to unlawful manufacture, distribution, prescription or dispensing of a controlled substance brings mandatory exclusion from all federal health care programs. By regulation this reaches people who work, or ever worked, in health care in any capacity, along with owners and managers.",
+   "text": "A felony related to unlawful manufacture, distribution, prescription or dispensing of a controlled substance brings mandatory exclusion from all federal health care programs. By regulation this reaches people who work, or ever worked, in health care in any capacity, along with owners and managers. A plea, a finding of guilt or a program that withholds judgment counts as a conviction, and expungement does not undo it.",
    "authority": [
     {
      "cite": "42 U.S.C. § 1320a-7(a)(4)",
@@ -2421,12 +2390,25 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.102",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "42 U.S.C. § 1320a-7(c)(3), (g), (i)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1320a-7",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005",
+     "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "high",
-   "duration": "At least 5 years; 10 with one prior; permanent with two",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once",
    "needs": "the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the felony relates to one of those drug acts",
-   "note": "Acquisition by fraud, (a)(12), is included because it often involves prescriptions. Whether it relates to prescription or dispensing can be contested. §§ 911, 3505 and 7512 count only if the underlying crime was one of those drug acts."
+   "note": "Acquisition by fraud, (a)(12), is included because it often involves prescriptions. Whether it relates to prescription or dispensing can be contested. §§ 911, 3505 and 7512 count only if the underlying crime was one of those drug acts.",
+   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled."
   },
   {
    "id": "health-drug-misdemeanor",
@@ -2487,11 +2469,18 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.401",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005",
+     "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "high",
    "duration": "3 years as a baseline",
-   "needs": "the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the offense relates to one of those drug acts"
+   "needs": "the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the offense relates to one of those drug acts",
+   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion."
   },
   {
    "id": "health-obstruction",
@@ -2530,20 +2519,32 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.301",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005",
+     "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "medium",
    "needs": "the investigation or audit concerned health care fraud, patient abuse, a covered drug offense or federal health care funds",
-   "duration": "3 years as a baseline"
+   "duration": "3 years as a baseline",
+   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion."
   },
   {
    "id": "health-any-offense",
    "area": "work",
    "subject": "health-exclusion",
    "status": "review",
+   "metBy": "care",
    "match": [
     {
      "all": true
+    },
+    {
+     "all": true,
+     "summary": true
     }
    ],
    "except": [
@@ -2603,7 +2604,7 @@
    ],
    "inchoate": "yes",
    "title": "Any offense tied to patient neglect or abuse can bring exclusion",
-   "text": "Exclusion from federal health care programs is mandatory after “any offense” that the Inspector General concludes entailed, or resulted in, neglect or abuse of patients, in connection with delivery of a health care item or service. The test looks at the facts, so a plea to a lesser charge may not avoid it.",
+   "text": "Exclusion from federal health care programs is mandatory after “any offense” that the Inspector General finds entailed, or resulted in, neglect or abuse of a patient in the delivery of health care. Care means any service for physical, mental or emotional needs, whoever pays. The facts count, so a plea to a lesser charge may not avoid it. A plea or a program that withholds judgment counts as a conviction.",
    "authority": [
     {
      "cite": "42 U.S.C. § 1320a-7(a)(2)",
@@ -2622,15 +2623,28 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.102",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "42 U.S.C. § 1320a-7(c)(3), (g), (i)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1320a-7",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005",
+     "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "medium",
-   "duration": "At least 5 years; 10 with one prior; permanent with two",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once",
    "outlasts": "health",
-   "note": "The companion of health-patient-abuse for every other charge. In a case where another count brings that rule, the rule speaks for both. The quoted words are in 42 C.F.R. § 1001.101(b).",
+   "note": "The companion of health-patient-abuse for every other charge. In a case where another count brings that rule, the rule speaks for both. The quoted words and the definition of care are in 42 C.F.R. § 1001.101(b). § 1001.2 defines a patient as widely. A summary offense is taken in because the regulation says “any offense.” Whether it is a “criminal offense” under the statute was not checked against a decision.",
    "yieldsTo": [
     "health-patient-abuse"
-   ]
+   ],
+   "relief": "The exclusion does not end by itself, and expungement does not undo it. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled."
   },
   {
    "id": "police-certification",
@@ -3149,11 +3163,16 @@
      "grade": [
       "m"
      ]
+    },
+    {
+     "all": true,
+     "maxOver": 0,
+     "summary": true
     }
    ],
    "inchoate": "yes",
    "title": "A lawyer must report this summary offense if jailed",
-   "text": "Rule 214 does not treat a summary offense as a crime unless a term of imprisonment is actually imposed. The current text of 75 Pa.C.S. § 3367 grades a repeat racing offense as a summary offense, with up to six months in jail.",
+   "text": "Rule 214 does not treat a summary offense as a crime unless a term of imprisonment is actually imposed. If one is, the attorney must report the conviction to the Office of Disciplinary Counsel within 20 days.",
    "authority": [
     {
      "cite": "Pa.R.D.E. 214(a), (d), (h), (i)",
@@ -3170,7 +3189,7 @@
    ],
    "confidence": "high",
    "needs": "a term of imprisonment is actually imposed",
-   "note": "The offense list shows this line as an ungraded misdemeanor. The statute says summary offense.",
+   "note": "The offense list shows a repeat racing offense, 75 Pa.C.S. § 3367, as an ungraded misdemeanor. The current text of the statute grades it as a summary offense, with up to six months in jail.",
    "duration": "Report within 20 days"
   },
   {
@@ -3621,6 +3640,7 @@
    "area": "work",
    "subject": "banking",
    "status": "yes",
+   "metBy": "bank",
    "match": [
     {
      "cite": [
@@ -3669,7 +3689,8 @@
       "18:3930(b)",
       "18:4105",
       "18:4902",
-      "18:5111"
+      "18:5111",
+      "62:1407(a)"
      ],
      "grade": [
       "f",
@@ -3680,8 +3701,8 @@
     }
    ],
    "inchoate": "yes",
-   "title": "Barred from work at an FDIC-insured bank without consent",
-   "text": "A person convicted of an offense involving dishonesty, breach of trust or money laundering may not work for, own, control or take part in the affairs of an FDIC-insured bank without FDIC consent. A similar rule covers insured credit unions. The test is the elements of the offense. Entry into a pretrial diversion program for the offense has the same effect.",
+   "title": "Barred from work at an FDIC-insured bank without written consent",
+   "text": "A person convicted of an offense involving dishonesty, breach of trust or money laundering may not work for, own, control or take part in the affairs of an FDIC-insured bank without the FDIC’s prior written consent. A similar rule covers insured credit unions. The test is the elements of the offense. A covered diversion program has the same effect.",
    "authority": [
     {
      "cite": "12 U.S.C. § 1829",
@@ -3696,6 +3717,18 @@
      "read": true
     },
     {
+     "cite": "12 C.F.R. § 303.223",
+     "url": "https://www.ecfr.gov/current/title-12/section-303.223",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "12 C.F.R. § 303.226",
+     "url": "https://www.ecfr.gov/current/title-12/section-303.226",
+     "weight": "binding",
+     "read": true
+    },
+    {
      "cite": "12 U.S.C. § 1785(d)",
      "url": "https://www.law.cornell.edu/uscode/text/12/1785",
      "weight": "binding",
@@ -3703,15 +3736,16 @@
     }
    ],
    "confidence": "medium",
-   "duration": "Ends seven years after the offense or five years after release, whichever comes first",
-   "relief": "The FDIC may consent. The bar ends 30 months after sentencing if the person was 21 or younger. Expunged and sealed records are excluded.",
-   "note": "Time limits do not apply to the Title 18 federal offenses in § 1829(a)(2). Statute names no attempt or conspiracy, but the elements test reaches an offense “involving” dishonesty. Felony thefts graded without regard to an amount over $1,225 are in the depends rule because the small-theft exception may fit. § 4107 is in the review rule: most of its paragraphs state no mental state, and lack of knowing or reckless deception is only a defense."
+   "duration": "Ends seven years after the offense or, if the person was incarcerated for it, five years after release, whichever comes first",
+   "relief": "The FDIC may consent, but it takes an application only after the sentence is complete. If the person was 21 or younger at the offense, the bar ends when more than 30 months have passed since sentencing. An expunged, sealed or dismissed conviction is excluded only if the order, or the law behind it, is meant to destroy or seal the record. Whether Pennsylvania limited access is enough is unsettled. A pardon alone is not enough. A conviction for an offense that is not covered is outside the rule even if the charge was covered, unless a program reduced it. With several covered offenses, the seven years run from the last one. None of these time limits applies to the federal offenses in § 1829(a)(2).",
+   "note": "Written consent must come before the work starts: § 1829(a)(1). The seventh and the fifth anniversary each satisfy the time test. Exactly 30 months after sentencing does not: § 1829(c)(1). With several covered offenses, the seven years run from the last misconduct in any of them: 12 C.F.R. § 303.222(c)(1)(iii). Arrests, open charges, acquittals, juvenile adjudications and convictions reversed for more than a new sentence are outside the rule: § 303.223. A foreign conviction counts: § 303.222(d). Time limits do not apply to the Title 18 federal offenses in § 1829(a)(2). Statute names no attempt or conspiracy, but the elements test reaches an offense “involving” dishonesty. Felony thefts graded without regard to an amount over $1,225 are in the depends rule because the small-theft exception may fit. § 4107 is in the review rule: most of its paragraphs state no mental state, and lack of knowing or reckless deception is only a defense."
   },
   {
    "id": "banking-dishonesty-misdemeanor",
    "area": "work",
    "subject": "banking",
    "status": "depends",
+   "metBy": "bank",
    "match": [
     {
      "cite": [
@@ -3829,7 +3863,7 @@
    ],
    "inchoate": "yes",
    "title": "Bank employment bar applies unless an exception fits",
-   "text": "An offense involving dishonesty bars work at an FDIC-insured bank without FDIC consent. Several exceptions can apply: a misdemeanor committed more than a year before a consent application, a simple theft of $1,225 or less, small bad checks, shoplifting or fake identification after one year, and other minor offenses.",
+   "text": "An offense involving dishonesty bars work at an FDIC-insured bank without the FDIC’s prior written consent. The test is the elements of the offense. A covered diversion program has the same effect. The law leaves out some old and small offenses.",
    "authority": [
     {
      "cite": "12 U.S.C. § 1829",
@@ -3851,15 +3885,43 @@
     }
    ],
    "confidence": "medium",
-   "needs": "dishonesty or breach of trust is an element and no exception fits",
-   "duration": "Ends seven years after the offense or five years after release, whichever comes first",
-   "note": "De minimis limits as amended Dec. 4, 2025 (90 FR 55809). Includes felony thefts graded by the kind of property or a prior record, where the amount can be $1,225 or less."
+   "needs": "dishonesty or breach of trust is an element and none of these exceptions fits",
+   "duration": "Ends seven years after the offense or, if the person was incarcerated for it, five years after release, whichever comes first",
+   "note": "De minimis limits as amended Dec. 4, 2025 (90 FR 55809). The $3,500 and $1,225 figures first adjust on October 1, 2027, 12 C.F.R. § 314.1(b)(2). § 303.227(a)(2) asks for a maximum term of three years or less “and/or” a fine of $3,500 or less. A third degree misdemeanor (one year, $2,500) meets both limits. A second degree misdemeanor (two years, $5,000) meets only the first. The small-theft exception in (b)(3) does not say whether the sentence must be complete. Includes felony thefts graded by the kind of property or a prior record, where the amount can be $1,225 or less.",
+   "bars": [
+    [
+     "Older misdemeanor",
+     "committed more than one year before a consent application, not counting time in jail, unless the offense is a breach of trust or money laundering"
+    ],
+    [
+     "Low-level offense",
+     "a third degree misdemeanor, not against an insured bank or credit union, with three days or less served in jail and the sentence complete. A second degree misdemeanor is an open point, because its maximum fine is over $3,500"
+    ],
+    [
+     "Small theft",
+     "a simple theft of $1,225 or less that was not from an insured bank or credit union"
+    ],
+    [
+     "Bad checks",
+     "$2,000 or less in total, and none written to an insured bank or credit union"
+    ],
+    [
+     "Minor offenses",
+     "shoplifting, using a fake ID, trespass, fare evasion or driving with an expired license or tag, once one year has passed since the conviction or the program entry"
+    ],
+    [
+     "Other limits",
+     "each exception has limits of its own in 12 C.F.R. § 303.227, such as the number of offenses. The dollar limits can change on October 1, 2027"
+    ]
+   ],
+   "relief": "The FDIC may consent, but it takes an application only after the sentence is complete. If the person was 21 or younger at the offense, the bar ends when more than 30 months have passed since sentencing. An expunged, sealed or dismissed conviction is excluded only if the order, or the law behind it, is meant to destroy or seal the record. Whether Pennsylvania limited access is enough is unsettled. A pardon alone is not enough. A conviction for an offense that is not covered is outside the rule even if the charge was covered, unless a program reduced it. With several covered offenses, the seven years run from the last one. None of these time limits applies to the federal offenses in § 1829(a)(2)."
   },
   {
    "id": "banking-elements-unclear",
    "area": "work",
    "subject": "banking",
    "status": "review",
+   "metBy": "bank",
    "match": [
     {
      "cite": [
@@ -4082,7 +4144,9 @@
      ]
     }
    ],
-   "note": "§ 7512 and § 5107 turn on the underlying crime. Washing vehicle titles (§ 4118) is in the felony rule because a deception and a materially false application are elements. Identity theft (§ 4120) needs only an unlawful purpose, not fraud. 12 C.F.R. § 303.227(b)(3)(v) keeps identity theft out of the small-theft exemption, which suggests the FDIC treats it as covered."
+   "note": "§ 7512 and § 5107 turn on the underlying crime. Washing vehicle titles (§ 4118) is in the felony rule because a deception and a materially false application are elements. Identity theft (§ 4120) needs only an unlawful purpose, not fraud. 12 C.F.R. § 303.227(b)(3)(v) keeps identity theft out of the small-theft exemption, which suggests the FDIC treats it as covered.",
+   "duration": "If it applies: ends seven years after the offense or, if the person was incarcerated for it, five years after release, whichever comes first",
+   "relief": "The FDIC may consent, but it takes an application only after the sentence is complete. If the person was 21 or younger at the offense, the bar ends when more than 30 months have passed since sentencing. An expunged, sealed or dismissed conviction is excluded only if the order, or the law behind it, is meant to destroy or seal the record. Whether Pennsylvania limited access is enough is unsettled. A pardon alone is not enough. A conviction for an offense that is not covered is outside the rule even if the charge was covered, unless a program reduced it. With several covered offenses, the seven years run from the last one. None of these time limits applies to the federal offenses in § 1829(a)(2)."
   },
   {
    "id": "transport-twic-permanent-murder",
@@ -4440,7 +4504,8 @@
       "18:4958",
       "18:5104.1",
       "18:5501(3)",
-      "18:3505"
+      "18:3505",
+      "62:1407(a)"
      ],
      "grade": [
       "f",
@@ -4613,7 +4678,7 @@
    "duration": "Seven years from conviction or five from release, whichever is later",
    "relief": "TSA may grant a waiver (49 C.F.R. § 1515.7).",
    "inchoateNote": "The regulation reaches attempt and conspiracy. It does not name solicitation.",
-   "note": "Theft and burglary are not listed by name for TWIC. Welfare fraud is excluded, which may cover SNAP offenses. § 7512 and § 5107 turn on the underlying crime. Witness and jury offenses are mapped because an offer of a benefit or deception can be the aggravating factor."
+   "note": "Theft and burglary are not listed by name for TWIC. Welfare fraud is excluded, which may cover SNAP offenses. § 7512 and § 5107 turn on the underlying crime. Witness and jury offenses are mapped because an offer of a benefit or deception can be the aggravating factor. Medical Assistance provider fraud, 62 P.S. § 1407, is mapped here because the text excludes “welfare fraud” without saying whether that takes in a provider."
   },
   {
    "id": "transport-airport",
@@ -4718,7 +4783,8 @@
       "18:3934",
       "18:3935.1",
       "18:3936",
-      "75:3723"
+      "75:3723",
+      "62:1407(a)"
      ],
      "grade": [
       "f",
@@ -5095,7 +5161,8 @@
       "18:4117(a)(7)",
       "18:4118",
       "18:4121(a)(1)",
-      "18:4902"
+      "18:4902",
+      "62:1407(a)"
      ],
      "grade": [
       "f",
@@ -5563,7 +5630,8 @@
    ],
    "confidence": "high",
    "note": "Act section 678-A(b). The section speaks of “criminal conduct” and sets no grade. The repeat racing line under 75 Pa.C.S. § 3367 is left out because the statute grades it a summary offense.",
-   "turnsOn": "case"
+   "turnsOn": "case",
+   "afterwards": true
   },
   {
    "id": "insurance-bondsman-county",
@@ -5991,6 +6059,11 @@
     {
      "cite": [
       "18:3012"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -6071,7 +6144,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     }
    ],
    "inchoate": "yes",
@@ -6754,7 +6832,8 @@
       "75:7111",
       "75:7121",
       "75:7122",
-      "18:4911"
+      "18:4911",
+      "62:1407(a)"
      ],
      "grade": [
       "f",
@@ -6891,6 +6970,13 @@
       "75:3743",
       "75:3808"
      ]
+    },
+    {
+     "cite": [
+      "75:1543",
+      "75:3736"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "no",
@@ -7399,6 +7485,12 @@
       "75:3743",
       "75:3808"
      ]
+    },
+    {
+     "cite": [
+      "75:1543"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "no",
@@ -7406,6 +7498,39 @@
    "text": "A reckless driving conviction, or a driver’s license suspension for drugs, alcohol or a moving traffic violation, automatically suspends an EMS vehicle operator’s certification for two years. The operator must report the conviction or suspension to the Department of Health within 30 days. To be certified again, the operator must complete the emergency vehicle operator’s course again.",
    "needs": "the driver’s license is suspended for drugs, alcohol or a moving traffic violation, or the offense involved reckless driving",
    "duration": "Two years from the conviction or license suspension",
+   "authority": [
+    {
+     "cite": "35 Pa.C.S. § 8122(a)(7), (8), (f)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/35/00.081.022.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "28 Pa. Code § 1031.5(c)",
+     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/028/chapter1031/s1031.5.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ems-vehicle-reckless",
+   "area": "work",
+   "subject": "ems",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "75:3736"
+     ],
+     "summary": true
+    }
+   ],
+   "inchoate": "no",
+   "title": "EMS vehicle operator certification suspended for two years",
+   "text": "A reckless driving conviction automatically suspends an EMS vehicle operator’s certification for two years. The operator must report the conviction to the Department of Health within 30 days. To be certified again, the operator must complete the emergency vehicle operator’s course again.",
+   "duration": "Two years from the conviction",
    "authority": [
     {
      "cite": "35 Pa.C.S. § 8122(a)(7), (8), (f)",
@@ -7725,6 +7850,10 @@
    "match": [
     {
      "all": true
+    },
+    {
+     "all": true,
+     "summary": true
     }
    ],
    "inchoate": "yes",
@@ -8133,6 +8262,632 @@
    ],
    "relief": "An expunged or limited-access record is not treated as a conviction that bars employment under a Pennsylvania law (§ 9122.5(b)).",
    "note": "Specific statutes control for the jobs covered elsewhere in this file."
+  },
+  {
+   "id": "banking-diversion",
+   "area": "work",
+   "subject": "banking",
+   "status": "depends",
+   "metBy": "bank-program",
+   "match": [
+    {
+     "cite": [
+      "18:3921",
+      "18:3922.1",
+      "18:3923",
+      "18:3924",
+      "18:3925",
+      "18:3926",
+      "18:3927",
+      "18:3932",
+      "18:3934",
+      "18:3935.1",
+      "18:3936",
+      "75:3723"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ],
+     "notDesc": "anhydrous|disaster|firearm|motorized vehicle|receiver in business|3rd/subsq|\\$1,000\\)|course of conduct"
+    },
+    {
+     "cite": [
+      "18:3922",
+      "18:4101",
+      "18:4101.1",
+      "18:4106",
+      "18:4106.1",
+      "18:4107.2(a)(1)",
+      "18:4107.2(a)(2)",
+      "18:4107.2(a)(4)",
+      "18:4117(a)(1)",
+      "18:4117(a)(2)",
+      "18:4117(a)(3)",
+      "18:4117(a)(4)",
+      "18:4117(a)(5)",
+      "18:4117(a)(6)",
+      "18:4117(a)(7)",
+      "18:4118",
+      "18:4121(a)(1)",
+      "18:3929.3",
+      "18:3930(a)(1)",
+      "18:3930(b)",
+      "18:4105",
+      "18:4902",
+      "18:5111"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ]
+    },
+    {
+     "cite": [
+      "18:3921",
+      "18:3922",
+      "18:3922.1",
+      "18:3923",
+      "18:3924",
+      "18:3925",
+      "18:3926",
+      "18:3927",
+      "18:3929",
+      "18:3929.1",
+      "18:3929.3",
+      "18:3930",
+      "18:3931",
+      "18:3932",
+      "18:3934",
+      "18:3935.1",
+      "18:3936",
+      "75:3723",
+      "18:910",
+      "18:4101",
+      "18:4101.1",
+      "18:4103",
+      "18:4104",
+      "18:4105",
+      "18:4106",
+      "18:4106.1",
+      "18:4107",
+      "18:4107.2",
+      "18:4108",
+      "18:4110",
+      "18:4111",
+      "18:4112",
+      "18:4113",
+      "18:4114",
+      "18:4116",
+      "18:4117",
+      "18:4118",
+      "18:4119",
+      "18:4120",
+      "18:4121",
+      "18:5111",
+      "18:7313",
+      "18:7314",
+      "18:7613",
+      "18:3015",
+      "18:3214",
+      "18:4109",
+      "18:4115",
+      "18:4116.1",
+      "18:6116",
+      "75:1571",
+      "75:7111",
+      "75:7112",
+      "75:7121",
+      "75:7122",
+      "18:4903",
+      "18:4904",
+      "18:4906",
+      "18:4909",
+      "18:4911",
+      "18:4912",
+      "18:4913",
+      "18:4914",
+      "18:6310.2",
+      "18:6310.3",
+      "18:6307",
+      "18:4102",
+      "18:4107.1",
+      "18:6309",
+      "18:6701",
+      "18:6707",
+      "18:7509",
+      "18:7661",
+      "18:4906.1"
+     ],
+     "grade": [
+      "m",
+      "m-1",
+      "m-2",
+      "m-3"
+     ]
+    },
+    {
+     "cite": [
+      "18:3929",
+      "18:3929.1"
+     ]
+    },
+    {
+     "cite": [
+      "18:3921",
+      "18:3922.1",
+      "18:3923",
+      "18:3924",
+      "18:3925",
+      "18:3926",
+      "18:3927",
+      "18:3932",
+      "18:3934",
+      "18:3935.1",
+      "18:3936",
+      "75:3723"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ],
+     "desc": "anhydrous|disaster|firearm|motorized vehicle|receiver in business|3rd/subsq|\\$1,000\\)|course of conduct"
+    },
+    {
+     "cite": [
+      "18:911",
+      "18:3015",
+      "75:1571",
+      "18:3502",
+      "18:3701",
+      "18:3702",
+      "18:3928",
+      "18:4108",
+      "18:4110",
+      "18:4111",
+      "18:4112",
+      "18:4113",
+      "18:4114",
+      "18:4116",
+      "18:4119",
+      "18:4701",
+      "18:4909",
+      "18:4910",
+      "18:4911",
+      "18:4952",
+      "18:5301",
+      "18:5302",
+      "18:7611",
+      "18:7615",
+      "18:7702",
+      "18:7703",
+      "18:7704"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "m-1",
+      "m-2"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113(a)(12)",
+      "35:780-113(a)(35)",
+      "35:780-113(a)(3)",
+      "35:780-113(a)(6)",
+      "35:780-113(a)(7)",
+      "35:780-113(a)(8)",
+      "35:780-113(a)(9)",
+      "35:780-113(a)(27)",
+      "35:780-113(a)(28)",
+      "35:780-113(a)(29)"
+     ]
+    },
+    {
+     "cite": [
+      "18:910",
+      "18:3930(a)(2)",
+      "18:3930(a)(3)",
+      "18:3931",
+      "18:4103",
+      "18:4107",
+      "18:4107.2(a)(3)",
+      "18:4117(a)(8)",
+      "18:4121(a)(2)",
+      "18:7313",
+      "18:7314",
+      "18:7613"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ]
+    },
+    {
+     "cite": [
+      "18:6111"
+     ],
+     "desc": "false (statements|oral statement|written statement|ID)",
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ]
+    },
+    {
+     "cite": [
+      "18:5105(a)(3)",
+      "18:5105(a)(5)",
+      "18:3130(a)(4)",
+      "18:4915.1(a)(3)",
+      "18:4915.1(a.1)(3)",
+      "18:4915.2(a)(3)",
+      "18:7512",
+      "18:5107",
+      "18:7614",
+      "18:4116.1",
+      "18:4905",
+      "18:4958",
+      "42:4583.1",
+      "18:5108",
+      "18:3929.2",
+      "18:3133(c)"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3",
+      "m-1",
+      "m-2"
+     ]
+    },
+    {
+     "cite": [
+      "18:7661",
+      "18:4120"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "A diversion program can bring the same bank bar",
+   "text": "A pretrial diversion or similar program counts like a conviction if it suspends or ends the prosecution in exchange for restitution, drug or alcohol rehabilitation, anger management or community service. Finishing the program does not by itself end the bar. An expungement order may. Pennsylvania ARD with one of these conditions fits those words. No decision on ARD was found.",
+   "needs": "the person agrees to enter such a program for an offense involving dishonesty, breach of trust or money laundering. A program that asks for none of the four needs a separate review",
+   "authority": [
+    {
+     "cite": "12 U.S.C. § 1829(a)(1)(A), (g)(3)",
+     "url": "https://www.law.cornell.edu/uscode/text/12/1829",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "12 C.F.R. § 303.224",
+     "url": "https://www.ecfr.gov/current/title-12/section-303.224",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "12 C.F.R. § 303.223(c)",
+     "url": "https://www.ecfr.gov/current/title-12/section-303.223",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.Crim.P. 320",
+     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter3/s320.html&d=reduce",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 9122(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "duration": "Ends seven years after the offense. Whether the 30-month rule for a person aged 21 or younger runs without a sentence is not settled",
+   "relief": "The FDIC may give prior written consent, but it takes an application only after the program is complete. A judge who dismisses the charges after ARD also orders expungement unless the Commonwealth objects within 30 days, Pa.R.Crim.P. 320. Ask if that order was entered. It ends the bar only if it is meant to destroy or seal the record, 12 C.F.R. § 303.224(c), and 18 Pa.C.S. § 9122(c) lets a list of ARD cases be kept. The attorney should confirm the point with the FDIC.",
+   "note": "The four conditions are in § 1829(g)(3) and § 303.224(a). Where a program has none of them, the FDIC looks to local law and decides case by case. A program entered before November 29, 1990 is outside the rule. § 303.222(c)(2) counts the 30 months from the day “a court imposed the sentence.”"
+  },
+  {
+   "id": "educator-suspension",
+   "area": "work",
+   "subject": "educator",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507"
+     ]
+    },
+    {
+     "cite": [
+      "18:2702",
+      "18:2709.1",
+      "18:2901",
+      "18:2902",
+      "18:2910",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2",
+      "18:3125",
+      "18:3126",
+      "18:3127",
+      "18:3129",
+      "18:4302",
+      "18:4303",
+      "18:4304",
+      "18:4305",
+      "18:5903(c)",
+      "18:5903(d)",
+      "18:6301(a)(1)",
+      "18:6312",
+      "18:6318",
+      "18:6319",
+      "18:6320"
+     ]
+    },
+    {
+     "cite": [
+      "18:5902(b)"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113",
+      "35:780-113.1",
+      "35:780-113.4"
+     ],
+     "grade": [
+      "f",
+      "f-1",
+      "f-2",
+      "f-3"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "desc": "Distribution to minors|Second or subsequent offense",
+     "notDesc": "Sched V\\b"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Teaching certificate can be suspended while the charge is open",
+   "text": "While a charge for an offense in § 1-111(e)(1) to (3) of the Public School Code is pending, the Commission must direct an immediate suspension if, after notice and any requested hearing, it finds that the educator poses a threat to students or others in the schools. Without that finding there is no suspension under this rule.",
+   "needs": "the Commission finds that the educator poses a threat to students or others in the schools",
+   "authority": [
+    {
+     "cite": "24 P.S. § 2070.9b(a)(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "relief": "Certified proof that the charge was dismissed or removed ends the suspension. A person admitted to ARD may ask for reinstatement.",
+   "turnsOn": "case"
+  },
+  {
+   "id": "educator-founded-report",
+   "area": "work",
+   "subject": "educator",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2502-2506"
+     ]
+    },
+    {
+     "cite": [
+      "18:2701",
+      "18:2702",
+      "18:2705",
+      "18:2718",
+      "18:2901(a.1)",
+      "18:2902(b)",
+      "18:2902(c)",
+      "18:2903(b)",
+      "18:2903(c)",
+      "18:2910",
+      "18:3011",
+      "18:3012",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2",
+      "18:3124.3",
+      "18:3125",
+      "18:3126",
+      "18:3127",
+      "18:3132",
+      "18:3133",
+      "18:4302(b)",
+      "18:4304",
+      "18:6301",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7507.1",
+      "18:7508.2"
+     ]
+    },
+    {
+     "cite": [
+      "18:3013",
+      "18:3028",
+      "18:3131"
+     ],
+     "desc": "minor victim|victim <18|is minor|minor <18"
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:2702(a)(2)",
+      "18:2702(a)(3)",
+      "18:2702(a)(5)",
+      "18:2702(a)(6)",
+      "18:2702(a)(7)",
+      "18:3124.2(a.4)(1)",
+      "18:3124.2(a.6)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "A founded child abuse report ends a teaching certificate",
+   "text": "If a child abuse report names the educator, a guilty or no contest plea or a finding of guilt on the same facts makes it founded. The Commission must then direct revocation of the certificate and employment eligibility. ARD on the same facts makes a report founded too, but whether revocation must follow is not settled. A juvenile consent decree or a final protection-from-abuse order can also make a report founded.",
+   "needs": "a child abuse report covers the same facts, names the educator as the perpetrator and is founded",
+   "authority": [
+    {
+     "cite": "24 P.S. § 2070.9d(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6303 (founded report)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "relief": "The Commission must direct reinstatement if the report is reversed or determined to be unfounded.",
+   "note": "The Commission acts when it receives documents that verify the founded report. An indicated report that is not founded does not bring revocation under this rule. It can still support discipline for the conduct. On ARD: § 2070.9d(a) states no exception, but § 2070.9b(a)(1)(iv) lets the Commission reinstate an educator admitted to ARD, and § 2070.9b(b) treats diversion as a matter for ordinary discipline. No decision was found.",
+   "outlasts": "educator"
+  },
+  {
+   "id": "childcare-founded-report",
+   "area": "work",
+   "subject": "childcare",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2502-2506"
+     ]
+    },
+    {
+     "cite": [
+      "18:2701",
+      "18:2702",
+      "18:2705",
+      "18:2718",
+      "18:2901(a.1)",
+      "18:2902(b)",
+      "18:2902(c)",
+      "18:2903(b)",
+      "18:2903(c)",
+      "18:2910",
+      "18:3011",
+      "18:3012",
+      "18:3027(b)",
+      "18:5902(b.1)",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3124.2",
+      "18:3124.3",
+      "18:3125",
+      "18:3126",
+      "18:3127",
+      "18:3132",
+      "18:3133",
+      "18:4302(b)",
+      "18:4304",
+      "18:6301",
+      "18:6312",
+      "18:6318",
+      "18:6320",
+      "18:7507.1",
+      "18:7508.2"
+     ]
+    },
+    {
+     "cite": [
+      "18:3013",
+      "18:3028",
+      "18:3131"
+     ],
+     "desc": "minor victim|victim <18|is minor|minor <18"
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "18:2702(a)(2)",
+      "18:2702(a)(3)",
+      "18:2702(a)(5)",
+      "18:2702(a)(6)",
+      "18:2702(a)(7)",
+      "18:3124.2(a.4)(1)",
+      "18:3124.2(a.6)"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "A founded child abuse report bars work with children",
+   "text": "A plea, a finding of guilt or ARD on the same facts makes a child abuse report founded. For five years after the abuse, the person it names may not be hired or approved for child-care work, other covered paid work with children or covered volunteer work. At a child day-care center, group day-care home or family child-care home, any listing as a perpetrator is a bar, with no time limit.",
+   "needs": "a child abuse report covers the same facts and names the person as the perpetrator",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6344(c)(1), (4)(iii)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6344.2(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.002..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6303 (founded report)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "duration": "Five years after the abuse. No time limit at a day-care center or home",
+   "note": "The lines are those of civ-custody-founded-report in civic.json.",
+   "outlasts": "family"
   }
  ],
  "coverage": "State licensing boards are under Professional licenses. Does not cover state troopers, sheriffs’ deputies, constables, judges’ pensions, taxi and limousine drivers, federal employment or security clearances, military service, or local hiring ordinances. Federal and out-of-state convictions are not mapped."

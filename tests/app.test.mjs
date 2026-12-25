@@ -175,3 +175,48 @@ test('the Guide has every lapse period of 204 Pa. Code § 303a.4(c), for adults 
   /* A range has the same dash as in the matrix. */
   for (const g of guide) for (const t of [...g.body, ...(g.bullets || [])]) assert.doesNotMatch(t, /\d-<?\d+ /, t);
 });
+
+/* Safari learned to look behind in a pattern with version 16.4. In an older one a single such pattern stops the whole app when it starts, and no engine that these tests run in shows that. */
+test('no pattern in the app looks behind, which would keep it from opening on an iPhone or iPad before 16.4', () => {
+  const files = ['src', 'web'].flatMap(d =>
+    fs
+      .readdirSync(d, { recursive: true })
+      .map(f => d + '/' + String(f).replace(/\\/g, '/'))
+      .filter(f => /\.(js|jsx|mjs|html)$/.test(f)),
+  );
+  assert.ok(files.length > 90, files.length + ' files');
+  const bad = files.filter(f => /\(\?<[=!]/.test(fs.readFileSync(f, 'utf8')));
+  assert.deepEqual(bad, []);
+});
+/* Two versions can stand at one web address. A browser then gives them one store, so the public copy gives each its own first word for all it keeps. A second place that spells out the word can be missed there, and two windows then no longer hear each other. */
+test('the first word of what the app keeps in a browser is written in one file only', () => {
+  const files = fs
+    .readdirSync('src/app', { recursive: true })
+    .map(f => 'src/app/' + String(f).replace(/\\/g, '/'))
+    .filter(f => /\.jsx?$/.test(f));
+  assert.ok(files.length > 50, files.length + ' files');
+  const names = files.filter(f =>
+    /colloquy\d?\\*\.(?!js|mjs|test)/.test(fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')),
+  );
+  assert.deepEqual(names, ['src/app/platform.js']);
+});
+test('the four patterns that looked behind still find what they found', () => {
+  const first = q => shown(q)[0] || {};
+  for (const [q, cite, desc] of [
+    ['dui .16', '75 Pa.C.S. § 3802(c)', /1st off/],
+    ['dui 0.16', '75 Pa.C.S. § 3802(c)', /1st off/],
+    ['dui bac of .12', '75 Pa.C.S. § 3802(b)', /1st off/],
+    ['dui bac=.09', '75 Pa.C.S. § 3802(a)(2)', /1st off/],
+    ['35 p.s. § 691.602', '35 P.S. §§ 691', /./],
+    ['§ 691.602(b)', '35 P.S. §§ 691', /./],
+    ['disorderly conduct fight', '18 Pa.C.S. § 5503(a)(1)', /./],
+  ]) {
+    const e = first(q);
+    assert.ok(e.cite?.startsWith(cite) && desc.test(e.desc), `${q}: ${e.cite} ${e.desc}`);
+  }
+  for (const q of ['780-114', '§ 780-114', '35 p.s. § 780-114', 'pwid 780-115'])
+    assert.match(shown(q)[0].desc, /780-11[45]/, q);
+  /* A fight between animals is another crime, 18 Pa.C.S. § 5543. */
+  for (const q of ['dog fight', 'cock fighting', 'animal fight'])
+    assert.ok(!shown(q).some(e => e.cite.includes('§ 5503')), q + ': ' + shown(q)[0]?.cite);
+});

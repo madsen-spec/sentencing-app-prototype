@@ -2,7 +2,8 @@
 import { test, assert, server, M, list, mk, byCite, boards, rules, done } from './setup.mjs';
 import { jsPDF } from 'jspdf';
 test.after(done);
-const R = await server.ssrLoadModule('/src/app/report.js');
+const R = await server.ssrLoadModule('/src/app/report.js'),
+  { outputOf } = await server.ssrLoadModule('/src/app/output.js');
 let calls = [];
 jsPDF.API.events.push([
   'initialized',
@@ -27,7 +28,7 @@ function problems() {
     const next = String(calls[i + 1]?.s ?? '');
     if (
       /§$/.test(c.s) ||
-      (/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)(?:\s\d{1,2},)?$/.test(
+      (/\b(?:January|February|March|April|May|June|July|August|September|October|November|December|(?:Jan|Feb|Aug|Sept|Oct|Nov|(?<!I&N )Dec)\.)(?:\s\d{1,2},)?$/.test(
         c.s,
       ) &&
         /^\d/.test(next))
@@ -37,7 +38,8 @@ function problems() {
   for (const c of calls) {
     if (!String(c.s).trim() || /undefined|NaN|\[object|\bnull\b/.test(c.s)) bad.push('text "' + c.s + '"');
     if (c.x < 53 || c.x + c.w > 560) bad.push('outside the margin: ' + c.s);
-    if (c.y > 762 || (c.y < 50 && !(c.y === 34 && c.page > 1))) bad.push('off the page: ' + c.s);
+    /* Above the text stand two lines only: what the page is (30), and on later pages whose case it is (47). */
+    if (c.y > 762 || (c.y < 50 && c.y !== 30 && !(c.y === 47 && c.page > 1))) bad.push('off the page: ' + c.s);
     const box = { l: c.x, r: c.x + c.w, t: c.y - c.h * 0.72, b: c.y + c.h * 0.2, s: c.s };
     for (const o of (pages[c.page] ||= []))
       if (box.l < o.r - 0.5 && o.l < box.r - 0.5 && box.t < o.b - 0.5 && o.t < box.b - 0.5)
@@ -191,11 +193,16 @@ test('two boards with the same rule each keep their own line for the client', as
   assert.match(words, /Your license: nursing/);
   assert.match(words, /Your license: medicine/);
 });
-test('a charge left out is named, and its rules are gone', async () => {
+test('a withdrawn charge is named, with what needs no conviction, and the rest of its rules are gone', async () => {
   const s = state([mk(byCite('75 Pa.C.S. § 3802(c)', /2nd off/)), mk(byCite('2701(a)(1)'))]);
-  s.charges[1].counted = false;
-  const { words } = await check('short', s);
-  assert.match(words, /Left out: charge 2 \(simple assault\)\. These pages cover charge 1 only\./);
+  s.charges[1].outcome = 'withdrawn';
+  const words = (await check('short', s)).words.replace(/\s+/g, ' ');
+  assert.match(words, /Withdrawn or dismissed: charge 2 \(simple assault[^)]*\)\. It is in no total\./);
+  assert.match(
+    words,
+    /Still listed, because no conviction is needed: Pennsylvania firearm ban while a protection order is active;/,
+  );
+  assert.doesNotMatch(words, /Charge 2 (?:can|could|may) bring/);
 });
 test('a case name prints without letters the typeface lacks, or says so', () => {
   const plain = ch => /[ -~]/.test(ch);
@@ -274,59 +281,54 @@ test('nothing the client should know is cut from the sheet, and a term is explai
       assert.equal(/Words used here/.test(words), T.wordsFor(body).length > 0);
     }
 });
-test('one drive, two DUI counts: the reason is printed with its authority, and plainly for the client', async () => {
-  const s = state([
-    mk(byCite('75 Pa.C.S. § 3802(a)(1)', /1st off/)),
-    mk(byCite('75 Pa.C.S. § 3802(c)', /1st off/)),
-    mk(byCite('3929(a)(1)', />\$1,000/)),
-  ]);
+test('two DUI counts: the reports give the reason with its authority, and the client reads it plainly', async () => {
+  const dui = (sub, event) => mk(byCite('75 Pa.C.S. § 3802' + sub, /1st off/), event && { event }),
+    pair = (p, q, event) => state([dui(p, event), dui(q, event)]);
+  /* An open pair, and nobody has said whether it was one drive. */
+  const s = state([dui('(a)(1)'), dui('(c)'), mk(byCite('3929(a)(1)', />\$1,000/))]);
   for (const k of ['short', 'full'])
     assert.match(
       await said(k, s),
-      /Charge 1: one drive normally brings one sentence for driving under the influence, so only charge 2 is counted\. Commonwealth v\. McCoy, 895 A\.2d 18, 25–27 \(Pa\. Super\. 2006\), aff’d on other grounds, 975 A\.2d 586 \(Pa\. 2009\)\. McCoy did not apply/,
+      /Whether charges 1 and 2 came from one drive was not entered, and whether two such counts merge is not settled\. The totals count one sentence and also show one on each\. .*Commonwealth v\. McCoy, 895 A\.2d 18, 25–27 \(Pa\. Super\. 2006\), aff’d on other grounds, 975 A\.2d 586 \(Pa\. 2009\)\. McCoy did not apply/,
     );
   const words = await said('client', s);
   assert.match(
     words,
-    /Charge 1 is not counted, because one drive normally brings one sentence for driving under the influence\./,
+    /Charges 1 and 2 are counted as one drive with one sentence\. Separate drives bring separate sentences, and a judge may be able to give one on each even for one drive\. Ask your lawyer\./,
   );
-  assert.doesNotMatch(words, /Commonwealth v\.|A judge may be able/);
-  const drug = state([
-    mk(byCite('75 Pa.C.S. § 3802(a)(1)', /1st off/)),
-    mk(byCite('75 Pa.C.S. § 3802(d)(2)', /1st off/)),
-  ]);
+  assert.doesNotMatch(words, /Commonwealth v\./);
+  /* A settled pair from one drive: the client reads no doubt that the law does not have. */
+  assert.match(
+    await said('client', pair('(a)(1)', '(a)(1)', 'A')),
+    /Charge 2 is not counted, because one drive normally brings one sentence for driving under the influence\./,
+  );
+  /* Both sides of an open pair are printed for the lawyer. */
   for (const k of ['short', 'full'])
     assert.match(
-      await said(k, drug),
-      /See Commonwealth v\. Hill, 238 A\.3d 399 \(Pa\. 2020\) \(two counts under § 3802\(a\)\(1\)\)\. An unpublished 2025 decision holds that these two subsections do not merge.*Pascoe/,
+      await said(k, pair('(a)(1)', '(d)(2)')),
+      /For two: 42 Pa\.C\.S\. § 9765.*Edwards.*Pascoe.*For one sentence: .*McCurdy/,
     );
   assert.match(
-    await said('client', drug),
-    /Charge 1 is not counted, because one drive normally brings one sentence for driving under the influence\. A judge may be able to give a separate sentence on it\. Ask your lawyer\./,
+    await said('client', pair('(a)(1)', '(d)(2)', 'A')),
+    /Charges 1 and 2 came from one drive and are counted as one sentence here\. A judge may be able to give a separate sentence on each\. Ask your lawyer\./,
   );
-  /* Counted twice by the lawyer, or part of a crash. */
-  const both = l => {
-    const s = state(l.map(id => mk(id)));
-    s.charges.forEach(c => {
-      c.counted = true;
-    });
-    return s;
-  };
+  /* A sentence of its own on each, as the lawyer entered it, or part of a crash. */
+  const own = state([{ ...mk(1927, { event: 'A' }), outcome: 'own' }, mk(2107, { event: 'A' })]);
   assert.match(
-    await said('client', both([1927, 2107])),
+    await said('client', own),
     /Charges 1 and 2 are both counted here\. If they came from one drive, a judge may be able to give only one sentence\. Ask your lawyer\./,
   );
   assert.match(
-    await said('short', both([1927, 2107])),
-    /Charges 1 and 2 are both counted\. If they came from one drive, that normally brings one sentence for driving under the influence\./,
+    await said('short', own),
+    /Charges 1 and 2 each carry a sentence of their own, as entered\. From one drive, whether they merge is not settled\./,
   );
   assert.match(
     await said('client', state([mk(1777), mk(1778)])),
-    /Charge 2 is not counted, because one crash brings one sentence for leaving the scene, however many people were hurt\./,
+    /Charges 1 and 2 are counted as one crash with one sentence\. Separate crashes bring separate sentences\. Tell your lawyer if there was more than one crash\./,
   );
   assert.match(
     await said('client', state([mk(1927), mk(1773)])),
-    /Charge 1 is not counted\. Driving under the influence is part of charge 2, so from the same crash it brings no separate sentence\./,
+    /Charge 1 is not counted, because driving under the influence is part of charge 2 when both came from one crash\. Tell your lawyer if there was more than one crash\./,
   );
 });
 test('without a prior record score the pages say so and print no range', async () => {
@@ -380,10 +382,15 @@ test('other licenses and jobs print in brief until one is chosen, and then in fu
     /Licenses and jobs A state license, such as nursing or real estate, can be affected\./,
   );
 });
-test('a file name keeps its letters and loses its marks', () => {
-  assert.equal(R.fileName('client', 'José Ñandú / Łódź'), 'Client-summary_Jose-Nandu-Lodz.pdf');
-  assert.equal(R.fileName('short', '—'), 'Short-report_case.pdf');
-  assert.ok(!/-\.pdf$/.test(R.fileName('full', 'A'.repeat(39) + ' B')));
+test('a file name says TEST, the side, the kind and the time, and nothing that was typed', () => {
+  const at = new Date(2026, 11, 5, 4, 3, 2);
+  for (const label of ['José Ñandú / Łódź', '—', 'A'.repeat(39) + ' B', '']) {
+    const c = state([mk(595)], { label }),
+      name = kind => outputOf(kind, c, M.caseView(c), at).file;
+    assert.equal(name('client'), 'TEST_Colloquy_As-charged_Client-summary_v20261205-040302.pdf');
+    assert.equal(name('short'), 'TEST_Colloquy_As-charged_Short-report_v20261205-040302.pdf');
+    assert.equal(name('full'), 'TEST_Colloquy_As-charged_Full-report_v20261205-040302.pdf');
+  }
 });
 /* a spread of the whole list, two or three to a case, with the facts switched on where they fit */
 const spread = Array.from({ length: 24 }, (_, i) => list[Math.floor((i * list.length) / 24)]);
@@ -426,10 +433,11 @@ test('the client is told about a license or job that no rule reaches', async () 
   const words = profile => said('client', state([mk(byCite('2701(a)(1)'))], { profile }));
   let t = await words({ licensed: true, boards: ['job:notary'] });
   assert.match(t, /Notary public No rule was found that ties this charge to your job/);
-  assert.doesNotMatch(t, /Your work needs a license/);
+  assert.doesNotMatch(t, /Your job needs a license/);
   t = await words({ licensed: true, boards: [] });
   assert.match(t, /Licenses and jobs A state license/);
-  assert.match(t, /Your work needs a license, a permit or a background check/);
+  assert.match(t, /Your job needs a license or background check/);
+  assert.doesNotMatch(await words({ licensed: false }), /Your job needs a license/);
   t = await words({ licensed: true, boards: ['job:security'] });
   assert.match(t, /Armed security and detectives/);
 });
@@ -509,29 +517,29 @@ test('the client is not told that something ends when a charge in the offer was 
     assert.doesNotMatch(t, /Not listed with the offer:/);
   }
 });
-test('every report says when a side of the comparison has nothing checked', async () => {
+test('every report says when a side of the comparison brings no conviction', async () => {
   const s = beside([1503], [1503]);
-  s.offer[0].counted = false;
+  s.offer[0].outcome = 'withdrawn';
   for (const k of ['short', 'full'])
-    assert.match(await said(k, s), /What the offer changes No charge is checked in the offer\./);
+    assert.match(await said(k, s), /What the offer changes No charge in the offer would bring a conviction\./);
   assert.match(
     await said('client', s),
-    /What the offer changes No charge in the offer is included in these pages, so nothing is compared here\. Ask your lawyer\./,
+    /What the offer changes No charge in the offer would bring a conviction, so nothing is compared here\. Ask your lawyer\./,
   );
   assert.match(
     await said('client', beside([1503], [])),
     /What the offer changes The charges in the offer have not been entered yet\. Ask your lawyer\./,
   );
   const t = beside([1503], [1503]);
-  t.charges[0].counted = false;
+  t.charges[0].outcome = 'withdrawn';
   assert.match(
     await said('client', t),
-    /No charge as filed is included in these pages, so nothing is compared here\. Ask your lawyer\./,
+    /Every charge as filed ended without a conviction, so nothing is compared here\. Ask your lawyer\./,
   );
-  t.offer[0].counted = false;
+  t.offer[0].outcome = 'withdrawn';
   assert.match(
     await said('client', t),
-    /No charge is included in these pages, so nothing is compared here\. Ask your lawyer\./,
+    /No charge on either side would bring a conviction, so nothing is compared here\. Ask your lawyer\./,
   );
 });
 test('the client reads what a refusal, a school job and a flying certificate still face', async () => {
@@ -582,24 +590,43 @@ test('every report counts the suspensions that come once for each conviction', a
   );
 });
 test('the full report says which charge a rule comes from and which one brings it', async () => {
-  const t = await said('full', { ...beside([98, 982], []), offer: null });
-  assert.match(t, /Another conviction here bars sealing this record/);
+  /* 986 is loitering at night, § 5506, always a third-degree misdemeanor. */
+  const t = await said('full', { ...beside([98, 986], []), offer: null });
+  assert.match(t, /Another conviction here bars sealing this record by waiting/);
   assert.match(t, /Charge 2, because of charge 1/);
-  const c = await said('client', { ...beside([98, 982], []), offer: null });
-  assert.match(c, /Another conviction here keeps this record from being sealed\./);
+  const c = await said('client', { ...beside([98, 986], []), offer: null });
+  assert.match(c, /Another conviction here keeps this record from being sealed by waiting\./);
   assert.doesNotMatch(c, /could be sealed automatically/);
 });
 test('a short report never spends a page on a line or two', async () => {
-  const pagesOf = async (id, o) => (await check('short', state([mk(id)], o))).pages;
-  assert.equal(await pagesOf(1927, { prs: '0', profile: { cdl: true } }), 1);
-  for (const id of [192, 240, 336, 2690]) assert.equal(await pagesOf(id), 1, 'line ' + id);
-  /* Where the notes are long the table does run on, and then at least three of its rows go together. */
+  /* Page one holds the answer with its authority, and the rules and the overview come behind it (item 18 of the review of December 24, 2026). So a second page is the rule. It carries a real part of the report: at least eight lines, and never fewer than three rows of the overview. */
   let ran = 0;
-  for (const [id, o] of [[1392], [1970], [2186], [2258], [1970, { profile: full }], [2114, { prs: '4' }]]) {
-    const n = await pagesOf(id, o);
+  for (const [id, o] of [
+    [1927, { prs: '0', profile: { cdl: true } }],
+    [192],
+    [240],
+    [336],
+    [2690],
+    [1392],
+    [1970],
+    [2186],
+    [2258],
+    [1970, { profile: full }],
+    [2114, { prs: '4' }],
+    [982],
+    [85, { prs: '0' }],
+  ]) {
+    const n = (await check('short', state([mk(id)], o))).pages,
+      on = p => calls.filter(c => c.page === p && c.y > 50 && c.y < 745),
+      where = 'line ' + id + ', page ' + n;
+    assert.ok(
+      on(1).some(c => /^Authority: /.test(c.s)),
+      where + ': the authority is not on page one',
+    );
     if (n < 2) continue;
     ran++;
-    assert.ok(calls.filter(c => c.page === n && c.x === 54 && c.h === 9.5).length >= 3, 'line ' + id + ', page ' + n);
+    assert.ok(new Set(on(n).map(c => Math.round(c.y))).size >= 8, where + ' holds a few lines only');
+    assert.ok(on(n).filter(c => c.x === 54 && c.h === 9.5).length >= 3, where);
   }
   assert.ok(ran > 3);
 });
@@ -630,12 +657,13 @@ test('a comparison that runs onto another page names its two columns there', asy
     for (const kind of ['short', 'full', 'client'])
       for (const prs of ['0', '4', null]) {
         await check(kind, { ...beside(a, b), prs });
-        const at = calls.findIndex(c => c.h === 14 && c.s === 'What the offer changes');
+        const size = kind === 'client' ? 13 : 14,
+          at = calls.findIndex(c => c.h === size && c.s === 'What the offer changes');
         assert.ok(at > 0);
         const named = new Set(),
           pages = new Set();
         for (const c of calls.slice(at + 1)) {
-          if (/^A plea to a different charge/.test(c.s) || c.h === 11.5 || c.h === 14) break;
+          if (/^A plea to a different charge/.test(c.s) || c.h === 11.5 || c.h === size) break;
           if (Math.abs(c.h - 8.5) < 0.01 && /^As charged/.test(c.s)) named.add(c.page);
           if (Math.abs(c.h - 9.2) < 0.01 && c.x === 54) {
             pages.add(c.page);
@@ -673,33 +701,33 @@ test('the client reads what may help with the offer, in the offer’s own words'
   const two = await said('client', beside([98, 982], [430, 982])),
     gone = two.split('Listed now, but not if you take the offer')[1].split('Different with the offer')[0],
     rest = two.split('What else a conviction could change')[1];
-  assert.match(gone, /Charge 1 as filed: this conviction cannot be sealed\./);
-  assert.match(gone, /Charge 2 as filed: another conviction here keeps this record from being sealed\./);
+  assert.match(gone, /Charge 1 as filed: this conviction cannot be sealed by waiting\./);
+  assert.match(gone, /Charge 2 as filed: another conviction here keeps this record from being sealed by waiting\./);
   assert.equal(gone.split('be sealed').length + gone.split('being sealed').length, 4);
   assert.match(
     rest,
-    /This conviction cannot be sealed\. .* \(charge 1\)\..*Another conviction here keeps this record from being sealed\. .* \(charge 2\)\./,
+    /This conviction cannot be sealed by waiting\. .* \(charge 1\)\..*Another conviction here keeps this record from being sealed by waiting\. .* \(charge 2\)\./,
   );
   /* The bar on charge 2 is not said to end where the offer leaves no record that can be sealed. */
   {
     const t = (await said('client', beside([1378, 430], [98]))).split('Listed now, but not if you take the offer')[1],
       [gone, more] = t.split('Listed only if you take the offer');
     assert.doesNotMatch(gone, /keeps this record from being sealed/);
-    assert.match(more, /This conviction cannot be sealed\./i);
+    assert.match(more, /This conviction cannot be sealed by waiting\./i);
   }
   /* A bar that the offer lifts or adds on a count that stays is said on both reports, by its charge. */
   for (const [a, b, client, lawyer] of [
     [
       [414, 543],
       [102, 543],
-      /Charge 2 as filed: another conviction here keeps this record from being sealed\./,
-      /Another conviction here bars sealing this record/,
+      /Charge 2 as filed: another conviction here keeps this record from being sealed by waiting\./,
+      /Another conviction here bars sealing this record by waiting/,
     ],
     [
       [102, 543],
       [414, 543],
-      /Charge 2 of the offer: another conviction here keeps this record from being sealed\./,
-      /Another conviction here bars sealing this record/,
+      /Charge 2 of the offer: another conviction here keeps this record from being sealed by waiting\./,
+      /Another conviction here bars sealing this record by waiting/,
     ],
   ]) {
     const o = beside(a, b);
@@ -740,7 +768,7 @@ test('the convictions that bar sealing print as a list under the condition', asy
     part = full.slice(full.lastIndexOf('Record can seal automatically after 7 years'));
   assert.match(
     part,
-    /Applies if There is no conviction in the waiting period .* and no other conviction bars it\. Bars the 7-year automatic path for good: a felony \(a § 780-113 drug felony only if .*\. Bars automatic sealing of this record: a conviction in the same case for an offense punishable by 5 years or more .*\. Bars a petition for good: murder, .*\. Bars a petition for 15 years: .*\. Bars a petition for 10 years: any two offenses punishable by more than 2 years\. How to count: .*\. A § 780-113 record: the same-case bar does not apply to it, § 9122\.3\(b\)\. /,
+    /Applies if There is no conviction in the waiting period .* and no other conviction bars it\. Bars the 7-year automatic path for good: a felony \(a § 780-113 drug felony only if .*\. Bars automatic sealing of this record: a conviction in the same case for an offense punishable by 5 years or more .*\. Bars a petition for good: murder, .*\. Bars a petition for 15 years: .*\. Bars a petition for 10 years: any two offenses punishable by more than 2 years\. How to count: .*\. A § 780-113 record: whether the same-case bar reaches it is not settled, § 9122\.3\(b\)\. /,
   );
   for (const r of rules.filter(r => r.bars.length)) {
     assert.equal(r.status, 'depends', r.id);

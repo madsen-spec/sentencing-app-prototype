@@ -16,6 +16,25 @@ const MET = {
   family:
     'where the charge says that the victim is a family or household member, the app shows this rule as Applies. For an attempt, a solicitation or a conspiracy it stays Depends.',
   cdl: 'where the user says that the person is a commercial driver, the app shows this rule as Applies.',
+  bank: 'for a person who works at a bank, the app asks about written consent from the FDIC, the day of release and the age at the offense. It prints the day the bar ends from the days entered. With consent it leaves the rule out.',
+  'bank-program':
+    'for a person who works at a bank, the app asks about written consent from the FDIC. With consent it leaves the rule out.',
+  auction:
+    'for an auctioneer, the app asks if the conviction comes during the license term, if a certified record is filed and, for an attempt, a solicitation or a conspiracy, which one it is. An answer that takes the case out of § 26(a) leaves the rule out, and the app says why.',
+  care: 'for a person who works in health or elder care, the app asks if the offense involved neglect or abuse of a patient in the delivery of health care, and about earlier convictions of this kind. Without that link it leaves the rule out.',
+  exclusion:
+    'for a person who works in health or elder care, the app asks about earlier convictions of this kind. The answer sets the least time of the exclusion.',
+  'without-verdict':
+    'the app asks if probation without verdict is being considered. Then it asks about the plea, the proof of drug dependency, earlier convictions, earlier ARD, separate episodes, juvenile adjudications, a pending charge under clause (14), (30) or (37), and earlier use. An answer that closes the route makes the rule say so, with the reason. With every answer in favor it says that the court may consider it, and never that the person will get it.',
+  'drug-act':
+    'where an offense covers several kinds of conduct, the app asks what the conviction rests on and, for an attempt, a solicitation or a conspiracy, which one it is. The answer decides which of the rules on federal benefits is shown.',
+  'one-year':
+    'for a person who is not a citizen, the app asks for the longest term the judge orders on the count, in months. Twelve or more keeps the rule as Depends, because the elements stay a question. Less than 12 leaves the rule out, and the app says why. The most the law allows and the guideline range are never taken for that term.',
+  loss: 'for a person who is not a citizen, the app asks for the loss of all victims on the count. More than $10,000 keeps the rule as Depends, because the elements and the proof stay questions. $10,000 or less leaves it out with the reason, unless the fraud counts of the case could pass $10,000 together.',
+  device:
+    'for a person who is not a citizen, the app asks for the longest term the judge orders on the count and for the loss of all victims. Each answer takes away only the grounds that it closes. The rule is left out when no ground remains.',
+  petty:
+    'for a person who is not a citizen, the app asks for the longest term the judge orders on the count and compares it with the six-month limit.',
 };
 /* The words with which a rule or its notes say that a question is open. */
 const OPEN =
@@ -404,7 +423,7 @@ export function makeRules({ M, A, rules, ruleFiles, boards, longDate }) {
     '- Some rules turn on the maximum sentence. Where the maximum for a charge is itself unsettled, the app shows such a rule as Depends on that charge, even if it is marked Applies here.',
     ...(rules.some(r => MET[r.metBy])
       ? [
-          '- Some rules turn on something the app already asks, such as whether the victim is a family or household member. The answer can turn Depends into Applies. The rule then has a line that begins “What the app already asks.”',
+          '- Some rules turn on something the app already asks, such as whether the victim is a family or household member. The answer can turn Depends into Applies, leave the rule out or fix how long it lasts. The rule then has a line that begins “What the app already asks.”',
         ]
       : []),
     `- **Reach** is how many of the listing’s ${number(

@@ -1,5 +1,5 @@
 /* Runs the calculator's modules (see PROVENANCE.json) without a page around them.
- * The only figures defined in this file are in OWN and WHEN, below. Attempts are finished in attempt.mjs. */
+ * The only figures defined in this file are in OWN and WHEN, below. Attempts are finished in attempt.mjs. Offenses the list does not have are in unlisted.mjs, and a grade that turns on an answer is settled in grading.mjs. */
 import './self.js';
 import './logic.js';
 import './enhancements.js';
@@ -13,6 +13,18 @@ import './limits.js';
 import './corrections.js';
 import './totals.js';
 import { attempt } from './attempt.mjs';
+import { tierOf } from './tiers.mjs';
+import { blankHistory } from './history.mjs';
+import { branchesOf } from './branches.mjs';
+import { clearOf, figuresOf, idOf, isOwn, limitFor, mostWords, ownEntry } from './unlisted.mjs';
+import { fixedOf, settle } from './grading.mjs';
+import { blankWork } from './work.mjs';
+import { exact, rangeWords, totalWords } from './spans.mjs';
+import { blankDiversion } from './diversion.mjs';
+import { fullFine } from './fines.mjs';
+import { blankRemoval } from './removal.mjs';
+import { adultVictim, blankFindings, findingsOn, generalOn, heard, lineAbove, servitudeOf } from './findings.mjs';
+export { isOwn, offered, ownHits, ownKnown, ownLines, specOf } from './unlisted.mjs';
 
 const S = globalThis.self;
 export const Logic = S.SGLogic,
@@ -20,6 +32,23 @@ export const Logic = S.SGLogic,
   Totals = S.SGChargeTotals;
 let index = null,
   matrix = {};
+/* The calculator's figures come in through these doors. Its rounded years, and a maximum in days that it counts in months, are put into exact words there: see spans.mjs. */
+const own = {
+  charge: Limits.charge,
+  fit: Limits.fit,
+  months: Limits.monthsText,
+  words: Totals.rangeWords,
+  total: Totals.total,
+};
+Limits.charge = (row, cell) => {
+  const info = own.charge(row, cell);
+  info.range = rangeWords(info.range, info.limit);
+  return info;
+};
+Limits.fit = (cell, limit, minimum) => rangeWords(own.fit(cell, limit, minimum), limit);
+Limits.monthsText = n => exact(own.months(n));
+Totals.rangeWords = (lo, hi, less) => exact(own.words(lo, hi, less));
+Totals.total = items => totalWords(own.total(items), items, Limits);
 
 /* Limits and fines that a statute sets for itself.
  * Each was read in the official statute on December 23, 2026. The charge names its statute.
@@ -185,10 +214,55 @@ export const setBy = row => {
 };
 const baseEnds = S.SGStatuteCorrections.ends;
 S.SGStatuteCorrections.ends = row => baseEnds(row) || replaced(row);
+/* Is this charge itself on the tier list of 42 Pa.C.S. § 9799.14? See tiers.mjs. Registration, § 9718.2 and § 9718.5 all ask the same question, so they all read this one answer. */
+export const tier = row =>
+  tierOf(
+    S.SGChargeLimits.identify(row),
+    row.facts || {},
+    !!(row.adjustments && row.adjustments.inchoate) || /Inchoate/.test(row.entry ? row.entry.cite : ''),
+  );
+/* penalties.js goes by whole sections when it brings up § 9718.2. Where the exact paragraph leaves the charge out, every trace of that rule goes, from the figures to the sources. */
+const SEX = /§§? ?9718\.(?:2|1, 9718\.5, 9799\.14)/;
+function listed(row, r) {
+  const t = tier(row);
+  r.tier = t;
+  if (t.answer !== 'no') return;
+  for (const k of ['mandatory', 'overrides', 'sources']) if (r[k]) r[k] = r[k].filter(x => !SEX.test(x.cite || ''));
+  if (r.questions) r.questions = r.questions.filter(q => q.key !== 'sexualPriors');
+  if (r.mandatorySummary === 'Check qualifying prior sexual offenses')
+    r.mandatorySummary = 'No minimum identified in the checked rules';
+}
+/* § 9717(a) names § 2702(a)(1) and (a)(4) and no other paragraph of that section. penalties.js brings it up for five more. */
+function named(row, r) {
+  const p = S.SGChargeLimits.identify(row);
+  if (p.title !== '18' || p.section !== '2702' || /^2702\(a\)\([14]\)$/.test(p.key)) return;
+  for (const k of ['mandatory', 'overrides', 'sources'])
+    if (r[k]) r[k] = r[k].filter(x => !/§ 9717\b/.test(x.cite || ''));
+}
 const base = S.SGStatuteCorrections.apply;
 S.SGStatuteCorrections.apply = (row, r) => {
   base(row, r);
+  if (row.sourceKind === 'offense') {
+    listed(row, r);
+    named(row, r);
+    fullFine(row, r);
+  }
   if (!r.ends && replaced(row)) r.ends = replaced(row);
+  /* What an own line sets for itself (unlisted.mjs). An attempt keeps the ordinary figures of the grade. */
+  const l = row.entry && isOwn(row.entry.id) && figuresOf(row.entry.id, row.facts);
+  if (l && !(row.adjustments && row.adjustments.inchoate)) {
+    const most = limitFor(l.most),
+      words = mostWords(l.most);
+    r.maximum = {
+      text: words,
+      note: '',
+      short: words,
+      ...(most.months ? { months: most.months, adjective: most.adjective } : {}),
+    };
+    Object.assign(r.fine, { short: l.fine, minimum: l.fine, maximum: l.fine });
+    r.sources = (r.sources || []).concat([{ cite: l.cite, url: l.url }]);
+    return r;
+  }
   const x = ownOf(row);
   if (!x) return r;
   const n = x.years || x.months,
@@ -214,13 +288,23 @@ export function load(offenses, matrixData) {
       e.cls = e.parent.cls;
       e.grade = Logic.gradeOf(e.cls);
     }
+  /* The clearer words of unlisted.mjs are shown and searched beside the printed ones. */
+  for (const e of index.list) {
+    const clear = !e.removed && clearOf(e);
+    if (clear) {
+      e.clear = clear;
+      e.descWords = e.descWords.concat(Logic.words(clear));
+    }
+  }
   matrix = Object.fromEntries(matrixData.rows.map(r => [r.ogs, r.cells]));
   return index;
 }
 export const getIndex = () => index;
-export const entry = id => index.list[id];
+/* A line by its number on the list, or one of the app's own by its key: 'own:reckless-driving'. */
+export const entry = id => (isOwn(id) ? ownEntry(id) : index.list[id]);
 export const matrixRow = ogs => matrix[ogs] || null;
 export const cellAt = (ogs, prs) => (prs === null || prs === undefined || !matrix[ogs] ? null : matrix[ogs][prs]);
+/* Facts that move the score. A general enhancement is '' | false | 'none' while nobody has answered it, 'no' for a no, and otherwise how it is known (findings.mjs). */
 export const blankFacts = () => ({
   inchoate: false,
   dw: 'none',
@@ -229,6 +313,63 @@ export const blankFacts = () => ({
   gangConfirmed: false,
   dv: false,
   underlying: '',
+});
+/* Facts about the charge that do not move its score but decide which rule reaches it. Each is blank until someone answers it: a blank is never read as “no.”
+ * custodian: '' | 'parent' | 'other' | 'none'   servitude: '' | 'labor' | how sexual servitude is known (findings.mjs)   offenseDate: '' | 'YYYY-MM-DD'
+ * victimAge, defendantAge: '' | whole years on the day of the offense   victimOfficer: '' | 'yes' | 'no'
+ * event: '' | 'A' | 'B' …   the criminal episode, drive or crash this count came from. The same letter on two counts means the same one
+ * For DUI (dui-priors.mjs):
+ * bac: '' | '.159'   bacAt: '' | 'driving' | 'later'      the alcohol level, and whether it is the level at the time of the offense or a later sample
+ * evaluation: '' | 'yes' | 'no'   does the evaluation show a need for counseling or treatment?   treatment: '' | 'yes' | 'no'   the judge's own finding
+ * hurt: '' | 'yes' | 'no'   someone other than the defendant was killed or seriously injured   passenger: '' | '13' | '14' | 'none'   the youngest passenger
+ * commercial: '' | 'yes' | 'no'   a commercial driver at the time   restoration: '' | 'YYYY-MM-DD'   the day of the license step
+ * outDui, outRaiser, outBan: '' | 'yes' | 'no'   whether this count's prior record score leaves out what § 303a.4(b)(4) leaves out (prior.mjs)
+ * The rest decide a grade, or whether there is a crime at all (grading.mjs): '' | 'yes' | 'no', except custodyHours and retailValue, a figure as it was typed, retailOffense: '1' | '2' | 'ard' | '3', and retailKind: 'ordinary' | 'firearm' | 'vehicle'
+ * gainStatus, gain, gainOther, arsonPay, arsonPaid: what a fine can be measured by (fines.mjs) */
+export const blankLaw = () => ({
+  ...blankWork(), // a bank job, an auctioneer's license, health care work (work.mjs)
+  ...blankDiversion(), // probation without verdict, and what a drug charge rests on (diversion.mjs)
+  ...blankRemoval(), // the term ordered and the victim loss, for immigration law (removal.mjs)
+  ...blankFindings(), // what raises the score of a line (findings.mjs)
+  custodian: '',
+  servitude: '',
+  offenseDate: '',
+  victimAge: '',
+  defendantAge: '',
+  victimOfficer: '',
+  event: '',
+  bac: '',
+  bacAt: '',
+  evaluation: '',
+  treatment: '',
+  hurt: '',
+  passenger: '',
+  commercial: '',
+  restoration: '',
+  outDui: '',
+  outRaiser: '',
+  outBan: '',
+  alarm: '',
+  custodyHours: '',
+  goodCause: '',
+  paOrder: '',
+  paCustody: '',
+  paResident: '',
+  leftPa: '',
+  publicIntent: '',
+  harmIntent: '',
+  persisted: '',
+  retailValue: '',
+  retailOffense: '',
+  retailKind: '',
+  willful: '',
+  noticeTimely: '',
+  mcarePrior: '',
+  gainStatus: '',
+  gain: '',
+  gainOther: '',
+  arsonPay: '',
+  arsonPaid: '',
 });
 
 function plain(e) {
@@ -248,12 +389,44 @@ function plain(e) {
     'act',
     'note',
     'errata',
+    'own',
+    'clear',
+    'lost',
   ])
     if (e[k] !== undefined) x[k] = e[k];
   if (e.parent) x.parentDescription = e.parent.desc;
   return x;
 }
-/* One row, from spec = {offense: id} or {omni: n} or {ogs: 'n'} */
+/* The known keys of a set of facts, with what was answered. */
+const pick = (blank, given) => {
+  for (const k of Object.keys(blank)) if (given && given[k] !== undefined && given[k] !== null) blank[k] = given[k];
+  return blank;
+};
+/* The score of one line with everything that was entered: the general enhancements, which the calculator adds, and then the findings that reach the line (findings.mjs).
+ * It also works for a line of another grade, so a result that a fact would bring counts the same findings. */
+function score(e, given, facts) {
+  const adjustments = heard(given, facts),
+    removed = Logic.removeUnavailableAdjustments(e, adjustments);
+  /* The school zone rule reaches only the crimes it names, not an attempt or a conspiracy: 204 Pa. Code § 303a.3(b)(5)(ii)(B); Commonwealth v. Adams, 760 A.2d 33, 39–40 (Pa. Super. 2000). */
+  if (adjustments.inchoate) adjustments.school = false;
+  if (familyIsElement(e)) adjustments.dv = false;
+  const r = Logic.adjustOgs(e, adjustments),
+    now = r.final || e.ogs,
+    first = (r.steps || []).find(s => s.id === 'inchoate'),
+    found = findingsOn(e, /^\d+$/.test(now) ? +now : null, first ? +first.to : +e.ogs, facts, adjustments);
+  return {
+    adjustments,
+    removed,
+    found,
+    ogs: found.items.length ? String(found.ogs) : now,
+    steps: found.steps.some(s => s.fixed) ? found.steps : [...(r.steps || []), ...found.steps],
+    needsUnderlying: r.needsUnderlying || null,
+    general: generalOn(e, given, facts, adjustments, familyIsElement(e)),
+  };
+}
+/* One row, from spec = {offense: id} or {own: key} or {omni: n} or {ogs: 'n'}
+ * The answers about the count can change its line (grading.mjs). Then the row holds: asks, the questions that decide it; open, the lines of the other grades still possible; moved, the reason
+ * its line is not the one that was chosen; none, the reason there is no crime on these answers; only, a condition the figures rest on; gradeNotes, what the statute says about the grades. */
 export function makeRow(spec, id = 1) {
   const row = {
     uid: spec.uid ?? id,
@@ -264,24 +437,45 @@ export function makeRow(spec, id = 1) {
     grade: null,
     ogs: spec.ogs || '',
     prs: spec.prs === null || spec.prs === undefined ? null : String(spec.prs),
-    adjustments: { ...blankFacts(), ...(spec.facts || {}) },
+    adjustments: pick(blankFacts(), spec.facts),
+    facts: pick(blankLaw(), spec.facts),
+    history: spec.history || blankHistory(),
+    person: spec.person || {},
+    beside: spec.beside || null,
     scoreSteps: [],
     penaltyFacts: {},
   };
-  if (spec.offense !== undefined && spec.offense !== null) {
-    const e = index.list[spec.offense];
+  const chosen = idOf(spec);
+  if (chosen !== null) {
+    let e = entry(chosen);
+    const g = settle(e, row.facts, index.list, !!row.adjustments.inchoate);
+    if (g) {
+      e = g.entry;
+      Object.assign(row, { asks: g.asks, gradeNotes: g.notes, moved: g.moved || null, none: g.none, only: g.only });
+      row.open = g.open.map(o => ({
+        ...o,
+        entry: plain(o.entry),
+        ogs: score(o.entry, row.adjustments, row.facts).ogs,
+      }));
+    }
     row.sourceKind = 'offense';
     row.entry = plain(e);
     row.grade = e.cls;
     row.ogs = e.ogs;
-    row.removedAdjustment = Logic.removeUnavailableAdjustments(e, row.adjustments);
-    /* The school zone rule reaches only the crimes it names, not an attempt or a conspiracy: 204 Pa. Code § 303a.3(b)(5)(ii)(B); Commonwealth v. Adams, 760 A.2d 33, 39–40 (Pa. Super. 2000). */
-    if (row.adjustments.inchoate) row.adjustments.school = false;
-    if (familyIsElement(e)) row.adjustments.dv = false;
-    const r = Logic.adjustOgs(e, row.adjustments);
-    if (r.final) row.ogs = r.final;
-    row.scoreSteps = r.steps || [];
-    row.needsUnderlying = r.needsUnderlying || null;
+    const r = score(e, row.adjustments, row.facts),
+      above = lineAbove(e, index.list);
+    /* said: what was answered, word for word. adjustments and facts hold only what counts, so every rule that reads them goes by the same answer. */
+    row.said = { ...row.adjustments, dwBasis: row.facts.dwBasis };
+    row.adjustments = r.adjustments;
+    row.facts.servitude = servitudeOf(row.facts.servitude);
+    row.removedAdjustment = r.removed;
+    row.ogs = r.ogs;
+    row.scoreSteps = r.steps;
+    row.needsUnderlying = r.needsUnderlying;
+    row.findings = r.found;
+    row.general = r.general;
+    if (above) row.lineAbove = plain(above);
+    if (row.none) Object.assign(row, { grade: '', ogs: '', general: [], findings: null });
   } else if (spec.omni !== undefined && spec.omni !== null) {
     row.sourceKind = 'omni';
     row.omni = spec.omni;
@@ -334,13 +528,86 @@ const sometimes = (row, info) => {
   return info;
 };
 /* limits.js drops the “(RC)” when the legal limit cuts a whole range to one figure. The limit is on confinement, so the alternative the matrix prints is still there. */
-const keepRc = info => {
+export const keepRc = info => {
   const r = info.range;
   if (r && r.limit === 'all' && r.floor !== 'all' && / \(RC\)$/.test(r.printed) && !/RC/.test(r.big))
     info.range = { ...r, big: r.big + ' (RC)' };
   return info;
 };
+/* The minimums that turn on an earlier conviction or on someone's age, each as a whole result of its own (branches.mjs). Their sentences take the place of the ones the calculator gives, so an answered fact changes the words as well as the figures. */
+const BRANCHED = /^42 Pa\.C\.S\. § 97(?:14|15|17|18|18\.2)\(a\)/;
+const branched = (row, info) => {
+  info.cov = !!info.short.violentPriorNote;
+  if (row.sourceKind !== 'offense' || row.none) return { ...info, branches: [], ruled: [] };
+  const { list, ruled } = branchesOf(S.SGChargeLimits, row, info, info.cov, info.raw.tier),
+    said = new Map();
+  list
+    .filter(b => b.when)
+    .forEach(b => said.has(b.when) || said.set(b.when, { text: b.when, cite: b.shown || b.cite, url: b.url }));
+  return {
+    ...info,
+    branches: list,
+    ruled,
+    short: { ...info.short, violentPriorNote: '' },
+    minimum: {
+      ...info.minimum,
+      when: [...info.minimum.when.filter(w => !BRANCHED.test(w.cite)), ...said.values()],
+    },
+  };
+};
+/* What limits.js cannot say in its own terms: a count that is no crime on the answers, a statute that sets a fine and no jail, a flat term, and a summary offense, which has no minimum of its own but the one its statute names. */
+const NONE = {
+  months: 0,
+  term: { y: 0, m: 0, d: 0, h: 0 },
+  plain: 'no sentence',
+  adjective: '',
+  other: null,
+  none: true,
+};
+const settled = (row, info) => {
+  const blank = { ...info.minimum, fixed: null, when: [], stack: null, after: null, note: '' };
+  info = { ...info, asks: row.asks || [], only: row.only || '' };
+  /* closed: the law of that day is not in this copy (currency.mjs). Then nothing is known, which is not the same as no sentence. */
+  if (row.none) {
+    const say = row.none.closed ? 'Not shown' : 'None';
+    return {
+      ...info,
+      limit: row.none.closed ? { ...NONE, plain: 'not shown' } : NONE,
+      minimum: blank,
+      range: null,
+      short: { ...info.short, maximum: say, fine: say, violentPriorNote: '' },
+    };
+  }
+  const l = row.entry && isOwn(row.entry.id) && figuresOf(row.entry.id, row.facts);
+  if (!l || row.adjustments.inchoate) return info;
+  const minimum =
+    ['Summary', 'Contempt'].includes(row.grade) || l.least ? { ...blank, fixed: fixedOf(l.least) } : info.minimum;
+  return {
+    ...info,
+    limit: limitFor(l.most),
+    minimum,
+    asks: [...new Set([...info.asks, ...(row.entry.lost ? [] : entry(row.entry.id).asks)])],
+  };
+};
 export const analyze = row => {
   const cell = cellAt(row.ogs, row.prs);
-  return sometimes(row, unborn(row, keepRc(attempt(row, S.SGChargeLimits.charge(row, cell), cell))));
+  return branched(
+    row,
+    settled(
+      row,
+      sometimes(
+        row,
+        unborn(
+          row,
+          keepRc(adultVictim(row, attempt(row, S.SGChargeLimits.charge(row, cell), cell), cell, S.SGChargeLimits.fit)),
+        ),
+      ),
+    ),
+  );
+};
+/* The notes that go with a line of unlisted.mjs, and with a grade that turns on an answer. */
+export const lineNotesOf = row => {
+  if (!row.entry) return [];
+  const l = isOwn(row.entry.id) && figuresOf(row.entry.id, row.facts);
+  return [...(l ? l.notes : row.entry.lost ? entry(row.entry.id).notes : []), ...(row.gradeNotes || [])];
 };

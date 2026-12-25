@@ -1,5 +1,6 @@
 /* The client summary's own sentences, kept in content/plain.json: one for every rule that can reach that sheet, and no figure the rule does not state. */
 import { test, assert, server, M, rules, list, mk, fs, done, RANK } from './setup.mjs';
+import { ownLines } from '../src/engine/unlisted.mjs';
 test.after(done);
 const plain = JSON.parse(fs.readFileSync('content/plain.json')),
   T = await server.ssrLoadModule('/src/app/plain.js'),
@@ -13,7 +14,10 @@ const reaches = rules.filter(
     M.areaOf(r) !== 'sentencing' &&
     (r.area !== 'work' || WORK_FOR_ALL.has(r.subject) || M.FLAG_SUBJECTS.has(r.subject)),
 );
-const say = e => (typeof e === 'string' ? e : e.say || '');
+const say = e => (typeof e === 'string' ? e : [e.say || '', ...(e.more || [])].join(' ').trim());
+/* An entry may add sentences under its first one. Each is held to the same rules. */
+const each = l =>
+  l.flatMap(([k, e]) => (e && e.more ? [[k, { ...e, more: undefined }], ...e.more.map(t => [k, t])] : [[k, e]]));
 const all = [
   ...Object.entries(plain.rules),
   ...Object.entries(plain.boards),
@@ -52,7 +56,7 @@ test('each thing a plea does not end has its sentence for the client', () => {
   );
 });
 test('the sentences speak to the client in plain words', () => {
-  for (const [k, e] of all) {
+  for (const [k, e] of each(all)) {
     const s = say(e);
     if (!s) continue;
     assert.ok(s.length <= 280, `${k}: ${s.length} characters`);
@@ -189,8 +193,15 @@ test('every total, caution and note on 900 random cases reads plainly, and the l
 test('on random offers every line of the client’s page is true of both sides, and nothing the offer brings is left out', () => {
   const RANKS = ['yes', 'depends', 'review'],
     opens = s => (s.match(/.+?\.”?(?= [A-Z“]|$)/) || [s])[0],
-    strip = s => s.replace(/^Charges? [^:]*(?:as filed|of the offer): /, '').toLowerCase(),
-    one = () => pick(list).id,
+    /* A line that waits for a grade opens with it. It is still known by its own sentence. */
+    GRADED =
+      /if this is graded (?:above a summary offense|as a (?:summary offense|\w+-degree (?:misdemeanor|felony))(?:(?:, | or )a \w+-degree (?:misdemeanor|felony))*)(, | and )/g,
+    strip = s =>
+      s
+        .replace(/^Charges? [^:]*(?:as filed|of the offer): /, '')
+        .toLowerCase()
+        .replace(GRADED, (_, j) => (j === ' and ' ? 'if ' : '')),
+    one = () => (rnd(10) ? pick(list) : pick(ownLines())).id, // one in ten is an offense the Commission does not list
     pick = l => l[rnd(l.length)],
     power = r => RANK[r.status] * 10 + r.weight,
     seen = { gone: 0, added: 0, other: 0, kept: 0, gapped: 0 };
@@ -209,7 +220,7 @@ test('on random offers every line of the client’s page is true of both sides, 
         l.map((id, j) =>
           id === null
             ? { uid: 'x' + j, spec: { omni: 3 }, facts: M.blankFactsOf(), own: null }
-            : { ...mk(id), uid: 'c' + j },
+            : { ...mk(id), spec: M.specOf(id), uid: 'c' + j },
         ),
       x = M.compareView({ charges: put(a), offer: put(gap ? [...b, null] : b), prs: '0', side: 'charged', profile }),
       o = T.clientOffer(x, profile),
@@ -221,7 +232,7 @@ test('on random offers every line of the client’s page is true of both sides, 
             g.rows.map(r => ({
               ...r,
               on: (r.own ? g.board : '') + '|' + (r.topic || r.text),
-              opens: opens(r.text).toLowerCase(),
+              opens: opens(r.base).toLowerCase(),
             })),
           )
           .filter(r => r.topic !== 'lawsuit' && !r.rules.every(id => M.NOT_BY_CONVICTION.has(id))),
@@ -285,7 +296,7 @@ test('on random offers every line of the client’s page is true of both sides, 
       const m = t.text.match(/Without the offer, this (?:would apply|could apply|is an open question)( too)?: (.+)$/);
       if (/This could still apply too: /.test(t.text)) assert.ok(gap, what + ' nothing was left unchecked: ' + t.text);
       if (!m) continue;
-      const s = opens(m[2]).toLowerCase(),
+      const s = strip(opens(m[2])),
         z = best(A.filter(r => r.opens === s && of(B, t).some(q => q.on === r.on)))[0];
       assert.ok(z, what + ' not as filed: ' + t.text);
       assert.ok(
@@ -341,8 +352,8 @@ test('an open risk that only the offer brings is said beside what it replaces, a
   assert.deepEqual(of(o.other, /sheriff could refuse/), [
     'If this is your third or later DUI conviction in five years, you cannot have a license to carry a gun. Because of this conviction, the sheriff could refuse you a license to carry a gun or take back one you have. Without the offer, this would apply: You cannot have a license to carry a gun. Being charged is enough, even before any conviction.',
   ]);
-  /* The longer bar stays, so nothing is said to replace it, and the shorter one is new. */
-  o = at([1584, 1596, 1671], [1334, 1494]);
+  /* The longer bar stays, so nothing is said to replace it, and the shorter one is new. Distribution to minors is a transfer by its own words. Another line under clause (30) does not show the conduct, so it has no length of its own (21 U.S.C. §§ 802(8), (11), 862(a), (b)). */
+  o = at([1528, 1540, 1543], [1334, 1494]);
   assert.equal(of(o.other, /federal grants/).length, 0);
   assert.deepEqual(
     [o.added, o.maybe].map(l => of(l, /federal grants/).map(s => s.match(/up to \d years?/)[0])),
@@ -461,7 +472,8 @@ test('the offers read by hand keep their answers on the client’s page', () => 
   let o = at([201], [211]);
   one(
     o('other', /at any school/),
-    /^You cannot work with children at any school, public or private\. There is no end date\. Without the offer, this would apply: .* until ten years after your whole sentence ends\.$/,
+    /* “Could”: the facts of § 2904(c)(2) make it a second-degree misdemeanor, and the ten-year ban is for felonies. */
+    /^You cannot work with children at any school, public or private\. There is no end date\. Without the offer, this could apply: .* until ten years after your whole sentence ends\.$/,
   );
   one(o('added', /register as a sex offender with/), /for 15 years/);
   o = at([105], [163], { children: true });
@@ -482,7 +494,9 @@ test('the offers read by hand keep their answers on the client’s page', () => 
     o('other', /buy or sell a gun in Pennsylvania/),
     /Without the offer, this is an open question: Pennsylvania’s gun ban may reach this charge\./,
   );
-  one(o('added', /federal grants/), /up to 5 years/);
+  /* Clause (14) also covers administering and dispensing, which are not distribution (21 U.S.C. § 802(11)), so only the charge about a minor names the longer limits. */
+  one(o('added', /federal grants.*up to 5 years/), /up to 10 after a second/);
+  one(o('added', /federal grants.*what your plea says you did/), /it is likely up to 1 year the first time/);
   o = at([99], [85], { children: true });
   one(o('gone', /at any school/), /no end date/);
   one(
@@ -501,7 +515,10 @@ test('the offers read by hand keep their answers on the client’s page', () => 
   );
   assert.deepEqual(o('gone', /./), []);
   o = at([2302, 103], [103], { children: true });
-  one(o('other', /foster/), /Without the offer, this would apply: You cannot work or volunteer with children\./);
+  one(
+    o('other', /foster/),
+    /Without the offer, this would apply: You cannot be hired or approved for work or volunteering that needs child clearances\./,
+  );
   o = at([184, 414], [{ id: 184 }, 414], { children: true });
   one(o('other', /at any school/), /There is no end date\. Without the offer, it would apply\.$/);
   one(o('sure', /at any school/), /until ten years/);
@@ -530,13 +547,13 @@ test('the offers read by hand keep their answers on the client’s page', () => 
   /* A nurse reads once that any crime against a patient can end work in health care. */
   o = at([143], [143, 752], { licensed: true, boards: ['nursing'] });
   one(
-    [...o('gone', /patient/), ...o('added', /patient/), ...o('other', /patient/), ...o('maybe', /patient/)],
-    /^If the victim was a patient/,
+    ['gone', 'added', 'other', 'maybe'].flatMap(k => o(k, /receiving care/)),
+    /^If the victim was someone receiving care/,
   );
   o = at([85], [985], { licensed: true, boards: ['nursing'] });
   one(
-    o('other', /patient/),
-    /^If this had to do with neglect or abuse of a patient, .* Without the offer, this could apply: If the victim was a patient/,
+    o('other', /receiving care/),
+    /^If this had to do with neglect or abuse of someone receiving care, .* Without the offer, this could apply: If the victim was someone receiving care/,
   );
 });
 test('a further line of the offer is new only where nothing as strong was there before', () => {
@@ -623,7 +640,7 @@ test('a further line of the offer is new only where nothing as strong was there 
   ]) {
     o = at(a, b, { cdl: true });
     one(
-      o('sure', /^If you have a commercial license/),
+      o('sure', /^If you had a commercial license/),
       /for at least 1 year\. .*A second major offense from a separate event means a ban for life\.$/,
     );
     assert.deepEqual([...o('gone', /commercial license/), ...o('added', /commercial license/)], []);

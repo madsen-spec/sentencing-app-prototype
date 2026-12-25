@@ -7,6 +7,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { server } from './server.mjs';
 import { html, esc, safe, link } from './markdown.mjs';
+import { notices, noticesText } from './notices.mjs';
 import { makeCases, SHORT } from './site/cases.mjs';
 import { makeRules } from './site/rules.mjs';
 import { makeScreens, makeSamples, contactSheet } from './site/screens.mjs';
@@ -19,7 +20,7 @@ const OUT = 'dist-site',
   APP = 'dist-web';
 const read = f => fs.readFileSync(f, 'utf8'),
   { version } = JSON.parse(read('package.json')),
-  { address } = JSON.parse(read('web/site/site.json')),
+  { address, first } = JSON.parse(read('web/site/site.json')),
   approval = JSON.parse(read('content/approval.json')),
   number = n => n.toLocaleString('en-US'),
   kb = n => (n < 1024 ? '1 KB' : number(Math.round(n / 1024)) + ' KB'),
@@ -30,9 +31,9 @@ const read = f => fs.readFileSync(f, 'utf8'),
 /* ---- what must be true before anything is written ---- */
 if (approval.maker)
   throw new Error('content/approval.json names a maker, so this is not the public copy. Build the site there.');
-if (approval.date)
+if (approval.date || approval.release || Object.keys(approval.rules || {}).length)
   throw new Error(
-    'content/approval.json holds an approval date, but these pages say that no attorney has approved the rules. Change their words first.',
+    'content/approval.json holds an approval, but these pages say that no attorney has approved the rules. Change their words first.',
   );
 if (!fs.existsSync(APP + '/index.html')) throw new Error('Run npm run build:web first.');
 const under = f => (fs.statSync(f).isDirectory() ? fs.readdirSync(f).flatMap(x => under(f + '/' + x)) : [f]),
@@ -89,7 +90,7 @@ const load = f => server.ssrLoadModule(f),
     ].map(load),
   );
 const rules = makeRules({ M, A, ...D }),
-  cases = makeCases({ M, N, A, find, cases: caseList, ruleUrl: rules.urlOf }),
+  cases = makeCases({ M, N, A, E: await load('/src/app/ended.js'), find, cases: caseList, ruleUrl: rules.urlOf }),
   c = rules.counts;
 
 /* Every line of the listing in one table. The first column travels with each line that is copied out of it. */
@@ -212,37 +213,7 @@ const size = f => fs.statSync(f).size,
     'Not shown here: the app icons and the typeface; the text, styles and script of these pages; the web version’s manifest; the page shown when the app cannot open; the list of exact package versions; the README; the settings files whose names begin with a dot; and the iPhone and Android project folders.',
   ].join('\n');
 
-/* The licenses of the parts that ship inside the app. */
-const lock = JSON.parse(read('package-lock.json')).packages,
-  shipped = Object.entries(lock).filter(([k, p]) => k && !p.dev && !p.optional && !p.devOptional),
-  notices = shipped.map(([k, p]) => {
-    const dir = fs.existsSync(k) ? fs.readdirSync(k) : [],
-      f = dir.find(x => /^(licen[cs]e|copying)(\.|$)/i.test(x));
-    return {
-      name: k.replace(/^.*node_modules\//, ''),
-      version: p.version,
-      license: p.license,
-      text: f ? read(k + '/' + f).trim() : '',
-    };
-  });
-put(
-  'THIRD-PARTY-NOTICES.txt',
-  [
-    'Parts of this app were written by others. Each is listed here with its license.',
-    '',
-    ...notices.map(n => `${n.name} ${n.version} (${n.license || 'license not stated'})`),
-    '',
-    ...notices.map(n =>
-      [
-        '-'.repeat(72),
-        `${n.name} ${n.version} (${n.license || 'license not stated'})`,
-        '',
-        n.text || 'The package does not include a copy of its license.',
-        '',
-      ].join('\n'),
-    ),
-  ].join('\n'),
-);
+put('THIRD-PARTY-NOTICES.txt', noticesText);
 
 /* ---- the pages ---- */
 const picture = (s, f, i) =>
@@ -358,7 +329,9 @@ const at = f => `"./img/${f}" width="${sizes.get(f)[0]}" height="${sizes.get(f)[
   </picture>`;
 const fill = {
   address,
+  first,
   version,
+  changes: JSON.parse(read('rules/changes.json')).changes.length,
   checked: c.checked,
   checkedDay: c.checked.replace(' ', '\u00a0'),
   tasks: word(tries.length),

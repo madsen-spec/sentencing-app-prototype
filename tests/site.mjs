@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { serve } from '../tools/site/screens.mjs';
 import tries from '../web/site/tries.mjs';
+import { save, yesTo } from '../web/site/screens.mjs';
+import { lift, refuse, slowNews } from './review-ui/windows.mjs';
 const eng = process.argv[2],
   only = new RegExp(process.argv[3] || '.');
 if (!eng) {
@@ -36,20 +38,25 @@ const pw = await import('playwright'),
 const SIZE = { small: [320, 568], phone: [390, 844], ipad: [820, 1180], low: [1093, 514], desk: [1440, 900] },
   WORDS = 'no one two three four five six seven eight nine ten eleven twelve'.split(' ');
 
-/* before: a script that runs in the page ahead of its own, for a browser that refuses something. */
-async function visit(at = '', size = 'phone', { before, ...o } = {}, top = url) {
+/* before: a script that runs in the page ahead of its own, for a browser that refuses something. ready: is given the browser profile before its first page. */
+async function visit(at = '', size = 'phone', { before, ready, ...o } = {}, top = url) {
   const c = await browser.newContext({
-      viewport: { width: SIZE[size][0], height: SIZE[size][1] },
-      hasTouch: true,
-      reducedMotion: 'reduce',
-      acceptDownloads: true,
-      ...o,
-    }),
-    p = await c.newPage();
+    viewport: { width: SIZE[size][0], height: SIZE[size][1] },
+    hasTouch: true,
+    reducedMotion: 'reduce',
+    acceptDownloads: true,
+    ...o,
+  });
+  if (ready) await ready(c);
+  const p = await c.newPage();
   p.setDefaultTimeout(15000);
   p.trouble = [];
   p.on('pageerror', e => p.trouble.push(e.message));
-  p.on('console', m => m.type() === 'error' && p.trouble.push(m.text()));
+  /* cut: the test has taken the connection away. Then the browser notes that the look for a newer copy found no server, which the app says too. */
+  p.on(
+    'console',
+    m => m.type() === 'error' && !(p.cut && m.location().url.endsWith('/version.json')) && p.trouble.push(m.text()),
+  );
   p.on('request', r => {
     if (!r.url().startsWith(top) && !/^(data|blob|about):/.test(r.url())) p.trouble.push('asked for ' + r.url());
   });
@@ -75,10 +82,17 @@ const tab = (p, t) => p.locator('.tabs button', { hasText: t }).click(),
     await search(p, q);
     await p.locator('.results .add').first().click();
   },
+  /* A report opens its preview. The file is made by the button there. */
   saved = async (p, name) => {
-    const [d] = await Promise.all([p.waitForEvent('download'), p.locator('button', { hasText: name }).first().click()]),
+    await p.locator('button', { hasText: name }).first().click();
+    const [d] = await Promise.all([
+        p.waitForEvent('download'),
+        p.locator('.sheet .btn', { hasText: 'Save test PDF' }).click(),
+      ]),
       b = fs.readFileSync(await d.path());
+    assert.match(d.suggestedFilename(), /^TEST_Colloquy_(As-charged|Offer)_[A-Za-z-]+_v\d{8}-\d{6}\.pdf$/);
     assert.equal(b.subarray(0, 5).toString(), '%PDF-');
+    await p.waitForSelector('.sheet', { state: 'detached' });
     return b;
   },
   said = async (p, s) =>
@@ -97,7 +111,7 @@ for (const size of Object.keys(SIZE))
         unnamed: [...document.querySelectorAll('input,textarea,button,a')].filter(
           e => !(e.labels?.length || e.getAttribute('aria-label') || e.innerText.trim() || e.querySelector('img[alt]')),
         ).length,
-        small: [...document.querySelectorAll('.btn, .picks label')]
+        small: [...document.querySelectorAll('.btn, .picks label, .check')]
           .map(e => e.getBoundingClientRect())
           .filter(r => r.width && (r.height < 43.5 || r.width < 43.5)).length,
         frame: document.querySelectorAll('iframe').length,
@@ -118,9 +132,10 @@ for (const size of Object.keys(SIZE))
       await close(p);
     }
   });
-test('start page: says that it is a draft before it offers the app', async () => {
+test('start page: says that it is a draft before it offers the app, and offers it in the first view', async () => {
   const p = await visit(),
     note = await said(p, '.note'),
+    more = await said(p, '.more'),
     day = fs
       .readdirSync('rules')
       .map(f => JSON.parse(fs.readFileSync('rules/' + f, 'utf8')).checked)
@@ -128,25 +143,43 @@ test('start page: says that it is a draft before it offers the app', async () =>
       .sort()[0];
   for (const w of [
     'No attorney has approved the rules.',
+    'Use made-up facts',
+    'never a client’s name',
+    'do not rely on it in a real case',
+  ])
+    assert.ok(note.includes(w), w);
+  for (const w of [
     'An AI tool drafted the rules, the wording and the code',
     new Date(day + 'T12:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-    'Use made-up facts',
-    'do not rely on it in a real case',
+    'does not give legal advice',
     'talk to a lawyer',
     'does not create an attorney-client relationship',
   ])
-    assert.ok(note.includes(w), w);
+    assert.ok(more.includes(w), w);
   const n = WORDS[tries.length];
   assert.match(await said(p, '.ask'), new RegExp(`^${n} short things to try are listed below\\.`, 'i'));
   assert.match(await said(p, '#try'), new RegExp(`^${n} things to try$`, 'i'));
   const order = await p.evaluate(() =>
-    ['h1', '.note', '.ask a[href="#try"]', 'a.btn'].map(s => document.querySelector(s).getBoundingClientRect().top),
+    ['h1', '.note', 'a.btn', '.more', '.ask a[href="#try"]'].map(
+      s => document.querySelector(s).getBoundingClientRect().top,
+    ),
   );
   assert.deepEqual(
     [...order].sort((a, b) => a - b),
     order,
   );
   await close(p);
+  /* The whole button stands in the first view of a phone, also at the height that Safari leaves while its bars show, and of the smallest phone. */
+  for (const [size, height] of [
+    ['phone', 664],
+    ['small', 568],
+  ]) {
+    const q = await visit('', size);
+    await q.setViewportSize({ width: SIZE[size][0], height });
+    const b = await q.locator('a.btn').first().boundingBox();
+    assert.ok(b.y >= 0 && b.y + b.height <= height, `${size}: ${Math.round(b.y)} to ${Math.round(b.y + b.height)}`);
+    await close(q);
+  }
 });
 test('start page: the app can be passed with the keyboard on a wide screen', async () => {
   const p = await visit('', 'desk');
@@ -159,40 +192,142 @@ test('start page: the app can be passed with the keyboard on a wide screen', asy
   await p.waitForURL(/#try$/);
   await close(p);
 });
-test('start page: answers are kept, copied and erased', async () => {
+/* ---- the answers of a tester: item 20 of the December 24, 2026 review ---- */
+const NOTES = 'colloquy2-test-notes',
+  OLD = { stop: 'an old answer', range: 'Partly' },
+  /* What both stores of the browser hold for this page, as one text. */
+  inStores = p => p.evaluate(k => JSON.stringify([localStorage.getItem(k), sessionStorage.getItem(k)]), NOTES),
+  onDevice = p => p.evaluate(k => localStorage.getItem(k) || '', NOTES),
+  answer = (p, name) => p.inputValue(`[data-note=${name}]`),
+  yes = p => p.on('dialog', d => d.accept()),
+  says = (p, s, words) =>
+    p.waitForFunction(([s, words]) => new RegExp(words).test(document.querySelector(s).textContent), [s, words.source]),
+  /* A second window of the same browser. */
+  beside = async (p, at = '') => {
+    const q = await p.context().newPage();
+    q.setDefaultTimeout(15000);
+    q.trouble = [];
+    q.on('pageerror', e => p.trouble.push('second window: ' + e.message));
+    await q.goto(url + at);
+    return q;
+  },
+  /* Answers that the page kept before it asked. */
+  before = (p, o = OLD) => p.evaluate(([k, o]) => localStorage.setItem(k, JSON.stringify(o)), [NOTES, o]),
+  keep = async p => {
+    await p.click('#keep');
+    await says(p, '#kept', /kept in this browser/);
+  };
+
+test('start page: answers stay in their window until someone keeps them', async () => {
+  const p = await visit();
+  assert.match(await said(p, '#kept'), /^Your answers stay in this window until you close it\.$/);
+  await p.fill('[data-note=stop]', 'only for this window');
+  await p.locator('.tries > li').nth(1).locator('.picks label', { hasText: 'Partly' }).click();
+  /* a reload and the way through the app keep them */
+  await p.reload();
+  assert.equal(await answer(p, 'stop'), 'only for this window');
+  await p.locator('a.btn', { hasText: 'Open the app' }).click();
+  await p.waitForSelector('.tabs');
+  await p.locator('a', { hasText: 'About this test' }).click();
+  await p.waitForURL(url);
+  assert.equal(await answer(p, 'stop'), 'only for this window');
+  assert.ok(await p.locator('.tries input[name=range][value="Partly"]').isChecked());
+  /* and nothing of them is on the device */
+  assert.equal(await onDevice(p), '');
+  const q = await beside(p);
+  assert.equal(await answer(q, 'stop'), '');
+  await p.close();
+  const r = await beside(q);
+  assert.equal(await answer(r, 'stop'), '');
+  await q.context().close();
+});
+test('start page: Keep puts them on the device, and closing the window no longer ends them', async () => {
+  const p = await visit();
+  await p.fill('[data-note=stop]', 'to be kept');
+  await keep(p);
+  assert.match(
+    await said(p, '#kept'),
+    /^Your answers are kept in this browser until you choose “Start over” at the end\.$/,
+  );
+  assert.equal(await p.locator('#keep').isVisible(), false);
+  assert.match(await onDevice(p), /to be kept/);
+  /* what is typed now is kept as well */
+  await p.fill('[data-note=law]', 'typed later');
+  const q = await beside(p);
+  await p.close();
+  assert.equal(await answer(q, 'stop'), 'to be kept');
+  assert.equal(await answer(q, 'law'), 'typed later');
+  assert.match(await said(q, '#kept'), /^Your answers are kept in this browser/);
+  await q.context().close();
+});
+test('start page: answers that were kept before stay, until they are erased', async () => {
+  const p = await visit('review/');
+  await before(p);
+  await p.goto(url);
+  assert.equal(await answer(p, 'stop'), 'an old answer');
+  assert.ok(await p.locator('.tries input[name=range][value="Partly"]').isChecked());
+  assert.match(await said(p, '#kept'), /^Your answers are kept in this browser/);
+  await p.fill('[data-note=law]', 'and a new one');
+  assert.match(await onDevice(p), /an old answer.*and a new one|and a new one.*an old answer/);
+  await close(p);
+});
+test('start page: the copy names the browser only when the box is ticked', async () => {
   const p = await visit();
   await p.click('#copy');
   assert.match(await said(p, '#said'), /nothing to copy/);
   await p.locator('.tries > li').nth(1).locator('.picks label', { hasText: 'Partly' }).click();
   await p.fill('[data-note=range-note]', 'The fine is hard to find.\nSecond line.');
   await p.fill('[data-note=law]', 'Retail theft: made-up remark');
-  await p.reload();
-  assert.equal(await p.inputValue('[data-note=range-note]'), 'The fine is hard to find.\nSecond line.');
-  assert.ok(await p.locator('.tries input[name=range][value="Partly"]').isChecked());
+  assert.equal(await p.locator('#browser').isChecked(), false);
   await p.click('#copy');
   assert.match(await said(p, '#said'), /^Copied/);
-  const [t] = await p.evaluate(() => window.copied);
-  assert.match(t, /^Colloquy, version \d/);
-  assert.match(t, /2\. Read the sentence: Partly\n {3}The fine is hard to find\.\n {3}Second line\./);
-  assert.match(t, /Wrong on the law:\nRetail theft: made-up remark/);
-  assert.match(t, /Browser: 390 by 844/);
-  p.on('dialog', d => d.accept());
-  await p.click('#clear');
-  assert.equal(await p.inputValue('[data-note=law]'), '');
+  /* the line can be read before it is added */
+  const line = (await said(p, '#browser-line')).trim();
+  assert.match(line, /^Browser: 390 by 844\. Mozilla/);
+  await p.locator('.check').click();
+  await p.click('#copy');
+  const [bare, more] = await p.evaluate(() => window.copied);
+  assert.match(bare, /^Colloquy, version \d/);
+  assert.match(bare, /2\. Read the sentence: Partly\n {3}The fine is hard to find\.\n {3}Second line\./);
+  assert.match(bare, /Wrong on the law:\nRetail theft: made-up remark$/);
+  assert.doesNotMatch(bare, /Browser:|Mozilla|390 by 844/);
+  assert.equal(more, bare + '\n\n' + line);
+  /* the next visit asks again */
   await p.reload();
-  assert.equal(await p.inputValue('[data-note=range-note]'), '');
+  assert.equal(await p.locator('#browser').isChecked(), false);
   await close(p);
 });
 test('start page: two windows keep each other’s answers', async () => {
   const p = await visit(),
-    q = await p.context().newPage();
-  await q.goto(url);
+    q = await beside(p);
   await p.fill('[data-note=stop]', 'typed in the first');
+  await keep(p);
+  /* the second had nothing of its own, so it takes the kept ones up */
+  await q.waitForFunction(() => document.querySelector('[data-note=stop]').value === 'typed in the first');
   await q.fill('[data-note=missing]', 'typed in the second');
   await p.waitForFunction(() => document.querySelector('[data-note=missing]').value === 'typed in the second');
   await p.reload();
-  assert.equal(await p.inputValue('[data-note=stop]'), 'typed in the first');
-  assert.equal(await p.inputValue('[data-note=missing]'), 'typed in the second');
+  assert.equal(await answer(p, 'stop'), 'typed in the first');
+  assert.equal(await answer(p, 'missing'), 'typed in the second');
+  await close(p);
+});
+test('start page: two windows with answers of their own are put together when the second one keeps', async () => {
+  const p = await visit(),
+    q = await beside(p);
+  await p.fill('[data-note=stop]', 'the reason of the first');
+  await p.fill('[data-note=law]', 'only in the first');
+  await q.fill('[data-note=stop]', 'the reason of the second');
+  await q.fill('[data-note=missing]', 'only in the second');
+  await keep(p);
+  await p.waitForTimeout(200);
+  assert.equal(await answer(q, 'stop'), 'the reason of the second', 'answers of this window were replaced');
+  await keep(q);
+  for (const w of [p, q]) {
+    await w.waitForFunction(() => document.querySelector('[data-note=missing]').value === 'only in the second');
+    assert.equal(await answer(w, 'stop'), 'the reason of the first\nthe reason of the second');
+    assert.equal(await answer(w, 'law'), 'only in the first');
+  }
+  assert.match(await said(q, '#keep-said'), /already held answers from another window/);
   await close(p);
 });
 for (const [name, before] of [
@@ -226,36 +361,329 @@ for (const [name, before] of [
     await p.click('#copy');
     const [t] = await p.evaluate(() => window.copied);
     assert.match(t, /the first answer[\s\S]*the second answer/);
+    /* An erase says no more than the page can know. */
+    yes(p);
+    await p.click('#clear');
+    await says(p, '#said', name.startsWith('refuses') ? /does not let this page look for earlier ones/ : /were erased/);
+    assert.equal(await answer(p, 'stop'), '');
     await close(p);
   });
-test('start page: answers that cannot be shared are copied', async () => {
+test('start page: no room for Keep leaves the answers in the window and says so', async () => {
+  const p = await visit();
+  await p.fill('[data-note=stop]', 'an answer');
+  await refuse(p, 'setItem', NOTES);
+  await p.click('#keep');
+  await says(p, '#keep-said', /did not keep your answers/);
+  assert.match(await said(p, '#kept'), /^Your answers stay in this window/);
+  assert.equal(await onDevice(p), '');
+  await lift(p);
+  await keep(p);
+  assert.match(await onDevice(p), /an answer/);
+  /* a kept answer that grows while the room runs out */
+  await refuse(p, 'setItem', NOTES);
+  await p.fill('[data-note=stop]', 'an answer that grew');
+  await says(p, '#keep-said', /did not keep your last change/);
+  assert.match(await said(p, '#kept'), /^Your answers stay in this window/);
+  await p.reload();
+  assert.equal(await answer(p, 'stop'), 'an answer that grew');
+  await close(p);
+});
+test('start page: sharing that is closed or fails copies nothing, and copying is a button of its own', async () => {
   const p = await visit('', 'phone', {
     before: () => {
       window.refuse = 'AbortError';
-      navigator.share = () => Promise.reject(new DOMException('no', window.refuse));
+      window.shared = [];
+      navigator.share = d => {
+        window.shared.push(d);
+        return window.refuse ? Promise.reject(new DOMException('no', window.refuse)) : Promise.resolve();
+      };
     },
   });
   await p.fill('[data-note=stop]', 'one answer');
   await p.click('#share');
-  assert.equal(await said(p, '#said'), '', 'closing the share sheet is not a fault');
-  await p.evaluate(() => (window.refuse = 'DataError'));
+  await says(p, '#said', /^The share sheet was closed\. Nothing was shared or copied\.$/);
+  for (const why of ['DataError', 'NotAllowedError', 'InvalidStateError']) {
+    await p.evaluate(w => (window.refuse = w), why);
+    await p.click('#share');
+    await says(p, '#said', /^Sharing was not confirmed, and nothing was copied\./);
+    assert.match(await said(p, '#said'), /choose “Copy my answers\.”$/);
+  }
+  await p.waitForTimeout(300);
+  assert.deepEqual(await p.evaluate(() => window.copied), []);
+  assert.doesNotMatch(await p.evaluate(() => JSON.stringify(window.shared)), /Browser:|Mozilla/);
+  await p.click('#copy');
+  assert.match(await said(p, '#said'), /^Copied/);
+  assert.equal((await p.evaluate(() => window.copied)).length, 1);
+  await p.evaluate(() => (window.refuse = ''));
   await p.click('#share');
-  await p.waitForFunction(() => window.copied.length === 1);
-  assert.match(await said(p, '#said'), /did not share them, so they are copied/);
+  await says(p, '#said', /^Shared\. “Start over” does not erase the copy you shared\.$/);
   await close(p);
 });
-test('start page: coming back from the app opens the task that was left', async () => {
-  const p = await visit(),
-    card = p.locator('.tries > li[data-id=about]');
-  await card.locator('.go a').click();
-  await p.locator('a', { hasText: 'About this test' }).click();
-  await p.waitForURL(url);
-  await p.waitForFunction(() => {
-    const y = document.querySelector('.tries > li[data-id=about]').getBoundingClientRect().top;
-    return y >= 0 && y < 120;
+/* ---- Start over ---- */
+const GONE = /^Your answers were erased from this window and this browser\./,
+  UNSURE = /^Earlier answers may return on this device\. Erasure was not confirmed\./;
+test('start page: Start over erases both stores, and only then says so', async () => {
+  for (const kept of [false, true]) {
+    const p = await visit();
+    await p.click('#clear');
+    assert.match(await said(p, '#said'), /^There is nothing to erase\.$/);
+    await p.fill('[data-note=stop]', 'to be erased');
+    if (kept) await keep(p);
+    /* No to the question changes nothing. */
+    p.once('dialog', d => d.dismiss());
+    await p.click('#clear');
+    assert.equal(await answer(p, 'stop'), 'to be erased');
+    p.once('dialog', d => d.accept());
+    /* The words that claim it may not stand there while something is still stored. */
+    await p.evaluate(k => {
+      window.early = 0;
+      new MutationObserver(() => {
+        if (/were erased/.test(document.querySelector('#said').textContent))
+          if ((localStorage.getItem(k) || '') + (sessionStorage.getItem(k) || '') !== '') window.early++;
+      }).observe(document.querySelector('#said'), { childList: true, characterData: true, subtree: true });
+    }, NOTES);
+    await p.click('#clear');
+    await says(p, '#said', GONE);
+    assert.match(await said(p, '#said'), /Copies that you pasted, shared or sent are still where you put them\.$/);
+    assert.equal(await p.evaluate(() => window.early), 0);
+    assert.equal(await inStores(p), '[null,null]');
+    assert.equal(await answer(p, 'stop'), '');
+    await p.reload();
+    assert.equal(await answer(p, 'stop'), '');
+    const q = await beside(p);
+    assert.equal(await answer(q, 'stop'), '');
+    await close(p);
+  }
+});
+test('start page: a store with no room (QuotaExceededError on the answers) does not bring them back after an erase', async () => {
+  const p = await visit('review/');
+  await before(p);
+  await p.goto(url);
+  yes(p);
+  await refuse(p, 'setItem', NOTES);
+  await p.click('#clear');
+  await says(p, '#said', GONE);
+  assert.equal(await onDevice(p), '');
+  await p.reload();
+  assert.equal(await answer(p, 'stop'), '');
+  assert.equal(await p.locator('.tries input:checked').count(), 0);
+  await close(p);
+});
+for (const silent of [false, true])
+  test(`start page: answers that will not go are named, and Try again works, ${
+    silent ? 'where the store says nothing' : 'where the store refuses aloud'
+  }`, async () => {
+    const p = await visit('review/');
+    await before(p);
+    await p.goto(url);
+    yes(p);
+    for (const what of ['setItem', 'removeItem']) await refuse(p, what, NOTES, { silent });
+    await p.click('#clear');
+    await says(p, '#said', UNSURE);
+    assert.doesNotMatch(await said(p, '#said'), /were erased/);
+    assert.match(await onDevice(p), /an old answer/);
+    await p.locator('#said button', { hasText: 'Try again' }).click();
+    await says(p, '#said', UNSURE);
+    /* After a reload the page does not open them, says that they are still there, and offers the way out again. The store refuses once more. */
+    await p.addInitScript(k => {
+      if (sessionStorage.getItem('works')) return;
+      for (const what of ['setItem', 'removeItem']) {
+        const old = Storage.prototype[what];
+        Storage.prototype[what] = function (name, ...v) {
+          if (this === localStorage && name === k) throw new DOMException('no', 'QuotaExceededError');
+          return old.call(this, name, ...v);
+        };
+      }
+    }, NOTES);
+    await p.reload();
+    await says(p, '#keep-said', UNSURE);
+    assert.equal(await answer(p, 'stop'), '');
+    assert.match(await onDevice(p), /an old answer/);
+    /* and with a store that works again it goes, at the latest on the next visit */
+    await p.evaluate(() => sessionStorage.setItem('works', '1'));
+    await p.reload();
+    assert.equal(await onDevice(p), '');
+    assert.equal(await answer(p, 'stop'), '');
+    assert.doesNotMatch(await said(p, '#keep-said'), UNSURE);
+    await close(p);
   });
+test('start page: Try again finishes an erase that failed', async () => {
+  const p = await visit('review/');
+  await before(p);
+  await p.goto(url);
+  yes(p);
+  for (const what of ['setItem', 'removeItem']) await refuse(p, what, NOTES);
+  await p.click('#clear');
+  await says(p, '#said', UNSURE);
+  await lift(p);
+  await p.locator('#said button', { hasText: 'Try again' }).click();
+  await says(p, '#said', GONE);
+  assert.equal(await inStores(p), '[null,null]');
   await close(p);
 });
+test('start page: only the answers of this window will not go', async () => {
+  const p = await visit('', 'small');
+  await p.fill('[data-note=stop]', 'typed here');
+  yes(p);
+  for (const what of ['setItem', 'removeItem']) await refuse(p, what, NOTES, { at: 'sessionStorage' });
+  await p.click('#clear');
+  await says(p, '#said', UNSURE);
+  /* on a small phone the answer and its button are on the screen */
+  const box = await p.locator('#said').boundingBox();
+  assert.ok(box.y >= 0 && box.y + box.height <= 568, 'the answer stands at ' + JSON.stringify(box));
+  await lift(p);
+  await p.locator('#said button', { hasText: 'Try again' }).click();
+  await says(p, '#said', GONE);
+  await p.reload();
+  assert.equal(await answer(p, 'stop'), '');
+  await close(p);
+});
+test('start page: an erase empties the other windows, and what is typed there later is new', async () => {
+  const p = await visit();
+  await p.fill('[data-note=stop]', 'kept by the first');
+  await keep(p);
+  const q = await beside(p);
+  assert.equal(await answer(q, 'stop'), 'kept by the first');
+  yes(p);
+  await p.click('#clear');
+  await says(p, '#said', GONE);
+  await q.waitForFunction(() => document.querySelector('[data-note=stop]').value === '');
+  assert.match(await said(q, '#kept'), /^Your answers stay in this window/);
+  assert.match(await said(q, '#keep-said'), /erased in another window/);
+  await q.fill('[data-note=missing]', 'a new answer');
+  assert.equal(await onDevice(p), '');
+  assert.equal(await answer(p, 'missing'), '');
+  await close(p);
+});
+test('start page: answers of another window that were never kept stay there, and the erase says so', async () => {
+  const p = await visit(),
+    q = await beside(p);
+  await p.fill('[data-note=stop]', 'the first');
+  await q.fill('[data-note=stop]', 'the second');
+  yes(p);
+  await p.click('#clear');
+  await says(p, '#said', GONE);
+  assert.match(await said(p, '#said'), /Another open window of this page has answers of its own\./);
+  assert.equal(await answer(q, 'stop'), 'the second');
+  await close(p);
+});
+test('start page: an old window that writes after the erase brings nothing back', async () => {
+  for (const early of [true, false]) {
+    const p = await visit('', 'phone', { ready: slowNews });
+    await p.fill('[data-note=stop]', 'from before the erase');
+    await keep(p);
+    const q = await beside(p);
+    assert.equal(await answer(q, 'stop'), 'from before the erase');
+    /* The second window goes on seeing the store as it was, and has not heard of the erase when someone types there. */
+    await q.evaluate(() => window.__stale());
+    yes(p);
+    if (early) {
+      await p.click('#clear');
+      await q.fill('[data-note=law]', 'typed by the old window');
+      await says(p, '#said', GONE);
+    } else {
+      await p.click('#clear');
+      await says(p, '#said', GONE);
+      await q.fill('[data-note=law]', 'typed by the old window');
+    }
+    await p.waitForFunction(k => !localStorage.getItem(k), NOTES);
+    assert.equal(await answer(p, 'stop'), '');
+    /* Nobody opens them again, before or after that window has heard of it. */
+    const r = await beside(p);
+    assert.equal(await answer(r, 'stop'), '');
+    await q.evaluate(() => window.__catchUp());
+    await q.waitForFunction(() => document.querySelector('[data-note=stop]').value === '');
+    await p.waitForTimeout(400);
+    assert.doesNotMatch(await onDevice(p), /from before the erase/);
+    assert.equal(await answer(p, 'stop'), '');
+    await close(p);
+  }
+});
+test('start page: the old window writes and nobody else is open: the next visit does not show the old answers', async () => {
+  const p = await visit('', 'phone', { ready: slowNews });
+  await p.fill('[data-note=stop]', 'from before the erase');
+  await keep(p);
+  const q = await beside(p);
+  await q.evaluate(() => window.__stale());
+  yes(p);
+  await p.click('#clear');
+  await says(p, '#said', GONE);
+  await p.goto(url + 'review/');
+  await q.fill('[data-note=law]', 'typed by the old window');
+  assert.match(await onDevice(p), /from before the erase/, 'the barrier did not hold');
+  await p.goto(url);
+  assert.equal(await answer(p, 'stop'), '');
+  assert.equal(await onDevice(p), '');
+  await close(p);
+});
+test('start page: a kept answer that is emptied and typed again is not taken for an erase', async () => {
+  const p = await visit();
+  await p.fill('[data-note=stop]', 'one');
+  await keep(p);
+  await p.fill('[data-note=stop]', '');
+  await p.locator('[data-note=stop]').pressSequentially('two');
+  assert.equal(await answer(p, 'stop'), 'two');
+  assert.equal(await said(p, '#keep-said'), '');
+  const q = await beside(p);
+  assert.equal(await answer(q, 'stop'), 'two');
+  /* The page once wrote an empty entry on every visit. That holds no answer. */
+  await p.evaluate(k => localStorage.setItem(k, '{}'), NOTES);
+  const r = await beside(p);
+  assert.match(await said(r, '#kept'), /^Your answers stay in this window/);
+  await close(p);
+});
+test('start page: answers kept after an erase stay', async () => {
+  const p = await visit();
+  await p.fill('[data-note=stop]', 'the old one');
+  await keep(p);
+  yes(p);
+  await p.click('#clear');
+  await says(p, '#said', GONE);
+  await p.fill('[data-note=stop]', 'the new one');
+  await keep(p);
+  const q = await beside(p);
+  assert.equal(await answer(q, 'stop'), 'the new one');
+  await p.reload();
+  assert.equal(await answer(p, 'stop'), 'the new one');
+  await close(p);
+});
+/* late: the style sheet comes after the script. WebKit then runs the script in a page of another height. The picture at the top comes last of all, and by then a person may have moved the page. */
+for (const late of [false, true])
+  test(`start page: coming back from the app opens the task that was left${
+    late ? ', also with a slow style sheet' : ''
+  }`, async () => {
+    const p = await visit(),
+      card = p.locator('.tries > li[data-id=about]');
+    await card.locator('.go a').click();
+    await p.waitForSelector('.tabs');
+    let come;
+    const picture = new Promise(done => (come = done));
+    await p.route('**/img/start-*.png', async r => {
+      await picture;
+      await r.continue();
+    });
+    if (late)
+      await p.route('**/site.css', async r => {
+        await new Promise(done => setTimeout(done, 700));
+        await r.continue();
+      });
+    await p.locator('a', { hasText: 'About this test' }).click();
+    await p.waitForURL(url, { waitUntil: 'commit' });
+    await p.waitForFunction(() => {
+      const y = document.querySelector('.tries > li[data-id=about]')?.getBoundingClientRect().top;
+      return document.styleSheets.length > 0 && y >= 0 && y < 120;
+    });
+    assert.notEqual(await p.evaluate(() => document.readyState), 'complete');
+    /* It stays where a person takes it. */
+    await p.mouse.move(100, 300);
+    await p.mouse.wheel(0, -20000);
+    await p.waitForFunction(() => scrollY === 0);
+    come();
+    await p.waitForLoadState('load');
+    await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    assert.equal(await p.evaluate(() => scrollY), 0);
+    await close(p);
+  });
 test('start page and app: without JavaScript they still say what to do', async () => {
   const p = await visit('', 'phone', { javaScriptEnabled: false });
   assert.ok(await p.locator('.peek img').isVisible());
@@ -311,7 +739,7 @@ test('tasks: all of them, one after another', async () => {
   await step('range', async () => {
     await p.locator('.results .line-main').first().click();
     await p.waitForSelector('.detail');
-    await p.locator('.detail').getByRole('radio', { name: '2' }).first().click();
+    await p.locator('.detail .prs button').nth(2).click();
     const d = await said(p, '.detail');
     for (const w of ['Prior record score', 'Standard range for the minimum', 'Maximum', 'Mandatory minimum'])
       assert.ok(d.includes(w), w);
@@ -320,7 +748,7 @@ test('tasks: all of them, one after another', async () => {
   await step('after', async () => {
     assert.match(await said(p, '.detail'), /If convicted/);
     for (const name of ['Firearms', 'Professional licenses']) {
-      await p.locator('.detail button', { hasText: name }).first().click();
+      await p.locator('section:has(> h2:text-is("If convicted")) button.row', { hasText: name }).click();
       assert.match(await said(p, '.sheet'), new RegExp(name));
       await shut();
     }
@@ -336,6 +764,9 @@ test('tasks: all of them, one after another', async () => {
   });
   await step('case', async () => {
     await p.locator('.detail button', { hasText: 'Add to case' }).click();
+    /* The score that was tried on the charge is not taken over unasked. */
+    await p.locator('.sheet .btn', { hasText: /^Use 2 for the case$/ }).click();
+    await p.waitForSelector('.sheet', { state: 'detached' });
     await add(p, 'retail theft 3rd offense');
     await add(p, 'dui second');
     await tab(p, 'Case');
@@ -343,10 +774,8 @@ test('tasks: all of them, one after another', async () => {
   });
   await step('about', async () => {
     await p.locator('button', { hasText: 'About the defendant' }).first().click();
-    for (const chip of ['Not a U.S. citizen', 'Owns firearms', 'Commercial driver'])
-      await p.locator('.sheet .chip', { hasText: chip }).click();
-    await p.locator('.sheet .btn', { hasText: 'Done' }).click();
-    await p.waitForSelector('.sheet', { state: 'detached' });
+    for (const x of ['Not a U.S. citizen', 'Owns or keeps firearms', 'Drives commercially']) await yesTo(p, x);
+    await save(p);
     assert.match(await said(p, 'main'), /Total exposure[\s\S]*For this defendant/);
   });
   await step('offer', async () => {
@@ -419,9 +848,12 @@ test('app: opens and works with no connection', async () => {
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => 1));
   await p.waitForFunction(async () => (await caches.keys()).length > 0);
   await p.waitForTimeout(1500);
+  p.cut = true;
   own.close();
   await p.reload();
   await p.waitForSelector('.tabs');
+  /* A look for a newer copy that found nobody is said, and never taken for “no change.” */
+  await p.waitForFunction(() => /Updates could not be checked\./.test(document.querySelector('.ages').innerText));
   await add(p, 'burglary');
   await tab(p, 'Case');
   assert.ok((await saved(p, 'Short report')).length > 10000);
@@ -485,7 +917,7 @@ if (local)
       main = /assets\/index-[\w-]+\.js/.exec(page)[0],
       next = 'assets/index-next.js';
     site.files.set('app/' + next, read(main));
-    site.files.set('app/sw.js', read('sw.js').replaceAll(main, next).replaceAll(first, 'colloquy-next'));
+    site.files.set('app/sw.js', read('sw.js').replaceAll(main, next).replaceAll(first, 'colloquy2-next'));
     assert.equal(await update(), 'redundant', 'half of a new version was taken');
     assert.deepEqual(await kept(), [first], 'half of a new version was kept');
     /* the rest of it */
@@ -497,8 +929,9 @@ if (local)
     await p.goto('about:blank');
     await p.goto(site.url + 'app/');
     await p.waitForSelector('meta[name=mark]', { state: 'attached' });
-    await p.waitForFunction(async () => (await caches.keys()).join() === 'colloquy-next');
+    await p.waitForFunction(async () => (await caches.keys()).join() === 'colloquy2-next');
     /* and it opens with no connection */
+    p.cut = true;
     site.close();
     await p.reload();
     await p.waitForSelector('.tabs');

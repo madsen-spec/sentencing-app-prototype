@@ -1,5 +1,6 @@
 /* The worked examples. Each made-up case runs through the app's own code, and this writes down what the app says. */
 import { link, safe } from '../markdown.mjs';
+import { COUNT } from '../../src/app/questions.js';
 import { ACT36 } from '../../web/site/cases.mjs';
 
 const dot = s => String(s).replace(/(?<![.”])$/, '.'),
@@ -37,7 +38,7 @@ const inTable = t =>
     .join(' ');
 export let SHORT = inTable('RC RS');
 
-export function makeCases({ M, N, A, find, cases, ruleUrl }) {
+export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
   const { AREAS, FLAGS, JOBS, STATUS } = A;
   const rule = r => link(r.title, ruleUrl(r.id));
   const lineOf = c => {
@@ -67,11 +68,19 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
         .join('; ') || 'nothing entered'
     );
   };
-  const FACT = {
-    inchoate: () => 'Attempt, solicitation or conspiracy: Yes',
-    dv: () => 'Family or household member: Yes',
-    school: () => 'School zone: Yes',
-    dw: q => 'Deadly weapon: ' + M.cap(q),
+  /* One answer in the app's own words: the name of the question and of the choice. */
+  const told = (c, k, q) => {
+    if (k === 'inchoate') return 'Attempt, solicitation or conspiracy: Yes';
+    const { row } = M.charge(charge(c, 0), '0'),
+      asked = [...M.factsFor(row), ...M.questionsOf(row)],
+      f =
+        k === 'dwBasis'
+          ? { ...asked.find(x => x.id === 'dw')?.basis, label: 'How the weapon is known' }
+          : asked.find(x => x.id === k) || COUNT[k],
+      words = ((f && f.options && f.options.find(o => o[0] === q)) || [])[1],
+      name = f && (f.question || f.label);
+    if (!words) throw new Error(`Worked example: the app does not offer “${q}” for “${k}” on “${c.find}”.`);
+    return name + (/\?$/.test(name) ? ' ' : ': ') + words;
   };
   const steps = (l, first) =>
     l.map(
@@ -79,7 +88,7 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
         `${i ? '' : first}type “${c.find}” and choose the first result` +
         (c.facts
           ? `, then set “${Object.entries(c.facts)
-              .map(([k, q]) => FACT[k](q))
+              .map(([k, q]) => told(c, k, q))
               .join('” and “')}”`
           : ''),
     );
@@ -93,7 +102,7 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
       line = (f, text) => `- **${safe(f.label)}:** ${text}${cited(f)}`,
       list = asked.flatMap(f => {
         if (f.kind === 'none' || f.kind === 'number') return [line(f, safe(f.why))];
-        if (f.disabled || (f.kind === 'choice' ? set[f.id] !== f.options[0][0] : set[f.id])) return [];
+        if (f.disabled || (f.kind === 'choice' ? (set[f.id] || 'none') !== f.options[0][0] : set[f.id])) return [];
         const to = (f.kind === 'choice' ? f.options.slice(1) : [[true, '']])
           .map(([q, name]) => ({ name: name.toLowerCase(), row: again({ [f.id]: q }) }))
           .filter(t => String(t.row.ogs) !== String(x.row.ogs));
@@ -111,13 +120,31 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
           ) + ended.map(g => ` ${safe(g.label)}: ${safe(g.why)}${cited(g)}`).join(''),
         ];
       });
+    /* A finding that nobody has answered: both results stand in the table above. */
+    M.openFindings(x.row)
+      .filter(q => q.kind === 'finding')
+      .reverse()
+      .forEach(q => list.unshift(line(q, `${safe(q.question)} ${safe(q.words)}`)));
     return list.length ? ['Other facts that bear on the score, not entered here:', '', ...list, ''] : [];
   }
   /* Other lines of the listing for the same section. A reader can take one of them for the line that was meant. */
   const MURDER = [/victim <13/, /domestic violence/, /criminal gang/];
   function neighbors(x) {
-    const near = M.siblings(x.row).filter(e => e.id !== x.row.entry.id),
-      section = safe(M.nameOf(x.row));
+    const all = M.siblings(x.row).filter(e => e.id !== x.row.entry.id),
+      near = all.filter(e => !e.own),
+      section = safe(M.nameOf(x.row)),
+      /* Lines of the app itself, for offenses the listing does not have. */
+      own = all.filter(e => e.own),
+      apart = own.length
+        ? [
+            `The app also has ${
+              own.length > 1 ? 'entries' : 'an entry'
+            } of its own here, because the listing has none: ${own
+              .map(e => safe(M.cap(M.splitDesc(e.desc)[1] || M.splitDesc(e.desc)[0])))
+              .join('; ')}.`,
+            '',
+          ]
+        : [];
     if (/^Murder-3rd degree/.test(x.row.entry.desc)) {
       if (near.length !== 3 || !MURDER.every(t => near.some(e => t.test(e.desc) && e.ogs === 'G2')))
         throw new Error('The lines for third-degree murder have changed.');
@@ -126,11 +153,12 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
         '',
       ];
     }
-    if (!near.length) return [];
+    if (!near.length) return apart;
     if (near.length > 12)
       return [
         `The ${link('listing', '@/review/offenses-draft.csv')} has ${near.length} other lines for ${section}.`,
         '',
+        ...apart,
       ];
     return [
       `Other lines of the listing for ${section}: ${near
@@ -140,6 +168,7 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
         })
         .join('; ')}.`,
       '',
+      ...apart,
     ];
   }
 
@@ -191,6 +220,7 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
               ` (sentence level ${r.level})`
             : safe(M.needs(x)),
         ],
+        ...x.ranges.map(b => [safe(M.rangeAltName(b, x)), safe(M.rangeAltText(b, x))]),
         ['Mitigated', r ? safe(x.mit || 'None') : 'Not shown'],
         ['Aggravated', r ? safe(x.agg || 'None') : 'Not shown'],
         ['Statutory maximum', safe(x.maxFull)],
@@ -225,31 +255,28 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
   /* Several charges together. */
   function totals(v) {
     if (!v.totals || v.live.length < 2) return [];
-    const { rows, counted, left } = v.totals,
+    const { rows, counted } = v.totals,
       cell = t => (t ? safe(t) : ''),
       twins = v.live.filter(x => x.twin);
     return [
       '## The charges together',
       '',
-      `Counted in the totals: ${M.chargesOf(counted)}.${
-        left && left.length ? ` Not counted: ${M.chargesOf(left)}.` : ''
-      }`,
+      [`In the totals: ${M.chargesOf(counted)}.`, E.notInTotals(v)].filter(Boolean).join(' '),
       '',
       '| Figure | Concurrent | Consecutive | Notes |',
       '| --- | --- | --- | --- |',
-      ...rows.map(r =>
-        r.both
-          ? `| ${r.label} | ${cell(r.both)} | ${cell(r.both)} | ${r.gaps.map(cell).join(' ')} |`
-          : `| ${r.label} | ${cell(r.together) || 'See the note'} | ${cell(r.apart) || 'See the note'} | ${r.gaps
-              .map(cell)
-              .join(' ')} |`,
-      ),
+      ...rows
+        .flatMap(M.linesOf)
+        .map(r =>
+          r.both
+            ? `| ${r.name} | ${cell(r.both)} | ${cell(r.both)} | ${r.gaps.map(cell).join(' ')} |`
+            : `| ${r.name} | ${cell(r.together) || 'See the note'} | ${cell(r.apart) || 'See the note'} | ${r.gaps
+                .map(cell)
+                .join(' ')} |`,
+        ),
       '',
       ...twins.map(
-        x =>
-          `Charge ${x.id}: ${safe(x.twin.text)} ${link(x.twin.cite, x.twin.url)}${
-            x.twin.more ? ' ' + safe(x.twin.more) : ''
-          }\n`,
+        x => `${safe(E.twinLine(x))} ${link(x.twin.cite, x.twin.url)}${x.twin.more ? ' ' + safe(x.twin.more) : ''}\n`,
       ),
       ...(v.conditions.length || v.notes.length
         ? [
@@ -266,7 +293,7 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
   const full = (m, several) => {
     const r = m.rule,
       more = [
-        m.status === 'depends' && r.needs && 'Applies if: ' + dot(safe(r.needs.replace(/^applies if\s+/i, ''))),
+        M.needsOf(m) && 'Applies if: ' + dot(safe(M.needsOf(m).replace(/^applies if\s+/i, ''))),
         ...(m.status === 'depends' ? r.bars.map(([k, t]) => `${safe(k)}: ${dot(safe(t))}`) : []),
         m.byMax && safe(M.maxNote(m)),
         m.inchoate &&
@@ -364,7 +391,13 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
         `| ${x.heads[0]} | ${x.heads[1]} |`,
         '| --- | --- |',
         `| ${[m.a, m.b]
-          .map(q => (q.status === 'none' ? 'None found' : `${STATUS[q.status]}. ${safe(q.headline)}`))
+          .map(q =>
+            q.status !== 'none'
+              ? `${STATUS[q.status]}. ${safe(q.headline)}`
+              : q.headline === M.NO_RULE
+              ? q.headline
+              : 'None found',
+          )
           .join(' | ')} |`,
         '',
         ...some('Not listed with the offer', m.gone),
@@ -480,7 +513,7 @@ export function makeCases({ M, N, A, find, cases, ruleUrl }) {
           `| ${cells(
             c,
             x,
-            link(c.title, `@/review/cases/${c.id}/`) + (c.v.live.length > 1 ? `, charge ${i + 1}` : ''),
+            link(c.title, `@/review/cases/${c.id}/`) + (c.v.live.length > 1 ? `, charge ${x.id}` : ''),
           )} |`,
       ),
       ...(c.w ? c.w.live.map(x => `| ${cells(c, x, link(c.title, `@/review/cases/${c.id}/`) + ', the offer')} |`) : []),

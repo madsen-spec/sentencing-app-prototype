@@ -18,6 +18,7 @@ import {
   byCite,
   done,
 } from './setup.mjs';
+import { ownLines } from '../src/engine/unlisted.mjs';
 test.after(done);
 test('the calculator’s modules have not changed', () => {
   for (const [n, m] of Object.entries(P.modules))
@@ -114,15 +115,23 @@ test('rules are well formed and reach the screen', () => {
     assert.doesNotMatch(r.title + r.text + (r.needs || '') + r.bars.flat().join(' '), /—|you should|guarantee/i, r.id);
   }
 });
-test('every rule catches at least one line, but for those that speak only beside another count', () => {
+test('every rule catches at least one line, but for those that speak only beside another count or after an answer', () => {
   const used = new Set();
   for (const e of list)
     for (const f of [{}, { inchoate: true }])
       M.charge(mk(e.id, f), null).consequences.forEach(m => used.add(m.rule.id));
+  /* A rule for an offense the Commission does not list reaches one of the app's own entries. */
+  for (const e of ownLines())
+    M.charge({ ...mk(0), spec: M.specOf(e.id) }, null).consequences.forEach(m => used.add(m.rule.id));
   const idle = rules.filter(r => !used.has(r.id)).map(r => r.id);
   assert.deepEqual(
     idle,
-    rules.filter(r => r.beside).map(r => r.id),
+    rules.filter(r => r.insteadOf).map(r => r.id),
+  );
+  /* tests/review-12.test.mjs gives the answers that bring these. */
+  assert.deepEqual(
+    rules.filter(r => r.insteadOf && !r.beside).map(r => r.id),
+    ['interlock-first-required', 'cdl-dui-life', 'ard-dui-open'],
   );
 });
 test('an attempt that keeps the crime’s own mandatory minimum says so, wherever the app offers one', () => {
@@ -260,14 +269,14 @@ test('a saved charge names its line by its words, and every name leads back to t
   assert.equal(M.lineId(moved), id, 'a changed score still finds the line');
   assert.equal(M.lineId('18 Pa.C.S. § 9999||Not a crime|F-1|1'), null);
 });
-test('consequences and totals follow the checked charges', () => {
+test('consequences and totals follow the charges that can bring a sentence', () => {
   const mk2 = on =>
       M.caseView({
         prs: '0',
         profile: {},
         charges: [
-          { ...mk(byCite('75 Pa.C.S. § 3802(c)', /2nd off/)), uid: 'a', counted: true },
-          { ...mk(byCite('2701(a)(1)')), uid: 'b', counted: on },
+          { ...mk(byCite('75 Pa.C.S. § 3802(c)', /2nd off/)), uid: 'a' },
+          { ...mk(byCite('2701(a)(1)')), uid: 'b', outcome: on ? '' : 'withdrawn' },
         ],
       }),
     both = mk2(true),
@@ -275,7 +284,10 @@ test('consequences and totals follow the checked charges', () => {
   assert.deepEqual(one.left, [2]);
   assert.equal(one.views.length, 2);
   assert.ok(both.consequences.some(m => m.ids.includes(2)));
-  assert.ok(one.consequences.length && one.consequences.every(m => !m.ids.includes(2)));
+  /* A withdrawn charge keeps only what needs no conviction. */
+  const of2 = v => v.consequences.filter(m => m.ids.includes(2));
+  assert.ok(one.consequences.length && of2(one).every(m => m.rule.turnsOn));
+  assert.ok(of2(one).length < of2(both).length / 2);
 });
 test('long offense names split into a name and the rest, in plain words', () => {
   const split = (cite, d) =>
@@ -1016,7 +1028,7 @@ const beside = (a, b, o) => {
 };
 const quietOf = x => [...x.moved, ...x.same, ...x.stays, ...x.limits];
 test('a charge chosen by grade or score never lets the comparison say that a consequence ends or is new', () => {
-  let x = beside([600], [omni(3), 982]);
+  let x = beside([600], [omni(3), 986]); // § 5506 is always M-3. The grade of 982 is open under § 5503(b), so it would list the rules for a summary offense too
   assert.deepEqual(x.limits, [
     'In the offer, charge 1 was chosen by grade or score and not checked, so nothing can be shown as ended.',
   ]);
@@ -1174,7 +1186,19 @@ test('an offer names the lighter answer that stays, and calls nothing new that t
     [],
     [],
   ]);
-  only(at(123, 2295, 'record'), [[], [], [], ['Record can be sealed by petition after 7 years']]);
+  /* 18 Pa.C.S. § 2706(d): a threat that diverts people from their normal operations is a third-degree felony. So this line is a misdemeanor for certain once that was answered with no. */
+  only(at(123, mk(2295, { diverted: 'no' }), 'record'), [
+    [],
+    [],
+    [],
+    ['Record can be sealed by petition after 7 years'],
+  ]);
+  only(at(123, 2295, 'record'), [
+    [],
+    ['Felony record cannot be sealed by waiting'],
+    [],
+    ['Record can be sealed by petition after 7 years'],
+  ]);
   only(at(431, 2368, 'record'), [[], ['Record can seal automatically after 7 years'], [], []]);
   {
     const m = at(730, 2471, 'work', { licensed: true, boards: ['job:insurance'] });
@@ -1268,10 +1292,10 @@ test('suspensions that come once for each conviction are counted, on the Case pa
       }
     }
   assert.ok(same > 60, String(same));
-  /* The same line twice is two convictions. An unchecked count or an attempt is none. */
+  /* The same line twice is two convictions. A withdrawn count or an attempt is none. */
   assert.equal(line(1775, 1775), T.year[0] + ', for each of 2 convictions');
   assert.equal(line(1763, 1764, 1775), T.three[0] + ', for each of 2 convictions, plus 1 more suspension');
-  assert.equal(line(1775, [1776, {}, { counted: false }]), T.year[0]);
+  assert.equal(line(1775, [1776, {}, { outcome: 'withdrawn' }]), T.year[0]);
   assert.equal(line(1775, [1776, { inchoate: true }]), T.year[0]);
   assert.equal(line(1762, 2677, 2673), T.flee[0] + ', plus 2 more suspensions');
   /* Two DUI counts from one drive bring one suspension, and an exempt first DUI brings none. Whether a DUI adds its own to the one for homicide by vehicle while DUI is not settled, and only there it is not counted. */
@@ -1502,13 +1526,13 @@ test('probation says how much of it is restrictive, and “or less” only where
     JSON.stringify(two.gaps),
   );
 });
-test('an offer with nothing checked is not compared', () => {
-  const off = { ...mk(1503), counted: false };
+test('an offer that brings no conviction is not compared', () => {
+  const off = { ...mk(1503), outcome: 'withdrawn' };
   let x = beside([1503], [off]);
-  assert.equal(x.empty, 'No charge is checked in the offer.');
+  assert.equal(x.empty, 'No charge in the offer would bring a conviction.');
   assert.deepEqual([...x.figures, ...quietOf(x), x.close].filter(Boolean), []);
   assert.equal(beside([1503], []).empty, 'The offer has no charge yet.');
-  assert.equal(beside([off], [1503]).empty, 'No charge is checked as charged.');
+  assert.equal(beside([off], [1503]).empty, 'Every charge as filed ended without a conviction.');
 });
 test('a change on another board is not laid to the client’s own', () => {
   const lic = (a, b, boards) =>
@@ -1684,22 +1708,25 @@ test('a serious conviction changes what can be sealed on the other counts', () =
     F3 = 430,
     M1 = 543,
     M2 = 85,
-    M3 = 982,
+    M3 = 986, // loitering at night, § 5506: always a third-degree misdemeanor
     drugM = 1503,
     drugF = 1527,
     drugFive = 1361,
     minors = 1378,
     exposure = 298;
-  /* Murder, a first-degree felony or 20 years: never, except what a Drug Act record may keep. */
+  /* Murder, a first-degree felony or 20 years: never, except what a Drug Act record may keep. Whether its 10-year automatic path stays open beside one is not settled, §§ 9122.2(a)(1.1), 9122.3(a), (b). */
   for (const top of [F1, 20, 22]) {
     for (const low of [F3, M1, M2]) pair(top, low, 'rc-felony-never', 'rc-other-never');
     pair(top, M3, 'rc-felony-never', 'rc-other-never-automatic');
-    pair(top, drugFive, 'rc-felony-never', ['rc-other-drug-petition', 'rc-drug-felony']);
+    pair(top, drugFive, 'rc-felony-never', ['rc-other-drug-petition', 'rc-drug-ten-unsettled']);
     pair(top, drugM, 'rc-felony-never', 'rc-other-drug-petition-both');
-    for (const low of [1504, 1297]) pair(top, low, 'rc-felony-never', ['rc-other-drug-petition', 'rc-drug-felony']);
+    for (const low of [1504, 1297])
+      pair(top, low, 'rc-felony-never', ['rc-other-drug-petition', 'rc-drug-ten-unsettled']);
     pair(top, exposure, 'rc-felony-never', 'rc-other-never');
-    pair(top, drugF, 'rc-felony-never', 'rc-drug-felony');
+    pair(top, drugF, 'rc-felony-never', 'rc-drug-ten-unsettled');
   }
+  /* Disorderly conduct is a summary offense unless § 5503(b) raises it, so with those facts open the line names both records. Beside such a conviction the summary record is not sealed automatically either, § 9122.3(b). */
+  pair(F1, 982, 'rc-felony-never', ['rc-other-never-automatic', 'rc-other-summary']);
   /* A felony on the listed groups, or a special offense: 15 years. */
   for (const low of [F3, M1, M2]) {
     pair(F2, low, 'rc-felony-never', 'rc-other-fifteen');
@@ -1726,16 +1753,18 @@ test('a serious conviction changes what can be sealed on the other counts', () =
   pair(M2, M3, 'rc-petition-only', 'rc-other-petition');
   pair(F3, M1, 'rc-felony-petition', 'rc-misd-petition');
   pair(F3, M2, 'rc-felony-petition', 'rc-petition-only');
-  pair(M1, drugM, 'rc-misd-petition', 'rc-automatic');
+  /* The last sentence of § 9122.3(b), “shall not apply to a qualifying offense,” may protect the drug record itself or only the records beside it. */
+  pair(M1, drugM, 'rc-misd-petition', 'rc-other-drug-same-case');
+  pair(M2, drugM, 'rc-petition-only', 'rc-other-drug-same-case');
   /* Beside a drug conviction. */
   pair(drugF, M3, 'rc-drug-felony', 'rc-other-beside-drug');
   pair(drugF, drugM, 'rc-drug-felony', 'rc-other-drug-sentence');
   pair(1373, drugM, ['rc-drug-felony', 'rc-drug-ungraded-petition'], 'rc-automatic');
-  pair(drugF, F3, 'rc-drug-felony', 'rc-felony-petition');
+  pair(drugF, F3, 'rc-drug-ten-unsettled', 'rc-felony-petition');
   pair(drugFive, M3, ['rc-drug-felony', 'rc-drug-ungraded-petition'], 'rc-other-beside-drug');
   pair(1373, M3, ['rc-drug-felony', 'rc-drug-ungraded-petition'], 'rc-automatic');
-  pair(F2, drugFive, 'rc-felony-never', ['rc-drug-felony', 'rc-other-fifteen']);
-  pair(minors, F3, 'rc-drug-felony', 'rc-other-never');
+  pair(F2, drugFive, 'rc-felony-never', ['rc-other-fifteen', 'rc-drug-ten-unsettled']);
+  pair(minors, F3, 'rc-drug-ten-unsettled', 'rc-other-never');
   for (const twenty of [minors, 1529, 1595]) {
     pair(twenty, M3, 'rc-drug-felony', 'rc-other-drug-twenty');
     pair(twenty, 934, 'rc-drug-felony', 'rc-other-drug-twenty');
@@ -1745,7 +1774,7 @@ test('a serious conviction changes what can be sealed on the other counts', () =
   /* A grade that follows another crime, and the general sections, whose target may be a drug offense. */
   for (const low of [140, 161, 243, 390]) pair(F1, low, 'rc-felony-never', 'rc-other-never-automatic');
   pair(F1, 2, 'rc-felony-never', 'rc-unknown');
-  pair(minors, 140, 'rc-drug-felony', 'rc-unknown');
+  pair(minors, 140, 'rc-drug-ten-unsettled', 'rc-unknown');
   assert.deepEqual(seal(M3, M3), [['rc-automatic'], ['rc-automatic']]);
   /* The strongest of three wins, whichever comes first. */
   for (const l of [
@@ -1847,8 +1876,8 @@ test('only a counted conviction from the listing changes another count, and the 
         charges: l.map((c, i) => ({ ...(typeof c === 'number' ? mk(c) : c), uid: 'u' + i })),
       }).consequences.filter(m => /^rc-/.test(m.rule.id)),
     ids = l => at(l).map(m => m.rule.id);
-  assert.deepEqual(ids([{ ...mk(98), counted: false }, 982]), ['rc-automatic']);
-  assert.deepEqual(ids([omni(8), 982]), ['rc-automatic']);
+  assert.deepEqual(ids([{ ...mk(98), outcome: 'withdrawn' }, 986]), ['rc-automatic']);
+  assert.deepEqual(ids([omni(8), 986]), ['rc-automatic']);
   assert.equal(
     M.whose(at([98, 982]).find(m => m.rule.id === 'rc-other-never-automatic')),
     'Charge 2, because of charge 1',
@@ -1914,10 +1943,13 @@ test('no charge line carries both a rule and the one that takes its place or shu
       for (const r of rules.filter(r => r.yieldsTo && ids.has(r.id)))
         assert.ok(!r.yieldsTo.some(id => sure.has(id)), e.id + ' ' + r.id);
     }
-  /* A record has one answer on sealing, so no two of the rules that can be replaced stand on one line, but for the thirteen attempts whose maximum is not settled. */
+  /* A record has one answer on sealing, so no two of the rules that can be replaced stand on one line, but for the thirteen attempts whose maximum is not settled. Where a fact decides between a summary offense and a misdemeanor (§ 5503(b)), each grade has its own answer, and the one for the other grade carries its branch and the fact it needs. */
   const base = [...new Set(rules.filter(r => /^rc-other/.test(r.id)).flatMap(r => r.insteadOf))];
   for (const e of list)
-    assert.ok(M.charge(mk(e.id), null).consequences.filter(m => base.includes(m.rule.id)).length < 2, String(e.id));
+    assert.ok(
+      M.charge(mk(e.id), null).consequences.filter(m => base.includes(m.rule.id) && !(m.branch && m.only)).length < 2,
+      String(e.id),
+    );
 });
 test('a jury rule that turns on the maximum prints only where the maximum is unknown', () => {
   const at = f =>
@@ -1954,7 +1986,7 @@ test('an attempt that may carry 20 years or life is added as 20 years, and the t
   assert.equal(one.bar, null);
   assert.ok(M.notesFor(one).some(n => n.text === one.info.limit.why));
 });
-test('two DUI counts from one drive cite the decision for their own two subsections', () => {
+test('two DUI counts name the authority for their own two subsections, on both sides where the point is open', () => {
   const twin = (a, b) => {
       const c = M.caseView(sheet([a, b]));
       return c.views.map(v => v.twin).find(Boolean);
@@ -1965,20 +1997,24 @@ test('two DUI counts from one drive cite the decision for their own two subsecti
       for (const t of [twin(a, b), twin(b, a)]) {
         assert.match(t.cite + ' ' + t.more, re);
         assert.equal(t.open, open);
-        assert.ok(
-          t.text.endsWith(open ? 'if it was a separate drive, or to count both.' : 'if it was a separate drive.'),
+        /* An open pair says that it is open and prints both totals. A settled one gives the rule. Neither guesses at the drive. */
+        assert.match(
           t.text,
+          open
+            ? /^Whether charges \d and \d came from one drive was not entered, and whether two such counts merge is not settled\. The totals count one sentence and also show one on each\.$/
+            : /^One drive normally brings one sentence for driving under the influence, so only charge \d is counted\. Whether it was one drive was not entered, so the totals also show a sentence on each\.$/,
         );
-        assert.equal(/^Both could be sentenced: /.test(t.brief), open);
-        assert.match(t.url, /^https:\/\/www\.courtlistener\.com\/opinion\/\d+\//);
+        assert.equal(!!t.brief, open);
+        if (open) assert.match(t.cite + ' ' + t.more, /42 Pa\.C\.S\. § 9765/, 'the elements test is named');
+        assert.match(t.url, /^https:\/\/(www\.courtlistener\.com\/opinion\/\d+\/|www\.legis\.state\.pa\.us\/)/);
       }
     };
   say(general, general, /^Commonwealth v\. Hill, 238 A\.3d 399 \(Pa\. 2020\) $/, false);
-  say(general, at('(a)(2)'), /^Commonwealth v\. Burton, /, false);
-  say(general, at('(b)'), /^see Commonwealth v\. McCoy.*as an elements case \(Commonwealth v\. Farrow.*Schmohl/, false);
+  say(general, at('(a)(2)'), /^Commonwealth v\. Burton, .*non-precedential.*did not apply the elements test/, true);
+  say(general, at('(b)'), /^see Commonwealth v\. McCoy.*as an elements case \(Commonwealth v\. Farrow.*Schmohl/, true);
   say(at('(a)(2)'), at('(b)'), /alcohol ranges that do not overlap.*each has an element the other lacks/, true);
   say(at('(b)'), at('(c)'), /alcohol ranges that do not overlap/, true);
-  say(general, at('(c)'), /^Commonwealth v\. McCoy, 895 A\.2d 18, .*Farrow.*Williams.*Davis/, false);
+  say(general, at('(c)'), /^Commonwealth v\. McCoy, 895 A\.2d 18, .*Cianci.*Farrow.*Williams.*Davis/, true);
   say(
     at('(d)(1)(i)'),
     at('(d)(1)(iii)'),
@@ -1988,7 +2024,8 @@ test('two DUI counts from one drive cite the decision for their own two subsecti
   say(general, at('(d)(2)'), /Pascoe/, true);
   say(at('(d)(2)'), at('(d)(3)'), /Pascoe/, true);
   say(at('(d)(1)(ii)'), at('(d)(2)'), /No published decision was found/, true);
-  say(general, at('(d)(1)(i)'), /No decision was found on these two subsections/, true);
+  say(general, at('(d)(1)(i)'), /No decision was found on these two subsections.*Edwards.*McCurdy/, true);
+  say(at('(c)'), at('(d)(1)(i)'), /No decision was found on these two subsections.*Edwards.*McCurdy.*Pesikan/, true);
   say(general, at('(f)(2)'), /should merge/, false);
   say(at('(c)'), at('(c)'), /^see Commonwealth v\. Hill, .* \(two counts under.*single criminal act.*Given/, false);
   say(general, at('(h)(1)', /./), /requires a violation of another subsection.*both could be sentenced/, true);
@@ -2000,7 +2037,7 @@ test('two DUI counts from one drive cite the decision for their own two subsecti
     .find(Boolean);
   if (crash) {
     assert.match(crash.cite, /Tanner/);
-    assert.equal(crash.open, undefined);
+    assert.equal(crash.open, false);
   }
 });
 test('a plain DUI line beside a count for a crash is flagged for the lawyer', () => {
@@ -2010,7 +2047,7 @@ test('a plain DUI line beside a count for a crash is flagged for the lawyer', ()
         charges: ids.map((id, i) => ({
           ...mk(id, o[i] === 'attempt' ? { inchoate: true } : {}),
           uid: 'u' + i,
-          counted: o[i] !== 'off',
+          ...(o[i] === 'off' && { outcome: 'withdrawn' }),
         })),
       }).notes.filter(n => /for a crash/.test(n.text)),
     text = (...a) => {
@@ -2120,11 +2157,14 @@ test('a first DUI under 0.10% keeps the first-offense exemption with a crash or 
     m.may.forEach(t => assert.match(t, new RegExp(end + '$')));
   }
 });
-test('a charge gives an educator one answer, and exclusion for patient abuse is one answer for the whole case', () => {
+/* Revocation on a certified conviction, 24 P.S. § 2070.9b(a)(2), and discipline for the conduct itself, § 2070.9c(a), are separate paths. The conduct path has no grade limit, so it reaches every charge. */
+test('a charge gives an educator one answer on the conviction and one on the conduct, and patient abuse is one answer for the whole case', () => {
   for (const e of list)
     for (const f of [{}, { inchoate: true }]) {
       const l = M.charge(mk(e.id, f), null).consequences;
-      assert.ok(l.filter(m => m.rule.subject === 'educator').length < 2, String(e.id));
+      const n = (...ids) => l.filter(m => ids.includes(m.rule.id)).length;
+      assert.ok(n('educator-revocation', 'educator-moral-turpitude') < 2, String(e.id));
+      assert.equal(n('educator-other-discipline'), 1, String(e.id));
       assert.equal(
         l.filter(m => ['health-any-offense', 'health-patient-abuse'].includes(m.rule.id)).length,
         1,
@@ -2184,7 +2224,7 @@ test('the offers read by hand keep their answers in the lawyer’s table', () =>
   m = at(244, 286, 'record');
   assert.deepEqual(
     [m.gone, m.added],
-    [['Felony record cannot be sealed'], ['Record can be sealed after 7 years, but only by petition']],
+    [['Felony record cannot be sealed by waiting'], ['Record can be sealed after 7 years, but only by petition']],
   );
   m = at(244, 286, 'firearms');
   has(m.gone, 'Pennsylvania firearm ban (listed offense)', 'Federal firearm and ammunition ban');

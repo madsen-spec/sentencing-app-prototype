@@ -75,7 +75,7 @@ const six = x => on(x, /^(3127|3129|4915\.1|4915\.2|5122|5510|5515)(\(|I|$)/),
 const person = x => (felony(x) && !drug(x)) || six(x),
   ends = x => !drug(x) && (x.max >= 60 || person(x) || listed(x) || on(x, /^(5533|6301)(\(|I|$)/)),
   five = x => drug(x) && x.max >= 60;
-/* What they say about one record beside the others: whether it can seal automatically, and by petition. Null where the record already has its own bar, or an attempt whose maximum is not settled shows both answers. */
+/* What they say about one record beside the others: whether it can seal automatically, and by petition. Null where the record already has its own bar, or an attempt whose maximum is not settled shows both answers. For a Drug Act record a count of another kind leaves the automatic answer open: § 9122.3(a) names only § 9122.2(a)(1) records, and the last sentence of § 9122.3(b) “shall not apply to a qualifying offense.” */
 const PETITION = [
   'rc-felony-petition',
   'rc-misd-petition',
@@ -93,10 +93,10 @@ function law(r, others) {
     return null;
   return [
     drug(r)
-      ? !auto
-        ? '10 years'
-        : some(person)
+      ? some(ends)
         ? 'unsettled'
+        : !auto
+        ? '10 years'
         : some(five)
         ? 'by sentence'
         : 'open'
@@ -113,22 +113,23 @@ const SAYS = {
   fifteen: ['none', '15 years'],
   unknown: ['unknown', 'unknown'],
   'felony-petition': ['none', 'open'],
-  'misd-petition': ['none, 10 years', 'open'],
+  'misd-petition': ['none, 10 years, unsettled', 'open'],
   'petition-only': ['none', 'open'],
-  'drug-ungraded-petition': ['10 years', 'open'],
+  'drug-ungraded-petition': ['10 years, unsettled', 'open'],
   'other-never': ['none', 'never'],
   'other-never-automatic': ['none, unknown', 'never'],
   'other-never-both': ['none', 'never'],
-  'other-drug-petition': ['10 years', 'never'],
+  'other-drug-petition': ['10 years, unsettled', 'never'],
   'other-drug-petition-both': ['unsettled', 'never'],
   'other-drug-twenty': ['unsettled', 'never'],
-  'other-drug-twenty-drug': ['by sentence', 'never'],
+  'other-drug-twenty-drug': ['by sentence, unsettled', 'never'],
   'other-drug-sentence': ['by sentence', 'open'],
-  'other-fifteen': ['none, 10 years', '15 years'],
+  'other-fifteen': ['none, unsettled', '15 years'],
   'other-fifteen-automatic': ['none', '15 years'],
   'other-petition': ['none', 'open'],
   'other-beside-drug': ['unsettled', 'open'],
   'other-drug-automatic': ['unsettled', 'open, 15 years'],
+  'other-drug-same-case': ['unsettled', 'open'],
 };
 /* One kind of count is as likely as another, so rare combinations turn up often. */
 const kinds = new Map();
@@ -147,7 +148,8 @@ const rnd = k => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff), (seed >> 8)
   };
 test('what a case says about sealing each record agrees with a second reading of the statutes', () => {
   const seen = new Set();
-  let read = 0;
+  let read = 0,
+    opened = 0;
   for (let i = 0; i < 4000; i++) {
     const cs = Array.from({ length: 2 + rnd(3) }, pick),
       said = C.together(
@@ -155,13 +157,26 @@ test('what a case says about sealing each record agrees with a second reading of
         cs.map((x, k) => ({ ...x.v, id: k + 1 })),
       );
     cs.forEach((r, k) => {
+      const at = cs.map(x => x.name).join(' + ') + ', count ' + (k + 1);
+      /* The 10-year automatic path of a Drug Act record has its own entry: a condition alone, and open as soon as a count of another kind that § 9122.3 names stands beside it. */
+      const ten = said[k].filter(m => /^rc-drug-(?:felony|ten-unsettled)$/.test(m.rule.id));
+      assert.deepEqual(
+        ten.map(m => m.rule.id),
+        !r.alone.includes('rc-drug-felony')
+          ? []
+          : [cs.some((x, j) => j !== k && ends(x)) ? 'rc-drug-ten-unsettled' : 'rc-drug-felony'],
+        at + ': the 10-year path',
+      );
+      for (const m of ten.filter(m => m.rule.beside)) {
+        opened++;
+        assert.ok(m.by.length && m.by.every(q => ends(cs[q - 1])), at + ': the 10-year entry names another count');
+      }
       const want = law(
         r,
         cs.filter((_, j) => j !== k),
       );
       if (!want) return;
-      const at = cs.map(x => x.name).join(' + ') + ', count ' + (k + 1),
-        l = said[k].filter(m => SAYS[m.rule.id.slice(3)]);
+      const l = said[k].filter(m => SAYS[m.rule.id.slice(3)]);
       read++;
       assert.ok(l.length, at + ' has no answer');
       for (const m of l) {
@@ -189,6 +204,7 @@ test('what a case says about sealing each record agrees with a second reading of
     });
   }
   assert.ok(read > 5000, 'only ' + read + ' records read');
+  assert.ok(opened > 500, 'only ' + opened + ' records with an open 10-year path');
   assert.deepEqual(
     Object.keys(SAYS).filter(id => !seen.has(id)),
     [],

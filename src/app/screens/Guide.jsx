@@ -1,13 +1,18 @@
-import { useState } from 'preact/hooks';
-import { Minus, Plus, Calculator, ShieldCheck, Info, SunMoon } from 'lucide-preact';
-import { useStore, useHeld, edit, setPrs, settings, eraseAll } from '../store.js';
-import { guide, checked, longDate, maker, makerSite, privacyPolicy, reviewed, ruleFiles, rules } from '../data.js';
-import { Logic, cap, nb } from '../model.js';
+import { useRef, useState } from 'preact/hooks';
+import { Minus, Plus, Calculator, CalendarClock, ShieldCheck, Info, SunMoon } from 'lucide-preact';
+import { useStore, useHeld, useDraft, dropDraft, askScore, settings } from '../store.js';
+import { guide, checked, longDate, maker, makerSite, privacyPolicy, ruleFiles, rules } from '../data.js';
+import { releaseStatus } from '../approval.js';
+import { cap, nb, prsOf, prsWithout } from '../model.js';
 import { AREAS } from '../areas.js';
 import { correctedLines } from '../../engine/notes.mjs';
 import { GROUPS } from '../../data/text.js';
 import { Sheet, Row, Cite, Fold, Segmented, Switch } from '../ui.jsx';
-import { backup, tap } from '../platform.js';
+import { Erase } from './Kept.jsx';
+import { OUTSIDE } from '../output.js';
+import { backup, native, tap } from '../platform.js';
+import { tell } from '../voice.jsx';
+import { Currency } from './Currency.jsx';
 
 export function Guide() {
   const [open, setOpen] = useHeld('guide', null),
@@ -55,6 +60,11 @@ export function Guide() {
             label="Sources and limits"
             onClick={() => setOpen('about')}
           />
+          <Row
+            icon={<CalendarClock size={20} strokeWidth={1.75} />}
+            label="Dates and changes in the law"
+            onClick={() => setOpen('law')}
+          />
         </div>
       </section>
       {open === 'prs' ? (
@@ -65,6 +75,8 @@ export function Guide() {
         <Data onClose={close} />
       ) : open === 'about' ? (
         <About onClose={close} />
+      ) : open === 'law' ? (
+        <Currency onClose={close} />
       ) : article ? (
         <Article g={article} onClose={close} />
       ) : null}
@@ -92,69 +104,101 @@ const Article = ({ g, onClose }) => (
     </div>
   </Sheet>
 );
-const NONE = { pog4: 0, pog3: 0, pog2: 0, pog1: 0 };
+const NONE = { pog4: 0, pog3: 0, pog2: 0, pog1: 0, dui3: 0, dui2: 0, dui1: 0 };
 const NOT_COUNTED = [
   [
     'Summary offenses, contempt, protection-order violations, ARD, probation without verdict and disposition in lieu of trial.',
     '(e)(7)(i)',
   ],
   ['Charges nolle prossed or dismissed.', '(e)(7)(ii)'],
-  ['A prior offense that raised the grade or maximum of a later conviction.', '(b)(4)(i)'],
-  ['Prior DUI convictions, when the current sentence is for DUI.', '(b)(4)(ii)'],
+  [
+    'A prior that raised the grade or maximum of a later conviction is not scored on that conviction. Whether it also drops out of the other charges is an open question.',
+    '(b)(4)(i)',
+  ],
+  ['Prior DUI convictions are not scored on a DUI charge. They can still count on the other charges.', '(b)(4)(ii)'],
   [
     'Lapsed offenses. An adult conviction lapses 10 years after the conviction date (group 1), after 15 crime-free years from release (groups 2 and 3) or after 25 (group 4). The periods for juvenile adjudications are in the Guide, under Prior record score and lapse.',
     '(c)',
   ],
 ];
-/* The counts stay with the case, so the sheet can be opened again and corrected. */
-export function PrsHelper({ onClose, onUse = setPrs }) {
+const hasDui = n => n.dui1 + n.dui2 + n.dui3 > 0;
+/* “Group 1, 2 convictions. Prior record score 1. On a DUI charge 0.” */
+const sayCounts = (name, x, n) =>
+  `${name.split(':')[0]}, ${x} ${x === 1 ? 'conviction' : 'convictions'}. Prior record score ${prsOf(n)}.` +
+  (hasDui(n) ? ` On a DUI charge ${prsWithout(n)}.` : '');
+/* The counts stay with the case once their score is used, so the sheet can be opened again and corrected. Until then they are only a draft.
+ * onUse(ask) gets { to, duiTo, counts, basis }: the score, and the score of a DUI charge, which leaves the earlier DUI convictions out. */
+export function PrsHelper({ onClose, onUse = askScore }) {
   const s = useStore(),
-    n = { ...NONE, ...s.current.counts },
-    r = Logic.prsFromCounts(n),
+    [n, change] = useDraft('counts', { ...NONE, ...s.current.counts }),
+    to = prsOf(n),
+    duis = hasDui(n),
+    duiTo = duis ? prsWithout(n) : null,
+    used = useRef(false),
     [not, setNot] = useState(false),
-    step = (k, d) => {
-      const to = n[k] + d;
-      if (to < 0 || to > 3) return;
+    step = (k, d, name) => {
+      const x = n[k] + d,
+        g = k.slice(-1),
+        most = /^dui/.test(k) ? n['pog' + g] : 9,
+        next = { ...n },
+        put = c => {
+          c[k] = x;
+          if (/^pog[123]/.test(k)) c['dui' + g] = Math.min(c['dui' + g], x);
+        };
+      if (x < 0 || x > most) return;
       tap();
-      edit(c => {
-        c.counts = { ...n, [k]: to };
-      });
-    };
+      change(put);
+      put(next);
+      tell(sayCounts(name, x, next));
+    },
+    stepper = (k, name, what, most) => (
+      <div class={'stepper' + (/^dui/.test(k) ? ' of' : '')}>
+        <span>
+          <b>{name}</b>
+          {what && <small>{nb(what)}</small>}
+        </span>
+        <span class="st">
+          <button
+            type="button"
+            class="round"
+            aria-label={'One fewer, ' + name}
+            aria-disabled={!n[k]}
+            onClick={() => step(k, -1, name)}
+          >
+            <Minus size={18} />
+          </button>
+          <output aria-live="off">{n[k]}</output>
+          <button
+            type="button"
+            class="round"
+            aria-label={'One more, ' + name}
+            aria-disabled={n[k] === most}
+            onClick={() => step(k, 1, name)}
+          >
+            <Plus size={18} />
+          </button>
+        </span>
+      </div>
+    );
   return (
     <Sheet
       title="Prior record score"
       sub="Count convictions, and qualifying juvenile adjudications, decided before this offense."
-      onClose={onClose}
+      onClose={() => {
+        const ask = used.current && { to, duiTo, counts: n, basis: 'worked' };
+        dropDraft('counts');
+        onClose();
+        if (ask) onUse(ask);
+      }}
     >
       <div class="group pad">
         {GROUPS.map(([k, title, what]) => [k, title.replace('POG', 'Group '), what]).map(([k, name, what]) => (
-          <div class="stepper">
-            <span>
-              <b>{name}</b>
-              <small>{nb(cap(what))}</small>
-            </span>
-            <span class="st">
-              <button
-                type="button"
-                class="round"
-                aria-label={'One fewer, ' + name}
-                aria-disabled={!n[k]}
-                onClick={() => step(k, -1)}
-              >
-                <Minus size={18} />
-              </button>
-              <output aria-live="polite">{n[k] === 3 ? '3+' : n[k]}</output>
-              <button
-                type="button"
-                class="round"
-                aria-label={'One more, ' + name}
-                aria-disabled={n[k] === 3}
-                onClick={() => step(k, 1)}
-              >
-                <Plus size={18} />
-              </button>
-            </span>
-          </div>
+          <>
+            {stepper(k, name, cap(what), 9)}
+            {k !== 'pog4' &&
+              n[k] > 0 &&
+              stepper('dui' + k.slice(3), 'DUI convictions in group ' + k.slice(3), '', n[k])}
+          </>
         ))}
       </div>
       <div class="folds not">
@@ -170,15 +214,21 @@ export function PrsHelper({ onClose, onUse = setPrs }) {
           </div>
         </Fold>
       </div>
-      <div class="answer" aria-live="polite">
+      <div class="answer">
         <span>Prior record score</span>
-        <strong>{r.prs}</strong>
+        <strong>{to}</strong>
       </div>
+      {duis && (
+        <div class="answer">
+          <span>On a DUI charge, without the earlier DUI convictions</span>
+          <strong>{duiTo}</strong>
+        </div>
+      )}
       <button
         type="button"
         class="btn full"
         onClick={() => {
-          onUse(String(r.prs));
+          used.current = true;
           window.__closeSheet();
         }}
       >
@@ -217,25 +267,43 @@ function Look({ onClose }) {
     </Sheet>
   );
 }
+/* What is kept where, in plain words, and the way to take it out. */
 function Data({ onClose }) {
-  const [sure, setSure] = useState(false);
   return (
     <Sheet title="Privacy and saved data" onClose={onClose}>
       <div class="prose">
         <p>
-          Lookups run on this device. The app has no account, no analytics and no server. Nothing you type or choose is
-          sent anywhere.
+          {native
+            ? 'Lookups run on this device. The app has no account, no analytics and no server, and it sends nothing you type or choose.'
+            : 'Lookups run in this browser. The app has no account and no analytics, and it sends nothing you type or choose.'}
         </p>
         <p>
-          The open case, saved cases, recent charges, your settings and the screen you were on are kept on this device
-          without a password or encryption of their own. {backup} Use initials or a short label instead of a client’s
-          name.
+          <b>Use made-up facts only.</b> No real name, initials, docket number or other identifying fact.
         </p>
-        <p>A PDF leaves the app only when you share it.</p>
+        <h3>What is kept, and where</h3>
+        <ul>
+          <li>
+            <b>New work, recent charges and the last search</b>{' '}
+            {native
+              ? 'stay in the app and end when the app closes. The phone can close the app while you use another one.'
+              : 'stay in this window. A reload keeps them, and closing the window ends them. A browser that opens its last windows again can bring them back.'}
+          </li>
+          <li>
+            <b>Cases you keep</b> stay on this device until you erase them, without a password or encryption of their
+            own. {backup}
+          </li>
+          <li>
+            <b>Also on this device:</b> how the app looks, and the screen you were on while a kept case was open.
+          </li>
+        </ul>
+        <h3>What is outside the app</h3>
+        <p>{OUTSIDE}</p>
         {__WEB_TEST__ && (
           <p>
             This test version is a web page, so GitHub, which hosts it, records the internet address of each visitor. It
-            does not receive what you type or choose. A browser may clear saved cases after a week without a visit.
+            does not receive what you type or choose. The app asks there whether a newer copy is out, and it keeps the
+            day of the last answer in this browser. A browser may clear kept cases after a week without a visit. What
+            you typed on the start page is apart from the app. “Start over” there erases it.
           </p>
         )}
         {privacyPolicy && (
@@ -246,30 +314,7 @@ function Data({ onClose }) {
           </p>
         )}
       </div>
-      {sure ? (
-        <div class="group pad">
-          <p>Erase every saved case, recent charge and the open case? This cannot be undone.</p>
-          <div class="pair">
-            <button type="button" class="btn quiet" onClick={() => setSure(false)}>
-              Keep
-            </button>
-            <button
-              type="button"
-              class="btn red"
-              onClick={() => {
-                eraseAll();
-                window.__closeSheet();
-              }}
-            >
-              Erase
-            </button>
-          </div>
-        </div>
-      ) : (
-        <button type="button" class="btn quiet full" onClick={() => setSure(true)}>
-          Erase saved data
-        </button>
-      )}
+      <Erase />
     </Sheet>
   );
 }
@@ -300,12 +345,12 @@ function About({ onClose }) {
         </p>
         <p>
           Consequence rules were compared with the cited sources on{' '}
-          {checked ? longDate(checked) : 'the date in the release notes'}. No citator was run on the decisions.
+          {checked ? nb(longDate(checked)) : 'the date in the release notes'}. No citator was run on the decisions.
           {unopened}
         </p>
         <p>
-          {reviewed ? (
-            <>An attorney reviewed the consequence rules on {reviewed}.</>
+          {releaseStatus().state === 'current' ? (
+            nb(releaseStatus().text)
           ) : (
             <>
               <b>This is a draft.</b> The consequence rules have not been approved by an attorney.

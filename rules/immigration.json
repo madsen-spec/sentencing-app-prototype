@@ -10,6 +10,10 @@
    "match": [
     {
      "all": true
+    },
+    {
+     "all": true,
+     "summary": true
     }
    ],
    "inchoate": "yes",
@@ -39,6 +43,45 @@
    "note": "A-V-O- reads 8 U.S.C. § 1182(a)(8)(A) to make an immigrant with an aggravated felony inadmissible, for pleas made or jury verdicts entered after September 17, 2026. The Third Circuit has not addressed it."
   },
   {
+   "id": "imm-travel",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "match": [
+    {
+     "all": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Travel abroad before the case ends is a risk of its own",
+   "text": "Leaving the country while a charge is pending is a separate risk for a lawful permanent resident. On return, the government may treat the person as asking to be admitted if he or she has committed an offense listed in 8 U.S.C. § 1182(a)(2), such as a crime involving moral turpitude. In 2026 the Supreme Court held that the border officer does not need clear and convincing evidence (Blanche v. Lau, 609 U.S. 1).",
+   "needs": "the person is not a U.S. citizen and leaves the country before the case is over",
+   "relief": "The government’s burden at the later hearing is a separate question that the Court did not decide.",
+   "authority": [
+    {
+     "cite": "Blanche v. Lau, 609 U.S. 1 (2026)",
+     "url": "https://www.supremecourt.gov/opinions/25pdf/609us1r53_i4dk.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1101(a)(13)(C)(v)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1182(a)(2)(A)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1182",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Lau was decided on June 23, 2026. No conviction is needed: the statute asks if the person “has committed” the offense. The pending charge there was trademark counterfeiting, and the Court did not decide if that involves moral turpitude.",
+   "outlasts": "admission"
+  },
+  {
    "id": "imm-conviction",
    "area": "immigration",
    "subject": "immigration",
@@ -46,6 +89,10 @@
    "match": [
     {
      "all": true
+    },
+    {
+     "all": true,
+     "summary": true
     }
    ],
    "inchoate": "yes",
@@ -149,11 +196,15 @@
    "match": [
     {
      "all": true
+    },
+    {
+     "maxOver": 0,
+     "summary": true
     }
    ],
    "inchoate": "yes",
    "title": "The full maximum of the sentence counts, including suspended time",
-   "text": "A sentence includes all confinement ordered, even if suspended. A Pennsylvania minimum and maximum sentence is measured by its maximum, so 11 1/2 to 23 months is more than one year. Exactly one year meets a one-year test. House arrest with electronic monitoring, or confinement served on probation, can count. Two or more convictions totaling five years or more of confinement are a separate ground of inadmissibility.",
+   "text": "A sentence includes all confinement ordered, even if suspended. A Pennsylvania term is measured by the maximum the judge orders: 6 to 12 months is one year, and 6 to 11 months is not. The most the law allows and the guideline range are other numbers. House arrest with electronic monitoring and confinement served on probation can count. Two or more convictions with five years or more in all can bar admission.",
    "relief": "Under a 2019 Attorney General decision, a later order that changes a sentence counts only if it corrects a legal or procedural defect in the criminal case.",
    "authority": [
     {
@@ -200,7 +251,7 @@
     }
    ],
    "confidence": "high",
-   "note": "Bovkun: 11 1/2 to 23 months for terroristic threats met the one-year requirement. Drakes: one year is at least one year. Ilchuk: six to 23 months of house arrest with electronic monitoring was a term of imprisonment. Boye: a sentence to confinement for 12 months served on probation counted, and a late order clarifying it did not change that."
+   "note": "Bovkun: 11 1/2 to 23 months for terroristic threats met the one-year requirement. Drakes: one year is at least one year. Ilchuk: six to 23 months of house arrest with electronic monitoring was a term of imprisonment. Boye: a sentence to confinement for 12 months served on probation counted, and a late order clarifying it did not change that. The ground for several convictions, § 1182(a)(2)(B), needs two or more offenses with aggregate sentences to confinement of five years or more."
   },
   {
    "id": "imm-cimt-long",
@@ -294,7 +345,8 @@
       "75:7111",
       "75:7112",
       "75:7121",
-      "75:7122"
+      "75:7122",
+      "62:1407(a)"
      ],
      "maxOver": 12
     },
@@ -352,6 +404,7 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "review",
+   "metBy": "petty",
    "match": [
     {
      "range": [
@@ -442,6 +495,12 @@
       "75:7122"
      ],
      "maxAtMost": 12
+    },
+    {
+     "cite": [
+      "18:3929"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "depends",
@@ -484,10 +543,11 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "one-year",
    "match": [
     {
      "cite": [
-      "18:3921",
+      "18:3921(a)",
       "18:3922",
       "18:3922.1",
       "18:3923",
@@ -513,7 +573,7 @@
    "inchoate": "depends",
    "title": "Theft with a one-year sentence is an aggravated felony risk",
    "text": "A theft offense, including receiving stolen property, is an aggravated felony when the term of imprisonment is at least one year. The Third Circuit has applied this to retail theft under § 3929(a)(1), receiving under § 3925(a) and diversion of services under § 3926(b), and has called theft by deception a theft offense. An intent to deprive that is not permanent can be enough. Other theft sections are at risk too.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the offense fits the federal definition of theft",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -554,7 +614,7 @@
     }
    ],
    "confidence": "high",
-   "note": "K.A. (New Jersey robbery) supplies the current generic definition. Nugent called § 3922 a theft offense but also required a loss over $10,000. Al-Sharif, 734 F.3d 207, removed that second requirement. Non-precedential: Cummings v. Att'y Gen., No. 06-4667 (3d Cir. Feb. 20, 2008) (§ 3927), Mariazza v. Att'y Gen., No. 21-2606 (3d Cir. Oct. 7, 2022). Library theft, trade secrets, secondary metal, catalytic converters, computer theft and chop shops are included by analogy. The Board uses a narrower theft definition elsewhere in the country."
+   "note": "K.A. (New Jersey robbery) supplies the current generic definition. Nugent called § 3922 a theft offense but also required a loss over $10,000. Al-Sharif, 734 F.3d 207, removed that second requirement. Non-precedential: Cummings v. Att'y Gen., No. 06-4667 (3d Cir. Feb. 20, 2008) (§ 3927), Mariazza v. Att'y Gen., No. 21-2606 (3d Cir. Oct. 7, 2022). Library theft, trade secrets, secondary metal, catalytic converters, computer theft and chop shops are included by analogy. The Board uses a narrower theft definition elsewhere in the country. Section 3921(b), on land, has an entry of its own."
   },
   {
    "id": "imm-theft-cimt",
@@ -647,6 +707,12 @@
      "cite": [
       "18:3929"
      ]
+    },
+    {
+     "cite": [
+      "18:3929"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "depends",
@@ -698,7 +764,7 @@
    "inchoate": "depends",
    "title": "Unauthorized use of a vehicle may be charged as theft",
    "text": "Section 3928 punishes operating a vehicle without the consent of the owner and states no intent to deprive. The federal theft definition reaches takings that are less than permanent. No published decision was found on whether § 3928 is an aggravated felony theft offense or a crime involving moral turpitude. The moral turpitude question does not depend on the sentence.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the offense counts as theft under federal law",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the offense counts as theft under federal law",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -727,6 +793,7 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "one-year",
    "match": [
     {
      "cite": [
@@ -737,7 +804,7 @@
    "inchoate": "depends",
    "title": "Burglary with a one-year sentence is an aggravated felony risk",
    "text": "Burglary is an aggravated felony when the term of imprisonment is at least one year. Section 3502(a)(1) and (2) require a place adapted for overnight accommodation, which the Supreme Court counts in generic burglary. Subsections (a)(3) and (4) also reach vehicles adapted for business, which may be broader. A Third Circuit ruling of overbreadth involved an older version. Theft and violence categories are separate.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the elements match generic burglary",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the elements match generic burglary",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -911,6 +978,7 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "one-year",
    "match": [
     {
      "cite": [
@@ -922,7 +990,7 @@
    "inchoate": "depends",
    "title": "Robbery with a one-year sentence is an aggravated felony risk",
    "text": "Robbery can be an aggravated felony as a theft offense or a crime of violence when the term of imprisonment is at least one year. In federal sentencing cases the Third Circuit held § 3701(a)(1)(ii), threat or fear of serious injury, a crime of violence, and paragraph (v), force however slight, not one. It held New Jersey robbery a theft offense, so paragraph (v) is not cleared. Moral turpitude is a separate risk.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the paragraph of conviction fits the theft or crime of violence category",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the paragraph of conviction fits the theft or crime of violence category",
    "inchoateNote": "Attempt or conspiracy to commit any listed offense is covered, so conspiracy to commit robbery can qualify through the theft category. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -976,6 +1044,7 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "loss",
    "match": [
     {
      "cite": [
@@ -983,10 +1052,7 @@
       "18:3922.1",
       "18:3926",
       "18:3927",
-      "18:4101",
-      "18:4101.1",
       "18:4105",
-      "18:4106",
       "18:4107",
       "18:4107.2",
       "18:4110",
@@ -995,7 +1061,6 @@
       "18:4113",
       "18:4114",
       "18:4117",
-      "18:4119",
       "18:4120",
       "18:4121",
       "18:7313",
@@ -1017,15 +1082,16 @@
       "18:7611(a)(1)",
       "75:7111",
       "75:7121",
-      "75:7122"
+      "75:7122",
+      "62:1407(a)"
      ]
     }
    ],
    "inchoate": "depends",
    "title": "Fraud with a loss over $10,000 is an aggravated felony risk",
-   "text": "An offense that involves fraud or deceit is an aggravated felony when the loss to the victim or victims exceeds $10,000. Deceit alone is enough. No minimum sentence is needed. The loss need not be an element. The immigration court can look at the plea record, the sentencing record, restitution and forfeiture to find it. The loss must be an actual loss tied to the count of conviction.",
-   "needs": "the offense involves fraud or deceit and the victim loss tied to this count exceeds $10,000",
-   "inchoateNote": "Attempt and conspiracy are covered. For an attempt the Board counts the loss the person intended, even if no money was lost. The statute does not mention solicitation, so that needs separate review.",
+   "text": "An offense involving fraud or deceit is an aggravated felony when the victims together lost more than $10,000. Exactly $10,000 is not enough. No minimum sentence is needed. The loss must be actual and tied to the count of conviction. Repayment does not reduce it. Plea, sentencing and restitution records can prove it. The Eighth Circuit has added up related counts. A guideline loss figure is a different measure.",
+   "needs": "the offense involves fraud or deceit, and the victim loss tied to this count is more than $10,000",
+   "inchoateNote": "Attempt and conspiracy are covered. For these the loss the person intended counts, even if no money was lost: Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020); Matter of Onyido, 22 I&N Dec. 552 (BIA 1999). The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
      "cite": "8 U.S.C. § 1101(a)(43)(M)(i)",
@@ -1052,9 +1118,27 @@
      "read": true
     },
     {
+     "cite": "Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191404p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Nugent v. Ashcroft, 367 F.3d 162 (3d Cir. 2004) (overruled in part by Al-Sharif)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/024329p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
      "cite": "Al-Sharif v. USCIS, 734 F.3d 207 (3d Cir. 2013) (en banc)",
      "url": "https://www2.ca3.uscourts.gov/opinarch/122767p.pdf",
      "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Sokpa-Anku v. Lynch, 835 F.3d 793 (8th Cir. 2016)",
+     "url": "https://ecf.ca8.uscourts.gov/opndir/16/08/153230P.pdf",
+     "weight": "persuasive",
      "read": true
     },
     {
@@ -1071,7 +1155,14 @@
     }
    ],
    "confidence": "high",
-   "note": "Al-Sharif overruled Nugent v. Ashcroft in part, so a conviction that fits both the theft and fraud categories need satisfy only one. Restitution that covers uncharged conduct may not count, because Nijhawan ties the loss to the count of conviction. Mirat v. Att'y Gen., No. 05-2808 (3d Cir. June 8, 2006) (non-precedential), held that bad checks under § 4105(a)(1) did not involve fraud or deceit. The false statement and false report sections are included because deceit is an element, though a loss on those counts is uncommon. Perjury and false swearing, §§ 4902 and 4903, are left to the obstruction rule, but a loss over $10,000 on such a count raises this ground too. Section 3015 (wages withheld in trafficking) and § 7611(a)(1) (computer access in a scheme to defraud) name fraud among other ways to commit the offense."
+   "note": "Deceit alone is enough, and the elements must necessarily entail it: Lanoue. The loss need not be an element: Nijhawan. The government must prove it by clear and convincing evidence, and an offender’s gain is only circumstantial evidence of it: Rad. Al-Sharif overruled Nugent v. Ashcroft in part, so a conviction that fits both the theft and fraud categories need satisfy only one. Restitution that covers uncharged conduct may not count, because Nijhawan ties the loss to the count of conviction. Mirat v. Att'y Gen., No. 05-2808 (3d Cir. June 8, 2006) (non-precedential), held that bad checks under § 4105(a)(1) did not involve fraud or deceit. The false statement and false report sections are included because deceit is an element, though a loss on those counts is uncommon. Perjury and false swearing, §§ 4902 and 4903, are left to the obstruction rule, but a loss over $10,000 on such a count raises this ground too. Section 3015 (wages withheld in trafficking) and § 7611(a)(1) (computer access in a scheme to defraud) name fraud among other ways to commit the offense. Forgery, access devices and counterfeit marks have entries of their own.",
+   "except": [
+    {
+     "cite": [
+      "62:1407(a)(11)"
+     ]
+    }
+   ]
   },
   {
    "id": "imm-fraud-cimt",
@@ -1092,7 +1183,6 @@
       "18:4111",
       "18:4114",
       "18:4117",
-      "18:4119",
       "18:4120",
       "18:4121",
       "18:4104",
@@ -1117,7 +1207,8 @@
       "35:780-113(a)(12)",
       "75:7111",
       "75:7121",
-      "75:7122"
+      "75:7122",
+      "62:1407(a)"
      ]
     }
    ],
@@ -1153,13 +1244,21 @@
    ],
    "confidence": "medium",
    "note": "Jurado-Delgado was overruled by Thakker only on retail theft. The § 4904(a) holding stands. Mahn v. Att'y Gen., 767 F.3d 170 (3d Cir. 2014), decided § 2705; forgery was only conceded there.",
-   "partly": "admission"
+   "partly": "admission",
+   "except": [
+    {
+     "cite": [
+      "62:1407(a)(11)"
+     ]
+    }
+   ]
   },
   {
    "id": "imm-forgery-af",
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "one-year",
    "match": [
     {
      "cite": [
@@ -1186,8 +1285,8 @@
    ],
    "inchoate": "depends",
    "title": "Forgery-type offenses with a one-year sentence: aggravated felony risk",
-   "text": "An offense relating to forgery, counterfeiting, commercial bribery or trafficking in vehicles with altered identification numbers is an aggravated felony when the term of imprisonment is at least one year. The Third Circuit reads the category broadly. That includes goods with counterfeit marks and, in non-precedential rulings, § 4101(a) and 75 Pa.C.S. § 7122(3). Fraud with a loss over $10,000 needs no such sentence.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the elements fit the federal category",
+   "text": "An offense relating to forgery, counterfeiting, commercial bribery or trafficking in vehicles with altered identification numbers is an aggravated felony when the term of imprisonment is at least one year. The Third Circuit reads the category broadly. That includes goods with counterfeit marks and, in non-precedential rulings, § 4101(a), an earlier § 4119 and 75 Pa.C.S. § 7122(3). Fraud over $10,000 has its own test.",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the elements relate to one of these offenses",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -1215,6 +1314,12 @@
      "read": true
     },
     {
+     "cite": "Fofana v. Ridge, No. 03-4092 (3d Cir. Nov. 8, 2004) (non-precedential)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/034092np.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
      "cite": "Carrington v. Att’y Gen., No. 10-2398 (3d Cir. Apr. 5, 2011) (non-precedential)",
      "url": "https://www2.ca3.uscourts.gov/opinarch/102398np.pdf",
      "weight": "persuasive",
@@ -1234,29 +1339,65 @@
     }
    ],
    "confidence": "medium",
-   "note": "Williams: a Georgia forgery statute that also reached genuine documents still related to forgery. Bobb v. Att'y Gen., 458 F.3d 213 (3d Cir. 2006), is similar. Section 4116 (recordings) is listed because Perez-Paredes v. Holder, No. 13-9593 (10th Cir. May 28, 2014) (unpublished), upheld a Board ruling that a Utah recording offense related to counterfeiting. Sections 4104, 4911, 7702, 75 Pa.C.S. § 1571 and the 35 P.S. § 780-113 paragraphs are listed on their wording. No ruling on them was found."
+   "note": "Williams: a Georgia forgery statute that also reached genuine documents still related to forgery. Bobb v. Att'y Gen., 458 F.3d 213 (3d Cir. 2006), is similar. Section 4116 (recordings) is listed because Perez-Paredes v. Holder, No. 13-9593 (10th Cir. May 28, 2014) (unpublished), upheld a Board ruling that a Utah recording offense related to counterfeiting. Sections 4104, 4911, 7702, 75 Pa.C.S. § 1571 and the 35 P.S. § 780-113 paragraphs are listed on their wording. No ruling on them was found. Fofana read § 4119 before the 2010 amendments, for trademark counterfeiting with a term of 11 1/2 to 23 months. Both texts need a counterfeit mark. The retail value that sets the grade under § 4119(c) is not part of this ground."
   },
   {
    "id": "imm-access-device",
    "area": "immigration",
    "subject": "immigration",
-   "status": "review",
+   "status": "depends",
+   "metBy": "device",
    "match": [
     {
      "cite": [
-      "18:4106",
-      "18:4106.1"
+      "18:4106(a)(1)(i)",
+      "18:4106(a)(2)",
+      "18:4106(a)(3)"
      ]
     }
    ],
    "inchoate": "depends",
-   "title": "Access device fraud raises fraud, theft and counterfeiting grounds",
-   "text": "Sections 4106 and 4106.1 cover unauthorized card use, altered or counterfeit devices, and equipment to make them. The conduct in the plea decides which federal category is closest. A loss over $10,000 or a sentence with a maximum of one year or more raises the risk. In 2026 the Board upheld the fraud ground for a federal access device conviction. No published Third Circuit decision on either section was found.",
-   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "title": "Access device fraud: theft, fraud and counterfeiting grounds",
+   "text": "Paragraph (a)(1)(i) is about using a counterfeit, altered or incomplete device. Paragraphs (a)(2), on passing one on, and (a)(3), on having one, also cover another person’s. The elements decide which federal ground is in play, whatever the conduct was. A failed use can still violate (a)(1). In 2026 the Board upheld the fraud ground for a federal card conviction. No published Third Circuit ruling on § 4106 was found.",
+   "needs": "at least one of these grounds is met",
+   "bars": [
+    [
+     "Theft",
+     "the elements fit the federal definition of theft, and the judge orders confinement on this count with a maximum of one year or more, counting suspended time"
+    ],
+    [
+     "Fraud or deceit",
+     "the elements involve fraud or deceit (§ 4106 asks for knowledge and names no intent to defraud), and the victim loss tied to this count is more than $10,000"
+    ],
+    [
+     "Counterfeiting",
+     "the elements relate to counterfeiting or forgery, and the judge orders confinement on this count with a maximum of one year or more, counting suspended time"
+    ]
+   ],
+   "relief": "A person who fears return should say so to the immigration lawyer. In 2026 the Board held that a federal card fraud conspiracy with a sentence of probation barred withholding of removal.",
+   "inchoateNote": "Attempt and conspiracy are covered. For these the loss the person intended counts, even if no money was lost: Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020); Matter of Onyido, 22 I&N Dec. 552 (BIA 1999). The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
-     "cite": "8 U.S.C. § 1101(a)(43)(G), (M), (R)",
+     "cite": "8 U.S.C. § 1101(a)(43)(G), (M)(i), (R)",
      "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Al-Sharif v. USCIS, 734 F.3d 207 (3d Cir. 2013) (en banc)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/122767p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Lanoue v. Att’y Gen., 142 F.4th 121 (3d Cir. 2025)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242583p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191404p.pdf",
      "weight": "binding",
      "read": true
     },
@@ -1267,20 +1408,20 @@
      "read": true
     },
     {
-     "cite": "18 Pa.C.S. § 4106",
-     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.006.000..HTM",
-     "weight": "binding",
+     "cite": "Matter of R-B-E-, 29 I&N Dec. 499 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1430191/dl",
+     "weight": "agency",
      "read": true
     },
     {
-     "cite": "18 Pa.C.S. § 4106.1",
-     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.006.001..HTM",
+     "cite": "18 Pa.C.S. § 4106",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.006.000..HTM",
      "weight": "binding",
      "read": true
     }
    ],
    "confidence": "medium",
-   "note": "In A-V-O- the respondent did not dispute that 18 U.S.C. §§ 1029(a)(2) and 1028A involve fraud. The dispute was the loss amount. Cummings v. Att'y Gen., No. 06-4667 (3d Cir. Feb. 20, 2008) (non-precedential), left § 4106 undecided."
+   "note": "In A-V-O- the respondent did not dispute that 18 U.S.C. §§ 1029(a)(2) and 1028A involve fraud. The dispute was the loss amount. Cummings v. Att’y Gen., No. 06-4667 (3d Cir. Feb. 20, 2008) (non-precedential), left § 4106 undecided. Whether § 4106 is divisible, and by which paragraph, was not found decided. If it is, only the charging paper, the plea agreement, the plea colloquy and similar records can show the paragraph."
   },
   {
    "id": "imm-laundering-af",
@@ -1389,7 +1530,7 @@
    "inchoate": "depends",
    "title": "Simple assault by menace: crime of violence and removal risk",
    "text": "The Third Circuit held that § 2701(a)(3), attempting by physical menace to put another in fear of imminent serious bodily injury, is a crime of violence. It is an aggravated felony when the term of imprisonment is at least one year. A partner or protected family victim raises the domestic violence ground at any sentence. In 2019 the Board held a similar Oregon menacing law to be a crime involving moral turpitude.",
-   "needs": "the sentence on this count has a maximum of one year or more (suspended time counts), the victim is a partner or protected family member, or a moral turpitude ground is met",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more (suspended time counts), the victim is a partner or protected family member, or a moral turpitude ground is met",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -1456,6 +1597,7 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "one-year",
    "match": [
     {
      "cite": [
@@ -1469,7 +1611,7 @@
    "inchoate": "depends",
    "title": "Aggravated assault with a one-year sentence: aggravated felony risk",
    "text": "A crime of violence is an aggravated felony when the term of imprisonment is at least one year. In sentencing cases the Third Circuit has held that § 2702(a)(4) and (a)(6) are crimes of violence. Older rulings put (a)(3) outside the definition because it can be committed by a failure to act. In 2026 the court said that reasoning is no longer good law. Other grounds can apply to a shorter sentence.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the subsection is a crime of violence",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -1517,6 +1659,7 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "one-year",
    "match": [
     {
      "cite": [
@@ -1531,7 +1674,7 @@
    "inchoate": "depends",
    "title": "Aggravated assault: crime of violence question is unsettled",
    "text": "A crime of violence with a prison term of at least one year is an aggravated felony. Ordinary recklessness is not enough, and (a)(1), (2), (8) and (9) cover recklessness. Whether the extreme indifference in (a)(1) is enough is open. The Ninth Circuit says yes for murder. Mayo (2018), which excluded (a)(1), is no longer good law. Attempt requires intent, which adds risk. Subsection (a)(7) covers gas or stun devices.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the subsection is a crime of violence",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the subsection is a crime of violence",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -1701,7 +1844,7 @@
    "inchoate": "depends",
    "title": "Terroristic threats (a)(1): moral turpitude, and violence risk",
    "text": "The Third Circuit held that § 2706(a)(1) is a crime involving moral turpitude. In 2002 it also held that terroristic threats is a crime of violence, which is an aggravated felony with a term of imprisonment of at least one year. A 2014 sentencing case went the other way because the threat can concern property, but the immigration definition covers property too. Whether later law undercuts the 2002 ruling is open.",
-   "needs": "the sentence on this count has a maximum of one year or more (suspended time counts), or a moral turpitude ground is met, such as an offense within five years after admission, a second such conviction, or an application for admission or a green card",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more (suspended time counts), or a moral turpitude ground is met, such as an offense within five years after admission, a second such conviction, or an application for admission or a green card",
    "authority": [
     {
      "cite": "Javier v. Att’y Gen., 826 F.3d 127 (3d Cir. 2016)",
@@ -1877,6 +2020,7 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "one-year",
    "match": [
     {
      "cite": [
@@ -1938,7 +2082,7 @@
    "inchoate": "depends",
    "title": "If a crime of violence, one year makes it an aggravated felony risk",
    "text": "A crime of violence is an aggravated felony when the term of imprisonment is at least one year. It must have as an element the use, attempted use or threatened use of physical force against a person or property. Ordinary recklessness is not enough. Extreme recklessness is open in the Third Circuit, and the Ninth Circuit held it enough for murder. Knowingly or intentionally causing injury or death is enough.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the elements require physical force",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the elements require physical force",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -4130,6 +4274,7 @@
    "area": "immigration",
    "subject": "immigration",
    "status": "depends",
+   "metBy": "one-year",
    "match": [
     {
      "range": [
@@ -4161,7 +4306,7 @@
    "inchoate": "depends",
    "title": "Obstruction or perjury: one-year sentence is aggravated felony risk",
    "text": "An offense relating to obstruction of justice, perjury or bribery of a witness is an aggravated felony when the term of imprisonment is at least one year. No pending investigation is required. The Board looks for an intentional attempt to interfere with justice and in 2026 applied that to an accessory offense. A 2017 Third Circuit ruling excluded a South Carolina accessory offense under a narrower test.",
-   "needs": "the sentence on this count has a maximum of one year or more, counting suspended time, and the elements fit the federal category",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the elements fit the federal category",
    "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
    "authority": [
     {
@@ -4578,13 +4723,19 @@
       "30:5502"
      ],
      "desc": "BI/SBI/death|bodily injury"
+    },
+    {
+     "cite": [
+      "18:3929"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "depends",
    "title": "Mandatory immigration custody can start at arrest or charge",
    "text": "Custody without bond is mandatory for a person who is inadmissible on certain entry or document grounds and is arrested for, charged with, convicted of, or admits burglary, theft, larceny, shoplifting, assault of a law enforcement officer, or a crime resulting in death or serious bodily injury. A conviction is not required. The terms take their meaning from the place where the acts occurred.",
-   "needs": "the person is inadmissible for being here without admission or parole, for immigration fraud or a false claim to citizenship, or for lacking valid entry documents",
-   "relief": "Outside this rule, the Third Circuit held in August 2026 that people arrested inside the country years after entering without inspection are entitled to a bond hearing. The Supreme Court is reviewing that question in another case.",
+   "needs": "the person is inadmissible for being here without admission or parole, for immigration fraud or a false claim to citizenship, or for lacking valid entry documents. Ask this privately the same day. Not knowing is not a no",
+   "relief": "The law was signed on January 29, 2025. In 2026 a federal judge in Philadelphia held that it does not reach an arrest in 2006. That does not bind other judges, so ask for the date of the arrest or charge. Outside this rule, the Third Circuit held in August 2026 that people arrested inside the country years after entering without inspection are entitled to a bond hearing. The Supreme Court is reviewing that question in another case.",
    "inchoateNote": "The text does not name attempt, conspiracy or solicitation.",
    "authority": [
     {
@@ -4598,10 +4749,16 @@
      "url": "https://www2.ca3.uscourts.gov/opinarch/261150p.pdf",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "Cibrian Matute v. Jamison, No. 2:25-cv-07093 (E.D. Pa. Feb. 18, 2026)",
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.paed.647438/gov.uscourts.paed.647438.17.0.pdf",
+     "weight": "persuasive",
+     "read": true
     }
    ],
    "confidence": "medium",
-   "note": "Added by the Laken Riley Act, Pub. L. 119-1 (2025). The inadmissibility grounds are § 1182(a)(6)(A), (6)(C) and (7). Supreme Court review is in Sukmanowski v. Barbosa da Cunha, No. 26-104 (cert. granted Oct. 1, 2026). The question there is § 1225(b)(2)(A), not § 1226(c). Sections 4120 and 7613 are listed because Pennsylvania calls them identity theft and computer theft. Whether that is theft here was not found decided.",
+   "note": "Added by the Laken Riley Act, Pub. L. 119-1 (2025). The inadmissibility grounds are § 1182(a)(6)(A), (6)(C) and (7). Supreme Court review is in Sukmanowski v. Barbosa da Cunha, No. 26-104 (cert. granted Oct. 1, 2026). The question there is § 1225(b)(2)(A), not § 1226(c). Sections 4120 and 7613 are listed because Pennsylvania calls them identity theft and computer theft. Whether that is theft here was not found decided. Cibrian Matute concerned a 2006 shoplifting arrest. The government conceded that the law has no retroactive effect, though an immigration judge had applied it.",
    "except": [
     {
      "cite": [
@@ -4737,7 +4894,8 @@
       "75:7121",
       "75:7122",
       "18:2713",
-      "18:2713.1(a)(3)"
+      "18:2713.1(a)(3)",
+      "62:1407(a)"
      ]
     },
     {
@@ -4745,6 +4903,12 @@
       "75:3802(h)"
      ],
      "desc": "\\(d\\)|\\(f\\)"
+    },
+    {
+     "cite": [
+      "18:3929"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "depends",
@@ -4775,8 +4939,387 @@
       "35:780-113(a)(20)",
       "35:780-113(a)(22)"
      ]
+    },
+    {
+     "cite": [
+      "62:1407(a)(11)"
+     ]
     }
    ]
+  },
+  {
+   "id": "imm-access-card",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "metBy": "device",
+   "match": [
+    {
+     "cite": [
+      "18:4106(a)(1)(ii)",
+      "18:4106(a)(1)(iii)",
+      "18:4106(a)(1)(iv)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Use of a card without authority: theft and fraud grounds",
+   "text": "This paragraph covers use of a real device that was issued to someone else, was revoked or canceled, or was used without authority for another reason. It names no false device. Its elements decide which federal ground is in play, whatever the conduct was. A failed use can still violate it. In 2026 the Board upheld the fraud ground for a federal card conviction. No published Third Circuit decision on § 4106 was found.",
+   "needs": "at least one of these grounds is met",
+   "bars": [
+    [
+     "Theft",
+     "the elements fit the federal definition of theft, and the judge orders confinement on this count with a maximum of one year or more, counting suspended time"
+    ],
+    [
+     "Fraud or deceit",
+     "the elements involve fraud or deceit (§ 4106 asks for knowledge and names no intent to defraud), and the victim loss tied to this count is more than $10,000"
+    ]
+   ],
+   "relief": "A person who fears return should say so to the immigration lawyer. In 2026 the Board held that a federal card fraud conspiracy with a sentence of probation barred withholding of removal.",
+   "inchoateNote": "Attempt and conspiracy are covered. For these the loss the person intended counts, even if no money was lost: Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020); Matter of Onyido, 22 I&N Dec. 552 (BIA 1999). The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(G), (M)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Al-Sharif v. USCIS, 734 F.3d 207 (3d Cir. 2013) (en banc)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/122767p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Lanoue v. Att’y Gen., 142 F.4th 121 (3d Cir. 2025)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242583p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191404p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of A-V-O-, 30 I&N Dec. 44 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1461651/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of R-B-E-, 29 I&N Dec. 499 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1430191/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4106",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "In A-V-O- the respondent did not dispute that 18 U.S.C. §§ 1029(a)(2) and 1028A involve fraud. The dispute was the loss amount. Cummings v. Att’y Gen., No. 06-4667 (3d Cir. Feb. 20, 2008) (non-precedential), left § 4106 undecided. Whether § 4106 is divisible, and by which paragraph, was not found decided. If it is, only the charging paper, the plea agreement, the plea colloquy and similar records can show the paragraph."
+  },
+  {
+   "id": "imm-device-making",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "metBy": "device",
+   "match": [
+    {
+     "cite": [
+      "18:4106.1"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Equipment to make false cards: fraud and counterfeiting grounds",
+   "text": "Section 4106.1 covers making, trafficking in or having equipment that can make or alter access devices. It needs an intent to defraud or injure anyone, or knowledge of helping a fraud or injury. The Third Circuit held for a federal bank offense that an intent to injure alone is not fraud or deceit, so the plea wording matters. The offense takes no property, so theft is not listed. No decision on § 4106.1 was found.",
+   "needs": "at least one of these grounds is met",
+   "bars": [
+    [
+     "Fraud or deceit",
+     "the conviction rests on an intent to defraud, and the victim loss tied to this count is more than $10,000"
+    ],
+    [
+     "Counterfeiting",
+     "the elements relate to counterfeiting or forgery, and the judge orders confinement on this count with a maximum of one year or more, counting suspended time"
+    ]
+   ],
+   "relief": "A person who fears return should say so to the immigration lawyer. In 2026 the Board held that a federal card fraud conspiracy with a sentence of probation barred withholding of removal.",
+   "inchoateNote": "Attempt and conspiracy are covered. For these the loss the person intended counts, even if no money was lost: Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020); Matter of Onyido, 22 I&N Dec. 552 (BIA 1999). The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(M)(i), (R)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Valansi v. Ashcroft, 278 F.3d 203 (3d Cir. 2002)",
+     "url": "https://static.case.law/f3d/278/html/0203-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Lanoue v. Att’y Gen., 142 F.4th 121 (3d Cir. 2025)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242583p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191404p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Matter of R-B-E-, 29 I&N Dec. 499 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1430191/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4106.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.006.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Valansi decided 18 U.S.C. § 656, whose mental states are an intent to injure or to defraud. Having or making equipment seldom causes a loss by itself. The restitution and plea records of the count decide that."
+  },
+  {
+   "id": "imm-forgery-fraud",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "metBy": "loss",
+   "match": [
+    {
+     "cite": [
+      "18:4101",
+      "18:4101.1"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Forgery with a loss over $10,000: a second aggravated felony ground",
+   "text": "Forgery with a victim loss of more than $10,000 can also be an aggravated felony as fraud or deceit, with no minimum sentence. The Third Circuit applied that ground to a forged Treasury check in Bobb v. Att’y Gen. (2006). Pennsylvania forgery also covers an intent to injure. In Valansi v. Ashcroft (2002) the court held that an intent to injure alone is not fraud or deceit, so the plea wording matters.",
+   "needs": "the conviction rests on an intent to defraud, and the victim loss tied to this count is more than $10,000",
+   "inchoateNote": "Attempt and conspiracy are covered. For these the loss the person intended counts, even if no money was lost: Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020); Matter of Onyido, 22 I&N Dec. 552 (BIA 1999). The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(M)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Bobb v. Att’y Gen., 458 F.3d 213 (3d Cir. 2006)",
+     "url": "https://static.case.law/f3d/458/html/0213-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Valansi v. Ashcroft, 278 F.3d 203 (3d Cir. 2002)",
+     "url": "https://static.case.law/f3d/278/html/0203-01.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Lanoue v. Att’y Gen., 142 F.4th 121 (3d Cir. 2025)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242583p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Nijhawan v. Holder, 557 U.S. 29 (2009)",
+     "url": "https://www.law.cornell.edu/supct/html/08-495.ZO.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191404p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4101",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.001.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Bobb concerned 18 U.S.C. § 510(a)(2), a check for $13,277 and a sentence of four months. Section 4101(a) needs an intent “to defraud or injure anyone,” or knowledge of helping a fraud or injury. Whether those are separate crimes or two ways to commit one was not found decided. Lanoue asks if the elements necessarily entail fraud or deceit."
+  },
+  {
+   "id": "imm-mark-fraud",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "metBy": "loss",
+   "match": [
+    {
+     "cite": [
+      "18:4119"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Counterfeit marks with a loss over $10,000: fraud ground is open",
+   "text": "No decision was found on whether § 4119 involves fraud or deceit for the ground on a victim loss over $10,000. The section asks for knowledge and an intent to sell or transfer for gain. It names no intent to deceive. The retail value that sets the grade is a different measure from the victims’ loss, and so is restitution of the seller’s profits. Counterfeiting with a one-year sentence is a separate ground.",
+   "needs": "the offense involves fraud or deceit, and the victim loss tied to this count is more than $10,000",
+   "inchoateNote": "Attempt and conspiracy are covered. For these the loss the person intended counts, even if no money was lost: Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020); Matter of Onyido, 22 I&N Dec. 552 (BIA 1999). The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(M)(i)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Lanoue v. Att’y Gen., 142 F.4th 121 (3d Cir. 2025)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/242583p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Nijhawan v. Holder, 557 U.S. 29 (2009)",
+     "url": "https://www.law.cornell.edu/supct/html/08-495.ZO.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Rad v. Att’y Gen., 983 F.3d 651 (3d Cir. 2020)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/191404p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4119",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.019.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "low",
+   "note": "Section 4119(f)(3)(ii) puts the owner’s expenses and the seller’s profits into restitution. Rad treats an offender’s gain as only circumstantial evidence of loss. A retail value over $10,000 raises the grade, and exactly $10,000 is in neither grade. It never answers the loss test here."
+  },
+  {
+   "id": "imm-mark-cimt",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:4119"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Counterfeit marks: the Board’s moral turpitude ruling may reach this",
+   "text": "The Board held in 2007 that trafficking in counterfeit goods or services under 18 U.S.C. § 2320 is a crime involving moral turpitude, even with no proof of an intent to defraud the buyer. That federal law needs a mark likely to confuse or deceive. Section 4119 also covers a false mark that is only meant for use on the goods the real mark covers, which may be broader. No decision on § 4119 was found.",
+   "inchoateNote": "The Board treats attempt the same as the completed crime for deportation, although the statute does not name it, and looks to the target crime for conspiracy and solicitation. The inadmissibility ground names attempt and conspiracy.",
+   "authority": [
+    {
+     "cite": "Matter of Kochlani, 24 I&N Dec. 128 (BIA 2007)",
+     "url": "https://www.justice.gov/eoir/vll/intdec/vol24/3559.pdf",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4119",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.041.019.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "In Blanche v. Lau, 609 U.S. 1 (2026), the pending charge was trademark counterfeiting under another state’s law. The Court did not decide whether that is a crime involving moral turpitude.",
+   "partly": "admission"
+  },
+  {
+   "id": "imm-theft-land",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "depends",
+   "metBy": "one-year",
+   "match": [
+    {
+     "cite": [
+      "18:3921(b)"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Theft of land or buildings: the federal match is not settled",
+   "text": "Section 3921(b) covers an unlawful transfer of land or an interest in it, and unlawful control over it, to benefit someone not entitled to it. Theft is an aggravated felony when the term of imprisonment is at least one year. In K.A. v. Att’y Gen. (2021) the Third Circuit counted a New Jersey clause on transfers of land as theft. It did not consider unlawful control of land. No decision on § 3921(b) was found.",
+   "needs": "the judge orders confinement on this count with a maximum of one year or more, counting suspended time, and the offense fits the federal definition of theft",
+   "inchoateNote": "Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(43)(G)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "K.A. v. Att’y Gen., 997 F.3d 99 (3d Cir. 2021)",
+     "url": "https://www2.ca3.uscourts.gov/opinarch/173640p.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 3921(b)",
+     "url": "https://codes.findlaw.com/pa/title-18-pacsa-crimes-and-offenses/pa-csa-sect-18-3921/",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "K.A. read N.J. Stat. Ann. § 2C:20-3(b), which covers a person who “transfers any interest in immovable property.” Ask which subsection and which clause the plea names."
+  },
+  {
+   "id": "imm-custody-other",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:4101",
+      "18:4101.1",
+      "18:4106",
+      "18:4106.1",
+      "18:4119"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Detention at arrest is not settled for this kind of charge",
+   "text": "The 2025 law on custody at arrest names burglary, theft, larceny and shoplifting, and does not name forgery, access device fraud or counterfeiting. No decision was found on whether they can count as theft or larceny. A theft charge filed beside this one is enough if the person also has one of the entry or document problems that the law lists. Ask about entry, status and documents privately the same day.",
+   "inchoateNote": "The text does not name attempt, conspiracy or solicitation.",
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1226(c)(1)(E), (c)(2)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1226",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Section 1226(c)(2) gives theft and larceny the meaning they have where the acts occurred. Pennsylvania puts these sections in chapter 41, and theft in chapter 39.",
+   "outlasts": "admission"
   }
  ],
  "coverage": "Names criminal grounds of deportation, inadmissibility and immigration custody for the more common Pennsylvania offenses. Does not cover relief from removal, naturalization, asylum bars, DACA, TPS or visa rules, juvenile adjudications, or the ransom category at § 1101(a)(43)(H), and says little about vacated or modified sentences. An offense that shows only the general entries has not been cleared as safe."

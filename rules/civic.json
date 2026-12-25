@@ -65,6 +65,11 @@
      "cite": [
       "35:780-113(a)(1)"
      ]
+    },
+    {
+     "cite": [
+      "23:6114"
+     ]
     }
    ],
    "inchoate": "depends",
@@ -88,8 +93,108 @@
     }
    ],
    "confidence": "high",
-   "note": "Section 5329(a) still lists 18 § 5902(b) and (b.1). Former § 5902(d), living off prostitutes, called its offense a violation of subsection (b), so it is matched too. Act 41 of 2026 moved those offenses to 18 §§ 3027 and 3028, which the statute reaches through its reference to all of Chapter 30. Also listed but not in the offense data: PFA contempt (23 § 6114) and former 75 § 3731. The list does not name 18 §§ 2709, 2713, 3124.2, 3124.3, 3131, 3132, 3133 or 75 § 3735. Gregro holds that the review of a listed conviction is mandatory and is not limited by when the conviction happened, even if it was before the child was born.",
+   "note": "Section 5329(a) still lists 18 § 5902(b) and (b.1). Former § 5902(d), living off prostitutes, called its offense a violation of subsection (b), so it is matched too. Act 41 of 2026 moved those offenses to 18 §§ 3027 and 3028, which the statute reaches through its reference to all of Chapter 30. PFA contempt (23 § 6114) is listed too. The Commission’s data leaves it out, so it is a line of the app’s own. Former 75 § 3731 is listed and is not in the app. The list does not name 18 §§ 2709, 2713, 3124.2, 3124.3, 3131, 3132, 3133 or 75 § 3735. Gregro holds that the review of a listed conviction is mandatory and is not limited by when the conviction happened, even if it was before the child was born.",
    "partly": "family"
+  },
+  {
+   "id": "civ-custody-form",
+   "area": "civic",
+   "subject": "custody",
+   "status": "depends",
+   "match": [
+    {
+     "range": [
+      "18:2501-2507",
+      "18:3011-3028"
+     ]
+    },
+    {
+     "cite": [
+      "18:2701",
+      "18:2702",
+      "18:2705",
+      "18:2706",
+      "18:2709.1",
+      "18:2718",
+      "18:2901",
+      "18:2902",
+      "18:2903",
+      "18:2904",
+      "18:2910",
+      "18:3121",
+      "18:3122.1",
+      "18:3123",
+      "18:3124.1",
+      "18:3125",
+      "18:3126",
+      "18:3127",
+      "18:3129",
+      "18:3130",
+      "18:3301",
+      "18:4302",
+      "18:4303",
+      "18:4304",
+      "18:4305",
+      "18:5533",
+      "18:5534",
+      "18:5543",
+      "18:5544",
+      "18:5902(b)",
+      "18:5902(b.1)",
+      "18:5902(d)",
+      "18:5903(c)",
+      "18:5903(d)",
+      "18:6301",
+      "18:6312",
+      "18:6318",
+      "18:6320"
+     ]
+    },
+    {
+     "range": [
+      "75:3801-3817"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113(a)(1)"
+     ]
+    },
+    {
+     "cite": [
+      "23:6114"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "inchoateNote": "The custody statute does not mention attempt, solicitation or conspiracy.",
+   "title": "Custody form: report the charge now, and update it",
+   "text": "Custody cases only. After the first in-person contact with the court, a party must serve an updated Criminal Record/Abuse History form no later than the fifth day after a change in circumstances, or one day before a proceeding, whichever is first. File it within 14 days of the change, or five days before a proceeding, whichever is first. Household members and pending listed charges count. It outlasts a final order.",
+   "needs": "the person, or someone in the person’s household, is a party to a custody case, or a custody order is still in force",
+   "duration": "For as long as the court has jurisdiction over custody",
+   "authority": [
+    {
+     "cite": "Pa.R.Civ.P. 1915.3-2(a)(2) to (5), (c)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/231/chapter1915/s1915.3-2.html",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 5329(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 5330",
+     "url": "https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-5330/",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The rule has read this way since July 1, 2025. Before the first in-person contact the dates are others: a responding party serves the first form one day before that contact or 30 days after service of the pleading, whichever is first, and files it by the contact or the 30th day. The part “Do this first” works the dates out and keeps the two apart. The rule does not define a change in circumstances. A new charge for a listed offense, a plea, a conviction or contempt of a protection order is treated as one here, and an arrest without a charge goes to the lawyer. Under § 5330 the other party can ask for an expedited hearing while a listed charge is pending. Theft, forgery and most fraud offenses are not on the list, and the app never says that they have no effect on custody.",
+   "turnsOn": "case"
   },
   {
    "id": "civ-custody-drug",
@@ -270,7 +375,7 @@
    ],
    "inchoate": "yes",
    "title": "Child abuse report becomes founded and counts in custody",
-   "text": "A guilty or no contest plea, a finding of guilt, or ARD makes a child abuse report founded when it rests on the abuse described in the report. In any custody case, the court must determine whether a party or household member was named as the perpetrator in a founded report, and must give that substantial weight. A founded report for abuse within the last five years also bars child-care hiring.",
+   "text": "A guilty or no contest plea, a finding of guilt, or ARD makes a child abuse report founded when it rests on the abuse described in the report. In any custody case, the court must determine whether a party or household member was named as the perpetrator in a founded report, and must give that substantial weight. For five years after the abuse, it also bars covered work and volunteering with children.",
    "needs": "a child abuse report covers the same facts and the person is a perpetrator under 23 Pa.C.S. § 6303, such as a parent, relative, household member or caregiver",
    "duration": "The state database can keep the person’s name indefinitely",
    "relief": "To challenge a founded report, the person must give the Department of Human Services a court order showing that the underlying adjudication was reversed or vacated.",
@@ -484,7 +589,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "cite": [
@@ -493,6 +603,11 @@
       "18:901",
       "18:902",
       "18:903"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     }
    ],
@@ -650,7 +765,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "cite": [
@@ -659,6 +779,11 @@
       "18:901",
       "18:902",
       "18:903"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     }
    ],
@@ -1222,7 +1347,12 @@
      "grade": [
       "m-2"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     }
    ],
    "inchoate": "yes",
@@ -1449,7 +1579,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "cite": [
@@ -1458,6 +1593,11 @@
       "18:901",
       "18:902",
       "18:903"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     }
    ],
@@ -1891,7 +2031,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "cite": [
@@ -1900,6 +2045,11 @@
       "18:901",
       "18:902",
       "18:903"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     }
    ],
@@ -1930,38 +2080,37 @@
    "area": "civic",
    "subject": "benefits",
    "status": "depends",
+   "metBy": "drug-act",
    "match": [
     {
-     "cite": [
-      "35:780-113(a)(14)",
-      "35:780-113(a)(30)",
-      "35:780-113(a)(36)",
-      "18:2506",
-      "18:5123(a)",
-      "35:780-113(a)(1)",
-      "35:780-113(a)(13)",
-      "35:780-113(a)(15)",
-      "35:780-113(a)(25)",
-      "35:780-113(a)(26)",
-      "35:780-113(a)(31)(iii)"
+     "act": [
+      "deliver"
      ]
     }
    ],
    "inchoate": "depends",
    "title": "Court may deny federal grants and licenses (drug distribution)",
-   "text": "After a conviction for distributing a controlled substance, the court may deny federal benefits. These include grants, contracts, loans, and professional or commercial licenses. The limit is five years for a first conviction and ten for a second. A third brings permanent ineligibility. Welfare, Social Security, health, public housing and veterans benefits are not included. Possession alone carries shorter limits.",
-   "needs": "the offense involved distribution of a controlled substance and, for a first or second conviction, the court orders the denial",
+   "text": "After a conviction for distributing a controlled substance the court may deny federal benefits for up to five years, or up to ten after a second such conviction. A third makes the person permanently ineligible. Federal benefits here are grants, contracts, loans, and professional or commercial licenses. Retirement, welfare, Social Security, health, disability, veterans and public housing benefits are not covered.",
+   "needs": "the conviction rests on an actual or attempted transfer and, for a first or second conviction, the court orders the denial",
    "duration": "Up to 5 years, then up to 10, then permanent",
-   "relief": "The period is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable.",
+   "relief": "It does not apply to a person who cooperates or testifies for the Government, or who is in witness protection. It is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable. Benefits for long-term treatment of an addiction can stay open. Administering and dispensing are not distribution, 21 U.S.C. § 802(11).",
    "authority": [
     {
-     "cite": "21 U.S.C. § 862(a), (c), (d)",
-     "url": "https://www.law.cornell.edu/uscode/text/21/862",
+     "cite": "21 U.S.C. § 862(a), (c)–(e)",
+     "url": "https://uscode.house.gov/us/usc/t21/s862/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "21 U.S.C. § 802(8), (11)",
+     "url": "https://uscode.house.gov/us/usc/t21/s802/",
      "weight": "binding",
      "read": true
     }
    ],
-   "confidence": "high"
+   "confidence": "high",
+   "inchoateNote": "An attempted transfer counts as a delivery, 21 U.S.C. § 802(8). A conspiracy or a solicitation is a separate question.",
+   "note": "Reaches the lines that name a distribution themselves, and clause (30) and the other mixed clauses once the user says that the conviction rests on a delivery. Never applied to a clause (30) conviction by itself."
   },
   {
    "id": "civ-benefits-federal-possession",
@@ -1976,27 +2125,32 @@
       "35:780-113(a)(37)",
       "18:5123(a.2)",
       "35:780-113(a)(12)",
-      "35:780-113(a)(19)",
-      "35:780-113(a)(31)(ii)"
+      "35:780-113(a)(19)"
+     ]
+    },
+    {
+     "act": [
+      "possess"
      ]
     }
    ],
    "inchoate": "depends",
    "title": "Court may deny federal grants and licenses (drug possession)",
-   "text": "After a conviction for possessing a controlled substance, the court may deny federal benefits. These include grants, contracts, loans, and professional or commercial licenses. The limit is one year for a first conviction and five years for a later one. Welfare, Social Security, health, public housing and veterans benefits are not included.",
-   "needs": "the offense involved possession of a controlled substance and the court orders the denial",
-   "relief": "The period is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable. It is waived for a person who declares an addiction, supported by evidence, and enters long-term treatment.",
+   "text": "After a first conviction for drug possession the court may deny federal benefits for up to one year, require approved treatment with periodic testing, require community service, or combine these. After a later one it may deny them for up to five years. Federal benefits are grants, contracts, loans, and professional or commercial licenses. Welfare, Social Security, health and public housing benefits are not covered.",
+   "needs": "the offense involved possession of a controlled substance and the court orders it",
+   "relief": "It does not apply to a person who cooperates or testifies for the Government, or who is in witness protection. It is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable. It is waived for a person who declares an addiction, supported by evidence, and enters long-term treatment, or who is deemed rehabilitated under federal rules. A person who is not a U.S. citizen needs immigration advice before declaring an addiction. After a later conviction the court may require treatment or service to be completed before benefits are restored.",
    "duration": "Up to 1 year, then up to 5",
    "authority": [
     {
-     "cite": "21 U.S.C. § 862(b)-(d)",
-     "url": "https://www.law.cornell.edu/uscode/text/21/862",
+     "cite": "21 U.S.C. § 862(b)–(e)",
+     "url": "https://uscode.house.gov/us/usc/t21/s862/",
      "weight": "binding",
      "read": true
     }
    ],
    "confidence": "high",
-   "note": "Federal student aid is not affected by a drug conviction. The former suspension in 20 U.S.C. § 1091(r) was removed by Pub. L. 116-260."
+   "note": "A drug conviction alone no longer affects federal student aid. The former suspension in 20 U.S.C. § 1091(r) was removed by Pub. L. 116-260. An order under this section can still reach a federal grant or loan for school.",
+   "inchoateNote": "The section does not say whether the possession limits reach an attempt, a solicitation or a conspiracy."
   },
   {
    "id": "civ-benefits-sentence",
@@ -2149,7 +2303,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "cite": [
@@ -2158,6 +2317,11 @@
       "18:901",
       "18:902",
       "18:903"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     }
    ],
@@ -2462,7 +2626,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "cite": [
@@ -2470,6 +2639,11 @@
       "18:901",
       "18:902",
       "18:903"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -2687,6 +2861,13 @@
       "30:5502.3",
       "30:5502.4"
      ]
+    },
+    {
+     "cite": [
+      "18:3929",
+      "75:3736"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "yes",
@@ -2715,8 +2896,42 @@
     }
    ],
    "confidence": "high",
-   "note": "Section 1106 covers crimes under Title 18. For Title 75 and Title 30 lines the authority is 42 § 9721(c). Section 910(c) requires restitution under § 1106 or 42 § 9721(c) for that offense. The other lines are those where injury or loss is typical. Restitution can follow any crime that meets the test.",
+   "note": "Section 1106 covers crimes under Title 18. For Title 75 and Title 30 lines the authority is 42 § 9721(c). Section 910(c) requires restitution under § 1106 or 42 § 9721(c) for that offense. The other lines are those where injury or loss is typical. Restitution can follow any crime that meets the test. For § 1106 a crime is any offense punishable under Title 18 or by a magisterial district judge, § 1106(h), so it takes in summary retail theft and reckless driving.",
    "outlasts": "harm"
+  },
+  {
+   "id": "mcare-repay",
+   "area": "civic",
+   "subject": "victims",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "62:1407(a)"
+     ]
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "62:1407(a)(11)"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Repayment with interest, plus up to three times the excess",
+   "text": "The court must order repayment of the excess benefits or payments, with interest at the maximum legal rate from the day the Commonwealth paid to the day of repayment. It must also order a payment of up to three times the excess. Both come on top of any fine and jail.",
+   "duration": "Until paid",
+   "authority": [
+    {
+     "cite": "62 P.S. § 1407(b)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The statute says that the court “shall” order both. Only the size of the second payment, up to threefold, is for the court."
   },
   {
    "id": "civ-restitution-evacuation",
@@ -3455,18 +3670,33 @@
     {
      "cite": [
       "18:3012"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     },
     {
      "cite": [
       "18:3124.3"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     },
     {
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     }
    ],
    "inchoate": "depends",
@@ -4590,7 +4820,7 @@
    ],
    "inchoate": "yes",
    "title": "Costs, fines and restitution become a judgment",
-   "text": "A convicted person is liable for court costs even without a court order. Costs, fines and restitution are a judgment in favor of the county probation department. A total over $1,000 must be recorded as a judgment against the person’s property. State prison accounts are reduced by at least 25 percent of deposits until the amount is paid.",
+   "text": "A convicted person is liable for court costs even without a court order. Costs, fines and restitution are a judgment in favor of the county probation department. When they total over $1,000 the clerk of courts must send them to the prothonotary, who records a judgment. A total of $1,000 or less may be sent, and is then recorded too.",
    "duration": "Until paid",
    "relief": "The statute preserves the court’s discretion over fines and costs under Pa.R.Crim.P. 706(C). Restitution is separate.",
    "authority": [
@@ -4601,7 +4831,7 @@
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9728(a), (b)",
+     "cite": "42 Pa.C.S. § 9728(a)(1), (b)(1), (b)(2)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.028.000..HTM",
      "weight": "binding",
      "read": true
@@ -4614,7 +4844,71 @@
     }
    ],
    "confidence": "high",
-   "note": "Rule 706(C) has the court weigh the burden on the person, including the ability to pay restitution, when it sets the amount and method of payment of a fine or costs. Rule 706(A) allows no jail for nonpayment without a hearing that shows ability to pay."
+   "note": "The total takes in restitution, reparation, fees, costs, fines and penalties together. This app applies the $1,000 test to the total of the case entered. The statute does not say whether another case is added. The judgment is part of the criminal case and is not a debt, § 9728(a)(1). Rule 706(C) has the court weigh the burden on the person, including the ability to pay restitution, when it sets the amount and method of payment of a fine or costs. Rule 706(A) allows no jail for nonpayment without a hearing that shows ability to pay."
+  },
+  {
+   "id": "civ-account-deductions",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "all": true
+    },
+    {
+     "summary": true,
+     "maxOver": 0
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Money can be taken from a jail or prison account",
+   "text": "The Department of Corrections must deduct at least 25 percent of deposits to inmate wages and personal accounts for restitution, costs and other court-ordered obligations. A county prison may make deductions, its own fees included, with no percentage set by the statute, and must deduct enough to cover what is owed before it releases funds on deposit. Each county facility has guidelines of its own.",
+   "needs": "the person is held in a jail or prison while the amounts are owed",
+   "duration": "Until paid",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9728(b)(5)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.028.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The 25 percent is the least that state custody must take, § 9728(b)(5)(i). It comes on top of any support order, (b)(5)(iii). County facilities: (b)(5)(ii) and (iv). At least half of what is collected goes to restitution first, (g.1). Ask the county facility for its guidelines."
+  },
+  {
+   "id": "civ-judgment-summary",
+   "area": "civic",
+   "subject": "civil-liability",
+   "status": "depends",
+   "match": [
+    {
+     "all": true,
+     "summary": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Costs, fines and restitution become a judgment",
+   "text": "When the court of common pleas imposes the sentence, costs, fines and restitution are a judgment in favor of the county probation department. A total over $1,000 must be sent to the prothonotary and recorded as a judgment. A total of $1,000 or less may be sent, and is then recorded too. This app does not cover how a magisterial district judge collects.",
+   "needs": "a judge of the court of common pleas imposes the sentence",
+   "duration": "Until paid",
+   "relief": "The statute preserves the court’s discretion over fines and costs under Pa.R.Crim.P. 706(C). Restitution is separate.",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9728(a)(1), (b)(1), (b)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.028.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Pa.R.Crim.P. 706",
+     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter7/s706.html",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Section 9728(b) speaks of the clerk of courts and the prothonotary. Collection in a magisterial district court was not researched."
   },
   {
    "id": "civ-estoppel",
@@ -4661,7 +4955,8 @@
       "18:6312",
       "18:6318",
       "18:6320",
-      "18:7507.1"
+      "18:7507.1",
+      "62:1407(a)"
      ],
      "maxOver": 12
     },
@@ -4886,6 +5181,12 @@
      "cite": [
       "18:3929"
      ]
+    },
+    {
+     "cite": [
+      "18:3929"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "depends",
@@ -5083,7 +5384,157 @@
    ],
    "confidence": "high",
    "turnsOn": "conduct"
+  },
+  {
+   "id": "civ-benefits-federal-intent",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "metBy": "drug-act",
+   "match": [
+    {
+     "act": [
+      "intent"
+     ]
+    }
+   ],
+   "inchoate": "no",
+   "title": "Court may deny federal grants and licenses (possession with intent)",
+   "text": "A conviction for possession with intent involves no transfer, so the possession limits of 21 U.S.C. § 862(b) likely apply. After a first one the court may deny federal grants, contracts, loans and licenses for up to one year, require treatment or community service, or combine these. After a later one the limit is five years. Welfare, Social Security, health and public housing benefits are not covered.",
+   "needs": "the possession limits govern and the court orders it. Federal appeals courts in four circuits have said that the distribution limits do not reach possession with intent, and one of them placed it under the possession limits. No Third Circuit or Pennsylvania decision was found, and none of those decisions binds a Pennsylvania court",
+   "duration": "Likely up to 1 year, then up to 5",
+   "relief": "It does not apply to a person who cooperates or testifies for the Government, or who is in witness protection. It is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable. Under the possession limits it is also waived for a person who declares an addiction, supported by evidence, and enters long-term treatment, or who is deemed rehabilitated under federal rules. A person who is not a U.S. citizen needs immigration advice before declaring an addiction. After a later conviction the court may require treatment or service to be completed before benefits are restored.",
+   "authority": [
+    {
+     "cite": "21 U.S.C. § 862(b)–(e)",
+     "url": "https://uscode.house.gov/us/usc/t21/s862/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Williams, 541 F.3d 1087, 1090–91 (11th Cir. 2008)",
+     "url": "https://media.ca11.uscourts.gov/opinions/pub/files/200711707.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "United States v. Silva-De Hoyos, 702 F.3d 843, 847–49 (5th Cir. 2012)",
+     "url": "https://www.ca5.uscourts.gov/Opinions/pub/11/11-51177-CR0.wpd.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "United States v. Gardner, 32 F.4th 504, 532–34 & nn.3–4 (6th Cir. 2022)",
+     "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/22a0081p-06.pdf",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Williams places possession with intent under § 862(b) by its own reasoning. Silva-De Hoyos (slip op. 6-9) holds only that § 862(a) does not reach it, and quotes Jacobs, 579 F.3d 1198, 1199-1200 (10th Cir. 2009), for the same point. Gardner, a conspiracy case, says the same and leaves § 862(b) open. Read on December 25, 2026. No citator was used."
+  },
+  {
+   "id": "civ-benefits-federal-ask",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "depends",
+   "metBy": "drug-act",
+   "match": [
+    {
+     "act": [
+      "ask"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Court may deny federal grants and licenses: the conduct decides",
+   "text": "This offense can cover several kinds of conduct, and the federal limits differ with each. The charge, the plea and the record show which one the conviction rests on. Federal benefits here are grants, contracts, loans, and professional or commercial licenses. Retirement, welfare, Social Security, health, disability, veterans and public housing benefits are not covered.",
+   "needs": "the conviction rests on conduct that 21 U.S.C. § 862 covers and the court orders the denial. Each kind of conduct has its own limits",
+   "bars": [
+    [
+     "Delivery, actual or attempted",
+     "up to 5 years after a first conviction, up to 10 after a second, permanent after a third"
+    ],
+    [
+     "Possession with intent to deliver",
+     "likely up to 1 year after a first conviction, or treatment, community service or a combination, and up to 5 years after a later one"
+    ],
+    [
+     "Manufacture, a counterfeit substance or a conspiracy",
+     "not settled, so no limit is given"
+    ]
+   ],
+   "relief": "It does not apply to a person who cooperates or testifies for the Government, or who is in witness protection. It is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable. Under the possession limits it is also waived for a person who declares an addiction, supported by evidence, and enters long-term treatment, or who is deemed rehabilitated under federal rules. A person who is not a U.S. citizen needs immigration advice before declaring an addiction.",
+   "inchoateNote": "An attempted transfer counts as a delivery, 21 U.S.C. § 802(8). A conspiracy or a solicitation is a separate question.",
+   "authority": [
+    {
+     "cite": "21 U.S.C. § 862",
+     "url": "https://uscode.house.gov/us/usc/t21/s862/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "21 U.S.C. § 802(8), (11)",
+     "url": "https://uscode.house.gov/us/usc/t21/s802/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. Williams, 541 F.3d 1087, 1090–91 (11th Cir. 2008)",
+     "url": "https://media.ca11.uscourts.gov/opinions/pub/files/200711707.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "United States v. Gardner, 32 F.4th 504, 532–34 & nn.3–4 (6th Cir. 2022)",
+     "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/22a0081p-06.pdf",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "The Commission prints “Possession with intent to deliver” for all of § 780-113(a)(30), which also covers manufacture, delivery and counterfeit substances. The line in the listing does not show the conduct."
+  },
+  {
+   "id": "civ-benefits-federal-make",
+   "area": "civic",
+   "subject": "benefits",
+   "status": "review",
+   "metBy": "drug-act",
+   "match": [
+    {
+     "act": [
+      "open"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Federal grants and licenses: the limits for this conduct are open",
+   "text": "A court may deny federal grants, contracts, loans and licenses after some drug convictions, 21 U.S.C. § 862. Federal appeals courts have said that the limits for distribution do not reach manufacture or conspiracy. Which limits do reach this conduct is not settled, so none is given here. Welfare, Social Security, health and public housing benefits are not covered.",
+   "relief": "It does not apply to a person who cooperates or testifies for the Government, or who is in witness protection. It is suspended if the person completes a supervised drug rehabilitation program, is otherwise rehabilitated, or tried in good faith to enter a program that was unavailable or unaffordable.",
+   "authority": [
+    {
+     "cite": "21 U.S.C. § 862",
+     "url": "https://uscode.house.gov/us/usc/t21/s862/",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "United States v. McCormick, 603 F. App’x 194, 196–97 (4th Cir. 2015) (non-precedential)",
+     "url": "https://www.ca4.uscourts.gov/Opinions/134951.U.pdf",
+     "weight": "persuasive",
+     "read": true
+    },
+    {
+     "cite": "United States v. Gardner, 32 F.4th 504, 532–34 & nn.3–4 (6th Cir. 2022)",
+     "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/22a0081p-06.pdf",
+     "weight": "persuasive",
+     "read": true
+    }
+   ],
+   "confidence": "low",
+   "note": "McCormick (manufacture, conceded) and Gardner (conspiracy, conceded) concern § 862(a) only. No decision was found on § 862(b) for manufacture or conspiracy, or on counterfeit substances, possession with intent to manufacture or solicitation."
   }
  ],
- "coverage": "Does not cover Canadian or other foreign entry rules, benefits during incarceration, Protection From Abuse orders, military discipline of current members, the conduct waiver the military may require for some misdemeanors, or Election Code convictions, which are not in the offense listing. Property forfeiture covers the state statutes tied to a listed offense, including the waste laws and the ban on traffic signal devices. It does not cover federal forfeiture, contraband fishing and boating gear, or the return of property held as evidence."
+ "coverage": "Does not cover Canadian or other foreign entry rules, benefits during incarceration, military discipline of current members, the conduct waiver the military may require for some misdemeanors, or Election Code convictions, which are not in the offense listing. Property forfeiture covers the state statutes tied to a listed offense, including the waste laws and the ban on traffic signal devices. It does not cover federal forfeiture, contraband fishing and boating gear, or the return of property held as evidence. A protection from abuse order and contempt of one (23 Pa.C.S. § 6114) are entered as cases of their own, under About the defendant, and contempt is also a charge in the list."
 }

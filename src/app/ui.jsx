@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
 import {
   Crosshair,
@@ -17,9 +17,26 @@ import {
   ChevronLeft,
 } from 'lucide-preact';
 import { STATUS } from './areas.js';
+import { captionOf } from './figures.jsx';
+import { ruleStatus } from './approval.js';
+import { federalThrough } from './currency.js';
+import { changesOf, cited } from './currency.js';
 import { calm, tap } from './platform.js';
-import { clearToast, state } from './store.js';
-import { EDITION, HOURS, Limits, maxNote, nb, rcNote } from './model.js';
+import { clearToast, dropDraft, saveDraft, state } from './store.js';
+import { Voice, tell } from './voice.jsx';
+import {
+  EDITION,
+  HOURS,
+  Limits,
+  cap,
+  chargesOf,
+  maxNote,
+  nb,
+  needsOf,
+  rangeAltName,
+  rangeAltText,
+  rcNote,
+} from './model.js';
 
 const ICONS = { Crosshair, Car, MapPin, Plane, Award, Briefcase, House, Route, FileCheck };
 export const AreaIcon = ({ name }) => {
@@ -48,21 +65,22 @@ export function Segmented({ label, value, options, onChange, disabled }) {
         options.findIndex(o => o[0] === value),
       ),
       n = (i + d + options.length) % options.length;
-    onChange(options[n][0]);
     box.current.children[n].focus();
+    onChange(options[n][0], box.current.children[n]);
   };
   return (
     <div class="segmented" role="radiogroup" aria-label={label} ref={box} onKeyDown={move}>
-      {options.map(([v, words, under], i) => (
+      {options.map(([v, words, under, said], i) => (
         <button
           type="button"
           role="radio"
           aria-checked={v === value}
+          aria-label={said ? `${words}, ${said}` : undefined}
           tabIndex={v === value || (i === 0 && !options.some(o => o[0] === value)) ? 0 : -1}
           disabled={disabled && v !== options[0][0]}
-          onClick={() => {
+          onClick={e => {
             tap();
-            onChange(v);
+            onChange(v, e.currentTarget);
           }}
         >
           {words}
@@ -70,6 +88,32 @@ export function Segmented({ label, value, options, onChange, disabled }) {
         </button>
       ))}
     </div>
+  );
+}
+/* One of several answers, each with a line that says what it does. The browser's own radio buttons carry the keys and the spoken state. */
+export function Choices({ label, value, options, onChange }) {
+  const name = useId();
+  return (
+    <fieldset class="group choices">
+      <legend class="sr">{label}</legend>
+      {options.map(([v, words, why]) => (
+        <label class="choice" key={v}>
+          <input
+            type="radio"
+            name={name}
+            checked={v === value}
+            onChange={() => {
+              tap();
+              onChange(v);
+            }}
+          />
+          <span>
+            <b>{nb(words)}</b>
+            {why && <small>{nb(why)}</small>}
+          </span>
+        </label>
+      ))}
+    </fieldset>
   );
 }
 export function Switch({ label, why, cite, checked, onChange, disabled }) {
@@ -96,7 +140,7 @@ export function Switch({ label, why, cite, checked, onChange, disabled }) {
         disabled={disabled}
         onChange={e => {
           tap();
-          onChange(e.currentTarget.checked);
+          onChange(e.currentTarget.checked, e.currentTarget);
         }}
       />
     </label>
@@ -115,34 +159,73 @@ const Arrowed = ({ t }) => {
     </>
   );
 };
+/* A decision whose review was granted, or a draft that is not in force yet, says so beside its name (currency.js). */
 export const Cite = ({ cite, url }) =>
   !cite ? null : /^https:\/\//.test(url || '') ? (
     <a class="cite" href={url} target="_blank" rel="noopener noreferrer">
-      <Arrowed t={nb(cite)} />
+      <Arrowed t={nb(cited(cite))} />
     </a>
   ) : (
-    <cite class="cite">{nb(cite)}</cite>
+    <cite class="cite">{nb(cited(cite))}</cite>
   );
 
-/* The row of the matrix for this charge doubles as the control that picks the prior record score. */
+/* The row of the matrix for this charge doubles as the control that picks the prior record score. The five stand side by side where their ranges fit, and one below the other where they do not. That is measured, because a row can hold 6 P or 186–240, in type of any size. */
+function useFit(strip) {
+  const box = useRef(),
+    ranges = strip ? strip.map(c => c.text).join() : '';
+  useLayoutEffect(() => {
+    const row = box.current,
+      fit = () => {
+        row.style.minHeight = row.offsetHeight + 'px'; // or the page is shorter for a moment, and Safari moves it up
+        row.classList.remove('down');
+        row.classList.toggle('down', row.scrollWidth > row.clientWidth);
+        row.style.minHeight = '';
+      },
+      o = new ResizeObserver(() => requestAnimationFrame(fit));
+    fit();
+    o.observe(row.parentElement); // not the row: its own padding can hide a change of width
+    o.observe(row.querySelector('.n')); // grows with the type, also where the row itself does not
+    return () => o.disconnect();
+  }, [ranges]);
+  return box;
+}
+const isLong = strip => (strip && strip.some(c => c.text.length > 6) ? ' long' : '');
+/* The same row where nothing is changed: what each score would bring, with the score in use marked. Court view shows this one. */
+export function PrsTable({ strip, value }) {
+  const box = useFit(strip);
+  return (
+    <ul class={'prs fixed' + isLong(strip)} aria-label="Range at each prior record score" ref={box}>
+      {strip.map(c => (
+        <li class={value === c.prs ? 'on' : ''} aria-current={value === c.prs ? 'true' : undefined}>
+          <span class="n">
+            <span class="sr">Score </span>
+            {c.prs}
+          </span>
+          <span class="t" aria-hidden="true">
+            {tight(c.text)}
+          </span>
+          <span class="sr">
+            , {c.say}
+            {value === c.prs && ', the score in use'}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 export function PrsStrip({ strip, value, onChange, label = 'Prior record score' }) {
-  const box = useRef();
+  const box = useFit(strip);
   const move = ev => {
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
     if (!d) return;
     ev.preventDefault();
-    const n = value === null ? 0 : Math.max(0, Math.min(4, +value + d));
-    onChange(String(n));
-    box.current.children[n].focus();
+    const n = value === null ? 0 : Math.max(0, Math.min(4, +value + d)),
+      to = box.current.children[n];
+    onChange(String(n), to);
+    to.focus();
   };
   return (
-    <div
-      class={'prs' + (strip && strip.some(c => c.text.length > 6) ? ' long' : '')}
-      role="radiogroup"
-      aria-label={label}
-      ref={box}
-      onKeyDown={move}
-    >
+    <div class={'prs' + isLong(strip)} role="radiogroup" aria-label={label} ref={box} onKeyDown={move}>
       {[0, 1, 2, 3, 4].map(p => {
         const c = strip && strip[p],
           on = value === String(p);
@@ -153,15 +236,15 @@ export function PrsStrip({ strip, value, onChange, label = 'Prior record score' 
             aria-checked={on}
             tabIndex={on || (value === null && p === 0) ? 0 : -1}
             aria-label={`Prior record score ${p}${
-              !c ? '' : `, ${c.text}${c.printed !== c.text ? ', matrix prints ' + c.printed : ''}, level ${c.level}`
+              !c ? '' : `, ${c.say}${c.printed && '. The matrix prints ' + c.printed}, level ${c.level}`
             }`}
-            onClick={() => {
+            onClick={e => {
               tap();
-              onChange(String(p));
+              onChange(String(p), e.currentTarget);
             }}
           >
             <span class="n">{p}</span>
-            {c && <span class="t">{c.text.replace(/–/g, '–\u2060').replace(/ (?=(?:P|RC)\b)/g, '\u00a0')}</span>}
+            {c && <span class="t">{tight(c.text)}</span>}
           </button>
         );
       })}
@@ -169,14 +252,6 @@ export function PrsStrip({ strip, value, onChange, label = 'Prior record score' 
   );
 }
 
-const term = m =>
-  m >= 24 && m % 12 === 0
-    ? m / 12 + ' years'
-    : m < 1
-    ? Math.round(m * 30) + ' days'
-    : m === 12
-    ? '1 year'
-    : Math.round(m * 10) / 10 + (m === 1 ? ' month' : ' months');
 /* Everything the court can do on this count, drawn to scale from zero to the statutory maximum. The red mark carries the printed minimum. */
 export function ExposureBar({ bar, range, min }) {
   if (!bar) return null;
@@ -198,8 +273,8 @@ export function ExposureBar({ bar, range, min }) {
     words = [];
   if (range) words.push('Standard range ' + range.words);
   if (bar.floor) words.push('Mandatory minimum ' + min);
-  if (!prob) words.push('Highest minimum the law allows ' + term(bar.half));
-  words.push('Maximum ' + term(bar.max));
+  if (!prob) words.push('Highest minimum the law allows ' + bar.say.half);
+  words.push('Maximum ' + bar.say.max);
   const at = bar.floor ? Math.min(1, bar.floor / bar.max) : 0,
     late = at > 0.5;
   return (
@@ -210,7 +285,7 @@ export function ExposureBar({ bar, range, min }) {
           aria-hidden="true"
           style={late ? { marginRight: (1 - at) * 100 + '%' } : { marginLeft: at * 100 + '%' }}
         >
-          Mandatory {min}
+          Mandatory {nb(min)}
         </p>
       ) : null}
       <div class="track" role="img" aria-label={words.join('. ') + '.'}>
@@ -228,13 +303,11 @@ export function ExposureBar({ bar, range, min }) {
         <span>0</span>
         {!prob && (
           <span class="half">
-            {term(bar.half)}
-            <small>highest minimum</small>
+            {bar.say.half} <small>highest minimum</small>
           </span>
         )}
         <span class="end">
-          {term(bar.max)}
-          <small>maximum</small>
+          {bar.say.max} <small>maximum</small>
         </span>
       </div>
     </figure>
@@ -244,9 +317,24 @@ export function ExposureBar({ bar, range, min }) {
 /* The caption over the number. Its square is the color of the range on the bar below. */
 export const RangeCap = ({ v }) => (
   <p class={'cap' + (v.bar && v.bar.hi !== undefined ? ' key' : '')}>
-    {/^Life/.test(v.range.big) ? 'Matrix sentence' : v.range.min ? 'Standard range for the minimum' : 'Standard range'}
+    {captionOf(v)}
+    {v.ranges.length > 0 && ', unless a fact below applies'}
   </p>
 );
+/* The range under each result that an open fact would bring, right under the ordinary one and never after a scroll. */
+export const OtherRanges = ({ v }) =>
+  v.ranges.length > 0 && (
+    <dl class="other-ranges">
+      {v.ranges.map(b => (
+        <div>
+          <dt>{nb(rangeAltName(b, v))}</dt>
+          <dd>{nb(rangeAltText(b, v))}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+/* A range short enough for a button, broken only between its parts. */
+export const tight = t => tie(t.replace(/–/g, '–\u2060').replace(/ (?=(?:P|RC)\b)/g, '\u00a0'));
 const tie = t =>
   t
     .replace(/(§§?) /g, '$1\u00a0')
@@ -267,16 +355,19 @@ export function AggMit({ v }) {
     </dl>
   );
 }
-/* “67 to 85 months (5.6 to 7.1 years)” on two lines, broken where it reads best. */
-const inYears = t => /^(.+) \(([^()]+ years)\)$/.exec(t);
+/* “53 to 71 months (4 years 5 months to 5 years 11 months)” on two lines, broken where it reads best. “4 years 5 months” and “to 5 years 11 months” each move down whole. “or more” belongs to both. */
+const inYears = t => /^(.+?) \((\d[^()]*\byears?\b[^()]*|up to [^()]*\byears?\b[^()]*)\)( or more)?$/.exec(t);
+const Terms = ({ t }) =>
+  t
+    .split(/(\(?(?:to (?:less than )?)?\d+ years? \d+ months?[,)]?)/)
+    .map((x, i) => (i % 2 ? <span class="whole">{tie(x)}</span> : tie(x)));
 export const Years = ({ t, how }) => {
   const m = inYears(t);
   return m ? (
     <>
-      {tie(m[1])}
+      {tie(m[1] + (m[3] || ''))}
       <em class="yrs">
-        {tie(m[2])}
-        {how && ', ' + how}
+        <Terms t={m[2] + (m[3] || '') + (how ? ', ' + how : '')} />
       </em>
     </>
   ) : (
@@ -291,7 +382,10 @@ export const Whole = ({ t }) => {
   const m = /^(.*?) (\([^()]*\))(.*)$/.exec(t);
   return m ? (
     <>
-      {tie(m[1])} <span class="whole">{tie(m[2])}</span>
+      {tie(m[1])}{' '}
+      <span class="whole">
+        <Terms t={m[2]} />
+      </span>
       {tie(m[3])}
     </>
   ) : (
@@ -322,7 +416,30 @@ export const Fold = ({ label, right, open, onFlip, level: H = 'h3', children }) 
     {open && children}
   </>
 );
-/* What has to be read with the number: why it is not the printed cell, the RC alternative, what was added, and which guidelines these are. */
+/* The rules an answer took off the list, with the reason, so a wrong answer can be found and corrected. */
+export function LeftOut({ list, several }) {
+  const [open, setOpen] = useState(false);
+  return !list.length ? null : (
+    <section class="changes">
+      <Fold
+        level="h2"
+        label="Left out because of an answer"
+        right={<span class="tally">{list.length}</span>}
+        open={open}
+        onFlip={() => setOpen(!open)}
+      >
+        <ul class="notes group pad">
+          {list.map(k => (
+            <li>
+              {nb(`${several ? cap(chargesOf(k.ids)) + ': ' : ''}${k.title}. ${k.why}`)} <Cite cite={k.cite} />
+            </li>
+          ))}
+        </ul>
+      </Fold>
+    </section>
+  );
+}
+/* What has to be read with the number: why it is not the printed cell, why RC is closed, what was added, and which guidelines these are. */
 export function RangeNotes({ v }) {
   const r = v.range;
   if (!r) return null;
@@ -333,17 +450,14 @@ export function RangeNotes({ v }) {
           {nb(r.why.text)} <Cite cite={r.why.cite} url={r.why.url} />
         </p>
       )}
-      {r.rc &&
-        (v.noRc ? (
-          <p>
-            {nb(rcNote(v).text)} <Cite cite={rcNote(v).cite} url={rcNote(v).url} />
-          </p>
-        ) : (
-          <p>Or probation with restrictive conditions (RC), if eligible.</p>
-        ))}
+      {rcNote(v) && (
+        <p>
+          {nb(rcNote(v).text)} <Cite cite={rcNote(v).cite} url={rcNote(v).url} />
+        </p>
+      )}
       {r.hours && (
         <p>
-          {r.hours} <Cite cite={HOURS} />
+          {nb(r.hours)} <Cite cite={HOURS} />
         </p>
       )}
       {v.applied.length > 0 && <p class="applied">{v.applied.join('. ')}.</p>}
@@ -393,7 +507,8 @@ export const ConsequenceRow = ({ a, onOpen }) => (
 );
 
 export function RuleText({ m, charges }) {
-  const max = maxNote(m);
+  const max = maxNote(m),
+    needs = needsOf(m);
   const r = m.rule;
   return (
     <article class="rule">
@@ -403,11 +518,17 @@ export function RuleText({ m, charges }) {
       </header>
       <p>{nb(r.text)}</p>
       {max && <p class="needs">{nb(max)}</p>}
-      {m.status === 'depends' && r.needs && (
+      {changesOf(m).map(k => (
+        <p class="needs change">
+          <b>{k.ids.length ? cap(chargesOf(k.ids)) : 'Change in the law'}:</b> {nb(k.text)}{' '}
+          <Cite cite={k.cite} url={k.url} />
+        </p>
+      ))}
+      {needs && (
         <div class="needs">
           <p>
-            <b>Applies if</b> {nb(r.needs.replace(/^applies if\s+/i, ''))}
-            {r.bars.length ? '.' : ''}
+            <b>Applies if</b> {nb(needs.replace(/^applies if\s+/i, ''))}
+            {r.bars.length || needs.includes('. ') ? '.' : ''}
           </p>
           {r.bars.length > 0 && (
             <ul>
@@ -450,24 +571,63 @@ export function RuleText({ m, charges }) {
           <Cite cite={x.cite} url={x.url} />
         ))}
       </p>
+      <p class="stands">{nb(`${ruleStatus(r.id)} ${federalThrough(r)}`.trim())}</p>
     </article>
   );
 }
 
+/* A sheet that changes nothing until Save. Cancel, the cross, Escape, a tap beside it and a swipe down all leave the case as it was. */
+export function DraftSheet({ title, sub, onClose, onSave, save = 'Save', draft, children, ready = true, wide }) {
+  return (
+    <Sheet
+      title={title}
+      sub={sub}
+      wide={wide}
+      onClose={() => {
+        if (draft) dropDraft(draft);
+        onClose();
+      }}
+      foot={
+        <>
+          <button type="button" class="btn quiet" onClick={() => window.__closeSheet()}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="btn"
+            disabled={!ready}
+            onClick={() => {
+              if (draft) saveDraft(draft, onSave);
+              else onSave();
+              tell('Saved for this case');
+              window.__closeSheet();
+            }}
+          >
+            {save}
+          </button>
+        </>
+      }
+    >
+      {children}
+    </Sheet>
+  );
+}
 /* Bottom sheet on a phone, centered panel on a tablet. */
-export function Sheet({ title, sub, onClose, children, wide }) {
+export function Sheet({ title, sub, onClose, children, wide, foot }) {
   /* WebKit does not focus a button that was tapped, so the last control pressed stands in for it. */
   const box = useRef(),
     body = useRef(),
     from = useRef(document.activeElement === document.body ? window.__pressed : document.activeElement),
     drag = useRef(null);
   const [gone, setGone] = useState(false),
-    leaving = useRef(false);
+    leaving = useRef(false),
+    last = useRef(); // the sheet closes with what it shows then, not with what it showed when it opened
+  last.current = onClose;
   const close = () => {
     if (leaving.current) return;
     leaving.current = true;
     setGone(true);
-    setTimeout(onClose, calm() ? 0 : 220);
+    setTimeout(() => last.current(), calm() ? 0 : 220);
   };
   useLayoutEffect(() => {
     const app = document.querySelector('.app');
@@ -528,22 +688,28 @@ export function Sheet({ title, sub, onClose, children, wide }) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        aria-describedby={sub ? 'sheet-sub' : undefined}
         tabIndex={-1}
         ref={box}
       >
         <header class="sheet-head" onTouchStart={start} onTouchMove={move} onTouchEnd={end}>
           <i class="grab" aria-hidden="true" />
-          <div>
-            <h2>{title}</h2>
-            {sub && <p>{sub}</p>}
-          </div>
+          <h2>{title}</h2>
           <button type="button" class="round" aria-label="Close" onClick={close}>
             <X size={20} />
           </button>
         </header>
-        <div class="sheet-body" tabIndex={-1} ref={body}>
+        {/* The sentence under the title scrolls with the rest. In large type on a small phone it left no room for anything else. */}
+        <div class={'sheet-body' + (foot ? ' footed' : '')} tabIndex={-1} ref={body}>
+          {sub && (
+            <p class="sheet-sub" id="sheet-sub">
+              {sub}
+            </p>
+          )}
           {children}
         </div>
+        {foot && <div class="pair sheet-acts">{foot}</div>}
+        <Voice />
       </section>
     </div>,
     document.body,
@@ -566,7 +732,7 @@ function usePast() {
 export const Bar = ({ title, onBack, backLabel, children }) => (
   <div class={'bar' + (usePast() ? ' past' : '')}>
     {onBack ? (
-      <button type="button" class="back" aria-label={backLabel} onClick={onBack}>
+      <button type="button" class="back" aria-label={'Back to ' + backLabel.replace(/^R/, 'r')} onClick={onBack}>
         <ChevronLeft size={24} aria-hidden="true" />
         <span>{backLabel}</span>
       </button>
@@ -588,4 +754,4 @@ export const Notes = ({ list }) => (
     ))}
   </ul>
 );
-export { term, Limits };
+export { Limits };

@@ -55,7 +55,7 @@
       ],
       "inchoate": "no",
       "title": "Pennsylvania firearm ban (listed offense)",
-      "text": "This offense is listed in § 6105(b). The person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the sentence. The ban starts at the verdict or plea, not at sentencing (§ 6102). Firearms must go to an eligible person outside the household within a reasonable time, at most 60 days. The Superior Court has upheld § 6105 as applied; the state Supreme Court is reviewing it.",
+      "text": "This offense is listed in § 6105(b). The person may not possess, use, control, sell, transfer or manufacture a firearm in Pennsylvania, whatever the sentence. The ban starts at the verdict or plea (§ 6102). A reasonable time, at most 60 days, is allowed only to sell or transfer guns to an eligible person outside the home. It is not permission to keep or use them. The state Supreme Court is reviewing § 6105.",
       "duration": "No end date; lasts until relief is granted",
       "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
       "authority": [
@@ -298,7 +298,7 @@
       ],
       "inchoate": "depends",
       "title": "Pennsylvania firearm ban (drug offense over two years)",
-      "text": "Under § 6105(c)(2) a Drug Act offense punishable by more than two years bars possessing, using, controlling, selling, transferring or manufacturing a firearm. The maximum available controls, not the sentence. The ban starts at the verdict or plea (§ 6102). Firearms must go to an eligible person outside the household within 60 days at most. The Superior Court has upheld it; the state Supreme Court is reviewing § 6105.",
+      "text": "Under § 6105(c)(2) a Drug Act offense punishable by more than two years bars possessing, using, controlling, selling, transferring or manufacturing a firearm. The maximum available controls. The ban starts at the verdict or plea (§ 6102). A reasonable time, at most 60 days, is only to sell or transfer guns to an eligible person outside the home. It is not permission to keep or use them. § 6105 is under review.",
       "duration": "No end date; lasts until relief is granted",
       "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
       "needs": "an attempt, solicitation or conspiracy counts as an offense under the Drug Act, which is not settled",
@@ -441,7 +441,7 @@
       ],
       "inchoate": "depends",
       "title": "Pennsylvania firearm ban if the victim was family or a partner",
-      "text": "A misdemeanor crime of domestic violence under federal law also triggers § 6105(c)(9). The relationship need not be an element of the offense. The court must order the person to give up firearms, normally within 24 hours of conviction, to police or a licensed dealer. Any license to carry must also be surrendered. Whether a dating partner counts under this state clause is not settled.",
+      "text": "A misdemeanor crime of domestic violence under federal law also triggers § 6105(c)(9). The relationship need not be an element. The court must order all guns given to police or a licensed dealer within 24 hours of conviction; only a gun that cannot be retrieved in time gets a later date. Any license to carry goes to the sheriff (§ 6105.2). Whether a dating partner counts under this state clause is not settled.",
       "duration": "No end date; lasts until relief is granted",
       "needs": "the victim was a current or former spouse, a co-parent, a child or ward, or someone who lived with the defendant as a spouse, parent or guardian (or similarly situated)",
       "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
@@ -611,7 +611,8 @@
             "18:3121",
             "18:3124.1",
             "18:3125",
-            "18:3126"
+            "18:3126",
+            "23:6114"
           ]
         },
         {
@@ -624,7 +625,7 @@
       ],
       "inchoate": "yes",
       "title": "Pennsylvania firearm ban while a protection order is active",
-      "text": "This ban comes from the order, not the conviction. A person subject to an active final protection from abuse order may not possess firearms under § 6105(c)(6). An agreed final order may leave out the firearm terms, and its effect then is not settled. The ban covers a temporary order that requires firearms to be given up, and any order that triggers 18 U.S.C. § 922(g)(8). The 60-day transfer period does not apply.",
+      "text": "This ban comes from the order, not the conviction. An active final protection from abuse order, a temporary one that requires guns to be given up, or any order that triggers 18 U.S.C. § 922(g)(8) bars possession (§ 6105(c)(6)). Guns and gun licenses must be turned in within 24 hours as the order says (23 Pa.C.S. § 6108(a)(7)). The 60-day period does not apply. An agreed final order without gun terms is not settled.",
       "duration": "Ends when the order, or its firearm provision, expires or is vacated",
       "needs": "the defendant is subject to an active final protection from abuse order, a temporary one that requires relinquishment, or an order that triggers 18 U.S.C. § 922(g)(8)",
       "relief": "Application under § 6105(f)(2), with notice to the person who obtained the order.",
@@ -1105,7 +1106,7 @@
       ],
       "inchoate": "yes",
       "title": "Federal firearm ban unless the business-offense exclusion applies",
-      "text": "The maximum exceeds two years, which normally triggers 18 U.S.C. § 922(g)(1), and § 922(n) while charges are pending. Federal law excludes offenses pertaining to antitrust violations, unfair trade practices, restraints of trade and similar regulation of business practices. Courts ask whether an effect on competition or consumers is an element. No decision on this offense was found. The ban remains a real risk.",
+      "text": "The maximum exceeds two years, so a conviction would normally trigger 18 U.S.C. § 922(g)(1), which bars possession. While an indictment or information is pending, § 922(n) would bar shipping, transporting and receiving guns, not possession. Neither applies if § 921(a)(20)(A) excludes the offense. Courts ask if an effect on competition or consumers is an element. No decision on it was found. Treat the risk as real.",
       "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. For an offense of this kind denial is presumed for five years after the sentence is served and paid (28 C.F.R. § 107.50(b)(3)).",
       "authority": [
         {
@@ -1464,7 +1465,7 @@
       ],
       "inchoate": "yes",
       "title": "While charged: federal ban on receiving firearms",
-      "text": "Before any conviction, 18 U.S.C. § 922(n) bars a person under indictment for this offense from receiving, shipping or transporting firearms or ammunition. Indictment includes an information. A criminal complaint alone is not named. Section 922(n) does not by its terms bar keeping firearms already owned. Bail conditions may.",
+      "text": "Once an indictment or information charging this offense is filed, and until the case ends, 18 U.S.C. § 922(n) bars shipping or transporting guns or ammunition in interstate or foreign commerce, and receiving any that moved in it. A criminal complaint alone does not trigger it. It does not name possession. Bail terms, a protection order or another ban may. A license to carry must also be revoked (18 Pa.C.S. § 6109).",
       "duration": "While the indictment or information is pending",
       "needs": "an indictment or information charging the offense has been filed and is still pending",
       "authority": [

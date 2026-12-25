@@ -1,0 +1,2251 @@
+{
+ "area": "changes",
+ "checked": "2026-12-25",
+ "note": "Every known change in the law from January 1, 2024 on that touches this app. date: the first day of the later law, counted from the act. until: the last day on which the start is in doubt. event: the day that decides. held: which text this copy holds, both, after, before or none. begins: the rules named begin on that day, so before it they do not print. needs: what such a rule still waits for once the day is met. posted: the day a source printed the change, which never decides anything. lines: permanent line numbers (src/data/registry.json), * for all. open: what the law does not say, always or where the event named came before that day. later: the same where the day that decides lies before the change and the event named does not. either: two entries for one change, with two events of which one is enough. said: the words of the app name the day and both sides already. finding: the question about the count that carries the change (src/engine/findings.mjs), so the app asks and never assumes it. same: the rules whose answer is the same on either side, so the mark adds its words and leaves the answer. Nothing here is approved by an attorney, and the table does not claim to be complete.",
+ "changes": [
+  {
+   "id": "eighth-edition",
+   "title": "Eighth Edition of the sentencing guidelines",
+   "date": "2024-01-01",
+   "event": "offense",
+   "what": "The Eighth Edition applies to an offense on or after January 1, 2024. Each count goes by its own day. An earlier offense goes by the edition in force on that day, which this app does not hold.",
+   "held": "after",
+   "scope": true,
+   "lines": [
+    "*"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range",
+    "grade",
+    "maximum",
+    "minimum",
+    "fine"
+   ],
+   "authority": [
+    {
+     "cite": "204 Pa. Code §§ 303a.2(a)(3), 303a.8",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/204/chapter303a/s303a.2.html",
+     "status": "in force"
+    },
+    {
+     "cite": "In re Tarselli, 2026 PA Super 284, slip op. 11 n.2, 11–16",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S28023-26o%20-%20107047324386064652.pdf?cb=1",
+     "status": "further review open"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: an offense before January 1, 2024 is outside the app"
+  },
+  {
+   "id": "act-39-2023",
+   "title": "New listings for trafficking in individuals",
+   "date": "2024-02-12",
+   "event": "offense",
+   "what": "New lines for 18 Pa.C.S. §§ 3011(a)(1) and 3013(a)(3). The older § 3011(a)(1) lines end the day before. Their scores did not change. The same act widened 18 Pa.C.S. § 6318, on unlawful contact, to an officer who poses as a person having direct contact with children.",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L0212-L0213",
+    "L2687-L2690"
+   ],
+   "rules": [
+    "imm-unlawful-contact"
+   ],
+   "outputs": [
+    "score",
+    "range",
+    "grade",
+    "immigration"
+   ],
+   "authority": [
+    {
+     "cite": "Act 39 of 2023; Commission on Sentencing, new offenses, Sept. 22, 2026",
+     "url": "https://pcs.la.psu.edu/?p=3435",
+     "status": "in force"
+    },
+    {
+     "cite": "18 Pa.C.S. § 6318(a), as amended Dec. 14, 2023, P.L. 366, No. 39, effective in 60 days",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.018.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "act-41-2023",
+   "title": "Theft of mail",
+   "date": "2024-02-12",
+   "event": "offense",
+   "what": "18 Pa.C.S. § 3936 begins. There is no older line.",
+   "held": "after",
+   "said": true,
+   "lines": [
+    "L2691-L2698"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range",
+    "grade"
+   ],
+   "authority": [
+    {
+     "cite": "Act 41 of 2023; Commission on Sentencing, new offenses, Sept. 22, 2026",
+     "url": "https://pcs.la.psu.edu/?p=3435",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "act-36-2023-petition",
+   "title": "Limited access by petition",
+   "date": "2024-02-12",
+   "event": "now",
+   "what": "Act 36 of 2023 changed the waiting periods for limited access by petition. The day the court acts decides, whatever the day of the offense or the conviction.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "rc-felony-never",
+    "rc-misd-never",
+    "rc-felony-petition",
+    "rc-drug-felony",
+    "rc-drug-ungraded-petition",
+    "rc-fifteen",
+    "rc-petition-only",
+    "rc-automatic",
+    "rc-summary",
+    "rc-summary-offense",
+    "rc-misd-petition",
+    "rc-other-never",
+    "rc-other-never-automatic",
+    "rc-other-drug-petition",
+    "rc-other-fifteen",
+    "rc-other-fifteen-automatic",
+    "rc-other-petition",
+    "rc-other-summary",
+    "rc-other-never-both",
+    "rc-other-drug-twenty",
+    "rc-other-beside-drug",
+    "rc-other-drug-automatic",
+    "rc-other-drug-petition-both",
+    "rc-other-drug-twenty-drug",
+    "rc-other-drug-same-case",
+    "rc-other-drug-sentence",
+    "rc-drug-ten-unsettled",
+    "rc-unknown"
+   ],
+   "outputs": [
+    "record"
+   ],
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 9122.1; Act 36 of 2023",
+     "url": "https://pls-govtrac.s3.us-east-2.amazonaws.com/bill_documents/2023R/hb689-text-pn2310.html",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "act-16-2024",
+   "title": "Registration for attempts to traffic",
+   "date": "2024-05-08",
+   "event": "offense",
+   "what": "Attempt, conspiracy and solicitation to commit certain trafficking offenses join Tier I.",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L0214-L0241"
+   ],
+   "rules": [
+    "reg-tier1-trafficking"
+   ],
+   "outputs": [
+    "registration"
+   ],
+   "authority": [
+    {
+     "cite": "Act 16 of 2024; 42 Pa.C.S. § 9799.14(b)(4.1), (4.2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-01.test.mjs: an attempt takes the tier of the completed offense, from the day the list named it"
+  },
+  {
+   "id": "act-44-2023",
+   "title": "Review conference on probation",
+   "date": "2024-06-11",
+   "event": "sentencing",
+   "what": "42 Pa.C.S. § 9774.1 applies to probation imposed on or after June 11, 2024. The day caps of § 9771(c) also reach earlier sentences.",
+   "held": "after",
+   "was": "For probation imposed before June 11, 2024, Act 44 of 2023, § 7, sets a separate review. This app does not state it.",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "pr-misd",
+    "pr-felony",
+    "pr-facts"
+   ],
+   "outputs": [
+    "probation"
+   ],
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9774.1; Act 44 of 2023, §§ 5, 7, 9",
+     "url": "https://pls-govtrac.s3.us-east-2.amazonaws.com/bill_documents/2023R/sb838-text-pn1289.html",
+     "status": "in force"
+    },
+    {
+     "cite": "Commonwealth v. Seals, 2026 PA Super 29 (en banc), slip op. 48, 50; Commonwealth v. Hoege, 2026 PA Super 105, slip op. 10–11",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S01007-26o%20-%20106790861359340871.pdf?cb=1",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: the day of sentencing decides the review conference on probation"
+  },
+  {
+   "id": "act-36-2023-automatic",
+   "title": "Limited access without a petition",
+   "date": "2024-06-11",
+   "event": "now",
+   "what": "Act 36 of 2023 changed which records are sealed by the monthly automatic review, and when.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "rc-drug-felony",
+    "rc-automatic",
+    "rc-summary",
+    "rc-summary-offense",
+    "rc-other-never-automatic",
+    "rc-other-fifteen-automatic",
+    "rc-other-drug-automatic"
+   ],
+   "outputs": [
+    "record"
+   ],
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 9122.2; Act 36 of 2023",
+     "url": "https://pls-govtrac.s3.us-east-2.amazonaws.com/bill_documents/2023R/hb689-text-pn2310.html",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "act-42-2023",
+   "title": "Organized retail theft, new amounts",
+   "date": "2024-07-01",
+   "event": "offense",
+   "what": "18 Pa.C.S. § 3929.3 is graded by new amounts. The older lines end on June 30, 2024.",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L0621",
+    "L2408",
+    "L2699-L2701"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range",
+    "grade"
+   ],
+   "authority": [
+    {
+     "cite": "Act 42 of 2023; Commission on Sentencing, new offenses, Sept. 22, 2026",
+     "url": "https://pcs.la.psu.edu/?p=3435",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "fdic-2024",
+   "title": "Bank work after a conviction",
+   "date": "2024-10-01",
+   "event": "plea",
+   "what": "The FDIC rewrote its rule on work at a bank after a conviction.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "banking-dishonesty-felony",
+    "banking-dishonesty-misdemeanor",
+    "banking-elements-unclear"
+   ],
+   "outputs": [
+    "work"
+   ],
+   "authority": [
+    {
+     "cite": "12 C.F.R. §§ 303.220 to 303.228, 89 Fed. Reg. 64362",
+     "url": "https://www.ecfr.gov/current/title-12/section-303.222",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "fdic-2024-program",
+   "title": "Bank work after a diversion program",
+   "date": "2024-10-01",
+   "event": "program",
+   "what": "The same rule covers a pretrial diversion or similar program. The day the person agrees to enter it decides.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "banking-diversion"
+   ],
+   "outputs": [
+    "work"
+   ],
+   "authority": [
+    {
+     "cite": "12 C.F.R. § 303.224, 89 Fed. Reg. 64362",
+     "url": "https://www.ecfr.gov/current/title-12/section-303.224",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "schedules-2024",
+   "title": "Conviction schedules of the licensing boards",
+   "date": "2024-10-19",
+   "event": "plea",
+   "what": "The conviction schedules in 49 Pa. Code ch. 43b took effect. They list what each board presumes to be directly related to the work.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "lic-accountancy-schedule",
+    "lic-architects-schedule",
+    "lic-auctioneers-schedule",
+    "lic-auctioneers-mandatory",
+    "lic-barbers-schedule",
+    "lic-appraisers-schedule",
+    "lic-chiropractic-schedule",
+    "lic-cosmetology-schedule",
+    "lic-dentistry-schedule",
+    "lic-engineers-schedule",
+    "lic-funeral-schedule",
+    "lic-landscape-schedule",
+    "lic-massage-schedule",
+    "lic-medicine-schedule",
+    "lic-navigation-schedule",
+    "lic-nursing-schedule",
+    "lic-nursing-home-schedule",
+    "lic-ot-schedule",
+    "lic-optometry-schedule",
+    "lic-osteopathic-schedule",
+    "lic-pharmacy-schedule",
+    "lic-pt-schedule",
+    "lic-podiatry-schedule",
+    "lic-psychology-schedule",
+    "lic-real-estate-schedule",
+    "lic-social-work-schedule",
+    "lic-speech-schedule",
+    "lic-vehicle-schedule",
+    "lic-veterinary-schedule"
+   ],
+   "outputs": [
+    "licensing"
+   ],
+   "authority": [
+    {
+     "cite": "49 Pa. Code ch. 43b, with §§ 43b.425 and 43b.452, 54 Pa.B. No. 42",
+     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter43b/s43b.425.html&d=reduce",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "act-98-2024",
+   "title": "Who is a public safety official",
+   "date": "2024-12-15",
+   "until": "2024-12-16",
+   "event": "offense",
+   "what": "The definition for 18 Pa.C.S. § 2719 is wider from this day. The scores and grades did not change.",
+   "held": "both",
+   "why": "December 15, 2024 was a Sunday, and whether the weekend moves a start day is not settled.",
+   "said": true,
+   "lines": [
+    "L0168-L0171",
+    "L2313-L2314"
+   ],
+   "rules": [],
+   "outputs": [
+    "grade"
+   ],
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 2719; Act 98 of 2024",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/18/18.PDF",
+     "status": "in force"
+    },
+    {
+     "cite": "1 Pa.C.S. § 1908",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.008.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a start day on a weekend is left open"
+  },
+  {
+   "id": "act-125-2024",
+   "title": "Intimate images and child sexual abuse material",
+   "date": "2024-12-28",
+   "until": "2024-12-29",
+   "event": "offense",
+   "what": "New lines for 18 Pa.C.S. § 3131. Sections 3131 and 6312(c) and (d) also reach artificially generated material. The scores did not change.",
+   "held": "both",
+   "why": "December 28, 2024 was a Saturday, and whether the weekend moves a start day is not settled.",
+   "said": true,
+   "lines": [
+    "L0305",
+    "L2335",
+    "L2702-L2705",
+    "L1193-L1222"
+   ],
+   "rules": [
+    "imm-child-porn-af"
+   ],
+   "outputs": [
+    "grade"
+   ],
+   "authority": [
+    {
+     "cite": "Act 125 of 2024; Commission on Sentencing, new offenses, Sept. 22, 2026",
+     "url": "https://pcs.la.psu.edu/?p=3435",
+     "status": "in force"
+    },
+    {
+     "cite": "1 Pa.C.S. § 1908",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.008.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a start day on a weekend is left open"
+  },
+  {
+   "id": "laken-riley",
+   "title": "Immigration custody at arrest or charge",
+   "date": "2025-01-29",
+   "event": "now",
+   "what": "Custody without bond can start at an arrest or charge for theft, burglary, assault of an officer and some other offenses.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "imm-custody-act",
+    "imm-custody-general",
+    "imm-custody-other",
+    "imm-ard",
+    "imm-vehicle-injury"
+   ],
+   "outputs": [
+    "immigration"
+   ],
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1226(c)(1)(E); Pub. L. 119-1",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1226",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "shifflett-2025",
+   "title": "An earlier ARD as a prior offense",
+   "date": "2025-05-30",
+   "event": "now",
+   "what": "The Supreme Court held that an earlier ARD, by itself, cannot raise a DUI sentence.",
+   "held": "after",
+   "said": true,
+   "lines": [
+    "L1927-L2265",
+    "L2722-L2728"
+   ],
+   "rules": [
+    "lic-retail-theft-fuel"
+   ],
+   "outputs": [
+    "grade",
+    "maximum",
+    "minimum"
+   ],
+   "authority": [
+    {
+     "cite": "Commonwealth v. Shifflett, 335 A.3d 1158 (Pa. 2025)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-75-2024mo%20-%20106387668313071036.pdf?cb=1",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "act-18-2024",
+   "title": "Handheld devices beside a crash that kills or hurts",
+   "date": "2025-06-05",
+   "event": "offense",
+   "what": "A conviction under 75 Pa.C.S. § 3316.1 can raise the maximum and the score for homicide or aggravated assault by vehicle. For the first year only a written warning was possible, so there was no conviction to add.",
+   "held": "both",
+   "said": true,
+   "finding": "phone",
+   "lines": [
+    "L1763-L1772"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range",
+    "maximum"
+   ],
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. §§ 3316.1(c), (g), 3732(b)(1.1), (3), 3732.1(b)(2), (4); Act 18 of 2024",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/75/75.PDF",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a handheld device counts only after the year of warnings"
+  },
+  {
+   "id": "act-22-2025",
+   "title": "Registration for sexual assault by a sports official",
+   "date": "2025-06-30",
+   "event": "offense",
+   "what": "18 Pa.C.S. § 3124.3 joins Tier II. The act does not say whether it reaches earlier conduct.",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L2333-L2334"
+   ],
+   "rules": [
+    "reg-sports",
+    "sexrepeat-conditional",
+    "tp-listed-facts",
+    "rp-listed-facts",
+    "pr-facts"
+   ],
+   "outputs": [
+    "registration",
+    "minimum",
+    "probation"
+   ],
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.14(c)(1.5); Act 22 of 2025",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0022..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-01.test.mjs: § 3012 counts only as sexual servitude, and § 3124.3 only from June 30, 2025"
+  },
+  {
+   "id": "rule-1915-2025",
+   "title": "Criminal record form in a custody case",
+   "date": "2025-07-01",
+   "event": "filing",
+   "what": "New days for serving and filing the criminal record or abuse history form.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "civ-custody-drug",
+    "custody-first-serve",
+    "custody-first-file",
+    "custody-serve",
+    "custody-file"
+   ],
+   "outputs": [
+    "filing"
+   ],
+   "authority": [
+    {
+     "cite": "Pa.R.Civ.P. 1915.3-2, 55 Pa.B. 3342",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/231/chapter1915/s1915.3-2.html",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "nurse-compact-2025",
+   "title": "Multistate nursing licenses",
+   "date": "2025-07-07",
+   "event": "now",
+   "what": "Pennsylvania issues multistate licenses to registered and practical nurses from this day.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "lic-nursing-multistate"
+   ],
+   "outputs": [
+    "licensing"
+   ],
+   "authority": [
+    {
+     "cite": "Act 68 of 2021; Pa. Dept. of State, Nurse Licensure Compact",
+     "url": "https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/nursing/nlc",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "act-5-2025-contact",
+   "title": "Unlawful contact with a minor, new listings",
+   "date": "2025-08-26",
+   "event": "offense",
+   "what": "New lines for 18 Pa.C.S. § 6318(a)(1.1) to (1.6). The older lines stay.",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L2706-L2717"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range",
+    "grade"
+   ],
+   "authority": [
+    {
+     "cite": "Act 5 of 2025; Commission on Sentencing, new offenses, Sept. 22, 2026",
+     "url": "https://pcs.la.psu.edu/?p=3435",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "act-5-2025-reporter",
+   "title": "Corruption of minors by a mandated reporter",
+   "date": "2025-08-26",
+   "event": "offense",
+   "what": "The statute directs an enhancement if the person is a mandated reporter of child abuse. The app asks about it and adds 1 point only after a yes. It calls the point provisional, because the Commission has adopted no rule of its own.",
+   "held": "both",
+   "said": true,
+   "finding": "reporter",
+   "lines": [
+    "L1189"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range"
+   ],
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6301(e); Act 5 of 2025",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.001.000..HTM",
+     "status": "in force"
+    },
+    {
+     "cite": "204 Pa. Code § 303a.3(b)(4)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/204/chapter303a/s303a.3.html",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a new enhancement is asked for, never added without an answer, and called provisional"
+  },
+  {
+   "id": "act-35-2025",
+   "title": "Digital forgery",
+   "date": "2025-09-05",
+   "event": "offense",
+   "what": "18 Pa.C.S. § 4101.1 begins. There is no older line.",
+   "held": "after",
+   "said": true,
+   "lines": [
+    "L2718-L2719"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range",
+    "grade"
+   ],
+   "authority": [
+    {
+     "cite": "Act 35 of 2025; Commission on Sentencing, new offenses, Sept. 22, 2026",
+     "url": "https://pcs.la.psu.edu/?p=3435",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "act-103-2024",
+   "title": "Racing and drifting on highways",
+   "date": "2025-09-16",
+   "event": "offense",
+   "what": "New felony lines for 75 Pa.C.S. § 3367(b) and (b.1). The older line ends the day before, because a repeat violation is now a summary offense.",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L1762",
+    "L2720-L2721"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range",
+    "grade"
+   ],
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3367; Act 103 of 2024",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/75/75.PDF",
+     "status": "in force"
+    },
+    {
+     "cite": "Commission on Sentencing, new offenses, Sept. 22, 2026",
+     "url": "https://pcs.la.psu.edu/?p=3435",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "treatment-court-2025",
+   "title": "Treatment court in the probation statute",
+   "date": "2025-10-20",
+   "event": "now",
+   "what": "42 Pa.C.S. § 9771(c)(2)(iv)(B) says “treatment court.” No output of this app changes.",
+   "held": "both",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9771(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  },
+  {
+   "id": "act-58-2025",
+   "title": "DUI after diversion, and driving while suspended for DUI",
+   "date": "2025-12-22",
+   "event": "offense",
+   "what": "Act 58 adds DUI following diversion, 75 Pa.C.S. § 3802(h), and changes what counts as a prior offense. It also sets flat terms for driving while suspended for DUI, § 1543(b).",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L1927-L2265",
+    "L2722-L2728",
+    "L1773-L1776",
+    "own:suspended-dui-first",
+    "own:suspended-dui-second",
+    "own:suspended-alcohol-first"
+   ],
+   "rules": [
+    "lic-dui-following-diversion-12",
+    "lic-dui-following-diversion-general",
+    "interlock-following-diversion",
+    "ard-dui"
+   ],
+   "outputs": [
+    "grade",
+    "maximum",
+    "minimum",
+    "fine"
+   ],
+   "authority": [
+    {
+     "cite": "Act 58 of 2025, § 10; 75 Pa.C.S. §§ 1543(b), 3735, 3802(h), 3803, 3804, 3806; 42 Pa.C.S. § 9756(c.2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0058..HTM",
+     "status": "in force"
+    },
+    {
+     "cite": "Commonwealth v. Shifflett, 335 A.3d 1158 (Pa. 2025), slip op. 28–29",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-75-2024mo%20-%20106387668313071036.pdf?cb=1",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "fdic-amounts-2026",
+   "title": "Small-offense amounts for bank work",
+   "date": "2026-01-01",
+   "event": "plea",
+   "what": "The exception for small offenses uses new dollar amounts.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "banking-dishonesty-misdemeanor"
+   ],
+   "outputs": [
+    "work"
+   ],
+   "authority": [
+    {
+     "cite": "12 C.F.R. §§ 303.227, 314.1, 90 Fed. Reg. 55809",
+     "url": "https://www.ecfr.gov/current/title-12/section-303.227",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "cfr-user-2026",
+   "title": "Who is an unlawful drug user under the federal gun ban",
+   "date": "2026-01-22",
+   "event": "now",
+   "what": "An interim final rule dropped the old inference of current use from one conviction within a year. No final rule was found through December 24, 2026.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "fa-fed-g3"
+   ],
+   "outputs": [
+    "firearms"
+   ],
+   "authority": [
+    {
+     "cite": "27 C.F.R. § 478.11, 91 Fed. Reg. 2698 (Jan. 22, 2026) (interim final rule)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-22/html/2026-01141.htm",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Read when the rule was written. Not read again for this repair. No attorney has approved it.",
+    "on": "2026-12-23"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "r-b-e-2026",
+   "title": "Card fraud and protection from removal",
+   "date": "2026-03-06",
+   "event": "now",
+   "what": "The Board of Immigration Appeals held that a card fraud conspiracy with a sentence of probation barred withholding of removal.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "imm-access-device",
+    "imm-access-card",
+    "imm-device-making"
+   ],
+   "outputs": [
+    "immigration"
+   ],
+   "authority": [
+    {
+     "cite": "Matter of R-B-E-, 29 I&N Dec. 499 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1430191/dl",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "marijuana-2026",
+   "title": "Medical marijuana under the federal schedules",
+   "date": "2026-04-28",
+   "event": "now",
+   "what": "A federal rule moved FDA-approved products and state-licensed medical marijuana to Schedule III. Other marijuana is still in Schedule I. This app does not say what that means for the federal gun ban or for immigration.",
+   "held": "none",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "91 Fed. Reg. 22714 (Apr. 28, 2026)",
+     "url": "https://www.federalregister.gov/citation/91-FR-22714",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Read when the rule was written. Not read again for this repair. No attorney has approved it.",
+    "on": "2026-12-23"
+   },
+   "test": "tests/review-19.test.mjs: a change this app does not state is listed and marks no rule"
+  },
+  {
+   "id": "act-138-2024",
+   "title": "Suspension rules that reach every suspended driver",
+   "date": "2026-04-30",
+   "event": "now",
+   "what": "Changes to 75 Pa.C.S. §§ 1533, 1543(c), 1543.1, 1557, 1558, 1960 and 6504 apply to a person who is suspended now, whatever the day of the offense.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "lic-suspended-basic"
+   ],
+   "outputs": [
+    "license"
+   ],
+   "authority": [
+    {
+     "cite": "Act 138 of 2024, § 6; 75 Pa.C.S. § 1543(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.015.043.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "act-18-2024-citations",
+   "title": "Convictions for handheld devices become possible",
+   "date": "2026-06-05",
+   "until": "2026-06-05",
+   "event": "offense",
+   "what": "Through June 4, 2026 a driver could only be warned. From June 6, 2026 a conviction is possible, and the app asks whether there is one.",
+   "held": "both",
+   "why": "PennDOT’s own pages name June 5 and June 6, 2026. The rule for counting months supports June 5 as the last day of warnings only.",
+   "said": true,
+   "finding": "phone",
+   "lines": [
+    "L1763-L1772"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range",
+    "maximum"
+   ],
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. § 3316.1(c), (g); Act 18 of 2024",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/75/75.PDF",
+     "status": "in force"
+    },
+    {
+     "cite": "1 Pa.C.S. § 1910",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.010.000..HTM",
+     "status": "in force"
+    },
+    {
+     "cite": "PennDOT, distracted driving",
+     "url": "https://www.pa.gov/agencies/penndot/traveling-in-pa/safety/traffic-safety-driver-topics/distracted-driving",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a handheld device counts only after the year of warnings"
+  },
+  {
+   "id": "hemani-2026",
+   "title": "The federal gun ban for drug users",
+   "date": "2026-06-18",
+   "event": "now",
+   "what": "The U.S. Supreme Court held that the ban could not reach a man only because he used marijuana a few times a week. The decision is narrow.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "fa-fed-g3"
+   ],
+   "outputs": [
+    "firearms"
+   ],
+   "authority": [
+    {
+     "cite": "18 U.S.C. § 922(g)(3); United States v. Hemani, 608 U.S. 772, 794–95 (2026)",
+     "url": "https://www.supremecourt.gov/opinions/25pdf/608us2r51_k4lo.pdf",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "lau-2026",
+   "title": "A permanent resident who travels with a charge pending",
+   "date": "2026-06-23",
+   "event": "now",
+   "what": "The U.S. Supreme Court decided that the officer at the border does not need clear and convincing evidence to treat a permanent resident as asking to be admitted.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "imm-travel"
+   ],
+   "outputs": [
+    "immigration"
+   ],
+   "authority": [
+    {
+     "cite": "8 U.S.C. § 1101(a)(13)(C)(v); Blanche v. Lau, 609 U.S. 1 (2026)",
+     "url": "https://www.supremecourt.gov/opinions/25pdf/609us1r53_i4dk.pdf",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "act-36-2026-grade",
+   "title": "Refusal DUI after diversion becomes a first-degree misdemeanor",
+   "date": "2026-07-20",
+   "event": "offense",
+   "what": "From this day the refusal line of 75 Pa.C.S. § 3802(h)(1) carries up to 5 years. The ungraded line, up to 6 months, ends on July 19, 2026.",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L2726",
+    "L2728"
+   ],
+   "rules": [
+    "lic-dui-following-diversion-12"
+   ],
+   "outputs": [
+    "score",
+    "range",
+    "grade",
+    "maximum",
+    "license"
+   ],
+   "authority": [
+    {
+     "cite": "Act 36 of 2026, §§ 8, 12(2); 75 Pa.C.S. §§ 3803, 3804",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "act-36-2026-early",
+   "title": "Parts of the interlock law already in force",
+   "date": "2026-07-20",
+   "event": "license",
+   "what": "75 Pa.C.S. § 3805.1(b)(8)(v) sets terms for a new applicant (30 days) and for a person who already holds a limited or restricted license (90 days). Section 11 of the act gives PennDOT and the vendors duties from August 19, 2026. This app does not state them.",
+   "held": "none",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "Act 36 of 2026, §§ 9, 11, 12(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  },
+  {
+   "id": "osman-2026",
+   "title": "Lifetime registration and probation after two convictions in one case",
+   "date": "2026-07-21",
+   "event": "now",
+   "what": "The Supreme Court held that 42 Pa.C.S. § 9799.14(d)(16) needs an act, a conviction and a later act. Convictions from one case are not enough, for registration or for the three years of probation under § 9718.5.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "reg-tier1",
+    "reg-prior-lifetime",
+    "reg-prior-older",
+    "sexprob-tier3",
+    "sexprob-prior"
+   ],
+   "outputs": [
+    "registration",
+    "probation"
+   ],
+   "authority": [
+    {
+     "cite": "Commonwealth v. Osman, No. 81 MAP 2024 (Pa. July 21, 2026)",
+     "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2025mo%20-%20106858833366941913.pdf",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-01.test.mjs: § 3124.2(a.1), line 266: no history, one, two, one transaction, two transactions and a late conviction each differ"
+  },
+  {
+   "id": "act-41-2026",
+   "title": "Prostitution and promoting prostitution move to new sections",
+   "date": "2026-09-18",
+   "event": "offense",
+   "what": "Promoting is now 18 Pa.C.S. § 3027 and patronizing § 3028. Section 5902 keeps prostitution itself. The older § 5902 lines end on September 17, 2026, although 204 Pa. Code § 303a.9 still prints them.",
+   "held": "both",
+   "said": true,
+   "lines": [
+    "L1030-L1078",
+    "L2544-L2549",
+    "L2729-L2762"
+   ],
+   "rules": [
+    "reg-tier2-former-5902",
+    "civ-dna-promoting-new",
+    "childcare-promoting-prostitution-new",
+    "school-promoting-prostitution-new",
+    "imm-prostitution",
+    "lic-massage-schedule-3027",
+    "lic-chiropractic-sexual-5902b",
+    "lic-chiropractic-sexual-5902d",
+    "lic-dentistry-sexual-5902b",
+    "lic-dentistry-sexual-5902d",
+    "lic-medicine-sexual-5902b",
+    "lic-medicine-sexual-5902d",
+    "lic-nursing-sexual-5902b",
+    "lic-nursing-sexual-5902d",
+    "lic-ot-sexual-5902b",
+    "lic-ot-sexual-5902d",
+    "lic-optometry-sexual-5902b",
+    "lic-optometry-sexual-5902d",
+    "lic-osteopathic-sexual-5902b",
+    "lic-osteopathic-sexual-5902d",
+    "lic-pharmacy-sexual-5902b",
+    "lic-pharmacy-sexual-5902d",
+    "lic-pt-sexual-5902b",
+    "lic-pt-sexual-5902d",
+    "lic-podiatry-sexual-5902b",
+    "lic-podiatry-sexual-5902d",
+    "lic-psychology-sexual-5902b",
+    "lic-psychology-sexual-5902d",
+    "lic-social-work-sexual-5902b",
+    "lic-social-work-sexual-5902d",
+    "lic-speech-sexual-5902b",
+    "lic-speech-sexual-5902d"
+   ],
+   "outputs": [
+    "score",
+    "range",
+    "grade",
+    "registration",
+    "licensing",
+    "work"
+   ],
+   "authority": [
+    {
+     "cite": "Act 41 of 2026; 18 Pa.C.S. §§ 3027, 3028, 5902",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM",
+     "status": "in force"
+    },
+    {
+     "cite": "Commission on Sentencing, new offenses, Sept. 22, 2026",
+     "url": "https://pcs.la.psu.edu/?p=3435",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a listing that ended or began on another day gives no figure"
+  },
+  {
+   "id": "a-v-o-2026",
+   "title": "Aggravated felony as a bar to admission",
+   "date": "2026-09-18",
+   "event": "plea",
+   "what": "For a plea or verdict after September 17, 2026 the Board of Immigration Appeals also treats an aggravated felony as a bar to admission as an immigrant.",
+   "held": "both",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "imm-advice",
+    "imm-access-device",
+    "imm-access-card"
+   ],
+   "outputs": [
+    "immigration"
+   ],
+   "authority": [
+    {
+     "cite": "Matter of A-V-O-, 30 I&N Dec. 44 (BIA 2026)",
+     "url": "https://www.justice.gov/eoir/media/1461651/dl?inline",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "hemp-2026",
+   "title": "Federal definition of hemp",
+   "date": "2026-11-12",
+   "until": "2026-12-10",
+   "event": "plea",
+   "what": "Congress narrowed the federal definition of hemp, so a mismatch between the state drug act and the federal schedules is narrower for a later conviction.",
+   "why": "Pub. L. 119-37, § 781, set November 12, 2026. When the rule was written, a later law, Pub. L. 119-103, § 2019, had moved most of it to December 11, 2026. That law was not opened again.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "imm-mj-traffic"
+   ],
+   "outputs": [
+    "immigration"
+   ],
+   "authority": [
+    {
+     "cite": "7 U.S.C. § 1639o(1), as amended by Pub. L. 119-37, § 781",
+     "url": "https://www.law.cornell.edu/uscode/text/7/1639o",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "The first day was read again for this repair, the delay only when the rule was written. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "fleissner-2026",
+   "title": "Who prosecutes a private complaint of contempt",
+   "date": "2026-11-30",
+   "event": "now",
+   "what": "In every county the District Attorney approves a private complaint of contempt of a protection order, and only the Commonwealth may prosecute it. The decision leaves open whether a court may ever direct private counsel to do so.",
+   "held": "after",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "contempt-approval"
+   ],
+   "outputs": [
+    "filing"
+   ],
+   "authority": [
+    {
+     "cite": "Commonwealth v. Fleissner, 2026 PA Super 260, slip op. 14–20, 26–29 & n.17",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A13017-26o%20-%20107014631382956917.pdf",
+     "status": "further review open"
+    },
+    {
+     "cite": "Pa.R.Crim.P. 506",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/234/chapter5/s506.html",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "northampton-pfa-2026",
+   "title": "Where a PFA contempt complaint starts in Northampton County",
+   "date": "2026-12-14",
+   "until": "2027-01-24",
+   "event": "filing",
+   "place": "Northampton County",
+   "posted": "2026-12-26",
+   "what": "A private complaint of contempt for a noneconomic PFA violation, or a civil contempt petition, starts at the PFA Office. The order is local to one county. Police charges are not covered.",
+   "held": "after",
+   "said": true,
+   "why": "The order is effective December 14, 2026 by its own words. A local rule takes effect not less than 30 days after publication, which is January 25, 2027. Keep both days until an attorney has decided.",
+   "lines": [],
+   "rules": [
+    "contempt-local"
+   ],
+   "outputs": [
+    "filing"
+   ],
+   "authority": [
+    {
+     "cite": "Northampton Cnty. Admin. Order 2026-13 (Dec. 14, 2026), 56 Pa.B. 8203",
+     "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-52/56-52.pdf",
+     "status": "in force"
+    },
+    {
+     "cite": "Pa.R.J.A. 103(d)(5)(iii), (8)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s103.html",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a later posting is not a change in the law"
+  },
+  {
+   "id": "act-46-2026",
+   "title": "Unlawful towing",
+   "date": "2026-12-17",
+   "event": "offense",
+   "what": "18 Pa.C.S. § 7332 is new. It sets fines only and states no grade. This app has no line for it.",
+   "held": "none",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 7332; Act 46 of 2026",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/18/18.PDF",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  },
+  {
+   "id": "act-75-2026-restitution",
+   "title": "Restitution after a terroristic threat",
+   "date": "2026-12-21",
+   "event": "offense",
+   "what": "The court may add restitution for supplies, equipment, materials and the pay of workers and first responders. The cost of an evacuation was already part of the sentence.",
+   "held": "both",
+   "begins": true,
+   "said": true,
+   "lines": [
+    "L0124-L0126",
+    "L2295-L2297"
+   ],
+   "rules": [
+    "civ-restitution-threat-costs"
+   ],
+   "needs": {
+    "civ-restitution-threat-costs": "the threat caused those costs"
+   },
+   "outputs": [
+    "restitution"
+   ],
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 2706(b); Act 75 of 2026",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.006.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: the school change turns on the day of the threat: December 20 against December 21, 2026"
+  },
+  {
+   "id": "act-75-2026-point",
+   "title": "Threat against a school or college",
+   "date": "2026-12-21",
+   "event": "offense",
+   "what": "The statute directs an enhancement for a threat against a school entity or an institution of higher education. The app asks about it and adds 1 point only after a yes. It calls the point provisional, because the Commission has adopted no rule of its own.",
+   "held": "both",
+   "said": true,
+   "finding": "schoolTarget",
+   "lines": [
+    "L0124-L0126",
+    "L2295-L2297"
+   ],
+   "rules": [],
+   "outputs": [
+    "score",
+    "range"
+   ],
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 2706(d.1), (e); Act 75 of 2026",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.006.000..HTM",
+     "status": "in force"
+    },
+    {
+     "cite": "204 Pa. Code § 303a.3(b)(4)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/204/chapter303a/s303a.3.html",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: the school change turns on the day of the threat: December 20 against December 21, 2026"
+  },
+  {
+   "id": "acts-2026-12-21",
+   "title": "Other acts in force from December 21, 2026",
+   "date": "2026-12-21",
+   "event": "offense",
+   "what": "Act 81 changes a definition in 18 Pa.C.S. § 5702. Act 62 concerns § 4905(d). Act 82 changes 75 Pa.C.S. §§ 1505 and 1508. Section 3345(k) and (l) add driver education. No output of this app changes.",
+   "held": "both",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "Act 81 of 2026",
+     "url": "https://pls-govtrac.s3.us-east-2.amazonaws.com/bill_documents/2025R/hb2299-text-pn3019.html",
+     "status": "in force"
+    },
+    {
+     "cite": "75 Pa.C.S. § 3345(k), (l)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/75/75.PDF",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  },
+  {
+   "id": "act-18-2026",
+   "title": "Police animals of the Office of Attorney General",
+   "date": "2026-12-26",
+   "until": "2026-12-27",
+   "event": "offense",
+   "what": "The definition of a police animal in 18 Pa.C.S. § 5531 also covers the animals of the Office of Attorney General. The scores in § 5548 do not change.",
+   "held": "both",
+   "why": "December 26, 2026 is a Saturday, and whether the weekend moves a start day is not settled.",
+   "lines": [
+    "L1010",
+    "L2523-L2525"
+   ],
+   "rules": [
+    "civ-restitution-police-animal"
+   ],
+   "outputs": [
+    "restitution"
+   ],
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. §§ 5531, 5548; Act 18 of 2026",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.055.048.000..HTM",
+     "status": "in force"
+    },
+    {
+     "cite": "1 Pa.C.S. § 1908",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.008.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that passed after the check marks what it touches, even inside 60 days"
+  },
+  {
+   "id": "rule-590-2027",
+   "title": "What the court must ask before a plea",
+   "date": "2027-01-01",
+   "event": "hearing",
+   "posted": "2026-08-15",
+   "what": "Pa.R.Crim.P. 590 itself lists what the record of a plea has to show. The day of the plea hearing decides which text applies. The order says nothing about pending cases.",
+   "held": "both",
+   "said": true,
+   "lines": [],
+   "rules": [],
+   "outputs": [
+    "plea"
+   ],
+   "authority": [
+    {
+     "cite": "Pa.R.Crim.P. 590, as amended by Order No. 564 (Aug. 3, 2026), 56 Pa.B. 5398",
+     "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-33/1155.html",
+     "status": "future"
+    },
+    {
+     "cite": "Pa.R.J.A. 104, 114(b)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s114.html",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a plea hearing on December 31, 2026 and one on January 1, 2027 get different lists"
+  },
+  {
+   "id": "federal-relief-2027",
+   "title": "Applications to restore federal firearm rights",
+   "date": "2027-01-04",
+   "event": "filing",
+   "what": "The Justice Department takes more applications under 18 U.S.C. § 925(c) from this day. The rule itself took effect in September 2026.",
+   "held": "both",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "fa-fed-g1",
+    "fa-fed-g1-dui",
+    "fa-fed-g1-repeat",
+    "fa-fed-g1-business",
+    "fa-fed-g1-unknown",
+    "fa-fed-g9",
+    "fa-fed-g9-review"
+   ],
+   "outputs": [
+    "relief"
+   ],
+   "authority": [
+    {
+     "cite": "18 U.S.C. § 925(c); 28 C.F.R. pt. 107, 91 Fed. Reg. 54054",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16981.htm",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: every entry of the table names its event, its side, its source and its test"
+  },
+  {
+   "id": "act-87-2026",
+   "title": "Child abuse exclusions and mandated reporters",
+   "date": "2027-01-20",
+   "event": "offense",
+   "what": "The act changes what is left out of child abuse and who must report it. Its text could not be opened, so nothing here holds it.",
+   "held": "before",
+   "lines": [
+    "L1189"
+   ],
+   "rules": [
+    "civ-custody-founded-report",
+    "childcare-founded-report",
+    "educator-founded-report"
+   ],
+   "outputs": [
+    "note",
+    "work",
+    "custody"
+   ],
+   "authority": [
+    {
+     "cite": "Act 87 of 2026, 23 Pa.C.S. ch. 63",
+     "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-46/1672.html",
+     "status": "not opened"
+    }
+   ],
+   "verified": {
+    "by": "Date read in the official list of acts. The act itself was not opened. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: an act that could not be opened leaves no definite result from its first day"
+  },
+  {
+   "id": "act-84-2026",
+   "title": "Child Victim Recovery Fee after a conviction",
+   "date": "2027-04-20",
+   "event": "plea",
+   "what": "One fee for each covered offense: $1,000 for a felony, $400 for a misdemeanor. The court is a court of common pleas. The fee may not reduce restitution.",
+   "held": "both",
+   "begins": true,
+   "open": {
+    "offense": "The act does not say whether it reaches an offense from before that day."
+   },
+   "later": {
+    "sentencing": "The act does not say what applies to a plea before that day and a sentence on or after it."
+   },
+   "either": "act-84-2026-program",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "cost-child-victim"
+   ],
+   "needs": {
+    "cost-child-victim": ""
+   },
+   "outputs": [
+    "costs"
+   ],
+   "authority": [
+    {
+     "cite": "Act 84 of 2026, §§ 2, 3, 10",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0084..HTM",
+     "status": "future"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: the fee for child victims goes by the conviction or by the day of acceptance"
+  },
+  {
+   "id": "act-84-2026-program",
+   "title": "Child Victim Recovery Fee in a diversion program",
+   "date": "2027-04-20",
+   "event": "program",
+   "what": "The fee is $250 for each covered offense in ARD or another diversion program. It is set when the person is accepted.",
+   "held": "both",
+   "begins": true,
+   "open": {
+    "offense": "The act does not say whether it reaches an offense from before that day."
+   },
+   "either": "act-84-2026",
+   "said": true,
+   "lines": [],
+   "rules": [
+    "cost-child-victim"
+   ],
+   "needs": {
+    "cost-child-victim": ""
+   },
+   "outputs": [
+    "costs"
+   ],
+   "authority": [
+    {
+     "cite": "Act 84 of 2026, §§ 2, 3, 10",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0084..HTM",
+     "status": "future"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: the fee for child victims goes by the conviction or by the day of acceptance"
+  },
+  {
+   "id": "act-3-2026",
+   "title": "Proof of insurance",
+   "date": "2027-08-11",
+   "event": "offense",
+   "what": "Changes to 75 Pa.C.S. §§ 1786 and 1786.1. No output of this app changes.",
+   "held": "both",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. §§ 1786, 1786.1; Act 3 of 2026",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/75/75.PDF",
+     "status": "future"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  },
+  {
+   "id": "fdic-amounts-2027",
+   "title": "Dollar limits for bank work are adjusted",
+   "date": "2027-10-01",
+   "event": "plea",
+   "what": "The $3,500 and $1,225 limits are first adjusted on this day. The later amounts are not known yet.",
+   "held": "before",
+   "lines": [],
+   "rules": [
+    "banking-dishonesty-misdemeanor"
+   ],
+   "outputs": [
+    "work"
+   ],
+   "authority": [
+    {
+     "cite": "12 C.F.R. § 314.1(b)(2)",
+     "url": "https://www.ecfr.gov/current/title-12/section-303.227",
+     "status": "future"
+    }
+   ],
+   "verified": {
+    "by": "One source reading for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: an act that could not be opened leaves no definite result from its first day"
+  },
+  {
+   "id": "act-89-2026",
+   "title": "Passing a school bus: new fines and points",
+   "date": "2027-10-22",
+   "event": "offense",
+   "what": "New fines in 75 Pa.C.S. § 3345(j) and points in § 1535(a). This app has no line for the offense. The official file already prints the later fines.",
+   "held": "none",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "75 Pa.C.S. §§ 1535(a), 3345(j); Act 89 of 2026, § 3",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/75/75.PDF",
+     "status": "future"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  },
+  {
+   "id": "act-36-2026-interlock",
+   "title": "Ignition interlock before the license comes back",
+   "date": "2027-11-20",
+   "until": "2027-11-21",
+   "event": "license",
+   "what": "The term becomes one year or 18 months, only the vehicles the person will drive need the device, and any one condition on a changed list lifts the requirement.",
+   "held": "both",
+   "why": "November 20, 2027 is a Saturday, and whether the weekend moves a start day is not settled. Confirm the day with PennDOT.",
+   "open": {
+    "always": "The act does not say who gets which term. For the parts that start November 20, 2027, it does not say how they apply to an offense, conviction or suspension before that day."
+   },
+   "said": true,
+   "lines": [],
+   "rules": [
+    "interlock-required",
+    "interlock-first-general",
+    "interlock-first-bac",
+    "interlock-first-required",
+    "interlock-first-graded",
+    "interlock-following-diversion",
+    "interlock-companion"
+   ],
+   "same": [
+    "interlock-first-general",
+    "interlock-first-bac"
+   ],
+   "outputs": [
+    "interlock"
+   ],
+   "authority": [
+    {
+     "cite": "Act 36 of 2026, §§ 8, 12(4); 75 Pa.C.S. § 3805",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "status": "future"
+    },
+    {
+     "cite": "1 Pa.C.S. §§ 1908, 1910",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.008.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: the license step decides the interlock: November 19 against November 20, 2027"
+  },
+  {
+   "id": "act-36-2026-license",
+   "title": "Ignition interlock driver’s license",
+   "date": "2027-11-20",
+   "until": "2027-11-21",
+   "event": "license",
+   "what": "The ignition interlock limited license under § 1556 ends. An ignition interlock driver’s license under § 3805.1 takes its place.",
+   "held": "both",
+   "why": "November 20, 2027 is a Saturday, and whether the weekend moves a start day is not settled. Confirm the day with PennDOT.",
+   "open": {
+    "offense": "For the parts that start November 20, 2027, the act does not say how they apply to an offense, conviction or suspension before that day."
+   },
+   "said": true,
+   "lines": [],
+   "rules": [
+    "lic-dui-first-general",
+    "lic-dui-first-bac",
+    "lic-dui-18",
+    "lic-dui-12-first",
+    "lic-dui-12-repeat",
+    "lic-dui-following-diversion-12",
+    "lic-dui-following-diversion-general",
+    "lic-dui-refusal",
+    "lic-dui-ard",
+    "lic-dui-beside-homicide"
+   ],
+   "same": [
+    "lic-dui-first-general",
+    "lic-dui-first-bac",
+    "lic-dui-18",
+    "lic-dui-12-first",
+    "lic-dui-12-repeat",
+    "lic-dui-following-diversion-12",
+    "lic-dui-following-diversion-general",
+    "lic-dui-refusal",
+    "lic-dui-ard",
+    "lic-dui-beside-homicide"
+   ],
+   "outputs": [
+    "relief"
+   ],
+   "authority": [
+    {
+     "cite": "Act 36 of 2026, §§ 5, 9, 12(4); 75 Pa.C.S. §§ 1556, 3805.1",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "status": "future"
+    },
+    {
+     "cite": "1 Pa.C.S. §§ 1908, 1910",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.008.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: the license step decides the interlock: November 19 against November 20, 2027"
+  },
+  {
+   "id": "act-36-2026-3808",
+   "title": "Driving without the required interlock",
+   "date": "2027-11-20",
+   "until": "2027-11-21",
+   "event": "offense",
+   "what": "Section 3808 names the new license in place of the old one. The grades, fines and jail terms stay the same.",
+   "held": "both",
+   "why": "November 20, 2027 is a Saturday, and whether the weekend moves a start day is not settled.",
+   "said": true,
+   "lines": [
+    "L1783-L1784",
+    "L2678"
+   ],
+   "rules": [
+    "interlock-violation-extension",
+    "interlock-tampering-extension",
+    "lic-interlock-violation"
+   ],
+   "same": [
+    "interlock-violation-extension",
+    "interlock-tampering-extension",
+    "lic-interlock-violation"
+   ],
+   "outputs": [
+    "interlock",
+    "license"
+   ],
+   "authority": [
+    {
+     "cite": "Act 36 of 2026, §§ 10, 12(4); 75 Pa.C.S. § 3808",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "status": "future"
+    },
+    {
+     "cite": "1 Pa.C.S. §§ 1908, 1910",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.008.000..HTM",
+     "status": "in force"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: the license step decides the interlock: November 19 against November 20, 2027"
+  },
+  {
+   "id": "act-36-2026-parking",
+   "title": "Private parking lots",
+   "date": "2028-04-20",
+   "event": "offense",
+   "what": "75 Pa.C.S. § 3356 begins. No output of this app changes.",
+   "held": "both",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "Act 36 of 2026, § 12(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "status": "future"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  },
+  {
+   "id": "act-36-2026-portal",
+   "title": "Online interlock service",
+   "date": "2029-09-20",
+   "event": "now",
+   "what": "75 Pa.C.S. § 3805.2 begins. No output of this app changes.",
+   "held": "both",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "Act 36 of 2026, § 12(1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+     "status": "future"
+    }
+   ],
+   "verified": {
+    "by": "Two source readings for this repair. No attorney has approved it.",
+    "on": "2026-12-25"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  }
+ ],
+ "authorities": [
+  {
+   "cite": "Commonwealth v. Oglesby, 2026 PA Super 62",
+   "find": "2026 PA Super 62",
+   "status": "review granted",
+   "on": "2026-10-06",
+   "note": "No. 133 EAL 2026. Reported in a later opinion. The order itself was not opened.",
+   "url": "https://storage.courtlistener.com/pdf/2026/12/04/com._v._engle_s..pdf"
+  },
+  {
+   "cite": "Commonwealth v. Clayborne, 2026 PA Super 61",
+   "find": "2026 PA Super 61",
+   "status": "review granted",
+   "on": "2026-10-20",
+   "note": "No. 229 MAL 2026. Reported in a later opinion. The order itself was not opened.",
+   "url": "https://storage.courtlistener.com/pdf/2026/12/04/com._v._engle_s..pdf"
+  },
+  {
+   "cite": "Commonwealth v. Goodwin, 2026 PA Super 54",
+   "find": "2026 PA Super 54",
+   "status": "en banc pending",
+   "on": "2026-05-29",
+   "note": "The Superior Court is looking at its rule again in Ruedas, Nos. 2075–77 EDA 2024, and Butler, No. 300 EDA 2025. Reported in a later opinion. The order itself was not opened.",
+   "url": "https://storage.courtlistener.com/pdf/2026/07/29/com._v._lathrop_c..pdf"
+  },
+  {
+   "cite": "Commonwealth v. Myers, 324 A.3d 528 (Pa. Super. 2024) (en banc)",
+   "find": "324 A.3d 528",
+   "status": "review granted",
+   "on": "2025-04-07",
+   "note": "Appeal granted, 336 A.3d 256 (Pa. 2025).",
+   "url": "https://static.case.law/a2d/887/html/0317-01.html"
+  },
+  {
+   "cite": "Commonwealth v. Coffey, No. 103 EAL 2026",
+   "find": "103 EAL 2026",
+   "status": "review granted",
+   "on": "2026-09-29",
+   "note": "On life without parole for second-degree murder.",
+   "url": ""
+  },
+  {
+   "cite": "Commonwealth v. Jones, 2026 PA Super 283",
+   "find": "2026 PA Super 283",
+   "status": "further review open",
+   "on": "2026-12-24",
+   "note": "Filed December 24, 2026.",
+   "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S41025-26o%20-%20107047271386062631.pdf?cb=1"
+  },
+  {
+   "cite": "In re Tarselli, 2026 PA Super 284",
+   "find": "2026 PA Super 284",
+   "status": "further review open",
+   "on": "2026-12-24",
+   "note": "Filed December 24, 2026.",
+   "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S28023-26o%20-%20107047324386064652.pdf?cb=1"
+  },
+  {
+   "cite": "Commonwealth v. Fleissner, 2026 PA Super 260",
+   "find": "2026 PA Super 260",
+   "status": "further review open",
+   "on": "2026-11-30",
+   "note": "Filed November 30, 2026. The time to ask for review runs to at least December 30, 2026.",
+   "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A13017-26o%20-%20107014631382956917.pdf"
+  },
+  {
+   "cite": "Williams v. Attorney General, No. 24-1091 (3d Cir. Oct. 13, 2026) (en banc)",
+   "find": "24-1091",
+   "status": "further review open",
+   "on": "2026-10-13",
+   "note": "Review by the Supreme Court is still possible.",
+   "url": "https://www2.ca3.uscourts.gov/opinarch/241091p.pdf"
+  },
+  {
+   "cite": "United States v. Bost, No. 24-1719 (3d Cir. Oct. 13, 2026) (en banc)",
+   "find": "24-1719",
+   "status": "further review open",
+   "on": "2026-10-13",
+   "note": "Review by the Supreme Court is still possible.",
+   "url": "https://www2.ca3.uscourts.gov/opinarch/241719p.pdf"
+  },
+  {
+   "cite": "Commonwealth v. Molnar, 2026 PA Super 256",
+   "find": "2026 PA Super 256",
+   "status": "further review open",
+   "on": "2026-11-23",
+   "note": "Filed November 23, 2026, with one dissent. Whether reargument or an appeal was asked for is not known.",
+   "url": "https://storage.courtlistener.com/pdf/2026/11/23/com._v._molnar_r..pdf"
+  },
+  {
+   "cite": "United States v. White, No. 22-2197 (3d Cir. Nov. 6, 2026)",
+   "find": "22-2197",
+   "status": "further review open",
+   "on": "2026-11-06",
+   "note": "Review by the Supreme Court is still possible.",
+   "url": "https://www2.ca3.uscourts.gov/opinarch/222197p.pdf"
+  },
+  {
+   "cite": "Islam v. Att’y Gen., No. 25-1101 (3d Cir. Oct. 14, 2026)",
+   "find": "25-1101",
+   "status": "further review open",
+   "on": "2026-10-14",
+   "note": "Review by the Supreme Court is still possible.",
+   "url": "https://www2.ca3.uscourts.gov/opinarch/251101p.pdf"
+  },
+  {
+   "cite": "Aberha v. Blanche, No. 24-3126 (9th Cir. Dec. 10, 2026)",
+   "find": "24-3126",
+   "status": "further review open",
+   "on": "2026-12-10",
+   "note": "Rehearing and review by the Supreme Court are still possible.",
+   "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/10/24-3126.pdf"
+  },
+  {
+   "cite": "37 Pa. Code § 80.1, 56 Pa.B. 6490",
+   "find": "56 Pa.B. 6490",
+   "status": "proposed",
+   "on": "2026-10-03",
+   "note": "A proposed rule of the Parole Board. It has no force yet. 61 Pa.C.S. § 6137.2(d) is in force.",
+   "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-40/1445.html"
+  },
+  {
+   "cite": "Act 87 of 2026",
+   "find": "Act 87 of 2026",
+   "status": "not opened",
+   "on": "2026-12-25",
+   "note": "Every source tried refused. The title, the date and the 90 days come from the official list of acts.",
+   "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-46/1672.html"
+  },
+  {
+   "cite": "Commonwealth v. Charles-Richardson, 2026 PA Super 27",
+   "find": "2026 PA Super 27",
+   "status": "not opened",
+   "on": "2026-12-25",
+   "note": "On probation that has not started. Seen only in an article.",
+   "url": ""
+  },
+  {
+   "cite": "Commission on Sentencing, staff supplement of December 2026, pp. 30–33",
+   "find": "staff supplement of December 2026",
+   "status": "staff view, not law",
+   "on": "2026-12-25",
+   "note": "It counts one point for each of the new enhancements, and it says that it is no formal action and no legal opinion. The Commission has adopted no rule.",
+   "url": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "usc",
+   "federal": true,
+   "name": "United States Code",
+   "find": "U\\.S\\.C\\.",
+   "through": "Pub. L. 119-162 (Dec. 17, 2026), except Pub. L. 119-155",
+   "day": "2026-12-17",
+   "note": "The official list of acts already names later laws, up to Pub. L. 119-164. They were not read.",
+   "url": "https://uscode.house.gov/classification/tbl119pl_2nd.html"
+  },
+  {
+   "id": "cfr",
+   "federal": true,
+   "name": "Code of Federal Regulations",
+   "find": "C\\.F\\.R\\.",
+   "through": "December 22, 2026",
+   "day": "2026-12-22",
+   "note": "No issue of the Federal Register for December 24, 2026 could be opened.",
+   "url": "https://www.ecfr.gov/current"
+  },
+  {
+   "id": "bia",
+   "federal": true,
+   "name": "Board of Immigration Appeals",
+   "find": "I&N Dec\\.",
+   "through": "December 18, 2026",
+   "day": "2026-12-18",
+   "note": "Volume 30, latest decision found.",
+   "url": "https://www.justice.gov/eoir/volume-30"
+  },
+  {
+   "id": "acts",
+   "name": "Acts of the General Assembly",
+   "find": "",
+   "through": "Act 119 of 2026 (Nov. 23, 2026)",
+   "day": "2026-11-23",
+   "note": "Acts signed in December 2026 cannot be ruled out until the January 2027 lists appear.",
+   "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-50/1796.html"
+  },
+  {
+   "id": "guidelines",
+   "name": "Sentencing guidelines, 204 Pa. Code ch. 303a",
+   "find": "303a",
+   "through": "56 Pa.B. 6640 (Oct. 3, 2026)",
+   "day": "2026-10-03",
+   "note": "No 2026 amendment was found. The Commission’s list of new offenses is dated September 22, 2026.",
+   "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/204/chapter303a/s303a.8.html"
+  }
+ ],
+ "postings": [
+  {
+   "page": "234 Pa. Code § 590",
+   "shows": "only the text for hearings from January 1, 2027",
+   "ahead": true,
+   "change": "rule-590-2027",
+   "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/234/chapter5/s590.html"
+  },
+  {
+   "page": "75 Pa.C.S. §§ 1556, 3805",
+   "shows": "the text for license steps from November 20, 2027",
+   "ahead": true,
+   "change": "act-36-2026-interlock",
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/75/75.PDF"
+  },
+  {
+   "page": "75 Pa.C.S. § 3345",
+   "shows": "the fines for violations from October 22, 2027",
+   "ahead": true,
+   "change": "act-89-2026",
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/75/75.PDF"
+  },
+  {
+   "page": "204 Pa. Code § 303a.9",
+   "shows": "lines for 18 Pa.C.S. § 5902(b) to (e), which ended on September 17, 2026",
+   "ahead": false,
+   "change": "act-41-2026",
+   "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/204/chapter303a/s303a.9.html"
+  },
+  {
+   "page": "Pa.R.J.A. 103",
+   "shows": "a history that ends in 2021, although an order of October 23, 2026 changed the rule",
+   "ahead": false,
+   "change": "",
+   "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s103.html"
+  }
+ ]
+}

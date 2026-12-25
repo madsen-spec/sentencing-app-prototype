@@ -74,50 +74,139 @@ export const SUBJECTS = {
   'treatment-program': 'State Drug Treatment Program',
   'restrictive-probation': 'Restrictive probation',
   ard: 'ARD',
+  'without-verdict': 'Probation without verdict',
   place: 'County or state',
   reentry: 'Reentry supervision',
+  'short-parole': 'Short sentence parole',
   'probation-review': 'Probation review',
-  costs: 'Added costs',
+  costs: 'Fines and costs',
   merger: 'Merger',
   'record-clearing': 'Record clearing',
 };
-/* What the user can say about the person, and the subjects each answer brings to the top. */
+/* What the user can say about the person, and the subjects each answer brings to the top. An answer is true, false, or missing: a question nobody asked is not a no.
+   q: the question, where the label is too short for one. why: what hangs on it. ask: its name in the list of what is still to be asked. soon: a deadline or detention can hang on it. apart: it stands beside the charges, so it is asked whatever they are, and no rule is listed under it. */
 export const FLAGS = [
-  { id: 'noncitizen', label: 'Not a U.S. citizen', row: 'Immigration', subjects: ['immigration'] },
+  {
+    id: 'noncitizen',
+    label: 'Not a U.S. citizen',
+    q: 'Not a U.S. citizen, or not sure',
+    why: 'Immigration advice comes before a plea. An arrest alone can lead to detention.',
+    ask: 'citizenship',
+    soon: true,
+    row: 'Immigration',
+    subjects: ['immigration'],
+  },
   {
     id: 'gun',
     label: 'Owns firearms',
+    q: 'Owns or keeps firearms, or has a license to carry',
+    ask: 'firearms',
+    soon: true,
+
     row: 'Firearms',
     subjects: ['pa-firearms', 'fed-firearms', 'ltcf', 'other-weapons', 'gun-dealer'],
   },
-  { id: 'cdl', label: 'Commercial driver', row: 'Commercial license', subjects: ['cdl'] },
-  { id: 'licensed', label: 'Licensed or regulated work', row: 'License or job', subjects: [] },
+  {
+    id: 'cdl',
+    label: 'Commercial driver',
+    q: 'Drives commercially, or has a commercial license',
+    ask: 'commercial driving',
+    row: 'Commercial license',
+    subjects: ['cdl'],
+  },
+  {
+    id: 'licensed',
+    label: 'Licensed or regulated work',
+    ask: 'licensed work',
+    row: 'License or job',
+    subjects: [],
+  },
   {
     id: 'children',
     label: 'Works with children',
+    q: 'Works or volunteers with children',
+    why: 'Or has or lives in a foster, adoptive or host home. Written notice can be due within 72 hours of an arrest.',
+    ask: 'work with children',
+    soon: true,
     row: 'Work with children',
     subjects: ['childcare', 'school', 'educator'],
   },
   {
     id: 'elder',
     label: 'Works in health or elder care',
+    ask: 'health and elder care',
     row: 'Health and elder care',
     subjects: ['eldercare', 'health-exclusion'],
   },
-  { id: 'family', label: 'Custody case', row: 'Child custody', subjects: ['custody'] },
+  {
+    id: 'family',
+    label: 'Custody case',
+    q: 'Custody case or custody order',
+    ask: 'custody',
+    soon: true,
+
+    row: 'Child custody',
+    subjects: ['custody'],
+  },
+  {
+    id: 'order',
+    label: 'Protection order',
+    q: 'Protection order against the person, or accused of breaking one',
+    why: 'An order is a case of its own. It can bar guns and contact, and start a time of 24 hours.',
+    ask: 'protection orders',
+    soon: true,
+
+    apart: true,
+    row: 'Protection order',
+    subjects: [],
+  },
   {
     id: 'publicjob',
     label: 'Public employee',
+    ask: 'public employment',
     row: 'Public employment',
     subjects: ['pension', 'public-office', 'police'],
   },
-  { id: 'military', label: 'Military', row: 'Military service', subjects: ['military', 'fed-firearms'] },
+  {
+    id: 'military',
+    label: 'Military',
+    q: 'In the military, the Guard or the Reserve',
+    ask: 'military service',
+    row: 'Military service',
+    subjects: ['military', 'fed-firearms'],
+  },
   {
     id: 'housing',
     label: 'Public housing or benefits',
+    ask: 'housing and benefits',
     row: 'Housing and benefits',
     subjects: ['housing', 'benefits'],
   },
+];
+/* The order in which they are asked: what can have a deadline comes first. */
+export const ASK = [
+  'children',
+  'gun',
+  'noncitizen',
+  'family',
+  'order',
+  'cdl',
+  'licensed',
+  'elder',
+  'publicjob',
+  'military',
+  'housing',
+];
+/* The roles with children, for the notices that go with them (engine/duties.mjs). More than one can be true. */
+export const ROLES = [
+  ['employee', 'Paid work with children'],
+  ['volunteer', 'Volunteer work with children'],
+  ['school', 'School employee or applicant'],
+  ['daycare', 'Child day-care center or home'],
+  ['foster', 'Foster or adoptive parent, or applying'],
+  ['resident', 'Lives in a foster or adoptive home'],
+  ['host', 'Lives in a host, family living or community home'],
+  ['edge', 'Something close to these'],
 ];
 /* Work that is licensed or screened outside the state boards. One is chosen like a board and kept beside the boards as “job:” and its subject. */
 export const JOBS = [
@@ -158,3 +247,13 @@ export const HEALTH = new Set([
 ]);
 export const STATUS = { yes: 'Applies', depends: 'Depends', review: 'Review', none: 'None found', off: 'Not covered' };
 export const RANK = { yes: 3, depends: 2, review: 1, none: 0, off: 0 };
+/* The subjects of the rules that matter to this client: the boards and jobs the lawyer named, and the roles that were marked. */
+export function subjectsFor(profile) {
+  const p = profile || {},
+    chosen = p.licensed ? p.boards || [] : [];
+  return new Set([
+    ...chosen.map(subjectOf),
+    ...(chosen.some(x => HEALTH.has(x)) ? ['health-license', 'health-exclusion'] : []),
+    ...FLAGS.filter(f => p[f.id]).flatMap(f => f.subjects),
+  ]);
+}

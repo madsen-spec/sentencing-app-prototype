@@ -1,4 +1,6 @@
 {
-  "note": "The public address of the test site, with a slash at the end. tools/site.mjs prints it in the plain-text copies, where a short link would lead nowhere.",
-  "address": "https://madsen-spec.github.io/sentencing-app-prototype/"
+  "note": "address: the public address of the test site, with a slash at the end. tools/site.mjs prints it in the plain-text copies, where a short link would lead nowhere. first: where the first test version stands. store: the first word of every name under which this site keeps something in a browser. The first test version stands one folder up, and a browser gives all pages of one address the same store.",
+  "address": "https://madsen-spec.github.io/sentencing-app-prototype/v2/",
+  "first": "https://madsen-spec.github.io/sentencing-app-prototype/",
+  "store": "colloquy2"
 }

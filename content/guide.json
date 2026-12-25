@@ -168,7 +168,7 @@
   "group": "Scoring",
   "body": [
    "The score runs from 0 to 4. It depends on the most serious prior group and the number of priors in that group.",
-   "Summary offenses, ARD, probation without verdict and contempt are not scored. A prior that raised the grade or maximum of a later conviction is not scored, and prior DUIs are not scored at a DUI sentencing. The court may still consider unscored history when choosing a sentence.",
+   "Summary offenses, ARD, probation without verdict and contempt are not scored. A prior that raised the grade or maximum of a later conviction is not scored on that conviction. Whether it also drops out of the other charges is an open question. Prior DUI convictions are not scored on a DUI charge. They can still count on the other charges. The court may still consider unscored history when choosing a sentence.",
    "Older priors drop out of the score after set periods. For adults, a Group 1 misdemeanor lapses 10 years after the conviction date.",
    "The longer periods must be free of any new felony or misdemeanor. For adult convictions they run from the first release from confinement, or from sentencing when there was no confinement. A new offense during the period can keep the prior in the score.",
    "Juvenile adjudications have their own periods in 204 Pa. Code § 303a.4(c)(2). A Group 2 adjudication is removed at age 25. For Groups 3 and 4, a crime-free period runs from the last adjudication or conviction."
@@ -232,7 +232,8 @@
   "group": "Scoring",
   "body": [
    "An enhancement raises the offense gravity score when the court finds a listed fact by a preponderance of the evidence. The score cannot pass 30 this way. These adjustments do not apply at Levels G and H.",
-   "An enhancement does not apply when the fact is already an element of the crime or already built into the score.",
+   "An enhancement does not apply when the fact is already an element of the crime, is already built into the score, or was already counted another way.",
+   "The app asks for each fact on the charge, and how it is known. A fact that is only alleged is not counted. While a finding that belongs to one offense is open, the app shows both results. For a weapon, a school zone, a gang or a household member the figures are the ones without it, and the app names what nobody has answered.",
    "The weapon enhancement excludes certain offenses, including possessing an instrument of crime and Firearms Act violations."
   ],
   "bullets": [
@@ -240,7 +241,8 @@
    "School zone: drug manufacture, delivery or possession with intent within 250 feet of the property of an elementary or secondary school.",
    "Criminal gang: crimes of violence, and drug manufacture, delivery or possession with intent, in association with a gang.",
    "Domestic violence: listed offenses against a family or household member.",
-    "New enhancement: 1 point when the legislature enacts one that the guidelines do not yet cover, such as a mandated reporter in a sexual corruption of minors case."
+   "Some offenses have their own: arson, burglary and trespass with harm to a domestic animal, human trafficking, sexual extortion, and sexual abuse of children.",
+   "New enhancement: 1 point when the legislature enacts one that the guidelines do not yet cover. The app has three: a mandated reporter in a sexual corruption of minors case, a threat against a school or college, and a handheld-device conviction with a fatal or injury crash. The point is provisional until the Commission acts."
   ],
   "authority": [
    {
@@ -314,8 +316,18 @@
   "group": "Limits",
   "body": [
    "A probation term may not exceed the maximum confinement allowed for the offense. The guidelines encourage a total of no more than 5 years.",
-   "Act 44 of 2023 added review conferences. A misdemeanor is reviewed at 2 years or halfway, whichever is sooner. A felony is reviewed at 4 years or halfway. No review happens before 12 months.",
-   "Homicide, crimes of violence, registrable sexual offenses, stalking and family assault are excluded."
+   "Act 44 of 2023 added review conferences for probation imposed on or after June 11, 2024. A misdemeanor is reviewed at 2 years or halfway, whichever is sooner. A felony is reviewed at 4 years or halfway. The date is never less than 12 months from the original sentencing date, and the conference is due within 60 days. For probation imposed before that day the act calls for a different review, which may already be due.",
+   "Consecutive terms are added together. The 4 years apply to the total if one count is a felony, or if the counts rest on separate conduct in separate episodes.",
+   "The court then ends probation unless the statute gives a reason to continue. A conviction for a felony or a first- or second-degree misdemeanor committed on probation prevents that, although the conference is still held. After a listed violation in the last 6 months, a conference is held 6 months after the violation.",
+   "Homicide, crimes of violence, registrable sexual offenses, stalking, and simple assault against a family or household member are excluded if probation is imposed for them. It is not settled whether another count in the same sentence can still be reviewed.",
+   "The court keeps its separate power under § 9771 to end probation or ease its conditions at any time, also for an excluded offense. A request for that needs the defendant’s own motion."
+  ],
+  "bullets": [
+   "Misdemeanor, 24 months of probation: eligible after 12 months.",
+   "Misdemeanor, 36 months: eligible after 18 months.",
+   "Misdemeanor, 60 months: eligible after 24 months.",
+   "Felony, 60 months: eligible after 30 months.",
+   "Felony, 120 months: eligible after 48 months."
   ],
   "authority": [
    {
@@ -325,6 +337,18 @@
    {
     "cite": "42 Pa.C.S. § 9774.1",
     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9771",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM"
+   },
+   {
+    "cite": "Commonwealth v. Mitchell, 2026 PA Super 167",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S18042-26o%20-%20106872920368438215.pdf?cb=1"
+   },
+   {
+    "cite": "Commonwealth v. Seals, 2026 PA Super 29 (en banc)",
+    "url": "https://www.pacourts.us/assets/opinions/superior/out/J-E03005-25%20Final%20Opinion%202.pdf"
    },
    {
     "cite": "204 Pa. Code § 303a.7(e)",
@@ -411,12 +435,27 @@
   "group": "Imposing sentence",
   "body": [
    "Credit is given for all time in custody on the charge for which the sentence is imposed, or on the conduct behind that charge. It counts against both the minimum and the maximum.",
-   "Credit also carries over when a person is resentenced for the same act, when one of several sentences is set aside, and when an arrest on one charge is followed by prosecution on another based on conduct before that arrest. In that last case, time already credited to another sentence does not count again."
+   "Credit also carries over when a person is resentenced for the same act, when one of several sentences is set aside, and when an arrest on one charge is followed by prosecution on another based on conduct before that arrest. In that last case, time already credited to another sentence does not count again.",
+   "If the older case ends only in probation, time held on a probation detainer for the same conduct as the new charge goes to the new sentence, even after bail was posted. Commonwealth v. Phillips, 344 A.3d 360 (Pa. 2025). Time held only on a Parole Board detainer goes to the old sentence. Gaito v. Pa. Board of Probation and Parole, 412 A.2d 568 (Pa. 1980). Which rule applies when a Parole Board detainer rests on the same conduct is not settled.",
+   "The same day is never credited to two separate sentences. Commonwealth v. Ellsworth, 97 A.3d 1255 (Pa. Super. 2014). Time spent on probation earns no credit.",
+   "Backtime is what is left of an old sentence after parole is revoked. It is time still owed, and a day that counts toward it does not also count toward the new sentence. For a person paroled from state prison, a new state term follows it and a new county term comes first."
   ],
   "authority": [
    {
     "cite": "42 Pa.C.S. § 9760",
     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.060.000..HTM"
+   },
+   {
+    "cite": "Commonwealth v. Phillips, 344 A.3d 360 (Pa. 2025)",
+    "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-55B-2025mo%20-%20106530142329833404.pdf?cb=1"
+   },
+   {
+    "cite": "Walker v. Pa. Parole Board, No. 1201 C.D. 2025 (Pa. Cmwlth. June 2, 2026) (unreported), quoting Gaito",
+    "url": "https://www.pacourts.us/assets/opinions/Commonwealth/out/1201CD25_6-2-26.pdf?cb=1"
+   },
+   {
+    "cite": "61 Pa.C.S. § 6138(a)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.038.000..HTM"
    }
   ]
  },
@@ -426,8 +465,11 @@
   "group": "Imposing sentence",
   "body": [
    "After revocation the court has the sentencing options it had at the first sentencing. It must give due consideration to time served on probation.",
-   "There is a presumption against total confinement for a technical violation. Confinement requires a proven threat to public safety with no safe alternative, or a listed violation such as assaultive conduct, weapons or absconding.",
-   "Even then, the caps are 14 days for a first technical violation and 30 days for a second. Up to 30 more days can be added when needed for a court-ordered treatment evaluation or program. A third violation opens every original option.",
+   "There is a presumption against total confinement for a technical violation. Confinement requires a proven threat to public safety with no safe alternative, or a violation that was sexual or assaultive or involved a weapon or drug dealing. Absconding, or three separate failures to follow conditions, is enough only if no safe alternative exists.",
+   "Even then, the caps are 14 days for a first technical violation and 30 days for a second. Up to 30 more days can be added when needed for a court-ordered treatment evaluation or program. A third violation opens every original option, up to the statutory maximum.",
+   "Only a violation that a judge found counts as an earlier one. Commonwealth v. Oglesby, 2026 PA Super 62 (review granted). It counts whatever sentence followed, and the count does not reset. Commonwealth v. Yarnish, 2026 PA Super 213. Several heard at one first hearing count as one. Commonwealth v. Goodwin, 2026 PA Super 54 (en banc pending). Oglesby and Goodwin are under review, so the counting can change.",
+   "Confinement without the required findings is an illegal sentence. Commonwealth v. Seals, 2026 PA Super 29 (en banc).",
+   "Probation cannot be revoked for conduct before the term began or after it ended. Commonwealth v. Rosario, 294 A.3d 338 (Pa. 2023); Commonwealth v. Hitchner, No. 69 MAP 2024 (Pa. July 21, 2026).",
    "A new conviction can also support confinement, and these caps do not apply to it. Separate resentencing guidelines apply."
   ],
   "authority": [
@@ -438,6 +480,30 @@
    {
     "cite": "204 Pa. Code § 303a.2(a)(2)",
     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   },
+   {
+    "cite": "Oglesby",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A20007-25o%20-%20106729070352381850.pdf?cb=1"
+   },
+   {
+    "cite": "Seals",
+    "url": "https://www.pacourts.us/assets/opinions/superior/out/J-E03005-25%20Final%20Opinion%202.pdf"
+   },
+   {
+    "cite": "Yarnish",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S24038-26o%20-%20106936475375244769.pdf?cb=1"
+   },
+   {
+    "cite": "Goodwin",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A08035-25o%20-%20106719160351304572.pdf"
+   },
+   {
+    "cite": "Rosario",
+    "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-67A-2022mo%20-%20105537023224454193.pdf"
+   },
+   {
+    "cite": "Hitchner",
+    "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-88-2025mo%20-%20106858728366934769.pdf?cb=1"
    }
   ]
  },
@@ -465,6 +531,94 @@
    {
     "cite": "204 Pa. Code § 303a.5(c)(3)(viii)",
     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
+   }
+  ]
+ },
+ {
+  "id": "parole",
+  "title": "Parole and supervision after state prison",
+  "group": "After the sentence",
+  "body": [
+   "The app does not calculate a release date. Credit, another sentence, backtime or a detainer can change it, and somebody still has to decide it. The Parole Board decides parole from state prison. The judge decides it for a person in county custody. The end of the minimum, or of a shorter RRRI minimum, is the earliest possible parole date and gives no right to release. With a maximum under 2 years, a court can parole earlier only if the sentence made the person eligible for a reentry plan.",
+   "Short sentence parole, § 6137.1: if the total minimum in state prison, or the RRRI minimum if shorter, is 2 years or less, the Parole Board approves parole at that date without an interview. An excluded offense, a pending felony charge, major misconduct or a finding by the Board prevents that. The section gives no right to parole.",
+   "Reentry supervision, § 6137.2: a total minimum of 4 years or more in state prison carries 12 months of supervision after the whole sentence. Any parole the Parole Board grants during the same incarceration satisfies it. During those months the person is treated as on parole. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with probation under § 9718.5."
+  ],
+  "bullets": [
+   "Short sentence parole: a total minimum of 24 months fits, and 24 months and a day does not. A minimum of 32 months fits if the RRRI minimum is 24.",
+   "Reentry supervision: a total minimum of 47 months does not bring it, and 48 months does."
+  ],
+  "authority": [
+   {
+    "cite": "61 Pa.C.S. § 6132",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.032.000..HTM"
+   },
+   {
+    "cite": "61 Pa.C.S. § 6137.1",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.037.001..HTM"
+   },
+   {
+    "cite": "61 Pa.C.S. § 6137.2",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.037.002..HTM"
+   },
+   {
+    "cite": "42 Pa.C.S. § 9756(b)",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.056.000..HTM"
+   },
+   {
+    "cite": "Commonwealth v. Mumford, 2026 PA Super 31",
+    "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-S42021-25o%20-%20106686252347699820.pdf?cb=1"
+   }
+  ]
+ },
+ {
+  "id": "records",
+  "title": "Clearing a record",
+  "group": "After the sentence",
+  "body": [
+   "Four paths are separate, and each has its own conditions and its own clock: automatic limited access, limited access by petition, a pardon, and expungement. Limited access, also called sealing, hides a record from most people and does not erase it. A record that one path leaves closed can be open on another. The app gives no date for any of them.",
+   "Automatic limited access, § 9122.2. A misdemeanor punishable by 2 years or less: 7 years free of conviction for an offense punishable by a year or more. A Drug Act offense sentenced to under 30 months minimum and under 60 months maximum: 10 such years. A summary offense: 5 years after the judgment. Court-ordered restitution must be paid. For the first two, § 9122.3 adds bars that rest on other convictions, on the record or in the same case. Charges that ended without a conviction are also covered.",
+   "Petition, § 9122.1. A qualifying misdemeanor, or an ungraded offense punishable by 5 years or less: 7 years free of such a conviction. A qualifying Drug Act offense, or a third-degree felony such as theft, forgery, criminal mischief or criminal trespass: 10 years. Restitution must be paid, and the $132 fee is due at filing. Murder, a first-degree felony or an offense punishable by 20 years or more bars every petition. Other convictions bar one for 10 or 15 years. The prosecutor can object, and the court may refuse.",
+   "Pardon. An unconditional pardon requires expungement, § 9122(a)(2.1). A conditional pardon makes the conviction subject to limited access, § 9122.2(a)(4). Neither section states a waiting period.",
+   "Expungement, § 9122(b). A court may expunge the record of a person who is 70 or older and has been free of arrest or prosecution for 10 years following final release from confinement or supervision. A prosecution counts even without an arrest. For a summary offense, the person needs 5 years free of arrest or prosecution after the conviction. The $132 fee applies to these petitions too, and the court may refuse them.",
+   "Facts to get for each count: docket and offense tracking number, grade and maximum, sentence imposed, and date of conviction. For the person: restitution and fees, every later arrest, prosecution and conviction, the last day of confinement or supervision, age, and any pardon and its type. After a new misdemeanor or felony conviction, the prosecutor can have a limited access order undone. An automatic order entered by mistake can be undone too, § 9122.4."
+  ],
+  "bullets": [
+   "Drug Act sentence: 29 months minimum and 59 months maximum fits the 10-year paths. A minimum of 30 months does not, and a maximum of 60 months does not.",
+   "Age 70: with 10 full years since the last day of supervision and no arrest or prosecution since, a court may expunge. At 69, or with supervision still open, this path is not open yet.",
+   "It is not settled whether a Drug Act felony with no stated degree, punishable by 5 years or less, can be petitioned after 7 years or only after 10.",
+   "It is not settled whether the words “shall not apply to a qualifying offense” in § 9122.3(b) protect the drug record, the record beside it, or both.",
+   "It is not settled whether a conviction that ends the 7-year automatic path for good, such as indecent exposure, also closes the 10-year path for a Drug Act record.",
+   "It is not settled whether a full 7 or 10 years that ended before a later conviction still counts.",
+   "It is not settled from which day the years run: the plea or verdict, the sentence, or the last disposition. Count from the latest."
+  ],
+  "authority": [
+   {
+    "cite": "18 Pa.C.S. § 9102",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122.1",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122.2",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122.3",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM"
+   },
+   {
+    "cite": "18 Pa.C.S. § 9122.4",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.004..HTM"
+   },
+   {
+    "cite": "42 Pa.C.S. § 1725.7",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.017.025.007..HTM"
    }
   ]
  }

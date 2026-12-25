@@ -1,6 +1,7 @@
 /* The totals, with what has to be read beside them: a death sentence, figures that are floors, the alternatives to jail, charges scored from another crime, and charges nobody checked.
  * totals.js is not edited, so its rows and notes are finished here. */
 import { Totals, matrixRow } from './index.mjs';
+import { EXHAUST, TWICE, cash } from './fines.mjs';
 /* The three lines that stand for an attempt, a solicitation or a conspiracy with no crime named. */
 export const ANOTHER = /^18 Pa\.C\.S\. § 90[123]$/;
 
@@ -13,8 +14,62 @@ const each = (r, f) => {
 const isLife = r => !!r && /^Life/.test(r.both || r.together),
   isNone = r => !!r && /^None/.test(r.both || r.together);
 
+/* The calculator adds up whole dollars. What a fine says beyond its figures stays with it: cents, a limit for each violation, a larger amount that no figure can give, and a gain that is not known. */
+const penny = (words, last) => {
+  const l =
+      String(words)
+        .split(', or up to ')[0]
+        .match(/\$[\d,]+(?:\.\d\d)?/g) || [],
+    m = /\.(\d\d)$/.exec((last ? l[l.length - 1] : l[0]) || '');
+  return m ? +m[1] : 0;
+};
+function wholeFine(fine, on, add) {
+  const words = x => x.info.short.fine,
+    per = x => (/ for each violation$/.exec(words(x)) || [''])[0],
+    larger = on.filter(x => words(x).includes(EXHAUST)),
+    twice = on.filter(x => words(x) === TWICE),
+    many = on.length > 1;
+  const least = on.reduce((t, x) => t + (/^Up to/.test(words(x)) ? 0 : penny(words(x))), 0),
+    most = on.reduce((t, x) => t + penny(words(x), true), 0);
+  if (least || most) {
+    const plus = (s, c) => cash(+s.replace(/[$,]/g, '') * 100 + c);
+    each(fine, v => {
+      const l = v.match(/\$[\d,]+/g) || [];
+      return l.length === 2
+        ? v.replace(l[0], plus(l[0], least)).replace(/(to )(\$[\d,]+)/, (_, to, s) => to + plus(s, most))
+        : v.replace(/\$[\d,]+/, s => plus(s, most));
+    });
+  }
+  if (!many) {
+    each(fine, v => v + per(on[0]));
+    /* A drug fine alone keeps its whole measure. Where the weight decides between two limits, the total takes the ordinary one and its gap has the rest. */
+    if (larger.length && !/, or up to /.test(words(on[0]))) each(fine, () => words(on[0]));
+    return;
+  }
+  add(fine, on.filter(per), 'the fine is for each violation. The total counts one.');
+  /* The gap of a count with two limits already prints its whole fine. */
+  const plain = larger.filter(x => !/, or up to /.test(words(x)));
+  if (plain.length) {
+    each(fine, v => (/, or more$/.test(v) ? v : v + ', or more'));
+    add(fine, plain, `the fine can be ${EXHAUST}.`);
+  }
+  if (twice.length) {
+    const rest = on.filter(x => !twice.includes(x) && !Totals.fine(words(x)));
+    fine.gaps = fine.gaps.filter(g => !/^Not counting .*where the fine depends on the facts\.$/.test(g));
+    if (rest.length) fine.gaps.push(`Not counting ${ids(rest)}, where the fine depends on the facts.`);
+    each(fine, v =>
+      /^Depends/.test(v) ? `${TWICE} on ${ids(twice)}` : `${v}, plus ${TWICE.replace(/^U/, 'u')} on ${ids(twice)}`,
+    );
+  }
+}
 /* items: what Totals.total() was given, after it has decided which ones count. */
 export function finish(t, items) {
+  /* Two rows with one name: the calculator adds a dash beside restorative sanctions when another charge has no range. */
+  const twin = t.rows.filter(r => r.key === 'range');
+  if (twin.length > 1) {
+    twin[1].gaps = [...new Set(twin.flatMap(r => r.gaps))];
+    t.rows = t.rows.filter(r => r !== twin[0]);
+  }
   const on = items.filter(x => x.counted),
     alone = items.length === 1,
     get = k => t.rows.find(r => r.key === k),
@@ -45,17 +100,39 @@ export function finish(t, items) {
     if (most && /^Depends/.test(most.both || most.together)) each(most, () => on[0].info.short.maximum);
     if (fine && /^Depends/.test(fine.both || fine.together)) each(fine, () => on[0].info.short.fine);
   }
+  if (fine) wholeFine(fine, on, add);
 
   /* A total that leaves a charge out, or that adds a floor, is itself a floor. */
   if (on.some(x => x.info.limit.unknown)) more(most);
   if (on.some(x => x.info.range && x.info.range.sum && x.info.range.sum.atLeast)) more(range);
 
-  /* A charge with no range either needs a prior record score or takes its gravity score from another crime. */
+  /* A count that is a crime only if a fact is so says it beside the maximum. A fine and no jail is never “0 months.” */
+  on.filter(x => x.info.only).forEach(x =>
+    add(most, [x], `counted only if ${x.info.only}. Otherwise there is no crime.`),
+  );
+  each(most, v => (v === '0 months' ? 'No jail term' : v));
+
+  /* A charge with no range is outside the guidelines, needs a prior record score, or takes its gravity score from another crime. */
   const need = on.filter(x => !x.info.range),
-    other = need.filter(x => !matrixRow(x.row.ogs)),
+    petty = need.filter(x => x.row.grade === 'Summary'),
+    court = need.filter(x => x.row.grade === 'Contempt'),
+    bareOwn = need.filter(
+      x => !petty.includes(x) && !court.includes(x) && x.row.entry && x.row.entry.own && !x.row.ogs,
+    ),
+    out = [...petty, ...court, ...bareOwn],
+    other = need.filter(x => !out.includes(x) && !matrixRow(x.row.ogs)),
     crime = other.filter(x => ANOTHER.test(x.row.entry ? x.row.entry.cite : '')),
     rest = other.filter(x => !crime.includes(x)),
-    score = need.filter(x => !other.includes(x));
+    score = need.filter(x => !other.includes(x) && !out.includes(x));
+  if (bareOwn.length && most) {
+    const open = on.filter(x => x.info.limit.unknown && !bareOwn.includes(x));
+    most.gaps = most.gaps.filter(g => !/^Not counting .*The maximum there depends/.test(g));
+    if (open.length)
+      most.gaps.push(`Not counting ${ids(open)}. The maximum there depends on a fact or on another crime.`);
+    for (const r of alone ? [] : [most, fine].filter(Boolean))
+      add(r, bareOwn, 'not counted. This app does not grade it.');
+    if (fine) fine.gaps = fine.gaps.filter(g => !(alone && /^Not counting/.test(g)));
+  }
   if (range && need.length) {
     range.gaps = range.gaps.filter(g => !/^Choose a prior record score/.test(g));
     if (score.length)
@@ -66,6 +143,24 @@ export function finish(t, items) {
       'the score comes from the crime attempted, solicited or agreed on. Add that crime, then turn on “Attempt, solicitation or conspiracy.”',
     );
     add(range, rest, 'the score comes from another offense. Set that score on the charge.');
+    add(range, petty, 'a summary offense has no guideline range.');
+    add(range, court, 'contempt has no guideline range.');
+    add(range, bareOwn, 'this app does not grade the offense, so there is no range.');
+    /* The calculator prints a dash where a charge has no range. With nothing else to choose, that is the answer, and beside probation or restorative sanctions the dash goes and its note moves to that row. */
+    if ((range.both || range.together) === '—' && out.length === need.length) {
+      const with_ = t.rows.find(r => r !== range && ['range', 'probation'].includes(r.key));
+      if (with_) {
+        with_.gaps = [...with_.gaps, ...range.gaps];
+        t.rows = t.rows.filter(r => r !== range);
+      } else {
+        range.label = 'Guideline range';
+        Object.assign(range, {
+          both: 'No guideline range',
+          together: 'No guideline range',
+          apart: 'No guideline range',
+        });
+      }
+    }
   }
   /* noRc marks a charge in a case where a conviction closes restrictive probation, for the whole sentence. */
   if (!isLife(range)) {
@@ -82,23 +177,18 @@ export function finish(t, items) {
     );
   }
   /* A probation range that comes with restrictive conditions says so, charge by charge: the calculator totals only the probation. */
-  const rc = x => (/([\d-]+) RC$/.exec(x.info.range ? x.info.range.big : '') || [])[1];
-  on.filter(rc).forEach(x =>
-    add(
-      get('probation'),
-      [x],
-      `with ${rc(x).replace('-', '–')} ${rc(x) === '1' ? 'month' : 'months'} of restrictive conditions.`,
-    ),
+  on.filter(x => x.info.range && x.info.range.rcWords).forEach(x =>
+    add(get('probation'), [x], `with ${x.info.range.rcWords} of restrictive conditions.`),
   );
 
   /* Mandatory minimums that turn on a fact are never totaled as “None,” and a charge chosen by grade or score was never checked for one. */
   if (floor) {
     const turn = on.filter(x => Totals.conditions([x]).length),
       bare = on.filter(x => !x.row.entry),
-      court = on.filter(x => x.info.minimum.note);
+      judged = on.filter(x => x.info.minimum.note);
     /* A minimum the court has to work out for itself is not “None” either. */
-    if (court.length && (isNone(floor) || /assessment$/.test(floor.both || floor.together))) {
-      each(floor, () => 'Depends on the court’s assessment' + (alone ? '' : ' of ' + ids(court)));
+    if (judged.length && (isNone(floor) || /assessment$/.test(floor.both || floor.together))) {
+      each(floor, () => 'Depends on the court’s assessment' + (alone ? '' : ' of ' + ids(judged)));
       floor.gaps = floor.gaps.filter(g => !/own assessment\.$/.test(g));
     }
     if (!isLife(floor))
@@ -107,12 +197,12 @@ export function finish(t, items) {
         on.filter(x => !x.noRc && x.info.minimum.fixed && /restrictive/.test(x.info.minimum.fixed.text)),
         'restrictive probation may be allowed instead of jail.',
       );
-    /* The minimum for a crime against a child needs notice from the Commonwealth. */
+    /* The minimum for a crime against a child needs notice from the Commonwealth, and proof of the age. */
     if (!isNone(floor))
       add(
         floor,
         on.filter(x => /^42 Pa\.C\.S\. § 9718\(a\)/.test((x.info.minimum.fixed || {}).cite || '')),
-        'the minimum for an offense against a child applies only if the Commonwealth gave notice before conviction. 42 Pa.C.S. § 9718(c.1).',
+        'the minimum for an offense against a child applies only if the Commonwealth gave notice before conviction and proved the age beyond a reasonable doubt. 42 Pa.C.S. § 9718(c), (c.1).',
       );
     /* An attempt, solicitation or conspiracy listed without its crime can still carry that crime's minimum. */
     if (crime.length && isNone(floor))
@@ -159,10 +249,6 @@ export const reword = (notes, items) =>
           : m.replace('in both columns', 'to the total either way'),
       )
       .replace('so they are added together in both columns', 'so they are added together either way')
-      .replace(
-        '12 months of reentry supervision comes after it.',
-        '12 months of reentry supervision follows the whole sentence.',
-      )
       .replace(/^Charge \d+: this sentence/, m => (items.length === 1 ? 'This sentence' : m))
       .replace(/^A conviction on charge \d+ adds/, m => (items.length === 1 ? 'A conviction adds' : m))
       .replace(

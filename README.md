@@ -1,23 +1,26 @@
 # Colloquy, test version
 
-A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. For a charge it gives the sentencing guideline range, the statutory maximum, any mandatory minimum and the fine. Then it lists what a conviction does beyond the sentence: firearms, driving, registration, immigration, professional licenses, work, family and civic life, programs, and record clearing. There is no account and no tracking, and what you type stays on your device. GitHub, which hosts the pages, records the internet address of each visitor. After the app has been opened once, it works with no connection. This test runs in a web browser. There is no iPhone or Android app to install yet.
+A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. For a charge it gives the sentencing guideline range, the statutory maximum, any mandatory minimum and the fine. Then it lists what a conviction does beyond the sentence: firearms, driving, registration, immigration, professional licenses, work, family and civic life, programs, and record clearing. There is no account and no tracking, and the pages do not send what you type. New work stays in its window until someone chooses Keep. GitHub, which hosts the pages, records the internet address of each visitor. After the app has been opened once, it works with no connection. This test runs in a web browser. There is no iPhone or Android app to install yet.
+
+This branch, `v2`, holds the second test version, 0.2.0. The first one, 0.1.1, stands unchanged on `main`. [What changed](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-the-first-test-version)
 
 **This is a draft.** An AI tool drafted the rules, the wording and the code. No attorney has approved the rules or the wording. Use made-up facts. Nothing here is legal advice, and nothing here should be used in a real case. “Colloquy” is a working name.
 
 | | |
 | --- | --- |
-| Try the app | https://madsen-spec.github.io/sentencing-app-prototype/ |
-| Overview for a reviewer, with the questions to answer | https://madsen-spec.github.io/sentencing-app-prototype/review/ |
-| The main screens, with the text a screen reader is given for the phone screens | https://madsen-spec.github.io/sentencing-app-prototype/review/screens/ |
-| Worked examples, with every figure | https://madsen-spec.github.io/sentencing-app-prototype/review/cases/ |
-| The rules in readable form | https://madsen-spec.github.io/sentencing-app-prototype/review/rules/ |
-| The source files as plain text, with the purpose of each | https://madsen-spec.github.io/sentencing-app-prototype/code/ |
+| Try the app | https://madsen-spec.github.io/sentencing-app-prototype/v2/ |
+| Overview for a reviewer, with the questions to answer | https://madsen-spec.github.io/sentencing-app-prototype/v2/review/ |
+| The main screens, with the text a screen reader is given for the phone screens | https://madsen-spec.github.io/sentencing-app-prototype/v2/review/screens/ |
+| Worked examples, with every figure | https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/ |
+| The rules in readable form | https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/ |
+| The source files as plain text, with the purpose of each | https://madsen-spec.github.io/sentencing-app-prototype/v2/code/ |
 
 ## Read these first
 
 - `src/app/model.js`: what a screen or a report says about a charge, a case and an offer
 - `src/engine/index.mjs`: how a charge is built, and which parts of the calculator run on it
-- `src/engine/consequences.mjs`: how a conviction is matched to the rules
+- `src/engine/branches.mjs` and `src/engine/scenarios.mjs`: the other results that an open fact leaves, for a charge and for the totals
+- `src/engine/consequences.mjs` and `src/engine/answers.mjs`: how a conviction is matched to the rules, and what an answer does to a rule that waits for it
 - `src/app/screens/Case.jsx` and `src/app/report.js`: the largest screen and the PDF reports
 
 ## Where the answers come from
@@ -27,6 +30,7 @@ A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, An
 | Grade, score, range, maximum, fine, minimum | The calculator modules in this folder, except `self.js`, which lets them run outside a browser. A test compares their fingerprints | `src/engine/*.js` |
 | Attempts, limits and fines a statute sets for itself, minimums that turn on a fact, notes on single lines | Statutes and decisions, cited beside each | `src/engine/*.mjs` |
 | Consequences | Statutes, regulations and decisions, cited in each rule | `rules/*.json` |
+| Duties with a clock of their own, and dated changes in the law | Statutes and court rules, cited in each | `rules/duties.json`, `rules/changes.json` |
 | Client summary | Plain sentences for the rules that can reach the client’s sheet. Immigration is told as one warning, and programs and costs are left to the lawyer | `content/plain.json` |
 | Listing and matrix | The Pennsylvania Commission on Sentencing’s published lists | `src/data/offenses.json`, `matrix.json` |
 
@@ -37,14 +41,14 @@ A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, An
   "match": [ { "cite": ["18:2702"], "grade": ["f-1"], "desc": "regex", "maxOver": 12 } ], "except": [ ... ],
   "inchoate": "yes" | "no" | "depends",
   "title", "text", "needs", "bars": [ [ "label", "text" ] ], "duration", "relief", "inchoateNote",
-  "metBy": "family" | "cdl", "turnsOn", "outlasts", "partly", "explains",
+  "metBy": "a question in answers.mjs", "turnsOn", "outlasts", "partly", "explains",
   "yieldsTo": ["rule id"], "beside": { "match", "except", "rules": ["rule id"] }, "insteadOf": ["rule id"], "total": 95, "stacks": true,
   "authority": [ { "cite", "url", "weight": "binding" | "agency" | "persuasive", "read": true } ] }
 ```
 
 The first comment in `src/engine/consequences.mjs` defines the keys, including the other parts a `match` can have. Rules also carry `board`, `pins` (the pinpoint cite for each section), `confidence` (how sure the draft is, which is not a legal opinion) and `note` (working notes from the drafting).
 
-A citation matches itself and everything under it. `yes` prints as Applies. `depends` prints as Depends, with its condition after “Applies if.” `review` prints as Review: the law is unsettled, or the charge alone cannot answer the question. `inchoate` says whether the rule follows an attempt, a solicitation or a conspiracy. `metBy` marks a rule that turns on something the app already asks: whether the victim is a family or household member, or whether the person is a commercial driver. With that answer the rule can print as Applies.
+A citation matches itself and everything under it. `yes` prints as Applies. `depends` prints as Depends, with its condition after “Applies if.” `review` prints as Review: the law is unsettled, or the charge alone cannot answer the question. `inchoate` says whether the rule follows an attempt, a solicitation or a conspiracy. `metBy` names the question that a rule waits for, such as whether the person is a commercial driver, how much was lost, or whether a tier of registration fits. `src/engine/answers.mjs` reads the answer. With it the rule can print as Applies, or it is left out and the app says why. A blank is never a “no.”
 
 Four marks keep the offer comparison honest, and a rule carries at most one:
 
@@ -95,6 +99,6 @@ The browser tests need Playwright’s browsers once: `npx playwright install web
 
 ## License
 
-No license is given. The code is public so that it can be read and assessed. The parts written by others keep their own licenses: https://madsen-spec.github.io/sentencing-app-prototype/THIRD-PARTY-NOTICES.txt
+No license is given. The code is public so that it can be read and assessed. The parts written by others keep their own licenses: https://madsen-spec.github.io/sentencing-app-prototype/v2/THIRD-PARTY-NOTICES.txt
 
 Findings are welcome from anyone who was sent this link. Please send them to the person who sent it.

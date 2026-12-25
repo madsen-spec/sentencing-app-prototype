@@ -27,13 +27,13 @@ export default [
   {
     id: 'case',
     title: 'Build a case',
-    text: 'Choose <strong>Add to case</strong> on three charges. Open <strong>Case</strong> and read <strong>Total exposure</strong>.',
+    text: 'Choose <strong>Add to case</strong> on three charges. If the app asks about the score you tried, use it for the case. Open <strong>Case</strong> and read <strong>Total exposure</strong>.',
     ask: 'Are the totals easy to follow?',
   },
   {
     id: 'about',
     title: 'Say who the defendant is',
-    text: 'In Case, open <strong>About the defendant</strong> and choose two or three answers. Then scroll past Total exposure to the new section, <strong>For this defendant</strong>.',
+    text: 'In Case, open <strong>About the defendant</strong>, answer <strong>Yes</strong> to two or three questions and choose <strong>Save</strong>. Then scroll past Total exposure to the new section, <strong>For this defendant</strong>.',
     ask: 'Were these the right questions?',
   },
   {
@@ -51,7 +51,7 @@ export default [
   {
     id: 'report',
     title: 'Save a report',
-    text: 'At the bottom of Case, choose <strong>Client summary</strong>. On an iPhone or iPad, pick where to save it. On other devices it goes to your downloads. Do not give it to a client.',
-    ask: 'Would a client understand it?',
+    text: 'At the bottom of Case, choose <strong>Client summary</strong> and look through the preview. Then choose <strong>Save test PDF</strong> and open the file. It goes to your downloads. Do not give it to a client.',
+    ask: 'Did the preview show what you would check, and would a client understand the PDF?',
   },
 ];

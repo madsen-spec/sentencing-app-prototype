@@ -1,11 +1,14 @@
 /* The app in real browser engines: WebKit (iPhone, iPad) and Chromium (Android). Needs a fresh `npm run build`.
-   usage: node tests/ui.mjs [webkit|chromium] [only-regex]   With no engine, both run side by side.
-   DIST=dist-web runs it on the public test version (npm run build:web), with the tests of its line at the top and of the browser's Back. */
+   usage: node tests/ui.mjs [webkit|chromium] [only-regex]   With no engine, both run side by side. PAGES=2 opens fewer pages at a time, for a busy computer.
+   DIST=dist-web runs it on the public test version (npm run build:web), with the tests of its line at the top and of the browser's Back.
+   START=<address> is for a copy that does not stand beside the start page: its link is that address, and a frame around it keeps the link.
+   DAY=2027-11-20 sets the clock of every page to that day. The line at the top says more once a change in the law has passed. */
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { ends } from './review-ui/kit.mjs';
 const eng = process.argv[2],
   only = new RegExp(process.argv[3] || '.');
 if (!eng) {
@@ -18,7 +21,7 @@ if (!eng) {
     [
       ['webkit', '^(?!screens)'],
       ['webkit', '^screens.*light'],
-      ['webkit', '^screens.*(dark|faults)'],
+      ['webkit', '^screens(?!.*light)'],
       ['chromium', '.'],
     ].map(([e, part]) => run(e, process.argv[3] || part)),
   );
@@ -27,6 +30,7 @@ if (!eng) {
 const pw = await import('playwright'),
   DIST = process.env.DIST || 'dist',
   WEB = DIST !== 'dist',
+  FRONT = process.env.START || '../',
   T = {
     '.html': 'text/html',
     '.js': 'text/javascript',
@@ -73,6 +77,7 @@ async function open(size = 'phone', o = {}) {
     }),
     p = await c.newPage();
   p.setDefaultTimeout(9000);
+  if (o.day || process.env.DAY) await p.clock.setFixedTime(new Date((o.day || process.env.DAY) + 'T12:00'));
   p.trouble = [];
   p.away = [];
   p.on('pageerror', e => p.trouble.push(e.message));
@@ -114,11 +119,27 @@ const shut = async p => {
   await p.keyboard.press('Escape');
   await p.waitForSelector('.sheet', { state: 'detached' });
 };
+/* The Yes beside a private question. */
+const ASKED = [
+  [/^Not a U\.S/, 'noncitizen'],
+  [/firearms/, 'gun'],
+  [/^Licensed/, 'licensed'],
+  [/^Custody/, 'family'],
+  [/children/, 'children'],
+];
+const says = (p, x, word = 'Yes') =>
+  p
+    .locator(`.sheet [data-id=ask-${ASKED.find(([re]) => re.test(x))[1]}]`)
+    .getByRole('radio', { name: word, exact: true });
 const about = async (p, chips, board) => {
   await p.locator('[data-id=about]').click();
-  for (const x of chips) await p.locator('.sheet .chip', { hasText: x }).click();
-  for (const b of [].concat(board || [])) await p.locator('.sheet select').selectOption(b);
-  await p.locator('.sheet .btn', { hasText: 'Done' }).click();
+  for (const x of chips) await says(p, x).click();
+  for (const b of [].concat(board || []))
+    await p
+      .locator('.sheet')
+      .getByLabel(/^License or job/)
+      .selectOption(b);
+  await p.locator('.sheet .btn', { hasText: 'Save' }).click();
   await p.waitForSelector('.sheet', { state: 'detached' });
 };
 const court = async p => {
@@ -126,6 +147,27 @@ const court = async p => {
   await p.waitForSelector('.court');
 };
 const row = (p, t) => p.locator('button.row', { hasText: t });
+/* New work stays in its window until someone presses Keep. */
+const keepIt = async p => {
+  await tab(p, 'Case');
+  await p.getByRole('button', { name: 'Keep on this device' }).click();
+  await p.waitForSelector('[data-kept=device]');
+};
+/* A report button opens the preview. The PDF is made by the button at its end. */
+const pdf = async (p, label) => {
+  const d = p.waitForEvent('download');
+  await row(p, label).click();
+  await p.locator('.sheet .btn', { hasText: /^Save test PDF$/ }).click();
+  const f = await d;
+  await p.waitForSelector('.sheet', { state: 'detached' });
+  return f;
+};
+/* The case score of a case with more than one charge: the sheet names the charges it reaches, then takes a yes. */
+const score = async (p, n) => {
+  await p.locator('.prs button').nth(n).click();
+  await p.locator('.sheet .btn', { hasText: /^Change \d+ charges/ }).click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
+};
 async function close(p) {
   assert.deepEqual(p.trouble, [], 'page errors');
   assert.deepEqual(p.away, [], 'requests that left the device');
@@ -144,7 +186,7 @@ test('look up a charge and read its range', async () => {
   await p.getByRole('switch', { name: /Attempt/ }).uncheck();
   await p.getByRole('radio', { name: 'Used' }).click();
   assert.match(await text(p, '.facts'), /21/);
-  await p.getByRole('radio', { name: /^No/ }).click();
+  await p.locator('.weapon').getByRole('radio', { name: /^No\b/ }).click();
   await p.locator('.stats .more').click();
   assert.match(await text(p, '.hero .notes'), /9714/);
   await close(p);
@@ -152,16 +194,21 @@ test('look up a charge and read its range', async () => {
 test('two windows of one browser keep the same case', async () => {
   const p = await open(),
     q = await p.context().newPage(),
-    kept = w => w.evaluate(() => JSON.parse(localStorage.getItem('colloquy.current')).charges.length),
+    kept = w => w.evaluate(() => JSON.parse(localStorage.getItem('colloquy2.current')).charges.length),
     shows = (w, t) => w.waitForFunction(x => document.querySelector('.pane.main, main').innerText.includes(x), t);
   q.setDefaultTimeout(9000);
   await q.goto(url);
   await q.waitForSelector('.tabs');
-  await tab(q, 'Case');
   await add(p, '2702(a)(1)');
+  await keepIt(p);
+  /* The other window lists it and does not open it by itself. */
+  await tab(q, 'Case');
+  assert.equal(await q.locator('.line').count(), 0);
+  await q.getByLabel('Saved cases').click();
+  await q.locator('.sheet .line-main', { hasText: '1 charge' }).click();
   await shows(q, 'Aggravated assault');
   await add(q, '3921');
-  await q.waitForFunction(() => JSON.parse(localStorage.getItem('colloquy.current')).charges.length === 2);
+  await q.waitForFunction(() => JSON.parse(localStorage.getItem('colloquy2.current')).charges.length === 2);
   /* A window that was only looked at must not write its older copy when it is left. */
   await p.evaluate(() => {
     Object.defineProperty(document, 'hidden', { value: true, configurable: true });
@@ -292,14 +339,15 @@ test('build a case, count charges, keep it, delete it, undo', async () => {
   await add(p, 'retail theft');
   await tab(p, 'Case');
   assert.equal(await p.locator('.line').count(), 3);
-  await p.locator('.prs button').nth(1).click();
+  await score(p, 1);
   const all = await text(p, '.totals');
-  await p.locator('.tick input').nth(0).uncheck();
+  await ends(p, 0, 'Withdrawn or dismissed');
   assert.notEqual(await text(p, '.totals'), all);
-  assert.match(await text(p, '.totals'), /Not counted: charge 1/);
-  await p.locator('.tick input').nth(0).check();
+  assert.match(await text(p, '.totals'), /Not in the totals: charge 1 \(withdrawn or dismissed\)\./);
+  await ends(p, 0, 'Convicted, or still open');
   assert.equal(await text(p, '.totals'), all);
   await p.fill('input[type=text]', 'Sample A');
+  await keepIt(p);
   await p.waitForTimeout(400);
   await p.reload();
   await p.waitForSelector('.tabs');
@@ -320,53 +368,69 @@ test('build a case, count charges, keep it, delete it, undo', async () => {
   await p.getByLabel('Delete Sample A').click();
   await shut(p);
   await p.getByLabel('Saved cases').click();
-  assert.match(await text(p, '.sheet'), /No saved cases yet/);
+  assert.match(await text(p, '.sheet'), /No case is kept on this device/);
   await close(p);
 });
-test('a saved case opens on the right charge after the list changes', async () => {
-  const p = await open();
+test('a case of version 0.1.2 opens on the right charge after the list changes, and a charge that left the list stays', async () => {
+  const p = await open(),
+    fact = { inchoate: false, dw: 'none', school: false, gang: false, gangConfirmed: false, dv: false, underlying: '' },
+    /* As that version wrote it: a number that no longer fits, with the words of the line. */
+    one = (uid, line) => ({ uid, spec: { offense: 635 }, line, facts: fact, own: null, counted: true });
   await add(p, 'retail theft');
-  await add(p, '6106');
-  await tab(p, 'Case');
-  await p.fill('input[type=text]', 'Sample D');
-  await p.waitForTimeout(400);
-  const was = await p.locator('.line-main').allInnerTexts();
+  await p.waitForFunction(() => sessionStorage['colloquy2.current']);
+  const { line } = await p.evaluate(() => JSON.parse(sessionStorage['colloquy2.current']).charges[0]),
+    c = {
+      id: 'demo-d',
+      label: 'Sample D',
+      prs: '1',
+      charges: [one('a1', line), one('a2', '18 Pa.C.S. § 9999||Repealed offense|F-3|5')],
+      offer: null,
+      side: 'charged',
+      profile: {},
+      page: 0,
+      updated: 1,
+    };
   await p.goto(url + '/none');
-  await p.evaluate(() => {
-    for (const k of ['colloquy.current', 'colloquy.cases']) {
-      const v = JSON.parse(localStorage[k]),
-        f = c =>
-          c.charges.forEach((x, i) => {
-            x.spec.offense += 40;
-            if (i && k === 'colloquy.current') x.line = '18 Pa.C.S. § 9999||Repealed offense|F-3|5';
-          });
-      Array.isArray(v) ? v.forEach(f) : f(v);
-      localStorage[k] = JSON.stringify(v);
-    }
-  });
+  await p.evaluate(x => {
+    sessionStorage.clear();
+    localStorage['colloquy2.current'] = JSON.stringify(x);
+    localStorage['colloquy2.cases'] = JSON.stringify([x]);
+  }, c);
   p.trouble.length = 0;
   await p.goto(url);
   await p.waitForSelector('.tabs');
-  await tab(p, 'Case');
-  assert.equal(await p.locator('.line').count(), 1);
-  assert.equal((await p.locator('.line-main').first().innerText()).split('\n')[1], was[0].split('\n')[1]);
-  assert.match(await text(p, '.notice.stop'), /Repealed offense/);
-  await p.locator('.notice .link').click();
-  assert.equal(await p.locator('.notice.stop').count(), 0);
-  await p.getByLabel('Saved cases').click();
-  await p.locator('.sheet .line-main').click();
+  /* The earlier results come first, because one count has none now. */
+  await p.waitForSelector('.sheet');
+  assert.match(await text(p, '.sheet'), /Repealed offense[\s\S]*This version does not list this line/);
+  await p.locator('.sheet .btn', { hasText: 'Use new results' }).click();
   await p.waitForSelector('.sheet', { state: 'detached' });
-  assert.equal(await p.locator('.line').count(), 1);
+  await tab(p, 'Case');
+  const shows = async () => {
+    assert.equal(await p.locator('.case .line').count(), 2);
+    assert.match(await text(p, '.case .line >> nth=0'), /Retail theft/);
+    assert.match(
+      await text(p, '.asides .line'),
+      /Repealed offense[\s\S]*Not calculated\. This version of the app does not list this line/,
+    );
+    assert.match(await text(p, '.totals'), /Not calculated, so not in these totals: .*Repealed offense/);
+  };
+  await shows();
+  /* It stays after another start too. */
+  await p.waitForTimeout(400);
+  await p.reload();
+  await p.waitForSelector('.tabs');
+  await tab(p, 'Case');
+  await shows();
   await close(p);
 });
 test('damaged saved data never stops the app from opening', async () => {
   const p = await open();
   await p.goto(url + '/none');
   await p.evaluate(() => {
-    localStorage['colloquy.current'] = '{"charges":[{"x":1}]}';
-    localStorage['colloquy.cases'] = '[null,{"id":1},7]';
-    localStorage['colloquy.recents'] = '["nonsense",3]';
-    localStorage['colloquy.place'] = '{"at":' + Date.now() + ',"tab":"nowhere","open":{"spec":7},"court":true}';
+    localStorage['colloquy2.current'] = '{"charges":[{"x":1}]}';
+    localStorage['colloquy2.cases'] = '[null,{"id":1},7]';
+    localStorage['colloquy2.recents'] = '["nonsense",3]';
+    localStorage['colloquy2.place'] = '{"at":' + Date.now() + ',"tab":"nowhere","open":{"spec":7},"court":true}';
   });
   p.trouble.length = 0;
   await p.goto(url);
@@ -397,7 +461,7 @@ test('court view: pages, check marks, arrow keys, Escape and focus', async () =>
   await add(p, '2702(a)(1)');
   await add(p, '6105');
   await tab(p, 'Case');
-  await p.locator('.prs button').nth(1).click();
+  await score(p, 1);
   await court(p);
   assert.equal(await p.locator('.toast').count(), 0);
   assert.match(await text(p, '.court header'), /Charge 1 of 2/);
@@ -420,7 +484,7 @@ test('court view: the keyboard scrolls the page and turns it, wherever the last 
   await add(p, '2702(a)(1)');
   await add(p, '6105');
   await tab(p, 'Case');
-  await p.locator('.prs button').nth(1).click();
+  await score(p, 1);
   await court(p);
   const top = n => p.evaluate(i => document.querySelectorAll('.page')[i].scrollTop, n),
     at = w => p.waitForFunction(x => new RegExp(x).test(document.querySelector('.court header').innerText), w);
@@ -441,11 +505,15 @@ test('court view: the keyboard scrolls the page and turns it, wherever the last 
     await p.keyboard.press('PageDown');
     await p.waitForFunction(() => document.querySelectorAll('.page')[1].scrollTop > 100);
   }
-  /* A control that uses the arrows itself keeps them. */
-  await p.locator('.page').nth(1).locator('.prs button').nth(1).focus();
-  await p.keyboard.press('ArrowRight');
-  assert.equal(await p.locator('.page').nth(1).locator('.prs [aria-checked=true] .n').innerText(), '2');
-  assert.match(await text(p, '.court header'), /Charge 2/);
+  /* The row of scores is only read here, so the arrows turn the page over it too. */
+  assert.match(await p.locator('.page').nth(1).locator('.prs [aria-current=true] .n').innerText(), /Score\s1/);
+  await p.locator('.page').nth(1).locator('.prs li').nth(3).click();
+  assert.match(await p.locator('.page').nth(1).locator('.prs [aria-current=true] .n').innerText(), /Score\s1/);
+  await p.keyboard.press('ArrowLeft');
+  await at('Charge 1');
+  /* The case is stored a quarter of a second after the last turn of the page. */
+  await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(() => JSON.parse(sessionStorage.getItem('colloquy2.current')).prs), '1');
   assert.ok((await top(0)) >= 0);
   await close(p);
 });
@@ -455,6 +523,10 @@ test('court view says when the figures are the offer’s, what it leaves out, an
   await add(p, '6105');
   await tab(p, 'Case');
   await p.fill('input[type=text]', 'Commonwealth v. A Long Sample Name');
+  await row(p, 'Plea hearing and agreement').click();
+  await p.locator('.sheet input[type=date]').fill('2027-02-10');
+  await p.locator('.sheet').getByRole('button', { name: 'Save' }).click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
   await row(p, 'Plea colloquy').click();
   await p.waitForSelector('.court');
   assert.match(await text(p, '.court header'), /Plea colloquy/);
@@ -498,10 +570,10 @@ test('a case with no name is never lost', async () => {
   await add(p, '6105');
   await tab(p, 'Case');
   await p.getByLabel('New case').click();
-  assert.match(await text(p, '.toast'), /Kept in Saved cases as “Unnamed, /);
+  assert.match(await text(p, '.toast'), /Set aside in this window as “Unnamed, /);
   await p.locator('.toast button').click();
   assert.equal(await p.locator('.line').count(), 2);
-  assert.match(await saved(), /No saved cases yet/);
+  assert.match(await saved(), /No case is kept on this device[\s\S]*In this window only[\s\S]*2 charges, open now/);
   await shut(p);
   await p.getByLabel('New case').click();
   assert.match(await saved(), /Unnamed, .*\n2 charges/);
@@ -583,10 +655,8 @@ test('the three PDFs are made and named', async () => {
     ['Full report', 'Full-report'],
     ['Client summary', 'Client-summary'],
   ]) {
-    const d = p.waitForEvent('download');
-    await p.locator('button.row', { hasText: label }).click();
-    const f = await d;
-    assert.equal(f.suggestedFilename(), file + '_Sample-B.pdf');
+    const f = await pdf(p, label);
+    assert.match(f.suggestedFilename(), new RegExp(`^TEST_Colloquy_As-charged_${file}_v\\d{8}-\\d{6}\\.pdf$`));
     const b = fs.readFileSync(await f.path());
     assert.equal(b.subarray(0, 5).toString(), '%PDF-');
     assert.ok(b.length > 20000);
@@ -615,19 +685,39 @@ test('the app reopens where it was, for half an hour', async () => {
   await again();
   await p.waitForSelector('.court');
   assert.match(await text(p, '.court header'), /Charge 2 of 2/);
-  await p.goto(url + '/none');
+  /* Another window starts with an empty case, because this one was not kept. */
+  const another = async () => {
+    const q = await p.context().newPage();
+    q.setDefaultTimeout(9000);
+    await q.goto(url);
+    await q.waitForSelector('.tabs, .court');
+    return q;
+  };
+  let q = await another();
+  assert.match(await text(q, '.large h1'), /Charges/);
+  await tab(q, 'Case');
+  assert.equal(await q.locator('.line').count(), 0);
+  await q.close();
+  /* Kept, it opens where it was, and after half an hour at the start. */
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('.court', { state: 'detached' });
+  await keepIt(p);
+  await court(p);
+  await p.waitForTimeout(400);
+  q = await another();
+  await q.waitForSelector('.court');
+  await q.close();
   await p.evaluate(() => {
-    const v = JSON.parse(localStorage['colloquy.place']);
+    const v = JSON.parse(localStorage['colloquy2.place']);
     v.at -= 31 * 6e4;
-    localStorage['colloquy.place'] = JSON.stringify(v);
+    localStorage['colloquy2.place'] = JSON.stringify(v);
   });
-  p.trouble.length = 0;
-  await p.goto(url);
-  await p.waitForSelector('.tabs');
-  assert.equal(await p.locator('.court, .detail').count(), 0);
-  assert.match(await text(p, '.large h1'), /Charges/);
-  await tab(p, 'Case');
-  assert.equal(await p.locator('.line').count(), 2);
+  q = await another();
+  assert.equal(await q.locator('.court, .detail').count(), 0);
+  assert.match(await text(q, '.large h1'), /Charges/);
+  await tab(q, 'Case');
+  assert.equal(await q.locator('.line').count(), 2);
+  await q.close();
   await close(p);
 });
 test('each tab keeps its place, a second tap returns to its start, and Back returns to the same row', async () => {
@@ -668,7 +758,7 @@ test('an open sheet stays open when a tablet is turned', async () => {
   await add(p, '2702(a)(1)');
   await tab(p, 'Case');
   await p.locator('[data-id=about]').click();
-  await p.locator('.sheet .chip', { hasText: 'Owns firearms' }).click();
+  await says(p, 'Owns firearms').click();
   for (const [w, h] of [
     [834, 1194],
     [1194, 834],
@@ -677,8 +767,10 @@ test('an open sheet stays open when a tablet is turned', async () => {
     await p.waitForTimeout(120);
     assert.equal(await p.locator('.sheet').count(), 1);
     assert.match(await text(p, '.sheet'), /About the defendant/);
+    assert.equal(await says(p, 'Owns firearms').getAttribute('aria-checked'), 'true');
   }
-  await shut(p);
+  await p.locator('.sheet .btn', { hasText: 'Save' }).click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
   assert.match(await text(p, '[data-id=about]'), /Owns firearms/i);
   await close(p);
 });
@@ -719,18 +811,22 @@ test('a case that cannot be drawn leaves the rest within reach', async () => {
   await add(p, '6105');
   await tab(p, 'Case');
   await p.fill('input[type=text]', 'Sample E');
+  await keepIt(p);
   await p.waitForTimeout(400);
   await p.goto(url + '/none');
   await p.evaluate(() => {
-    const v = JSON.parse(localStorage['colloquy.current']);
+    const v = JSON.parse(localStorage['colloquy2.current']);
     v.id = 'other';
     v.label = '';
     v.profile = null;
-    localStorage['colloquy.current'] = JSON.stringify(v);
+    localStorage['colloquy2.current'] = JSON.stringify(v);
+    /* As after a restart of the browser. */
+    sessionStorage.clear();
   });
   await p.goto(url);
   await p.waitForSelector('.crash');
   assert.match(await text(p, '.crash'), /could not be opened/);
+  assert.match(await text(p, '.crash'), /The cases you kept are still there\./);
   assert.equal(await p.locator('.strip').count(), WEB ? 1 : 0);
   await p.getByRole('button', { name: 'Start a new case' }).click();
   await p.waitForSelector('.tabs');
@@ -749,7 +845,7 @@ test('two counts that each suspend the license are counted, and the offer says w
   await tab(p, 'Case');
   assert.match(await text(p, '.screen'), /1-year license suspension, for each of 2 convictions/);
   await row(p, 'Compare with an offer').click();
-  await p.locator('.tick input').nth(1).uncheck();
+  await ends(p, 1, 'Withdrawn or dismissed');
   await row(p, 'What the offer changes').click();
   await p.waitForSelector('.sheet');
   assert.match(
@@ -763,10 +859,10 @@ test('compare an offer, remove it, undo', async () => {
   await add(p, '2702(a)(1)');
   await add(p, 'dui 2nd offense highest');
   await tab(p, 'Case');
-  await p.locator('.prs button').nth(1).click();
+  await score(p, 1);
   await row(p, 'Compare with an offer').click();
   assert.equal(await p.locator('.line').count(), 2);
-  await p.locator('.tick input').nth(0).uncheck();
+  await ends(p, 0, 'Withdrawn or dismissed');
   await row(p, 'What the offer changes').click();
   await p.waitForSelector('.sheet');
   const t = await text(p, '.sheet');
@@ -782,10 +878,10 @@ test('compare an offer, remove it, undo', async () => {
   await p.getByRole('button', { name: 'Remove the offer' }).click();
   await p.waitForSelector('.toast');
   assert.equal(await row(p, 'What the offer changes').count(), 0);
-  assert.doesNotMatch(await text(p, '.totals'), /Not counted/);
+  assert.doesNotMatch(await text(p, '.totals'), /Not in the totals/);
   await p.locator('.toast button').click();
   assert.equal(await row(p, 'What the offer changes').count(), 1);
-  assert.match(await text(p, '.totals'), /Not counted: charge 1/);
+  assert.match(await text(p, '.totals'), /Not in the totals: charge 1 \(withdrawn or dismissed\)\./);
   await close(p);
 });
 test('one charge can carry its own prior record score, on its page and in court', async () => {
@@ -793,16 +889,16 @@ test('one charge can carry its own prior record score, on its page and in court'
   await add(p, '2702(a)(1)');
   await add(p, 'burglary');
   await tab(p, 'Case');
-  await p.locator('.prs button').nth(1).click();
+  await score(p, 1);
   await p.locator('.line-main').first().click();
   await p.waitForSelector('.detail');
   await p.locator('.detail .link', { hasText: 'Score separately' }).click();
   await p.locator('.detail .prs button').nth(4).click();
   const big = await text(p, '.detail .big strong');
   await court(p);
-  assert.equal(await p.locator('.page').first().locator('.prs [aria-checked=true] .n').innerText(), '4');
-  assert.equal((await p.locator('.page').first().innerText()).includes('This charge is scored separately'), true);
-  assert.equal(await p.locator('.page').nth(1).locator('.prs [aria-checked=true] .n').innerText(), '1');
+  assert.match(await text(p, '.page:nth-of-type(1) .cap'), /Prior record score 4, for this charge only/);
+  assert.match(await p.locator('.page').first().locator('.prs [aria-current=true] .n').innerText(), /Score\s4/);
+  assert.match(await p.locator('.page').nth(1).locator('.prs [aria-current=true] .n').innerText(), /Score\s1/);
   await p.keyboard.press('Escape');
   await p.waitForSelector('.court', { state: 'detached' });
   await p.locator('.detail .link', { hasText: 'Use the case score' }).click();
@@ -932,7 +1028,7 @@ test('the Guide says how far the rules were checked, as the rule files have it',
   assert.match(about, /Review: the law is unsettled, or the charge alone cannot answer the question\./);
   assert.match(
     await page('Privacy and saved data'),
-    /saved cases, .* are kept on this device without a password or encryption of their own\./,
+    /Cases you keep stay (?:on this device|in this browser) until you erase them, without a password or encryption of their own\./,
   );
   await close(p);
 });
@@ -950,7 +1046,7 @@ test('a browser that does not save the case says so, once there is one to lose',
   await add(p, 'burglary');
   await p.waitForFunction(() => /not save/.test(document.querySelector('.toast')?.innerText));
   assert.equal(
-    await text(p, '.toast'),
+    (await text(p, '.toast')).trim(),
     'This browser did not save the case. It is lost when this page closes or reloads.',
   );
   await close(p);
@@ -961,8 +1057,8 @@ test('the hatched part of the bar is as tall as the bar, and the widest figure i
       box = s => p.evaluate(s => document.querySelector(s).getBoundingClientRect().toJSON(), s);
     await add(p, 'burglary');
     await tab(p, 'Case');
+    await p.locator('.prs button').nth(4).click();
     await court(p);
-    await p.locator('.court .prs button').nth(4).click();
     assert.equal(await text(p, '.giant strong'), '48–120');
     assert.equal((await box('.track .over')).height, (await box('.track')).height, size);
     const right = await p.evaluate(() => {
@@ -1019,10 +1115,10 @@ if (WEB) {
         /* Words and controls that begin behind the line. */
         hidden = () =>
           p.evaluate(() => {
-            const low = document.querySelector('.strip').getBoundingClientRect().bottom;
+            const low = document.querySelector('.tops').getBoundingClientRect().bottom;
             return [...document.querySelectorAll('.app *, .sheet *')]
               .filter(e => {
-                if (e.closest('.strip, [inert]')) return false;
+                if (e.closest('.tops, [inert]')) return false;
                 if (
                   !e.matches('button, a, input, select') &&
                   ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())
@@ -1037,7 +1133,7 @@ if (WEB) {
         below = s =>
           p.evaluate(s => {
             const at = x => document.querySelector(x).getBoundingClientRect();
-            return at(s).top - at('.strip').bottom;
+            return at(s).top - at('.tops').bottom;
           }, s),
         onTop = () =>
           p.evaluate(() => {
@@ -1052,7 +1148,7 @@ if (WEB) {
         (await text(p, '.strip')).replace(/\s+/g, ' ').trim(),
         'Test version. Not approved by an attorney. About this test',
       );
-      assert.equal(await p.locator('.strip a').getAttribute('href'), '../');
+      assert.equal(await p.locator('.strip a').getAttribute('href'), FRONT);
       assert.equal(await p.locator('a', { hasText: 'About this test' }).count(), 1);
       for (const t of ['Charges', 'Case', 'Matrix', 'Guide']) {
         await tab(p, t);
@@ -1150,7 +1246,10 @@ if (WEB) {
     await starts(p);
     const f = await (await p.waitForSelector('iframe')).contentFrame();
     await f.waitForSelector('.tabs');
-    assert.equal((await f.locator('.strip').innerText()).trim(), 'Test version. Not approved by an attorney.');
+    assert.equal(
+      (await f.locator('.strip').innerText()).trim(),
+      'Test version. Not approved by an attorney.' + (FRONT === '../' ? '' : ' About this test'),
+    );
     await p.evaluate(() => scrollTo(0, 700));
     const at = () => p.evaluate(() => [Math.round(scrollY), history.length]),
       was = await at(),
@@ -1181,6 +1280,8 @@ test('works with no connection', async () => {
   await look(p, 'burglary');
   await p.locator('.prs button').nth(3).click();
   await p.locator('.act').click();
+  await p.locator('.sheet .btn', { hasText: 'Use 3 for the case' }).click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
   await tab(p, 'Case');
   await court(p);
   await close(p);
@@ -1194,11 +1295,12 @@ test('erase saved data', async () => {
   await p.locator('button.row', { hasText: 'Privacy' }).click();
   await p.locator('.sheet .btn').click();
   await p.getByRole('button', { name: 'Erase', exact: true }).click();
-  await p.waitForSelector('.toast');
-  assert.equal(await text(p, '.toast'), 'Saved cases, recent charges and the open case were erased');
-  await p.waitForTimeout(500);
-  const raw = await p.evaluate(() => JSON.stringify(localStorage));
+  await p.waitForSelector('[data-erased=yes]');
+  assert.match(await text(p, '.sheet'), /Your cases are erased\./);
+  const raw = await p.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));
   assert.doesNotMatch(raw, /Sample C/);
+  await p.getByRole('button', { name: 'Done' }).click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
   await tab(p, 'Case');
   assert.equal(await p.locator('.line').count(), 0);
   await close(p);
@@ -1266,7 +1368,7 @@ const WALK = [
       await add(p, 'dui 2nd offense highest');
       await add(p, '6105');
       await tab(p, 'Case');
-      await p.locator('.prs button').nth(2).click();
+      await score(p, 2);
       await about(p, ['Licensed', 'Not a U.S.']);
     },
   ],
@@ -1275,6 +1377,15 @@ const WALK = [
     async p => {
       await p.locator('[data-id=about]').click();
       await p.waitForSelector('.sheet');
+    },
+    shut,
+  ],
+  [
+    'dates and changes in the law',
+    async p => {
+      await p.locator('.ages button').click();
+      await p.waitForSelector('.sheet');
+      await p.locator('.sheet .fold', { hasText: 'Changes still ahead' }).click();
     },
     shut,
   ],
@@ -1342,7 +1453,16 @@ const WALK = [
     'offer',
     async p => {
       await row(p, 'Compare with an offer').click();
-      await p.locator('.tick input').nth(0).uncheck();
+      await p.locator('.line .state').nth(0).click();
+      await p.waitForSelector('.sheet');
+    },
+  ],
+  [
+    'offer with a withdrawn count',
+    async p => {
+      await p.locator('.sheet').getByRole('radio', { name: 'Withdrawn or dismissed' }).check();
+      await p.locator('.sheet .btn', { hasText: 'Save' }).click();
+      await p.waitForSelector('.sheet', { state: 'detached' });
     },
   ],
   [
@@ -1438,6 +1558,8 @@ function audit(big) {
       const q = box.getBoundingClientRect();
       if (r.right > q.right + 1 || r.left < q.left - 1) out.push('text outside its box: ' + id(e));
     }
+    const five = e.closest('.prs');
+    if (five && r.right > five.getBoundingClientRect().right + 1) out.push('a range outside its row: ' + id(e));
   }
   /* No line ends with a dot that belongs to the next one, no date is split between its month, its day and its year, and no number is cut from its unit. */
   for (const e of all)
@@ -1457,7 +1579,7 @@ function audit(big) {
     for (const n of e.childNodes)
       if (n.nodeType === 3 && !slides(e))
         for (const m of n.data.matchAll(
-          /·(?=\s\S)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s\d{1,2},\s\d{4}/g,
+          /·(?=\s\S)|(?:January|February|March|April|May|June|July|August|September|October|November|December|(?:Jan|Feb|Aug|Sept|Oct|Nov|Dec)\.)\s\d{1,2},\s\d{4}/g,
         )) {
           const g = document.createRange(),
             line = (a, b) => {
@@ -1470,7 +1592,13 @@ function audit(big) {
           if (m[0] === '·') {
             if (line(end + 1, end + 2).top > line(at, at + 1).bottom - 2)
               out.push('a dot left at the end of a line: ' + id(e));
-          } else if (line(end - 4, end).top > line(at, at + 3).bottom - 2) out.push('a date over two lines: ' + id(e));
+          } else if (line(end - 4, end).top > line(at, at + 3).bottom - 2) {
+            /* On the smallest phone in double type a date can be wider than its column. There it may break, and only before its year. */
+            const tight = innerWidth / parseFloat(getComputedStyle(de).fontSize) <= 11.5,
+              day = line(end - 6, end - 5).top < line(at, at + 3).bottom - 2,
+              year = line(end - 4, end - 3).top === line(end - 1, end).top;
+            if (!tight || !day || !year) out.push('a date over two lines: ' + id(e));
+          }
         }
   /* At the normal text size no word breaks over two lines, a range breaks only after its dash, and the arrow of a link stays with its last word. */
   if (big === 100) {
@@ -1500,7 +1628,9 @@ function audit(big) {
     }
   const flat = words.filter(
     ([e]) =>
-      !e.closest('.strip, .bar, .searchbar, .tabs, .toast-box, thead, .sheet-head, .court > header') && !slides(e),
+      !e.closest(
+        '.tops, .bar, .searchbar, .mx-score, .tabs, .toast-box, thead, .sheet-head, .sheet-acts, .court > header',
+      ) && !slides(e),
   );
   let hits = 0;
   for (let i = 0; i < flat.length && hits < 5; i++)
@@ -1592,13 +1722,22 @@ function audit(big) {
       px = parseFloat(s.fontSize),
       large = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700);
     if (ratio < (large ? 3 : 4.5)) out.push('contrast ' + ratio.toFixed(2) + ': ' + id(e));
-    if (px < (e.closest('.strip, .tabs, .bar') ? Math.min((12.9 * big) / 100, 18) : (12.9 * big) / 100))
+    if (px < (e.closest('.tops, .tabs, .bar') ? Math.min((12.9 * big) / 100, 18) : (12.9 * big) / 100))
       out.push('type ' + px + 'px: ' + id(e));
   }
   const sheet = document.querySelector('.sheet');
   if (sheet && innerWidth < 600 && Math.abs(sheet.getBoundingClientRect().bottom - innerHeight) > 1)
     out.push('sheet does not reach the bottom edge');
   if (sheet && !sheet.contains(document.activeElement)) out.push('focus is outside the open sheet');
+  /* Save and Cancel stand under the part of a sheet that scrolls, never over it, and never past the edge. */
+  const acts = document.querySelector('.sheet-acts');
+  if (acts) {
+    const a = acts.getBoundingClientRect(),
+      b = document.querySelector('.sheet-body').getBoundingClientRect();
+    if (b.bottom > a.top + 0.5) out.push('the buttons of a sheet cover what it says');
+    if (a.bottom > innerHeight + 1.5) out.push('the buttons of a sheet are off the screen');
+    if (b.height < 90) out.push('the buttons of a sheet leave no room to read it');
+  }
   const f = document.querySelector('.tabs')?.getBoundingClientRect();
   if (f && f.bottom > innerHeight + 1) out.push('tab bar is off the screen');
   return [...new Set(out)];
@@ -1651,7 +1790,227 @@ test('screens: the checks themselves catch planted faults', async () => {
   assert.match((await run()).join('|'), /no name/);
   await close(p);
 });
-for (const [size, scheme, big] of [
+/* Five ranges such as 186–240 are the widest row in the app. They stand side by side where they fit, and one below the other where they do not. */
+test('screens: five long ranges fit every phone, at the usual size and with Larger text', async () => {
+  const p = await open(),
+    bad = [],
+    WIDEST = '180–240 180–240 180–240 180–240 186–240',
+    sizes = [
+      [320, 568],
+      [344, 882],
+      [375, 667],
+      [390, 844],
+      [430, 932],
+      [740, 360],
+      [844, 390],
+      [1194, 834],
+    ],
+    at = async (where, big) => {
+      for (const [width, height] of sizes) {
+        /* Twice, since WebKit takes note of a new screen only when the window changes after it. */
+        await p.setViewportSize({ width: width - 1, height });
+        await p.setViewportSize({ width, height });
+        await p.waitForTimeout(120);
+        (await p.evaluate(`(${audit})(${big})`)).forEach(x => bad.push(`${where}, ${width} wide, ${big}%: ${x}`));
+      }
+      await p.setViewportSize({ width: 390, height: 844 });
+      await p.waitForTimeout(120);
+    },
+    stands = async (down, what) => {
+      if ((await p.evaluate(() => document.querySelector('.prs').classList.contains('down'))) !== down)
+        bad.push(what + (down ? ' should stand one below the other' : ' should stand side by side'));
+    },
+    /* Back to the list first, where a charge is still open. */
+    from = async q => {
+      await tab(p, 'Charges');
+      if (await p.locator('.detail').count()) await p.locator('.bar .back').click();
+      await look(p, q);
+    };
+  await add(p, 'murder third degree victim under 13');
+  for (const big of [100, 118]) {
+    if (big > 100) {
+      await tab(p, 'Guide');
+      await row(p, 'Appearance').click();
+      await p.locator('.sheet .switch-row', { hasText: 'Larger text' }).click();
+      await shut(p);
+    }
+    await from('murder third degree victim under 13');
+    assert.equal((await p.locator('.prs .t').allInnerTexts()).join(' ').replace(/\u2060/g, ''), WIDEST);
+    await stands(big > 100, `long ranges at ${big}%`);
+    await at('charge', big);
+    await tab(p, 'Case');
+    await court(p);
+    await at('court', big);
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('.court', { state: 'detached' });
+    /* Short ranges, which most charges have, stay side by side in larger type too. */
+    await from('simple assault');
+    await stands(false, `short ranges at ${big}%`);
+    await at('short ranges', big);
+  }
+  if (bad.length) throw new Error(bad.length + ' problems\n   ' + [...new Set(bad)].slice(0, 22).join('\n   '));
+  await close(p);
+});
+/* The row of scores: how it stands, how it should stand, and where the page is. */
+const strip = (p, within) =>
+    p.evaluate(s => {
+      const r = document.querySelector(s + ' .prs'),
+        x = r.cloneNode(true),
+        page = r.closest('.page, .pane') || document.scrollingElement;
+      x.classList.remove('down');
+      r.after(x);
+      const tight = x.scrollWidth > x.clientWidth;
+      x.remove();
+      const [a, b] = [...r.children].map(c => c.getBoundingClientRect().top);
+      return { down: b > a + 1, tight, at: page.scrollTop };
+    }, within),
+  larger = async p => {
+    await tab(p, 'Guide');
+    await row(p, 'Appearance').click();
+    await p.locator('.sheet .switch-row', { hasText: 'Larger text' }).click();
+    await shut(p);
+  },
+  size = async (p, width, height) => {
+    /* Twice, since WebKit takes note of a new screen only when the window changes after it. */
+    await p.setViewportSize({ width: width - 7, height });
+    await p.waitForTimeout(80);
+    await p.setViewportSize({ width, height });
+    await p.waitForTimeout(150);
+  };
+test('an answer that turns the row of scores stays where it was tapped', async () => {
+  for (const [where, big, width, height, q, words] of [
+    ['.detail', false, 320, 568, 'drug delivery resulting in death', 'Used'],
+    ['.detail', true, 402, 760, 'attempt murder serious bodily injury', 'Possessed'],
+    ['.detail', false, 900, 700, '908.1(a)(2)', 'Possessed'],
+  ]) {
+    const p = await open(),
+      name = [where, width, q].join(' ');
+    if (big) await larger(p);
+    await size(p, width, height);
+    if (where === '.court') {
+      await add(p, q);
+      await tab(p, 'Case');
+      await court(p);
+    } else await look(p, q);
+    await p.waitForSelector(where + ' .weapon');
+    const answer = t =>
+        p
+          .locator(`${where} .page:not([inert]) .weapon [role=radio], .detail .weapon [role=radio]`)
+          .filter({ hasText: new RegExp('^' + t) })
+          .last(),
+      top = async t => (await answer(t).boundingBox()).y;
+    const put = async share => {
+      await answer(words).evaluate((e, y) => {
+        const page = e.closest('.page, .pane') || document.scrollingElement;
+        page.scrollTop += e.getBoundingClientRect().top - y;
+      }, height * share);
+      await p.waitForTimeout(80);
+    };
+    /* The question stands below the middle of the screen. The row is above it, on the screen or not. */
+    for (const share of [0.55, 0.75]) {
+      await put(share);
+      for (const t of [words, 'No']) {
+        const one = await strip(p, where),
+          y = await top(t),
+          b = await answer(t).boundingBox();
+        await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+        await p.waitForTimeout(120);
+        const two = await strip(p, where);
+        assert.notEqual(two.down, one.down, name + ': the row did not turn, so this shows nothing');
+        assert.equal(await answer(t).getAttribute('aria-checked'), 'true', name);
+        assert.ok(Math.abs((await top(t)) - y) < 1.5, `${name}: “${t}” went from ${y} to ${await top(t)}`);
+      }
+    }
+    /* The same with the arrow keys, higher on the screen, so that every answer is in view and the browser has no reason to scroll. */
+    await put(0.35);
+    const y = await top('No');
+    await answer('No').focus();
+    for (let n = 0; n < 3 && (await answer(words).getAttribute('aria-checked')) !== 'true'; n++)
+      await p.keyboard.press('ArrowRight');
+    await p.waitForTimeout(120);
+    assert.equal(await answer(words).getAttribute('aria-checked'), 'true', name);
+    assert.ok(Math.abs((await top('No')) - y) < 1.5, `${name}, by key: from ${y} to ${await top('No')}`);
+    await close(p);
+  }
+});
+test('the row of scores: the place on the page, a new width and another line', async () => {
+  const p = await open();
+  await size(p, 320, 568);
+  const q = 'murder third degree victim under 13';
+  /* Near the end of a charge, the same place is there again after another screen. */
+  await look(p, q);
+  assert.equal((await strip(p, '.detail')).down, true);
+  for (const up of [0, 100]) {
+    await p.evaluate(up => {
+      const s = document.scrollingElement;
+      s.scrollTop = s.scrollHeight - s.clientHeight - up;
+    }, up);
+    await p.waitForTimeout(80);
+    const { at } = await strip(p, '.detail');
+    await tab(p, 'Matrix');
+    await tab(p, 'Charges');
+    await p.waitForSelector('.detail');
+    await p.waitForTimeout(150);
+    assert.ok(Math.abs((await strip(p, '.detail')).at - at) < 1.5, up + ' above the end');
+  }
+  /* Another line of a charge in the case opens at its beginning. */
+  await p.locator('.bar .back').click();
+  await look(p, '3011(a)(1)');
+  await p.locator('.bar .act', { hasText: 'Add to case' }).click();
+  const others = p.locator('.detail section', { hasText: /^Other lines/ }),
+    turned = new Set();
+  await others.waitFor();
+  if (await others.locator('.showall').count()) await others.locator('.showall').click();
+  const lines = await others.locator('button.row').count();
+  for (let n = 0; n < Math.min(lines, 8); n++) {
+    const one = await strip(p, '.detail');
+    await others.locator('button.row').nth(n).click();
+    await p.waitForTimeout(150);
+    const two = await strip(p, '.detail');
+    assert.equal(two.at, 0, 'line ' + n + ' opens at ' + two.at);
+    turned.add(one.down !== two.down);
+    if (await others.locator('.showall').count()) await others.locator('.showall').click();
+  }
+  assert.ok(turned.has(true), 'no line turned the row, so this shows nothing');
+  /* A jump from one width to another, with nothing in between. */
+  await larger(p);
+  for (const [q, one, two] of [
+    ['attempt murder serious bodily injury', 410, 412],
+    ['attempt murder serious bodily injury', 372, 390],
+    ['simple assault', 390, 360],
+  ]) {
+    await size(p, one, 800);
+    await tab(p, 'Charges');
+    if (await p.locator('.detail').count()) await p.locator('.bar .back').click();
+    await look(p, q);
+    for (const width of [two, one, two]) {
+      await p.setViewportSize({ width, height: 800 });
+      await p.waitForTimeout(250);
+      const { down, tight } = await strip(p, '.detail');
+      assert.equal(down, tight, `${q}, ${width} wide`);
+      if (q === 'simple assault') assert.equal(down, false, 'short ranges stand side by side, ' + width + ' wide');
+    }
+  }
+  await close(p);
+});
+test('the heading over the scores fits a small phone at twice the usual type', async () => {
+  for (const width of [280, 320, 360]) {
+    const p = await open('small', { big: 200 });
+    await size(p, width, 653);
+    await look(p, 'retail theft');
+    await p.waitForSelector('.detail .prs');
+    const over = await p.evaluate(() => {
+      const d = document.scrollingElement;
+      return [
+        d.scrollWidth - d.clientWidth,
+        document.querySelector('.hero-prs h2').scrollWidth - document.querySelector('.hero-prs h2').clientWidth,
+      ];
+    });
+    assert.deepEqual(over, [0, 0], width + ' wide');
+    await close(p);
+  }
+});
+const SIZES = [
   ['phone', 'light'],
   ['phone', 'dark'],
   ['small', 'light'],
@@ -1666,7 +2025,11 @@ for (const [size, scheme, big] of [
   ['small', 'light', 165],
   ['ipad', 'light', 165],
   ['ipad', 'dark', 236],
-])
+  ['land', 'light', 118],
+  ['maxland', 'dark', 150],
+  ['land', 'dark', 200],
+];
+for (const [size, scheme, big] of SIZES)
   test(`screens hold together: ${size}, ${scheme}${big ? ', text at ' + big + '%' : ''}`, async () => {
     const p = await open(size, { scheme, big }),
       bad = [];
@@ -1680,6 +2043,14 @@ for (const [size, scheme, big] of [
     await close(p);
   });
 
+/* The tests of the December 24, 2026 review, one file for each finding. */
+for (const f of fs.readdirSync('tests/review-ui').sort())
+  if (/^\d.*\.mjs$/.test(f))
+    (await import('./review-ui/' + f)).default({
+      ...{ test, open, tab, find, add, look, text, shut, about, court, row, close },
+      ...{ url, eng, WEB, DIST, S, assert, browser, audit, SIZES, keepIt, pdf, WALK },
+    });
+
 if (!jobs.length) {
   console.log('No test has a name that matches ' + process.argv[3]);
   process.exit(1);
@@ -1688,7 +2059,7 @@ let failed = 0;
 const start = Date.now(),
   queue = [...jobs];
 await Promise.all(
-  Array.from({ length: 6 }, async () => {
+  Array.from({ length: +process.env.PAGES || 6 }, async () => {
     for (let j; (j = queue.shift()); ) {
       const t = Date.now();
       try {
@@ -1697,7 +2068,9 @@ await Promise.all(
       } catch (e) {
         failed++;
         if (process.env.SHOT) await browser.contexts().at(-1)?.pages()[0]?.screenshot({ path: 'failed.png' });
-        console.log(`FAIL  ${eng}  ${j[0]}\n   ${String(e.message).slice(0, 2600)}`);
+        /* The line of the step that failed, so that a log says where to look. */
+        const at = (String(e.stack).match(/tests[\\/][\w./\\-]+:\d+/) || [''])[0];
+        console.log(`FAIL  ${eng}  ${j[0]}  ${at}\n   ${String(e.message).slice(0, 2600)}`);
       }
     }
   }),

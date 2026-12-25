@@ -2,6 +2,7 @@
   "appId": "com.example.colloquy",
   "appName": "Colloquy",
   "webDir": "dist",
+  "loggingBehavior": "none",
   "server": { "errorPath": "update.html" },
   "ios": { "contentInset": "never" },
   "android": { "allowMixedContent": false, "minWebViewVersion": 111 },

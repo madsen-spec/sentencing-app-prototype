@@ -17,7 +17,6 @@ const sheet = (ids, prs = '1', facts = []) =>
       charges: ids.map((id, i) => ({
         ...(typeof id === 'object' ? { spec: id, facts: {}, own: null } : mk(id, facts[i])),
         uid: 'u' + i,
-        counted: true,
       })),
     }),
   row = (v, k) => v.totals.rows.find(r => r.key === k),
@@ -150,11 +149,22 @@ test('a fact that already makes the crime what it is cannot raise the score too'
 test('scores and terms the app does not calculate are pointed out on the right lines', () => {
   const read = list.map(e => [e.id, notes(one(e.id))]),
     on = re => read.filter(([, t]) => re.test(t)).map(([id]) => id);
-  assert.equal(on(/^The score goes up if the court finds a factor listed for this offense\. \S/m).length, 111);
+  /* A finding that can still raise a score is asked for, and the note gives both scores (tests/review-09.test.mjs). Counted here from the printed list: the lines with a numbered score and the mark E, 204 Pa. Code § 303a.3(b)(2)(ii),
+     less three whose score already holds the finding (75 Pa.C.S. § 3742 with a death, and the two marked lines of 18 Pa.C.S. § 3011 at 27),
+     plus ten that the mark does not reach: 18 Pa.C.S. § 3011(a)(1) on the list of new offenses, six lines of § 2706, § 6301(a)(1)(ii), and the plain lines of 75 Pa.C.S. §§ 3732 and 3732.1. */
+  const marked = list.filter(e => /E/.test(e.me || '') && /^\d+$/.test(e.ogs));
+  assert.equal(marked.length, 120);
+  assert.equal(on(/^The score is \d+ without /m).length, 120 - 3 + 10);
+  assert.equal(
+    on(/The score goes up if the court finds a factor listed for this offense|not calculated here/).length,
+    0,
+  );
   assert.equal(on(/counts too\.$/m).length, 8);
   assert.equal(on(/mandated reporter of child abuse/).length, 1);
-  assert.equal(on(/a threat against a school entity/).length, 6);
-  assert.equal(on(/on handheld devices, the score goes up 1 point/).length, 2);
+  assert.equal(on(/against a school entity or an institution of higher education/).length, 6);
+  /* The point for a handheld-device conviction: the plain line of each crash offense, and the four of each that already count another conviction, where it is an open question. */
+  assert.equal(on(/on handheld devices/).length, 10);
+  assert.equal(on(/not settled whether a line that already counts another conviction takes one more point/).length, 8);
   assert.equal(
     on(/The Commission’s corrected list has .*Confirm which one the court will use\.$/m).length,
     N.correctedLines,
@@ -224,7 +234,7 @@ test('every address is whole, and in the form the General Assembly’s site answ
         if (k === 'url' && v) seen.add(v);
         return v;
       });
-  look([N.LINES, N.AFTER, N.SHORT, E.OWN, E.WHEN]);
+  look([N.LINES, N.afterTable(), N.SHORT, E.OWN, E.WHEN]);
   for (const f of fs.readdirSync('rules')) look(JSON.parse(fs.readFileSync('rules/' + f, 'utf8')));
   look(JSON.parse(fs.readFileSync('content/guide.json', 'utf8')));
   for (const e of list) look(N.figureSources(one(e.id).row, one(e.id).info));

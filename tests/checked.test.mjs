@@ -5,7 +5,7 @@ const { byArea, caseView, charge, minimums, notesFor, rangeLine, rcNote } = M;
 test.after(done);
 const sheet = (ids, o = {}) =>
     caseView({
-      charges: ids.map((x, i) => ({ ...(typeof x === 'number' ? mk(x) : x), uid: 'u' + i, counted: true })),
+      charges: ids.map((x, i) => ({ ...(typeof x === 'number' ? mk(x) : x), uid: 'u' + i })),
       offer: null,
       prs: '0',
       side: 'charged',
@@ -123,11 +123,11 @@ test('a conviction that bars restrictive probation takes it out of every range a
     assert.doesNotMatch(rangeLine(x) + x.min.text, / or RC$|restrictive/);
   }
   assert.match(rcNote(v.views[0]).cite, /§§ 9802, 9804/);
-  /* a count left out of the case does not reach the others */
+  /* a withdrawn count does not reach the others */
   const off = caseView({
     charges: [
-      { ...mk(dui), uid: 'a', counted: true },
-      { ...mk(agg), uid: 'b', counted: false },
+      { ...mk(dui), uid: 'a' },
+      { ...mk(agg), uid: 'b', outcome: 'withdrawn' },
     ],
     offer: null,
     prs: '3',
@@ -186,7 +186,8 @@ test('lines the app has something to say about say it once, with a source', () =
     assert.ok(hit[0].cite, id + ' has no source');
     return hit[0];
   };
-  says(1102, /time to transfer firearms, at most 60 days/);
+  /* § 6105(a)(2)(i) allows the time only to sell or transfer. */
+  assert.match(says(1102, /time to sell or transfer firearms, at most 60 days/).text, /not permission to keep or use/);
   assert.ok(says(292, /second offense|course of conduct/i).key);
   says(byCite('35 P.S. § 780-113(a)(30)'), /struck down|unconstitutional|cannot be enforced/i);
 });

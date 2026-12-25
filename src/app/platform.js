@@ -15,6 +15,8 @@ export const backup =
   platform === 'android'
     ? 'They are not in its backup and do not move to a new device.'
     : 'A device backup may include them.';
+/* What becomes of work that the device did not take. A phone has one window, and it ends with the app. */
+export const ONLY_HERE = native ? 'It is lost when the app closes.' : 'It is in this window only.';
 const quiet =
   f =>
   (...a) => {
@@ -27,23 +29,113 @@ const quiet =
     }
   };
 
-export async function read(key, fallback) {
-  try {
-    const raw = native ? (await Preferences.get({ key })).value : localStorage.getItem('colloquy.' + key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
+/* A message in the log names the place and the kind of error, never its words: an error can quote a label or an answer. */
+export const log = (where, e) => console.error('Colloquy: ' + where + (e && e.name ? ` (${e.name})` : ''));
+
+/* ---- what is kept (disk.js) ---- */
+const PRE = 'colloquy2.';
+/* What a key of the browser's store stands for in this app. Blank for a key that is not the app's own. */
+export const nameOfKey = key => (key && key.startsWith(PRE) ? key.slice(PRE.length) : '');
+/* What stays on the device. Each call can fail: a browser may refuse the store or have no room. */
+export const device = native
+  ? {
+      sync: false,
+      get: async key => (await Preferences.get({ key })).value,
+      set: (key, value) => Preferences.set({ key, value }),
+      del: key => Preferences.remove({ key }),
+    }
+  : {
+      sync: true,
+      get: key => localStorage.getItem(PRE + key),
+      set: (key, value) => localStorage.setItem(PRE + key, value),
+      del: key => localStorage.removeItem(PRE + key),
+    };
+/* What belongs to this window alone. It outlives a reload and ends with the window. Where the browser refuses it, it is held in memory and ends with the page. */
+const memory = new Map();
+export const session = {
+  get(key) {
+    try {
+      return sessionStorage.getItem(PRE + key) ?? memory.get(key) ?? null;
+    } catch {
+      return memory.get(key) ?? null;
+    }
+  },
+  /* False when only the memory has it. */
+  set(key, value) {
+    try {
+      sessionStorage.setItem(PRE + key, value);
+      memory.delete(key);
+      return true;
+    } catch {
+      session.del(key);
+      memory.set(key, value);
+      return false;
+    }
+  },
+  del(key) {
+    memory.delete(key);
+    try {
+      sessionStorage.removeItem(PRE + key);
+    } catch {
+      /* it was refused, so nothing is there */
+    }
+  },
+  keys() {
+    try {
+      return Object.keys(sessionStorage)
+        .filter(k => k.startsWith(PRE))
+        .map(k => k.slice(PRE.length));
+    } catch {
+      return [];
+    }
+  },
+};
+/* One window at a time. If another holds the lock for four seconds, this one goes on without it: its step does not wait in the middle, and it reads again afterwards. As long as the lock is not to be had, each later step waits a quarter of a second for it, so that an edit which another window wrote over soon stands in the store again. */
+let last = Promise.resolve(),
+  patience = 4000;
+export function lock(fn) {
+  const locks = !native && globalThis.navigator?.locks;
+  if (!locks) return (last = last.then(fn, fn));
+  const stop = new AbortController(),
+    t = setTimeout(() => stop.abort(), patience);
+  let began = false;
+  return locks
+    .request('colloquy2', { signal: stop.signal }, () => {
+      began = true;
+      patience = 4000;
+      clearTimeout(t);
+      return fn();
+    })
+    .catch(e => {
+      clearTimeout(t);
+      if (began) throw e;
+      patience = 250;
+      return fn();
+    });
 }
-export async function write(key, value) {
-  try {
-    const raw = JSON.stringify(value);
-    if (native) await Preferences.set({ key, value: raw });
-    else localStorage.setItem('colloquy.' + key, raw);
-    return true;
-  } catch {
-    return false;
-  }
+/* The other windows of this browser. answer(): a number that this window tells when another one asks. ask() → the numbers of the others, after a short wait. */
+export function windows(answer) {
+  let line = null,
+    heard = null;
+  return {
+    listen() {
+      if (native || line || !globalThis.BroadcastChannel) return;
+      try {
+        line = new BroadcastChannel('colloquy2');
+        line.onmessage = e => (e.data === 'who' ? line.postMessage([answer()]) : heard && heard.push(e.data[0]));
+      } catch {
+        line = null; // the browser refuses it, and then nobody answers
+      }
+    },
+    async ask(ms = 300) {
+      heard = [];
+      if (line) line.postMessage('who');
+      await new Promise(r => setTimeout(r, ms));
+      const all = heard;
+      heard = null;
+      return all;
+    },
+  };
 }
 /* Android's web view would enlarge every size by itself and break the layout, so MainActivity turns that off and the page scales its own type. */
 let androidScale = 1;
@@ -75,7 +167,8 @@ export function systemTextScale() {
 }
 export function onTextScale(f) {
   if (platform !== 'ios') return () => {};
-  const o = new ResizeObserver(f);
+  /* A frame later: new type changes the size of nearly everything else that is being watched. */
+  const o = new ResizeObserver(() => requestAnimationFrame(f));
   o.observe(line());
   return () => o.disconnect();
 }
@@ -111,6 +204,7 @@ export function bring(el, block = 'nearest', behavior = calm() ? 'instant' : 'sm
     near = (before, after) => (before < 0 ? before : Math.max(0, Math.min(after, before)));
   for (let box = el.parentElement; box; box = box === last ? null : box.parentElement) {
     const s = getComputedStyle(box);
+    if (s.position === 'fixed') return; // a sheet or Court view: the page behind it stays where it is
     if (box !== last && !/auto|scroll/.test(s.overflowY)) continue;
     const r = el.getBoundingClientRect(),
       own = getComputedStyle(el),
@@ -134,51 +228,73 @@ export function onBack(handler) {
   });
   return () => h.then(x => x.remove());
 }
-const SHARED = 'reports';
-/* The app that receives a report may read it after the share sheet closes, so a copy is cleared later: at the next report or the next start. */
-export const clearShared = quiet(async (age = 600000) => {
-  if (!native) return;
-  const { files } = await Filesystem.readdir({ path: SHARED, directory: Directory.Cache });
-  await Promise.all(
-    files
-      .filter(f => !(Date.now() - (f.mtime || 0) < age))
-      .map(f => Filesystem.deleteFile({ path: SHARED + '/' + f.name, directory: Directory.Cache })),
-  );
-});
-/* A phone gets its own share sheet (print, mail, save to Files). Any other browser downloads the PDF. */
-export async function sharePdf(doc, name) {
+/* ---- a PDF on its way out ---- */
+/* On a phone the share sheet needs a file. Each PDF gets a folder of its own under “reports” in the phone's cache, so two of them never share a name. */
+const SHARED = 'reports',
+  CACHE = { directory: Directory.Cache };
+const there = async path => {
+  try {
+    return (await Filesystem.readdir({ path, ...CACHE })).files;
+  } catch {
+    return null; // no such folder
+  }
+};
+/* Takes out one folder, or all of them, and looks again. True when nothing is left. */
+export async function clearShared(folder = '') {
+  if (!native) return true;
+  const path = folder ? SHARED + '/' + folder : SHARED;
+  if ((await there(path)) === null) return true;
+  try {
+    await Filesystem.rmdir({ path, ...CACHE, recursive: true });
+  } catch (e) {
+    log('a temporary PDF was not removed', e);
+  }
+  return !((await there(path)) || []).length;
+}
+/* The app that takes a PDF may still read it when the share sheet has closed. So the copy goes a minute later, or at the next start if the phone stops the app before that. */
+const LATER = 60000;
+const apple = () =>
+  /iP(?:hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+const unique = () => [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
+/* Hands a finished PDF over. A phone shows its share sheet, and so does Safari on an iPhone or iPad. Any other browser saves it with its downloads. Nothing is ever copied to the clipboard, and a share sheet that fails does not turn into a download by itself.
+   → 'saved' in the downloads, 'shared', 'closed' without sharing, 'failed', or 'unwritten' when the phone did not take the file. left: true when a temporary copy is still on the phone. */
+export async function sharePdf(doc, name, { download = false } = {}) {
   if (native) {
-    const data = doc.output('datauristring').split(',')[1];
+    const folder = unique(),
+      data = doc.output('datauristring').split(',')[1];
+    let how = 'unwritten';
     try {
-      await clearShared();
-    } catch {
-      /* no folder yet */
-    } // first, or it could delete the copy written next, which has the same name
-    const { uri } = await Filesystem.writeFile({
-      path: SHARED + '/' + name,
-      data,
-      directory: Directory.Cache,
-      recursive: true,
-    });
-    try {
-      await Share.share({ title: name, files: [uri] });
-    } catch {
-      /* closed without sharing */
+      const { uri } = await Filesystem.writeFile({
+        path: `${SHARED}/${folder}/${name}`,
+        data,
+        ...CACHE,
+        recursive: true,
+      });
+      try {
+        await Share.share({ title: name, files: [uri] });
+        how = 'shared';
+      } catch (e) {
+        how = /cancel/i.test(e?.message || '') ? 'closed' : 'failed';
+      }
+    } catch (e) {
+      log('the PDF was not written', e);
     }
-    return;
+    if (how === 'shared') {
+      setTimeout(() => clearShared(folder), LATER);
+      return { how };
+    }
+    return { how, left: !(await clearShared(folder)) };
   }
   const blob = doc.output('blob');
   /* On an iPhone or iPad, Safari can open the same share sheet that the app uses. */
-  if (
-    /iP(?:hone|ad|od)/.test(navigator.userAgent) ||
-    (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)
-  ) {
+  if (apple() && !download) {
     const files = [new File([blob], name, { type: 'application/pdf' })];
     if (navigator.canShare?.({ files }))
       try {
-        return await navigator.share({ files });
+        await navigator.share({ files });
+        return { how: 'shared' };
       } catch (e) {
-        if (e.name === 'AbortError') return; // closed without sharing. Any other refusal falls through to a download
+        return { how: e.name === 'AbortError' ? 'closed' : 'failed' };
       }
   }
   const url = URL.createObjectURL(blob),
@@ -189,4 +305,7 @@ export async function sharePdf(doc, name) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return { how: 'saved' };
 }
+/* Whether this browser opens a share sheet for a PDF, so the button can say so. */
+export const sheetHere = () => native || (apple() && !!navigator.canShare);

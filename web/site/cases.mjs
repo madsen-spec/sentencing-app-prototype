@@ -66,8 +66,8 @@ export default [
     facts: 'Bodily injury to a spouse, with no weapon. The defendant owns guns, has a custody case and has no record.',
     prs: '0',
     profile: { gun: true, family: true },
-    charges: [{ find: 'simple assault', cite: '2701(a)(1)', desc: /attempt\/cause BI$/, facts: { dv: true } }],
-    look: '204 Pa. Code § 303a.3(b)(5)(iv) for the two added points. 18 U.S.C. §§ 921(a)(33) and 922(g)(9) and 18 Pa.C.S. § 6105(c)(9) for the gun bans. 23 Pa.C.S. § 5329 for custody. The app asks one question, whether the victim is a family or household member, and that also covers relatives who are not on the federal list. Here the victim is a spouse, so both gun bans apply, if the federal conditions on counsel and jury trial were met.',
+    charges: [{ find: 'simple assault', cite: '2701(a)(1)', desc: /attempt\/cause BI$/, facts: { dv: 'admitted' } }],
+    look: '204 Pa. Code § 303a.3(b)(5)(iv) for the two added points. 18 U.S.C. §§ 921(a)(33) and 922(g)(9) and 18 Pa.C.S. § 6105(c)(9) for the gun bans. 23 Pa.C.S. § 5329 for custody. The score counts any family or household member, and that covers relatives who are not on the federal list. So the app does not take that answer for the gun bans. It leaves both at Depends and says which relationships count. Here the victim is a spouse, so both bans would apply, if the federal conditions on counsel and jury trial were met.',
   },
   {
     id: 'threats-teacher',
@@ -76,7 +76,14 @@ export default [
       'A threat to one person, not aimed at a school, that diverted no one in a building from normal operations, so it is a first-degree misdemeanor (18 Pa.C.S. § 2706(d)). The defendant teaches in a public school and has no record.',
     prs: '0',
     profile: { children: true },
-    charges: [{ find: 'terroristic threats m1', cite: '2706(a)(1)', desc: /intent to terrorize$/ }],
+    charges: [
+      {
+        find: 'terroristic threats m1',
+        cite: '2706(a)(1)',
+        desc: /intent to terrorize$/,
+        facts: { diverted: 'no', schoolTarget: 'no' },
+      },
+    ],
     look: '204 Pa. Code § 303a.11(a) for score 7, which is the omnibus score for this grade, and § 303a.4(a)(3)(iii)(B)(I) for prior offense group 3. 24 P.S. § 1-111(f.1) for the bar on school work, and (j)(4) for the written notice a school employee owes within 72 hours of an arrest or conviction. 24 P.S. § 2070.9b for the teaching certificate. Then whether each school and child care rule names section 2706.',
   },
   {
@@ -91,7 +98,7 @@ export default [
         find: 'pwid fentanyl 5 grams',
         cite: '780-113(a)(30)',
         desc: /fentanyl.*\(1-<10 g\)$/,
-        facts: { school: true },
+        facts: { school: 'admitted' },
       },
     ],
     look: '204 Pa. Code § 303a.3(b)(5)(ii) for the added point. 35 P.S. § 780-113(f)(1) for the maximum. 18 Pa.C.S. §§ 6317 and 7508 still print mandatory minimums: is the app right that none applies after Commonwealth v. Hopkins, 117 A.3d 247 (Pa. 2015), and Commonwealth v. Vargas, 108 A.3d 858 (Pa. Super. 2014) (en banc)? 8 U.S.C. § 1101(a)(43)(B) for immigration.',
@@ -161,7 +168,7 @@ export default [
     prs: '2',
     profile: { ...nurse, gun: true },
     charges: [
-      { find: '2702(a)(1)', cite: '2702(a)(1)', desc: /cause SBI$/, facts: { dw: 'used' } },
+      { find: '2702(a)(1)', cite: '2702(a)(1)', desc: /cause SBI$/, facts: { dw: 'used', dwBasis: 'admitted' } },
       {
         find: 'persons not to possess within reach',
         cite: '6105(a)(1)',
@@ -189,9 +196,16 @@ export default [
     profile: { ...nurse, noncitizen: true, gun: true },
     charges: [
       { find: '2702(a)(4)', cite: '2702(a)(4)', desc: /cause BI w\/deadly weapon$/ },
-      { find: 'reap', cite: '2705', desc: /Recklessly endangering/, facts: { dw: 'used' } },
+      { find: 'reap', cite: '2705', desc: /Recklessly endangering/, facts: { dw: 'used', dwBasis: 'admitted' } },
     ],
-    offer: [{ find: 'simple assault', cite: '2701(a)(1)', desc: /attempt\/cause BI$/, facts: { dw: 'used' } }],
+    offer: [
+      {
+        find: 'simple assault',
+        cite: '2701(a)(1)',
+        desc: /attempt\/cause BI$/,
+        facts: { dw: 'used', dwBasis: 'admitted' },
+      },
+    ],
     look: '204 Pa. Code § 303a.3(b)(5)(i) for the weapon points: they are added on §§ 2705 and 2701(a)(1), and not on § 2702(a)(4). 18 Pa.C.S. § 6105(b) and (c) and 18 U.S.C. § 922(g)(1) for the gun bans. 8 U.S.C. §§ 1101(a)(43)(F) and 1227(a)(2) for immigration. 18 Pa.C.S. §§ 9122.1 and 9122.3 for sealing. Then judge whether the app is right about what the offer ends, what it only makes less likely, and what a plea to a different charge does not end.',
   },
 ];

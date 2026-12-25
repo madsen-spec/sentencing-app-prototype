@@ -12,7 +12,42 @@ const search = (p, q) => p.fill('input[type=search]', q),
     await search(p, q);
     await p.locator('.results .add').first().click();
   },
+  /* The score of a case. With more than one charge, a sheet first says what would change. */
+  score = async (p, n) => {
+    await p.locator('.prs button').nth(n).click();
+    const yes = p.locator('.sheet .btn', { hasText: /^Change / }).last();
+    await yes.click();
+    await p.waitForSelector('.sheet', { state: 'detached' });
+  },
   THREE = ['2702(a)(1)', 'persons not to possess within reach', 'dui 2nd offense highest'];
+/* On through the pages of Court view, until the one with this name stands there. */
+const forward = async (p, name) => {
+  for (;;) {
+    const at = (await p.locator('.court > header b').innerText()).trim();
+    if (at === name) return;
+    await p.locator('.court [aria-label=Next]').click();
+    await p.waitForFunction(was => document.querySelector('.court > header b').innerText.trim() !== was, at);
+  }
+};
+/* A yes on the sheet about the defendant, where every question starts with no answer. */
+export const yesTo = (p, words) =>
+    p
+      .locator('.sheet [data-id^=ask-]', { hasText: words })
+      .first()
+      .getByRole('radio', { name: 'Yes', exact: true })
+      .click(),
+  /* The list of licenses is one of several choices on that sheet. */
+  license = (p, id) =>
+    p
+      .locator('.sheet select')
+      .filter({ has: p.locator(`option[value=${id}]`) })
+      .first()
+      .selectOption(id),
+  /* The button counts the new answers: “Save 3 answers”. */
+  save = async p => {
+    await p.locator('.sheet .btn', { hasText: /^Save( \d+ answers?)?$/ }).click();
+    await p.waitForSelector('.sheet', { state: 'detached' });
+  };
 const area = (id, name, look, parts) => ({
   id,
   title: name + ' for one charge',
@@ -70,7 +105,7 @@ export const phone = [
   {
     id: 'case',
     title: 'A case with three charges',
-    how: 'Add “2702(a)(1),” “persons not to possess within reach” and “dui 2nd offense highest” from the search, then choose Case in the bar at the bottom. The prior record score is 2.',
+    how: 'Add “2702(a)(1),” “persons not to possess within reach” and “dui 2nd offense highest” from the search, then choose Case in the bar at the bottom. Choose 2 as the prior record score and confirm the change.',
     look: 'Whether the totals are right, and whether the difference between concurrent and consecutive is plain.',
     sel: '.screen',
     parts: 3,
@@ -80,30 +115,30 @@ export const phone = [
       for (const q of THREE) await add(p, q);
       await search(p, '');
       await tab(p, 'Case');
-      await p.locator('.prs button').nth(2).click();
+      await score(p, 2);
     },
   },
   {
     id: 'about',
     title: 'About the defendant',
-    how: 'In Case, open “About the defendant.” Choose “Owns firearms” and “Licensed or regulated work,” then Nursing.',
+    how: 'In Case, open “About the defendant.” Answer Yes to “Owns or keeps firearms” and to “Licensed or regulated work,” then choose Nursing.',
     look: 'Whether these are the right questions, and whether any is missing.',
     sel: '.sheet',
     go: async p => {
       await p.locator('[data-id=about]').click();
       await sheet(p);
-      for (const t of ['Owns firearms', 'Licensed']) await p.locator('.sheet .chip', { hasText: t }).click();
-      await p.locator('.sheet select').selectOption('nursing');
+      for (const t of ['Owns or keeps firearms', 'Licensed or regulated work']) await yesTo(p, t);
+      await license(p, 'nursing');
     },
   },
   {
     id: 'case-for-client',
     title: 'The same case for that defendant',
-    how: 'Close the sheet.',
+    how: 'Choose Save.',
     look: 'Whether the new section, For this defendant, has what matters to this person.',
     sel: '.screen',
     at: 'For this defendant',
-    go: shut,
+    go: save,
   },
   {
     id: 'court',
@@ -125,18 +160,24 @@ export const phone = [
     look: 'Whether the totals are the ones a judge would ask for.',
     sel: '.court',
     words: '.court .page:not([inert])',
-    go: async p => {
-      for (let i = 0; i < 3; i++) await p.locator('.court [aria-label=Next]').click();
-    },
+    go: p => forward(p, 'All charges'),
   },
   {
     id: 'court-plea',
     title: 'Court view: plea colloquy',
-    how: 'Go one page further.',
-    look: 'Whether this list matches what a Pennsylvania court must put on the record before it accepts a plea.',
+    how: 'Go one page further. Choose “Enter the hearing date,” enter December 28, 2026 and save. Then open Court view again and go to its last page.',
+    look: 'Whether this list matches what a Pennsylvania court must put on the record on that day before it accepts a plea.',
     sel: '.court',
     words: '.court .page:not([inert])',
-    go: p => p.locator('.court [aria-label=Next]').click(),
+    go: async p => {
+      await forward(p, 'Plea colloquy');
+      await p.getByRole('button', { name: 'Enter the hearing date' }).click();
+      await p.locator('.sheet input[type=date]').first().fill('2026-12-28');
+      await save(p);
+      await p.locator('.act', { hasText: 'Court view' }).click();
+      await p.waitForSelector('.court');
+      await forward(p, 'Plea colloquy');
+    },
   },
   {
     id: 'offer',
@@ -154,6 +195,19 @@ export const phone = [
       if (await p.locator('.detail').count()) await p.locator('.back').click();
       await row(p, 'What the offer changes');
       await sheet(p);
+    },
+  },
+  {
+    id: 'preview',
+    title: 'Before a PDF is made',
+    how: 'Close the sheet. At the bottom of Case, choose Client summary.',
+    look: 'Whether the right side, the charges, the open points and the person it is written for can be checked at a glance. No file is made before “Save test PDF.”',
+    sel: '.sheet',
+    parts: 2,
+    go: async p => {
+      await shut(p);
+      await row(p, 'Client summary');
+      await p.locator('.sheet .btn:not([disabled])', { hasText: 'Save test PDF' }).waitFor();
     },
   },
   {
@@ -190,6 +244,18 @@ export const phone = [
     },
   },
   {
+    id: 'privacy',
+    title: 'Privacy and saved data',
+    how: 'In Guide, open “Privacy and saved data.”',
+    look: 'Whether it is plain what stays where, and what erasing does not reach.',
+    sel: '.sheet',
+    go: async p => {
+      await shut(p);
+      await row(p, 'Privacy and saved data');
+      await sheet(p);
+    },
+  },
+  {
     id: 'limits',
     title: 'Sources and limits',
     how: 'In Guide, open “Sources and limits.”',
@@ -221,7 +287,7 @@ export const tablet = [
       for (const q of THREE) await add(p, q);
       await search(p, '');
       await tab(p, 'Case');
-      await p.locator('.prs button').nth(2).click();
+      await score(p, 2);
     },
   },
   {

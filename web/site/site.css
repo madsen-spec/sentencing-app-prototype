@@ -264,6 +264,28 @@ footer a {
 .home .row {
   margin-top: 1.1rem;
 }
+.home .row a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.home .more {
+  margin-top: 1.4rem;
+}
+/* On the smallest phones the title and the sentence under it are a little smaller, so the button stays in the first view. */
+@media (max-width: 360px) {
+  .home h1 {
+    margin-top: 0.9rem;
+    font-size: 1.62rem;
+  }
+  .home .lead {
+    font-size: 1.0625rem;
+  }
+  .home .note {
+    margin-top: 1rem;
+    padding: 12px 15px;
+  }
+}
 .text {
   max-width: 44rem;
 }
@@ -382,6 +404,29 @@ legend {
   margin-top: 12px;
   font-weight: 600;
 }
+.js .check.js-only {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+.check > span {
+  min-width: 0;
+}
+.line {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
 textarea {
   display: block;
   width: 100%;
@@ -403,6 +448,19 @@ textarea[rows='1'] {
 .said {
   color: var(--ink-2);
   min-height: 1.55em;
+  scroll-margin: 24px;
+}
+.said .btn {
+  display: flex;
+  margin-top: 10px;
+}
+/* Nothing to say, and no gap for it in the middle of the page. */
+#keep-said:empty {
+  min-height: 0;
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
 }
 .js-only {
   display: none;

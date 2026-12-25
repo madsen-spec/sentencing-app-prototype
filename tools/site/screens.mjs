@@ -76,12 +76,15 @@ function matrixText(cells, notes) {
     shown = rows.map((r, i) =>
       SCORES.map(p => {
         const { text, level } = r.cells[p],
-          said = cells[i * SCORES.length + p] || '',
-          plain = `OGS ${r.ogs}, PRS ${p}: ${text}, level ${level}`,
-          mark = said.slice(plain.length);
-        if (!said.startsWith(plain) || !/^(, charge [\d, ]+)?$/.test(mark))
-          throw new Error(`The matrix shows “${said}” where its data has “${plain}”`);
-        return `${text}, level ${level}${mark}`;
+          c = cells[i * SCORES.length + p] || {},
+          /* The hours of community service stand in the sheet of a cell, and a dash is a dash of any length. */
+          bare = t =>
+            String(t)
+              .replace(/ \(\d+-\d+\)$/, '')
+              .replace(/[\s\u2060–-]+/g, '');
+        if (c.id !== `m${r.ogs}-${p}` || c.level !== level || bare(c.text) !== bare(text))
+          throw new Error(`The matrix shows “${c.level} ${c.text}” where its data has “${level} ${text}”`);
+        return `${text}, level ${level}${c.mark && ', charge ' + c.mark}`;
       }),
     );
   if (cells.length !== rows.length * SCORES.length) throw new Error('The matrix shows ' + cells.length + ' cells');
@@ -169,7 +172,13 @@ export async function makeScreens(app, out) {
           ? ''
           : s.table
           ? matrixText(
-              await p.locator('.mx button').evaluateAll(l => l.map(b => b.getAttribute('aria-label'))),
+              await p.locator('.mx button').evaluateAll(l =>
+                l.map(b => {
+                  const part = s => b.querySelector(s)?.innerText.trim() || '',
+                    text = [...b.childNodes].filter(n => !/^(?:I|EM)$/.test(n.nodeName)).map(n => n.textContent);
+                  return { id: b.dataset.id, level: part('.lvl'), text: text.join(''), mark: part('em') };
+                }),
+              ),
               await p.evaluate(() => {
                 const flat = n => n.innerText.trim().replace(/[\u2060\u200b]/g, '');
                 return [
@@ -193,7 +202,7 @@ export async function makeScreens(app, out) {
   return { phone, tablet, dark };
 }
 
-/* The three sample reports, made through the app's own buttons. */
+/* The three sample reports, made through the app's own buttons: the report, its preview, then “Save test PDF.” */
 export async function makeSamples(app, out) {
   const site = await serve(app),
     { chromium } = await import('playwright'),
@@ -207,23 +216,30 @@ export async function makeSamples(app, out) {
     await p.locator('.results .add').first().click();
   }
   await p.locator('.tabs button', { hasText: 'Case' }).click();
+  /* With more than one charge, a sheet first says what a new score would change. */
   await p.locator('.prs button').nth(1).click();
+  await p
+    .locator('.sheet .btn', { hasText: /^Change / })
+    .last()
+    .click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
   await p.fill('input[type=text]', 'Made-up example');
   await p.locator('button.row', { hasText: 'About the defendant' }).click();
-  for (const x of ['Owns firearms', 'icensed', 'Not a U.S.'])
-    await p.locator('.sheet .chip', { hasText: x }).first().click();
-  await p.locator('.sheet select').last().selectOption('nursing');
-  await p.locator('.sheet .btn', { hasText: 'Done' }).click();
-  await p.waitForSelector('.sheet', { state: 'detached' });
+  for (const x of ['Owns or keeps firearms', 'Licensed or regulated work', 'Not a U.S. citizen'])
+    await lists.yesTo(p, x);
+  await lists.license(p, 'nursing');
+  await lists.save(p);
   const files = [];
   for (const [name, file] of [
     ['Short report', 'short-report.pdf'],
     ['Full report', 'full-report.pdf'],
     ['Client summary', 'client-summary.pdf'],
   ]) {
-    const saved = p.waitForEvent('download');
     await p.locator('button.row', { hasText: name }).click();
+    const saved = p.waitForEvent('download');
+    await p.locator('.sheet .btn', { hasText: 'Save test PDF' }).click();
     await (await saved).saveAs(path.join(out, file));
+    await p.waitForSelector('.sheet', { state: 'detached' });
     files.push([name, file]);
   }
   await browser.close();

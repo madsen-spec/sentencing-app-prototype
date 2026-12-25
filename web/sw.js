@@ -19,7 +19,7 @@ addEventListener('activate', e =>
   e.waitUntil(
     caches
       .keys()
-      .then(all => Promise.all(all.filter(k => k.startsWith('colloquy-') && k !== KEY).map(k => caches.delete(k))))
+      .then(all => Promise.all(all.filter(k => k.startsWith('colloquy2-') && k !== KEY).map(k => caches.delete(k))))
       .then(() => clients.claim()),
   ),
 );
@@ -35,6 +35,8 @@ const page = async request => {
 addEventListener('fetch', e => {
   const { request } = e;
   if (request.method !== 'GET' || !request.url.startsWith(registration.scope)) return;
+  /* The question whether a newer copy is out goes to the server itself. A kept answer would say nothing. */
+  if (new URL(request.url).pathname === new URL('version.json', registration.scope).pathname) return;
   if (request.mode === 'navigate') e.respondWith(page(request));
   else e.respondWith(caches.match(request, { ignoreSearch: true }).then(hit => hit || fetch(request)));
 });

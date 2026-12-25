@@ -1,6 +1,6 @@
 import { render } from 'preact';
 import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { Search, FolderClosed, Grid3x3, BookOpen, RotateCcw } from 'lucide-preact';
+import { Search, FolderClosed, Grid3x3, BookOpen } from 'lucide-preact';
 import '@fontsource/public-sans/latin-400.css';
 import '@fontsource/public-sans/latin-500.css';
 import '@fontsource/public-sans/latin-600.css';
@@ -10,14 +10,27 @@ import { useStore, set, boot, clearToast, newCase, state, whatIs } from './store
 import { Charges } from './screens/Charges.jsx';
 import { Detail } from './screens/Detail.jsx';
 import { Case } from './screens/Case.jsx';
-import { Matrix } from './screens/Matrix.jsx';
+import { Matrix, showCell } from './screens/Matrix.jsx';
 import { Guide } from './screens/Guide.jsx';
 import { Court } from './screens/Court.jsx';
+import { ScoreChange } from './screens/Score.jsx';
+import { Waiting } from './screens/Settle.jsx';
+import { AgeLine, Currency } from './screens/Currency.jsx';
+import { Unfit } from './screens/Unfit.jsx';
+import { fits } from './fit.js';
+import { watch } from './update.js';
 import { listOf } from './model.js';
+import { newSearch, pressed, toSearch } from './place.js';
+import { copy, forget, keep, lost, refit, restore, settle, touch } from './anchor.js';
+import { isWide, twoColumns, useRoom } from './room.js';
+import { Toast } from './toast.jsx';
+import { Voice } from './voice.jsx';
+import { sayTab } from './spoken.js';
 import {
   bring,
   calm,
   clearShared,
+  log,
   native,
   onBack,
   onTextScale,
@@ -34,8 +47,7 @@ const TABS = [
   ['matrix', 'Matrix', Grid3x3],
   ['guide', 'Guide', BookOpen],
 ];
-/* A tablet or a desktop, not a phone on its side. The height is the device's, because a keyboard takes half of an iPad's window and must not change the layout under it. */
-const WIDE = '(min-width: 900px) and (min-device-width: 500px) and (min-device-height: 500px)';
+
 const EASE = 'cubic-bezier(.2, .85, .25, 1)';
 const media = q => {
   const [m, set] = useState(() => matchMedia(q).matches);
@@ -70,13 +82,13 @@ const back = () => {
 };
 /* Each tab keeps the charge it had open, and every screen the place it was scrolled to. */
 const was = {},
-  spots = new Map(),
   page = () => document.scrollingElement;
 const live = o => !!o && (!o.uid || listOf(state.current).some(c => c.uid === o.uid));
 
 function App() {
   const s = useStore(),
-    wide = media(WIDE),
+    room = useRoom(),
+    wide = isWide(),
     dark = media('(prefers-color-scheme: dark)'),
     wants = s.settings.theme;
   useEffect(() => {
@@ -123,8 +135,7 @@ function App() {
       ) {
         if (window.__closeSheet || state.court) return;
         e.preventDefault();
-        set({ tab: 'charges', ...(matchMedia(WIDE).matches ? {} : { open: null }) });
-        setTimeout(() => document.querySelector('input[type=search]')?.focus(), 30);
+        toSearch(isWide());
       }
     };
     addEventListener('keydown', k);
@@ -135,11 +146,16 @@ function App() {
     const kb = document.documentElement.classList,
       on = e => kb.toggle('kb', e.keyboardHeight !== 0),
       off = () => kb.remove('kb');
+    /* The window gets shorter, so the field that is being filled in comes back into view. */
+    const keep = () =>
+      document.activeElement?.matches('input, textarea') && bring(document.activeElement, 'nearest', 'instant');
     addEventListener('keyboardWillShow', on);
     addEventListener('keyboardWillHide', off);
+    addEventListener('resize', keep);
     return () => {
       removeEventListener('keyboardWillShow', on);
       removeEventListener('keyboardWillHide', off);
+      removeEventListener('resize', keep);
     };
   }, []);
   useEffect(() => onBack(back), []);
@@ -148,41 +164,79 @@ function App() {
 
   const open = live(s.open),
     listTab = s.tab === 'charges' || s.tab === 'case',
+    /* The list beside the open charge. */
+    both = wide && listTab && (s.tab === 'charges' || open),
     what = open ? whatIs(s.open) : '';
   const list = s.tab === 'matrix' ? 'matrix|' + s.current.id + s.current.updated : s.tab + '|',
-    at = useRef({ list: '', detail: '', tab: '', what: '' });
+    at = useRef({ list: '', detail: '', tab: '', what: '', both: false, room: '' });
+  /* The boxes that scroll now, each with the name its place is kept under, and with the way to what is chosen in it. */
+  const scrollers = () => {
+    const k = at.current,
+      side = document.querySelector('.pane.list'),
+      main = document.querySelector('.pane.main') || page(),
+      row = p =>
+        (!p || p.chosen || k.beside) && bring(side.querySelector('[aria-current="true"]'), 'nearest', 'instant'),
+      cell = p => (!p || p.chosen) && showCell();
+    return [
+      ...(side ? [[k.list, side, row]] : []),
+      ...(k.what || !side ? [[k.what ? k.detail : k.list, main, k.tab === 'matrix' ? cell : null]] : []),
+      ...[...document.querySelectorAll('.sheet-body, .court .page')].map(e => [e, e]),
+    ];
+  };
   useEffect(() => {
     const f = e => {
-      const el = e.target === document ? page() : e.target,
-        k = at.current;
-      if (el === page()) spots.set(k.what ? k.detail : k.list, el.scrollTop);
-      else if (el.classList?.contains('pane'))
-        spots.set(el.classList.contains('main') && k.what ? k.detail : k.list, el.scrollTop);
-    };
+        const el = e.target === document ? page() : e.target,
+          one = scrollers().find(x => x[1] === el);
+        if (one) keep(...one);
+      },
+      /* WebKit gives a tapped button no focus, so a tap counts as well. A sheet lies outside of the app's own element. */
+      t = e => {
+        const c = e.target.closest?.('button, a, input, select, textarea, summary, [tabindex]');
+        if (c) touch(c);
+      };
     addEventListener('scroll', f, { capture: true, passive: true });
-    return () => removeEventListener('scroll', f, true);
+    addEventListener('focusin', t);
+    addEventListener('click', t, true);
+    return () => {
+      removeEventListener('scroll', f, true);
+      removeEventListener('focusin', t);
+      removeEventListener('click', t, true);
+    };
   }, []);
+  /* A tap can open a charge before the last movement of the page was reported, so the places are read once more at every tap. */
+  const keepPlaces = () => {
+    scrollers().forEach(x => keep(...x));
+    settle();
+  };
+  useEffect(() => {
+    if (s.ready) scrollers().forEach(x => keep(...x));
+  });
   useLayoutEffect(() => {
     if (!s.ready) return;
     const old = at.current,
-      k = (at.current = { list, detail: s.tab + '|' + what, tab: s.tab, what }),
-      main = document.querySelector('.pane.main'),
-      side = document.querySelector('.pane.list');
-    const move = (el, key) => {
-        if (el) el.scrollTo({ top: spots.get(key) || 0, behavior: 'instant' });
-      },
       same = old.tab === s.tab,
-      fresh = same && what && what !== old.what;
-    if (fresh) {
-      if (s.open.added) spots.set(k.detail, spots.get(old.detail) || 0);
-      else spots.delete(k.detail);
+      turned = !!old.room && old.room !== room,
+      k = (at.current = { list, detail: s.tab + '|' + what, tab: s.tab, what, both, room });
+    k.beside = both && !(same && old.both);
+    if (same && what && what !== old.what) {
+      if (s.open.added) copy(old.detail, k.detail);
+      else forget(k.detail);
     }
-    if (wide) {
-      if (!same) move(side, k.list);
-      move(main, what ? k.detail : k.list);
-    } else move(page(), what ? k.detail : k.list);
-    if (s.tab === 'matrix' && !spots.has(list)) bring(document.querySelector('.marked'), 'start', 'instant');
-    if (!wide && same && old.what && !what && !calm())
+    if (turned) {
+      /* Side by side, the panes scroll and the window does not. */
+      if (wide) page().scrollTo({ top: 0, behavior: 'instant' });
+      refit(scrollers);
+      const gone = lost();
+      if (gone)
+        (
+          (gone.dataset.id && document.querySelector(`[data-id="${CSS.escape(gone.dataset.id)}"]`)) ||
+          document.querySelector(what ? '.detail h1' : '.screen h1')
+        )?.focus({ preventScroll: true });
+    } else
+      scrollers()
+        .filter(([key]) => typeof key === 'string' && (key !== list || !both || k.beside))
+        .forEach(x => restore(...x));
+    if (!wide && same && old.what && !what && !turned && !calm())
       document.querySelector('main')?.animate(
         [
           { transform: 'translateX(-28px)', opacity: 0 },
@@ -190,7 +244,7 @@ function App() {
         ],
         { duration: 280, easing: EASE },
       );
-  }, [what, s.tab, wide, s.ready]);
+  }, [what, s.tab, wide, room, s.ready]);
   /* Screen readers and keyboards follow the eye: to the new heading, and back to the row that opened it. */
   const seen = useRef(null);
   useLayoutEffect(() => {
@@ -212,7 +266,7 @@ function App() {
     tap();
     if (s.tab === t) {
       was[t] = null;
-      spots.delete(list);
+      forget(list);
       set({ open: null, ...(t === 'charges' ? { query: '' } : {}) });
       (document.querySelector('.pane.list, .pane.solo') || page()).scrollTo({
         top: 0,
@@ -236,7 +290,7 @@ function App() {
         <button
           type="button"
           aria-current={s.tab === id ? 'page' : undefined}
-          aria-label={id === 'case' && n > 0 ? `Case, ${n} ${n === 1 ? 'charge' : 'charges'}` : undefined}
+          aria-label={id === 'case' && n > 0 ? sayTab(s.current, n) : undefined}
           onClick={() => go(id)}
         >
           <span class="ti">
@@ -254,81 +308,81 @@ function App() {
       onClickCapture={e => {
         const b = e.target.closest('button, a, input, select');
         if (b) {
+          keepPlaces();
           window.__pressed = b;
           if (b.dataset.id) pressed.id = b.dataset.id;
         }
       }}
     >
-      {__WEB_TEST__ && <TestLine />}
+      <Tops />
       <div class="behind" inert={s.court}>
         {nav}
-        {wide ? (
-          <>
-            {listTab && (s.tab === 'charges' || open) ? (
-              <>
-                <div class="pane list" key={'l' + s.tab}>
-                  <Main />
-                </div>
-                <main class="pane main" key={'m' + s.tab}>
-                  {open ? <Detail split onBack={s.tab === 'case' ? shut : null} backLabel="Case" /> : <Welcome />}
-                </main>
-              </>
-            ) : (
-              <main class="pane main solo" key={'s' + s.tab}>
-                <Main wide />
-              </main>
-            )}
-          </>
-        ) : (
-          <main>{open ? <Detail onBack={shut} backLabel={s.tab === 'case' ? 'Case' : 'Charges'} /> : <Main />}</main>
-        )}
+        {/* One page on a phone and in large type, two beside each other where both can be read. Each keeps its elements when the device is turned, and with them its open sheet, its unsaved answers and the focus. */}
+        <main class={!wide && !open && s.tab === 'case' && twoColumns() ? 'broad' : undefined}>
+          {(both || !open || (wide && !listTab)) && (
+            <div class={!wide ? 'hold' : both ? 'pane list' : 'pane main solo'} key={'s' + s.tab}>
+              <Main wide={!both && twoColumns()} />
+            </div>
+          )}
+          {(both || (open && !wide)) && (
+            <div class={wide ? 'pane main' : 'hold'} key={'d' + s.tab}>
+              {!open ? (
+                <Welcome />
+              ) : (
+                <Detail
+                  split={both}
+                  onBack={both && s.tab !== 'case' ? null : shut}
+                  backLabel={s.tab === 'case' ? 'Case' : s.query.trim() ? 'Results' : 'Charges'}
+                  onSearch={!both && s.tab === 'charges' ? newSearch : null}
+                />
+              )}
+            </div>
+          )}
+        </main>
       </div>
-      {s.court && <Court roomy={wide} />}
-      <div class="toast-box" aria-live="polite">
-        {s.toast && (
-          <div class="toast">
-            {s.toast.text}
-            {s.toast.undo && (
-              <button
-                type="button"
-                onClick={() => {
-                  const u = s.toast.undo;
-                  clearToast();
-                  u();
-                }}
-              >
-                <RotateCcw size={16} aria-hidden="true" /> Undo
-              </button>
-            )}
-          </div>
-        )}
-      </div>
+      {s.court && <Court />}
+      <ScoreChange />
+      <Waiting />
+      <Toast toast={s.toast} side={wide && !s.court} />
+      {!s.court && <Voice />}
     </div>
   );
 }
-const pressed = { id: '' };
-/* The public test version says what it is on every screen, Court view included. The pages make room for the line as they do for the clock. */
-function TestLine() {
-  const line = useRef();
+/* What stands above every screen, Court view included: the public test version says what it is, and every copy says how old it is. The pages make room for these lines as they do for the clock. */
+function Tops() {
+  const lines = useRef(),
+    [open, setOpen] = useState(false);
   useLayoutEffect(() => {
     const fit = () =>
-        document.documentElement.style.setProperty('--strip', line.current.getBoundingClientRect().height + 'px'),
-      o = new ResizeObserver(fit);
+        document.documentElement.style.setProperty('--strip', lines.current.getBoundingClientRect().height + 'px'),
+      o = new ResizeObserver(() => requestAnimationFrame(() => lines.current && fit())); // a frame later, or Court view changes its height while the browser reports sizes
     fit();
-    o.observe(line.current);
+    o.observe(lines.current);
     return () => o.disconnect();
   }, []);
   return (
+    <>
+      <div class="tops">
+        <div ref={lines}>
+          {__WEB_TEST__ && <TestLine />}
+          <AgeLine onOpen={() => setOpen(true)} />
+        </div>
+      </div>
+      {open && <Currency onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+/* The whole line leads to the page about the test. */
+function TestLine() {
+  return (
     <aside class="strip" aria-label="Test version">
-      <p ref={line}>
-        Test version. Not approved by an attorney.
-        {top === self && (
-          <>
-            {' '}
-            <a class="link" href="../">
-              About this test
-            </a>
-          </>
+      <p>
+        {top === self ? (
+          <a href="../">
+            Test version. Not approved by an attorney. <span class="link">About this test</span>
+          </a>
+        ) : (
+          'Test version. Not approved by an attorney.'
         )}
       </p>
     </aside>
@@ -449,14 +503,14 @@ const Welcome = () => (
 );
 /* If one case cannot be drawn, the rest of the app and every saved case stay within reach. */
 function Safe({ children }) {
-  const [bad, again] = useErrorBoundary(e => console.error(e));
+  const [bad, again] = useErrorBoundary(e => log('a case could not be drawn', e));
   return bad ? (
     <>
-      {__WEB_TEST__ && <TestLine />}
+      <Tops />
       <main class="screen crash">
         <div class="empty" role="alert">
           <h1>This case could not be opened</h1>
-          <p>Your saved cases are still on this device.</p>
+          <p>The cases you kept are still there.</p>
           <button
             type="button"
             class="btn"
@@ -479,22 +533,40 @@ function Safe({ children }) {
 
 /* Only Chromium has this. See “blink” in styles.css. */
 if (navigator.userAgentData) document.documentElement.classList.add('blink');
-Promise.all([boot(), readTextScale()])
-  .then(() => {
-    render(
-      <Safe>
-        <App />
-      </Safe>,
-      document.getElementById('app'),
-    );
-    clearShared();
-  })
-  .catch(e => {
-    console.error(e);
-    document.getElementById('app').innerHTML =
-      '<p style="margin:30vh 32px 0;font:17px/1.45 system-ui;text-align:center">Colloquy could not start. Close it and open it again. If that does not help, reinstall the app.</p>';
-  })
-  .finally(ready);
+const start = () =>
+  Promise.all([boot(), readTextScale()])
+    .then(() => {
+      render(
+        <Safe>
+          <App />
+        </Safe>,
+        document.getElementById('app'),
+      );
+      clearShared();
+      watch();
+    })
+    .catch(e => {
+      log('the app did not start', e);
+      document.getElementById('app').innerHTML =
+        '<p style="margin:30vh 32px 0;font:17px/1.45 system-ui;text-align:center">' +
+        (native
+          ? 'Colloquy could not start. Close it and open it again. If that does not help, reinstall the app.'
+          : 'Colloquy could not start. Reload the page.') +
+        '</p>';
+    })
+    .finally(ready);
 /* The public test version keeps a copy of itself in the browser, so it opens with no signal. */
 if (__WEB_TEST__ && 'serviceWorker' in navigator)
   addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+/* Rules and a calculator from different versions give no figures, so the app does not open with them. */
+const unfit = fits();
+if (unfit.length) {
+  render(
+    <>
+      <div class="tops">{__WEB_TEST__ && <TestLine />}</div>
+      <Unfit files={unfit} />
+    </>,
+    document.getElementById('app'),
+  );
+  ready();
+} else start();

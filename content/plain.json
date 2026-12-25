@@ -1,8 +1,8 @@
 {
  "note": "The client summary in plain words. A rule’s own title and text are for the lawyer and never print on that sheet. In rules and boards, each entry is the sentence, or an object: say is the sentence; skip says why the rule is left off the client’s sheet; help puts it under What may help; topic and weight keep one line where a stronger one already covers it. Boards share one sentence for each rule title; variants gives the boards or facts that need their own, and the first one whose pattern fits the rule’s id is used. words explains a term, and prints only when the sheet uses it. In figures, whole swaps a complete phrase the app prints for a plain one, {1} standing for a charge or a number, and parts swaps words inside a phrase. Draft wording: it needs an attorney’s approval.",
  "rules": {
-  "fa-pa-enumerated": {"say":"You cannot have, use, buy or sell a gun in Pennsylvania. The ban starts when you plead or are found guilty, and it has no end date. Within 60 days at most, guns you own must go to someone outside your home who may legally have them.","topic":"pa-gun","weight":2},
-  "fa-pa-drug": {"say":"You cannot have, use, buy or sell a gun in Pennsylvania. The ban starts when you plead or are found guilty, and it has no end date. Within 60 days at most, guns you own must go to someone outside your home who may legally have them.","topic":"pa-gun","weight":2},
+  "fa-pa-enumerated": {"say":"You cannot have, use, buy or sell a gun in Pennsylvania. The ban starts when you plead or are found guilty, and it has no end date.","more":["The law gives a short time, never more than 60 days, only to sell or transfer guns you own to someone outside your home who may legally have them. That is not permission to keep or use them, and federal law gives no extra time.","Talk to your lawyer before you plead, and do not move a gun yourself."],"topic":"pa-gun","weight":2},
+  "fa-pa-drug": {"say":"You cannot have, use, buy or sell a gun in Pennsylvania. The ban starts when you plead or are found guilty, and it has no end date.","more":["The law gives a short time, never more than 60 days, only to sell or transfer guns you own to someone outside your home who may legally have them. That is not permission to keep or use them, and federal law gives no extra time.","Talk to your lawyer before you plead, and do not move a gun yourself."],"topic":"pa-gun","weight":2},
   "fa-pa-invol": {"say":"If this death came from the reckless use of a gun, you cannot have, use, buy or sell a gun in Pennsylvania. The ban has no end date.","topic":"pa-gun","weight":1},
   "fa-pa-theft2": {"say":"If this is your second felony conviction for this same theft offense, you cannot have, use, buy or sell a gun in Pennsylvania. The ban has no end date.","topic":"pa-gun","weight":1},
   "fa-pa-extortion": {"say":"If there were threats of violence, you cannot have, use, buy or sell a gun in Pennsylvania. The ban has no end date.","topic":"pa-gun","weight":1},
@@ -10,7 +10,7 @@
   "fa-pa-impersonate": {"say":"If you pretended to be a law enforcement officer, you cannot have, use, buy or sell a gun in Pennsylvania. The ban has no end date.","topic":"pa-gun","weight":1},
   "fa-pa-drug-prior": {"say":"If you already had a Pennsylvania drug conviction before this offense, you cannot have, use, buy or sell a gun in Pennsylvania. The ban has no end date.","topic":"pa-gun","weight":1},
   "fa-pa-dui3": {"say":"If this is your third or later DUI conviction in five years, you cannot buy a gun or be given one in Pennsylvania. Ten years after your last DUI conviction, not counting time in custody, a court must lift the ban if you ask.","topic":"pa-gun","weight":1},
-  "fa-pa-dv": {"say":"If the victim was your spouse or ex-spouse, your child or a child in your care, your child’s other parent or someone you lived with as a spouse or parent, you cannot have or buy a gun in Pennsylvania. You must give up your guns, usually within 24 hours of conviction.","topic":"pa-gun","weight":1},
+  "fa-pa-dv": {"say":"If the victim was your spouse or ex-spouse, your child or a child in your care, your child’s other parent or someone you lived with as a spouse or parent, you cannot have or buy a gun in Pennsylvania.","more":["Within 24 hours of conviction, every gun must go to the police or a licensed gun dealer, and any license to carry must go to the sheriff. Plan this with your lawyer before you plead."],"topic":"pa-gun","weight":1},
   "fa-pa-dv-review": {"say":"If the victim was your spouse or ex-spouse, your child or a child in your care, your child’s other parent or someone you lived with as a spouse or parent, you could lose the right to have a gun in Pennsylvania. The law is not clear for this charge.","topic":"pa-gun","weight":1},
   "fa-pa-c10": {"say":"You cannot have, use, buy or sell a gun in Pennsylvania from the day you are convicted until five years after you finish any jail time and supervision.","topic":"pa-gun"},
   "fa-pa-notlisted": {"say":"Pennsylvania’s gun ban may reach this charge. The law is not clear.","topic":"pa-gun","weight":1},
@@ -21,15 +21,15 @@
   "fa-fed-g1": {"say":"Under federal law you cannot have a gun or ammunition. The ban has no end date.","topic":"fed-gun","weight":1},
   "fa-fed-g1-dui": {"say":"Under federal law you cannot have a gun or ammunition. The ban has no end date. In 2026 a federal appeals court ruled that it could not be used against one man with a misdemeanor DUI, but the law is still in force.","topic":"fed-gun","weight":1},
   "fa-fed-g1-repeat": {"say":"If the court treats this as a repeat offense, federal law bars you from having a gun or ammunition. The ban has no end date.","topic":"fed-gun"},
-  "fa-fed-g1-business": {"say":"Federal law may bar you from having a gun or ammunition. The law is not clear for this charge.","topic":"fed-gun"},
+  "fa-fed-g1-business": {"say":"If you plead to or are convicted of this charge, federal law may bar you from having any gun or ammunition. The law is not clear for this charge. Ask your lawyer before you plead.","more":["Once formal charges are filed in county court, it may also bar you from buying or being given one."],"topic":"fed-gun"},
   "fa-fed-g1-drug2": {"say":"Federal law may bar you from having a gun or ammunition. The law is not clear for this charge.","topic":"fed-gun"},
   "fa-fed-g1-unknown": {"say":"Federal law may bar you from having a gun or ammunition. It depends on the longest sentence the law allows for this crime.","topic":"fed-gun"},
   "fa-fed-g9": {"say":"If the victim was your spouse or ex-spouse, your child or a child in your care, your child’s other parent, a partner you live or lived with, or someone you date or recently dated, federal law bars you from having a gun or ammunition. The ban usually has no end date.","topic":"fed-gun"},
   "fa-fed-g9-review": {"say":"If the victim was your spouse or ex-spouse, your child or a child in your care, your child’s other parent, a partner you live or lived with, or someone you date or recently dated, federal law may bar you from having a gun or ammunition. The law is not clear for this charge.","topic":"fed-gun"},
   "fa-ltcf-drug": {"say":"You cannot have a license to carry a gun. If you have one now, the sheriff must take it back.","topic":"carry","weight":2},
   "fa-ltcf-enumerated": {"say":"You cannot have a license to carry a gun. If you have one now, the sheriff must take it back.","topic":"carry","weight":2},
-  "fa-ltcf-year": {"say":"You cannot have a license to carry a gun. Being charged is enough, even before any conviction. If you have a license now, the sheriff must take it back.","topic":"carry","weight":3},
-  "fa-ltcf-drug-year": {"say":"You cannot have a license to carry a gun. Being charged is enough, even before any conviction. If you have a license now, the sheriff must take it back.","topic":"carry","weight":3},
+  "fa-ltcf-year": {"say":"You cannot have a license to carry a gun. Being charged is enough, even before any conviction. If you have a license now, the sheriff must take it back, and you must turn it in within five days of getting the notice. A protection order can require it sooner.","topic":"carry","weight":3},
+  "fa-ltcf-drug-year": {"say":"You cannot have a license to carry a gun. Being charged is enough, even before any conviction. If you have a license now, the sheriff must take it back, and you must turn it in within five days of getting the notice. A protection order can require it sooner.","topic":"carry","weight":3},
   "fa-ltcf-conditional": {"say":"If the Pennsylvania gun ban applies to you, you also cannot have a license to carry a gun.","topic":"carry","weight":1},
   "fa-ltcf-dui3": {"say":"If this is your third or later DUI conviction in five years, you cannot have a license to carry a gun.","topic":"carry","weight":1},
   "fa-ltcf-dv": {"say":"If the federal gun ban applies to you because of who the victim was, you also cannot have a license to carry a gun. You must give any license you have to the sheriff.","topic":"carry","weight":1},
@@ -56,15 +56,16 @@
   "fa-dealer-repeat": {"say":"If you have a license to sell, import or make guns, you lose it for good.","topic":"dealer","weight":2},
   "lic-dui-first-general": {"say":"If the law counts this as your first DUI, with no test refusal and no crash that caused injury or damage, the conviction does not suspend your license. Otherwise it is suspended for 12 months.","topic":"suspension"},
   "lic-dui-first-bac": {"say":"If the law counts this as your first DUI, the conviction does not suspend your license. Otherwise it is suspended for 12 months.","topic":"suspension"},
-  "lic-dui-12-first": {"say":"Your license is suspended for 12 months. If you serve jail or prison time, the 12 months start when you are released. You may be able to get a limited license to drive with an ignition interlock, a car breath tester.","topic":"suspension"},
-  "lic-dui-12-repeat": {"say":"Your license is suspended for 12 months. If you serve jail or prison time, the 12 months start when you are released. After six of those months you may qualify for a limited license to drive with an ignition interlock, a car breath tester.","topic":"suspension"},
-  "lic-dui-following-diversion-12": {"say":"Your license is suspended for 12 months. If you serve jail or prison time, the 12 months start when you are released. You may be able to get a limited license to drive with an ignition interlock, a car breath tester.","topic":"suspension"},
+  "lic-dui-12-first": {"say":"Your license is suspended for 12 months. Time in jail or prison does not count. You may be able to get a limited license to drive with an ignition interlock, a car breath tester. It does not cover commercial vehicles.","topic":"suspension"},
+  "lic-dui-12-repeat": {"say":"Your license is suspended for 12 months. Time in jail or prison does not count. After six months that do count, and in some cases sooner, you may qualify for a limited license to drive with an ignition interlock, a car breath tester. It does not cover commercial vehicles.","topic":"suspension"},
+  "lic-dui-following-diversion-12": {"say":"Your license is suspended for 12 months. Time in jail or prison does not count. You may be able to get a limited license to drive with an ignition interlock, a car breath tester. It does not cover commercial vehicles.","topic":"suspension"},
   "lic-dui-following-diversion-general": {"say":"Your license could be suspended for 12 months. The law is not clear for this charge.","topic":"suspension"},
-  "lic-dui-18": {"say":"Your license is suspended for 18 months. If you serve jail or prison time, the 18 months start when you are released. After nine of those months you may qualify for a limited license to drive with an ignition interlock, a car breath tester.","topic":"suspension","weight":1},
+  "lic-dui-18": {"say":"Your license is suspended for 18 months. Time in jail or prison does not count. After nine months that do count, you may qualify for a limited license to drive with an ignition interlock, a car breath tester. It does not cover commercial vehicles.","topic":"suspension","weight":1},
   "lic-dui-refusal": "If you refused a breath or blood test, your license can be suspended for another 12 or 18 months, even without a conviction. Getting it back costs $500 to $2,000. You have 30 days after the notice is mailed to appeal to a court.",
   "lic-dui-ard": {"say":"If you are accepted into ARD, a program that takes the place of a conviction, the court suspends your license for up to 90 days, or not at all. Refusing a breath or blood test adds its own suspension. ARD is not allowed if the crash killed or seriously hurt someone else.","help":true},
   "lic-dui-companion": {"say":"If you are also convicted of DUI, that can add its own license suspension of up to 18 months.","topic":"suspension"},
   "lic-dui-companion-homicide": {"say":"Your DUI can bring a license suspension of its own, up to 18 months. The law is not clear on whether it is added to the 3 years for homicide by vehicle.","topic":"suspension"},
+  "lic-dui-second-count": {"say":"Two DUI convictions from one drive may bring two license suspensions, one after the other. The law is not clear on this. If a notice adds a second one, you have 30 days after it is mailed to appeal to a court."},
   "lic-dui-beside-homicide": {"say":"Your DUI can bring a license suspension of its own. The law is not clear on whether it is added to the 3 years for homicide by vehicle.","topic":"suspension"},
   "lic-homicide-by-vehicle": "Your license is suspended for 3 years for each conviction, even from one crash, and you cannot get a limited license in that time. If you serve jail or prison time, the suspension starts when you are released.",
   "lic-aa-dui-leaving-scene": {"say":"Your license is suspended for 1 year for each conviction, even if they come from one crash. If you serve jail or prison time, the suspension starts when you are released. It is added to any other suspension.","topic":"one-year","weight":1},
@@ -72,8 +73,10 @@
   "lic-title-fraud": "Your license is suspended for 1 year for each conviction, even if you were not driving.",
   "lic-fleeing": "Your license is suspended for 12 months for each conviction, on top of any other suspension from the same event.",
   "lic-racing": "Your license is suspended for 6 months for each conviction, on top of any other suspension from the same event.",
+  "lic-reckless": "Your license is suspended for 6 months for each conviction, on top of any other suspension from the same event.",
   "lic-damage-attended": "Your license is suspended for 6 months for each conviction, on top of any other suspension from the same event.",
   "lic-driving-suspended": "For each conviction, you lose your license for 1 more year, or for 2 more years if it was already revoked. If this charge includes alcohol or drugs in your system, the added time starts when you are released from jail or prison.",
+  "lic-suspended-basic": "For each conviction, you lose your license for 1 more year, or for 2 more years if it was already revoked. It is 30 more days if you were suspended for not finishing a driver improvement class. Some suspensions that began with driving without a license are an exception.",
   "lic-other-refusal": "If you refused a breath or blood test after this arrest, your license can be suspended for 6 months, even without a conviction, unless a DUI refusal suspension applies instead. Getting it back costs $500 to $2,000.",
   "lic-habitual-driving": "If you are also convicted of driving while suspended, you lose your license for 1 more year, or for 2 more years if it was already revoked.",
   "lic-interlock-violation": "If this is your second interlock conviction on the same restricted license, your license is suspended for 1 year. If this charge includes alcohol or drugs in your system, the year starts when you are released from jail or prison.",
@@ -83,27 +86,31 @@
   "lic-terroristic-threats": "If you are 21 or younger and the threat was tied to a school or a school event, your license is suspended for 6 months, or longer if this is not your first.",
   "lic-retail-theft-fuel": "If you took gasoline or other motor fuel and this was your third or later retail theft of any kind, the judge could suspend your license for 30 days. An earlier ARD for retail theft may count.",
   "habitual-offender": "This counts toward habitual offender status. Three serious driving offenses from separate acts within five years cost you your license for five years. ARD, a program that takes the place of a conviction, counts too.",
-  "interlock-required": {"say":"Before you get your full license back, you must drive for one year with an ignition interlock, a breath tester that stops the car from starting if you have been drinking.","topic":"interlock","weight":1},
-  "interlock-first-general": {"say":"You may need an ignition interlock (a breath test to start your car) for one year. This charge does not require it if there was no test refusal, no crash with injury or damage, and no DUI or ARD (a program in place of a conviction) in the past 10 years.","topic":"interlock"},
-  "interlock-first-bac": {"say":"You may need an ignition interlock (a breath test to start your car) for one year. This charge does not require it if there was no test refusal and no DUI or ARD (a program in place of a conviction) in the past 10 years.","topic":"interlock"},
+  "interlock-required": {"say":"Before you get your full license back, you must drive for one year with an ignition interlock, a breath tester that stops the car from starting if you have been drinking.","more":["Until then you may not own, register or drive a vehicle without one. Ask your lawyer about the exceptions for hardship and for a vehicle your employer owns."],"topic":"interlock","weight":1},
+  "interlock-first-general": {"say":"You may need an ignition interlock (a breath test to start your car) for one year.","more":["This charge does not require it if there was no test refusal, no crash with injury or damage, and in the past 10 years you had no DUI conviction and did not complete ARD (a program in place of a conviction) for DUI."],"topic":"interlock"},
+  "interlock-first-bac": {"say":"You may need an ignition interlock (a breath test to start your car) for one year.","more":["This charge does not require it if there was no test refusal, and in the past 10 years you had no DUI conviction and did not complete ARD (a program in place of a conviction) for DUI."],"topic":"interlock"},
+  "interlock-first-required": {"say":"If your license is suspended, you must drive for one year with an ignition interlock, a breath tester that stops the car from starting if you have been drinking, before you get your full license back. The exception for a first DUI does not fit your earlier DUI case.","topic":"interlock"},
   "interlock-first-graded": {"say":"You may have to drive for one year with an ignition interlock, a breath tester that stops the car from starting if you have been drinking. The law is not clear for this charge.","topic":"interlock"},
   "interlock-following-diversion": {"say":"If your license is suspended, you must drive for one year with an ignition interlock before you get your full license back. It is a breath tester that stops the car from starting if you have been drinking.","topic":"interlock"},
   "interlock-companion": {"say":"If you are also convicted of DUI, you may have to drive for one year with an ignition interlock, a breath tester that stops the car from starting if you have been drinking.","topic":"interlock"},
   "interlock-violation-extension": "For at least one year after this conviction, any license you get will let you drive only cars that have an ignition interlock.",
   "interlock-tampering-extension": "If you had to use the interlock yourself, any license you get for at least one year after this conviction will let you drive only cars that have one.",
-  "cdl-dui": {"say":"If you have a commercial license, you cannot drive commercial vehicles for at least 1 year. That is so even if you were in your own car or get ARD, a program in place of a conviction. A second major offense from a separate event means a ban for life.","topic":"cdl-year","weight":2},
-  "cdl-leaving-scene": {"say":"If you have a commercial license, you cannot drive commercial vehicles for at least 1 year. That is so even if this happened in your own car. A second major offense from a separate event means a ban for life.","topic":"cdl-year","weight":2},
-  "cdl-refusal": "If you have a commercial license and refused a breath or blood test, you lose commercial driving for at least 1 year, even without a conviction, and for life after a second major offense or refusal from a separate event. You have 30 days after the notice is mailed to appeal.",
-  "cdl-fatal": {"say":"If you have a commercial license and drove a commercial vehicle carelessly, or a court finds any vehicle played a key part, you lose commercial driving for at least 1 year. A second major offense from a separate event means a ban for life.","topic":"cdl-year","weight":1},
-  "cdl-felony-vehicle": {"say":"If you have a commercial license and the court finds a vehicle, even your own car, played a key part in this crime, you cannot drive commercial vehicles for at least 1 year. A second major offense from a separate event means a ban for life.","topic":"cdl-year","weight":1},
-  "cdl-drug-felony": {"say":"If you have a commercial license and used any vehicle to make, sell or deliver drugs, or to carry drugs you meant to sell or deliver, you are barred from commercial driving for life.","topic":"cdl-year","weight":3},
+  "cdl-dui": {"say":"If you had a commercial license or drove a commercial vehicle at the time, you cannot drive commercial or school vehicles for at least 1 year. Your own car counts. So does ARD, a program in place of a conviction. A second major offense from a separate event means a ban for life.","more":["An earlier DUI, ARD or test refusal counts toward that ban, however old it is. An ignition interlock does not change this."],"topic":"cdl-year","weight":2},
+  "cdl-dui-two-drives": {"say":"If you were a commercial driver both times, DUI convictions from separate events mean that you cannot drive commercial or school vehicles for life. ARD, a program in place of a conviction, counts too. An ignition interlock does not change this.","topic":"cdl-year","weight":3},
+  "cdl-dui-life": {"say":"If you were a commercial driver both times, a second DUI case from a separate event means that you cannot drive commercial or school vehicles for life. ARD, a program in place of a conviction, counts too. An ignition interlock does not change this.","topic":"cdl-year","weight":3},
+  "cdl-leaving-scene": {"say":"If you had a commercial license or drove a commercial vehicle at the time, you cannot drive commercial or school vehicles for at least 1 year. That is so even if this happened in your own car. A second major offense from a separate event means a ban for life.","topic":"cdl-year","weight":2},
+  "cdl-refusal": {"say":"If you had a commercial license or drove a commercial vehicle at the time and refused a breath or blood test, you lose commercial driving for at least 1 year, even without a conviction.","more":["A second major offense or refusal from a separate event means a ban for life. You have 30 days after the notice is mailed to appeal."]},
+  "cdl-fatal": {"say":"If you had a commercial license at the time, and you drove a commercial vehicle carelessly or a court finds any vehicle played a key part, you lose commercial driving for at least 1 year. A second major offense from a separate event means a ban for life.","topic":"cdl-year","weight":1},
+  "cdl-felony-vehicle": {"say":"If you had a commercial license at the time and the court finds a vehicle, even your own car, played a key part in this crime, you cannot drive commercial vehicles for at least 1 year. A second major offense from a separate event means a ban for life.","topic":"cdl-year","weight":1},
+  "cdl-drug-felony": {"say":"If you had a commercial license at the time and used any vehicle to make, sell or deliver drugs, or to carry drugs you meant to sell or deliver, you are barred from commercial driving for life.","topic":"cdl-year","weight":3},
   "cdl-trafficking": {"say":"If a commercial vehicle was used in human trafficking, you are barred from commercial driving for life.","topic":"cdl-year","weight":3},
   "cdl-license-fraud": "If the fraud was about a commercial license or permit, the commercial part of your license is removed, and you cannot drive commercial vehicles for 1 year.",
   "cdl-driving-suspended": {"say":"If you were driving a commercial or school vehicle, you could be barred from commercial driving for at least 1 year. A second major offense from a separate event means a ban for life.","topic":"cdl-year"},
+  "cdl-serious-violation": "If you have a commercial license, this counts as a serious traffic violation. A second one from a separate event within 3 years takes away your commercial driving for 60 days, and a third for 120 days.",
   "dui-crn-evaluation": {"say":"You must have a drug and alcohol evaluation before sentencing.","topic":"evaluation","weight":1},
   "dui-assessment-companion": {"say":"If you are also convicted of DUI, you must have a drug and alcohol evaluation before sentencing.","topic":"evaluation"},
-  "dui-full-assessment-high": {"say":"You must also have a full drug and alcohol assessment before sentencing. If it finds that you need more treatment, the judge must set the longest maximum sentence allowed, and your license stays suspended until you finish that treatment.","topic":"assessment","weight":1},
-  "dui-full-assessment": {"say":"You also need a full drug and alcohol assessment if you tested at 0.16% or more, had a DUI sentence in the past 10 years, or your evaluation shows a need. If it finds you need more treatment, the judge must set the longest maximum sentence.","topic":"assessment"},
+  "dui-full-assessment-high": {"say":"You must have a full drug and alcohol assessment before sentencing if your alcohol level was 0.16% or more when you drove, you were sentenced for DUI in the 10 years before this, or your evaluation shows a need.","more":["The judge decides whether you need more treatment. If so, the judge must set the longest maximum sentence allowed. That does not mean you will spend all of it in jail. Your license stays suspended until you finish the treatment.","If you fail or leave the treatment that the court orders, you can lose parole until that maximum ends."],"topic":"assessment","weight":1},
+  "dui-full-assessment": {"say":"You also need a full drug and alcohol assessment if your alcohol level was 0.16% or more when you drove, you were sentenced for DUI in the 10 years before this, or your evaluation shows a need.","more":["The judge decides whether you need more treatment. If so, the judge must set the longest maximum sentence allowed. That does not mean you will spend all of it in jail.","If you fail or leave the treatment that the court orders, you can lose parole until that maximum ends."],"topic":"assessment"},
   "dui-safety-school": {"say":"You must complete an alcohol highway safety school.","topic":"safety-school","weight":1},
   "dui-safety-school-diversion": {"say":"If this is your first offense of this kind, and not your third or later DUI, you must complete an alcohol highway safety school.","topic":"safety-school"},
   "boating-bui": {"say":"You cannot operate a boat on Pennsylvania waters for 1 year. If you go to jail, the year starts when you are released.","topic":"boat","weight":1},
@@ -116,14 +123,14 @@
   "reg-tier1-trafficking": {"say":"You must register as a sex offender with the State Police for 15 years and report in person once a year (monthly if homeless). Most changes, such as a new address, job, phone or car, must be reported in person within three business days.","topic":"register","weight":1},
   "reg-tier2": {"say":"You must register as a sex offender with the State Police for 25 years and report in person twice a year (monthly if homeless). Most changes, such as a new address, job, phone or car, must be reported in person within three business days.","topic":"register","weight":3},
   "reg-tier2-former-5902": {"say":"You must register as a sex offender with the State Police for 25 years and report in person twice a year (monthly if homeless). Most changes, such as a new address, job, phone or car, must be reported in person within three business days.","topic":"register","weight":3},
-  "reg-tier3": {"say":"You must register as a sex offender for life and report to the State Police in person four times a year (monthly if homeless). Report a new address, job, phone or car in person within three business days. After 25 years with no new serious conviction, a court could excuse you.","topic":"register","weight":5},
-  "reg-custody": {"say":"If you are not the child’s parent, guardian or legal custodian, you must register as a sex offender for 15 years. Courts have questioned this when nothing sexual happened.","topic":"register"},
+  "reg-tier3": {"say":"You must register as a sex offender for life and report to the State Police in person four times a year, or every month if you have no fixed home.","more":["Report a new name, address, job, school, phone, vehicle, temporary lodging, internet name or professional license in person within three business days. Report travel outside the country 21 days ahead.","If you comply for the first three years and are not convicted of a crime punishable by more than one year in prison, you may be able to report in person once a year and by phone the other times. Changes must still be reported in person.","After at least 25 years you may ask a court to excuse you. Time in custody does not count, and the 25 years can start later if you are locked up on another case. The court may say no."],"topic":"register","weight":5},
+  "reg-custody": {"say":"If you are not the child’s parent, guardian or other lawful custodian, you must register as a sex offender for 15 years. Courts have questioned this when nothing sexual happened.","topic":"register"},
   "reg-servitude": {"say":"If this involved sexual servitude, you must register as a sex offender for 25 years.","topic":"register","weight":2},
   "reg-trafficking-minor": {"say":"If this was part of a pattern of putting minors into sexual servitude, you must register as a sex offender for 25 years.","topic":"register","weight":2},
   "reg-sports": {"say":"If this happened on or after June 30, 2025, you must register as a sex offender for 25 years. If it happened earlier, the law is not clear.","topic":"register","weight":2},
   "reg-inchoate-generic": {"say":"If the crime that was planned or attempted requires registration, you must register as a sex offender for 15 years, 25 years or life.","topic":"register","weight":4},
-  "reg-prior-lifetime": {"say":"If this happened after you were convicted of another crime that required registration, and this one does too, you must register as a sex offender for life. After 25 years with no serious conviction, you can ask a court to end it.","topic":"register","weight":4},
-  "reg-prior-older": {"say":"If this happened after you were convicted of another crime that required registration, and this one does too, you must register as a sex offender for life. After 25 years with no serious conviction, you can ask a court to end it.","topic":"register","weight":4},
+  "reg-prior-lifetime": {"say":"If this happened after you were convicted of another crime that required registration, and this one does too, you must register as a sex offender for life.","more":["After at least 25 years with no conviction for a crime punishable by more than one year in prison, you may ask a court to excuse you. Time in custody does not count, and the court may say no."],"topic":"register","weight":4},
+  "reg-prior-older": {"say":"If you also have a conviction for a sexual offense covered by the older registration law, you must register as a sex offender for life. The law does not say which conviction must come first.","more":["After at least 25 years with no conviction for a crime punishable by more than one year in prison, you may ask a court to excuse you. Time in custody does not count, and the court may say no."],"topic":"register","weight":4},
   "reg-juvenile": "If you were under 18 when this happened, you might not have to register. Courts have ruled against registration in some of these cases.",
   "reg-acts-as-juvenile": "If you were under 18 when this happened, you might not have to register. Courts have ruled against registration in some of these cases.",
   "reg-nonsexual": "If nothing sexual happened, you may be able to challenge registration.",
@@ -136,14 +143,15 @@
   "reg-older-promoting": {"skip":"This is for offenses before December 20, 2012. The app covers offenses on or after January 1, 2024."},
   "svp-assessment": {"say":"Before sentencing, the court must have a state board assess whether you are a “sexually violent predator.”","topic":"board-assessment","weight":1},
   "svp-assessment-conditional": {"say":"If this conviction requires registration, the court must have a state board assess whether you are a “sexually violent predator.”","topic":"board-assessment"},
-  "svp-designation": "If a judge finds you are a “sexually violent predator,” you must register for life and go to counseling at least once a month, and the police tell your neighbors. After 25 years with no new conviction, you could ask a court to excuse you.",
-  "sexrepeat": {"say":"If, before this offense, you were convicted of a crime that requires sex offender registration, you must serve at least 25 years in prison. With two or more earlier convictions from separate events, the sentence is life.","topic":"repeat-sentence","weight":1},
-  "sexrepeat-conditional": {"say":"If this conviction requires registration and, before this offense, you were convicted of another crime that does, you must serve at least 25 years in prison. With two or more earlier convictions from separate events, the sentence is life.","topic":"repeat-sentence"},
+  "svp-designation": {"say":"If a judge finds you are a “sexually violent predator,” you must register for life and go to counseling at least once a month, and the police tell your neighbors.","more":["After at least 25 years with no conviction for a crime punishable by more than one year in prison, you may ask a court to excuse you. Time in custody does not count, and the court may say no."]},
+  "sexrepeat": {"say":"If you had already been convicted of a listed sexual offense, or an equivalent crime, when this happened, the judge must impose at least 25 years in prison once the prosecutor gives notice.","more":["If you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform, the sentence is life."],"topic":"repeat-sentence","weight":1},
+  "sexrepeat-conditional": {"say":"This applies only if this conviction is on the state’s list of sexual offenses. Then, if you had already been convicted of a listed sexual offense, or an equivalent crime, when this happened, the judge must impose at least 25 years in prison once the prosecutor gives notice.","more":["If you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform, the sentence is life."],"topic":"repeat-sentence"},
+  "civ-custody-form": {"say":"If you have a custody case or an old custody order, this charge may have to be reported now, before any plea. It covers people in your home too. Tell your lawyer today.","more":["An updated form goes to the other parent no later than five days after the change, or one day before a court date if that is sooner.","The form goes to the court within 14 days, or five days before a court date if that is sooner."],"topic":"custody-form"},
   "civ-custody-listed": {"say":"If you or someone in your home asks for any kind of custody of a child, the judge must look at this conviction and can give custody only after finding no threat of harm to the child.","topic":"custody-review","weight":1},
   "civ-custody-drug": {"say":"If you ask for custody of a child, the judge may have to look at this drug conviction. The law is not clear for this charge.","topic":"custody-review"},
   "civ-custody-murder": "If the person killed was your child’s other parent, you cannot have any kind of custody of that child, even supervised. The only exception is if the child is old enough to agree and does agree.",
   "civ-custody-conceived": "You cannot have any custody of a child conceived from this crime if the other parent objects. The only exception is if the child is old enough and agrees, and a judge, after hearing from the other parent, finds it best for the child.",
-  "civ-custody-founded-report": "If a child abuse report about this names you as the abuser, a plea, guilty verdict or ARD (a program in place of a conviction) confirms it. That weighs heavily in any custody case and bars child-care jobs for five years after the abuse.",
+  "civ-custody-founded-report": {"say":"If a child abuse report about this names you as the abuser, a plea, guilty verdict or ARD (a program in place of a conviction) confirms it. That weighs heavily in any custody case.","more":["It bars most jobs and volunteering with children for five years after the abuse. At a day-care center or home, the ban has no end date."]},
   "civ-termination-conceived": "If you are the father of a child conceived from this crime, a court can end your parental rights. If the other parent asks for that and the other legal requirements are met, the court must do it.",
   "civ-termination-victim": "If the victim was your child, a court can end your parental rights.",
   "civ-termination-abuse": "If the victim was your child, a court can end your parental rights.",
@@ -170,8 +178,11 @@
   "civ-benefits-trafficking": "If you are getting cash assistance when you are convicted, you could lose it unless you follow every court order and take regular drug tests. A second conviction like this could stop it for ten years.",
   "civ-benefits-snap": "If you bought, sold or traded SNAP benefits (food stamps) worth $500 or more in total, you can never get SNAP again. For less, you could lose it for 12 months or longer. The rest of your household can still get it.",
   "civ-benefits-registrant": "If you must register as a sex offender and do not follow the rules, you cannot get public assistance until you do.",
-  "civ-benefits-federal-distribution": {"say":"A judge could bar you from federal grants, loans, contracts and licenses for up to 5 years, or up to 10 after a second conviction for selling or delivering drugs. A third conviction bars you permanently.","topic":"federal-benefits","weight":1},
-  "civ-benefits-federal-possession": {"say":"A judge could bar you from federal grants, loans, contracts and licenses for up to 1 year, or up to 5 for a later drug conviction.","topic":"federal-benefits"},
+  "civ-benefits-federal-distribution": {"say":"A judge could bar you from federal grants, loans, contracts and licenses for up to 5 years, or up to 10 after a second conviction for selling or delivering drugs. A third conviction bars you permanently.","more":["Welfare, Social Security, health care and public housing are not part of this rule.","If you then finish a supervised drug treatment program, the ban can be lifted early."],"topic":"federal-benefits","weight":1},
+  "civ-benefits-federal-possession": {"say":"A judge could bar you from federal grants, loans, contracts and licenses for up to 1 year, order treatment or community service, or combine these. After a later possession conviction the ban can last up to 5 years.","more":["Welfare, Social Security, health care and public housing are not part of this rule.","If you then finish a supervised drug treatment program, the ban can be lifted early."],"topic":"federal-benefits"},
+  "civ-benefits-federal-intent": {"say":"A judge could likely bar you from federal grants, loans, contracts and licenses for up to 1 year, order treatment or community service, or combine these. After a later conviction the ban can likely last up to 5 years.","more":["This is not settled. No Pennsylvania court decision on it was found.","Welfare, Social Security, health care and public housing are not part of this rule.","If you then finish a supervised drug treatment program, the ban can be lifted early."],"topic":"federal-benefits"},
+  "civ-benefits-federal-ask": {"say":"A judge could bar you from federal grants, loans, contracts and licenses. For how long depends on what your plea says you did. Delivering drugs brings the longest ban. For having drugs that you meant to deliver, it is likely up to 1 year the first time.","more":["Welfare, Social Security, health care and public housing are not part of this rule.","If you then finish a supervised drug treatment program, the ban can be lifted early."],"topic":"federal-benefits"},
+  "civ-benefits-federal-make": {"say":"A judge may be able to bar you from federal grants, loans, contracts and licenses. For how long is not settled for a charge like this, so no time is given here.","more":["Welfare, Social Security, health care and public housing are not part of this rule."],"topic":"federal-benefits"},
   "civ-benefits-sentence": "You cannot get cash assistance until any jail time is over and you have paid your fines, costs and restitution, or are keeping to an approved payment plan. This rule does not cover SNAP (food stamps) or Medical Assistance.",
   "civ-passport-drug": "If you used a passport or crossed a border between countries to commit this crime, you cannot have a passport while you are in prison or on supervision afterward.",
   "civ-passport-registrant": "If the victim was a minor and you must register as a sex offender, any passport you get is marked to say so, and one without the mark can be canceled. Other countries may be told before you travel.",
@@ -182,6 +193,7 @@
   "civ-military-dv": {"say":"If the victim was your spouse or ex-spouse, your child or a child in your care, your child’s other parent, a partner you live or lived with, or someone you date or recently dated, you cannot enlist or have a gun, even on duty in the military or police.","topic":"enlist","weight":3},
   "civ-military-dv-review": {"say":"If federal gun law treats this as domestic violence, you could be barred from enlisting and from having a gun, even on duty in the military or police. The law is not clear for this charge.","topic":"enlist","weight":3},
   "civ-restitution": "If the crime hurt someone, or took or damaged property, the court must order you to pay for it in full, even if you cannot afford it. You cannot be jailed for truly being unable to pay.",
+  "mcare-repay": "The judge must order you to pay back the extra money you were paid, with interest. The judge must also order you to pay up to three times that amount on top of it.",
   "civ-restitution-evacuation": "If people were evacuated because of it, the court must order you to pay what the evacuation cost, including the fire, police and medical response.",
   "civ-restitution-threat-costs": "If the threat was made on or after December 21, 2026, the court can also order you to pay for supplies, equipment, and the pay of workers and first responders.",
   "civ-restitution-trafficking": "If a trafficking victim was forced to work or lost property, you may also have to pay for their time and work and for what they lost.",
@@ -230,7 +242,9 @@
   "civ-sv-order": "The victim could ask a civil court to order you to stay away for up to three years, and to extend the order, even without a conviction.",
   "civ-sv-order-endangering": "If this involved sexual contact, the victim’s side could ask a civil court to order you to stay away for up to three years, and to extend the order, even without a conviction.",
   "civ-intimidation-order": "If you are 18 or older and the victim is under 18, the victim’s side could ask a civil court to order you to stay away for up to three years, and to extend the order, even without a conviction.",
-  "civ-judgment": "You owe court costs, and any fines and restitution. If the total is more than $1,000, it is recorded against your property until you pay it. In state prison, at least 25% of the money put in your account goes toward it.",
+  "civ-judgment": {"say":"You owe court costs, and any fines and restitution. If the total is more than $1,000, it must be recorded as a judgment against you. A smaller total can be recorded too.","more":["Ask for the amount of each item, how you can pay, and whether any of it is being collected."]},
+  "civ-judgment-summary": {"say":"You owe court costs, and any fines and restitution. If the total is more than $1,000, it must be recorded as a judgment against you. A smaller total can be recorded too.","more":["Ask for the amount of each item, how you can pay, and whether any of it is being collected."]},
+  "civ-account-deductions": "State prison must take at least 25% of the money put in your account for what you owe. A county jail can take money too, its own fees included. It must take enough to cover what you owe before it gives your money back. Each county has its own rules.",
   "civ-estoppel": {"say":"If someone sues you over this, the conviction can be used to prove what happened. After a guilty verdict at trial, you might not be allowed to deny it. After a plea, that is less clear.","topic":"lawsuit"},
   "civ-estoppel-lesser": {"say":"If someone sues you over this, the conviction may be used as evidence.","topic":"lawsuit"},
   "civ-retail-theft": "The store could sue you for its losses, its legal fees, and a penalty equal to the value of the goods plus $150. It cannot sue if you have already paid it the price of the goods (up to $500) plus $150.",
@@ -240,34 +254,42 @@
   "civ-trafficking-suit": "A victim could sue you for damages, in some cases three times their losses, plus legal fees.",
   "civ-laundering-penalty": "The state can also sue you for a civil penalty: the value of the property involved or $10,000, whichever is more. That is on top of any criminal fine.",
   "civ-corrupt-divest": "In a separate case, a court can order you to give up your part of the business and keep you out of that kind of business. You could not deny there what you were convicted of here.",
-  "rc-felony-never": "This conviction cannot be sealed. It stays on your public record unless it is erased. That can happen after a pardon, or once you are 70 and have gone 10 years without an arrest after your sentence ended.",
-  "rc-misd-never": "This conviction cannot be sealed. It stays on your public record unless it is erased. That can happen after a pardon, or once you are 70 and have gone 10 years without an arrest after your sentence ended.",
-  "rc-felony-petition": {"say":"After 10 years with no new conviction for a crime that can bring a year in jail, you could ask the court to seal this record. You must first pay any restitution and the required fee. Some other convictions can block it.","help":true,"topic":"seal"},
+  "rc-felony-never": "This conviction cannot be sealed by waiting. It stays on your public record unless you receive a pardon or a court erases it.",
+  "rc-misd-never": "This conviction cannot be sealed by waiting. It stays on your public record unless you receive a pardon or a court erases it.",
+  "rc-felony-petition": {"say":"After 10 years with no new conviction for a crime that can bring a year in jail, you could ask the court to seal this record. You must first pay any restitution and the required fee. Some other convictions can block it, and the court can say no.","help":true,"topic":"seal"},
   "rc-drug-felony": {"say":"This record could be sealed automatically after 10 years if your minimum sentence is under 30 months and your maximum is under 60 months. New convictions or unpaid restitution can block it, and the law is not clear on whether other convictions do.","help":true,"topic":"seal"},
-  "rc-drug-ungraded-petition": {"say":"After 7 years with no new conviction for a crime that can bring a year in jail, you could ask the court to seal this record. You must first pay any restitution and the required fee. Some other convictions can block it.","help":true,"topic":"seal"},
+  "rc-drug-ungraded-petition": {"say":"The law is not clear on whether you could ask the court to seal this record after 7 years or only after 10. Do not count on the earlier date. You must first pay any restitution and the required fee. A new conviction, or some older ones, can block it.","help":true,"topic":"seal"},
   "rc-fifteen": {"say":"After 15 years, you could ask the court to seal this record. You must first pay any restitution and the required fee. A new conviction, or some older ones, can block it.","help":true,"topic":"seal"},
   "rc-petition-only": {"say":"After 7 years with no new conviction for a crime that can bring a year in jail, you could ask the court to seal this record. You must first pay any restitution and the required fee. Some other convictions can block it.","help":true,"topic":"seal"},
   "rc-misd-petition": {"say":"After 7 years with no new conviction for a crime that can bring a year in jail, you could ask the court to seal this record. You must first pay any restitution and the required fee. Some other convictions can block it.","help":true,"topic":"seal"},
   "rc-automatic": {"say":"After 7 years with no new conviction for a crime that can bring a year in jail, this record could be sealed automatically, or you could ask the court to seal it. Unpaid restitution or other convictions, even in this case, can block it.","help":true,"topic":"seal"},
-  "rc-other-never": "Another conviction here keeps this record from being sealed. It stays on your public record unless it is erased. That can happen after a pardon, or once you are 70 and have gone 10 years without an arrest after your sentence ended.",
-  "rc-other-never-automatic": "Another conviction here keeps this record from being sealed. It stays on your public record unless it is erased. That can happen after a pardon, or once you are 70 and have gone 10 years without an arrest after your sentence ended.",
+  "rc-other-never": "Another conviction here keeps this record from being sealed by waiting. It stays on your public record unless you receive a pardon or a court erases it.",
+  "rc-other-never-automatic": "Another conviction here keeps this record from being sealed by waiting. It stays on your public record unless you receive a pardon or a court erases it.",
   "rc-other-drug-petition": "You cannot ask the court to seal this record because of another conviction here. It may still be sealed automatically after 10 years, but the law is not clear on that.",
   "rc-other-fifteen": {"say":"Another conviction here makes the wait longer. After 15 years, you could ask the court to seal this record. You must first pay any restitution and the required fee. A new conviction, or some older ones, can block it.","help":true,"topic":"seal"},
   "rc-other-fifteen-automatic": {"say":"Another conviction here makes the wait longer. After 15 years, you could ask the court to seal this record. You must first pay any restitution and the required fee. A new conviction, or some older ones, can block it.","help":true,"topic":"seal"},
   "rc-other-petition": {"say":"Another conviction here keeps this record from being sealed automatically. After 7 years with no new conviction for a crime that can bring a year in jail, you could ask the court to seal it. You must first pay restitution and the fee. Some other convictions can block it.","help":true,"topic":"seal"},
-  "rc-other-never-both": "Another conviction here keeps this record from being sealed. It stays on your public record unless it is erased. That can happen after a pardon, or once you are 70 and have gone 10 years without an arrest after your sentence ended.",
+  "rc-other-summary": {"say":"If this is treated as a summary offense, the lowest kind, another conviction here keeps it from being sealed automatically. After 5 years with no arrest or prosecution, you could ask a court to erase it.","help":true,"topic":"seal"},
+  "rc-other-never-both": "Another conviction here keeps this record from being sealed by waiting. It stays on your public record unless you receive a pardon or a court erases it.",
   "rc-other-drug-twenty": "You cannot ask the court to seal this record because of the drug conviction here. Whether it can ever be sealed automatically depends on that sentence and on your other convictions, and the law is not clear.",
-  "rc-other-beside-drug": {"say":"If your drug sentence has a minimum of 30 months or more or a maximum of 60 months or more, or this case has three or more felonies, this record cannot be sealed automatically. Otherwise the law is not clear. Ask your lawyer whether, and when, you could ask the court to seal it.","help":true,"topic":"seal"},
+  "rc-other-beside-drug": {"say":"The law is not clear on whether this record can be sealed automatically. It cannot be if your drug sentence has a minimum of 30 months or more or a maximum of 60 months or more, or if this case has three or more felonies. Ask your lawyer if you could ask the court to seal it.","help":true,"topic":"seal"},
   "rc-other-drug-automatic": {"say":"Because of another conviction here, the law is not clear on whether this record can be sealed automatically. Ask your lawyer whether, and when, you could ask the court to seal it.","help":true,"topic":"seal"},
+  "rc-other-drug-same-case": {"say":"Because of another conviction here, the law is not clear on whether this record can be sealed automatically. Ask your lawyer whether, and when, you could ask the court to seal it.","help":true,"topic":"seal"},
   "rc-other-drug-petition-both": "You cannot ask the court to seal this record because of another conviction here. It may still be sealed automatically after 10 years, but the law is not clear on that.",
   "rc-other-drug-twenty-drug": "You cannot ask the court to seal this record because of another conviction here. It could be sealed automatically after 7 years if that conviction brings a minimum under 30 months and a maximum under 60 months. Three or more felonies here block it, and other convictions can too.",
   "rc-other-drug-sentence": {"say":"After 7 years this record could be sealed automatically if the drug felony here brings a minimum sentence under 30 months and a maximum under 60 months, but not if this case has three or more felonies. You may be able to ask the court to seal it. Other convictions can block both.","help":true,"topic":"seal"},
-  "rc-summary": {"say":"If the court treats this as a summary offense, the lowest kind, it could be sealed automatically after 5 years, once you pay any restitution and the fee. A more serious conviction in this case may block that. After 5 years with no arrest, you could ask a court to erase it.","help":true,"topic":"seal"},
-  "rc-unknown": {"say":"Whether this record can ever be sealed depends on the crime this charge is based on: what kind it is and how serious. Most felonies cannot be sealed. Some misdemeanors can be after 7 years, but another conviction, even in this case, can block it.","help":true,"topic":"seal"},
-  "childcare-permanent-list": {"say":"You cannot work or volunteer with children. Neither you nor an adult you live with can be approved as a foster or adoptive parent. There is no end date.","topic":"childcare","weight":2},
+  "rc-drug-ten-unsettled": {"say":"Because of another conviction here, the law is not clear on whether this record can be sealed automatically. Ask your lawyer whether, and when, you could ask the court to seal it.","help":true,"topic":"seal"},
+  "rc-summary": {"say":"If the court treats this as a summary offense, the lowest kind, it could be sealed automatically after 5 years, once you pay any restitution and the fee. A more serious conviction here may block that. After 5 years with no arrest or prosecution, you could ask a court to erase it.","help":true,"topic":"seal"},
+  "rc-summary-offense": {"say":"This record could be sealed automatically after 5 years, once you pay any restitution and the fee. A more serious conviction here may block that. After 5 years with no arrest or prosecution, you could ask a court to erase it.","help":true,"topic":"seal"},
+  "rc-unknown": {"say":"Whether this record can ever be sealed depends on the crime this charge is based on: what kind it is and how serious. Most felonies cannot be sealed by waiting. Some misdemeanors can be after 7 years, but another conviction, even in this case, can block it.","help":true,"topic":"seal"},
+  "record-pardon": {"say":"A pardon is a separate way to clear a record. One kind means that the court must erase it. The other kind hides it from most people but does not erase it.","help":true},
+  "record-age-70": {"say":"At age 70 or later, you could ask a court to erase a record if you have had no arrest or prosecution for 10 years after your final release from jail, probation or parole. The court can say no.","help":true},
+  "childcare-permanent-list": {"say":"You cannot be hired or approved for work or volunteering that needs child clearances. If you have a job like that now, expect to lose it right away. There is no end date.","topic":"childcare","weight":2},
+  "childcare-home-approval": {"say":"You cannot be approved as a foster or adoptive parent. If you are 18 or older and live at least 30 days in a year in another person’s home, that person cannot be approved either. There is no end date."},
   "childcare-aggravated-assault": {"say":"State law bars you for life from working or volunteering with children and from fostering or adopting. A court struck down the job ban for this crime in 2004, but the state still applies it.","topic":"childcare","weight":1},
   "childcare-promoting-prostitution-new": {"say":"You could be barred from working with children. The law is not clear for this charge.","topic":"childcare","weight":1},
-  "childcare-drug-felony": {"say":"You cannot be hired in child care for five years after the crime.","topic":"childcare"},
+  "childcare-drug-felony": {"say":"For five years after the crime, you cannot be hired or approved for work or volunteering that needs child clearances.","topic":"childcare"},
+  "childcare-founded-report": {"skip":"The line on custody speaks of the founded report and of the ban on work that comes with it, so it is read once."},
   "childcare-daycare-violence": {"say":"You cannot work or volunteer at a child day-care center or home. There is no end date.","topic":"childcare"},
   "childcare-daycare-registry": {"say":"If you must register as a sex offender, you cannot work at a child day-care center or home.","topic":"childcare"},
   "childcare-federal-funds": {"say":"You could be barred from staff jobs at child-care programs that get federal money. A drug felony counts for only five years. A misdemeanor counts only if the victim was a child or you must register as a sex offender.","topic":"childcare"},
@@ -279,19 +301,23 @@
   "school-dui-three-year": {"say":"If this is not your first DUI conviction, you cannot work with children at any school until three years after your whole sentence ends. If it is your first, the ban could last five years instead.","topic":"school"},
   "school-grade-unclear": {"say":"If this is graded as a felony, you cannot work with children at any school until ten years after your whole sentence ends. If it is graded as a first-degree misdemeanor, the wait is five years.","topic":"school","weight":2},
   "school-promoting-prostitution-new": "The ban on working with children at a school could have no end date, instead of ending after ten years. The law is not clear for this charge.",
-  "educator-revocation": {"say":"If you have a teaching certificate, the state must take it away. You may also have to report an arrest or conviction to your school within 72 hours.","topic":"educator","weight":1},
-  "educator-moral-turpitude": {"say":"If you have a teaching certificate, the state could have to take it away.","topic":"educator"},
-  "educator-other-discipline": {"say":"If you have a teaching certificate, the state could discipline you.","topic":"educator"},
+  "educator-revocation": {"say":"If you have a teaching certificate, the state must take it away once the court record is filed. You may also have to report an arrest or conviction to your school within 72 hours.","topic":"educator","weight":1},
+  "educator-moral-turpitude": {"say":"If you have a teaching certificate, the state could have to take it away. That depends on the exact crime you plead to. A no contest plea counts the same as a guilty plea.","topic":"educator"},
+  "educator-other-discipline": "If you have a teaching certificate, the state can discipline you for what happened, even if the charge is minor, the case is dropped or you finish a diversion program.",
+  "educator-suspension": "If you have a teaching certificate, the state can suspend it while the case is open if it finds that you are a danger to students.",
+  "educator-founded-report": "If you have a teaching certificate and a child abuse report about this names you as the abuser, a plea or a guilty verdict confirms the report, and ARD can too. The state may then have to take your certificate away.",
   "eldercare-list-unconstitutional": "The state law barring you from elder-care jobs was struck down. An employer may still check your record and weigh this conviction.",
   "eldercare-two-thefts-unconstitutional": "The state law barring you from elder-care jobs was struck down. An employer may still check your record and weigh this conviction.",
   "eldercare-federal-nursing-facility": "You cannot work at a nursing home that takes Medicare or Medicaid if this conviction counts as abuse or theft. That includes neglect, mistreatment, taking advantage of someone and misusing property.",
-  "health-fraud-felony": {"say":"If this was tied to health care, you are barred for at least 5 years from any job that Medicare, Medicaid or another federal health program helps pay for. If it was against another government program, you could be barred for about 3 years.","topic":"medicare","weight":1},
+  "health-fraud-felony": {"say":"If this was tied to health care, you are barred for at least 5 years from any job that Medicare, Medicaid or another federal health program helps pay for. If it was against another government program, you could be barred for about 3 years.","more":["With one earlier conviction of this kind, the ban is at least 10 years. With two, it is for life. It does not end by itself. You must apply to be let back in.","A plea counts as a conviction here, and so can a court program, even if the record is later erased."],"topic":"medicare","weight":1},
+  "mcare-federal-exclusion": {"say":"You are barred for at least 5 years from any job that Medicare, Medicaid or another federal health program helps pay for. This is a federal ban, apart from the state one.","more":["With one earlier conviction of this kind, the ban is at least 10 years. With two, it is for life. It does not end by itself. You must apply to be let back in.","A plea counts as a conviction here, and so can a court program, even if the record is later erased."],"topic":"medicare","weight":2},
+  "mcare-state-bar": "You cannot take part in Pennsylvania’s Medicaid program, called Medical Assistance, for 5 years after the conviction. That includes being paid through someone else who takes part. The state can also sue you for twice the extra money, plus interest.",
   "health-fraud-misdemeanor": {"say":"If this involved Medicare or Medicaid, you are barred for at least 5 years from any job that a federal health program helps pay for. If it was tied to other health care or another government program, you could be barred for about 3 years.","topic":"medicare"},
-  "health-patient-abuse": {"say":"If the victim was a patient and the crime was tied to health care, you are barred for at least 5 years. The ban covers any job that Medicare, Medicaid or another federal health program helps pay for.","topic":"medicare","weight":1},
-  "health-drug-felony": {"say":"If you have ever worked in health care and this was about making, selling, prescribing or giving out drugs, you are barred for at least 5 years. The ban covers any job that Medicare, Medicaid or another federal health program helps pay for.","topic":"medicare","weight":1},
+  "health-patient-abuse": {"say":"If the victim was someone receiving care, in a facility, a program or a home, and the crime was tied to that care, you are barred for at least 5 years. The ban covers any job that Medicare, Medicaid or another federal health program helps pay for.","more":["With one earlier conviction of this kind, the ban is at least 10 years. With two, it is for life. It does not end by itself. You must apply to be let back in.","A plea counts as a conviction here, and so can a court program, even if the record is later erased."],"topic":"medicare","weight":1},
+  "health-drug-felony": {"say":"If you have ever worked in health care and this was about making, selling, prescribing or giving out drugs, you are barred for at least 5 years. The ban covers any job that Medicare, Medicaid or another federal health program helps pay for.","more":["With one earlier conviction of this kind, the ban is at least 10 years. With two, it is for life. It does not end by itself. You must apply to be let back in.","A plea counts as a conviction here, and so can a court program, even if the record is later erased."],"topic":"medicare","weight":1},
   "health-drug-misdemeanor": {"say":"If you have ever worked in health care and this was about making, selling, prescribing or giving out drugs, you could be barred for about 3 years. The ban covers any job that Medicare, Medicaid or another federal health program helps pay for.","topic":"medicare"},
   "health-obstruction": {"say":"If this got in the way of an investigation of health care fraud, patient abuse, drugs or federal health money, you could face a ban of about 3 years. It covers any job that Medicare, Medicaid or another federal health program helps pay for.","topic":"medicare"},
-  "health-any-offense": {"say":"If this had to do with neglect or abuse of a patient, you could be barred for at least 5 years from any job that Medicare, Medicaid or another federal health program helps pay for.","topic":"medicare"},
+  "health-any-offense": {"say":"If this had to do with neglect or abuse of someone receiving care, in a facility, a program or a home, you are barred for at least 5 years from any job that Medicare, Medicaid or another federal health program helps pay for, even if the charge is minor.","more":["With one earlier conviction of this kind, the ban is at least 10 years. With two, it is for life. It does not end by itself. You must apply to be let back in.","A plea counts as a conviction here, and so can a court program, even if the record is later erased."],"topic":"medicare"},
   "police-certification": {"say":"You cannot be certified as a municipal police officer. If you are one now, you could lose your certification.","topic":"police","weight":1},
   "police-certification-unclear": {"say":"You might not be able to be certified as a municipal police officer. It depends on how the conviction is graded.","topic":"police"},
   "police-act235-violent": {"say":"You cannot carry a weapon in a private security job.","topic":"guard","weight":1},
@@ -308,9 +334,10 @@
   "attorney-report": {"say":"You must report this conviction to the Office of Disciplinary Counsel within 20 days of the verdict or the accepted plea, even if you have not been sentenced yet or you appeal. The Supreme Court can suspend you while the discipline case is open.","topic":"attorney-report","weight":1},
   "attorney-report-summary": {"say":"If you are actually sentenced to jail for this offense, you must report it to the Office of Disciplinary Counsel within 20 days.","topic":"attorney-report"},
   "attorney-insurance-referral": "The prosecutor must report this conviction to the Disciplinary Board. You could be suspended or disbarred.",
-  "banking-dishonesty-felony": {"say":"You cannot work for, own or help run a federally insured bank unless the FDIC agrees, and a similar ban covers credit unions. The ban ends seven years after the offense or five years after release from jail or prison, whichever comes first.","topic":"bank","weight":2},
-  "banking-dishonesty-misdemeanor": {"say":"You could be kept from working at a federally insured bank without the FDIC’s consent for up to seven years after the offense. Exceptions may apply to a misdemeanor more than a year old, a small theft, small bad checks and some other minor offenses.","topic":"bank","weight":1},
+  "banking-dishonesty-felony": {"say":"You cannot work for, own or help run a federally insured bank unless the FDIC agrees in writing first, and a similar ban covers credit unions. The ban ends seven years after the offense. If you were jailed for it, it ends five years after release if that comes first.","more":["If you were 21 or younger at the time, it can end once more than 30 months have passed since sentencing."],"topic":"bank","weight":2},
+  "banking-dishonesty-misdemeanor": {"say":"You could be kept from working at a federally insured bank without the FDIC’s written consent for up to seven years after the offense. Exceptions may apply to a misdemeanor more than a year old, a small theft not from a bank, small bad checks and some other minor offenses.","topic":"bank","weight":1},
   "banking-elements-unclear": {"say":"This offense may keep you from working at a federally insured bank. It depends on exactly what was proved.","topic":"bank","weight":1},
+  "banking-diversion": "A diversion program such as ARD can bring the same ban on bank work as a conviction. Finishing it does not lift the ban by itself. Getting the record erased may. Ask your lawyer about your job before you agree to one.",
   "transport-twic-permanent-murder": {"say":"You cannot hold a port worker card (TWIC) or a permit to drive hazardous loads unless the TSA grants a waiver. This has no end date. If you have either one, you must turn it in within 24 hours of a charge or conviction.","topic":"twic","weight":4},
   "transport-twic-permanent-other": {"say":"You could be barred for good from holding a port worker card (TWIC) or a permit to drive hazardous loads. If this offense counts and you have either one, you must turn it in within 24 hours of a charge or conviction.","topic":"twic","weight":3},
   "transport-twic-interim": {"say":"You cannot hold a port worker card (TWIC) or a permit to drive hazardous loads for seven years from conviction or five years from release, whichever is later, unless the TSA grants a waiver. If you have either one, you must turn it in within 24 hours of a charge or conviction.","topic":"twic","weight":2},
@@ -352,6 +379,7 @@
   "ems-vehicle-dui": {"say":"If you drive an ambulance, your certification is suspended for four years. You must report this conviction within 30 days and take the driving course again.","topic":"ems-vehicle","weight":1},
   "ems-vehicle-alcohol": {"say":"If you drive an ambulance, your certification could be suspended for four years. The law is not clear for this crime.","topic":"ems-vehicle"},
   "ems-vehicle-license": "If you drive an ambulance and lose your driver’s license over this, or the crime involved reckless driving, your certification is suspended for two years. You must report it within 30 days and take the driving course again.",
+  "ems-vehicle-reckless": "If you drive an ambulance, your certification is suspended for two years. You must report this conviction within 30 days and take the driving course again.",
   "cannabis-work": {"say":"You cannot work or volunteer for a medical marijuana business, or own or fund one. The ban ends 10 years after the case is final or one year after release from jail or prison, whichever is later.","topic":"cannabis-work"},
   "cannabis-work-depends": {"say":"If this felony was tied to delivering or making drugs, you cannot work or volunteer for a medical marijuana business, or own or fund one, until 10 years after the case is final or one year after release from jail or prison, whichever is later.","topic":"cannabis-work"},
   "cannabis-caregiver": {"say":"You cannot be approved as a caregiver for a medical marijuana patient until five years after the offense.","topic":"cannabis-caregiver"},
@@ -381,7 +409,9 @@
   "Drug trafficking offense: 10-year wait for a license": "If the amount of drugs was large enough, you cannot get a license for at least 10 years after the conviction.",
   "Drug trafficking offense: ground to refuse or revoke": "If the amount of drugs was large enough, the Board could refuse you a license or take yours away. You might also have to wait 10 years for a license, but the law on that is not clear.",
   "Automatic suspension of an existing license": "If the amount of drugs was large enough, a license you have now is suspended automatically, and an appeal does not stop that.",
-  "Possible mandatory suspension or revocation of a current license": "The Board may have to suspend or take away a license you have now. The law is not clear for this charge.",
+  "Possible mandatory suspension or revocation of a current license": "If you are convicted during your license term and the court record is filed with the Board, it may have to suspend or take away your license. Whether it must is not settled.",
+  "The Board may treat this as an offense like forgery or embezzlement": "The Board may treat this charge like forgery or embezzlement. If it does, it may have to suspend or take away a license you have now.",
+  "The Board has separate power over a license, now and later": "The Board can suspend your license while a charge is open. It can also refuse, suspend or take away a license, or fine you, for a conviction before your current license was issued. After it takes a license away, you may have to wait at least five years for a new one.",
   "Possible match to the Board’s schedule": "The Board may treat this crime as directly related to the work, and it could refuse you a license or take yours away. The law is not clear for this charge.",
   "Felony: no multistate nursing license": "If this is graded as a felony, you cannot get or keep a multistate nursing license, one license that covers many states. ARD, a program that takes the place of a conviction, counts too.",
   "Report within 30 days; every board may weigh this conviction": "If you have a professional license, you must report a felony or misdemeanor conviction or plea, or ARD (a program in place of a conviction), to your board in writing within 30 days. A board can weigh it if you have or want a license."
@@ -410,26 +440,38 @@
   "refusal": "If you refused a breath or blood test, your license, even a commercial one, can still be suspended for that, whatever you plead to. You may then need an ignition interlock (a breath test to start your car). You have 30 days after the notice is mailed to appeal to a court.",
   "refusal-pilot": "If you are a pilot and your driver’s license is suspended for refusing a test, you must report that to the FAA within 60 days, whatever you plead to.",
   "refusal-boat": "If you refused a breath, blood or urine test, you can still lose the right to operate a boat for that, whatever you plead to.",
-  "order": "If there is a protection from abuse order against you, it can still bar you from having a gun for as long as it lasts, whatever you plead to.",
+  "order": "A protection from abuse order is separate from this case and stays in force if a charge is dropped. It can bar guns, and you may have to turn them in within 24 hours. Breaking it can mean a fine of $300 to $1,000 and up to six months of jail or probation. Tell your lawyer today.",
   "use": "If you regularly use marijuana or another illegal drug, or are addicted to one, federal law can still bar you from having a gun, whatever you plead to.",
   "sheriff": "The sheriff can still refuse you a license to carry a gun, or take back one you have, because of what happened.",
   "petition": "The victim may still be able to ask a court for an order that keeps you away.",
   "family": "If a child abuse report names you as the abuser, pleading guilty to the offer can still confirm it if it is about the same facts. In family court, a judge can still look at what happened, whatever you plead to.",
   "housing": "If you have or apply for public housing or other federally assisted housing, the agency or landlord can still act on what happened, even without a conviction.",
-  "educator": "If you have a teaching certificate, the state can still discipline you for what happened, whatever you plead to. If you had to tell your school about the arrest within 72 hours, the plea does not change that.",
+  "educator": "If you have a teaching certificate, the state can still discipline you for what happened, whatever you plead to, even if you finish a program or the charge is dropped. If you had to tell your school about the arrest within 72 hours, the plea does not change that.",
   "property": "The government may still be able to take property tied to the original charge in a separate case.",
   "conduct": "You can still be sued over the original charge.",
   "killing": "If the victim died, a court can still stop you from inheriting from them, or collecting their life insurance, if it finds the killing was on purpose.",
   "admission": "If you are not a U.S. citizen, what you did or admitted can still cause immigration problems, even without a conviction.",
-  "health": "If this had to do with health care or a patient, you can still be barred from jobs that Medicare, Medicaid or another federal health program helps pay for."
+  "health": "If this had to do with health care or a patient, you can still be barred from jobs that Medicare, Medicaid or another federal health program helps pay for, even after a plea to a lesser charge."
  },
  "words": [
   ["\\bgraded?\\b","“Grade” is how serious the law says a crime is, such as a first-degree misdemeanor or a second-degree felony."],
   ["\\b[Rr]estitution\\b","“Restitution” is money a judge orders you to pay for a victim’s losses."],
-  ["\\bsupervision\\b","“Supervision” is time on probation or parole."]
+  ["\\bsupervision\\b","“Supervision” is time on probation or parole."],
+  ["\\bseal(?:ed|ing)?\\b","“Sealed” means that most people can no longer see a record. It is not erased, and courts and police can still see it."]
  ],
  "figures": {
   "whole": [
+   [
+    "{1} is not calculated, because of the day of the offense. The totals and the lists leave it out. No rule that looks at the other charges counts it.",
+    "{1} is not counted on this sheet, because of the day of the offense."
+   ],
+   [
+    "{1} are not calculated, because of the day of the offense. The totals and the lists leave them out. No rule that looks at the other charges counts them.",
+    "{1} are not counted on this sheet, because of the day of the offense."
+   ],
+   ["Not graded in this app","This sheet does not cover it. Ask your lawyer."],
+   ["No guideline range. This app does not grade this offense","No guideline range is shown for it"],
+   ["No guideline range for contempt","The guidelines do not set a range for contempt"],
    ["Life","Life in prison"],
    ["Life imprisonment","Life in prison"],
    ["Life, or death in a qualifying case","Life in prison, or death in some cases"],
@@ -455,7 +497,7 @@
    ["None found","None found"],
    ["None on these charges by themselves","None found for these charges"],
    ["Not checked","Not checked. Ask your lawyer."],
-   ["5 or 7 years","5 years, or 7 years if you have more than one earlier DUI case."],
+   
    ["Restorative sanctions up to {1} of probation","A fine, restitution or community service, or up to {1} of probation"],
    ["Restorative sanctions, such as a fine or community service","A fine, restitution or community service"],
    ["Restorative sanctions, such as a fine, restitution or community service","A fine, restitution or community service"],
@@ -463,13 +505,37 @@
    ["Scored from the crime attempted, solicited or agreed on","This depends on the crime that was attempted or planned."],
    ["Needs the score of the underlying offense","This depends on another offense. Ask your lawyer."],
    ["Community service guideline: {1} hours, or a comparable fine.","The guideline for community service is {1} hours, or a fine in its place."],
-   ["At least {1} years if the person had already been convicted of a crime of violence, or at least {2} years with two or more.","At least {1} years if you were already convicted of a crime of violence, or at least {2} years if you have two or more of those convictions."],
-   ["At least {1} years if the underlying crime was a first-degree felony and the person has an earlier conviction for a crime of violence, or at least {2} years with two or more.","At least {1} years if the crime behind this charge was a first-degree felony and you have an earlier conviction for a crime of violence, or at least {2} years if you have two or more."],
+   ["At least {1} years if the person had already been convicted of a crime of violence.","At least {1} years if you were already convicted of a crime of violence."],
+   ["At least {1} years if the person had already been convicted of two or more crimes of violence from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","At least {1} years if you were already convicted of two or more crimes of violence, from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["At least {1} years if the underlying crime was a first-degree felony and the person had already been convicted of a crime of violence.","At least {1} years if the crime behind this charge was a first-degree felony and you were already convicted of a crime of violence."],
+   ["At least {1} years if the underlying crime was a first-degree felony and the person had already been convicted of two or more crimes of violence from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","At least {1} years if the crime behind this charge was a first-degree felony and you were already convicted of two or more crimes of violence, from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["At least {1} years if the person had already been convicted of a crime of violence. At least {2} years with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","At least {1} years if you were already convicted of a crime of violence. At least {2} years if you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["At least {1} years if the underlying crime was a first-degree felony and the person has an earlier conviction for a crime of violence. At least {2} years with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","At least {1} years if the crime behind this charge was a first-degree felony and you have an earlier conviction for a crime of violence. At least {2} years if you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
    ["Life imprisonment if the person has an earlier conviction for murder or voluntary manslaughter.","Life in prison if you have an earlier conviction for murder or voluntary manslaughter."],
    ["At least {1} years if the person is under 60 and the victim is over 60 and not a police officer.","At least {1} years if you are under 60 and the victim is over 60 and not a police officer."],
    ["At least {1} months is possible, but not automatic, if the person is under 60 and the victim is over 60 and not a police officer. The court must find justifiable cause to impose it. The statute wants that finding “written in the opinion.” Stating it on the record at sentencing, with the facts behind it, is enough.","A minimum of {1} months is possible, but not automatic, if you are under 60 and the victim is over 60 and not a police officer."],
-   ["At least {1} years if the person has an earlier conviction for a sexual offense that requires registration, or life with two or more from separate events.","At least {1} years if you have an earlier conviction for a sexual offense that requires registration, or life in prison if you have two or more from separate events."],
-   ["If the case involves sexual servitude: at least {1} years if the person has an earlier conviction for a sexual offense that requires registration, or life with two or more from separate events.","If this involved sexual servitude: at least {1} years if you have an earlier conviction for a sexual offense that requires registration, or life in prison if you have two or more from separate events."],
+   ["At least {1} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime. Life with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","At least {1} years if you were already convicted of a listed sexual offense, or an equivalent crime. It is life in prison if you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["At least {1} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime.","At least {1} years if you were already convicted of a listed sexual offense, or an equivalent crime."],
+   ["Life if the person had already been convicted of two or more offenses listed in 42 Pa.C.S. § 9799.14, or equivalent crimes, from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","Life in prison if you were already convicted of two or more listed sexual offenses, or equivalent crimes, from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["If the person is not the child’s parent, guardian or other lawful custodian: at least {1} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime. Life with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","If you are not the child’s parent, guardian or other lawful custodian: at least {1} years if you were already convicted of a listed sexual offense, or an equivalent crime. It is life in prison if you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["If the person is not the child’s parent, guardian or other lawful custodian: at least {1} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime.","If you are not the child’s parent, guardian or other lawful custodian: at least {1} years if you were already convicted of a listed sexual offense, or an equivalent crime."],
+   ["If the person is not the child’s parent, guardian or other lawful custodian: life if the person had already been convicted of two or more offenses listed in 42 Pa.C.S. § 9799.14, or equivalent crimes, from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","If you are not the child’s parent, guardian or other lawful custodian: life in prison if you were already convicted of two or more listed sexual offenses, or equivalent crimes, from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["If the case involves sexual servitude: at least {1} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime. Life with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","If this involved sexual servitude: at least {1} years if you were already convicted of a listed sexual offense, or an equivalent crime. It is life in prison if you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["If the case involves sexual servitude: at least {1} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime.","If this involved sexual servitude: at least {1} years if you were already convicted of a listed sexual offense, or an equivalent crime."],
+   ["If the case involves sexual servitude: life if the person had already been convicted of two or more offenses listed in 42 Pa.C.S. § 9799.14, or equivalent crimes, from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","If this involved sexual servitude: life in prison if you were already convicted of two or more listed sexual offenses, or equivalent crimes, from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["If the offense was committed on or after {1}: at least {2} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime. Life with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","If the offense was on or after {1}: at least {2} years if you were already convicted of a listed sexual offense, or an equivalent crime. It is life in prison if you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["If the offense was committed on or after {1}: at least {2} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime.","If the offense was on or after {1}: at least {2} years if you were already convicted of a listed sexual offense, or an equivalent crime."],
+   ["If the offense was committed on or after {1}: life if the person had already been convicted of two or more offenses listed in 42 Pa.C.S. § 9799.14, or equivalent crimes, from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","If the offense was on or after {1}: life in prison if you were already convicted of two or more listed sexual offenses, or equivalent crimes, from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["If the attempt, solicitation or conspiracy was on or after {1}: at least {2} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime. Life with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","If the attempt or plan was on or after {1}: at least {2} years if you were already convicted of a listed sexual offense, or an equivalent crime. It is life in prison if you had two or more from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["If the attempt, solicitation or conspiracy was on or after {1}: at least {2} years if the person had already been convicted of an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime.","If the attempt or plan was on or after {1}: at least {2} years if you were already convicted of a listed sexual offense, or an equivalent crime."],
+   ["If the attempt, solicitation or conspiracy was on or after {1}: life if the person had already been convicted of two or more offenses listed in 42 Pa.C.S. § 9799.14, or equivalent crimes, from separate criminal transactions, the second committed after the sentence for the first and a chance to reform.","If the attempt or plan was on or after {1}: life in prison if you were already convicted of two or more listed sexual offenses, or equivalent crimes, from separate events, and the second happened after you were sentenced for the first and had a chance to reform."],
+   ["At least {1} years if the victim was under {2}.","At least {1} years if the victim was under {2}."],
+   ["The maximum is then twice that minimum. Needs timely notice and proof of the earlier convictions. § 9714(a.1), (d).","The longest sentence is then twice as long. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions."],
+   ["With a minimum of 25 years the maximum is 50. Needs timely notice and proof of the earlier convictions. § 9718.2(b), (c).","With a minimum of 25 years, the longest sentence is 50. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions."],
+   ["The court may instead choose life imprisonment without parole, if it finds that 25 years is not enough to protect the public safety.","The judge could instead choose life in prison without parole, if 25 years is not enough to protect the public."],
+   ["Life is counted once. Whether each of these charges carries its own life term is not settled.","Life is counted once here. It is not settled whether each of these charges could bring its own life sentence."],
+   ["One criminal episode brings only one such term, so it is counted once. What the other crimes of violence then carry is not settled.","One event can bring only one sentence like this, so it is counted once. What the other charges could then bring is not settled. Ask your lawyer."],
+   ["One criminal episode brings only one such term, so it is counted once. What the other crimes of violence then carry is not settled. If the charges came from separate episodes, each can carry its own: {1} consecutive.","One event can bring only one sentence like this, so it is counted once. If the charges came from separate events, each could bring its own: {1} if they run one after another."],
    ["At least {1} years if, at sentencing, the person has been convicted of another § 6111 offense, including one in the same case.","At least {1} years if you are also convicted of another illegal gun sale or transfer, in this case or an earlier one."],
    ["At least 1 year for delivery, or intent to deliver, to someone under 18. At least 2 years more within 1,000 feet of a school or college, on a school bus or within 500 feet of its stop, or with intent to promote habitual use or draw the minor into trafficking. The statute has the judge decide these facts. The Supreme Court struck down § 6317, which has the same clause. No later decision on § 6314 was found.","At least 1 year if the drugs were for someone under 18, and at least 2 years more if it was near a school, a college or a school bus stop, or was meant to draw a minor into using or selling. This minimum may not hold up, because the state’s highest court struck down a similar law."],
    ["At least {1} years if the court imposes a prison term.","At least {1} years if the judge gives you a prison sentence."],
@@ -493,7 +559,9 @@
    ["Counted as {1}. It is {2} if {3}.","Counted as {1}. It could be {2} if {3}."],
    ["A conviction adds three years of probation after every other sentence. It is not in the totals.","The law adds three years of probation after the rest of the sentence. It is not counted above."],
    ["A conviction on {1} adds three years of probation after every other sentence. It is not in the totals.","A conviction on {1} adds three years of probation after the rest of the sentence. It is not counted above."],
-   ["If the total minimum in state prison is four years or more, 12 months of reentry supervision follows the whole sentence. That is not in the totals.","If your minimum in state prison is four years or more, the law adds 12 months of supervision after the whole sentence. It is not counted above."],
+   ["A conviction on {1} adds three years of probation after every other sentence. It is not in the totals. Whether each of these charges adds three years of its own is not settled.","A conviction on {1} adds three years of probation after the rest of the sentence. It is not counted above. If you are convicted of more than one of these charges, it could be more than three years. The law is not clear on that."],
+   ["If the total minimum in state prison is four years or more, the court must add 12 months of reentry supervision after the whole sentence. Any parole the Parole Board grants during the same incarceration satisfies it. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with probation under § 9718.5. It is not in the totals.","If your total minimum in state prison is four years or more, the judge generally must add 12 months of supervision after the whole sentence. If the Parole Board grants you parole during that same time in prison, it counts as served. It does not apply to a life sentence and some other sentences. It is not counted above."],
+   ["No release date is calculated. Credit for time in custody, another sentence, backtime or a detainer can change it. Where parole is possible, the Parole Board or the judge decides it.","This sheet does not say when you would get out. Time you have already served, another sentence or a hold can change that."],
    ["This sentence must run after any other sentence.","This sentence must come after any other sentence."],
    ["This sentence must run after any other sentence, unless the law merges it with another charge.","This sentence must come after any other sentence, unless the law treats it as part of another charge."],
    ["{1} must run after the other sentences, so it is added to the total either way.","The sentence for {1} must come after the others, so it is always added."],
@@ -502,12 +570,15 @@
    ["This sentence must run after the one the person is already serving.","This sentence must come after the one you are already serving."],
    ["{1}: this sentence must run after the one the person is already serving.","{1}: this sentence must come after the one you are already serving."],
    ["Unsettled: no decision was found on whether § 9717 can still be enforced.","It is not settled whether courts can still use this older law. Ask your lawyer."],
+   ["Nobody has answered yet: {1}. The figures here leave that out. A yes would raise the gravity score: {2}. Entered but not counted, because it is only alleged or a condition is still open: {3}. The court decides at sentencing, by a preponderance of the evidence.","Still open: {1}. The figures here leave that out. If the answer is yes, the judge could start from a higher range. This was only alleged so far, or is not certain, so it is left out too: {3}. The judge decides these facts at sentencing."],
+   ["Nobody has answered yet: {1}. The figures here leave that out. A yes would raise the gravity score: {2}. The court decides at sentencing, by a preponderance of the evidence.","Still open: {1}. The figures here leave that out. If the answer is yes, the judge could start from a higher range. The judge decides that at sentencing."],
+   ["Entered but not counted, because it is only alleged or a condition is still open: {1}. The court decides at sentencing, by a preponderance of the evidence.","This was only alleged so far, or is not certain, so the figures here leave it out: {1}. The judge decides it at sentencing."],
    ["The Commonwealth must give notice before conviction. § 9718(c.1).","The prosecutor must tell you before you are convicted that this law will be used."],
    ["Needs notice before conviction, and the age proved at trial beyond a reasonable doubt. § 9718(c), (c.1).","The prosecutor must tell you before you are convicted that this law will be used, and must prove the victim’s age."],
    ["Probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804.","Probation with strict conditions, such as house arrest, is not open because of a conviction here, unless the prosecutor and the judge agree to an exception."],
    ["{1}: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804.","{1}: probation with strict conditions, such as house arrest, is not open because of a conviction here, unless the prosecutor and the judge agree to an exception."],
-   ["The minimum for an offense against a child applies only if the Commonwealth gave notice before conviction. 42 Pa.C.S. § 9718(c.1).","The required minimum for a crime against a child applies only if the prosecutor tells you before you are convicted that it will be used."],
-   ["{1}: the minimum for an offense against a child applies only if the Commonwealth gave notice before conviction. 42 Pa.C.S. § 9718(c.1).","{1}: the required minimum for a crime against a child applies only if the prosecutor tells you before you are convicted that it will be used."]
+   ["The minimum for an offense against a child applies only if the Commonwealth gave notice before conviction and proved the age beyond a reasonable doubt. 42 Pa.C.S. § 9718(c), (c.1).","The required minimum for a crime against a child applies only if the prosecutor tells you before you are convicted that it will be used, and proves the child’s age."],
+   ["{1}: the minimum for an offense against a child applies only if the Commonwealth gave notice before conviction and proved the age beyond a reasonable doubt. 42 Pa.C.S. § 9718(c), (c.1).","{1}: the required minimum for a crime against a child applies only if the prosecutor tells you before you are convicted that it will be used, and proves the child’s age."]
   ],
   "parts": [
    ["the longer term for the completed crime applies","a court applies the longer term for the finished crime"],
@@ -516,12 +587,485 @@
    ["the ordinary term for a first-degree misdemeanor applies","a court applies the usual term for this grade of crime"],
    ["was subjected to sexual servitude as part of a course of conduct","was put into sexual servitude as part of a pattern"],
    ["there is also a conviction for a listed traffic violation","you are also convicted of certain traffic violations"],
+   ["the failure was willful","you knowingly failed to report it"],
+   ["no written notice was given within 72 hours","you gave no written notice within 72 hours"],
    ["of restrictive conditions","of strict conditions, such as house arrest"],
-   [", or restrictive probation",", or probation with strict conditions such as house arrest, if you qualify"]
+   [", or restrictive probation",", or probation with strict conditions such as house arrest, if you qualify"],
+   ["a larger amount sufficient to exhaust the assets used in and the profits from the illegal activity","a larger amount that would take the property used in the crime and the profits from it"],
+   ["to twice the gain","to twice what you gained"]
   ],
-  "grades": {"F-1 + (max > 20 years)": "A first-degree felony with a maximum over 20 years", "F-1": "A first-degree felony", "F-2": "A second-degree felony", "F-3": "A third-degree felony", "Felony Not Classified": "A felony with no set grade", "M-1": "A first-degree misdemeanor", "M-2": "A second-degree misdemeanor", "M-3": "A third-degree misdemeanor", "Misdemeanor Not Classified": "A misdemeanor with no set grade"},
-  "facts": {"Deadly weapon possessed": "having a deadly weapon", "Deadly weapon used": "using a deadly weapon", "Family or household member": "a victim who is a family or household member", "School zone": "a school zone", "Criminal gang": "acting for a criminal gang"},
+  "grades": {"F-1 + (max > 20 years)": "A first-degree felony with a maximum over 20 years", "F-1": "A first-degree felony", "F-2": "A second-degree felony", "F-3": "A third-degree felony", "Felony Not Classified": "A felony with no set grade", "M-1": "A first-degree misdemeanor", "M-2": "A second-degree misdemeanor", "M-3": "A third-degree misdemeanor", "Misdemeanor Not Classified": "A misdemeanor with no set grade", "Summary": "A summary offense"},
+  "ifs": [
+   ["the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program","your earlier conviction is for a DUI that came after you finished a program such as ARD, and that program"],
+   ["one of the earlier convictions is under § 3802(h)(1), DUI after diversion, and that diversion program","one of your earlier convictions is for a DUI that came after you finished a program such as ARD, and that program"],
+   ["the person already has a conviction under § 3802(h)(1), DUI after diversion, and that diversion program","you already have a conviction for a DUI that came after you finished a program such as ARD, and that program"],
+   [", and the higher of the two grades controls",", and the judge applies the more serious of the two possible grades"],
+   ["the person has an earlier conviction under § 3802(h)(1), DUI after diversion","you have an earlier conviction for a DUI that came after you finished a program such as ARD"],
+   ["the person has two or more earlier DUI matters that came before this sentence","you have two or more earlier DUI cases that were decided before this sentence"],
+   ["it is proven or admitted that the person gained the lower amount entered","it is proven, or you admit, that you gained the lower amount your lawyer entered"],
+   ["it is proven or admitted that the person gained the amount entered","it is proven, or you admit, that you gained the amount your lawyer entered"],
+   ["it is proven or admitted that the person gained","it is proven, or you admit, that you gained"],
+   ["anything was paid or owed for the arson","anyone was paid, or was to be paid, for the fire"],
+   ["the person already had a conviction, in any state or federal court, for conduct that § 1407(a) prohibits","you already had a conviction, in any state or federal court, for conduct like this"],
+   ["the person had no earlier conviction, in any state or federal court, for conduct that § 1407(a) prohibits","you had no earlier conviction, in any state or federal court, for conduct like this"],
+   ["the second-degree felony is not proved","the more serious felony is not proved"],
+   ["and a condition for the second-degree misdemeanor is missing","and one of the conditions for the lowest grade is missing"],
+   ["any condition for the lower grade is missing","any one of the conditions named above is missing"],
+   ["every condition for the lower grade is met: good cause, no more than 24 hours, a valid custody order of a Pennsylvania court, partial custody or visitation under it, a person who lives in Pennsylvania, and a child who was not taken out of Pennsylvania","all of this is true: you had good cause, it lasted 24 hours or less, a valid custody order of a Pennsylvania court gave you partial custody or visitation, you live in Pennsylvania, and the child was not taken out of Pennsylvania"],
+   ["the person is not the child’s parent or someone in an equivalent relation","you are not the child’s parent or in a parent’s place"],
+   [", and knew that the conduct would cause serious alarm for the child’s safety or recklessly disregarded that likelihood",", and you knew that this would cause serious alarm for the child’s safety or ignored that risk"],
+   ["the person knew that the conduct would cause serious alarm for the child’s safety or recklessly disregarded that likelihood","you knew that this would cause serious alarm for the child’s safety or ignored that risk"],
+   ["the person neither meant to cause substantial harm or serious inconvenience nor kept going after a reasonable warning or request to stop","you did not mean to cause substantial harm or serious trouble, and did not keep going after a fair warning or request to stop"],
+   ["the person meant to cause substantial harm or serious inconvenience, or kept going after a reasonable warning or request to stop","you meant to cause substantial harm or serious trouble, or kept going after a fair warning or request to stop"],
+   ["the earlier ARD or other diversion counts as a first offense","your earlier ARD or other program counts as a first offense"],
+   ["this is a third or later offense","this is your third or later offense"],
+   ["this is a first or second offense","this is your first or second offense"],
+   ["this is a second offense","this is your second offense"],
+   ["the underlying crime was a first-degree felony and the person","the crime behind this charge was a first-degree felony and the person"],
+   ["the person is not the child’s parent, guardian or other lawful custodian","you are not the child’s parent, guardian or other lawful custodian"],
+   ["the case involves sexual servitude","this involved sexual servitude"],
+   ["the court finds that","the judge finds that"],
+   ["against a school entity or an institution of higher education","against a school or college"],
+   ["the person is a mandated reporter of child abuse","the law makes you report child abuse"],
+   ["the person is also convicted under 75 Pa.C.S. § 3316.1, on handheld devices","you are also convicted of using a handheld device while driving"],
+   ["and the indictment or information gave notice of the longer maximum","and the charging papers warned of the longer maximum"],
+   ["a conviction for conduct on June 5, 2026 counts","the judge counts a conviction for that day, June 5, 2026"],
+   ["a line that already counts another conviction takes this point too","the judge adds this on top of the other conviction already counted"],
+   ["the person used, tried to use or possessed an explosive or incendiary device","you used, tried to use or had an explosive or a fire bomb"],
+   ["the deadly weapon was something other than the explosive or incendiary device","the deadly weapon was something other than the explosive or fire bomb"],
+   ["each of the findings adds its own 2 points","the judge counts each of these findings separately"],
+   ["within 90 days of the offense, and as a proximate result of its trauma, the victim attempted suicide resulting in serious bodily injury or died by suicide","within 90 days, and because of what happened, the victim died by suicide or was badly hurt in an attempt"],
+   ["apart from the indecent contact this line already counts, the images are of the sexual or violent nature that the guidelines list","apart from the contact already counted, the images show certain kinds of sexual or violent acts"],
+   ["the images are of the sexual or violent nature that the guidelines list","the images show certain kinds of sexual or violent acts"],
+   ["a child in the images is known to the person","you know a child in the images"],
+   ["the line for a child under 10 is the one for a prepubescent child of 10, 11 or 12","the judge uses the higher of the two scores the guidelines print for a child who has not reached puberty"],
+   ["the child is prepubescent","the child had not reached puberty"],
+   ["the violation involved sexual servitude","this involved sexual servitude"],
+   ["apart from the kidnapping this line already counts, the person also committed","apart from the kidnapping already counted, you also committed"],
+   ["the person also committed","you also committed"],
+   ["kidnapping, rape or involuntary deviate sexual intercourse in the course of the violation","kidnapping, rape or another serious sexual offense in the course of it"],
+   ["other points go on top of the score of 27","the judge adds the other points on top of that"],
+   ["the score of 27 takes the place of the other points","the judge uses one set score in place of the added points"],
+   ["a finding made for the crime itself also reaches an attempt, solicitation or conspiracy","the judge applies the same rule to an attempt or a plan"],
+   ["the threat caused the people in the building, place of assembly or facility of public transportation to be diverted from their normal or customary operations","the threat made people leave the building or stop what they normally do there"],
+   ["the threat did not cause the people in the building, place of assembly or facility of public transportation to be diverted from their normal or customary operations","the threat did not make people leave the building or stop what they normally do there"],
+   ["the offense was committed on or after","the offense was on or after"],
+   ["the attempt, solicitation or conspiracy was on or after","the attempt or plan was on or after"],
+   ["the person had already been convicted of one crime of violence","you were already convicted of one crime of violence"],
+   ["the person had already been convicted of two or more crimes of violence from separate criminal transactions, the second committed after the sentence for the first and a chance to reform","you were already convicted of two or more crimes of violence, from separate events, and the second happened after you were sentenced for the first and had a chance to reform"],
+   ["the person had already been convicted of one offense listed in 42 Pa.C.S. § 9799.14 or an equivalent crime","you were already convicted of one listed sexual offense, or an equivalent crime"],
+   ["the person had already been convicted of two or more offenses listed in 42 Pa.C.S. § 9799.14, or equivalent crimes, from separate criminal transactions, the second committed after the sentence for the first and a chance to reform","you were already convicted of two or more listed sexual offenses, or equivalent crimes, from separate events, and the second happened after you were sentenced for the first and had a chance to reform"],
+   ["the person has an earlier conviction for murder or voluntary manslaughter","you have an earlier conviction for murder or voluntary manslaughter"],
+   ["the person is under 60 and the victim","you are under 60 and the victim"]
+  ],
+  "nocrime": "On the facts your lawyer entered, this is not a crime. No figure is given for it, and it is not counted anywhere on this sheet. Ask your lawyer.",
+  "closed": "This sheet does not cover this charge, because of the day of the offense. No figure is given for it, and it is not counted anywhere on this sheet. Ask your lawyer which law applies to that day.",
+  "uncompared": "This sheet does not compare the offer with the charges as filed, because of the day of the offense.",
+  "standin": "The state’s list of scores does not name this offense, so this uses the score set for crimes of its grade. The right range could be different. Ask your lawyer.",
+  "mixed": "Each of these possibilities changes one fact. If more than one is true for you, a total can be higher than any shown here.",
+  "fits": "This fits what your lawyer entered. It is not decided yet: the prosecutor must give notice, and a judge or jury must find that the law applies.",
+  "fitsFor": {"gain": "This fits what your lawyer entered. It is not decided yet.", "paid": "This fits what your lawyer entered. It is not decided yet.", "dui": "This fits what your lawyer entered. It is not decided yet. The judge counts earlier cases at sentencing, from the court record.", "prior": "This fits what your lawyer entered. It holds only if no other earlier conviction counts."},
+  "facts": {"Deadly weapon possessed": "having a deadly weapon", "Deadly weapon used": "using a deadly weapon", "Family or household member": "a victim who is a family or household member", "School zone": "a school zone", "Criminal gang": "acting for a criminal gang",
+   "Domestic animal harmed or killed": "harm to a domestic animal",
+   "Threat against a school or college (provisional)": "a threat against a school or college, which is not settled yet",
+   "Mandated reporter of child abuse (provisional)": "a legal duty to report child abuse, which is not settled yet",
+   "Handheld-device conviction (provisional)": "a conviction for using a handheld device while driving, which is not settled yet",
+   "More than three people inside the property": "more than three people inside the property",
+   "More than $1 million in property damage": "more than $1 million in property damage",
+   "Explosive or incendiary device": "an explosive or a fire bomb",
+   "Two or more findings about the fire": "what the judge would find about the fire",
+   "Suicide or a serious attempt within 90 days": "a suicide or a serious attempt within 90 days",
+   "More than 50 images": "more than 50 images",
+   "Nature of the images": "the kind of images",
+   "Child known to the person": "a child you know",
+   "Sexual servitude": "sexual servitude",
+   "Victim of 13 to 17": "a victim of 13 to 17",
+   "Victim under 13": "a victim under 13",
+   "Kidnapping, rape or involuntary deviate sexual intercourse in the course of it": "kidnapping, rape or another serious sexual offense in the course of it"
+  },
   "notes": [["18 Pa.C.S. § 6121","You cannot be released on parole on this sentence, and the judge cannot give you probation instead."]],
-  "merge": {"starts":["Counts every checked charge as a separate sentence","A person can be convicted of only one attempt","Simple possession is part of","If charge","If the crime intended in the burglary"],"say":"Some of these charges may count as one at sentencing. Ask your lawyer."}
+  "merge": {"starts":["Counts a separate sentence on each charge in the totals","A person can be convicted of only one attempt","Simple possession is part of","If charge","If the crime intended in the burglary"],"say":"Some of these charges may count as one at sentencing. Ask your lawyer."}
+ },
+ "counts": {
+  "withdrawn": "{0} [was|were] withdrawn or dismissed. [It adds|They add] nothing to the sentence on this sheet.",
+  "acquitted": "You were found not guilty of {0}. [It adds|They add] nothing to the sentence on this sheet.",
+  "merged": "{0} [is|are] part of another charge for the sentence. [It adds|They add] no time, but [its|their] other effects stay.",
+  "unknown": "It is not known yet how {0} will end. This sheet shows the case with [it|them] and without [it|them].",
+  "open": "It is not known yet how {0} will end. This sheet shows what a conviction would bring.",
+  "after": "Some effects can stay without a conviction. The ones found for {0} are on this sheet.",
+  "alone": {
+   "merged": "This charge is part of another one for the sentence, so these figures are not added to the others.",
+   "unknown": "How this charge will end is not known yet. These figures are for a conviction."
+  },
+  "apart": {
+   "own": "{0} are both counted here. If they came from one {1}, a judge may be able to give only one sentence. Ask your lawyer.",
+   "part": "{0} [is|are] not counted, because {2} is part of {3} when both came from one {1}.",
+   "part-open": "{0} [is|are] not counted, because {2} is part of {3} when both came from one {1}. Tell your lawyer if there was more than one {1}.",
+   "one": "{0} [is|are] not counted, because one {1} normally brings one sentence for {2}.",
+   "one-open": "{0} are counted as one {1} with one sentence. Separate {4} bring separate sentences. Tell your lawyer if there was more than one {1}.",
+   "both": "{0} came from one {1} and are counted as one sentence here. A judge may be able to give a separate sentence on each. Ask your lawyer.",
+   "both-open": "{0} are counted as one {1} with one sentence. Separate {4} bring separate sentences, and a judge may be able to give one on each even for one {1}. Ask your lawyer."
+  },
+  "stays": {
+   "family": "A child abuse report about this can still stand. In family court, a judge can still look at what happened.",
+   "housing": "If you have or apply for public housing or other federally assisted housing, the agency or landlord can still act on what happened, even without a conviction.",
+   "educator": "If you have a teaching certificate, the state can still discipline you for what happened, even without a conviction.",
+   "sheriff": "The sheriff can still refuse you a license to carry a gun, or take back one you have, because of what happened.",
+   "admission": "If you are not a U.S. citizen, what you did or admitted can still cause immigration problems, even without a conviction.",
+   "property": "The government may still try to take property tied to this charge. After a not guilty verdict the law starts from the view that you used it lawfully, and you can have a hearing."
+  }
+ },
+ "apart": {
+  "contempt": "The contempt case about the protection order is separate too, and the offer does not end it. It can mean a fine of $300 to $1,000 and up to six months in jail or on supervised probation.",
+  "civil": "The civil case about the protection order is separate too, and the offer does not end it.",
+  "line": "The offer leaves out the contempt charge. That alone may not end the contempt case or the protection order. Ask your lawyer what happens to each."
+ },
+ "first": {
+  "why": "Some of these have a time limit of 24 hours or a few days. Others can change the numbers below.",
+  "tell": {
+   "gun": "You have a gun, ammunition or a license to carry.",
+   "order": "There is a protection order against you, or someone says that you broke one.",
+   "bail": "You have bail conditions or another court order, or someone says that you broke one.",
+   "family": "You have a custody case or a custody order.",
+   "noncitizen": "You are not a U.S. citizen, or you are not sure.",
+   "cdl": "You drive for work or have a commercial license.",
+   "earlier": "You have an earlier conviction or plea in any state, or you were in a program such as ARD.",
+   "licensed": "Your job needs a license or background check.",
+   "care": "You work with {0}.",
+   "living": "You have {0}."
+  },
+  "lists": {
+   "children": ["children"],
+   "elder": ["older adults", "patients"],
+   "housing": ["public housing or benefits"],
+   "military": ["a military job"],
+   "publicjob": ["a public job or pension"]
+  },
+  "sign": [
+   "If anything here is different from what you were told or what happened, stop and ask your lawyer.",
+   "Keep following every order until your lawyer tells you it has ended. Bring all orders and notices.",
+   "Ask what you would admit, which charges would be left, and what the sentence could mean for your job, your family and your right to stay in the country."
+  ],
+  "least": "{0} is the least the law requires, not the time you would serve.",
+  "open": "These numbers are not settled. Your lawyer still has to check: {0}. Each can change a number above.",
+  "if": {
+   "violent": "If earlier convictions for violence count",
+   "sexual": "If earlier convictions for sexual offenses count",
+   "murder": "If an earlier conviction for a killing counts",
+   "child": "If the victim’s age counts",
+   "elder": "If the victim’s age counts",
+   "dui": "If an earlier DUI case counts",
+   "fact": "If another fact is proven"
+  },
+  "facts": {
+   "basis": "your prior record score",
+   "violent": "earlier convictions for violence",
+   "sexual": "earlier convictions for sexual offenses",
+   "murder": "an earlier conviction for a killing",
+   "child": "the victim’s age",
+   "elder": "the victim’s age",
+   "dui": "earlier DUI cases",
+   "grade": "a fact that decides how serious the charge is",
+   "score": "a fact that can raise the guideline range",
+   "gain": "what you gained",
+   "paid": "whether someone was paid",
+   "prior": "which earlier convictions count",
+   "date": "the date of the offense",
+   "event": "whether two charges came from one event",
+   "sameday": "which DUI is sentenced first",
+   "outcome": "how each charge ends",
+   "floor": "a fact that can bring a required minimum",
+   "crime": "which crime was tried or planned",
+   "offense": "the exact offense",
+   "Deadly weapon": "whether there was a weapon",
+   "Family or household member": "whether the victim was family or lived with you",
+   "School zone": "whether it was near a school",
+   "Criminal gang": "whether a gang was involved",
+   "fact": "other facts about what happened"
+  }
+ },
+ "duties": {
+  "cps-notice": {
+   "title": "Tell your employer or program in writing",
+   "yes": [
+    "You told us that you work or volunteer with children. You must tell your employer or program in writing within 72 hours of your arrest, and again within 72 hours of a conviction."
+   ],
+   "ask": [
+    "Do you work or volunteer with children in a role that needs child clearances? Call your lawyer now. You may have to tell your employer or program in writing within 72 hours of your arrest, and again within 72 hours of a conviction."
+   ],
+   "more": [
+    "Have your lawyer write or check it. Give the charge and the date of arrest. Do not describe what happened. Keep proof that you gave it.",
+    "You must also tell them within 72 hours after you are told that you are listed as a perpetrator in a founded or indicated child abuse report.",
+    "If the charge is dropped later, you may still owe the notice.",
+    "Not telling them on purpose is a crime, a third-degree misdemeanor, and you could lose the position."
+   ]
+  },
+  "school-notice": {
+   "title": "Tell the school in writing",
+   "yes": [
+    "You told us that you work at a school or have applied to one. You must report your arrest to the school in writing, on the state form, within 72 hours. You must report a conviction within 72 hours too."
+   ],
+   "ask": [
+    "Do you work at a school, or have you applied to one? Call your lawyer now. You may have to report your arrest on the state form within 72 hours, and a conviction within 72 hours too."
+   ],
+   "fact": [
+    "You told us that you work at a school or have applied to one. Whether you must report this case to the school depends on a fact that your lawyer still has to check. Call your lawyer now. If a report is due, it goes in writing, on the state form, within 72 hours."
+   ],
+   "more": [
+    "Have your lawyer check the form before you hand it in. Do not describe what happened. Keep proof that you gave it.",
+    "If the charge is dropped later, you may still owe the report.",
+    "Not reporting it on purpose can cost you the job, and it can be prosecuted."
+   ]
+  },
+  "home-notice": {
+   "title": "Tell the agency in writing",
+   "yes": [
+    "You told us that you live in a foster, adoptive or host home. The agency must be told in writing within 72 hours of your arrest, and again within 72 hours of a conviction. Ask your lawyer today who gives the notice, you or the parent."
+   ],
+   "ask": [
+    "Do you live in a foster, adoptive or host home? Call your lawyer now. The agency may have to be told in writing within 72 hours of your arrest, and again within 72 hours of a conviction."
+   ],
+   "more": [
+    "Have your lawyer write or check it. Give the charge and the date of arrest. Do not describe what happened. Keep proof that it was given.",
+    "The agency must also be told within 72 hours after you are told that you are listed as a perpetrator in a founded or indicated child abuse report.",
+    "If the charge is dropped later, the notice may still be owed."
+   ]
+  },
+  "gun-pending": {
+   "title": "Guns while your case is open",
+   "yes": [
+    "You told us that you have guns or a license to carry. Formal charges are on file in county court. Until the case ends, do not buy a gun or ammunition, do not accept one, and do not ship one or take one to another state."
+   ],
+   "ask": [
+    "You told us that you have guns or a license to carry. Once formal charges are filed in county court, and until the case ends, you cannot buy or be given a gun or ammunition, or ship one or take one to another state. Ask your lawyer today whether they are filed."
+   ],
+   "ahead": [
+    "You told us that you have guns or a license to carry. Once formal charges are filed in county court, which can happen any day, you cannot buy or be given a gun or ammunition, or ship one or take one to another state, until the case ends."
+   ],
+   "counsel": [
+    "You told us that you have guns or a license to carry. Formal charges are on file. The law is not clear for this charge, so act as if it bars you from buying or being given a gun or ammunition until the case ends."
+   ],
+   "fact": [
+    "You told us that you have guns or a license to carry. Whether this charge bars you from buying or being given a gun or ammunition depends on a fact that your lawyer still has to check. Until then, act as if it does."
+   ],
+   "more": [
+    "Ask your lawyer today about any gun you already own. Your bail papers or a court order can have a rule of their own on guns.",
+    "Do not move a gun or hand one to anyone on your own."
+   ]
+  },
+  "gun-plea": {
+   "title": "Guns, before you plead",
+   "yes": [
+    "You pleaded to or were found guilty of a charge that bars guns. You may not have a gun or ammunition now, even before the sentence. Call your lawyer today about every gun that is still at your home or in your name."
+   ],
+   "ask": [
+    "Talk with your lawyer about guns before you plead. A plea to this charge, or a guilty verdict, can bar you from having any gun or ammunition from that moment, whatever the sentence. Federal law gives you no time afterward to sell or move them."
+   ],
+   "after": [
+    "There is a plea or a guilty verdict. The law is not clear for this charge. Act as if you may not have a gun or ammunition until your lawyer tells you in writing that you may."
+   ],
+   "afterFact": [
+    "There is a plea or a guilty verdict. Whether it bars guns depends on a fact that your lawyer still has to check. Act as if you may not have a gun or ammunition until your lawyer tells you in writing that you may."
+   ],
+   "more": [
+    "Do not move a gun yourself. Your lawyer can plan a lawful transfer before the plea.",
+    "Make a list for your lawyer of every gun, all ammunition and any license to carry, and say where each one is.",
+    "The federal ban and the Pennsylvania ban are separate. Ending one does not end the other."
+   ],
+   "afterTitle": "Guns, after your plea or the verdict",
+   "afterMore": [
+    "Do not touch or move a gun yourself. Your lawyer can arrange a lawful transfer.",
+    "Make a list for your lawyer of every gun, all ammunition and any license to carry, and say where each one is.",
+    "The federal ban and the Pennsylvania ban are separate. Ending one does not end the other."
+   ]
+  },
+  "gun-domestic": {
+   "title": "Guns after a domestic conviction",
+   "yes": [
+    "After a conviction in this case the court will order you to turn in every gun within 24 hours, to the police or a licensed gun dealer. Any license to carry goes to the sheriff in the same time. The court can make the time shorter."
+   ],
+   "ask": [
+    "Is the other person in this case your spouse or ex-spouse, your child, your child’s other parent, or someone you lived with or dated? Tell your lawyer today. If so, every gun may have to go to the police or a licensed gun dealer within 24 hours of a conviction."
+   ],
+   "plea": [
+     "Plan this with your lawyer before you plead. Within 24 hours of a conviction in this case every gun must go to the police or a licensed gun dealer, and any license to carry must go to the sheriff."
+    ],
+    "after": [
+     "You pleaded to or were found guilty of a charge that bars guns when the other person is family, a partner or someone you lived with. You may not have a gun or ammunition now.",
+     "Every gun must go to the police or a licensed gun dealer within 24 hours, or sooner if the court says so. Any license to carry goes to the sheriff in the same time."
+    ],
+    "unsettled": [
+     "You pleaded to or were found guilty of a charge that may bar guns because of who the other person is. The law is not clear here. Act as if you may not have a gun or ammunition until your lawyer tells you in writing that you may.",
+     "If the ban applies, every gun must go to the police or a licensed gun dealer within 24 hours, and any license to carry to the sheriff."
+    ],
+    "more": [
+     "Do not move a gun on your own. Your lawyer can arrange a lawful way to turn it in.",
+     "Keep every receipt.",
+    "The longer time that the state gives after some other convictions does not apply here."
+   ]
+  },
+  "gun-transfer": {
+   "title": "Selling or transferring guns you own",
+   "yes": [
+    "State law gives a short time after a conviction only to sell or transfer guns you own to someone outside your home who may legally have them. That is not permission to keep or use them, and federal law gives no extra time."
+   ],
+   "more": [
+    "Your lawyer, or someone else who may legally have guns, can arrange it for you, even if you are in jail. Do not do it yourself.",
+    "Keep the record of every sale or transfer."
+   ]
+  },
+  "gun-license": {
+   "title": "Your license to carry",
+   "yes": [
+    "Being charged with this offense can cost you your license to carry a gun, even before any plea. When the sheriff’s notice comes you have five days to turn the license in. A protection order or a domestic conviction can make that 24 hours."
+   ],
+   "ask": [
+    "Do you have a license to carry a gun? Tell your lawyer today. This charge can end it, for some offenses even before any plea. It must be turned in within five days of getting the sheriff’s notice."
+   ],
+   "counsel": [
+    "You told us that you have guns or a license to carry. Whether this charge ends a license to carry is still open, so ask your lawyer today. If the sheriff’s notice comes, you have five days to turn the license in."
+   ],
+   "plea": [
+    "You told us that you have guns or a license to carry. A plea to this charge, or a guilty verdict, can end a license to carry. When the sheriff’s notice comes you have five days to turn the license in. Talk with your lawyer before you plead."
+   ],
+   "after": [
+    "Your plea or the verdict can end your license to carry a gun. When the sheriff’s notice comes you have five days to turn the license in. A protection order or a domestic conviction can make that 24 hours."
+   ],
+   "notice": [
+    "The sheriff is taking back your license to carry a gun. You have five days from the day the notice came to turn it in. A protection order or a domestic conviction can make that 24 hours."
+   ],
+   "more": [
+    "Tell your lawyer the day on which the notice came.",
+    "Keep the receipt when you turn the license in."
+   ]
+  },
+  "order-surrender": {
+   "title": "Turn in guns under the protection order",
+   "yes": [
+    "The protection order tells you to turn in your guns and any gun license within 24 hours. You may not have a gun while it lasts. Call your lawyer now, and turn them in only in a way that the order allows."
+   ],
+   "ask": [
+    "A protection order can tell you to turn in your guns and any gun license within 24 hours. Get the order to your lawyer today."
+   ],
+   "more": [
+    "The sheriff or the police can take them. Your lawyer can tell you about the other lawful ways.",
+    "Do not hand them to anyone on your own. That can be a crime for the person who takes them.",
+    "Keep the receipt."
+   ],
+   "temporary": [
+    "The sheriff or the police can take them. Your lawyer can tell you about the other lawful ways.",
+    "If you cannot get to a gun in time, your lawyer can file a sworn list that says where it is.",
+    "Do not hand them to anyone on your own. That can be a crime for the person who takes them.",
+    "Keep the receipt."
+   ]
+  },
+  "order-force": {
+   "title": "The protection order against you",
+   "yes": [
+    "There is a protection order against you. It is a case of its own and stays in force even if a charge here is dropped or reduced. Obey every part of it, even if the other person contacts you."
+   ],
+   "ask": [
+    "You told us that there is a protection order against you, or that you are accused of breaking one. Bring every page to your lawyer today, with the paper that shows when you got it. Some of its time limits are 24 hours."
+   ],
+   "open": [
+    "There is an emergency protection order against you. Such an order is short, and another one may have taken its place. Ask your lawyer today which order holds now. Obey every part of this one until you know, even if the other person contacts you."
+   ],
+   "over": [
+    "A protection order against you is entered as ended. Ask your lawyer to check with the court before you rely on that."
+   ],
+   "more": [
+    "Only a court can change the order.",
+    "Breaking it is contempt. That can mean a fine of $300 to $1,000 and up to six months in jail or on supervised probation."
+   ]
+  },
+  "contempt-case": {
+   "title": "The contempt case about the protection order",
+   "yes": [
+    "You are accused of breaking a protection order. That is a case of its own with its own hearing, and dropping a charge here does not end it. It can mean a fine of $300 to $1,000 and up to six months in jail or on supervised probation."
+   ],
+   "over": [
+    "A contempt case about the protection order is entered as decided. Ask your lawyer what it changed, and whether the order was extended."
+   ],
+   "more": [
+    "You have a right to a lawyer. There is no jury.",
+    "Do not contact the other person about it."
+   ],
+   "civilTitle": "The civil case about the protection order",
+   "civil": [
+    "Someone asks a court to hold you in civil contempt of a protection order. That is a case of its own with its own hearing. The court can keep you in jail until you do what the order says, for up to six months."
+   ],
+   "civilMore": [
+    "Get the petition and every page of the order to your lawyer today.",
+    "Do not contact the other person about it."
+   ]
+  },
+  "contempt-approval": {
+   "title": "The District Attorney and the contempt complaint",
+   "yes": [
+    "The District Attorney must approve a private complaint before the case can go on. If it is turned down, the person who filed it can still ask a court to look at that decision, so stay in touch with your lawyer."
+   ],
+   "more": [
+    "Tell your lawyer at once if a private lawyer, and not the District Attorney, is handling the case against you."
+   ]
+  },
+  "contempt-local": {
+   "title": "Contempt cases in Northampton County",
+   "yes": [
+    "In Northampton County this case starts at the PFA Office. If the District Attorney approves it, a judge sets a hearing within ten days and can approve a warrant for your arrest. The sheriff brings the papers. Call your lawyer today."
+   ],
+   "civil": [
+    "In Northampton County this petition starts at the PFA Office. A judge sets a hearing within ten days, and the sheriff brings the papers. Call your lawyer today and do not miss the hearing."
+   ],
+   "more": [
+    "Tell your lawyer the day on which you got each paper."
+   ]
+  },
+  "custody-first-serve": {
+   "title": "Custody case: get the first form to the other side",
+   "both": "Custody case: the first form has two dates",
+   "yes": [
+    "In your custody case you must get a form on criminal charges and abuse to the other side. It covers you and everyone in your home. Filing it with the court is a step of its own, with its own date."
+   ],
+   "counsel": [
+    "Your first custody form is in, and this charge can change an answer on it. Ask your lawyer today to send a corrected form."
+   ],
+   "more": [
+    "Do not write what happened. Let your lawyer check each answer before you sign.",
+    "Keep proof that the other side got it."
+   ]
+  },
+  "custody-first-file": {
+   "title": "Custody case: file the first form with the court",
+   "yes": [
+    "The same custody form must also be filed with the court. That date can differ from the date for the other side."
+   ],
+   "more": [
+    "Keep the stamped copy."
+   ]
+  },
+  "custody-serve": {
+   "title": "Custody case: get the updated form to the other side",
+   "both": "Custody case: the updated form has two dates",
+   "yes": [
+    "You told us that you have a custody case or a custody order. This charge has to be reported in it now, before any plea. An updated form goes to the other side no later than five days after the change, or one day before a court date if that is sooner."
+   ],
+   "counsel": [
+    "You told us that you have a custody case or a custody order. Ask your lawyer today whether this charge must be reported in it."
+   ],
+   "more": [
+    "The form covers charges against people in your home too.",
+    "Do not write what happened. Let your lawyer check each answer before you sign.",
+    "Keep proof that the other side got it."
+   ]
+  },
+  "custody-file": {
+   "title": "Custody case: file the updated form with the court",
+   "yes": [
+    "The updated custody form must also be filed with the court, within 14 days of the change, or five days before a court date if that is sooner. This is a step of its own, with its own date."
+   ],
+   "more": [
+    "Keep the stamped copy."
+   ]
+  }
  }
 }

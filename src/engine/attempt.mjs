@@ -4,6 +4,7 @@
  * that settles whether the longer term comes along. (The doubling in 35 P.S. § 780-115 does not: Young. Helsel gives an attempt to rape a child the 40 years, in passing.)
  * Both figures are then shown, and marked as a question of law. */
 import './self.js';
+import { EXHAUST } from './fines.mjs';
 const S = globalThis.self,
   link = (t, s) => S.SGChargeLimits.link(t, s),
   ACT = 'https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM',
@@ -92,8 +93,13 @@ function drug(row, info) {
     low = size(base.maximum.text),
     less = cash(base.fine.maximum),
     more = cash(info.raw.fine.maximum);
+  /* Both amounts give way to a larger one that exhausts the assets and the profits, where the crime has that measure (fines.mjs). */
   const fine =
-    !minor && less !== more ? `Up to ${less}, or up to ${more} if the increase for a prior conviction applies` : null;
+    !minor && less !== more
+      ? `Up to ${less}, or up to ${more} if the increase for a prior conviction applies${
+          /asset\/profit/.test(base.fine.maximum) ? `, or ${EXHAUST}` : ''
+        }`
+      : null;
   if (low.months !== now.months)
     return {
       maximum: two(

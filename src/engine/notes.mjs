@@ -1,15 +1,14 @@
 /* Notes on single lines of the listing.
  * key marks a note that changes a figure or a grade, so the short report prints it too. whole marks one that says nothing about an attempt. */
 import { Limits, Logic, analyze, entry, getIndex, makeRow, setBy } from './index.mjs';
+import { matterNotes } from './dui-after.mjs';
 import prints from '../data/code-prints.json';
+export { afterTable } from './dui-after.mjs';
 
 const law = (t, s) => Limits.link(t.padStart(2, '0'), s),
   /* the addresses of the official statutes give Title 5 two digits */ CODE = n =>
     'https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s' + n + '.html';
 export const wordsOf = e => ((e.parentDescription || e.parent?.desc || '') + ' ' + e.desc).trim();
-const POINT = '204 Pa. Code § 303a.3(b)(4)',
-  PHONE = years =>
-    `For an offense since June 5, 2026, if the person is also convicted under 75 Pa.C.S. § 3316.1, on handheld devices, the score goes up 1 point and the maximum can rise by ${years} years. That is not calculated here. Before that date a driver could only be given a written warning.`;
 export const LINES = [
   [
     /^18 Pa\.C\.S\. § 6108$/,
@@ -112,34 +111,14 @@ export const LINES = [
       url: 'https://static.case.law/a3d/83/html/0086-02.html',
     },
   ],
-  /* The omnibus enhancement: one point for each enhancement the legislature has added since the guidelines were written. */
   [
-    /^18 Pa\.C\.S\. § 6301\(a\)\(1\)\(ii\)/,
+    /^18 Pa\.C\.S\. § 2505/,
     /./,
     {
-      text: 'The score goes up 1 point if the court finds that the person is a mandated reporter of child abuse, for an offense on or after August 26, 2025. That is not calculated here.',
-      cite: '18 Pa.C.S. § 6301(e); ' + POINT,
-      url: law('18', '6301'),
+      text: 'A victim under 18, or with an intellectual disability or autism spectrum disorder, has a higher listed score. No points are added. The statute, 18 Pa.C.S. § 2505(c)(1), says “or”. The text of § 303a.3(b)(6)(ii) says “and”. The Commission’s errata list of June 12, 2025 corrects that word to “or”.',
+      cite: '18 Pa.C.S. § 2505(c)(1); 204 Pa. Code §§ 303a.3(b)(6)(ii), 303a.9, 303a.12; Pa. Comm’n on Sentencing, 8th Edition, “Errata – Complete” (June 12, 2025)',
+      url: law('18', '2505'),
     },
-  ],
-  [
-    /^18 Pa\.C\.S\. § 2706\(a\)/,
-    /./,
-    {
-      text: 'The score goes up 1 point if the court finds a threat against a school entity or an institution of higher education, for an offense on or after December 21, 2026. That is not calculated here.',
-      cite: '18 Pa.C.S. § 2706(d.1), (e); ' + POINT,
-      url: law('18', '2706'),
-    },
-  ],
-  [
-    /^75 Pa\.C\.S\. § 3732\(a\)/,
-    /^Homicide by vehicle$/,
-    { text: PHONE(5), cite: '75 Pa.C.S. §§ 3316.1(g), 3732(b)(1.1), (3); ' + POINT, url: law('75', '3732') },
-  ],
-  [
-    /^75 Pa\.C\.S\. § 3732\.1\(a\)/,
-    /^Aggravated assault by vehicle$/,
-    { text: PHONE(2), cite: '75 Pa.C.S. §§ 3316.1(g), 3732.1(b)(2), (4); ' + POINT, url: law('75', '3732.1') },
   ],
   [
     /^75 Pa\.C\.S\. § 3735\(a\)\(1\)/,
@@ -177,7 +156,7 @@ export const LINES = [
     /^(?!.*(2nd|course of conduct|touching))/,
     {
       key: true,
-      text: 'This is the line for a first-degree misdemeanor. The same subsection is a third-degree felony, up to 7 years and $15,000, for a second or later offense, for a course of conduct, or when sexual or intimate parts touched as § 3126(b)(3)(iii) or (iv) describes. Use a felony line if one of those fits.',
+      text: 'This is the line for a first-degree misdemeanor. The same subsection is a third-degree felony, up to 7 years and $15,000, for a second or later offense, for a course of conduct, or when sexual or intimate parts touched as § 3126(b)(3)(iii) or (iv) describes. Use a felony line if one of those fits. Ask about any earlier indecent assault. That is its own question, apart from the one about listed sexual offenses under 42 Pa.C.S. § 9718.2.',
       cite: '18 Pa.C.S. § 3126(b)(3)',
       url: law('18', '3126'),
     },
@@ -186,7 +165,7 @@ export const LINES = [
     /^18 Pa\.C\.S\. § 6105\(a\)\(1\)/,
     /^(?!.*PFA)/,
     {
-      text: 'This charge means that the person was already barred from having a firearm. The time to transfer firearms, at most 60 days, runs from the date that ban was imposed.',
+      text: 'This charge means that the person was already barred from having a firearm. The state’s time to sell or transfer firearms, at most 60 days, ran from the date that ban was imposed. It was not permission to keep or use them.',
       cite: '18 Pa.C.S. § 6105(a)(2)(i)',
       url: law('18', '6105'),
     },
@@ -210,88 +189,15 @@ function repeated(e, row) {
     url: 'https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM',
   };
 }
-/* A new DUI after a conviction for DUI after diversion. Act 58 of 2025 and Act 36 of 2026 grade and punish it above the ordinary second or third offense. The Commission's list has no line for it. */
-export const AFTER = {
-  2: {
-    A: [
-      'a second-degree misdemeanor with up to 2 years',
-      'at least 10 days in jail',
-      '$500 to $5,000',
-      '3803(a)(2), 3804(a)(3)',
-    ],
-    B: [
-      'a first-degree misdemeanor with up to 5 years',
-      'at least 90 days in jail',
-      '$1,500 to $10,000',
-      '3803(b)(3), 3804(b)(3)',
-    ],
-    C: [
-      'a third-degree felony with up to 7 years',
-      'at least 1 year in jail',
-      'at least $2,500',
-      '3803(b)(4.1)(i.1), 3804(c)(3)',
-    ],
-  },
-  3: {
-    A: [
-      'a third-degree felony with up to 7 years',
-      'at least 10 days in jail',
-      '$500 to $5,000',
-      '3803(a)(4), 3804(a)(3)',
-    ] /* Both clauses fit, and (a) yields to (b): dui.js leaves the ceiling open too. “and” keeps the pair together where the passenger branch cuts the cite at its first comma. */,
-    B: [
-      'either a first-degree misdemeanor with up to 5 years or a third-degree felony with up to 7, because §§ 3803(b)(3) and (a)(4) both fit',
-      'at least 1 year in jail',
-      '$1,500 to $10,000',
-      '3803(a)(4) and (b)(3), 3804(b)(4)',
-    ],
-    C: [
-      'a second-degree felony with up to 10 years',
-      'at least 1 year in jail',
-      'at least $2,500',
-      '3803(b)(4.1)(iii), 3804(c)(3)',
-    ],
-  },
-};
-function diversion(e) {
-  const m = /^75 Pa\.C\.S\. § 3802\((\w)/.exec(e.cite),
-    d = wordsOf(e);
-  if (!m) return null;
-  const url = law('75', '3803');
-  if (m[1] === 'h')
-    return {
-      text: 'If a later DUI comes within 10 years after the diversion program was completed, this conviction raises it to a second-degree misdemeanor for general impairment, a first-degree misdemeanor for the high rate, an accident, a minor driver or a commercial or school vehicle, and a third-degree felony for a refusal, the highest rate, drugs or a passenger under 18. After that it counts as an ordinary prior offense.',
-      cite: '75 Pa.C.S. §§ 3803(a)(2), (b)(3), (b)(4.1)(i.1), (b)(5)(ii), 3806(b)(4)',
-      url,
-    };
-  const n = (/\(([23])(?:nd|rd) off\)/.exec(d) || [])[1];
-  if (!n || /prior conviction 75-3735/.test(d)) return null;
-  const level =
-      /refused testing/.test(d) || /[cd]/.test(m[1])
-        ? 'C'
-        : /accident|damage to/.test(d) || /[bef]/.test(m[1])
-        ? 'B'
-        : 'A',
-    child = /minor occupant/.test(d);
-  let [grade, jail, fine, cite] = AFTER[n][level];
-  if (child && level === 'A' && n === '3') return null; // the same felony, ten days and fine either way: §§ 3803(b)(5)(ii), 3804(a)(3)
-  if (child && level !== 'C') {
-    grade = 'a third-degree felony with up to 7 years';
-    cite = '3803(b)(5)(ii)' + cite.slice(cite.indexOf(','));
-  }
-  return {
-    key: true,
-    text: `${
-      n === '2' ? 'If the earlier conviction is' : 'If either earlier conviction is'
-    } for DUI after diversion, § 3802(h)(1), and that diversion program was completed 10 years or less before this offense, this line does not fit. The offense is then ${grade}. The sentence is ${jail}${
-      child ? ', 6 months to 2 years more for the passenger under 18 if § 3804(c.1) counts every earlier DUI,' : ''
-    } and a fine of ${fine}, and it runs after any other, unless the two merge by law.`,
-    cite: `75 Pa.C.S. §§ ${cite}${child ? ', (c.1)(3)' : ''}, (c.2), 3806(b)(4)`,
-    url,
+/* What a conviction under § 3802(h)(1) does to a later DUI. What it does to this one, on a numbered line, is a result of its own: dui-after.mjs. */
+const after = e =>
+  /^75 Pa\.C\.S\. § 3802\(h/.test(e.cite) && {
+    text: 'If a later DUI comes within 10 years after the diversion program was completed, this conviction raises it to a second-degree misdemeanor for general impairment, a first-degree misdemeanor for the high rate, an accident, a minor driver or a commercial or school vehicle, and a third-degree felony for a refusal, the highest rate, drugs or a passenger under 18. After that it counts as an ordinary prior offense.',
+    cite: '75 Pa.C.S. §§ 3803(a)(2), (b)(3), (b)(4.1)(i.1), (b)(5)(ii), 3806(b)(4)',
+    url: law('75', '3803'),
   };
-}
 /* Two DUI counts from one drive. The totals count one and cite Hill, where both counts were under § 3802(a)(1). Each pair of subsections here names the decision found for it, or says that none was found.
- * open marks a pair that may bring two sentences, and brief is what the Case screen says about it. The reports print more. Read on CourtListener and the General Assembly's site on December 23 and 24, 2026. No citator was run. */
+ * open marks a pair that no controlling decision settles, and brief is what the Case screen says about it. Both results then stand in the totals. The reports print more, with the authority on each side. Read on CourtListener, the courts' and the General Assembly's sites on December 23 to 25, 2026. No citator was run. */
 const OPINION = 'https://www.courtlistener.com/opinion/',
   HILL = 'Commonwealth v. Hill, 238 A.3d 399 (Pa. 2020)',
   HILL_AT = OPINION + '4791144/commonwealth-v-hill-b-aplt/',
@@ -311,12 +217,27 @@ const FARROW =
   FARROW_AT = 'https://static.case.law/a3d/168/html/0207-01.html',
   GIVEN = 'Commonwealth v. Given, 244 A.3d 508, 511–12 (Pa. Super. 2020)',
   GIVEN_AT = OPINION + '10315723/com-v-given-s/';
+/* The two sides of the question for every pair that no controlling decision settles. */
+const ONE_HARM =
+    'For one sentence: Commonwealth v. McCurdy, 735 A.2d 681 (Pa. 1999), on former § 3731, reads one episode of impaired driving as one harm, and Given and Pesikan v. Attorney General, Nos. 20-3307 & 21-1262, slip op. at 6–7 n.4 (3d Cir. Sept. 26, 2023) (persuasive), read it that way for § 3802.',
+  ELEMENTS =
+    'For two: 42 Pa.C.S. § 9765 merges sentences only when every element of one offense is in the other, and Commonwealth v. Edwards, 256 A.3d 1130 (Pa. 2021), compares the elements and not the facts.',
+  SIDES = [
+    { cite: 'Given', url: GIVEN_AT },
+    { cite: 'Pesikan', url: 'https://www2.ca3.uscourts.gov/opinarch/203307p.pdf' },
+    {
+      cite: 'Edwards',
+      url: 'https://www.pacourts.us/assets/opinions/Supreme/out/J-11-2021mo%20-%20104866433143170704.pdf?cb=1',
+    },
+  ];
 const PASCOE = {
-  ...SEE_HILL,
+  cite: '42 Pa.C.S. § 9765; Commonwealth v. Pascoe, No. 773 WDA 2024, slip op. at 10–11 (Pa. Super. Oct. 1, 2025) (non-precedential)',
+  url: OPINION + '10685272/com-v-pascoe-n/',
   open: true,
-  brief: 'Both could be sentenced: an unpublished 2025 decision, Pascoe, says these two subsections do not merge.',
-  more: 'An unpublished 2025 decision holds that these two subsections do not merge, so both could be sentenced. Commonwealth v. Pascoe, No. 773 WDA 2024, slip op. at 10–11 (Pa. Super. Oct. 1, 2025).',
-  also: [{ cite: 'Pascoe', url: OPINION + '10685272/com-v-pascoe-n/' }],
+  brief:
+    'Pascoe, a non-precedential 2025 decision, says these two do not merge. Older published decisions point to one sentence.',
+  more: `${ELEMENTS} Pascoe applied that test to these two subsections and found no merger, but it is persuasive only. ${ONE_HARM}`,
+  also: [{ cite: 'Pascoe', url: OPINION + '10685272/com-v-pascoe-n/' }, ...SIDES],
 };
 export const DUI_PAIRS = {
   'a1 a1': { pair: 'Two counts under § 3802(a)(1)', cite: HILL, url: HILL_AT },
@@ -324,14 +245,18 @@ export const DUI_PAIRS = {
     pair: '§ 3802(a)(1) with (a)(2)',
     cite: 'Commonwealth v. Burton, No. 1468 WDA 2017, slip op. at 12–15 (Pa. Super. July 12, 2019) (non-precedential)',
     url: OPINION + '4639203/com-v-burton-j/',
-    more: `Burton did not apply the elements test of 42 Pa.C.S. § 9765. A later published decision relied on Burton for two counts under § 3802(d)(1) (${GIVEN}).`,
+    open: true,
+    brief: 'Burton, a non-precedential 2019 decision, gives one sentence, but it did not compare the elements.',
+    more: `Burton did not apply the elements test of 42 Pa.C.S. § 9765, so two sentences are possible. A later published decision relied on Burton for two counts under § 3802(d)(1) (${GIVEN}).`,
     also: [{ cite: 'Given', url: GIVEN_AT }],
   },
   'a1 b': {
     pair: '§ 3802(a)(1) with (b)',
     cite: 'see Commonwealth v. McCoy, 895 A.2d 18, 25–27 (Pa. Super. 2006) (counts under § 3802(a)(1) and (c))',
     url: MCCOY_AT,
-    more: `McCoy did not apply the elements test of 42 Pa.C.S. § 9765. ${FARROW} A published 2009 decision with counts under § 3802(a)(1) and (b) says that general impairment merges with the counts set by alcohol level, but the merger it decided was of the § 3802(b) count into aggravated assault by vehicle while driving under the influence (Commonwealth v. Schmohl, 975 A.2d 1144, 1150 (Pa. Super. 2009)).`,
+    open: true,
+    brief: 'No decision was found on these two. McCoy merges (a)(1) with (c), but it did not compare the elements.',
+    more: `McCoy did not apply the elements test of 42 Pa.C.S. § 9765, so two sentences are possible. ${FARROW} A published 2009 decision with counts under § 3802(a)(1) and (b) says that general impairment merges with the counts set by alcohol level, but the merger it decided was of the § 3802(b) count into aggravated assault by vehicle while driving under the influence (Commonwealth v. Schmohl, 975 A.2d 1144, 1150 (Pa. Super. 2009)).`,
     also: [
       { cite: 'Farrow', url: FARROW_AT },
       { cite: 'Hill', url: HILL_AT },
@@ -342,8 +267,11 @@ export const DUI_PAIRS = {
     pair: '§ 3802(a)(1) with (c)',
     cite: 'Commonwealth v. McCoy, 895 A.2d 18, 25–27 (Pa. Super. 2006), aff’d on other grounds, 975 A.2d 586 (Pa. 2009)',
     url: MCCOY_AT,
+    open: true,
+    brief:
+      'McCoy gives one sentence, but it did not compare the elements, and a later decision disapproves the cases it rests on.',
     more:
-      'McCoy did not apply the elements test of 42 Pa.C.S. § 9765. ' +
+      'McCoy did not apply the elements test of 42 Pa.C.S. § 9765, so two sentences are possible. The affirmance decided only a question about the right to counsel. Commonwealth v. Cianci, 130 A.3d 780, 783 n.2 (Pa. Super. 2015), disapproves the line of cases that McCoy rests on. ' +
       FARROW +
       ' An unpublished 2020 decision follows McCoy (Commonwealth v. Williams, No. 1432 WDA 2019). An unpublished 2026 decision left the question to the trial court (Commonwealth v. Davis, No. 1113 WDA 2025).',
     also: [
@@ -396,10 +324,12 @@ export const DUI_PAIRS = {
   },
   other: {
     pair: 'Any other pair of subsections',
-    ...SEE_HILL,
+    cite: '42 Pa.C.S. § 9765',
+    url: law('42', '9765'),
     open: true,
-    brief: 'Both could be sentenced: no decision was found on these two subsections.',
-    more: 'No decision was found on these two subsections. Sentences merge only when every element of one offense is in the other, 42 Pa.C.S. § 9765, so both could be sentenced.',
+    brief: 'No decision was found on these two. The elements point to two sentences, older decisions to one.',
+    more: `No decision was found on these two subsections. ${ELEMENTS} ${ONE_HARM}`,
+    also: SIDES,
   },
 };
 const duiPart = e => {
@@ -472,7 +402,8 @@ export function weaponNote(views, names) {
       const d =
         /^18 Pa\.C\.S\. § (2[5-9]|3[0-7])\d\d(?!\d)/.test(v.row.entry.cite) &&
         Logic.adjustability(entry(v.row.entry.id)).dw;
-      return d && !d.excluded && !d.disabled && (v.row.adjustments?.dw || 'none') === 'none';
+      /* A no is an answer. Only a question that nobody has answered, or a weapon that is only alleged, is still open. */
+      return d && (v.row.general || []).some(g => g.id === 'dw' && g.state === 'open');
     });
   if (!a.length || !b.length) return null;
   return {
@@ -539,20 +470,42 @@ export function figureSources(row, info) {
     ...(own ? [own] : []),
     ...(thirdDegree(row) ? [{ cite: '18 Pa.C.S. § 1102(d)', url: law('18', '1102') }] : []),
     ...(BY_VALUE.test(row.entry?.cite) ? [{ cite: '18 Pa.C.S. § 3903', url: law('18', '3903') }] : []),
-    ...(info.raw.sources || []),
+    /* Contempt has a sentence of its own. The sections on graded crimes have no part in it. */
+    ...(info.raw.sources || []).filter(x => row.grade !== 'Contempt' || x.cite === row.entry.cite),
   ]) {
     const cite = onPoint(plain(x.cite || ''), row);
     if (cite && !seen.has(cite)) seen.set(cite, { cite, url: x.url });
   }
   return [...seen.values()];
 }
+/* A line on the reference list whose score needs more said than that it is the default for its grade. A line that prints another score or group than the Commission's own rule gives is in omnibus.mjs, DEPARTS. */
+const TABLE = 'https://www.pacodeandbulletin.gov/secure/pacode/data/204/chapter303a/s303a.11.html';
+export function scoredBy(e) {
+  if (e.src !== 'unpub' || e.cls !== 'M-1') return null;
+  return /^18 Pa\.C\.S\. § 3929\(a\)\(1\)$/.test(e.cite) && e.ogs === '7'
+    ? {
+        key: true,
+        text: 'Section 303a.9 does not list this grade for § 3929(a)(1). The score of 7 is the default for an unlisted first-degree misdemeanor. The same grade is listed at 5 for § 3929(a)(2) to (5). Which one applies is an open question.',
+        cite: '204 Pa. Code §§ 303a.3(a)(4), 303a.11(a)',
+        url: TABLE,
+      }
+    : null;
+}
+/* A footnote of the Commission names the older companions only. This one joined them after the year of warnings. */
+export const phoneToo = day =>
+  day && day < '2026-06-05'
+    ? ''
+    : day === '2026-06-05'
+    ? '. Whether a conviction under 75 Pa.C.S. § 3316.1, on handheld devices, can count for an offense on June 5, 2026 is not settled.'
+    : '. For offenses on or after June 6, 2026, a conviction under 75 Pa.C.S. § 3316.1, on handheld devices, counts too.';
 export function lineNotes(row) {
   const e = row.entry;
   if (!e) return [];
   const d = wordsOf(e);
   return [
     corrected(e),
-    diversion(e),
+    ...matterNotes(row),
+    after(e),
     repeated(e, row),
     ...LINES.filter(([c, w, n]) => c.test(e.cite) && w.test(d) && !(n.whole && row.adjustments?.inchoate)).map(
       x => x[2],

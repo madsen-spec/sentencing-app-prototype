@@ -46,7 +46,7 @@ const bridge = fs.readFileSync(
 );
 const PLUGINS = {
   App: ['minimizeApp'],
-  Filesystem: ['readdir', 'writeFile', 'deleteFile'],
+  Filesystem: ['readdir', 'writeFile', 'rmdir'],
   Haptics: ['impact', 'selectionStart', 'selectionChanged'],
   Preferences: ['get', 'set', 'remove'],
   Share: ['share'],
@@ -62,47 +62,61 @@ const SIZE = {
 };
 
 /* Runs in the page before the app. */
-const phone = ({ ios, plugins, store, bars, scale, fails }) => {
+const phone = ({ ios, plugins, store, bars, scale, fails, files }) => {
   window.Capacitor = { DEBUG: false, isLoggingEnabled: false, Plugins: {} };
   window.WEBVIEW_SERVER_URL = location.origin;
   window.CapacitorNativeConfig = { cookiesEnabled: false, httpEnabled: false };
   const N = (window.__phone = {
       calls: [],
-      files: new Map(),
+      files: new Map(Object.entries(files)),
+      folders: new Set(),
       store,
       shared: [],
       fails,
+      cancel: false,
+      waits: [],
+      copied: 0,
       splash: true,
       awake: false,
       bar: null,
       home: 0,
-      ahead: 0,
     }),
-    ears = {},
-    clock = Date.now.bind(Date);
-  Date.now = () => clock() + N.ahead;
-  const wait = ms => new Promise(r => setTimeout(r, ms)),
+    ears = {};
+  /* A wait of half a minute or more is held back, and the test lets it pass (pass). */
+  const soon = window.setTimeout.bind(window);
+  window.setTimeout = (f, ms, ...a) => (ms >= 30000 ? (N.waits.push([ms, f]), 0) : soon(f, ms, ...a));
+  if (navigator.clipboard) for (const k of ['write', 'writeText']) navigator.clipboard[k] = async () => void N.copied++;
+  document.execCommand = () => !!++N.copied;
+  const wait = ms => new Promise(r => soon(r, ms)),
     at = o => o.directory + '/' + o.path,
-    uri = k => 'file:///data/' + k;
+    up = k => k.slice(0, k.lastIndexOf('/')),
+    uri = k => 'file:///data/' + k,
+    folders = k => {
+      for (let d = up(k); d.includes('/'); d = up(d)) N.folders.add(d);
+    };
+  [...N.files.keys()].forEach(folders);
   const does = {
+    /* What lies in a folder directly. */
     'Filesystem.readdir': async o => {
       await wait(2);
-      const d = at(o) + '/',
-        l = [...N.files].filter(([k]) => k.startsWith(d));
-      if (!l.length && !N.folder) throw new Error('No such folder');
+      const d = at(o);
+      if (!N.folders.has(d)) throw new Error('No such folder');
       return {
-        files: l.map(([k, f]) => ({
-          name: k.slice(d.length),
-          type: 'file',
-          size: f.data.length,
-          mtime: f.mtime,
-          uri: uri(k),
-        })),
+        files: [...N.folders, ...N.files.keys()]
+          .filter(k => up(k) === d)
+          .map(k => ({
+            name: k.slice(d.length + 1),
+            type: N.folders.has(k) ? 'directory' : 'file',
+            size: (N.files.get(k)?.data || '').length,
+            mtime: N.files.get(k)?.mtime || 0,
+            uri: uri(k),
+          })),
       };
     },
     /* As on a phone: the file is opened, then filled. If it is deleted in between, the writing still ends without an error and the file is gone. */
     'Filesystem.writeFile': async o => {
-      N.folder = true;
+      if (!o.recursive && !N.folders.has(up(at(o)))) throw new Error('Missing parent directory');
+      folders(at(o));
       const f = N.files.get(at(o)) || {};
       f.data = '';
       N.files.set(at(o), f);
@@ -111,16 +125,30 @@ const phone = ({ ios, plugins, store, bars, scale, fails }) => {
       f.mtime = Date.now();
       return { uri: uri(at(o)) };
     },
-    'Filesystem.deleteFile': async o => {
+    'Filesystem.rmdir': async o => {
       await wait(1);
-      if (!N.files.delete(at(o))) throw new Error('No such file');
+      const d = at(o),
+        inside = k => k.startsWith(d + '/');
+      if (!N.folders.has(d)) throw new Error('No such folder');
+      if (!o.recursive && [...N.folders, ...N.files.keys()].some(inside))
+        throw new Error('Cannot delete directory with children');
+      for (const k of [...N.files.keys()].filter(inside)) N.files.delete(k);
+      for (const k of [...N.folders].filter(k => k === d || inside(k))) N.folders.delete(k);
     },
     'Share.share': async o => {
       await wait(15);
+      if (N.cancel) throw new Error('Share canceled');
       N.shared.push(
         ...o.files.map(u => {
-          const f = N.files.get(u.replace('file:///data/', ''));
-          return { name: u.split('/').pop(), size: f ? f.data.length : 0, head: f ? atob(f.data.slice(0, 8)) : '' };
+          const k = u.replace('file:///data/', ''),
+            f = N.files.get(k);
+          return {
+            title: o.title,
+            name: k.split('/').pop(),
+            folder: up(k),
+            size: f ? f.data.length : 0,
+            head: f ? atob(f.data.slice(0, 8)) : '',
+          };
         }),
       );
     },
@@ -195,7 +223,16 @@ const phone = ({ ios, plugins, store, bars, scale, fails }) => {
     s.setProperty('--safe-area-inset-bottom', bars[1] + 'px');
   });
 };
-async function open({ size = 'phone', scheme = 'light', store = {}, agent, scale, fails = '', framed } = {}) {
+async function open({
+  size = 'phone',
+  scheme = 'light',
+  store = {},
+  files = {},
+  agent,
+  scale,
+  fails = '',
+  framed,
+} = {}) {
   const [w, h, top, bottom] = SIZE[size],
     c = await browser.newContext({
       viewport: { width: w, height: h },
@@ -208,9 +245,13 @@ async function open({ size = 'phone', scheme = 'light', store = {}, agent, scale
     page = await c.newPage();
   page.setDefaultTimeout(9000);
   const trouble = [],
-    away = [];
+    away = [],
+    lines = [];
   page.on('pageerror', e => trouble.push(e.message));
-  page.on('console', m => m.type() === 'error' && trouble.push(m.text()));
+  page.on('console', m => {
+    lines.push(m.text());
+    if (m.type() === 'error') trouble.push(m.text());
+  });
   page.on('request', r => {
     if (!r.url().startsWith(url) && !/^(data|blob):/.test(r.url())) away.push(r.url());
   });
@@ -222,6 +263,7 @@ async function open({ size = 'phone', scheme = 'light', store = {}, agent, scale
       bars: [top, bottom],
       scale,
       fails,
+      files,
     })});${bridge}`,
   });
   await page.goto(url + (framed ? '/host' : ''));
@@ -229,11 +271,18 @@ async function open({ size = 'phone', scheme = 'light', store = {}, agent, scale
     ? page.frames().find(f => f !== page.mainFrame()) || (await page.waitForEvent('frameattached'))
     : page;
   await p.waitForSelector('.tabs');
-  return Object.assign(p, { all: page, trouble, away });
+  return Object.assign(p, { all: page, trouble, away, lines });
 }
-async function close(p) {
-  assert.deepEqual(p.trouble, [], 'page errors');
+/* trouble: what the log may say in this test. */
+async function close(p, ...trouble) {
+  assert.deepEqual(p.trouble, trouble, 'page errors');
   assert.deepEqual(p.away, [], 'requests that left the device');
+  /* A phone's log can be read by others, so nothing that was entered or shown may stand in it. */
+  assert.deepEqual(
+    p.lines.filter(t => /DEMO|assault|2701|TEST_/i.test(t)),
+    [],
+    'the log names what was entered',
+  );
   await p.all.context().close();
 }
 const until = (p, f, arg) => p.waitForFunction(f, arg),
@@ -246,12 +295,42 @@ const add = async (p, q) => {
   await p.fill('input[type=search]', q);
   await p.locator('.results .add').first().click();
 };
+/* The preview, up to its last button. */
+const preview = async (p, label) => {
+  await p.locator('.outputs button.row', { hasText: label }).click();
+  await p.locator('.sheet .btn', { hasText: 'Share test PDF' }).waitFor();
+  return p.locator('.sheet .btn', { hasText: 'Share test PDF' });
+};
 const report = async (p, label) => {
   const n = await p.evaluate(() => window.__phone.shared.length);
-  await p.locator('.outputs button.row', { hasText: label }).click();
+  await (await preview(p, label)).click();
   await until(p, n => window.__phone.shared.length > n, n);
+  await p.waitForSelector('.sheet', { state: 'detached' });
   return p.evaluate(() => window.__phone.shared.at(-1));
 };
+const words = l => l.innerText().then(t => t.replace(/[\u00a0\s]+/g, ' ').replace(/[\u2060\u200b]/g, '')),
+  phoneHas = p =>
+    p.evaluate(() => ({ files: [...window.__phone.files.keys()], folders: [...window.__phone.folders].sort() })),
+  /* The held waits pass. Returns how long they were. */
+  pass = p =>
+    p.evaluate(() => {
+      const l = window.__phone.waits.splice(0);
+      l.forEach(x => x[1]());
+      return l.map(x => x[0]);
+    }),
+  fail = (p, what) =>
+    p.evaluate(x => {
+      window.__phone.fails = x;
+    }, what),
+  cancel = (p, on) =>
+    p.evaluate(x => {
+      window.__phone.cancel = x;
+    }, on),
+  keepIt = async p => {
+    await p.locator('.keeps .chip', { hasText: 'Keep on this device' }).click();
+    await p.waitForSelector('.keeps[data-kept=device]');
+  };
+const REPORTS = 'CACHE/reports';
 const jobs = [],
   test = (name, fn, on) => (!on || on === sys) && only.test(name) && jobs.push([name, fn]);
 
@@ -270,110 +349,241 @@ test('starts without an error, takes the launch screen away and asks the phone f
   ]);
   await close(p);
 });
-test('a report is on the device before it is shared, and an old copy is cleared at the next report', async () => {
+test('each PDF is whole before it is shared, lies in a folder of its own, and is gone a minute later', async () => {
   const p = await open();
+  await p.evaluate(() => {
+    const D = Date,
+      now = new D('2027-01-05T14:32:05').getTime();
+    window.Date = class extends D {
+      constructor(...a) {
+        super(...(a.length ? a : [now]));
+      }
+      static now = () => now;
+    };
+  });
   await add(p, 'simple assault');
   await tab(p, 'Case');
+  await p.fill('.case input[type=text]', 'DEMO ONLY');
   const whole = x => assert.ok(x.size > 20000 && x.head.startsWith('%PDF-'), JSON.stringify(x)),
-    later = () =>
-      p.evaluate(() => {
-        window.__phone.ahead += 11 * 60000;
-      });
-  whole(await report(p, 'Full report'));
-  await later();
-  whole(await report(p, 'Full report'));
-  assert.equal(await p.evaluate(() => window.__phone.files.size), 1); // the same name again, after the old copy may be cleared
-  await later();
-  const x = await report(p, 'Client summary');
-  whole(x);
-  assert.deepEqual(await p.evaluate(() => [...window.__phone.files.keys()].map(k => k.split('/').pop())), [x.name]);
+    one = await report(p, 'Full report'),
+    two = await report(p, 'Full report');
+  whole(one);
+  whole(two);
+  /* Made in the same second, so the names are the same. The label is in neither. */
+  assert.equal(one.name, 'TEST_Colloquy_As-charged_Full-report_v20270105-143205.pdf');
+  assert.equal(two.name, one.name);
+  assert.equal(one.title, one.name);
+  for (const x of [one, two]) assert.match(x.folder, /^CACHE\/reports\/[0-9a-f]{16}$/);
+  assert.notEqual(one.folder, two.folder);
+  assert.deepEqual((await phoneHas(p)).files.sort(), [one, two].map(x => x.folder + '/' + x.name).sort());
+  assert.deepEqual(await pass(p), [60000, 60000]);
+  await until(p, () => window.__phone.files.size === 0);
+  assert.deepEqual((await phoneHas(p)).folders, [REPORTS]);
   await close(p);
 });
-test('erasing saved data also clears the copies made for sharing', async () => {
+test('what an earlier run or an earlier version left behind is taken out at the start', async () => {
+  const p = await open({
+    files: {
+      [REPORTS + '/0011223344556677/TEST_Colloquy_Offer_Short-report_v20261225-143205.pdf']: { data: 'JVBERi0' },
+      [REPORTS + '/Short-report_DEMO-ONLY.pdf']: { data: 'JVBERi0' }, // where version 0.1.2 put it
+    },
+  });
+  await until(p, () => window.__phone.files.size === 0);
+  assert.deepEqual((await phoneHas(p)).folders, []);
+  await close(p);
+});
+test('a share sheet that is closed, and one that fails, leave no file behind and copy nothing', async () => {
   const p = await open();
   await add(p, 'simple assault');
   await tab(p, 'Case');
-  await report(p, 'Client summary');
-  await until(p, () => /Simple assault|2701/i.test(window.__phone.store.current || ''));
+  const go = await preview(p, 'Client summary');
+  for (const [on, fails, says] of [
+    [true, '', 'The share sheet was closed. Nothing was shared, saved or copied.'],
+    [false, 'Share', 'Sharing did not work. Nothing was shared, saved or copied.'],
+  ]) {
+    await cancel(p, on);
+    await fail(p, fails);
+    await go.click();
+    await until(p, t => document.querySelector('.sheet .notice')?.textContent.trim() === t, says);
+    assert.deepEqual(await phoneHas(p), { files: [], folders: [REPORTS] });
+    assert.equal(await p.locator('.sheet .notice .link').count(), 0, 'a phone has no downloads to offer');
+    assert.deepEqual(await pass(p), []);
+  }
+  assert.deepEqual(await p.evaluate(() => [window.__phone.shared, window.__phone.copied]), [[], 0]);
+  /* The preview is still open, and the next try goes through. */
+  await cancel(p, false);
+  await fail(p, '');
+  await go.click();
+  await until(p, () => window.__phone.shared.length === 1);
+  await p.waitForSelector('.sheet', { state: 'detached' });
+  assert.match(await toast(p), /Client summary made/);
+  await close(p);
+});
+test('a copy that cannot be removed is named, and it goes at the next start or with an erase', async () => {
+  const p = await open(),
+    LEFT = 'Colloquy: a temporary PDF was not removed (Error)';
+  await add(p, 'simple assault');
+  await tab(p, 'Case');
+  await cancel(p, true);
+  await fail(p, 'rmdir');
+  await (await preview(p, 'Short report')).click();
+  await until(p, () =>
+    /A temporary copy is still on this phone/.test(document.querySelector('.sheet .notice')?.textContent),
+  );
+  const left = (await phoneHas(p)).files;
+  assert.equal(left.length, 1);
+  await p.locator('.sheet .btn', { hasText: 'Back' }).click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
+  /* An erase does not call it done while the copy lies there. */
   await tab(p, 'Guide');
   await row(p, 'Privacy and saved data').click();
-  await p.locator('.sheet .btn', { hasText: 'Erase' }).click();
+  await p.locator('.sheet .btn', { hasText: 'Erase saved data' }).click();
   await p.locator('.sheet .btn.red').click();
-  await until(p, () => window.__phone.files.size === 0 && !/2701/.test(JSON.stringify(window.__phone.store)));
+  await p.waitForSelector('[data-erased=no]');
+  assert.match(await words(p.locator('[data-erased=no]')), /Still on this device: a temporary copy of a PDF\./);
+  await fail(p, '');
+  await p.locator('[data-erased=no] .btn', { hasText: 'Try again' }).click();
+  await p.waitForSelector('[data-erased=yes]');
+  assert.deepEqual((await phoneHas(p)).files, []);
+  await close(p, LEFT, LEFT);
+  const q = await open({ files: { [left[0]]: { data: 'JVBERi0' } } });
+  await until(q, () => window.__phone.files.size === 0);
+  await close(q);
+});
+test('Back, the cross and the phone’s own Back make no file', async () => {
+  const p = await open();
+  await add(p, 'simple assault');
+  await tab(p, 'Case');
+  for (const out of [
+    () => p.locator('.sheet .btn', { hasText: 'Back' }).click(),
+    () => p.locator('.sheet [aria-label=Close]').click(),
+    ...(ios ? [] : [() => p.evaluate(() => window.__phone.tell('backButton'))]),
+  ]) {
+    await preview(p, 'Full report');
+    await out();
+    await p.waitForSelector('.sheet', { state: 'detached' });
+  }
+  assert.deepEqual(await asked(p, 'writeFile|Share'), []);
   await close(p);
+});
+test('erasing saved data takes out the kept cases and the copies made for sharing', async () => {
+  const p = await open();
+  await add(p, 'simple assault');
+  await tab(p, 'Case');
+  await p.fill('.case input[type=text]', 'DEMO ONLY');
+  await keepIt(p);
+  await report(p, 'Client summary');
+  const kept = await p.evaluate(() => JSON.stringify(window.__phone.store));
+  assert.match(kept, /2701/);
+  assert.match(kept, /DEMO ONLY/);
+  await tab(p, 'Guide');
+  await row(p, 'Privacy and saved data').click();
+  await p.locator('.sheet .btn', { hasText: 'Erase saved data' }).click();
+  await p.locator('.sheet .btn.red').click();
+  await p.waitForSelector('[data-erased=yes]');
+  assert.deepEqual(await phoneHas(p), { files: [], folders: [] });
+  /* What stays is the number of the erase. */
+  assert.deepEqual(await p.evaluate(() => Object.keys(window.__phone.store)), ['gone']);
+  assert.match(
+    await words(p.locator('[data-erased=yes]')),
+    /Downloads, copies you shared, device backups and print-outs are outside the app/,
+  );
+  await close(p);
+});
+test('an erase that the phone refuses is not called done, and trying again finishes it', async () => {
+  for (const fails of ['Preferences.set', 'Preferences.remove', 'Preferences.(set|remove)']) {
+    const p = await open();
+    await add(p, 'simple assault');
+    await tab(p, 'Case');
+    await p.fill('.case input[type=text]', 'DEMO ONLY');
+    await keepIt(p);
+    await until(p, () => /DEMO ONLY/.test(JSON.stringify(window.__phone.store)));
+    await tab(p, 'Guide');
+    await row(p, 'Privacy and saved data').click();
+    await p.locator('.sheet .btn', { hasText: 'Erase saved data' }).click();
+    await fail(p, fails);
+    await p.locator('.sheet .btn.red').click();
+    await p.waitForSelector('[data-erased]');
+    const still = await p.evaluate(() => /DEMO ONLY/.test(JSON.stringify(window.__phone.store))),
+      no = p.locator('[data-erased=no]');
+    /* Said to be done only where nothing is left and the number of the erase is stored. */
+    assert.equal(await no.count(), 1, fails + ': called done');
+    if (still) assert.match(await words(no), /Still on this device: /, fails);
+    assert.match(await words(no), /delete the app from this phone/);
+    await fail(p, '');
+    await no.locator('.btn', { hasText: 'Try again' }).click();
+    await p.waitForSelector('[data-erased=yes]');
+    assert.doesNotMatch(await p.evaluate(() => JSON.stringify(window.__phone.store)), /DEMO|2701/);
+    p.trouble.length = 0; // the log names the kind of error, and close() checks that it names nothing else
+    await close(p);
+  }
 });
 test('a full phone is said plainly, and the next try works', async () => {
   const p = await open();
   await add(p, 'simple assault');
   await tab(p, 'Case');
-  await p.evaluate(() => {
-    window.__phone.fails = 'writeFile';
-  });
-  await p.locator('.outputs button.row', { hasText: 'Full report' }).click();
-  await until(p, () => /could not be made/.test(document.querySelector('.toast')?.textContent));
-  assert.equal(p.trouble.length, 1);
-  p.trouble.length = 0; // the app logs the reason
-  await p.evaluate(() => {
-    window.__phone.fails = '';
-  });
-  assert.ok((await report(p, 'Full report')).size > 20000);
-  await close(p);
-  const q = await open({ fails: 'Preferences.set' });
-  await q.fill('input[type=search]', 'simple assault');
-  await until(q, () => window.__phone.calls.filter(c => c === 'Preferences.set').length >= 5);
-  await q.waitForTimeout(80);
-  assert.equal(await q.locator('.toast').count(), 0, 'nothing to lose yet');
-  /* Tapped from inside the page, so a slow computer changes nothing. */
-  const says = await q.evaluate(async () => {
-    const N = window.__phone,
-      FULL = /could not save the case/,
-      text = () => document.querySelector('.toast')?.textContent || '',
-      tap = i => document.querySelectorAll('.results .add')[i].click(),
-      pause = ms => new Promise(r => setTimeout(r, ms)),
-      out = {};
-    const seen = async re => {
-      for (let i = 0; i < 350; i++) {
-        if (re.test(text())) return true;
-        await pause(20);
-      }
-      return 'last seen: ' + text();
-    };
-    tap(0);
-    out.warned = await seen(FULL);
-    tap(1);
-    out.covered = await seen(/Added as charge 2/);
-    out.again = await seen(FULL);
-    N.ahead += 3000;
-    const n = N.calls.length;
-    tap(2);
-    out.third = await seen(/Added as charge 3/);
-    for (let i = 0; i < 350 && N.calls.length < n + 5; i++) await pause(20);
-    await pause(80);
-    out.quiet = !FULL.test(text());
-    N.ahead += 61000;
-    tap(3);
-    out.later = await seen(FULL);
-    return out;
-  });
-  assert.deepEqual(says, { warned: true, covered: true, again: true, third: true, quiet: true, later: true });
-  await close(q);
+  const go = await preview(p, 'Full report');
+  await fail(p, 'writeFile');
+  await go.click();
+  await until(p, () =>
+    /did not take the PDF.*may be out of space/.test(document.querySelector('.sheet .notice')?.textContent),
+  );
+  assert.deepEqual(await p.evaluate(() => window.__phone.shared), []);
+  assert.deepEqual(await phoneHas(p), { files: [], folders: [] });
+  await fail(p, '');
+  await go.click();
+  await until(p, () => window.__phone.shared.length === 1);
+  assert.ok((await p.evaluate(() => window.__phone.shared[0].size)) > 20000);
+  await p.waitForSelector('.sheet', { state: 'detached' });
+  await close(p, 'Colloquy: the PDF was not written (Error)');
 });
-test('saved data that cannot be read, and a share sheet that is closed, stop nothing', async () => {
+test('Keep on a phone that takes nothing: it says so, keeps the case open, and the next try works', async () => {
+  const p = await open({ fails: 'Preferences.set' }),
+    line = p.locator('.keeps');
+  await add(p, 'simple assault');
+  await tab(p, 'Case');
+  /* New work asks nothing of the phone's store. */
+  assert.match(
+    await words(line),
+    /^Not kept\. It ends when the app closes, and the phone can close the app while you use another one\./,
+  );
+  assert.deepEqual(await asked(p, 'Preferences.set'), []);
+  await line.locator('.chip', { hasText: 'Keep on this device' }).click();
+  await until(p, () =>
+    /did not take the case, so it is not kept/.test(document.querySelector('.keeps [role=alert]')?.textContent),
+  );
+  assert.equal(await line.getAttribute('data-kept'), 'window');
+  assert.deepEqual(await p.evaluate(() => window.__phone.store), {});
+  await fail(p, '');
+  await line.locator('.chip', { hasText: 'Try again to keep it' }).click();
+  await p.waitForSelector('.keeps[data-kept=device]');
+  assert.match(await p.evaluate(() => JSON.stringify(window.__phone.store)), /2701/);
+  /* A change to a kept case that the phone does not take: said at once, still on the screen, and saved by the next try. */
+  await fail(p, 'Preferences.set');
+  await p.fill('.case input[type=text]', 'DEMO ONLY');
+  await until(p, () =>
+    /did not save the last change\. It is lost when the app closes\./.test(
+      document.querySelector('.toast')?.textContent,
+    ),
+  );
+  const note = p.locator('.notice.stop');
+  assert.match(await words(note), /This device did not take the last change\. It is lost when the app closes\./);
+  assert.doesNotMatch(await p.evaluate(() => JSON.stringify(window.__phone.store)), /DEMO/);
+  await fail(p, '');
+  await note.locator('.link', { hasText: 'Try again' }).click();
+  await note.waitFor({ state: 'detached' });
+  assert.match(await p.evaluate(() => JSON.stringify(window.__phone.store)), /DEMO ONLY/);
+  await close(p);
+});
+test('a phone that lets nothing be read opens all the same, and says that nothing can be kept', async () => {
   const p = await open({ fails: 'Preferences.get|readdir' });
   await add(p, 'simple assault');
   await tab(p, 'Case');
-  await p.evaluate(() => {
-    window.__phone.fails = 'Share';
-  });
-  await p.locator('.toast').waitFor({ state: 'detached' });
-  const row = p.locator('.outputs button.row', { hasText: 'Client summary' });
-  await row.click();
-  await until(p, () => window.__phone.calls.includes('Share.share'));
-  await p.waitForTimeout(80);
-  assert.equal(await p.locator('.toast').count(), 0);
-  await p.evaluate(() => {
-    window.__phone.fails = '';
-  });
+  await until(p, () =>
+    /does not let the app read or write its storage\. Nothing can be kept\./.test(
+      document.querySelector('.notice.stop')?.textContent,
+    ),
+  );
   assert.ok((await report(p, 'Client summary')).size > 20000);
   await close(p);
 });
@@ -419,14 +629,32 @@ test(
   },
   'android',
 );
-test('each system is told the truth about its backup', async () => {
+test('each system is told the truth about its backup, and a phone is not told of windows', async () => {
   const p = await open();
+  await tab(p, 'Case');
+  const screens = [await words(p.locator('.case'))];
+  await add(p, 'simple assault');
+  await tab(p, 'Case');
+  screens.push(await words(p.locator('.case')));
+  await p.locator('[aria-label="Saved cases"]').click();
+  screens.push(await words(p.locator('.sheet')));
+  await p.locator('.sheet [aria-label=Close]').click();
   await tab(p, 'Guide');
   await row(p, 'Privacy and saved data').click();
+  const t = await words(p.locator('.sheet'));
+  screens.push(t);
   assert.match(
-    await p.locator('.sheet').innerText(),
+    t,
     ios ? /A device backup may include them\./ : /They are not in its backup and do not move to a new device\./,
   );
+  assert.match(t, /no server, and it sends nothing you type or choose\./);
+  assert.match(
+    t,
+    /stay in the app and end when the app closes\. The phone can close the app while you use another one\./,
+  );
+  await p.locator('.sheet .btn', { hasText: 'Erase saved data' }).click();
+  screens.push(await words(p.locator('.sheet')));
+  for (const s of screens) assert.doesNotMatch(s, /window|browser|reload/i);
   await close(p);
 });
 test(
@@ -525,10 +753,27 @@ test('the text size set on the phone reaches the page', async () => {
   else assert.ok(Math.abs((await size()) - 1.3) < 0.01, String(await size()));
   await close(p);
 });
-test('the phone may close the app: the case and the open charge are there again', async () => {
+test('work that was not kept ends with the app, and the phone has nothing of it', async () => {
   const p = await open();
   await add(p, 'simple assault');
   await tab(p, 'Case');
+  await p.fill('.case input[type=text]', 'DEMO ONLY');
+  await p.locator('.line-main').first().click();
+  await p.waitForSelector('.detail');
+  await p.waitForTimeout(400);
+  const store = await p.evaluate(() => window.__phone.store);
+  assert.doesNotMatch(JSON.stringify(store), /DEMO|2701|assault/i);
+  await close(p);
+  const q = await open({ store });
+  await tab(q, 'Case');
+  assert.equal(await q.locator('.line-main').count(), 0);
+  await close(q);
+});
+test('the phone may close the app: a kept case and the open charge are there again', async () => {
+  const p = await open();
+  await add(p, 'simple assault');
+  await tab(p, 'Case');
+  await keepIt(p);
   await p.locator('.prs button').nth(2).click();
   await p.locator('.line-main').first().click();
   const name = await p.locator('.detail h1').innerText();
@@ -554,8 +799,11 @@ test('the phone may close the app: the case and the open charge are there again'
 });
 test('a message stays clear of the system bar on a tablet', async () => {
   const p = await open({ size: 'tablet' });
-  await add(p, 'simple assault');
-  assert.match(await toast(p), /Added as charge 1/);
+  await p.fill('input[type=search]', 'simple assault');
+  await p.locator('.results .line-main').first().click();
+  await p.locator('.act', { hasText: 'Add to case' }).click();
+  await p.locator('.btn', { hasText: 'Remove from the case' }).click();
+  assert.match(await toast(p), /Charge removed/);
   const bar = SIZE.tablet[3],
     [low, room] = await p.evaluate(() => [
       document.querySelector('.toast').getBoundingClientRect().bottom,

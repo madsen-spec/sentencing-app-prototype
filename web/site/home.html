@@ -5,14 +5,18 @@
       Type a Pennsylvania charge. Colloquy shows the guideline range, the maximum, any mandatory minimum and what a
       conviction does.
     </p>
-    <div class="note">
+    <p class="note">
+      <strong>This is a draft.</strong> No attorney has approved the rules. Use made-up facts, never a client’s name, and
+      do not rely on it in a real case.
+    </p>
+    <div class="row">
+      <a class="btn" href="./app/">Open the app</a>
+      <a href="#home-screen">Put it on your phone</a>
+    </div>
+    <div class="more">
       <p>
-        <strong>This is a draft.</strong> No attorney has approved the rules. An AI tool drafted the rules, the wording
-        and the code, and compared the rules with their sources on {{checkedDay}}.
-      </p>
-      <p>
-        Use made-up facts, never a client’s name, and do not rely on it in a real case. It is not legal advice, a
-        government site or an official calculator.
+        An AI tool drafted the rules, the wording and the code, and compared the rules with their sources on
+        {{checkedDay}}. The app does not give legal advice, and it is not a government site or an official calculator.
       </p>
       <p>
         If you are facing a charge, talk to a lawyer. Using this page does not create an attorney-client relationship.
@@ -21,19 +25,19 @@
     <p class="ask">
       <a href="#try">{{Tasks}} short things to try</a> are listed below. Please send your answers at the end.
     </p>
-    <div class="row">
-      <a class="btn" href="./app/">Open the app</a>
-      <a href="#home-screen">Put it on your phone</a>
-    </div>
   </div>
   <a class="peek" href="./app/">{{picture}}</a>
   <div class="phone" id="phone"></div>
   <div class="text">
     <h2 id="try">{{Tasks}} things to try</h2>
     <p>
-      Do them in order, or skip any you like. <span class="js-only" id="kept">Your answers stay in this browser until
-      you copy them at the end and send them to the person who asked you to test.</span>
+      Do them in order, or skip any you like. <span class="js-only" id="kept" tabindex="-1">Your answers stay in this
+      window until you close it.</span>
     </p>
+    <div class="row js-only">
+      <button type="button" class="btn quiet" id="keep">Keep my answers in this browser</button>
+    </div>
+    <p class="said js-only" id="keep-said" role="status" tabindex="-1"></p>
     <ol class="tries">
       {{tries}}
     </ol>
@@ -50,14 +54,19 @@
       >Anything wrong on the law? Name the charge and what the app said.<textarea data-note="law" rows="3"></textarea
     ></label>
     <p class="js-only">
-      Do not name a real client or case in your answers. The copy also names your browser and the size of its window.
+      Use made-up facts in your answers too: no real client, no initials, no docket number. Send them to the person who
+      asked you to test.
     </p>
+    <label class="check js-only"
+      ><input type="checkbox" id="browser" autocomplete="off" /><span
+        >Add this line to my answers: <span class="line" id="browser-line"></span></span
+    ></label>
     <div class="row js-only">
       <button type="button" class="btn" id="copy">Copy my answers</button>
       <button type="button" class="btn quiet" id="share" hidden>Share my answers</button>
       <button type="button" class="btn quiet" id="clear">Start over</button>
     </div>
-    <p class="said js-only" id="said" role="status"></p>
+    <p class="said js-only" id="said" role="status" tabindex="-1"></p>
 
     <h2 id="home-screen">Put it on your phone</h2>
     <p>
@@ -95,9 +104,10 @@
 
     <h2 id="limits">What to know before you judge it</h2>
     <ul>
+      <li>This is the second test version, {{version}}. Cases you kept in the first one do not carry over.</li>
       <li>
-        It covers Pennsylvania felonies and misdemeanors committed on or after January&nbsp;1, 2024. It does not cover
-        summary offenses, juvenile cases or federal charges.
+        It covers Pennsylvania felonies and misdemeanors committed on or after January&nbsp;1, 2024, and a few summary
+        offenses. It does not cover juvenile cases or federal charges.
       </li>
       <li>A change in the law after {{checkedDay}} is not in the app.</li>
       <li>“None found” means the app has no rule. It does not mean there is no consequence.</li>
@@ -106,12 +116,18 @@
         been tested on a real phone or tablet.
       </li>
       <li>
-        It has no account and no tracking. What you type stays on your device. GitHub, which hosts these pages, records
+        It has no account and no tracking, and these pages do not send what you type. GitHub, which hosts them, records
         the internet address of each visitor.
       </li>
       <li>
-        Safari can erase what this site has saved if you use Safari for seven days without coming back. That should not
-        happen on the Home Screen, but cases you saved in Safari do not move there.
+        What you type stays in its window until you choose Keep. A browser that opens its last windows again can bring it
+        back. What you keep stays in the browser without a password, until you erase it: your answers with “Start over” on
+        this page, and your cases in the app, in Guide under “Privacy and saved data.” Neither reaches files you
+        downloaded, copies you sent, or a backup of your device.
+      </li>
+      <li>
+        Safari can drop what you kept if you use Safari for seven days without coming back. That should not happen on the
+        Home Screen, but cases you kept in Safari do not move there.
       </li>
     </ul>
 

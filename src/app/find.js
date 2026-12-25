@@ -1,5 +1,5 @@
-/* Search as it is said in a courtroom. The matching itself is in the calculator's modules; this reads courthouse shorthand, puts the likelier lines first and narrows a long DUI list. */
-import { Logic, getIndex, repeats } from './model.js';
+/* Search as it is said in a courtroom. The matching itself is in the calculator's modules; this reads courthouse shorthand, puts the likelier lines first, adds the app's own lines and narrows a long DUI list. */
+import { Logic, getIndex, offered, ownHits, repeats } from './model.js';
 
 const NAMES =
     'cocaine|crack|heroin|fentanyl|meth\\w*|amphetamine\\w*|marijuana|weed|cannabis|pcp|lsd|mdma|ecstasy|molly|xylazine|oxy\\w*|percocet|xanax|suboxone|psilocybin|mushrooms',
@@ -27,7 +27,7 @@ const TIER = /\btier\s*(1|2|3|i{1,3}|one|two|three)\b/i,
     three: 'highest rate',
   };
 /* A blood alcohol number names its tier: 75 Pa.C.S. § 3802(a)(2), (b), (c), or on a boat 30 Pa.C.S. § 5502(a)(2), (a.1), (a.2). */
-const BAC = /(?:\bbac\s*(?:of\s*|=\s*)?)?(?<![\d.])0?\.(\d{2,3})\b\s*%?/i,
+const BAC = /(\bbac\s*(?:of\s*|=\s*)?|^|[^\d.])0?\.(\d{2,3})\b\s*%?/i,
   BOAT = /\b(?:boat\w*|watercraft|bui)\b/i,
   DUI = /\b(dui|dwi|3802)\b/i;
 const tierOf = n =>
@@ -163,7 +163,7 @@ export const SAID = [
   ],
   ['marijuana grow', /^(?:marijuana\s+|weed\s+)?grow(?:\s*(?:op|house|operation))?$/i, 'marijuana plants'],
   ['delivery', /^(?:drug\s+)?deliver(?:y|ing)$/i, 'pwid'],
-  ['691.602', /(?:\b35\s*p\.?\s*s\.?\s*)?(?:§+\s*)?(?<![\d.])691\.\d+(?:\([\w.]+\))*/i, 'clean streams'],
+  ['691.602', /(?:\b35\s*p\.?\s*s\.?\s*(?:§+\s*)?|§+\s*|(^|[^\d.]))691\.\d+(?:\([\w.]+\))*/i, '$1clean streams'],
   [
     'possession cocaine, possession marijuana',
     new RegExp(`\\bposs(?:ession|essing|ess)?\\s+(?=(?:${NAMES})\\b)`, 'i'),
@@ -257,7 +257,7 @@ const keep = (res, test) => ({
 });
 const only = (res, start) => keep(res, e => e.cite.startsWith(start));
 /* §§ 780-114 and 780-115 raise another drug crime. Their lines stand under that crime and name the section in the description. */
-const RAISED = /(?:\b35\s*p\.?\s*s\.?\s*)?(?:§+\s*)?(?<!\d)780-11([45])(?!\d)(?:\([\w.]+\))*/i;
+const RAISED = /(?:\b35\s*p\.?\s*s\.?\s*(?:§+\s*)?|§+\s*|(^|\D))780-11([45])(?!\d)(?:\([\w.]+\))*/i;
 /* A subsection the listing does not have, such as one read from a charging document. The nearest one above it that has lines is shown, and the screen says so. */
 function nearest(res, run) {
   const { title, base, key } = res.cite,
@@ -303,15 +303,58 @@ const plainFirst = res => {
     rank = r => order.indexOf(r.e.cite) * 2 + late(r);
   return { ...res, results: [...res.results].sort((a, b) => rank(a) - rank(b)) };
 };
+/* The app's own lines (unlisted.mjs) come after the listed ones. They come first where the search names a subsection or an offense that the Commission does not list, and alone where the list has only a near match. */
+let mine;
+function withOwn(res, said) {
+  const cite = res.cite && { title: res.cite.title, key: res.under ? res.under.asked : res.cite.key },
+    { list, first, whole } = ownHits(
+      [...new Set(said.filter(Boolean).map(s => s.toLowerCase()))],
+      cite,
+      res.grade,
+      (mine ||= offered(getIndex().list)),
+    );
+  /* These two notes speak of an own line, so they go when none is shown. */
+  if (!list.length) return { ...res, topics: res.topics.filter(t => t !== 'retail' && t !== 'dus') };
+  const listed = res.close ? { results: [], groups: [] } : res,
+    top = first && (!cite || !!res.under || !!res.citeNoMatch),
+    hits = list.map(e => ({ e, score: 0, all: true })),
+    groups = [...new Set(list.map(e => e.cite))].map(c => ({
+      key: 'own|' + c,
+      cite: c,
+      items: list.filter(e => e.cite === c),
+    })),
+    join = (a, b) => (top ? [...b, ...a] : [...a, ...b]);
+  return {
+    ...res,
+    results: join(listed.results, hits),
+    groups: join(listed.groups, groups),
+    topics: res.topics.filter(
+      t =>
+        !['vehicle', 'amount'].includes(t) &&
+        (t !== 'summary' || list.length > 6) &&
+        (t !== 'contempt' || !res.topics.includes('pfa')),
+    ),
+    close: false,
+    citeNoMatch: false,
+    under:
+      res.under && top
+        ? { ...res.under, own: true }
+        : whole && !listed.results.length
+        ? { asked: cite.key, shown: cite.key.split('(')[0] }
+        : res.under,
+  };
+}
 export function find(asked, opts) {
   const meant = opts?.noCorrection ? asked : asked.replace(/\bth(?:ie|ei)f\b/gi, 'theft'),
     q = told(meant),
-    late = after(/\$\s*\d/.test(q));
+    amount = /\$\s*\d/.test(q),
+    late = after(amount);
   let res = look(q, opts);
   if (meant !== asked || res.correction)
     res = { ...res, correction: { typed: asked, corrected: res.correction ? res.correction.corrected : meant } };
   if (res.cite && !/minor|child|school|juvenile|780-11[45]/i.test(asked)) res = plainFirst(res);
-  return res.results.some(r => late(r.e)) ? inOrder(res, late) : res;
+  if (res.results.some(r => late(r.e))) res = inOrder(res, late);
+  return { ...withOwn(res, [asked, q, spoken(q), res.correction && res.correction.corrected]), amount };
 }
 function look(asked, opts) {
   const q = spoken(asked),
@@ -323,15 +366,15 @@ function look(asked, opts) {
     bac = q.match(BAC),
     dui = DUI.test(q),
     boat = BOAT.test(q),
-    at = bac && (dui || boat || /\bbac\b/i.test(q)) && tierOf(+`.${bac[1]}`);
+    at = bac && (dui || boat || /\bbac\b/i.test(q)) && tierOf(+`.${bac[2]}`);
   if (tier && dui) return run(q.replace(TIER, WHICH[tier[1].toLowerCase()]));
   const raised = !/780-113/.test(q) && q.match(RAISED);
   if (raised) {
-    const found = keep(run(q.replace(RAISED, ' 35 780-113 ')), e => e.desc.includes('780-11' + raised[1]));
+    const found = keep(run(q.replace(RAISED, '$1 35 780-113 ')), e => e.desc.includes('780-11' + raised[2]));
     if (found.results.length) return found;
   }
   if (at) {
-    const words = q.replace(BAC, ` ${at[0]} `),
+    const words = q.replace(BAC, (_, before) => (before.length > 1 ? '' : before) + ` ${at[0]} `),
       found = boat
         ? only(run('watercraft ' + words.replace(BOAT, ' ').replace(DUI, ' ')), '30 Pa.C.S. § 5502' + at[2])
         : only(run((dui ? '' : 'dui ') + words), '75 Pa.C.S. § 3802' + at[1]);

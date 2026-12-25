@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { bySubject, boardName, cap, whose } from '../model.js';
-import { DRAFT } from '../data.js';
+import { notice } from '../approval.js';
 import { subjectOf } from '../areas.js';
 import { Fold, Sheet, RuleText, Pill } from '../ui.jsx';
 
@@ -52,7 +52,7 @@ export function AreaSheet({ a, title, onClose, boards = [] }) {
           </section>
         ))
       )}
-      <p class="foot">{DRAFT} Confirm current law before relying on it.</p>
+      <p class="foot">{notice()} Confirm current law before relying on it.</p>
     </Sheet>
   );
 }

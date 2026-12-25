@@ -9,25 +9,16 @@
    "status": "yes",
    "match": [
     {
-     "cite": [
-      "18:2901(a.1)",
-      "18:3121",
-      "18:3122.1(b)",
-      "18:3123",
-      "18:3124.1",
-      "18:3124.2(a.1)",
-      "18:3124.2(a.4)(2)",
-      "18:3125",
-      "18:3126(a)(7)",
-      "18:4302(b)"
+     "tier": [
+      3
      ]
     }
    ],
    "inchoate": "yes",
    "title": "Sex offender registration for life (Tier III)",
-   "text": "This is a Tier III sexual offense. The person must register with the State Police for life and appear in person four times a year. A person with no residence appears monthly. Most changes, including address, job, phone, vehicle and email, must be reported in person within three business days. The rule covers offenses committed on or after December 20, 2012.",
+   "text": "This is a Tier III sexual offense. The person must register with the State Police for life and appear in person four times a year, or monthly with no residence. A new name, address, job, school, phone, vehicle, temporary lodging, internet names or professional license must be reported in person within three business days, and travel abroad 21 days ahead. The rule covers offenses on or after December 20, 2012.",
    "duration": "Life, in person four times a year",
-   "relief": "After 25 years without a conviction punishable by more than one year, the person may petition the sentencing court for exemption. Reduced visits are possible after three compliant years.",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse. Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Changes must still be reported in person. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(d)",
@@ -36,7 +27,7 @@
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9799.15(a)(3), (a.2), (e)(3), (g), (h)(1)",
+     "cite": "42 Pa.C.S. § 9799.15(a)(3), (a.2), (c), (e)(3), (g), (h)(1), (i)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
      "weight": "binding",
      "read": true
@@ -55,7 +46,7 @@
     }
    ],
    "confidence": "high",
-   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(d)(1) to (9). The 25 years in § 9799.15(a.2) runs from the later of the triggers in (a.2)(1), including release from custody after the most recent conviction, and requires clear and convincing evidence of no likely threat."
+   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(d)(1) to (9). The 25 years in § 9799.15(a.2) runs from the later of the triggers in (a.2)(1), including release from custody after the most recent conviction for any offense, and requires clear and convincing evidence of no likely threat. Telephone checks depend on a State Police notice, § 9799.25(a.2), published June 3, 2023, 53 Pa.B. 3067. A person with no residence, and a sexually violent predator, should not rely on them: § 9799.25(a.1) refers only to persons who appear under (a)(2) or (3)."
   },
   {
    "id": "reg-tier2",
@@ -64,40 +55,17 @@
    "status": "yes",
    "match": [
     {
-     "cite": [
-      "18:3122.1(a)(2)",
-      "18:3124.2(a.2)",
-      "18:3124.2(a.3)",
-      "18:3126(a)(2)",
-      "18:3126(a)(3)",
-      "18:3126(a)(4)",
-      "18:3126(a)(5)",
-      "18:3126(a)(6)",
-      "18:3126(a)(8)",
-      "18:3027(b)",
-      "18:5903(a)(3)(ii)",
-      "18:5903(a)(4)(ii)",
-      "18:5903(a)(5)(ii)",
-      "18:5903(a)(6)",
-      "18:6312(b)",
-      "18:6312(c)",
-      "18:6318",
-      "18:6320"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
+     "tier": [
+      2
      ],
-     "desc": "3011\\(b\\)"
+     "tierSure": true
     }
    ],
    "inchoate": "yes",
    "title": "Sex offender registration for 25 years (Tier II)",
    "text": "This is a Tier II sexual offense. The person must register with the State Police for 25 years and appear in person twice a year. A person with no residence appears monthly. Most changes, including address, job, phone, vehicle and email, must be reported in person within three business days. The rule covers offenses committed on or after December 20, 2012.",
    "duration": "25 years, in person twice a year",
-   "relief": "After three compliant years with no conviction punishable by more than one year, visits drop to one a year and the rest are by telephone.",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(c)",
@@ -125,7 +93,16 @@
     }
    ],
    "confidence": "high",
-   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(c)(1), (1.1), (1.2), (1.3), (2), (3), (4), (5), (6). § 3124.3 has its own rule because it joined the list in 2025. § 3027(b) exists only for conduct on or after its effective date (Commission lists September 18, 2026)."
+   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(c)(1), (1.1), (1.2), (1.3), (2), (3), (4), (5), (6). § 3124.3 has its own rule because it joined the list in 2025. § 3027(b) exists only for conduct on or after its effective date (Commission lists September 18, 2026).",
+   "except": [
+    {
+     "cite": [
+      "18:5902(b.1)",
+      "18:3012",
+      "18:3124.3"
+     ]
+    }
+   ]
   },
   {
    "id": "reg-tier2-former-5902",
@@ -143,7 +120,7 @@
    "title": "Sex offender registration for 25 years (Tier II, former law)",
    "text": "Section 5902(b.1) was a listed Tier II offense until Act 41 of 2026 replaced it with § 3027(b), effective September 18, 2026. Tier II still includes a similar offense under a former Pennsylvania law. The person must register for 25 years and appear in person twice a year. No appellate decision applying that clause to § 5902(b.1) after Act 41 was found.",
    "duration": "25 years, in person twice a year",
-   "relief": "After three compliant years with no conviction punishable by more than one year, visits drop to one a year and the rest are by telephone.",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(c)(2), (17)",
@@ -180,17 +157,10 @@
    "status": "yes",
    "match": [
     {
-     "cite": [
-      "18:2902(b)",
-      "18:2903(b)",
-      "18:2910",
-      "18:3124.2(a)",
-      "18:3124.2(a.4)(1)",
-      "18:3126(a)(1)",
-      "18:6301(a)(1)(ii)",
-      "18:6312(d)",
-      "18:7507.1"
-     ]
+     "tier": [
+      1
+     ],
+     "tierSure": true
     }
    ],
    "inchoate": "yes",
@@ -224,7 +194,16 @@
     }
    ],
    "confidence": "high",
-   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(b)(1), (2), (4), (5), (6), (8), (9), (10). §§ 3011(a)(1), (2) and 3013 are in reg-tier1-trafficking because they joined the list in January 2023. § 2904 is in reg-custody. The 15 years is tolled during incarceration, § 9799.15(c). Osman (Pa. 2026) footnote 2 describes Tier I as a ten-year period; the statute says 15. Torsilieri upheld Subchapter H against irrebuttable-presumption and punishment challenges on its record."
+   "note": "Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(b)(1), (2), (4), (5), (6), (8), (9), (10). §§ 3011(a)(1), (2) and 3013 are in reg-tier1-trafficking because they joined the list in January 2023. § 2904 is in reg-custody. The 15 years is tolled during incarceration, § 9799.15(c). Osman (Pa. 2026) footnote 2 describes Tier I as a ten-year period; the statute says 15. Torsilieri upheld Subchapter H against irrebuttable-presumption and punishment challenges on its record.",
+   "except": [
+    {
+     "cite": [
+      "18:2904",
+      "18:3011",
+      "18:3013"
+     ]
+    }
+   ]
   },
   {
    "id": "reg-tier1-trafficking",
@@ -234,15 +213,13 @@
    "match": [
     {
      "cite": [
-      "18:3013"
-     ]
-    },
-    {
-     "cite": [
       "18:3011(a)(1)",
-      "18:3011(a)(2)"
+      "18:3011(a)(2)",
+      "18:3013"
      ],
-     "notDesc": "3011\\(b\\)"
+     "tier": [
+      1
+     ]
     }
    ],
    "inchoate": "depends",
@@ -301,6 +278,9 @@
     {
      "cite": [
       "18:3012"
+     ],
+     "tier": [
+      2
      ]
     }
    ],
@@ -309,7 +289,7 @@
    "text": "Involuntary servitude is a Tier II sexual offense only as it relates to sexual servitude. The listing line does not separate sexual servitude from labor servitude. Act 144 of 2022 added it to the list effective in January 2023. If Tier II applies, the person registers for 25 years and appears in person twice a year.",
    "duration": "25 years, in person twice a year",
    "needs": "the conviction relates to sexual servitude and not only labor servitude",
-   "relief": "After three compliant years with no conviction punishable by more than one year, visits drop to one a year and the rest are by telephone.",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(c)(1.4)",
@@ -337,7 +317,8 @@
     }
    ],
    "confidence": "high",
-   "inchoateNote": "Act 16 of 2024 put an attempt, conspiracy or solicitation to commit this offense on the list effective May 8, 2024. Whether it reaches earlier conduct is not settled."
+   "inchoateNote": "Act 16 of 2024 put an attempt, conspiracy or solicitation to commit this offense on the list effective May 8, 2024. Whether it reaches earlier conduct is not settled.",
+   "metBy": "tier"
   },
   {
    "id": "reg-trafficking-minor",
@@ -358,7 +339,7 @@
    "text": "Trafficking for sexual servitude under § 3011(a)(1) or (2) is Tier I. It is Tier II when § 3011(b) applies. The person then registers for 25 years and appears in person twice a year. The course of conduct requirement in § 3011(b) dates from April 2020. Before that, it was enough that a minor was subjected to sexual servitude.",
    "duration": "25 years, in person twice a year",
    "needs": "the violation resulted in a minor being subjected to sexual servitude and was part of a course of conduct subjecting minors to sexual servitude",
-   "relief": "After three compliant years with no conviction punishable by more than one year, visits drop to one a year and the rest are by telephone.",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(b)(4.1), (c)(1)",
@@ -396,6 +377,9 @@
     {
      "cite": [
       "18:3124.3"
+     ],
+     "tier": [
+      2
      ]
     }
    ],
@@ -404,7 +388,7 @@
    "text": "Act 22 of 2025 added this offense to Tier II effective June 30, 2025. The person registers for 25 years and appears in person twice a year. The act does not say whether it reaches earlier conduct, and no appellate decision on that question was found.",
    "duration": "25 years, in person twice a year",
    "needs": "the offense was committed on or after June 30, 2025",
-   "relief": "After three compliant years with no conviction punishable by more than one year, visits drop to one a year and the rest are by telephone.",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(c)(1.5)",
@@ -438,7 +422,8 @@
     }
    ],
    "confidence": "medium",
-   "note": "The definition of sexually violent offense covers any listed offense committed on or after December 20, 2012, which supports reaching earlier conduct. Against that, the act has no retroactivity clause. No statute is retroactive unless clearly so intended (1 Pa.C.S. § 1926), and new provisions of an amended statute take effect only from the amendment (1 Pa.C.S. § 1953). Using the 2025 listing to apply § 9718.2 to earlier conduct raises an ex post facto question."
+   "note": "The definition of sexually violent offense covers any listed offense committed on or after December 20, 2012, which supports reaching earlier conduct. Against that, the act has no retroactivity clause. No statute is retroactive unless clearly so intended (1 Pa.C.S. § 1926), and new provisions of an amended statute take effect only from the amendment (1 Pa.C.S. § 1953). Using the 2025 listing to apply § 9718.2 to earlier conduct raises an ex post facto question.",
+   "metBy": "tier"
   },
   {
    "id": "reg-custody",
@@ -450,7 +435,9 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "tier": [
+      1
+     ]
     }
    ],
    "inchoate": "yes",
@@ -479,7 +466,8 @@
     }
    ],
    "confidence": "high",
-   "note": "Lines the Commission marks parent/guardian are left out because the statute excepts them. The F-2 line requires an actor who is not a parent or person in equivalent relation (18 Pa.C.S. § 2904(c)(1)), so the exception is unlikely there, but other lawful custodian is still a separate fact. Muhammad was convicted under this section and of conspiracy, had no record, and helped a father take a child. See reg-nonsexual for later cases."
+   "note": "Lines the Commission marks parent/guardian are left out because the statute excepts them. The F-2 line requires an actor who is not a parent or person in equivalent relation (18 Pa.C.S. § 2904(c)(1)), so the exception is unlikely there, but other lawful custodian is still a separate fact. Muhammad was convicted under this section and of conspiracy, had no record, and helped a father take a child. See reg-nonsexual for later cases.",
+   "metBy": "tier"
   },
   {
    "id": "reg-inchoate-generic",
@@ -523,81 +511,10 @@
    "status": "depends",
    "match": [
     {
-     "cite": [
-      "18:2902(b)",
-      "18:2903(b)",
-      "18:2910",
-      "18:3013",
-      "18:3124.2(a)",
-      "18:3124.2(a.4)(1)",
-      "18:3126(a)(1)",
-      "18:6301(a)(1)(ii)",
-      "18:6312(d)",
-      "18:7507.1"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "notDesc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:3122.1(a)(2)",
-      "18:3124.2(a.2)",
-      "18:3124.2(a.3)",
-      "18:3126(a)(2)",
-      "18:3126(a)(3)",
-      "18:3126(a)(4)",
-      "18:3126(a)(5)",
-      "18:3126(a)(6)",
-      "18:3126(a)(8)",
-      "18:3027(b)",
-      "18:5903(a)(3)(ii)",
-      "18:5903(a)(4)(ii)",
-      "18:5903(a)(5)(ii)",
-      "18:5903(a)(6)",
-      "18:6312(b)",
-      "18:6312(c)",
-      "18:6318",
-      "18:6320"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "desc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:5902(b.1)"
-     ]
-    },
-    {
-     "cite": [
-      "18:2904"
-     ],
-     "notDesc": "parent/guardian"
-    },
-    {
-     "cite": [
-      "18:3012"
-     ]
-    },
-    {
-     "cite": [
-      "18:3124.3"
-     ]
-    },
-    {
-     "cite": [
-      "18:901",
-      "18:902",
-      "18:903"
+     "tier": [
+      0,
+      1,
+      2
      ]
     }
    ],
@@ -606,7 +523,7 @@
    "text": "Two or more Tier I or Tier II convictions are classified as Tier III. The order matters. There must be an act, a conviction and then a later act. Several counts from one case, with no earlier conviction, do not trigger it. Tier III means registration for life with four in-person visits a year.",
    "duration": "Life, in person four times a year",
    "needs": "this is a Tier I or II offense and it was committed after an earlier conviction of a Tier I or Tier II offense",
-   "relief": "After 25 years without a conviction punishable by more than one year, the person may petition the sentencing court for exemption.",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(d)(16)",
@@ -633,7 +550,8 @@
      "read": true
     }
    ],
-   "confidence": "high"
+   "confidence": "high",
+   "metBy": "prior-registrable"
   },
   {
    "id": "reg-prior-older",
@@ -642,81 +560,10 @@
    "status": "depends",
    "match": [
     {
-     "cite": [
-      "18:2902(b)",
-      "18:2903(b)",
-      "18:2910",
-      "18:3013",
-      "18:3124.2(a)",
-      "18:3124.2(a.4)(1)",
-      "18:3126(a)(1)",
-      "18:6301(a)(1)(ii)",
-      "18:6312(d)",
-      "18:7507.1"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "notDesc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:3122.1(a)(2)",
-      "18:3124.2(a.2)",
-      "18:3124.2(a.3)",
-      "18:3126(a)(2)",
-      "18:3126(a)(3)",
-      "18:3126(a)(4)",
-      "18:3126(a)(5)",
-      "18:3126(a)(6)",
-      "18:3126(a)(8)",
-      "18:3027(b)",
-      "18:5903(a)(3)(ii)",
-      "18:5903(a)(4)(ii)",
-      "18:5903(a)(5)(ii)",
-      "18:5903(a)(6)",
-      "18:6312(b)",
-      "18:6312(c)",
-      "18:6318",
-      "18:6320"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "desc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:5902(b.1)"
-     ]
-    },
-    {
-     "cite": [
-      "18:2904"
-     ],
-     "notDesc": "parent/guardian"
-    },
-    {
-     "cite": [
-      "18:3012"
-     ]
-    },
-    {
-     "cite": [
-      "18:3124.3"
-     ]
-    },
-    {
-     "cite": [
-      "18:901",
-      "18:902",
-      "18:903"
+     "tier": [
+      0,
+      1,
+      2
      ]
     }
    ],
@@ -725,7 +572,7 @@
    "text": "One conviction of a current registration offense and one conviction of an offense covered by the older registration law, § 9799.55, are together classified as Tier III. That means registration for life with four in-person visits a year. The statute does not state whether the older conviction must come first.",
    "duration": "Life, in person four times a year",
    "needs": "the person also has a conviction of a sexually violent offense covered by 42 Pa.C.S. § 9799.55 (committed before December 20, 2012)",
-   "relief": "After 25 years without a conviction punishable by more than one year, the person may petition the sentencing court for exemption.",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(d)(17)",
@@ -747,7 +594,8 @@
     }
    ],
    "confidence": "medium",
-   "note": "Lutz-Morrison and Osman construe (d)(16), not (d)(17). Whether the act, conviction, later act sequence also governs (d)(17) was not found decided."
+   "note": "Lutz-Morrison and Osman construe (d)(16), not (d)(17). Whether the act, conviction, later act sequence also governs (d)(17) was not found decided.",
+   "metBy": "prior-older"
   },
   {
    "id": "reg-juvenile",
@@ -822,7 +670,12 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     }
    ],
    "inchoate": "yes",
@@ -931,16 +784,31 @@
      "cite": [
       "18:2904"
      ],
-     "notDesc": "parent/guardian"
+     "notDesc": "parent/guardian",
+     "tier": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "cite": [
       "18:3012"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     },
     {
      "cite": [
       "18:3124.3"
+     ],
+     "tier": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -998,7 +866,7 @@
    "text": "Subchapter I applies in place of the tier system to offenses committed before December 20, 2012. The completed offense carries registration for life. An attempt, conspiracy or solicitation carries 10 years. The person appears in person once a year.",
    "duration": "Life, or 10 years for an inchoate offense; in person once a year",
    "needs": "the offense was committed on or after April 22, 1996 and before December 20, 2012",
-   "relief": "After 25 years without a conviction punishable by more than one year, a lifetime registrant may petition the sentencing court for exemption (§ 9799.59).",
+   "relief": "After at least 25 years with no conviction in that time punishable by more than one year, a lifetime registrant may petition the sentencing court (§ 9799.59). The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.55(a)(2), (b)(2)",
@@ -1337,73 +1205,12 @@
    "status": "yes",
    "match": [
     {
-     "cite": [
-      "18:2902(b)",
-      "18:2903(b)",
-      "18:2910",
-      "18:3013",
-      "18:3124.2(a)",
-      "18:3124.2(a.4)(1)",
-      "18:3126(a)(1)",
-      "18:6301(a)(1)(ii)",
-      "18:6312(d)",
-      "18:7507.1"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
+     "tier": [
+      1,
+      2,
+      3
      ],
-     "notDesc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:3122.1(a)(2)",
-      "18:3124.2(a.2)",
-      "18:3124.2(a.3)",
-      "18:3126(a)(2)",
-      "18:3126(a)(3)",
-      "18:3126(a)(4)",
-      "18:3126(a)(5)",
-      "18:3126(a)(6)",
-      "18:3126(a)(8)",
-      "18:3027(b)",
-      "18:5903(a)(3)(ii)",
-      "18:5903(a)(4)(ii)",
-      "18:5903(a)(5)(ii)",
-      "18:5903(a)(6)",
-      "18:6312(b)",
-      "18:6312(c)",
-      "18:6318",
-      "18:6320"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "desc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:5902(b.1)"
-     ]
-    },
-    {
-     "cite": [
-      "18:2901(a.1)",
-      "18:3121",
-      "18:3122.1(b)",
-      "18:3123",
-      "18:3124.1",
-      "18:3124.2(a.1)",
-      "18:3124.2(a.4)(2)",
-      "18:3125",
-      "18:3126(a)(7)",
-      "18:4302(b)"
-     ]
+     "tierSure": true
     }
    ],
    "inchoate": "yes",
@@ -1437,23 +1244,7 @@
     }
    ],
    "confidence": "high",
-   "note": "A sexually violent offense is any Tier I, II or III offense committed on or after December 20, 2012 (§ 9799.12), and the tier list includes attempt, conspiracy and solicitation. Former § 5902(b.1) depends on the former-law clause, see reg-tier2-former-5902. Older offenses are assessed under Subchapter I, § 9799.58, with the same 10-day and 90-day periods. §§ 3011(a)(1), (2) and 3013 joined the tier list in January 2023. An attempt, conspiracy or solicitation for them joined on May 8, 2024 (Act 16 of 2024) and is in svp-assessment-conditional.",
-   "except": [
-    {
-     "cite": [
-      "18:3013"
-     ],
-     "inchoate": true
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "notDesc": "3011\\(b\\)",
-     "inchoate": true
-    }
-   ]
+   "note": "A sexually violent offense is any Tier I, II or III offense committed on or after December 20, 2012 (§ 9799.12), and the tier list includes attempt, conspiracy and solicitation. Former § 5902(b.1) depends on the former-law clause, see reg-tier2-former-5902. Older offenses are assessed under Subchapter I, § 9799.58, with the same 10-day and 90-day periods. §§ 3011(a)(1), (2) and 3013 joined the tier list in January 2023. An attempt, conspiracy or solicitation for them joined on May 8, 2024 (Act 16 of 2024) and is in svp-assessment-conditional."
   },
   {
    "id": "svp-assessment-conditional",
@@ -1462,41 +1253,13 @@
    "status": "depends",
    "match": [
     {
-     "cite": [
-      "18:2904"
+     "tier": [
+      0,
+      1,
+      2,
+      3
      ],
-     "notDesc": "parent/guardian"
-    },
-    {
-     "cite": [
-      "18:3012"
-     ]
-    },
-    {
-     "cite": [
-      "18:3124.3"
-     ]
-    },
-    {
-     "cite": [
-      "18:901",
-      "18:902",
-      "18:903"
-     ]
-    },
-    {
-     "cite": [
-      "18:3013"
-     ],
-     "inchoate": true
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "notDesc": "3011\\(b\\)",
-     "inchoate": true
+     "tierSure": false
     }
    ],
    "inchoate": "yes",
@@ -1539,95 +1302,11 @@
    "status": "depends",
    "match": [
     {
-     "cite": [
-      "18:2902(b)",
-      "18:2903(b)",
-      "18:2910",
-      "18:3013",
-      "18:3124.2(a)",
-      "18:3124.2(a.4)(1)",
-      "18:3126(a)(1)",
-      "18:6301(a)(1)(ii)",
-      "18:6312(d)",
-      "18:7507.1"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "notDesc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:3122.1(a)(2)",
-      "18:3124.2(a.2)",
-      "18:3124.2(a.3)",
-      "18:3126(a)(2)",
-      "18:3126(a)(3)",
-      "18:3126(a)(4)",
-      "18:3126(a)(5)",
-      "18:3126(a)(6)",
-      "18:3126(a)(8)",
-      "18:3027(b)",
-      "18:5903(a)(3)(ii)",
-      "18:5903(a)(4)(ii)",
-      "18:5903(a)(5)(ii)",
-      "18:5903(a)(6)",
-      "18:6312(b)",
-      "18:6312(c)",
-      "18:6318",
-      "18:6320"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "desc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:5902(b.1)"
-     ]
-    },
-    {
-     "cite": [
-      "18:2901(a.1)",
-      "18:3121",
-      "18:3122.1(b)",
-      "18:3123",
-      "18:3124.1",
-      "18:3124.2(a.1)",
-      "18:3124.2(a.4)(2)",
-      "18:3125",
-      "18:3126(a)(7)",
-      "18:4302(b)"
-     ]
-    },
-    {
-     "cite": [
-      "18:2904"
-     ],
-     "notDesc": "parent/guardian"
-    },
-    {
-     "cite": [
-      "18:3012"
-     ]
-    },
-    {
-     "cite": [
-      "18:3124.3"
-     ]
-    },
-    {
-     "cite": [
-      "18:901",
-      "18:902",
-      "18:903"
+     "tier": [
+      0,
+      1,
+      2,
+      3
      ]
     }
    ],
@@ -1636,7 +1315,7 @@
    "text": "A sexually violent predator registers for life whatever the tier and appears in person four times a year. While not incarcerated, the person must attend counseling at least monthly and pay for it unless unable to pay. Police give written notice to neighbors and others. The Pennsylvania Supreme Court has held these requirements are not criminal punishment.",
    "duration": "Life, with counseling at least monthly",
    "needs": "the conviction is a tiered sexual offense and the court finds, by clear and convincing evidence at a hearing before sentencing, that the person is a sexually violent predator",
-   "relief": "After 25 years without a conviction punishable by more than one year, the person may petition the sentencing court for exemption.",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.24(e)",
@@ -1679,24 +1358,17 @@
    "status": "yes",
    "match": [
     {
-     "cite": [
-      "18:2901(a.1)",
-      "18:3121",
-      "18:3122.1(b)",
-      "18:3123",
-      "18:3124.1",
-      "18:3124.2(a.1)",
-      "18:3124.2(a.4)(2)",
-      "18:3125",
-      "18:3126(a)(7)",
-      "18:4302(b)"
-     ]
+     "tier": [
+      3
+     ],
+     "tierSure": true
     }
    ],
    "inchoate": "yes",
    "title": "Three added years of consecutive probation",
-   "text": "The court must impose three years of probation for a Tier III offense committed on or after April 23, 2018. It is consecutive to any other lawful sentence, may go beyond the maximum, and cannot be shortened. Non-precedential Superior Court decisions hold it illegal for earlier offenses. For several Tier III counts, the Superior Court has called separate terms warranted but not expressly required (Kramer, 2025).",
+   "text": "The court must impose three years of probation for a Tier III offense committed on or after April 23, 2018. It follows any other lawful sentence, may go beyond the maximum, and cannot be set below three years. Non-precedential Superior Court decisions hold it illegal for earlier offenses. For several Tier III counts, the Superior Court has called separate terms warranted but not expressly required (Kramer, 2025).",
    "duration": "3 years, after any other sentence",
+   "relief": "It is not settled whether a court can later end these three years early. Section 9718.5(c) lets no court impose a lesser period, and § 9771(a) lets a court end supervision at any time.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9718.5",
@@ -1739,6 +1411,12 @@
      "url": "https://www.pacourts.us/assets/opinions/Supreme/out/J-85-2025mo%20-%20106858833366941913.pdf",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9771(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "high",
@@ -1751,81 +1429,10 @@
    "status": "depends",
    "match": [
     {
-     "cite": [
-      "18:2902(b)",
-      "18:2903(b)",
-      "18:2910",
-      "18:3013",
-      "18:3124.2(a)",
-      "18:3124.2(a.4)(1)",
-      "18:3126(a)(1)",
-      "18:6301(a)(1)(ii)",
-      "18:6312(d)",
-      "18:7507.1"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "notDesc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:3122.1(a)(2)",
-      "18:3124.2(a.2)",
-      "18:3124.2(a.3)",
-      "18:3126(a)(2)",
-      "18:3126(a)(3)",
-      "18:3126(a)(4)",
-      "18:3126(a)(5)",
-      "18:3126(a)(6)",
-      "18:3126(a)(8)",
-      "18:3027(b)",
-      "18:5903(a)(3)(ii)",
-      "18:5903(a)(4)(ii)",
-      "18:5903(a)(5)(ii)",
-      "18:5903(a)(6)",
-      "18:6312(b)",
-      "18:6312(c)",
-      "18:6318",
-      "18:6320"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "desc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:5902(b.1)"
-     ]
-    },
-    {
-     "cite": [
-      "18:2904"
-     ],
-     "notDesc": "parent/guardian"
-    },
-    {
-     "cite": [
-      "18:3012"
-     ]
-    },
-    {
-     "cite": [
-      "18:3124.3"
-     ]
-    },
-    {
-     "cite": [
-      "18:901",
-      "18:902",
-      "18:903"
+     "tier": [
+      0,
+      1,
+      2
      ]
     }
    ],
@@ -1833,6 +1440,7 @@
    "title": "Three added years of consecutive probation if Tier III applies",
    "text": "The mandatory three-year consecutive probation reaches only Tier III offenses committed on or after April 23, 2018. A Tier I or II conviction becomes Tier III under the two-conviction rule when there is an act, a conviction and then a later act. In July 2026 the Pennsylvania Supreme Court held the term illegal where all convictions came from one case with no earlier conviction.",
    "duration": "3 years, after any other sentence",
+   "relief": "It is not settled whether a court can later end these three years early. Section 9718.5(c) lets no court impose a lesser period, and § 9771(a) lets a court end supervision at any time.",
    "needs": "the offense is classified as Tier III, because it was committed after an earlier Tier I or II conviction, or because an inchoate count aimed at a Tier III offense",
    "authority": [
     {
@@ -1858,10 +1466,17 @@
      "url": "https://cases.justia.com/pennsylvania/supreme-court/2016-28-map-2015.pdf",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9771(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "high",
-   "note": "Osman decided (d)(16). Whether (d)(17) also triggers § 9718.5, and in what order, was not decided there."
+   "note": "Osman decided (d)(16). Whether (d)(17) also triggers § 9718.5, and in what order, was not decided there.",
+   "metBy": "prior-either"
   },
   {
    "id": "sexrepeat",
@@ -1870,79 +1485,18 @@
    "status": "depends",
    "match": [
     {
-     "cite": [
-      "18:2902(b)",
-      "18:2903(b)",
-      "18:2910",
-      "18:3013",
-      "18:3124.2(a)",
-      "18:3124.2(a.4)(1)",
-      "18:3126(a)(1)",
-      "18:6301(a)(1)(ii)",
-      "18:6312(d)",
-      "18:7507.1"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
+     "tier": [
+      1,
+      2,
+      3
      ],
-     "notDesc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:3122.1(a)(2)",
-      "18:3124.2(a.2)",
-      "18:3124.2(a.3)",
-      "18:3126(a)(2)",
-      "18:3126(a)(3)",
-      "18:3126(a)(4)",
-      "18:3126(a)(5)",
-      "18:3126(a)(6)",
-      "18:3126(a)(8)",
-      "18:3027(b)",
-      "18:5903(a)(3)(ii)",
-      "18:5903(a)(4)(ii)",
-      "18:5903(a)(5)(ii)",
-      "18:5903(a)(6)",
-      "18:6312(b)",
-      "18:6312(c)",
-      "18:6318",
-      "18:6320"
-     ]
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "desc": "3011\\(b\\)"
-    },
-    {
-     "cite": [
-      "18:5902(b.1)"
-     ]
-    },
-    {
-     "cite": [
-      "18:2901(a.1)",
-      "18:3121",
-      "18:3122.1(b)",
-      "18:3123",
-      "18:3124.1",
-      "18:3124.2(a.1)",
-      "18:3124.2(a.4)(2)",
-      "18:3125",
-      "18:3126(a)(7)",
-      "18:4302(b)"
-     ]
+     "tierSure": true
     }
    ],
    "inchoate": "yes",
-   "title": "Mandatory 25 to 50 years, or life, for a repeat sexual offender",
-   "text": "One earlier qualifying conviction requires at least 25 years of total confinement and a maximum of twice the minimum. Two or more from separate criminal transactions require life. The Commonwealth must give notice after conviction and before sentencing. The judge decides the prior record by a preponderance of the evidence. Whether a jury must find separate transactions after Erlinger (U.S. 2024) is not settled.",
-   "duration": "25 to 50 years; life with two or more earlier convictions",
+   "title": "At least 25 years, or life, for a repeat sexual offender",
+   "text": "One earlier conviction for a listed or equivalent offense, entered before this offense, requires at least 25 years and twice that as the maximum. Two or more from separate criminal transactions require life if the second followed the first sentence and a chance to reform. Notice is due before sentencing or before a plea is entered. Whether a jury must find separate transactions is not settled (Erlinger, 2024).",
+   "duration": "At least 25 years, with a maximum of 50 on a 25-year minimum; life with two or more in sequence",
    "needs": "at the time of this offense the person had already been convicted of an offense listed in § 9799.14 or an equivalent crime in Pennsylvania or elsewhere",
    "authority": [
     {
@@ -1954,6 +1508,12 @@
     {
      "cite": "42 Pa.C.S. § 9799.14",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012)",
+     "url": "https://static.case.law/a3d/53/html/0906-01.html",
      "weight": "binding",
      "read": true
     },
@@ -1989,23 +1549,8 @@
     }
    ],
    "confidence": "high",
-   "note": "All tiers count, including misdemeanors such as § 7507.1 and § 3126(a)(1), and inchoate forms. Erler rejected an ex post facto challenge based on a 1997 prior; it is non-precedential. For current offenses before December 20, 2012 the statute used the former § 9795.1 lists. Section 9718.2(c) sets a preponderance standard, decided by the court. Gilliam held that a jury need not find the prior conviction under (a)(1). Commonwealth v. Gordon (Pa. Dec. 28, 2007) let a judge decide separate criminal transactions under § 9714 from court records. Erlinger requires a jury for the similar federal question. No Pennsylvania appellate decision applying Erlinger to § 9718.2 was found. Commonwealth v. Jennings, 2026 PA Super 8 (en banc), slip op. 33–38, holds that a prior conviction under § 9718.2 need not go to a jury or be in the charging document.",
-   "except": [
-    {
-     "cite": [
-      "18:3013"
-     ],
-     "inchoate": true
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "notDesc": "3011\\(b\\)",
-     "inchoate": true
-    }
-   ]
+   "note": "All tiers count, including misdemeanors such as § 7507.1 and § 3126(a)(1), and inchoate forms. Erler rejected an ex post facto challenge based on a 1997 prior; it is non-precedential. For current offenses before December 20, 2012 the statute used the former § 9795.1 lists. Section 9718.2(c) sets a preponderance standard, decided by the court. Gilliam held that a jury need not find the prior conviction under (a)(1). Commonwealth v. Gordon (Pa. Dec. 28, 2007) let a judge decide separate criminal transactions under § 9714 from court records. Erlinger requires a jury for the similar federal question. No Pennsylvania appellate decision applying Erlinger to § 9718.2 was found. Commonwealth v. Jennings, 2026 PA Super 8 (en banc), slip op. 33–38, holds that a prior conviction under § 9718.2 need not go to a jury or be in the charging document. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012), applies the § 9714 sequence rule of Shiffler, 879 A.2d 185 (Pa. 2005), to § 9718.2(a)(2). Jennings does not mention Erlinger or subsection (a)(2).",
+   "metBy": "prior-sexual"
   },
   {
    "id": "sexrepeat-conditional",
@@ -2014,48 +1559,20 @@
    "status": "depends",
    "match": [
     {
-     "cite": [
-      "18:2904"
+     "tier": [
+      0,
+      1,
+      2,
+      3
      ],
-     "notDesc": "parent/guardian"
-    },
-    {
-     "cite": [
-      "18:3012"
-     ]
-    },
-    {
-     "cite": [
-      "18:3124.3"
-     ]
-    },
-    {
-     "cite": [
-      "18:901",
-      "18:902",
-      "18:903"
-     ]
-    },
-    {
-     "cite": [
-      "18:3013"
-     ],
-     "inchoate": true
-    },
-    {
-     "cite": [
-      "18:3011(a)(1)",
-      "18:3011(a)(2)"
-     ],
-     "notDesc": "3011\\(b\\)",
-     "inchoate": true
+     "tierSure": false
     }
    ],
    "inchoate": "yes",
-   "title": "Mandatory 25 to 50 years, or life, for a repeat sexual offender",
-   "text": "One earlier qualifying conviction requires at least 25 years of total confinement and a maximum of twice the minimum. Two or more from separate criminal transactions require life. The Commonwealth must give notice after conviction and before sentencing. The judge decides the prior record by a preponderance of the evidence. Whether a jury must find separate transactions after Erlinger (U.S. 2024) is not settled.",
-   "duration": "25 to 50 years; life with two or more earlier convictions",
-   "needs": "this conviction is itself a tiered sexual offense, and at the time of the offense the person had already been convicted of an offense listed in § 9799.14 or an equivalent crime",
+   "title": "At least 25 years, or life, for a repeat sexual offender",
+   "text": "One earlier conviction for a listed or equivalent offense, entered before this offense, requires at least 25 years and twice that as the maximum. Two or more from separate criminal transactions require life if the second followed the first sentence and a chance to reform. Notice is due before sentencing or before a plea is entered. Whether a jury must find separate transactions is not settled (Erlinger, 2024).",
+   "duration": "At least 25 years, with a maximum of 50 on a 25-year minimum; life with two or more in sequence",
+   "needs": "this conviction is listed in § 9799.14 (for § 2904, the person is not the child’s parent, guardian or other lawful custodian; for § 3012, the case involves sexual servitude; for § 3124.3, the offense was on or after June 30, 2025), and before this offense the person had already been convicted of a listed or equivalent offense",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9718.2",
@@ -2066,6 +1583,12 @@
     {
      "cite": "42 Pa.C.S. § 9799.14",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Commonwealth v. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012)",
+     "url": "https://static.case.law/a3d/53/html/0906-01.html",
      "weight": "binding",
      "read": true
     },
@@ -2088,7 +1611,8 @@
      "read": true
     }
    ],
-   "confidence": "high"
+   "confidence": "high",
+   "metBy": "prior-sexual"
   }
  ],
  "coverage": "Covers Pennsylvania registration, predator assessment, mandatory Tier III probation and repeat sexual offender sentencing for the offenses in the listing. It does not cover federal registration, out-of-state or military convictions, residency or school rules, the penalties for failing to register, or prison treatment programs under 42 Pa.C.S. § 9718.1. Current-law entries assume an offense on or after December 20, 2012, unless an entry gives a later date. They also assume a person who lives, works, studies, is jailed or is supervised in Pennsylvania (42 Pa.C.S. § 9799.13)."
