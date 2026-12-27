@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The built app behind Capacitor's own bridge scripts: WebKit as iPhone and iPad, Chromium as Android. A stand-in answers for the Swift and Java side,
    so this checks what the page asks of the phone and what it does with the answers. It is not a device: share sheets, haptics and keyboards are only recorded.
    Needs a fresh `npm run build`. usage: node tests/native.mjs [ios|android] [only-regex]   With no system, both run side by side. */
@@ -546,7 +546,8 @@ test('Keep on a phone that takes nothing: it says so, keeps the case open, and t
   /* New work asks nothing of the phone's store. */
   assert.match(
     await words(line),
-    /^Not kept\. It ends when the app closes, and the phone can close the app while you use another one\./,
+    /* December 27, 2026: the accepted words of decision C02 come first. */
+    /^Temporary workspace\. Not kept\. It ends when the app closes, and the phone can close the app while you use another one\./,
   );
   assert.deepEqual(await asked(p, 'Preferences.set'), []);
   await line.locator('.chip', { hasText: 'Keep on this device' }).click();

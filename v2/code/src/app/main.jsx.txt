@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { render } from 'preact';
 import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Search, FolderClosed, Grid3x3, BookOpen } from 'lucide-preact';
@@ -7,7 +7,7 @@ import '@fontsource/public-sans/latin-500.css';
 import '@fontsource/public-sans/latin-600.css';
 import '@fontsource/public-sans/latin-700.css';
 import './styles.css';
-import { useStore, set, boot, clearToast, newCase, state, whatIs } from './store.js';
+import { useStore, set, setPage, boot, clearToast, newCase, state, waitsFor, whatIs } from './store.js';
 import { Charges } from './screens/Charges.jsx';
 import { Detail } from './screens/Detail.jsx';
 import { Case } from './screens/Case.jsx';
@@ -20,7 +20,7 @@ import { AgeLine, Currency } from './screens/Currency.jsx';
 import { Unfit } from './screens/Unfit.jsx';
 import { fits } from './fit.js';
 import { watch } from './update.js';
-import { listOf } from './model.js';
+import { caseView, listOf } from './model.js';
 import { newSearch, pressed, toSearch } from './place.js';
 import { copy, forget, keep, lost, refit, restore, settle, touch } from './anchor.js';
 import { isWide, twoColumns, useRoom } from './room.js';
@@ -61,11 +61,18 @@ const media = q => {
   }, [q]);
   return m;
 };
+/* Closes the open charge. One that was opened from Court view leads back to its own page there, unless a question about the case waits first. */
+const shut = () => {
+  const n = state.open?.court ? caseView(state.current).live.findIndex(x => x.uid === state.open.uid) : -1;
+  if (n < 0 || waitsFor(state.current)) return set({ open: null });
+  setPage(n);
+  set({ open: null, court: true });
+};
 /* What stands on top closes first: a sheet, then Court view, then the open charge. */
 const closeTop = () => {
   if (window.__closeSheet) window.__closeSheet();
   else if (state.court) set({ court: false });
-  else if (live(state.open)) set({ open: null });
+  else if (live(state.open)) shut();
   else return false;
   return true;
 };
@@ -129,7 +136,7 @@ function App() {
         !state.court &&
         !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
       )
-        set({ open: null });
+        shut();
       if (
         (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) ||
         (e.key === 'f' && (e.metaKey || e.ctrlKey) && native)
@@ -279,8 +286,7 @@ function App() {
     set({ tab: t, open: live(was[t]) ? was[t] : null });
   };
   const n = listOf(s.current).length,
-    Main = { charges: Charges, case: Case, matrix: Matrix, guide: Guide }[s.tab],
-    shut = () => set({ open: null });
+    Main = { charges: Charges, case: Case, matrix: Matrix, guide: Guide }[s.tab];
   const nav = (
     <nav class="tabs" aria-label="Main">
       <span class="mark" aria-hidden="true">
@@ -315,7 +321,11 @@ function App() {
         }
       }}
     >
-      <Tops />
+      {/* Court view and the lines above it are one dialog. They stay in view there, so their Details button is one of the controls that the Tab key goes around. */}
+      <div class="front" {...(s.court && { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Court view' })}>
+        <Tops />
+        {s.court && <Court />}
+      </div>
       <div class="behind" inert={s.court}>
         {nav}
         {/* One page on a phone and in large type, two beside each other where both can be read. Each keeps its elements when the device is turned, and with them its open sheet, its unsaved answers and the focus. */}
@@ -333,7 +343,9 @@ function App() {
                 <Detail
                   split={both}
                   onBack={both && s.tab !== 'case' ? null : shut}
-                  backLabel={s.tab === 'case' ? 'Case' : s.query.trim() ? 'Results' : 'Charges'}
+                  backLabel={
+                    s.open.court ? 'Court view' : s.tab === 'case' ? 'Case' : s.query.trim() ? 'Results' : 'Charges'
+                  }
                   onSearch={!both && s.tab === 'charges' ? newSearch : null}
                 />
               )}
@@ -341,7 +353,6 @@ function App() {
           )}
         </main>
       </div>
-      {s.court && <Court />}
       <ScoreChange />
       <Waiting />
       <Toast toast={s.toast} side={wide && !s.court} />

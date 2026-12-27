@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Professional licenses, part 3 of 3
 
@@ -42,7 +42,7 @@ These are the app’s own rules in this area, with the status, the reach and the
 - **Applies if:** the offense is graded a felony and the person is a registered or practical nurse who holds or wants a multistate license.
 - **Relief:** The bar is on the multistate license. A Pennsylvania single-state license follows the Board’s ordinary rules.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 1,757 of the 2,761 lines in the listing, under 193 sections.
+- **Reach:** 1,767 of the 2,761 lines in the listing, under 193 sections.
 - **Authority:** [Nurse Licensure Compact art. III(c)(7), (8), (g)(2) (Act 68 of 2021)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2021/0/0068..HTM); [Pa. Dept. of State, Nurse Licensure Compact](https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/nursing/nlc) (agency).
 - **Drafting confidence (not a legal opinion):** high.
 - **Rule id:** `lic-nursing-multistate`

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Just enough Markdown for the review pages: headings with {#ids}, lists, tables, code blocks, pictures, links, bold and code. One text makes both the web page and the file a reviewer can be handed, so the two cannot differ. */
 export const esc = s =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 18 [B02, B03, B05, B06, B07, B08, E12, E13, E14] and the reports of item 22 [E15]. Page one of every report holds the answer and what it rests on, every page says what it is, and the same words can be read as a page with headings and tables.
    The figures were worked out by hand from the printed matrix, 204 Pa. Code § 303a.14, and from 18 Pa.C.S. §§ 1101, 1103, 1104, 75 Pa.C.S. §§ 3803, 3804 and 42 Pa.C.S. § 9714:
    at score 1, OGS 21 (18 and 3 for a weapon used) is 66 to 78 months, OGS 9 is 4 to 7 and OGS 8 is 2 to 5. At score 0, OGS 9 is 3 to 6 and OGS 8 is 1 to 4. */
@@ -29,6 +29,14 @@ const answer = async (kind, c) => {
     table = every(doc.reading, 'table')[0],
     rows = every([table], 'tr').map(r => r.kids.map(words));
   return { doc, head: rows[0], rows: rows.slice(1) };
+};
+/* The table behind page one with every other result in full: the rows after its column names. */
+const inFull = async (kind, c) => {
+  const doc = await build(kind, c),
+    table = every(doc.reading, 'table').find(t => /^If one fact changes/.test(words(t.kids[0])));
+  return every([table], 'tr')
+    .slice(1)
+    .map(r => r.kids.map(words));
 };
 const at = (page, re) => {
   const i = page.search(re);
@@ -165,18 +173,20 @@ test('the two-count offer: 4 to 7 together, 6 to 12 in sequence, 7 and 12 years,
   }
 });
 test('each other result keeps its own four figures on its own lines', async () => {
+  /* Corrected by hand on December 27, 2026, for finding P02: page one is a bench sheet that names each open fact, and the table with the four figures of each result stands whole behind it. The figures are the same. */
   for (const kind of LAWYER) {
-    const { rows } = await answer(kind, offer()),
+    const rows = await inFull(kind, offer()),
       n = rows.findIndex(r => /earlier § 3802\(h\)\(1\) conviction/.test(r.join(' '))),
       h1 = rows[n].concat(/^Consecutive/.test(rows[n + 1][0]) ? rows[n + 1] : []).join(' | ');
     /* § 3804(c.2): the DUI then runs after any other sentence, so both columns read the same: 7 and 7 years, 16 to 22 and 2 to 5 months. */
     for (const re of [/18 to 27 months/, /1 year\b/, /14 years/, /\$2,500 to \$30,000/]) assert.match(h1, re);
     assert.doesNotMatch(h1, /90 days|12 years|\$1,500/);
-    const all = (await answer(kind, three())).rows,
+    const all = await inFull(kind, three()),
       i = all.findIndex(r => /two or more earlier crimes of violence/.test(r.join(' '))),
       two = [all[i], all[i + 1]];
-    assert.match(two[0].join(' | '), /25 years \| 50 years/);
-    assert.match(two[1].join(' | '), /25 years plus 90 days \| 62 years/);
+    /* Corrected by hand on December 27, 2026, for accepted decision A02: the figures are the same, and a maximum that is only the pair of a mandatory minimum now reads “or more”, because it is no limit. */
+    assert.match(two[0].join(' | '), /25 years \| 50 years or more/);
+    assert.match(two[1].join(' | '), /25 years plus 90 days \| 62 years or more/);
   }
 });
 test('one charge: the results stand right under it, and there is no second table of totals', async () => {
@@ -205,8 +215,10 @@ test('at score 0 the theft reads 1 to 4 months, and 42 months stands only behind
 });
 test('the page says that no single total may be quoted while a fact is open, names the facts, and stops saying so when nothing is open', async () => {
   for (const kind of LAWYER) {
+    /* Corrected by hand on December 27, 2026, for finding P02: what has to be checked stands above the first figure, and the warning stays right under the totals. Both are on page one. */
     const p = await first(kind, three()),
-      open = p.slice(at(p, /Do not quote a single total/) - 700, at(p, /Do not quote a single total/) + 900);
+      open = p.slice(0, at(p, /Do not quote a single total/) + 900);
+    assert.ok(at(p, /No final total until the records below are checked/) < at(p, /Guideline range for the minimum/));
     for (const re of [
       /prior record score/i,
       /crime of violence/i,
@@ -241,17 +253,15 @@ test('an older, a merged and an ended count keep their place and say why they ha
 /* ---- the client's first page ---- */
 test('the client’s first page: what to do today, then the questions that cannot wait, then the pause before signing, then the numbers, and general advice only behind them', async () => {
   for (const c of [three(), offer()]) {
-    const p = await first('client', c),
-      all = flat((await pages('client', c)).join(' '));
-    inOrder(p, [
-      /Do this first/,
-      /72 hours/,
-      /Tell your lawyer today if any of these is true/,
-      /Before you sign/,
-      /The numbers in short/,
-    ]);
+    const l = await pages('client', c),
+      p = l[0],
+      all = flat(l.join(' '));
+    inOrder(p, [/Do this first/, /72 hours/, /Tell your lawyer today/, /Before you sign/, /The numbers in short/]);
     assert.ok(all.search(/This sheet lists what the law allows/) > all.search(/The numbers in short/));
-    const ask = p.slice(at(p, /Tell your lawyer today/), at(p, /Before you sign/));
+    /* Corrected by hand on December 27, 2026, for accepted decisions A01 and A07. The figures and what they assume belong on page one, so the boxes stand right behind it and page one names the questions with a time limit. Citizenship is no question any more: the same reminder stands on every sheet, so the page tells nobody what was answered. */
+    const box = l.findIndex(t => /Tell your lawyer today if any of these is true (?!Colloquy|DEMO)/.test(t)),
+      ask = l[box].slice(at(l[box], /Tell your lawyer today if any of these is true (?!Colloquy|DEMO)/));
+    assert.ok(box <= 1, 'the questions stand on the first two pages');
     for (const re of [
       /guns?/i,
       /ammunition/i,
@@ -259,13 +269,16 @@ test('the client’s first page: what to do today, then the questions that canno
       /bail/i,
       /custody/i,
       /commercial/i,
-      /citizen/i,
       /earlier (?:conviction|case|plea)/i,
       /ARD|diversion/i,
       /license/i,
     ])
       assert.match(ask, re);
-    assert.match(p, /[Ww]ork or volunteer with children/);
+    for (const re of [/protection order/, /bail/, /custody/, /earlier (?:case|conviction)/, /ARD/, /24 hours/])
+      assert.match(p.slice(at(p, /Tell your lawyer today/), at(p, /Before you sign/)), re);
+    assert.match(p, /Speak privately with your lawyer about immigration before any plea/);
+    assert.doesNotMatch(all, /You are not a U\.S\. citizen/);
+    assert.match(all, /[Ww]ork or volunteer with children/);
     const sign = p.slice(at(p, /Before you sign/), at(p, /The numbers in short/));
     for (const re of [
       /different/,
@@ -279,8 +292,9 @@ test('the client’s first page: what to do today, then the questions that canno
       /stay in the (?:country|United States)/,
     ])
       assert.match(sign, re);
-    /* What was asked on page one is not asked again at the end. */
-    assert.equal(all.split(/Tell your lawyer (?:today )?if/).length, 2, 'the questions are asked twice');
+    /* What was asked is not asked again at the end. */
+    for (const s of ['You have a custody case or a custody order.', 'You drive for work or have a commercial license.'])
+      assert.equal(all.split(s).length, 2, 'asked twice: ' + s);
   }
 });
 test('on the client’s first page the higher maximum stands beside the ordinary one, and 90 days cannot be read as the time to serve', async () => {
@@ -290,13 +304,19 @@ test('on the client’s first page the higher maximum stands beside the ordinary
     },
     filed = await numbers(three()),
     plea = await numbers(offer());
-  for (const re of [/20 years/, /32 years/, /50 years/, /62 years/]) assert.match(filed, re);
-  for (const re of [/7 years/, /12 years/, /14 years/]) assert.match(plea, re);
+  /* Corrected by hand on December 27, 2026, for accepted decisions A01 and A02: no fixed ceiling of 50 or 62 years, because a term of 25 to 50 years is an example and not a limit; and “No figure tells you when you will go home.” where the page has no room for the longer sentence about the 90 days. */
+  for (const re of [
+    /20 years/,
+    /32 years/,
+    /25 to 50 years illustrates one term\. A longer sentence may be possible\./,
+  ])
+    assert.match(filed, re);
+  for (const re of [/7 years/, /12 years/]) assert.match(plea, re);
+  assert.doesNotMatch(filed, /62 years/);
   assert.doesNotMatch(plea, /62 years|20 years/);
   for (const t of [filed, plea]) {
     assert.match(t, /90 days/);
-    assert.match(t, /the least the law requires/);
-    assert.match(t, /not the time you would serve/);
+    assert.match(t, /The DUI minimum applies to that charge\. No figure tells you when you will go home\./);
     assert.match(t, /still open|not settled|can change/i);
   }
 });
@@ -336,6 +356,11 @@ test('the reading view has the words of the PDF in the same order, with one titl
       assert.doesNotMatch(html, /<th(?![^>]*scope=)/, 'a table heading without its scope');
       assert.doesNotMatch(html, /undefined|null|NaN/);
       for (const [, href, name] of html.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+        /* December 27, 2026: “At a glance” leads to the parts of the same page, and each part leads back [P03]. Those links are named by the part, and it has to be there (review-50). */
+        if (href.startsWith('#')) {
+          assert.equal((html.match(new RegExp(`<h2 id="${href.slice(1)}"`, 'g')) || []).length, 1, href);
+          continue;
+        }
         assert.match(href, /^https:\/\//);
         /* The name says what stands behind it: a section, a rule, a decision or an office with its document. */
         assert.ok(

@@ -1,11 +1,15 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Worked examples for a reviewer. Every fact is made up. tools/site.mjs runs each one through the app's own code and prints what the app says.
    find: the words typed in the app's search. The first result has to be the line that cite and desc describe, or the build stops.
    facts, on a charge: the answers set in the app for that charge.
+   history: the answers about earlier convictions. An example that says “no record” has to answer them with no, or the app leaves every repeat-offender result open.
+   dates: the day of the offense, where the answer turns on it. An earlier DUI matter is entered as the app stores it, and the page tells the reader each answer.
+   oneEvent: every charge came from one drive or crash, as the facts say.
    look: where a reader can check the answer. It is not a claim that the answer is right. The build stops if the app names none of these sections for the case.
    unnamed: sections in look that the app leaves out for the case, listed here so that a slip is still caught.
    more: a further line of Markdown for the top of the page. */
-const nurse = { licensed: true, boards: ['nursing'] };
+const nurse = { licensed: true, boards: ['nursing'] },
+  clean = { violent: 'none', sexual: 'none', older: 'none', dui: 'none' };
 /* Two sections that change in November 2027. The builders add this wherever one of them is named. */
 export const ACT36 = {
   names: /\b(1556|3805)\b/,
@@ -17,6 +21,7 @@ export default [
     title: 'First DUI, general impairment',
     facts: 'A driver with no record. No crash, no child in the car, no refusal of a test.',
     prs: '0',
+    history: clean,
     charges: [{ find: 'dui 1st offense general impairment', cite: '3802(a)(1)', desc: /^DUI-general.*\(1st off\)$/ }],
     look: '75 Pa.C.S. §§ 3803 and 3804(a)(1) for the grade, the six months of probation and the fine. 204 Pa. Code § 303a.14 for the range. 75 Pa.C.S. § 3804(e)(2) for the license.',
   },
@@ -24,17 +29,37 @@ export default [
     id: 'dui-second',
     title: 'Second DUI, highest rate, commercial driver',
     facts:
-      'A second offense within ten years, with a blood alcohol level of 0.16 or more. The driver held a commercial license at the time of both offenses and was in a private car each time.',
+      'A second offense within ten years, with a blood alcohol level of 0.16 or more: March 2, 2019, with a conviction and a sentence on September 10, 2019, and now August 12, 2026. The driver held a commercial license at the time of both offenses and was in a private car each time.',
     prs: '0',
     profile: { cdl: true },
-    charges: [{ find: 'dui 2nd offense highest', cite: '3802(c)', desc: /2nd off\)$/ }],
-    look: '75 Pa.C.S. §§ 3803(b)(4) and 3804(c)(2) for the grade, the 90 days and the fine. 75 Pa.C.S. §§ 3804(e) and 3805 for the license and the interlock. 75 Pa.C.S. § 1611(a) for one year without commercial driving, and (c) for life on a second offense. 204 Pa. Code § 303a.4(b)(4) for leaving the first DUI out of the prior record score.',
+    dates: { offense: '2026-08-12' },
+    history: {
+      dui: 'some',
+      list: [
+        {
+          id: 'first',
+          kind: 'dui',
+          what: 'dui',
+          state: 'pa',
+          offense: '2019-03-02',
+          convicted: '2019-09-10',
+          sentenced: '2019-09-10',
+          lowest: 'no',
+          commercial: 'yes',
+          seen: 'yes',
+        },
+      ],
+    },
+    charges: [{ find: 'dui 2nd offense highest', cite: '3802(c)', desc: /2nd off\)$/, facts: { commercial: 'yes' } }],
+    look: '75 Pa.C.S. §§ 3803(b)(4) and 3804(c)(2) for the grade, the 90 days and the fine. 75 Pa.C.S. §§ 3804(e) and 3805 for the license and the interlock. 75 Pa.C.S. § 1611(a) and (c) for the lifetime loss of commercial and school-vehicle driving after two separate incidents, each as a commercial driver. 204 Pa. Code § 303a.4(b)(4) for leaving the first DUI out of the prior record score.',
+    more: 'Confirm the license, the permit or the vehicle on each of the two days, that the incidents were separate, and what PennDOT recorded for each. If only the second one qualifies, the loss is one year on these facts. An ARD can count, and an older offense in a private car needs its own check. No return date is promised.',
   },
   {
     id: 'marijuana',
     title: 'A small amount of marijuana, noncitizen',
     facts: 'Under 30 grams for personal use. The defendant is not a U.S. citizen and has no record.',
     prs: '0',
+    history: clean,
     profile: { noncitizen: true },
     charges: [{ find: 'marijuana personal use', cite: '780-113(a)(31)(i)', desc: /personal use/ }],
     look: '35 P.S. § 780-113(g) for the 30 days and the fine. 8 U.S.C. § 1227(a)(2)(B)(i) for the one-time 30-gram exception. 75 Pa.C.S. § 1532(c) for the driver’s license: is the app right that this offense no longer suspends it?',
@@ -56,6 +81,7 @@ export default [
     facts:
       'Theft by unlawful taking of $8,000 from an employer. The defendant is not a U.S. citizen, works in a bank and has no record.',
     prs: '0',
+    history: clean,
     profile: { noncitizen: true, licensed: true, boards: ['job:banking'] },
     charges: [{ find: 'theft $8,000', cite: '3921(a)', desc: /2,000-\$25,000/ }],
     look: '18 Pa.C.S. § 3903 for the grade. 8 U.S.C. § 1101(a)(43)(G) for immigration, where the sentence imposed decides. 12 U.S.C. § 1829 for the bank.',
@@ -66,6 +92,7 @@ export default [
     title: 'Simple assault on a spouse, gun owner in a custody case',
     facts: 'Bodily injury to a spouse, with no weapon. The defendant owns guns, has a custody case and has no record.',
     prs: '0',
+    history: clean,
     profile: { gun: true, family: true },
     charges: [{ find: 'simple assault', cite: '2701(a)(1)', desc: /attempt\/cause BI$/, facts: { dv: 'admitted' } }],
     look: '204 Pa. Code § 303a.3(b)(5)(iv) for the two added points. 18 U.S.C. §§ 921(a)(33) and 922(g)(9) and 18 Pa.C.S. § 6105(c)(9) for the gun bans. 23 Pa.C.S. § 5329 for custody. The score counts any family or household member, and that covers relatives who are not on the federal list. So the app does not take that answer for the gun bans. It leaves both at Depends and says which relationships count. Here the victim is a spouse, so both bans would apply, if the federal conditions on counsel and jury trial were met.',
@@ -76,6 +103,7 @@ export default [
     facts:
       'A threat to one person, not aimed at a school, that diverted no one in a building from normal operations, so it is a first-degree misdemeanor (18 Pa.C.S. § 2706(d)). The defendant teaches in a public school and has no record.',
     prs: '0',
+    history: clean,
     profile: { children: true },
     charges: [
       {
@@ -91,7 +119,7 @@ export default [
     id: 'fentanyl-school',
     title: 'Fentanyl with intent to deliver, in a school zone',
     facts:
-      'Five grams of fentanyl, within 250 feet of a school. No earlier drug conviction. The defendant is not a U.S. citizen and has a prior record score of 2.',
+      'Five grams of fentanyl, weighed as the whole mixture, within 250 feet of a school. No earlier drug conviction, which does not by itself make the prior record score 2. That score is given. The defendant is not a U.S. citizen.',
     prs: '2',
     profile: { noncitizen: true },
     charges: [
@@ -102,8 +130,9 @@ export default [
         facts: { school: 'admitted' },
       },
     ],
-    look: '204 Pa. Code § 303a.3(b)(5)(ii) for the added point. 35 P.S. § 780-113(f)(1) for the maximum. 18 Pa.C.S. §§ 6317 and 7508 still print mandatory minimums: is the app right that none applies after Commonwealth v. Hopkins, 117 A.3d 247 (Pa. 2015), and Commonwealth v. Vargas, 108 A.3d 858 (Pa. Super. 2014) (en banc)? 8 U.S.C. § 1101(a)(43)(B) for immigration.',
+    look: '204 Pa. Code § 303a.3(b)(5)(ii) for the added point. 35 P.S. § 780-113(f)(1) for the maximum. 18 Pa.C.S. §§ 6317 and 7508 still print mandatory minimums: is the app right that none applies after Commonwealth v. Hopkins, 117 A.3d 247 (Pa. 2015), and Commonwealth v. Vargas, 108 A.3d 858 (Pa. Super. 2014) (en banc)? 8 U.S.C. § 1101(a)(43)(B) for immigration. 61 Pa.C.S. § 4103 for the drug and the weight behind RRRI and the State Drug Treatment Program.',
     unnamed: ['6317'],
+    more: 'Five grams is under the 10 grams at which fentanyl is a trafficking bar for an RRRI minimum and the State Drug Treatment Program. For carfentanil the bar starts at 1 gram, so check the lab report. This settles only the amount. Every other condition of either program is a separate question.',
   },
   {
     id: 'cocaine',
@@ -121,6 +150,7 @@ export default [
     facts:
       'A loaded pistol in a car. The defendant could not have been issued a license, owns other guns and has no record.',
     prs: '0',
+    history: clean,
     profile: { gun: true },
     charges: [{ find: 'firearm without a license', cite: '6106(a)(1)', desc: /ineligible \(loaded/ }],
     look: '18 Pa.C.S. § 6106(a)(1) for the grade. 204 Pa. Code § 303a.9 for score 13. 18 Pa.C.S. §§ 6105(b) and 6109 and 18 U.S.C. § 922(g)(1) for the gun bans and the license to carry.',
@@ -146,6 +176,7 @@ export default [
     facts:
       'A first offense with none of the facts in 18 Pa.C.S. § 3126(b)(3) that make it a felony, so it is a first-degree misdemeanor. The defendant works with children and has no record.',
     prs: '0',
+    history: clean,
     profile: { children: true },
     charges: [{ find: 'indecent assault under 13', cite: '3126(a)(7)', desc: /victim <13 yrs\.$/ }],
     look: '18 Pa.C.S. § 3126(b)(3) for the grade. 42 Pa.C.S. §§ 9799.14(d) and 9799.15 for the tier and the length of registration, § 9718.5 for added probation and § 9799.24 for the assessment.',
@@ -155,6 +186,8 @@ export default [
     title: 'Homicide by vehicle while DUI',
     facts: 'A death in a crash, no earlier DUI and no record. The DUI is charged too, at the highest rate.',
     prs: '0',
+    history: clean,
+    oneEvent: true,
     charges: [
       { find: 'homicide by vehicle while dui', cite: '3735(a)(1)(i)', desc: /while DUI$/ },
       { find: 'dui 1st offense highest', cite: '3802(c)', desc: /1st off\)$/ },
@@ -185,6 +218,7 @@ export default [
     title: 'Third-degree murder, no record',
     facts: 'Third-degree murder of an adult, not in the course of another felony.',
     prs: '0',
+    history: clean,
     charges: [{ find: 'third degree murder', cite: '2502(c)', desc: /^Murder-3rd degree$/ }],
     look: '18 Pa.C.S. § 1102(d) for the 40 years and 204 Pa. Code § 303a.14 for the range at score G1.',
   },

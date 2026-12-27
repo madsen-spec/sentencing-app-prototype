@@ -1,13 +1,16 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Written notices that can be due before any conviction. rules/duties.json holds the words, the offenses and the authority. This file decides which event starts which notice, when the time ends, and what is still unknown.
  *
- * Three rules keep a duty from disappearing:
+ * Four rules keep a duty from disappearing:
  *   Each event has a clock of its own. A later event adds a notice and never replaces one.
  *   A count that is withdrawn, reduced, left out of an offer or taken off the list still belongs to the arrest.
- *   An answer nobody gave is a question, not a no. An unknown hour counts from the start of the day. An unknown day means the notice may already be due.
+ *   An answer nobody gave is a question, not a no. An unknown hour counts from the start of the day, and nothing is called late until every hour of that day would make it late. An unknown day means the notice may already be due.
+ *   Only a delivery that can have happened closes a notice: one that is dated before the event, or later than now, does not.
  */
-import { isDay, isTime, dayOf, instant, plusHours } from './calendar.mjs';
+import { isDay, isTime, isGap, isTwice, dayOf, instant, span, stamp } from './calendar.mjs';
 
+/* A school employee can also be an educator, with a report of its own. */
+const EDUCATOR = 'educator-notice';
 /* Which notice belongs to which role with children. “edge” is a role that may be covered: the lawyer decides that, not the app. */
 export const OWES = {
   employee: 'cps-notice',
@@ -36,6 +39,8 @@ export const childAnswer = person => {
 
 /* The events that open a criminal case. One of them has happened in every case, so without a date the notice may already be due. */
 export const OPENING = ['arrest', 'summons'];
+/* The charging papers. For an educator each of them counts as an indictment, 24 P.S. § 2070.1b, so the time can run without an arrest. Every case has one of them. */
+export const PAPERS = ['complaint', 'information', 'indictment'];
 export const RESULT = ['conviction', 'sentence'];
 
 const YEARS = 5;
@@ -80,38 +85,84 @@ function covered(duty, hits, roles, day) {
     old: !use.length && l.some(x => x.f.old),
   };
 }
-/* The time a notice is due and where it stands. A notice given at the last minute of the 72 hours is on time; one minute later is not. */
+const HOUR = 36e5,
+  isAny = t => isDay(t) || isTime(t);
+/* What is wrong with the time that was entered for a step.
+ * gap     that hour never was
+ * future  it is still to come
+ * before  it comes before the event, whatever its hour */
+export const oddOf = (done, now, event = null) =>
+  !isAny(done)
+    ? ''
+    : isGap(done)
+    ? 'gap'
+    : span(done)[0] > instant(now)
+    ? 'future'
+    : event && span(done)[1] < event[0]
+    ? 'before'
+    : '';
+/* The time a notice is due and where it stands. A notice given at the last minute of the 72 hours is on time; one minute later is not.
+ * due    the last moment. With an unknown hour the time can end at more than one, and this is the first of them
+ * until  the last of them, where there is more than one
+ * state  maybe: the time may have ended. check: a notice was given, and whether that was in time turns on an hour
+ * odd    why the entered delivery does not count (oddOf). The notice then stands as if nothing had been entered */
 export function clockOf(event, hours, now, given = '') {
   const at = event.at || '',
-    day = isDay(at),
-    start = isTime(at) ? at : day ? at + 'T00:00' : '',
-    due = start ? plusHours(start, hours) : '',
-    when = isTime(given) ? given : '',
-    on = !when && isDay(given) ? given : '';
+    from = isAny(at) ? span(at) : null,
+    ends = from && from.map(ms => ms + hours * HOUR),
+    odd = oddOf(given, now, from),
+    done = isAny(given) && !odd ? span(given) : null,
+    present = instant(now),
+    /* An hour that never was says no more than its day. */
+    hourUnknown = isDay(at) || isGap(at);
   let state;
-  if (when || on)
-    state = !due
-      ? 'given'
-      : when
-      ? instant(when) <= instant(due)
-        ? 'given'
-        : 'late'
-      : on < dayOf(due)
-      ? 'given'
-      : on > dayOf(due) || due.slice(11, 16) === '00:00'
-      ? 'late'
-      : 'check';
+  if (done) state = !ends || done[1] <= ends[0] ? 'given' : done[0] > ends[1] ? 'late' : 'check';
   else
-    state = !due ? 'open' : instant(now) > instant(due) ? 'overdue' : instant(now) < instant(start) ? 'ahead' : 'due';
-  return { due, state, left: due ? instant(due) - instant(now) : null, hourUnknown: day };
+    state = !ends
+      ? 'open'
+      : present > ends[1]
+      ? 'overdue'
+      : present > ends[0]
+      ? 'maybe'
+      : present < from[0]
+      ? 'ahead'
+      : 'due';
+  return {
+    due: ends ? stamp(ends[0]) : '',
+    /* The end of a day is the midnight that ends it. */
+    until: ends && ends[1] > ends[0] ? stamp(ends[1] + (hourUnknown ? 6e4 : 0)) : '',
+    state,
+    left: ends ? ends[0] - present : null,
+    /* Given in the very minute in which the time ended. */
+    exact: !!done && !!ends && done[0] === done[1] && ends[0] === ends[1] && done[0] === ends[0],
+    hourUnknown,
+    gap: isGap(at),
+    twice: isTwice(at),
+    odd,
+  };
 }
-const ORDER = ['overdue', 'due', 'open', 'counsel', 'ask', 'check', 'ahead', 'late', 'given'];
+/* A delivery that was still to come when it was written down is a plan, and time passing does not make it a delivery. It is kept apart, under planned, until somebody enters when the notice was given. now: when it was written down. */
+export const plansApart = (events, now) =>
+  events.map(e => {
+    const l = Object.entries((e && e.given) || {}),
+      ahead = l.filter(([, t]) => oddOf(t, now) === 'future');
+    return ahead.length
+      ? {
+          ...e,
+          given: Object.fromEntries(l.filter(x => !ahead.includes(x))),
+          planned: { ...e.planned, ...Object.fromEntries(ahead) },
+        }
+      : e;
+  });
+const ORDER = ['overdue', 'maybe', 'due', 'open', 'counsel', 'ask', 'check', 'ahead', 'late', 'given'];
 /* list     the duties of rules/duties.json
  * person   the private answers
  * hits     every charge as filed, every charge that was filed and later left the list (gone), and the charges of an offer (offer): { uid, n, name, rules, offenseDate, out }. out: withdrawn, or not guilty
- * events   { id, kind, at, counts: [uids of the counts a plea, verdict or sentence was for], given: { rule: time }, proof: { rule: true } }
+ * events   { id, kind, at, counts: [uids of the counts a plea, verdict or sentence was for], given: { rule: time }, planned: { rule: time }, got, written, proof: { rule: 'yes' or 'no' } }
+ *          got: it went to the one the rule names. written: it was in writing. proof: something shows the delivery
+ * paper    the charging paper on file, where somebody has entered it
  * Returns the notices, the most urgent first, and what an answer left out. */
-export function dutiesOf({ list, person, hits, events = [], now }) {
+export function dutiesOf({ list, person, hits, events = [], now, paper = '' }) {
   const answer = childAnswer(person),
     roles = rolesOf(person).filter(r => r !== 'none'),
     rows = [],
@@ -140,7 +191,7 @@ export function dutiesOf({ list, person, hits, events = [], now }) {
     push(d, 'counsel', { counts: covered(d, filed, ['daycare'], '').hits });
   }
   for (const duty of list) {
-    const mine = roles.filter(r => OWES[r] === duty.id);
+    const mine = roles.filter(r => OWES[r] === duty.id || (r === 'school' && duty.id === EDUCATOR));
     /* A school employee under the School Code: whether word of a listing must be reported too is open, so the lawyer is told to advise it. */
     const extra = !mine.length && duty.id === 'cps-notice' && roles.includes('school');
     if (!mine.length && !extra) continue;
@@ -151,31 +202,53 @@ export function dutiesOf({ list, person, hits, events = [], now }) {
       left.push({ why: 'young', duties: [duty] });
       continue;
     }
-    for (const e of all) {
+    /* The report of an educator is for some of the people who work at a school. Until somebody has said whether this is one of them, it is a question. */
+    if (duty.id === EDUCATOR && person.educator !== 'yes') {
+      const c = covered(duty, filed, mine, '');
+      if (person.educator !== 'no' && c.answer !== 'no') push(duty, 'ask', { counts: c.hits, why: c.why, paper });
+      continue;
+    }
+    const papers = duty.events.some(k => PAPERS.includes(k)) && !events.some(e => PAPERS.includes(e.kind));
+    for (const e of papers ? [{ id: 'paper', kind: paper || 'complaint', at: '' }, ...events] : all) {
       if (extra ? e.kind !== 'listing' : !duty.events.includes(e.kind)) continue;
-      const chosen =
-          (e.counts || []).length && !OPENING.includes(e.kind)
+      const first = OPENING.includes(e.kind) || PAPERS.includes(e.kind),
+        chosen =
+          (e.counts || []).length && !first
             ? hits.filter(h => e.counts.includes(h.uid))
-            : filed.filter(h => OPENING.includes(e.kind) || (!h.gone && !h.out)),
+            : filed.filter(h => first || (!h.gone && !h.out)),
         c = e.kind === 'listing' ? { answer: 'yes', hits: [], why: [] } : covered(duty, chosen, mine, dayOf(e.at));
       if (c.answer === 'no') {
         if (c.old) left.push({ why: 'old', duties: [duty] });
         continue;
       }
-      const t = clockOf(e, duty.hours, now, (e.given || {})[duty.id]);
-      push(duty, t.state, {
+      const said = k => (e[k] || {})[duty.id] || '',
+        /* A delivery to somebody else closes nothing, and neither does one by word of mouth where the section asks for writing. */
+        fault =
+          said('given') && (said('got') === 'no' ? 'else' : duty.writing && said('written') === 'no' ? 'spoken' : ''),
+        t = clockOf(e, duty.hours, now, fault ? '' : said('given')),
+        /* A plea, a verdict and a sentence can be planned. Any other event that is still to come is a slip. */
+        early = t.state === 'ahead' && !RESULT.includes(e.kind),
+        { state, ...clock } = early ? { ...t, due: '', until: '', left: null } : t;
+      push(duty, early ? 'open' : state, {
         event: e,
-        due: t.due,
-        left: t.left,
-        hourUnknown: t.hourUnknown,
+        ...clock,
+        early,
         counts: c.hits,
         five: !!c.five,
         fact: !!c.fact,
         /* A conviction event that names no counts: the notice is due if one of these is among them. */
         unnamed: RESULT.includes(e.kind) && !(e.counts || []).length && filed.length > 1,
         why: [...c.why, ...(extra ? ['school-listing'] : [])],
-        given: (e.given || {})[duty.id] || '',
-        proof: !!(e.proof || {})[duty.id],
+        odd: clock.odd || fault || '',
+        given: said('given'),
+        planned: said('planned'),
+        got: said('got'),
+        written: said('written'),
+        proof: said('proof'),
+        /* What was entered is a claim until all of this is there. */
+        loose:
+          !!said('given') &&
+          (said('got') !== 'yes' || said('proof') !== 'yes' || !['yes', 'no'].includes(said('written'))),
         by: mine.includes('resident') && !mine.includes('foster') ? 'parent' : 'self',
         age18: mine.includes('resident') && age === 18,
       });

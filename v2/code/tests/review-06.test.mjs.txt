@@ -1,5 +1,6 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 6 [D03, D08, B07]. A count keeps its number, says how it ended, and says which drive it came from. Whether two DUI counts bring one sentence turns on the drive and on the statutes, never on two lines that both say “second.”
+   Changed December 27, 2026 for finding D14 and the accepted decision B04: these tests expected one sentence first wherever the drive was unknown or the pair unsettled. A shared drive alone does not decide merger, 42 Pa.C.S. § 9765, so a sentence on each now comes first there and one sentence stands beside it. No figure of either result changed. tests/review-36.test.mjs has the new cases.
    Worked out by hand from 75 Pa.C.S. §§ 3803 and 3804 and the printed matrix, 204 Pa. Code § 303a.14, at a prior record score of 1:
      § 3802(c) or (d)(1)(i), second offense: M-1, 5 years, at least 90 days, $1,500 to $10,000, OGS 9, 4 to 7 months
      the same as a third offense: F-3, 7 years, at least 1 year, $2,500 to $15,000, OGS 13, 16 to 22 months, consecutive by § 3804(c.2)
@@ -63,14 +64,18 @@ const at = event => ({ event }),
 /* ---- which drive ---- */
 test('§ 3802(c) with (d)(1)(i), drive unknown: one sentence and two stand side by side, and neither is the answer', () => {
   const v = view([charge(C2), charge(D1)]);
+  assert.equal(years(v)[0], '5 years / 10 years', 'nothing merges on two lines that look alike');
   assert.ok(years(v).includes('5 years / 5 years'), years(v).join(' ; '));
   assert.ok(years(v).includes('5 years / 10 years'), years(v).join(' ; '));
   assert.ok(floors(v).includes('90 days / 90 days'), floors(v).join(' ; '));
   assert.ok(floors(v).includes('90 days / 180 days'), floors(v).join(' ; '));
   assert.ok(all(v, 'fine').includes('$1,500 to $10,000 / $1,500 to $10,000'));
   assert.ok(all(v, 'fine').includes('$3,000 to $20,000 / $3,000 to $20,000'));
-  /* The first figure names what it assumes, right beside it. */
-  assert.match(flat(row(v, 'maximum').gaps.join(' ')), /charges 1 and 2 (?:as|came from) one drive/i);
+  /* The first figure names what nobody has entered, right beside it. */
+  assert.match(
+    flat(row(v, 'maximum').gaps.join(' ')),
+    /a separate sentence on each of charges 1 and 2, because nobody has entered whether they came from one drive/i,
+  );
 });
 test('the same two counts from one drive: whether they merge is an open question, so both results stay', () => {
   const v = view([charge(C2, at('A')), charge(D1, at('A'))]);
@@ -105,11 +110,11 @@ test('separate drives sentenced on one day: if the first counts as an earlier of
   assert.ok(s, 'no result rests on Vellon');
   assert.equal(s.status, 'open');
 });
-/* The earlier record and the drive can both be open. With a conviction under § 3802(h)(1) and two drives the total is 7 + 7 = 14 years, more than either result alone. */
+/* The earlier record and the drive can both be open. A sentence on each: 5 and 5. After a conviction under § 3802(h)(1) each is 7 years and runs after the other, § 3804(c.2): 14. One drive and a merger: 5. The first of two drives as an earlier offense for the second: 5 and 7. */
 test('where two facts are open, no total reads as the highest one', async () => {
   const open = { ...caseOf([charge(C2), charge(D1)]), history: {} },
     v = M.caseView(open);
-  assert.deepEqual(years(v), ['5 years / 5 years', '7 years / 7 years', '5 years / 10 years', '12 years / 12 years']);
+  assert.deepEqual(years(v), ['5 years / 10 years', '14 years / 14 years', '5 years / 5 years', '12 years / 12 years']);
   assert.deepEqual(
     years(M.caseView({ ...open, charges: caseOf([charge(C2, at('A')), charge(D1, at('B'))]).charges })).slice(0, 2),
     ['5 years / 10 years', '14 years / 14 years'],
@@ -118,7 +123,8 @@ test('where two facts are open, no total reads as the highest one', async () => 
   for (const k of ['short', 'full'])
     assert.match(said[k], /If more than one applies, a total can be higher than any shown here\./, k);
   assert.match(said.client, /If more than one is true for you, a total can be higher than any shown here\./);
-  assert.equal(said.short.match(/If more than one applies/g).length, 1);
+  /* Corrected by hand on December 27, 2026, for finding P02: page one says it, and so does the table behind it that has every other result in full, because each is read alone. */
+  assert.equal(said.short.match(/If more than one applies/g).length, 2);
   /* With the earlier record settled only the drive is open, and the sentence is gone. */
   nowhere(await everywhere(caseOf([charge(C2), charge(D1)], { prs: '0' })), /If more than one/, 'one open fact');
 });
@@ -182,7 +188,7 @@ test('a DUI beside aggravated assault by vehicle while DUI is part of it only wh
 test('two counts of leaving the scene: one crash brings one sentence, two crashes bring two', () => {
   assert.deepEqual(years(view([charge(LEFT, at('A')), charge(LEFT, at('A'))])), ['7 years / 7 years']);
   assert.deepEqual(years(view([charge(LEFT, at('A')), charge(LEFT, at('B'))])), ['7 years / 14 years']);
-  assert.deepEqual(years(view([charge(LEFT), charge(LEFT)])), ['7 years / 7 years', '7 years / 14 years']);
+  assert.deepEqual(years(view([charge(LEFT), charge(LEFT)])), ['7 years / 14 years', '7 years / 7 years']);
 });
 
 /* ---- the license ---- */
@@ -214,10 +220,15 @@ test('merged for sentence only: one sentence, and every consequence of the convi
     full = M.caseView(caseOf([charge(C2), charge(D1), charge(THEFT)]));
   assert.deepEqual(v.totals.counted, [1, 3]);
   assert.deepEqual(years(v), ['7 years / 12 years']);
+  /* One thing goes, and it is about the sentence: a review of probation, 42 Pa.C.S. § 9774.1(i), needs an offense for which probation was imposed. Changed December 27, 2026, finding D15. */
+  const review = m => m.rule.subject === 'probation-review';
   assert.deepEqual(
     byCharge(v, 2).map(m => m.rule.id),
-    byCharge(full, 2).map(m => m.rule.id),
+    byCharge(full, 2)
+      .filter(m => !review(m))
+      .map(m => m.rule.id),
   );
+  assert.ok(byCharge(full, 2).some(review));
   assert.ok(byCharge(v, 2).some(m => m.rule.id === 'lic-dui-18' && m.status === 'yes'));
   for (const kind of ['short', 'full', 'client']) {
     const t = (await pages(kind, s)).join(' ');
@@ -280,6 +291,7 @@ test('acquitted: nothing that needs a conviction is left for that count, on any 
     );
   }
 });
+/* Corrected on December 27, 2026: a rule that needs no conviction (ARD, immigration custody at an arrest, discipline for conduct) no longer waits for one, see review-53.test.mjs. Every other rule still does. */
 test('outcome not known: the totals show the case with the count and without it, and its rules wait for a conviction', async () => {
   const s = caseOf([charge(C2, {}, ended('unknown')), charge(THEFT)]),
     v = M.caseView(s);
@@ -289,7 +301,8 @@ test('outcome not known: the totals show the case with the count and without it,
   for (const m of l) {
     const e = m.each.find(x => x.id === 1);
     assert.notEqual(e.status, 'yes', m.rule.id);
-    if (m.each.length === 1 && e.status === 'depends') assert.match(M.needsOf(m), /conviction on charge 1/, m.rule.id);
+    if (m.each.length === 1 && e.status === 'depends')
+      assert[m.rule.unconvicted ? 'doesNotMatch' : 'match'](M.needsOf(m), /conviction on charge 1/, m.rule.id);
   }
   for (const kind of ['short', 'full', 'client'])
     assert.match((await pages(kind, s)).join(' '), /charge 1[^.]*(?:not known|unknown)/i, kind);

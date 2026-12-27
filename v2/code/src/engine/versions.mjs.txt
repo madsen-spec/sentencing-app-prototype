@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Fingerprints, so that an approval can be tied to exactly what was reviewed.
  *
  * A rule has five parts: its legal text, its predicate, its client sentence, the tests that name it, and the engine that reads it. Each has a print of its own, so a stale approval can say what changed.
@@ -81,7 +81,7 @@ export const fieldsOf = {
   ],
   when: [
     ...['area', 'subject', 'board', 'status', 'match', 'except', 'inchoate', 'metBy', 'turnsOn', 'outlasts'],
-    ...['partly', 'explains', 'stacks', 'yieldsTo', 'beside', 'insteadOf', 'total', 'afterwards'],
+    ...['partly', 'explains', 'stacks', 'yieldsTo', 'beside', 'insteadOf', 'total', 'afterwards', 'unconvicted'],
   ],
 };
 /* What one file of rules/ holds that can be approved by itself: its rules, and the notices of rules/duties.json. */

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 {
  "area": "registration",
  "checked": "2026-12-23",
@@ -17,9 +17,9 @@
    ],
    "inchoate": "yes",
    "title": "Sex offender registration for life (Tier III)",
-   "text": "This is a Tier III sexual offense. The person must register with the State Police for life and appear in person four times a year, or monthly with no residence. A new name, address, job, school, phone, vehicle, temporary lodging, internet names or professional license must be reported in person within three business days, and travel abroad 21 days ahead. The rule covers offenses on or after December 20, 2012.",
+   "text": "This is a Tier III sexual offense, for conduct since December 20, 2012. The person must register with the State Police for life and appear in person four times a year, or monthly with no residence. A new, changed or ended name, address, job, school, phone, vehicle, temporary lodging, internet names or professional license must be reported in person within three business days, and travel abroad 21 days ahead.",
    "duration": "Life, in person four times a year",
-   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse. Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Changes must still be reported in person. Confirm eligibility with the State Police.",
+   "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse. Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Each call is due within three business days of the date the State Police set. Changes must still be reported in person. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(d)",
@@ -64,9 +64,9 @@
    ],
    "inchoate": "yes",
    "title": "Sex offender registration for 25 years (Tier II)",
-   "text": "This is a Tier II sexual offense. The person must register with the State Police for 25 years and appear in person twice a year. A person with no residence appears monthly. Most changes, including address, job, phone, vehicle and email, must be reported in person within three business days. The rule covers offenses committed on or after December 20, 2012.",
+   "text": "This is a Tier II sexual offense. The person must register with the State Police for 25 years and appear in person twice a year, or monthly with no residence. An address, job, school, phone, vehicle, email or license that is new, changes or ends must be reported in person within three business days, and travel abroad 21 days ahead. The rule covers offenses on or after December 20, 2012.",
    "duration": "25 years, in person twice a year",
-   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Each call is due within three business days of the date the State Police set. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(c)",
@@ -75,7 +75,7 @@
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2), (g), (h)(1)",
+     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2), (g), (h)(1), (i)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
      "weight": "binding",
      "read": true
@@ -119,9 +119,9 @@
    ],
    "inchoate": "yes",
    "title": "Sex offender registration for 25 years (Tier II, former law)",
-   "text": "Section 5902(b.1) was a listed Tier II offense until Act 41 of 2026 replaced it with § 3027(b), effective September 18, 2026. Tier II still includes a similar offense under a former Pennsylvania law. The person must register for 25 years and appear in person twice a year. No appellate decision applying that clause to § 5902(b.1) after Act 41 was found.",
+   "text": "Section 5902(b.1) was Tier II until Act 41 of 2026 put § 3027(b) in its place on September 18, 2026. Tier II still includes a similar offense under a former law. The person registers for 25 years and appears in person twice a year. What is new, changes or ends must be reported in person within three business days, and travel abroad 21 days ahead. No appellate decision on that clause after Act 41 was found.",
    "duration": "25 years, in person twice a year",
-   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.",
+   "relief": "Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Each call is due within three business days of the date the State Police set. Confirm eligibility with the State Police.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9799.14(c)(2), (17)",
@@ -130,7 +130,7 @@
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2)",
+     "cite": "42 Pa.C.S. § 9799.15(a)(2), (e)(2), (g), (i)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
      "weight": "binding",
      "read": true
@@ -166,7 +166,7 @@
    ],
    "inchoate": "yes",
    "title": "Sex offender registration for 15 years (Tier I)",
-   "text": "This is a Tier I sexual offense. The person must register with the State Police for 15 years and appear in person once a year. A person with no residence appears monthly. Most changes, including address, job, phone, vehicle and email, must be reported in person within three business days. The rule covers offenses committed on or after December 20, 2012.",
+   "text": "This is a Tier I sexual offense. The person must register with the State Police for 15 years and appear in person once a year, or monthly with no residence. An address, job, school, phone, vehicle, email or license that is new, changes or ends must be reported in person within three business days, and travel abroad 21 days ahead. The rule covers offenses on or after December 20, 2012.",
    "duration": "15 years, in person once a year",
    "authority": [
     {
@@ -176,7 +176,7 @@
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1)",
+     "cite": "42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1), (i)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
      "weight": "binding",
      "read": true
@@ -225,7 +225,7 @@
    ],
    "inchoate": "depends",
    "title": "Sex offender registration for 15 years (Tier I)",
-   "text": "This is a Tier I sexual offense. Act 144 of 2022 added it to the list effective in January 2023. The person must register with the State Police for 15 years and appear in person once a year. A person with no residence appears monthly. Most changes must be reported in person within three business days. The act does not say whether it reaches earlier conduct, and no appellate decision on that question was found.",
+   "text": "This Tier I sexual offense joined the list in January 2023 (Act 144 of 2022). The person registers with the State Police for 15 years and appears in person once a year, or monthly with no residence. What is new, changes or ends must be reported in person within three business days, and travel abroad 21 days ahead. The act does not say whether it reaches earlier conduct, and no appellate decision on that was found.",
    "duration": "15 years, in person once a year",
    "authority": [
     {
@@ -235,7 +235,7 @@
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1)",
+     "cite": "42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1), (i)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM",
      "weight": "binding",
      "read": true
@@ -504,6 +504,104 @@
     }
    ],
    "confidence": "high"
+  },
+  {
+   "id": "reg-start",
+   "area": "registration",
+   "subject": "registration-start",
+   "status": "yes",
+   "match": [
+    {
+     "tier": [
+      1,
+      2,
+      3
+     ],
+     "tierSure": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Registration starts at sentencing, or within 48 hours",
+   "text": "For a sentence to a state or county facility, the court orders the person at sentencing to report at once to the county probation and parole office to register. On county probation, that office must register the person within 48 hours. Each later appearance falls within the 10 days before the date the State Police set. A missing notice is no defense, and a knowing failure to register or appear is a felony.",
+   "duration": "From sentencing",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.19(l), (p)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.019..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.23(a), (b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.023..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.25(b), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4915.1(a), (b)(1), (c)(1), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.049.015.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The office takes the information and sends it to the State Police. A facility confirms it again before release, § 9799.19(l). A federal probationer appears at an approved registration site within 48 hours of sentencing, § 9799.19(p)(2). The registration period itself starts on release or on a sentence without confinement and stops while the person is locked up, § 9799.15(b), (c). The court must explain the duty and have the person sign a form, § 9799.23(a); a court that fails to do so does not lift the duty, § 9799.23(b)(1). Read December 27, 2026 at the General Assembly’s pages."
+  },
+  {
+   "id": "reg-start-conditional",
+   "area": "registration",
+   "subject": "registration-start",
+   "status": "depends",
+   "match": [
+    {
+     "tier": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "tierSure": false
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Registration starts at sentencing, or within 48 hours",
+   "text": "If this conviction brings registration, the first step comes at once. For a sentence to a state or county facility, the court orders the person at sentencing to report to the county probation and parole office to register. On county probation, that office must register the person within 48 hours. A missing notice is no defense, and a knowing failure to register is a felony.",
+   "duration": "From sentencing",
+   "authority": [
+    {
+     "cite": "42 Pa.C.S. § 9799.19(l), (p)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.019..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.23(a), (b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.023..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 9799.25(b), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 4915.1(a), (b)(1), (c)(1), (d)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.049.015.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The office takes the information and sends it to the State Police. A facility confirms it again before release, § 9799.19(l). A federal probationer appears at an approved registration site within 48 hours of sentencing, § 9799.19(p)(2). The registration period itself starts on release or on a sentence without confinement and stops while the person is locked up, § 9799.15(b), (c). The court must explain the duty and have the person sign a form, § 9799.23(a); a court that fails to do so does not lift the duty, § 9799.23(b)(1). Read December 27, 2026 at the General Assembly’s pages.",
+   "needs": "the conviction falls within the tier list in 42 Pa.C.S. § 9799.14 (see the registration entry)"
   },
   {
    "id": "reg-prior-lifetime",
@@ -1313,7 +1411,7 @@
    ],
    "inchoate": "yes",
    "title": "Lifetime registration and monthly counseling if found a predator",
-   "text": "A sexually violent predator registers for life whatever the tier and appears in person four times a year. While not incarcerated, the person must attend counseling at least monthly and pay for it unless unable to pay. Police give written notice to neighbors and others. The Pennsylvania Supreme Court has held these requirements are not criminal punishment.",
+   "text": "A sexually violent predator registers for life in any tier and appears in person four times a year, or monthly with no residence. While not incarcerated, the person must attend approved counseling at least monthly, and pays for it unless a court finds the person cannot. Police tell neighbors and others, ordinarily in writing. The Pennsylvania Supreme Court has held these requirements are not criminal punishment.",
    "duration": "Life, with counseling at least monthly",
    "needs": "the conviction is a tiered sexual offense and the court finds, by clear and convincing evidence at a hearing before sentencing, that the person is a sexually violent predator",
    "relief": "After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.",
@@ -1331,13 +1429,13 @@
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9799.36",
+     "cite": "42 Pa.C.S. § 9799.36(a)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.036..HTM",
      "weight": "binding",
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9799.27",
+     "cite": "42 Pa.C.S. § 9799.27(b), (c)(1)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.027..HTM",
      "weight": "binding",
      "read": true
@@ -1350,7 +1448,7 @@
     }
    ],
    "confidence": "high",
-   "note": "The standard is a mental abnormality or personality disorder that makes the person likely to engage in predatory sexually violent offenses, § 9799.12. Missing counseling can be prosecuted under 18 Pa.C.S. § 4915.1. § 9799.36 sets no end date."
+   "note": "The standard is a mental abnormality or personality disorder that makes the person likely to engage in predatory sexually violent offenses, § 9799.12. Missing counseling can be prosecuted under 18 Pa.C.S. § 4915.1(a.2). § 9799.36 sets no end date. Neighbors may be told by word of mouth where a letter would come too late, § 9799.27(c)(1). The telephone checks in § 9799.25(a.1) are written for a person who appears under (a)(2) or (3), not for a predator, so an exception should be confirmed in writing with the State Police."
   },
   {
    "id": "sexprob-tier3",

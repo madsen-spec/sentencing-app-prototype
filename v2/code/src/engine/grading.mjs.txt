@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the answers about one count do to its grade.
  *
  * A few offenses have one grade or another by a fact the Commission's list does not ask about. settle() takes the line that was chosen and what was answered, and works out which grades are still possible.
@@ -8,7 +8,7 @@
  *   - Where the answers rule the offense itself out, there is no sentence and no consequence, and the count is left out of every total.
  * It also holds the figures for a date before the law changed, where the day of the offense is not known (family 'date').
  *
- * Read in the official statutes on December 25, 2026: 18 Pa.C.S. §§ 2706, 2904, 3929, 5503; 23 Pa.C.S. § 6344.3; 62 P.S. § 1407; and, for the figures of each grade, 18 Pa.C.S. §§ 1101, 1103, 1104, 1105.
+ * Read in the official statutes on December 25, 2026, and §§ 2709 and 3027 on December 27, 2026: 18 Pa.C.S. §§ 2706, 2709, 2904, 3027, 3929, 5503; 23 Pa.C.S. § 6344.3; 62 P.S. § 1407; and, for the figures of each grade, 18 Pa.C.S. §§ 1101, 1103, 1104, 1105.
  */
 import { figuresOf, isOwn, ownEntry, termOf } from './unlisted.mjs';
 
@@ -33,12 +33,11 @@ export const GRADES = {
   'M-3': { words: 'a third-degree misdemeanor', most: { years: 1 }, fine: 'Up to $2,500' },
   Summary: { words: 'a summary offense', most: { days: 90 }, fine: 'Up to $300' },
 };
+/* The grades that no fact of this file sets, in words. */
+const OTHERS = { 'F-1': 'a first-degree felony', F: 'an ungraded felony', M: 'an ungraded misdemeanor' };
+export const gradeWords = g => (GRADES[g] ? GRADES[g].words : OTHERS[g] || '');
 /* “a first-degree misdemeanor or a third-degree felony” */
-export const anyGrade = l =>
-  list(
-    l.map(g => GRADES[g].words),
-    'or',
-  );
+export const anyGrade = l => list(l.map(gradeWords), 'or');
 const at = (title, a, b, c = 0) =>
   `https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/${title}/00.${[a, b, c]
     .map(n => String(n).padStart(3, '0'))
@@ -211,6 +210,52 @@ function threat(e, f, find) {
       },
     },
     notes: [],
+  };
+}
+
+/* ---- 18 Pa.C.S. § 2709(a)(1) to (3): harassment ---- */
+const HARASS = /^18 Pa\.C\.S\. § 2709\(a\)\([123]\)$/,
+  HARASS_URL = at('18', 27, 9),
+  OWN_HARASS = { '(1)': 'harassment-contact', '(2)': 'harassment-following', '(3)': 'harassment-conduct' },
+  BEFORE = 'violated an order issued under 23 Pa.C.S. § 6108 that involves the same victim, family or household member';
+/* The summary offense is the ordinary grade. The Commission lists these three paragraphs only for a person who has violated a protection order before. An order in force is no answer, and a blank keeps both grades open. */
+function harassment(e, f, find) {
+  const before = yes(f.priorOrder),
+    can = [...(before !== false ? ['M-3'] : []), ...(before !== true ? ['Summary'] : [])],
+    needs = before === null ? [`whether the person has previously ${BEFORE}`] : [];
+  return {
+    key: '18-2709',
+    section: '§ 2709(c)',
+    cite: '18 Pa.C.S. § 2709(c)(1), (3)',
+    url: HARASS_URL,
+    asks: ['priorOrder'],
+    now: can.includes(e.cls) ? e.cls : can[0],
+    can,
+    why: [`the person has ${e.cls === 'M-3' ? 'not ' : ''}previously ${BEFORE}`],
+    line: cls => (cls === 'M-3' ? find(e.cite, cls, /./) : ownEntry('own:' + OWN_HARASS[e.cite.slice(-3)])),
+    open: {
+      'M-3': {
+        if: `the person has previously ${BEFORE}`,
+        short: 'an earlier violation of a protection order',
+        needs,
+      },
+      Summary: {
+        if: `the person has not previously ${BEFORE}`,
+        short: 'no earlier violation of a protection order',
+        needs,
+      },
+    },
+    notes:
+      e.cls === 'M-3'
+        ? [
+            {
+              key: true,
+              text: 'This line is the exception. Harassment under § 2709(a)(1) to (3) is ordinarily a summary offense, up to 90 days and a $300 fine with no guideline range. It is a third-degree misdemeanor only if the person has previously violated a § 6108 order that involves the same victim, family or household member. An order that is only in force does not show that.',
+              cite: '18 Pa.C.S. §§ 1101(7), 1105, 2709(c)(1), (3)',
+              url: HARASS_URL,
+            },
+          ]
+        : [],
   };
 }
 
@@ -395,6 +440,54 @@ function retail(e, f, find) {
   };
 }
 
+/* ---- 18 Pa.C.S. § 3027(c): promoting prostitution, subsection (a)(5) to (9) ----
+ * The number of the offense sets the grade the Commission lists. Two other grounds make even a first one a third-degree felony, and nothing on the list asks about them. A third offense is a felony already. */
+const PROMOTE = /^18 Pa\.C\.S\. § 3027\(a\)\([5-9]\)$/,
+  COMPELS = 'the person compelled someone to engage in or promote prostitution',
+  OWN_CARE =
+    'the person promoted the prostitution of a spouse, child or ward, or of someone the person was responsible for';
+function promoting(e, f) {
+  const compelled = yes(f.compelled),
+    inCare = yes(f.inCare),
+    felony = any(compelled, inCare),
+    can = [...(felony !== true ? [e.cls] : []), ...(felony !== false ? ['F-3'] : [])],
+    /* The relationship makes the grade only where compulsion is not what makes it, so the family points can still be a fact of their own beside compulsion (index.mjs, familyIsElement). */
+    ground = compelled === false || (inCare === true && compelled !== true) ? 'in-care' : 'compelled';
+  return {
+    key: '18-3027',
+    section: '§ 3027(c)(1)(i)',
+    cite: '18 Pa.C.S. § 3027(c)(1)(i)(B)–(C)',
+    url: at('18', 30, 27),
+    asks: ['compelled', 'inCare'],
+    now: can[0],
+    can,
+    why: [compelled === true && COMPELS, inCare === true && OWN_CARE].filter(Boolean),
+    line: cls => (cls === 'F-3' ? ownEntry(`own:promoting-${e.cite.slice(-2, -1)}-${ground}`) : e),
+    open: {
+      'F-3': {
+        if: [compelled === null && COMPELS, inCare === null && OWN_CARE].filter(Boolean).join(', or '),
+        short: [
+          compelled === null && 'compulsion',
+          inCare === null && 'a spouse, child, ward or someone in the person’s care',
+        ]
+          .filter(Boolean)
+          .join(', or '),
+        needs: [
+          compelled === null && 'whether the person compelled anyone',
+          inCare === null && 'whether the person was responsible for the one who was promoted',
+        ].filter(Boolean),
+      },
+    },
+    notes: [
+      {
+        text: 'The family question for the score is wider than these grounds and settles neither of them. It asks about any family or household member.',
+        cite: '18 Pa.C.S. § 3027(c)(1)(i)(C); 204 Pa. Code § 303a.3(b)(5)(iv)',
+        url: at('18', 30, 27),
+      },
+    ],
+  };
+}
+
 /* ---- 62 P.S. § 1407: Medical Assistance provider fraud ---- */
 function provider(e, f) {
   const prior = yes(f.mcarePrior),
@@ -470,8 +563,10 @@ function notice(e, f) {
 const READ = [
   [e => e.cite === CUSTODY && ['F-2', 'F-3', 'M-2'].includes(e.cls), custody, true],
   [e => THREAT.test(e.cite) && ['F-3', 'M-1'].includes(e.cls), threat, true],
+  [e => HARASS.test(e.cite) && ['M-3', 'Summary'].includes(e.cls), harassment, false],
   [e => DISORDER.test(e.cite) && ['M-3', 'Summary'].includes(e.cls), disorderly, false],
   [e => e.id === 'own:retail-theft-summary', retail, false],
+  [e => PROMOTE.test(e.cite) && ['M-1', 'M-2'].includes(e.cls), promoting, true],
   [e => /^own:mcare-fraud-(first|repeat)$/.test(e.id), provider, true],
   [e => e.id === 'own:clearance-notice', notice, true],
 ];

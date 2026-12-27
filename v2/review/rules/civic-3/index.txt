@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Family, housing and civic life, part 3 of 4
 
@@ -253,6 +253,18 @@ These are the app’s own rules in this area, with the status, the reach and the
 - **Drafting confidence (not a legal opinion):** high.
 - **Rule id:** `civ-forfeit-chop-shop`
 
+### Tow truck can be impounded on a third violation {#towing-impound}
+
+**Depends.** For a third or later violation of § 7332(b) or (c), a law enforcement officer may impound a tow truck that the operator owns, on top of the fine. It stays impounded until the penalties are paid and the operator shows compliance in the way a court decides.
+
+- **Applies if:** this is a third or later violation of § 7332(b) or (c).
+- **How long:** Until the penalties are paid and compliance is shown.
+- **Attempt, solicitation or conspiracy:** the rule does not apply.
+- **Reach:** No line of the listing brings it by itself.
+- **Authority:** [18 Pa.C.S. § 7332(d)(5)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.073.032.000..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Read on December 27, 2026. The section does not say how earlier violations are counted or how far back. It took effect on December 17, 2026.
+- **Rule id:** `towing-impound`
+
 ## Inheritance
 
 ### Cannot inherit from the person killed {#civ-slayer}
@@ -310,7 +322,7 @@ These are the app’s own rules in this area, with the status, the reach and the
 - **How long:** Until two years after the sentence ends, or a pardon.
 - **Relief:** Taking back a prior surname under 54 Pa.C.S. § 704 is a separate process.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 1,648 of the 2,761 lines in the listing, under 177 sections.
+- **Reach:** 1,658 of the 2,761 lines in the listing, under 177 sections.
 - **Authority:** [54 Pa.C.S. § 702(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/54/00.007.002.000..HTM).
 - **Drafting confidence (not a legal opinion):** high. The offenses in civ-name-barred have no two-year route.
 - **Rule id:** `civ-name-felony`

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 {
  "area": "sentencing",
  "checked": "2026-12-23",
@@ -284,20 +284,14 @@
       "35:780-113(a)(14)",
       "35:780-113(a)(30)"
      ],
-     "desc": "fentanyl[^(]*\\((50-<100|10-<50|1-<10) g\\)"
-    },
-    {
-     "cite": [
-      "35:780-113(a)(14)",
-      "35:780-113(a)(30)"
-     ],
      "desc": "MDMA \\((100-1,000|50-<100) g\\)"
     }
    ],
    "inchoate": "yes",
    "title": "May disqualify from RRRI, depending on the exact drug and amount",
-   "text": "Drug trafficking is an RRRI bar. This line does not settle whether the drug and amount qualify. The thresholds are 1 gram of carfentanil, 10 grams of fentanyl, 100 grams of another Schedule I or II narcotic, and 300 grams or 1,000 dosage units of MDMA. The statute names fentanyl but not its derivatives or analogues.",
+   "text": "Drug trafficking is an RRRI bar. This line does not settle whether the drug and amount qualify. The thresholds are 100 grams of a Schedule I or II narcotic other than fentanyl, and 300 grams or 1,000 dosage units of MDMA. Check the lab report for the drug and for the weight of the whole mixture.",
    "needs": "the actual drug and weight or count meet the trafficking threshold",
+   "relief": "The prosecutor can ask the court to waive the bar, § 4505(b). The victim gets notice and can be heard, and the court can refuse.",
    "authority": [
     {
      "cite": "61 Pa.C.S. § 4503",
@@ -310,10 +304,100 @@
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "61 Pa.C.S. § 4505(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.005.000..HTM",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "high",
-   "note": "The listing groups fentanyl with its derivatives and analogues, which § 4103 does not name. Lines for fewer than 50 pills are left out because each pill would have to weigh more than 2 grams to reach 100 grams."
+   "note": "Lines for fewer than 50 pills are left out because each pill would have to weigh more than 2 grams to reach 100 grams."
+  },
+  {
+   "id": "rrri-fentanyl-under",
+   "area": "sentencing",
+   "subject": "rrri",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "desc": "fentanyl[^(]*\\(1-<10 g\\)"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Fentanyl under 10 grams: no RRRI bar, unless it is carfentanil",
+   "text": "Drug trafficking is an RRRI bar. It starts at 10 grams of fentanyl and at 1 gram of carfentanil, weighed as the whole mixture. This line is under 10 grams, so the amount is a bar only if the drug is carfentanil. Check the lab report for the drug and for the weight of the whole mixture. This settles only the amount. Every other condition is a separate question.",
+   "needs": "the drug is carfentanil and the whole mixture weighs 1 gram or more",
+   "relief": "The prosecutor can ask the court to waive the bar, § 4505(b). The victim gets notice and can be heard, and the court can refuse.",
+   "authority": [
+    {
+     "cite": "61 Pa.C.S. § 4503",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "61 Pa.C.S. § 4103",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "61 Pa.C.S. § 4505(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The listing groups fentanyl with its derivatives and analogues. Section 4103 names fentanyl and carfentanil and no other derivative or analogue. Another analogue can still be a Schedule I narcotic, with a bar from 100 grams."
+  },
+  {
+   "id": "rrri-fentanyl-over",
+   "area": "sentencing",
+   "subject": "rrri",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "desc": "fentanyl[^(]*\\((50-<100|10-<50) g\\)"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "RRRI bar at this weight if the drug is fentanyl or carfentanil",
+   "text": "Drug trafficking is an RRRI bar. It starts at 10 grams of fentanyl and at 1 gram of carfentanil, weighed as the whole mixture. This line is over both. The statute names no other derivative or analogue of fentanyl, and the listing groups them together. Check the lab report for the drug and for the weight of the whole mixture.",
+   "needs": "the drug is fentanyl or carfentanil, and not another derivative or analogue",
+   "relief": "The prosecutor can ask the court to waive the bar, § 4505(b). The victim gets notice and can be heard, and the court can refuse.",
+   "authority": [
+    {
+     "cite": "61 Pa.C.S. § 4503",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "61 Pa.C.S. § 4103",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "61 Pa.C.S. § 4505(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.045.005.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The listing groups fentanyl with its derivatives and analogues. Section 4103 names fentanyl and carfentanil and no other derivative or analogue. Another analogue can still be a Schedule I narcotic, with a bar from 100 grams."
   },
   {
    "id": "rrri-dui",
@@ -933,20 +1017,14 @@
       "35:780-113(a)(14)",
       "35:780-113(a)(30)"
      ],
-     "desc": "fentanyl[^(]*\\((50-<100|10-<50|1-<10) g\\)"
-    },
-    {
-     "cite": [
-      "35:780-113(a)(14)",
-      "35:780-113(a)(30)"
-     ],
      "desc": "MDMA \\((100-1,000|50-<100) g\\)"
     }
    ],
    "inchoate": "yes",
    "title": "May be barred from the State Drug Treatment Program by drug amount",
-   "text": "Drug trafficking bars the program. This line does not settle whether the drug and amount qualify. The thresholds are 1 gram of carfentanil, 10 grams of fentanyl, 100 grams of another Schedule I or II narcotic, and 300 grams or 1,000 dosage units of MDMA. The statute names fentanyl but not its derivatives or analogues.",
+   "text": "Drug trafficking bars the program. This line does not settle whether the drug and amount qualify. The thresholds are 100 grams of a Schedule I or II narcotic other than fentanyl, and 300 grams or 1,000 dosage units of MDMA. Check the lab report for the drug and for the weight of the whole mixture.",
    "needs": "the actual drug and weight or count meet the trafficking threshold",
+   "relief": "The prosecutor can ask the court to waive the bar, § 4104(a)(2). The victim gets notice and can be heard, and the court can refuse.",
    "authority": [
     {
      "cite": "61 Pa.C.S. § 4103",
@@ -962,7 +1040,79 @@
     }
    ],
    "confidence": "high",
-   "note": "The listing groups fentanyl with its derivatives and analogues, which § 4103 does not name. Lines for fewer than 50 pills are left out because each pill would have to weigh more than 2 grams to reach 100 grams."
+   "note": "Lines for fewer than 50 pills are left out because each pill would have to weigh more than 2 grams to reach 100 grams."
+  },
+  {
+   "id": "tp-fentanyl-under",
+   "area": "sentencing",
+   "subject": "treatment-program",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "desc": "fentanyl[^(]*\\(1-<10 g\\)"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Fentanyl under 10 grams: no program bar, unless it is carfentanil",
+   "text": "Drug trafficking bars the program. It starts at 10 grams of fentanyl and at 1 gram of carfentanil, weighed as the whole mixture. This line is under 10 grams, so the amount is a bar only if the drug is carfentanil. Check the lab report for the drug and for the weight of the whole mixture. This settles only the amount. Every other condition is a separate question.",
+   "needs": "the drug is carfentanil and the whole mixture weighs 1 gram or more",
+   "relief": "The prosecutor can ask the court to waive the bar, § 4104(a)(2). The victim gets notice and can be heard, and the court can refuse.",
+   "authority": [
+    {
+     "cite": "61 Pa.C.S. § 4103",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "61 Pa.C.S. § 4104",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.004.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The listing groups fentanyl with its derivatives and analogues. Section 4103 names fentanyl and carfentanil and no other derivative or analogue. Another analogue can still be a Schedule I narcotic, with a bar from 100 grams."
+  },
+  {
+   "id": "tp-fentanyl-over",
+   "area": "sentencing",
+   "subject": "treatment-program",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "35:780-113(a)(14)",
+      "35:780-113(a)(30)"
+     ],
+     "desc": "fentanyl[^(]*\\((50-<100|10-<50) g\\)"
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Program bar at this weight if the drug is fentanyl or carfentanil",
+   "text": "Drug trafficking bars the program. It starts at 10 grams of fentanyl and at 1 gram of carfentanil, weighed as the whole mixture. This line is over both. The statute names no other derivative or analogue of fentanyl, and the listing groups them together. Check the lab report for the drug and for the weight of the whole mixture.",
+   "needs": "the drug is fentanyl or carfentanil, and not another derivative or analogue",
+   "relief": "The prosecutor can ask the court to waive the bar, § 4104(a)(2). The victim gets notice and can be heard, and the court can refuse.",
+   "authority": [
+    {
+     "cite": "61 Pa.C.S. § 4103",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.003.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "61 Pa.C.S. § 4104",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.041.004.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "The listing groups fentanyl with its derivatives and analogues. Section 4103 names fentanyl and carfentanil and no other derivative or analogue. Another analogue can still be a Schedule I narcotic, with a bar from 100 grams."
   },
   {
    "id": "tp-listed-facts",
@@ -1060,6 +1210,7 @@
    "title": "State Drug Treatment Program possible on a state sentence",
    "text": "This is a 24-month state program for a drug-related offense. The minimum must be 2 years or less, or 5 years or less with no more than 2 left to serve. The Department assesses and decides placement. A weapon enhancement or a violent history bars it. If the prosecutor objects, the judge must exclude the person.",
    "needs": "the offense was drug-related, the sentence is to state prison, and the person consents and is found eligible",
+   "relief": "Before disclosing treatment records, check the confidentiality law that applies, the permitted purpose and any required order. A sentencing proceeding alone is not authorization to release records.",
    "except": [
     {
      "cov": true
@@ -1410,9 +1561,9 @@
    ],
    "inchoate": "yes",
    "title": "Fourth or later DUI: mandatory jail may bar restrictive probation",
-   "text": "The restrictive DUI probation statute covers a first, second or third offense. Where a mandatory minimum applies, sentencing alternatives are allowed only if that statute permits them. A fourth or later DUI with a mandatory minimum appears to fall outside it.",
+   "text": "Check the number of earlier offenses first. The restrictive DUI probation route in § 9763(c) covers a first, second or third offense, so a fourth or later DUI with mandatory jail appears to fall outside it. Do not promise a substitute for the jail minimum. A guideline range that mentions restrictive conditions makes nobody eligible.",
    "confidence": "medium",
-   "note": "Stotelmyer was read on FindLaw. No decision on a fourth DUI under the current statute was found.",
+   "note": "Section 9721(a.1)(1) closes only the alternatives in § 9721(a) to a mandatory minimum, unless § 9763 opens them. Stotelmyer, read on FindLaw, applied an earlier intermediate punishment statute in a drug case. What it says about DUI supports caution. No decision on a fourth DUI under the current statute was found.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9763(c)",
@@ -1421,7 +1572,7 @@
      "read": true
     },
     {
-     "cite": "42 Pa.C.S. § 9721(a.1)(1)",
+     "cite": "42 Pa.C.S. § 9721(a.1)(1)–(3)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.021.000..HTM",
      "weight": "binding",
      "read": true
@@ -1432,7 +1583,8 @@
      "weight": "binding",
      "read": true
     }
-   ]
+   ],
+   "relief": "Three things do not depend on that route, so test each by itself: the State Drug Treatment Program, the State Motivational Boot Camp and an RRRI minimum, § 9721(a.1)(2), (3)."
   },
   {
    "id": "rp-listed-facts",
@@ -1688,6 +1840,7 @@
     }
    ],
    "inchoate": "depends",
+   "unconvicted": true,
    "title": "Not eligible for ARD: victim under 18",
    "text": "The prosecutor may not recommend ARD, and the court may not approve it, for rape, involuntary deviate sexual intercourse or aggravated indecent assault when the victim was under 18.",
    "needs": "the bar is read to reach an attempt, solicitation or conspiracy, which it does not mention",
@@ -1717,6 +1870,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "Not eligible for ARD if the victim was under 18",
    "text": "The prosecutor may not recommend ARD, and the court may not approve it, for rape, involuntary deviate sexual intercourse or aggravated indecent assault when the victim was under 18.",
    "needs": "the victim was under 18",
@@ -1764,6 +1918,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "ARD is barred for a DUI or interlock charge in three situations",
    "text": "A § 3802 guilty finding or ARD acceptance within 10 years of this offense bars ARD, unless that charge was the person’s first § 3802 offense and an ungraded § 3802(a)(2). A crash that killed or seriously injured someone else, or a passenger under 14, also bars it. Otherwise the prosecutor may submit the case, the defendant must agree, and the judge may refuse. § 3807(a); Pa.R.Crim.P. 313.",
    "needs": "a guilty finding or an ARD acceptance on a § 3802 charge fell within 10 years of this offense, someone else was killed or seriously injured, or a passenger was under 14",
@@ -1805,6 +1960,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "ARD instead of a conviction: a choice, with no right to it",
    "text": "None of the three bars in § 3807(a)(2) fits what was entered. That leaves the choice to others. The prosecutor may decline to submit the case. The judge must ask on the record whether the defendant accepts knowingly and voluntarily, and may refuse the program. § 3807(a)(1), (a.1); Pa.R.Crim.P. 313.",
    "needs": "the attorney for the Commonwealth submits the case for ARD, the defendant agrees, and the judge approves it",
@@ -1848,6 +2004,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "ARD is barred for boating under the influence in three situations",
    "text": "A guilty finding or ARD acceptance within 10 years of this offense, on a charge under § 5502 or for DUI under 75 Pa.C.S. § 3802, bars ARD. The one exception is a first offense that was an ungraded § 3802(a)(2). An accident that killed or seriously injured someone else, or a passenger under 14 in the watercraft, also bars it. Otherwise the prosecutor may submit the case, and the judge may refuse. § 5502(b.2).",
    "needs": "a guilty finding or an ARD acceptance for boating under the influence or DUI fell within 10 years of this offense, someone else was killed or seriously injured, or a passenger was under 14",
@@ -1881,6 +2038,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "License suspension with DUI ARD: none to 90 days",
    "text": "If ARD is granted, there is no suspension below .10. It is 30 days from .10 to below .16. It is 60 days at .16 or higher, when the level is unknown, for a drug DUI, or after an accident with injury or property damage. It is 90 days if the driver was a minor.",
    "needs": "the person is accepted into ARD instead of being convicted",
@@ -1927,6 +2085,7 @@
     "lic-dui-ard"
    ],
    "inchoate": "no",
+   "unconvicted": true,
    "title": "No ARD for this DUI: someone else was killed or seriously injured",
    "text": "A DUI cannot be submitted for ARD if the accident killed or seriously injured someone other than the driver. Another charge here is for such a crash, so ARD is barred if the two come from the same event. If they come from separate events, the ordinary rules on DUI ARD apply instead.",
    "note": "§ 3807(a)(2)(ii). The bar covers a charge brought under Chapter 38. ARD for the crash charge itself is a separate question.",
@@ -1951,6 +2110,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "ARD only if the prosecutor moves for it",
    "text": "ARD is a pretrial program that avoids a conviction. Only the attorney for the Commonwealth can move for it, and the court must approve. No statute found bars ARD for this charge by name. Each county has its own policy.",
    "needs": "the district attorney agrees to move for ARD and the court approves",
@@ -1981,6 +2141,72 @@
     }
    ],
    "confidence": "high"
+  },
+  {
+   "id": "underage-safe-harbor",
+   "area": "sentencing",
+   "subject": "immunity",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6308"
+     ],
+     "summary": true
+    }
+   ],
+   "inchoate": "yes",
+   "unconvicted": true,
+   "title": "Immunity if the case began with a call for help",
+   "text": "No one may be prosecuted under § 6308(a) if the police learned of the violation only because the person called 911, campus security, the police or emergency services for someone who needed help at once to prevent death or serious bodily injury. The person who needed the help is covered too. An officer who already knew from another source, and any other crime, are not covered.",
+   "needs": "the caller reasonably believed that help was needed at once and was the first to report it, gave a name, and stayed until help had come and the caller was no longer needed",
+   "relief": "Check this before any plea or program. The protection of the person who needed help rests on a caller who qualifies.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6308.1(a) to (c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.008.001..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Read on December 27, 2026. Added by Act 80 of 2018. Section 6308.1(c) keeps a prosecution open where an officer learned of the offense before and independently of the call."
+  },
+  {
+   "id": "underage-alternative",
+   "area": "sentencing",
+   "subject": "alternative",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6308"
+     ],
+     "summary": true
+    }
+   ],
+   "inchoate": "yes",
+   "unconvicted": true,
+   "title": "A program can take the place of a conviction",
+   "text": "The magisterial district judge may admit the person to an adjudication alternative program or another disposition before judgment, and no guilty plea is needed. After the program is completed, the judge dismisses the charge and no fine is due. For underage alcohol this is open once: an earlier disposition of that kind closes it. It counts as a violation if there is a later one.",
+   "needs": "the person has had no earlier disposition before judgment for underage alcohol, and the judge agrees after hearing the facts",
+   "relief": "Ask for it before a plea. If the person does not complete the program without good cause, the charge goes on.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 6308(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.008.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 Pa.C.S. § 1520",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.015.020.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Read on December 27, 2026. The General Assembly notes that Pa.R.Crim.P. 1101(3) suspended § 1520 where it conflicts with the ARD rules. County programs were not reviewed."
   },
   {
    "id": "rc-felony-never",
@@ -2291,7 +2517,7 @@
    ],
    "inchoate": "yes",
    "title": "Drug Act record may seal automatically after 10 years",
-   "text": "A Drug Act conviction can seal automatically after 10 years if the sentence on this count was under 30 months minimum and under 60 months maximum. A petition to seal a felony after 10 years has the same limits and leaves out an F-1, an F-2 and a 20-year offense. Section 9122.3(a) lists convictions that end the 7-year automatic path for good. Whether they also end this 10-year path is not settled.",
+   "text": "A Drug Act conviction can seal automatically after 10 years if the sentence on this count was under 30 months minimum and under 60 months maximum. A petition to seal a felony then has the same limits. Whether the convictions that end the 7-year path, § 9122.3(a), also end this one is not settled. Confirm both ends of the sentence and the complete record. A ten-year period alone does not establish limited access.",
    "duration": "10 years",
    "needs": "the sentence on this count was under 30 months minimum and under 60 months maximum, there is no conviction in the waiting period for an offense punishable by a year or more, restitution is paid (for a petition, the $132 fee too), and no bar based on the person’s other convictions applies",
    "bars": [
@@ -2301,7 +2527,7 @@
     ],
     [
      "Bars a petition for good",
-     "murder, a first-degree felony or an offense punishable by 20 years or more"
+     "murder, a first-degree felony or an offense punishable by 20 years or more. A record of a second-degree felony is outside the petition too"
     ],
     [
      "Bars a petition for 15 years",
@@ -2370,7 +2596,65 @@
      ],
      "maxAtMost": 24
     }
-   ]
+   ],
+   "metBy": "drug-sentence"
+  },
+  {
+   "id": "rc-drug-over",
+   "area": "sentencing",
+   "subject": "record-clearing",
+   "status": "yes",
+   "match": [
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      "f",
+      "f-2",
+      "f-3",
+      ""
+     ],
+     "maxOver": 24
+    }
+   ],
+   "inchoate": "yes",
+   "metBy": "drug-sentence-over",
+   "insteadOf": [
+    "rc-drug-felony"
+   ],
+   "title": "This drug sentence is too long for sealing after 10 years",
+   "text": "The sentence entered for this count reaches a limit in § 9102: a minimum of 30 months or more, or a maximum of 60 months or more. So it is not a “qualifying offense.” The 10-year automatic path does not reach this record, and neither does the 10-year petition for a Drug Act felony. The felony also ends automatic sealing of the person’s misdemeanor records for good, § 9122.3(a)(2)(i).",
+   "duration": "No 10-year date",
+   "relief": "A conditional pardon brings limited access and an unconditional pardon brings expungement. A court may expunge at age 70 or later. Each has its own entry.",
+   "note": "§ 9102 (“qualifying offense”), read in the official text in December 2026: the definition leaves out an offense with a sentence of 30 months or more of imprisonment at the minimum, or 60 months or more at the maximum. Either limit alone is enough. The terms come from the lawyer’s entry for this count, never from a guideline figure. Which sentence counts after a revocation is not settled.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 9102",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 9122.2(a)(1.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 9122.1(a.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 9122.3(a)(2)(i)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high"
   },
   {
    "id": "rc-drug-ungraded-petition",
@@ -2391,7 +2675,7 @@
    ],
    "inchoate": "yes",
    "title": "Seven-year petition is disputed for this Drug Act record",
-   "text": "Section 9122.1(a) lets a court seal an “ungraded offense which carries a maximum penalty of no more than five years” after 7 years. Section 9122.1(a.1) puts a qualifying Drug Act offense among the felonies that need 10 years. Which one governs a Drug Act felony with no stated degree is not settled, and no decision was found. Do not rely on the 7-year date.",
+   "text": "Confirm the statutory maximum and legal classification before relying on a petition period. Above 5 years, § 9122.1(a) cannot apply. At 5 or less it reaches an “ungraded offense” after 7 years. Section 9122.1(a.1)(6) puts a qualifying Drug Act offense among the felonies that need 10, and § 106(b)(5) treats a felony with no stated degree as third degree. Which one governs is not settled. No decision was found.",
    "duration": "Not settled: 7 or 10 years",
    "except": [
     {
@@ -2404,7 +2688,7 @@
      "maxAtMost": 24
     }
    ],
-   "note": "§ 9122.1(a) read word for word on the General Assembly site on December 23, 2026: “a qualifying misdemeanor or an ungraded offense which carries a maximum penalty of no more than five years.”",
+   "note": "§ 9122.1(a) read word for word on the General Assembly site on December 23, 2026: “a qualifying misdemeanor or an ungraded offense which carries a maximum penalty of no more than five years.” § 106(b)(5) and (e) read on December 27, 2026. No decision applying § 9122.1(a) to a Drug Act felony was found. Question R28 for the attorney.",
    "authority": [
     {
      "cite": "18 Pa.C.S. § 9122.1(a)",
@@ -2419,6 +2703,12 @@
      "read": true
     },
     {
+     "cite": "18 Pa.C.S. § 106(b), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.001.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
      "cite": "18 Pa.C.S. § 9102",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM",
      "weight": "binding",
@@ -2426,6 +2716,71 @@
     }
    ],
    "confidence": "medium"
+  },
+  {
+   "id": "rc-drug-ungraded-over",
+   "area": "sentencing",
+   "subject": "record-clearing",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      "f",
+      ""
+     ],
+     "maxAtMost": 60
+    }
+   ],
+   "inchoate": "yes",
+   "title": "Seven-year petition is disputed for this Drug Act record",
+   "text": "Confirm the statutory maximum and legal classification before relying on a petition period. The sentence entered closes the 10-year petition for a qualifying Drug Act offense, § 9122.1(a.1)(6). What is left is § 9122.1(a), which reaches an “ungraded offense” with a maximum of 5 years or less after 7 years. Whether it reaches a felony that the Drug Act gives no degree is not settled. No decision was found.",
+   "duration": "Not settled: 7 years or no petition",
+   "except": [
+    {
+     "cite": [
+      "35:780-113"
+     ],
+     "grade": [
+      ""
+     ],
+     "maxAtMost": 24
+    }
+   ],
+   "note": "§ 9122.1(a) read word for word on the General Assembly site on December 23, 2026: “a qualifying misdemeanor or an ungraded offense which carries a maximum penalty of no more than five years.” § 106(b)(5) and (e) read on December 27, 2026. No decision applying § 9122.1(a) to a Drug Act felony was found. Question R28 for the attorney.",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 9122.1(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 9122.1(a.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 106(b), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.001.006.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 9102",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "metBy": "drug-sentence-over",
+   "insteadOf": [
+    "rc-drug-ungraded-petition"
+   ]
   },
   {
    "id": "rc-fifteen",
@@ -2977,6 +3332,35 @@
    ],
    "confidence": "high",
    "note": "Read on December 25, 2026. Section 9122.3(b) bars limited access to “an otherwise qualifying conviction” beside a conviction in the same case for an offense punishable by five or more years or one listed in subsection (a). The app follows those words. Section 9122.2(a)(3), for a summary offense, does not name the exceptions of § 9122.3, as (a)(1) and (1.1) do, and no decision on that difference was found."
+  },
+  {
+   "id": "rc-underage-expunge",
+   "area": "sentencing",
+   "subject": "record-clearing",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:6308"
+     ],
+     "summary": true
+    }
+   ],
+   "inchoate": "yes",
+   "title": "At 21, a petition clears this conviction",
+   "text": "A person convicted for a violation at 18 or older may petition the court of common pleas in the county of the conviction once the person is 21 and has met every term of the sentence. The court must then expunge the criminal record and PennDOT’s records of the conviction. No five-year wait applies. It does not happen by itself. A violation before age 18 needs a check of its own.",
+   "needs": "the person was at least 18 on the day of the violation, is now at least 21 and has met every term of the sentence",
+   "duration": "From age 21, by petition",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 9122(a)(3)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "high",
+   "note": "Read on December 27, 2026. The paragraph still names a license suspension under former § 6310.4, which was repealed. The automatic sealing of a summary record after 5 years has its own entry and is no expungement."
   },
   {
    "id": "rc-misd-petition",
@@ -3724,7 +4108,8 @@
      {
       "cite": [
        "35:780-113"
-      ]
+      ],
+      "overTerm": false
      }
     ]
    },
@@ -3732,7 +4117,7 @@
     "rc-automatic"
    ],
    "title": "Another conviction here leaves only a petition to seal this record",
-   "text": "A felony that is not a § 780-113 drug offense ends automatic sealing of a person’s misdemeanors. So does a conviction in the same case for an offense punishable by 5 years or more, or for one that involves danger to the person, the family, firearms, registration, corruption of minors or cruelty to an animal. A petition is still allowed after 7 years free of conviction for an offense punishable by a year or more.",
+   "text": "A felony ends automatic sealing of a person’s misdemeanors, a § 780-113 felony only with a sentence at or over a limit in § 9102. So does a conviction in the same case that carries 5 years or more, or that involves danger to the person, the family, firearms, registration, corruption of minors or cruelty to an animal. A petition stays open after 7 years free of conviction for an offense punishable by a year or more.",
    "duration": "7 years",
    "needs": "there is no conviction in the waiting period for an offense punishable by a year or more, restitution and the $132 fee are paid, and no other conviction bars it",
    "bars": [
@@ -3865,7 +4250,8 @@
      {
       "cite": [
        "35:780-113"
-      ]
+      ],
+      "overTerm": false
      }
     ]
    },
@@ -3924,8 +4310,8 @@
     "rc-other-petition",
     "rc-other-fifteen-automatic"
    ],
-   "title": "Other convictions here bar sealing this record by waiting",
-   "text": "Two convictions here together bar sealing. The Drug Act offense punishable by 20 years or more bars every petition to seal, and another conviction in this case ends automatic sealing. No waiting period changes either. The conviction stays public unless a pardon or a court order on another path changes that.",
+   "title": "Another conviction here bars sealing this record by waiting",
+   "text": "A Drug Act offense punishable by 20 years or more bars every petition to seal. Automatic sealing is closed too, by another conviction in this case or by a drug sentence of 30 months or more minimum or 60 or more maximum. No waiting period changes either. The conviction stays public unless a pardon or a court order on another path changes that.",
    "duration": "No waiting period opens sealing",
    "relief": "A conditional pardon brings limited access and an unconditional pardon brings expungement. A court may expunge at age 70 or later. Each has its own entry.",
    "authority": [
@@ -4071,7 +4457,34 @@
      "read": true
     }
    ],
-   "confidence": "high"
+   "confidence": "high",
+   "needs": "the waiting period has passed (7 years free of conviction for an offense punishable by a year or more, or 5 years after the judgment for a summary record), restitution is paid (for a petition, the $132 fee too), and no other conviction bars it",
+   "bars": [
+    [
+     "Bars the 7-year automatic path for good",
+     "a felony (a § 780-113 drug felony only if its sentence had a minimum of 30 months or more or a maximum of 60 months or more), an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515, any two offenses punishable by more than 2 years, or any four punishable by a year or more"
+    ],
+    [
+     "Bars a petition for good",
+     "murder, a first-degree felony or an offense punishable by 20 years or more"
+    ],
+    [
+     "Bars a petition for 15 years",
+     "a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more"
+    ],
+    [
+     "Bars a petition for 10 years",
+     "any two offenses punishable by more than 2 years"
+    ],
+    [
+     "How to count",
+     "this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies"
+    ],
+    [
+     "An order that a court vacated",
+     "an earlier order for limited access that a court vacated under § 9122.4 also keeps the record out of automatic sealing"
+    ]
+   ]
   },
   {
    "id": "rc-other-drug-automatic",
@@ -4131,7 +4544,8 @@
      {
       "cite": [
        "35:780-113"
-      ]
+      ],
+      "overTerm": false
      }
     ]
    },
@@ -4139,7 +4553,7 @@
     "rc-automatic"
    ],
    "title": "Automatic sealing is unsettled because of another conviction here",
-   "text": "A non-drug felony, or one of six offenses such as indecent exposure, ends the 7-year automatic path for good. Whether it also closes the separate 10-year path for Drug Act records is not settled. A petition after 7 years is separate. One of the six, or a violent, family, firearm or registration felony, bars every petition for 15 years. Whether § 9122.3(c) lifts that bar is not settled.",
+   "text": "A felony ends the 7-year automatic path for good, a Drug Act felony only with a sentence at or over a limit in § 9102. So does one of six offenses such as indecent exposure. Whether this also closes the 10-year path for Drug Act records is not settled. A petition is separate. One of the six, or a violent, family, firearm or registration felony, bars it for 15 years. Whether § 9122.3(c) lifts that is not settled.",
    "note": "Read word for word on the General Assembly site on December 24, 2026. §§ 9122.1(b)(2), 9122.2(a)(1), (1.1), 9122.3(a). The six are 18 Pa.C.S. §§ 3127, 3129, 4915.1 or 4915.2, 5122, 5510 and 5515. No decision on the point was found.",
    "authority": [
     {
@@ -4161,7 +4575,30 @@
      "read": true
     }
    ],
-   "confidence": "high"
+   "confidence": "high",
+   "needs": "there is no conviction in the waiting period for an offense punishable by a year or more, and restitution is paid (for a petition, the $132 fee too)",
+   "bars": [
+    [
+     "Bars a petition for good",
+     "murder, a first-degree felony or an offense punishable by 20 years or more"
+    ],
+    [
+     "Bars a petition for 15 years",
+     "a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more"
+    ],
+    [
+     "Bars a petition for 10 years",
+     "any two offenses punishable by more than 2 years"
+    ],
+    [
+     "How to count",
+     "this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies"
+    ],
+    [
+     "An order that a court vacated",
+     "an earlier order for limited access that a court vacated under § 9122.4 also keeps the record out of automatic sealing"
+    ]
+   ]
   },
   {
    "id": "rc-other-drug-petition-both",
@@ -4353,10 +4790,10 @@
     "rc-automatic"
    ],
    "title": "Automatic sealing is unsettled beside another offense here",
-   "text": "Another offense in this case is punishable by 5 years or more, or is in a group listed in § 9122.3(a). That ends automatic sealing for other records here. Section 9122.3(b) adds that it “shall not apply to a qualifying offense.” Whether those words protect this Drug Act record, or only keep a drug conviction from blocking other records, is not settled. A petition is separate, and some convictions bar or delay it.",
+   "text": "A companion conviction may affect this record. Review the linked dispositions before giving a date. One in the same case that carries 5 years or more, or is listed in § 9122.3(a), can end automatic sealing. Section 9122.3(b) says this “shall not apply to a qualifying offense.” Whether that protects this Drug Act record, or only stops a drug conviction from blocking others, is not settled. A petition is separate.",
    "authority": [
     {
-     "cite": "18 Pa.C.S. § 9122.3(b)",
+     "cite": "18 Pa.C.S. § 9122.3(a), (a.1), (b)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.003..HTM",
      "weight": "binding",
      "read": true
@@ -4378,10 +4815,51 @@
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 9122.4",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.004..HTM",
+     "weight": "binding",
+     "read": true
     }
    ],
    "confidence": "medium",
-   "note": "§§ 9102 (“qualifying offense”), 9122.3(b), read in the official text in December 2026. No decision on the last sentence of § 9122.3(b) was found. Question R29 for the attorney."
+   "note": "§§ 9102 (“qualifying offense”), 9122.3(b), read in the official text in December 2026. No decision on the last sentence of § 9122.3(b) was found. Question R29 for the attorney.",
+   "needs": "there is no conviction in the 7 years for an offense punishable by a year or more, restitution is paid (for a petition, the $132 fee too), and no other conviction bars it",
+   "bars": [
+    [
+     "Check for each conviction by itself",
+     "its grade, its maximum, its docket and its offense tracking number"
+    ],
+    [
+     "Bars the 7-year automatic path for good",
+     "a felony (a § 780-113 drug felony only if its sentence had a minimum of 30 months or more or a maximum of 60 months or more), an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515, any two offenses punishable by more than 2 years, or any four punishable by a year or more"
+    ],
+    [
+     "Bars a petition for good",
+     "murder, a first-degree felony or an offense punishable by 20 years or more"
+    ],
+    [
+     "Bars a petition for 15 years",
+     "a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more"
+    ],
+    [
+     "Bars a petition for 10 years",
+     "any two offenses punishable by more than 2 years"
+    ],
+    [
+     "How to count",
+     "this conviction counts toward those numbers when its own maximum is long enough. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies"
+    ],
+    [
+     "An order that a court vacated",
+     "an earlier order for limited access that a court vacated under § 9122.4 also keeps the record out of automatic sealing"
+    ],
+    [
+     "The 10-year path for a Drug Act record",
+     "is separate, § 9122.2(a)(1.1), and has the limits on the sentence in § 9102. Whether the companion conviction reaches it is not settled either"
+    ]
+   ]
   },
   {
    "id": "rc-other-drug-sentence",
@@ -4567,7 +5045,8 @@
      {
       "cite": [
        "35:780-113"
-      ]
+      ],
+      "overTerm": false
      }
     ]
    },
@@ -4575,10 +5054,10 @@
     "rc-drug-felony"
    ],
    "title": "10-year automatic sealing is unsettled beside a conviction here",
-   "text": "A Drug Act record can seal automatically after 10 years if the sentence on this count was under 30 months minimum and under 60 months maximum. Another conviction here is of a kind that § 9122.3 treats as a bar, and whether that closes this path is not settled. A petition to seal a felony after 10 years has the same limits. Murder, a first-degree felony or a 20-year offense bars it for good, and others delay it.",
+   "text": "No date can be given. Another conviction here is of a kind that § 9122.3 treats as a bar. That section names the 7-year path, and whether it also closes this 10-year one is not settled. The monthly list of records to seal, § 9122.2(b)(1), names only the 7-year records, so confirm that this one is processed. A petition is a separate path. Confirm both ends of the sentence and the complete record.",
    "authority": [
     {
-     "cite": "18 Pa.C.S. § 9122.2",
+     "cite": "18 Pa.C.S. § 9122.2(a)(1.1), (b)(1)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.002..HTM",
      "weight": "binding",
      "read": true
@@ -4596,14 +5075,54 @@
      "read": true
     },
     {
-     "cite": "18 Pa.C.S. § 9122.1",
+     "cite": "18 Pa.C.S. § 9122.1(a.1), (b), (b.1)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 9122.4",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.091.022.004..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 106(b)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.001.006.000..HTM",
      "weight": "binding",
      "read": true
     }
    ],
    "confidence": "medium",
-   "note": "§ 9122.2(a)(1.1) is “subject to the exceptions under section 9122.3,” but § 9122.3(a) names only § 9122.2(a)(1) records, and § 9122.3(b) “shall not apply to a qualifying offense.” No decision was found. Questions R29 and R30 for the attorney. This path and the petition are two answers for one record."
+   "note": "§ 9122.2(a)(1.1) is “subject to the exceptions under section 9122.3,” but § 9122.3(a) names only § 9122.2(a)(1) records, and § 9122.3(b) “shall not apply to a qualifying offense.” No decision was found. Questions R29 and R30 for the attorney. This path and the petition are two answers for one record.",
+   "metBy": "drug-sentence",
+   "needs": "the sentence on this count was under 30 months minimum and under 60 months maximum, there is no conviction in the 10 years for an offense punishable by a year or more, and restitution is paid (for a petition, the $132 fee too)",
+   "bars": [
+    [
+     "May end this path, not settled",
+     "a felony (a § 780-113 drug felony only if its sentence had a minimum of 30 months or more or a maximum of 60 months or more), an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515, any two offenses punishable by more than 2 years, or any four punishable by a year or more"
+    ],
+    [
+     "Bars a petition for good",
+     "murder, a first-degree felony or an offense punishable by 20 years or more. A record of a second-degree felony is outside the petition too"
+    ],
+    [
+     "Bars a petition for 15 years",
+     "a felony, or an offense punishable by 7 years or more, that involves danger to the person, the family, firearms or a registrable sexual offense; an offense under 18 Pa.C.S. § 3127, 3129, 4915.1, 4915.2, 5122, 5510 or 5515; or any four punishable by 2 years or more"
+    ],
+    [
+     "How to count",
+     "this conviction counts as one of the two and one of the four. Counts on one docket with one offense tracking number are one conviction, except for automatic sealing where the docket holds more than two felonies"
+    ],
+    [
+     "A drug felony with a maximum over 7 years",
+     "where the Drug Act gives it no degree, whether 18 Pa.C.S. § 106(b) makes it a felony of the first or second degree, which a petition leaves out, is not settled"
+    ],
+    [
+     "An order that a court vacated",
+     "an earlier order for limited access that a court vacated under § 9122.4 also keeps the record out of automatic sealing"
+    ]
+   ]
   },
   {
    "id": "rc-unknown",
@@ -5788,7 +6307,7 @@
    "title": "Early probation review at 2 years or halfway",
    "text": "For probation imposed on or after June 11, 2024 for a misdemeanor, the person is eligible for a review conference after 2 years or half of the term, whichever is sooner. It is due within 60 days after that. The court ends probation unless the statute gives a reason to continue. Consecutive terms are added together, and 4 years applies instead of 2 with a felony or with separate conduct in separate episodes.",
    "duration": "Not before 12 months from the original sentencing date",
-   "needs": "probation is imposed for this offense",
+   "needs": "the conviction is a misdemeanor and probation is imposed for it",
    "except": [
     {
      "cov": true
@@ -6329,6 +6848,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "Criminal justice enhancement cost of $50 if the case ends in ARD",
    "text": "A $50 cost is charged in each judicial proceeding where the defendant accepts ARD, whatever the offense.",
    "needs": "the case ends in ARD",
@@ -6511,8 +7031,10 @@
     },
     {
      "cite": [
+      "18:2709",
       "18:3929",
-      "18:5503"
+      "18:5503",
+      "18:6308"
      ],
      "summary": true
     }
@@ -6657,6 +7179,7 @@
     }
    ],
    "inchoate": "depends",
+   "unconvicted": true,
    "title": "Emergency medical services cost of $50 if the case ends in ARD",
    "text": "ARD for a DUI charge carries a $50 emergency medical services cost, on top of the other costs of the program. It is separate from the $20 cost of § 3121. No source that was read says whether both apply, so this app does not add them together.",
    "needs": "the case ends in ARD",
@@ -6988,11 +7511,11 @@
    ],
    "inchoate": "yes",
    "title": "Child Victim Recovery Fee starting April 20, 2027",
-   "text": "A new law requires the court to add a Child Victim Recovery Fee for each registrable sexual offense. The fee is $1,000 for a felony and $400 for a misdemeanor. It is $250 for ARD or another diversion program. It takes effect April 20, 2027. The law does not say whether it reaches offenses committed before that date.",
+   "text": "A court of common pleas must add a Child Victim Recovery Fee for each offense listed in § 9799.14: $1,000 for a felony, $400 for a misdemeanor. In ARD or another diversion program it is $250 each, set at acceptance, and must be paid to finish the program. It is apart from any fine and may not reduce restitution, which comes first. It takes effect April 20, 2027. Whether it reaches earlier offenses is not stated.",
    "needs": "the conviction or diversion comes on or after April 20, 2027",
    "authority": [
     {
-     "cite": "Act 84 of 2026, §§ 2, 3, 10",
+     "cite": "Act 84 of 2026, §§ 2, 3(a) to (e), 10",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0084..HTM",
      "weight": "binding",
      "read": true
@@ -7112,6 +7635,7 @@
     }
    ],
    "inchoate": "depends",
+   "unconvicted": true,
    "title": "No probation without verdict while this charge is open",
    "text": "The court may not place a person on probation without verdict while a charge under clause (14), (30) or (37) of § 780-113(a) is pending. The bar follows the person, so a plea to simple possession does not open this route as long as this charge stands. Whether it opens once this charge is withdrawn, dismissed or amended is not settled.",
    "needs": "the bar reaches an attempt, a solicitation or a conspiracy, which is charged under the Crimes Code and which the statute does not mention",
@@ -7164,6 +7688,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "Probation without verdict: conditions to check",
    "text": "After a guilty or no contest plea to a nonviolent Drug Act offense the court may place the person on probation without a verdict. It may refuse even when every condition is met. Completion brings discharge and dismissal, which is not a conviction under state law. Federal immigration law still treats it as a conviction. After a violation the court may enter judgment and sentence, or continue the probation.",
    "needs": "the plea, the proof of drug dependency, the person’s earlier record and every pending charge meet § 780-117, and the court agrees",
@@ -7255,6 +7780,7 @@
     "pwv-route"
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "No probation without verdict beside the other drug charge",
    "text": "Another charge in this case is under clause (14), (30) or (37) of § 780-113(a). While that charge is pending the court may not place the person on probation without verdict, for this offense either. Whether the route opens once that charge is withdrawn, dismissed or amended is not settled.",
    "relief": "Section 780-118 is a separate treatment route before trial for a nonviolent crime. It needs the agreement of the Commonwealth and the court.",
@@ -7282,5 +7808,5 @@
    "confidence": "high"
   }
  ],
- "coverage": "This app has no line for unlawful towing, 18 Pa.C.S. § 7332, in effect since December 17, 2026. The section sets fines only and states no grade. Does not cover county ARD policies, treatment courts, county fees, monthly supervision fees, the smaller surcharges on other Vehicle Code violations (75 Pa.C.S. § 6506(a)(1), (8), (9)), merger of specific offense pairs, sentences run together across cases, or effects of a particular prior record. On a summary offense the only cost it names is the emergency medical services cost. Probation without verdict is shown as conditions to check, and no result says that a person qualifies for it. Restitution, and judgments for fines and costs, are covered under Family, housing and civic life. Record clearing covers sealing and expungement after a conviction, under 18 Pa.C.S. §§ 9122 to 9122.3. It does not cover charges that ended without a conviction, ARD, juvenile records, convictions in federal court or other states, or how to apply for a pardon."
+ "coverage": "Unlawful towing, 18 Pa.C.S. § 7332, in effect since December 17, 2026, is here with its fines and the impoundment of a tow truck. The section states no grade and no jail term, so no score, no maximum and no general consequence is shown for it. Does not cover county ARD policies, treatment courts, county fees, monthly supervision fees, the smaller surcharges on other Vehicle Code violations (75 Pa.C.S. § 6506(a)(1), (8), (9)), merger of specific offense pairs, sentences run together across cases, or effects of a particular prior record. On a summary offense the only cost it names is the emergency medical services cost. Probation without verdict is shown as conditions to check, and no result says that a person qualifies for it. Restitution, and judgments for fines and costs, are covered under Family, housing and civic life. Record clearing covers sealing and expungement after a conviction, under 18 Pa.C.S. §§ 9122 to 9122.3. It does not cover charges that ended without a conviction, ARD, juvenile records, convictions in federal court or other states, or how to apply for a pardon."
 }

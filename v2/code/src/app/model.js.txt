@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Turns the engine's output into what the screens and reports show. No legal figure is defined here. */
 import {
   Logic,
@@ -20,8 +20,8 @@ import {
   ownKnown,
   specOf,
 } from '../engine/index.mjs';
-import { convicted, matchRules, together } from '../engine/consequences.mjs';
-import { anyGrade } from '../engine/grading.mjs';
+import { convicted, matchRules, ofSentence, together } from '../engine/consequences.mjs';
+import { anyGrade, gradeWords } from '../engine/grading.mjs';
 import { lineNotes, phoneToo, scoredBy, crashNote, childNote, weaponNote } from '../engine/notes.mjs';
 import { measureNote } from '../engine/fines.mjs';
 import {
@@ -33,22 +33,38 @@ import {
   openFindings,
   questionsOf,
   unansweredNote,
+  weaponOn,
+  weaponSaid,
 } from '../engine/findings.mjs';
 import { ANOTHER, finish, reword } from '../engine/sums.mjs';
+import { SAYS } from '../engine/accepted.mjs';
 import { after } from '../engine/after.mjs';
-import { scenarios, beside, linesOf, altName, altText, other } from '../engine/scenarios.mjs';
+import {
+  scenarios,
+  beside,
+  linesOf,
+  altName,
+  altText,
+  other,
+  bothScores,
+  scoreName,
+  eitherWords,
+  eitherOf,
+} from '../engine/scenarios.mjs';
 import { arrange, eventsOf, laterLine } from '../engine/events.mjs';
 import { eventWord, kindOf } from '../engine/same-event.mjs';
-import { priors } from '../engine/history.mjs';
+import { entered, numberRuled, priors } from '../engine/history.mjs';
 import { DUI_ASKS, mattersOf, priorCount } from '../engine/dui-priors.mjs';
 import { asksEarlier } from '../engine/dui-after.mjs';
+import { lineWords, readingOf } from '../engine/dui-lines.mjs';
 import { FAMILY, movesOf } from '../engine/branches.mjs';
 import { duiRaised, priorsRaise } from '../engine/raised.mjs';
 import { GLOSS, daysOf, exact, span } from '../engine/spans.mjs';
 import { idOf } from '../engine/registry.mjs';
 import { departs, departure, unlistedNotes } from '../engine/omnibus.mjs';
 import { filedUnder } from '../engine/diversion.mjs';
-import { COUNT, DUI_ORDER, EARLIER } from './questions.js';
+import { COUNT, DUI_ORDER, EARLIER, reasonOf } from './questions.js';
+import { outOf } from '../engine/prior.mjs';
 import { pleaOf } from './hearing.js';
 import { idsOf, isOut, noSentence, outcomeOf, stateOf } from './counts.js';
 import { asksFor } from './asks.js';
@@ -56,19 +72,23 @@ import { dutyView } from './duties.js';
 import { promptsFor } from './immigration.js';
 import { sideOf } from './side.js';
 import { apartOf } from './risks.js';
-import { nowHere } from '../engine/calendar.mjs';
+import { noDay, nowHere, realDay } from '../engine/calendar.mjs';
 import { rules, boards, covered } from './data.js';
 import {
   closedBy,
-  closedNote,
+  closedNotes,
   datesFor,
   figureMarks,
   isClosed,
+  lacksLaw,
   markRule,
   markRules,
   marksOf,
+  oddDayNote,
   uncompared,
+  uncomparedBy,
 } from './currency.js';
+import { drivesOf, isHeld, misfitBy, misfitNote } from './misfit.js';
 import { acquittalNote } from './remaining.js';
 import { AREAS, ASK, FLAGS, SUBJECTS, JOBS, HEALTH, STATUS, areaOf, subjectOf, subjectsFor, RANK } from './areas.js';
 import { FOOTNOTES, TOPIC_TEXT } from '../data/text.js';
@@ -94,7 +114,7 @@ export const shortCite = c =>
   String(c || '')
     .replace(' Pa.C.S. § ', ' § ')
     .replace(' P.S. § ', ' P.S. § ');
-/* At the end of a line a section sign never parts from its number, a title number from its code, a charge from its number, a tier from its number, a number from its years, months or days, a day from its month or year, one end of a range from the other, or the two halves of a grade such as F-1 or a docket number. */
+/* At the end of a line a section sign never parts from its number, a title number from its code, a charge from its number, a tier from its number, an hour from its a.m., a number from its years, months or days, a day from its month or year, one end of a range from the other, or the two halves of a grade such as F-1 or a docket number. */
 const MONTH =
     'January|February|March|April|May|June|July|August|September|October|November|December|(?:Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\\.',
   DATE = new RegExp(`\\b(${MONTH}) (\\d{1,2}), (?=\\d{4}\\b)`, 'g'),
@@ -109,6 +129,7 @@ export const whole = s =>
     .replace(/\bTier (?=[IVX]+\b)/g, 'Tier\u00a0')
     .replace(/([Cc]harges\u00a0\d+(?:, \d+)*) and (?=\d)/g, '$1\u00a0and\u00a0')
     .replace(/(\d) (?=(?:year|month|day|hour)s?\b)/g, '$1\u00a0')
+    .replace(/(:\d\d) (?=[ap]\.m\.)/g, '$1\u00a0')
     .replace(/(\d) to (?=\d)/g, '$1\u00a0to\u00a0')
     .replace(/\b(plus|and) (?=\d+ more\b)/g, '$1\u00a0')
     .replace(/(\d) (?=more\b)/g, '$1\u00a0')
@@ -122,7 +143,7 @@ const tied = s =>
     .replace(/(\d|\b[A-Z])-(?=\d)/g, '$1-\u2060')
     .replace(/(\d)-(?=(?:year|month|day|hour)\b)/g, '$1-\u2060')
     .replace(/(\d)–(?=\d)/g, '$1–\u2060');
-/* On the smallest phones in twice the usual type a date or a long citation is wider than its column. There it breaks before the year, between two sections or between two parentheses, and so never inside a number. room.js sets this. */
+/* On a phone in twice the usual type a date, a range, a list of charges or a long citation is wider than its column. There it breaks before the year, before “to” or “and”, between two sections or between two parentheses, and so never inside a number or a word. room.js sets this. */
 export const ties = { loose: false };
 const MONTH_YEAR_TIED = new RegExp(`\\b(${MONTH})\u00a0(?=\\d{4}\\b)`, 'g');
 const loosen = s =>
@@ -130,6 +151,8 @@ const loosen = s =>
     .replace(/(\d,)\u00a0(?=\d{4}\b)/g, '$1 ')
     .replace(MONTH_YEAR_TIED, '$1 ')
     .replace(/(§§\u00a0[\w.]+)\u00a0to\u00a0/g, '$1 to\u00a0')
+    .replace(/(\d)\u00a0to\u00a0(?=\d)/g, '$1 to\u00a0')
+    .replace(/([Cc]harges\u00a0\d+(?:, \d+)*)\u00a0and\u00a0(?=\d)/g, '$1 and\u00a0')
     .replace(/\)\u2060\(/g, ')(');
 export const nb = s => (typeof s !== 'string' ? s : ties.loose ? loosen(tied(s)) : tied(s));
 /* The search notes, except where they name a button the app does not have. */
@@ -139,7 +162,7 @@ const OWN_NOTE = {
   domestic:
     'Domestic violence is not a separate line in the listing, so choose the charge itself. Certain offenses against a family or household member score 2 points higher. Set it on the charge, under Facts that change the score. 204 Pa. Code § 303a.3(b)(5)(iv).',
   summary:
-    'The guidelines do not cover summary offenses. This app has a few of them, with their fines, jail terms and consequences and no range: disorderly conduct, a first retail theft under $150, driving while suspended, and reckless driving.',
+    'The guidelines do not cover summary offenses. This app has a few of them, with their fines, jail terms and consequences and no range: harassment, disorderly conduct, a first retail theft under $150, underage drinking, careless and reckless driving, an open container, and driving while suspended.',
   retail:
     'A first retail theft under $150 is a summary offense. It is here too, with its fine, jail term and consequences and no guideline range.',
   dus: 'Most charges of driving while suspended are summary offenses, which the guidelines do not cover. They are here too, with their fines, jail terms and consequences and no guideline range.',
@@ -403,7 +426,7 @@ export const aboutOf = (s, side = s.side) => {
   const about = {
       history: s.history || null,
       offense: (s.dates && s.dates.offense) || '',
-      sentencing: (s.dates && s.dates.sentencing) || '',
+      sentencing: realDay((s.dates && s.dates.sentencing) || ''),
       /* The drug charges as filed: some of them close probation without verdict while they stand (diversion.mjs). */
       filed: filedUnder(
         (s.charges || []).map(c => ({
@@ -413,10 +436,15 @@ export const aboutOf = (s, side = s.side) => {
       ),
       person: s.profile || null,
       ...datesFor(s),
+      ...scopesFor(s),
     },
-    beside = besideOf(s, side, about),
-    base = beside ? { ...about, beside } : about,
     on = listOf(s, side).filter(c => !isOut(c) && c.spec.offense !== undefined),
+    drives = drivesOf(on);
+  if (drives.length) about.drives = drives;
+  /* The convictions entered on the score sheet, while the score of the case is the one they give. */
+  if (s.prsBasis === 'worked' && s.counts && prsOf(s.counts) === s.prs) about.behind = s.counts;
+  const beside = besideOf(s, side, about),
+    base = beside ? { ...about, beside } : about,
     /* What the counts of this side tell the page of one charge (side.js). */
     told = l => ({ ...base, ...sideOf(l.map(c => rowAt(c, own(c) ?? s.prs, about)).filter(x => !x.row.none)) }),
     all = told(on);
@@ -426,18 +454,91 @@ export const aboutOf = (s, side = s.side) => {
     forOne: c => (c.spec.offense === undefined || on.some(x => x.uid === c.uid) ? all : told([...on, c])),
   };
 };
-/* An earlier DUI conviction that raised one count of this side, and that the case score still counts. The app knows of it once that count has a lower score of its own, or once the convictions behind the score were entered. Whether it has to be left out on the other counts too is an open question (engine/prior.mjs). */
+/* The counts of a case by their numbers. The same count as filed and in the offer is one count here. */
+const countsOf = s => {
+  const counts = new Map();
+  for (const l of [s.charges, s.offer]) {
+    const ids = idsOf(l);
+    (l || []).forEach((c, i) => counts.set(ids[i], [...(counts.get(ids[i]) || []), c]));
+  }
+  return [...counts];
+};
+/* The counts that a repeat-offender statute could reach, whatever is known about earlier convictions: [{ n, uid, charge, on }], where on holds the count as filed and in the offer. */
+export function carriersOf(s, kind) {
+  const bare = { ...ALONE, offense: (s.dates && s.dates.offense) || '', person: s.profile || null, ...datesFor(s) },
+    carries = c =>
+      !isOut(c) &&
+      c.spec.offense !== undefined &&
+      rowAt(c, own(c) ?? s.prs, bare).info.branches.some(b => b.family === kind);
+  return countsOf(s)
+    .map(([n, l]) => ({ n, on: l.filter(carries) }))
+    .filter(x => x.on.length)
+    .map(x => ({ ...x, uid: x.on[0].uid, charge: x.on[0] }));
+}
+/* Which counts a ruling on earlier convictions speaks for. It was made on a count, so it never reaches another one by itself.
+   → one entry for each statute with a ruling: counts, the ones that could carry it; tied, the numbers of the ones it was made on; open, whether that still has to be answered; at, the scope of each count as engine/history.mjs reads it, by uid; other, the scope of a charge that is only looked up. */
+export function rulingsOf(s) {
+  const h = s.history || {},
+    kinds = ['violent', 'sexual'].filter(k => numberRuled((h.ruling || {})[k]) !== null);
+  if (!kinds.length) return {};
+  const offense = (s.dates && s.dates.offense) || '',
+    counts = countsOf(s);
+  return Object.fromEntries(
+    kinds.map(kind => {
+      const covers = (h.covers || {})[kind] || [],
+        most = c => Math.max(...entered(h, kind, (c.facts || {}).offenseDate || offense).can),
+        can = carriersOf(s, kind),
+        tied = counts.filter(([, l]) => l.some(c => covers.includes(c.uid))).map(([n]) => n),
+        fits = can.filter(x => x.on.some(c => most(c) >= numberRuled(h.ruling[kind]))).map(x => x.n),
+        /* One count that could carry it needs no answer, unless the count that was named is gone. */
+        open = !tied.length && (can.length > 1 || covers.length > 0),
+        speaks = n =>
+          tied.length
+            ? tied.includes(n)
+              ? 'yes'
+              : 'no'
+            : !open
+            ? 'yes'
+            : !fits.length
+            ? 'none'
+            : fits.includes(n)
+            ? 'open'
+            : 'no',
+        at = Object.fromEntries(counts.flatMap(([n, l]) => l.map(c => [c.uid, speaks(n)])));
+      return [
+        kind,
+        {
+          counts: can,
+          tied,
+          open,
+          at,
+          /* A charge that is only looked up is not the one the court ruled on. */
+          other: tied.length ? 'no' : can.length || covers.length ? 'open' : 'yes',
+        },
+      ];
+    }),
+  );
+}
+const scopesFor = s => {
+  const r = Object.entries(rulingsOf(s));
+  return r.length ? { rulings: Object.fromEntries(r.map(([k, x]) => [k, { at: x.at, other: x.other }])) } : {};
+};
+const scopeOf = (c, about) =>
+  about.rulings
+    ? Object.fromEntries(Object.entries(about.rulings).map(([k, x]) => [k, x.at[c.uid] || x.other]))
+    : undefined;
+/* An earlier DUI conviction among the convictions entered for the case score, where an earlier DUI raised one count of this side. Whether it has to be left out on the other counts too is an open question (engine/prior.mjs).
+   A lower score that somebody gave one count proves neither a conviction nor why that score is lower, so nothing is read into it [D10]. */
 function besideOf(s, side, about) {
-  if (!(+s.prs > 0)) return null;
+  if (!(+s.prs > 0) || s.prsBasis !== 'worked') return null;
+  const without = prsWithout(s.counts);
+  if (!(+without < +s.prs)) return null;
   const l = listOf(s, side),
-    ids = idsOf(l),
-    without = s.prsBasis === 'worked' ? prsWithout(s.counts) : null;
+    ids = idsOf(l);
   for (const [i, c] of l.entries()) {
     if (isOut(c) || c.spec.offense === undefined) continue;
     const { row, info } = rowAt(c, own(c) ?? s.prs, about);
-    if (!row.entry || !duiRaised(row.entry, info.limit.months)) continue;
-    const prs = without ?? (own(c) !== null ? own(c) : null);
-    if (prs !== null && +prs < +s.prs) return { name: 'charge ' + ids[i], prs: String(prs) };
+    if (row.entry && duiRaised(row.entry, info.limit.months)) return { name: 'charge ' + ids[i], prs: without };
   }
   return null;
 }
@@ -454,6 +555,18 @@ export const prsWithout = n =>
       ),
     }).prs,
   );
+/* Why one charge has a score of its own. Leaving a conviction out needs a reason [A05]. The three questions about this score are reasons too, so an answered one is the reason. → { id, said, cite } or null */
+export const outAsked = v => (v.row.entry ? outOf(Limits.identify(v.row), v.row) : null);
+export function whyOwn(v) {
+  const c = v.charge,
+    q = outAsked(v);
+  if (own(c) === null) return null;
+  return reasonOf(c.ownBy === 'worked' ? 'outDui' : q && (c.facts || {})[q] === 'yes' ? q : c.ownWhy);
+}
+const withoutDuis = n => ({
+  taken: true,
+  ...Object.fromEntries([1, 2, 3, 4].map(k => ['pog' + k, Math.max(0, (n['pog' + k] || 0) - (n['dui' + k] || 0))])),
+});
 /* How a score is known. Nothing here turns an assumption into a fact: the reports print the words. */
 export const BASIS = [
   ['', 'Assumed for now'],
@@ -466,11 +579,17 @@ export const basisOf = s =>
     : { record: 'checked against the record', agreed: 'agreed by the parties', worked: 'from the convictions entered' }[
         s.prsBasis
       ] || 'assumed';
+/* The other DUI counts of the side, for a count that asks for an earlier offense. */
+const besides = (c, about) =>
+  (about.drives || []).filter(d => d.uid !== c.uid).map(({ nth, event }) => ({ nth, event }));
 const rowAt = (c, p, about = ALONE) => {
-  const key = JSON.stringify([c.spec, c.facts, p, about]);
+  const scope = scopeOf(c, about),
+    drives = besides(c, about),
+    key = JSON.stringify([c.spec, c.facts, p, about, scope, drives]);
   return keep(rows, key, () => {
     const facts = {
         ...c.facts,
+        ...Object.fromEntries(['released', 'restoration'].filter(k => noDay((c.facts || {})[k])).map(k => [k, ''])),
         offenseDate: (c.facts && c.facts.offenseDate) || about.offense,
         sentencingDate: about.sentencing || '',
         pwvFiled: about.filed || '',
@@ -479,11 +598,21 @@ const rowAt = (c, p, about = ALONE) => {
         coveredDays: about.days || null,
       },
       row = makeRow(
-        { ...c.spec, prs: p, facts, history: about.history, person: about.person, beside: about.beside, uid: key },
+        {
+          ...c.spec,
+          prs: p,
+          facts,
+          history: scope ? { ...about.history, scope } : about.history,
+          person: about.person,
+          beside: about.beside,
+          behind: about.behind,
+          uid: key,
+        },
         1,
       ),
-      shut = closedBy(row, about);
-    /* An offense before 2024, or on a day for which this listing or this copy holds no law, gets no figure (currency.js). */
+      /* reading: the line is read as if it were the right one (readingsOf). */
+      shut = closedBy(row, about) || (about.reading ? null : misfitBy(row, getIndex().list, drives));
+    /* An offense before 2024, or on a day for which this listing or this copy holds no law, gets no figure (currency.js). Nor does a DUI line that the entered history contradicts (misfit.js). */
     if (shut) Object.assign(row, { none: shut, grade: '', ogs: '' });
     const info = analyze(row);
     return { row, info, range: rangeView(row, info) };
@@ -509,7 +638,7 @@ const solo = (row, info, noRc) => {
 export const altsOf = (t, key) => ((t && t.rows.find(r => r.key === key)) || {}).alts || [];
 /* The minimums that turn on an earlier conviction or on an age are told one by one, with what each needs (branchNotes, minimums). The other results of a minimum stand beside the ordinary one. */
 const TOLD = new Set(['violent', 'sexual', 'murder', 'child', 'elder']);
-export const floorsBeside = t => altsOf(t, 'minimum').filter(a => !TOLD.has(a.family));
+export const floorsBeside = t => altsOf(t, 'minimum').filter(a => !TOLD.has(a.family) || a.parts.length > 1);
 /* What stands in place of a range for an offense the guidelines do not cover: 204 Pa. Code § 303a.2(a)(1). */
 export const NO_RANGE = 'No guideline range';
 export const isSummary = v => v.row.grade === 'Summary';
@@ -519,6 +648,21 @@ export const isContempt = v => v.row.grade === 'Contempt';
 export const outside = v => !!(v.row.entry && v.row.entry.own && !v.row.ogs);
 /* A line of the app's own with the default score for its grade. It is marked wherever it prints. */
 export const provisional = v => !!(v.row.entry && v.row.entry.own && v.row.ogs);
+/* Two scores for one result, and nobody has settled which one applies: both ranges in one line, each with its score. low: the range of the lower one alone. rcAt: the only one of the two scores at which restrictive conditions are printed. */
+const eitherRange = (two, ends) => {
+  const [low, high] = two.map(x => rangeView(x.row, x.info)),
+    names = ends.map(e => scoreName(e));
+  return low && high && low.words !== high.words
+    ? {
+        ...low,
+        words: eitherWords(low.words, high.words, names),
+        either: ends[0].ogs ? 'ogs' : 'prs',
+        low: { words: low.words, rc: !!low.rc },
+        rc: low.rc || high.rc,
+        rcAt: !low.rc === !high.rc ? '' : names[low.rc ? 0 : 1],
+      }
+    : low;
+};
 /* The guideline range of one charge under each result that has a score or a grade of its own, in the same words as the ordinary range. */
 const rangesOf = (row, info, range) =>
   !range && row.grade !== 'Summary'
@@ -527,25 +671,41 @@ const rangesOf = (row, info, range) =>
         .filter(b => movesOf(b).includes('range'))
         .map(b => {
           const x = other({ row, info }, b),
-            r = rangeView(x.row, x.info) || (x.row.grade === 'Summary' ? { words: NO_RANGE } : null);
-          return { ...b, label: cap(b.short), ogs: x.row.ogs, grade: x.row.grade, prs: x.row.prs, range: r };
+            ends = bothScores(b),
+            r = ends
+              ? eitherRange(
+                  ends.map(e => other({ row, info }, { ...b, ...e })),
+                  ends,
+                )
+              : rangeView(x.row, x.info) || (x.row.grade === 'Summary' ? { words: NO_RANGE } : null);
+          return { ...b, label: cap(b.short), ogs: x.row.ogs, grade: x.row.grade, prs: x.row.prs, ends, range: r };
         })
         .filter(b => b.range && b.range.words !== (range ? range.words : NO_RANGE))
         .filter((b, i, l) => !l.some(t => t.id === b.like && t.range.words === b.range.words));
 /* Everything about one charge. */
 export function charge(c, prs, id = 1, about = ALONE) {
-  if (about.forOne) about = about.forOne(c);
+  if (about.forOne) about = { ...about.forOne(c), ...(about.reading && { reading: true }) };
   const p = own(c) ?? prs;
   if (about.beside && own(c) !== null) about = { ...about, beside: undefined };
-  const hit = keep(cache, JSON.stringify([c.spec, c.facts, p, about]), () => {
+  /* A score that somebody set by hand rests on something else than the convictions entered. One that the sheet gave this charge rests on them without the DUIs. */
+  if (about.behind && own(c) !== null)
+    about = { ...about, behind: c.ownBy === 'worked' ? withoutDuis(about.behind) : undefined };
+  const hit = keep(cache, JSON.stringify([c.spec, c.facts, p, about, scopeOf(c, about), besides(c, about)]), () => {
     const { row, info, range } = rowAt(c, p, about),
+      readings = isHeld({ row }) ? readingsOf(c, p, about, row.none.lines) : [],
       leftOut = [],
-      list = markRules(eitherWay(consequences(row, info, leftOut), row, info), row, about, leftOut),
+      list = readings.length
+        ? whichever(readings)
+        : markRules(eitherWay(consequences(row, info, leftOut), row, info), row, about, leftOut),
       short = info.short.maximum;
+    /* What an answer rules out in one reading is off the list only if no other reading brings it. */
+    if (readings.length)
+      leftOut.push(...readings[0].view.leftOut.filter(x => !list.some(m => m.rule.id === x.rule.id)));
     return {
       row,
       info,
       range,
+      readings,
       max: maxView(info),
       maxFull: /^Up to \d/.test(short) ? short.slice(6) : short,
       fine: info.short.fine,
@@ -554,7 +714,7 @@ export function charge(c, prs, id = 1, about = ALONE) {
         : closed(minView(info, row), list)),
       bar: barView(row, info),
       ...sides(info),
-      strip: stripView(c, row, about),
+      strip: stripView(c, row, about, list.some(SHUT)),
       solo: solo(row, info, list.some(SHUT)),
       ranges: rangesOf(row, info, range),
       consequences: list,
@@ -567,7 +727,66 @@ export function charge(c, prs, id = 1, about = ALONE) {
       ...unanswered(row),
     };
   });
-  return { ...hit, id, uid: c.uid, charge: c, prs: p, about, outcome: outcomeOf(c) };
+  return {
+    ...hit,
+    id,
+    uid: c.uid,
+    charge: c,
+    prs: p,
+    about,
+    outcome: outcomeOf(c),
+    filed: c.filed && c.filed.offense !== c.spec.offense ? entry(c.filed.offense) : null,
+  };
+}
+/* A count whose figures the lawyer has worked out for another line than the one it was filed under, because the entered history fits that one (Readings.jsx). The filing itself has not changed. */
+export const filedAs = v => (v.filed ? `Filed as ${lineWords(v.filed)}.` : '');
+export const filedText = v =>
+  !v.filed || v.row.none
+    ? filedAs(v)
+    : `${filedAs(v)} The figures are for ${lineWords(v.row.entry)}, the line chosen to match the entered history.`;
+export const filedForClient = v =>
+  v.filed && !v.row.none
+    ? plain.figures.number.filed.replace('{0}', lineWords(v.filed)).replace('{1}', lineWords(v.row.entry))
+    : '';
+/* A count whose line and history do not fit, read once for each line it could stand on: [{ by, only, view, list }]. only: what has to be true for that line. view: the charge as it would be. list: what follows from it.
+   If the chosen line is right, the entries are not, and nobody has said what the right ones are. So what no other line could bring is read with the entries left open. A rule on the entries themselves, such as the bar to ARD after a conviction, does not turn on the line and stays as it was entered. */
+function readingsOf(c, p, about, lines) {
+  const h = about.history,
+    open = { history: h && { ...h, dui: '', list: (h.list || []).filter(x => x.kind !== 'dui') } },
+    read = (id, more) => charge({ ...c, spec: { ...c.spec, offense: id } }, p, 1, { ...about, ...more, reading: true }),
+    all = lines.map(({ id, by }) => ({ id, by, only: readingOf(entry(id)), view: read(id) })),
+    others = all.filter(r => r.by === 'entries'),
+    said = l => new Set(l.flatMap(v => v.consequences.map(saysOf))),
+    could = said(others.flatMap(r => [r.view, read(r.id, open)]));
+  return all.map(({ id, ...r }) => ({
+    ...r,
+    list:
+      r.by === 'entries'
+        ? r.view.consequences
+        : [r.view, read(id, open)].flatMap((v, i) => v.consequences.filter(m => could.has(saysOf(m)) === !i)),
+  }));
+}
+/* What follows from such a count: a rule that every reading brings, as the least certain of them has it, and one that only some bring, with what decides it. With no other line to compare, the fit of this one decides them all.
+   reading: what decides it, for a line that names the rule without its conditions. only: marks a rule that the charge as filed does not bring. A duty of the charge as filed does not wait for the answer (hitsOf). */
+function whichever(readings) {
+  const seen = new Map();
+  readings.forEach((r, i) => r.list.forEach(m => seen.set(saysOf(m), [...(seen.get(saysOf(m)) || []), { m, i }])));
+  return [...seen.values()]
+    .map(l => {
+      const { m } = [...l].sort((a, b) => RANK[a.m.status] - RANK[b.m.status])[0];
+      if (readings.length > 1 && new Set(l.map(x => x.i)).size === readings.length) return m;
+      const only = [...new Set(l.map(x => readings[x.i].only))].join(', or ');
+      return {
+        ...m,
+        status: m.status === 'yes' ? 'depends' : m.status,
+        needs: [only, (m.status === 'depends' || alongside(m)) && needsOf(m).replace(/\.$/, '')]
+          .filter(Boolean)
+          .join(', and '),
+        reading: only,
+        ...(!l.some(x => readings[x.i].by === 'line') && { only }),
+      };
+    })
+    .sort((a, b) => RANK[b.status] - RANK[a.status]);
 }
 /* A conviction on the exclusion list, or one that requires registration, closes probation with restrictive conditions for the whole sentence. The range and the minimum then stop offering it, and a note says why. */
 const SHUT = m => m.status === 'yes' && /^rp-(listed|sex)$/.test(m.rule.id);
@@ -586,18 +805,37 @@ const closed = (min, list) =>
           ? { ...min, text: min.text.replace(/, or restrictive probation$/, ''), notes: [...min.notes, RC_CLOSED] }
           : min,
       };
-/* The note prints only where the matrix or the statute would have allowed the alternative. */
+/* Beside another count the alternative is open only as far as that count lets it be [B05]. */
+const RC_BESIDE = {
+  key: true,
+  text: `Probation with restrictive conditions (RC) is open only to an eligible person. ${SAYS.B05}`,
+  cite: '42 Pa.C.S. §§ 9802, 9804',
+  url: Limits.link('42', '9802'),
+};
+/* The note prints only where the matrix or the statute would have allowed the alternative. rcBy: the charges beside this one that close it (onItsPage). among: other counts of this side can still bring a sentence. */
 export const rcNote = v =>
-  v.noRc && ((v.range && v.range.rc) || (v.min.notes || []).includes(RC_CLOSED)) ? RC_CLOSED : null;
+  v.noRc
+    ? !((v.range && v.range.rc) || (v.min.notes || []).includes(RC_CLOSED))
+      ? null
+      : v.rcBy
+      ? { ...RC_CLOSED, text: RC_CLOSED.text.replace('a conviction here', 'a conviction on ' + v.rcBy) }
+      : RC_CLOSED
+    : v.among && ((v.range && v.range.rc) || / or restrictive probation$/.test(v.min.text))
+    ? RC_BESIDE
+    : null;
+export const rcBarred = v => !!v.noRc && !!rcNote(v);
 /* What must be read before any figure: the listing has ended, or the statute gives a different grade than the one printed. */
 function alertsFor(row, info) {
   const out = [],
     x = info.raw.ends,
     e = row.entry;
   /* An answer that ends the charge, or that moves it to a line of another grade (grading.mjs). */
-  if (row.none) out.push(row.none);
+  if (row.none) out.push(row.none.held ? { ...row.none, settle: 'dui' } : row.none);
   if (row.moved) out.push(row.moved);
-  if (e && e.own && row.ogs && !standing().has(e.id))
+  /* A saved ruling that the answers contradict. The figures below it leave a result out (history.mjs). */
+  info.held.forEach(h => out.push({ text: h.text, cite: h.cite, url: h.url, settle: 'history' }));
+  /* A line that only an answer leads to stands beside a listed paragraph on purpose, and its own note says why. */
+  if (e && e.own && !e.answered && row.ogs && !standing().has(e.id))
     out.push({
       text: 'The Commission now lists this offense. Use the listed line, which controls over a default score.',
       cite: '204 Pa. Code § 303a.3(a)(4)',
@@ -668,12 +906,13 @@ export const unansweredText = v => {
     .filter(Boolean)
     .join(' ');
 };
-/* The range each answer to the deadly weapon question would give. */
+/* The range each answer to the deadly weapon question would give. None stands on an answer that adds nothing before it is known what was taken. */
 export const weaponRanges = (v, how = mini) =>
   Object.fromEntries(
     ['none', 'possessed', 'used'].map(dw => {
-      const r = rowAt({ ...v.charge, facts: { ...v.charge.facts, dw } }, v.prs, v.about);
-      return [dw, r.range ? how(r) : ''];
+      const r = rowAt({ ...v.charge, facts: { ...v.charge.facts, dw } }, v.prs, v.about),
+        waits = (r.row.general || []).some(g => g.id === 'dw' && g.waits);
+      return [dw, r.range && !waits ? how(r) : ''];
     }),
   );
 /* The hours printed in the lowest cells of the matrix, § 303a.14. The comparable fine, § 303a.5, is the hours times the person's hourly wage, or the minimum wage. */
@@ -683,6 +922,19 @@ export const hoursOf = cell => {
   const m = /\((\d+)-(\d+)\)/.exec(cell ? cell.text : '');
   return m ? `Community service guideline: ${m[1]} to ${m[2]} hours, or a comparable fine.` : '';
 };
+/* Second-degree murder by an adult. Commonwealth v. Lee ended automatic life without parole, and Commonwealth v. Collado applies it since its stay of 120 days ran out. The matrix still prints LWOP in row H5.
+   So wherever the answer is given, what the court has to decide comes first, and the printed entry after it. */
+const LEE = {
+  is: info => /individual culpability/.test(info.minimum.note || ''),
+  who: 'second-degree murder by an adult',
+  name: 'Second-degree murder, adult',
+  says: 'The court must assess individual culpability. Life without parole remains possible, but it is not automatic. If parole is permitted, the court sets the minimum. No release date is calculated.',
+  printed:
+    'The historical matrix entry is LWOP. Confirm governing law and procedural posture, particularly for an older judgment.',
+  cite: 'Commonwealth v. Lee, 357 A.3d 356, 395–97 & nn.18, 20 (Pa. 2026); Commonwealth v. Collado, 2026 PA Super 269, slip op. 14–16',
+};
+/* Whether a decision of the court stands where the matrix still prints a sentence, and the name of that charge: what comes first of all, before a figure or a printed entry [B07]. */
+export const courtSets = v => (v.row.ogs === 'H5' && LEE.is(v.info) ? LEE.who : '');
 function rangeView(row, info) {
   const r = info.range;
   if (!r) return null;
@@ -697,6 +949,16 @@ function rangeView(row, info) {
       why: (r.changed || s.alone) && r.notes[0] ? { ...r.notes[0], text: dash(plainText(r.notes[0].text)) } : null,
     };
   if (s.alone) return { big: 'Life', unit: 'without parole', sub: '', words: 'Life without parole', ...base };
+  if (s.life && LEE.is(info))
+    return {
+      big: 'Life',
+      unit: 'maximum',
+      name: LEE.name,
+      sub: LEE.says,
+      words: 'Set by the court after it assesses individual culpability (historical matrix entry: LWOP)',
+      say: `Life maximum. ${LEE.says} The historical matrix entry is life without parole.`,
+      ...base,
+    };
   if (s.life)
     return {
       big: 'Life',
@@ -830,7 +1092,11 @@ function branchNotes(i) {
           b.life
             ? 'life imprisonment'
             : `at least ${b.floor.y} years${
-                (i.limit.months || 0) > b.ceiling ? '' : `, and a maximum of ${b.ceiling / 12} years`
+                (i.limit.months || 0) > b.ceiling
+                  ? ''
+                  : b.also
+                  ? `, and a maximum of twice the minimum, which is ${b.ceiling / 12} years at ${b.floor.y}`
+                  : `, and a maximum of ${b.ceiling / 12} years`
               }`
         }.`,
         cite: b.cite,
@@ -846,7 +1112,7 @@ function branchNotes(i) {
           cite: '42 Pa.C.S. § 9714(a.1), (e)',
           url: b.url,
         });
-      if (b.also) out.push(b.also, LANE);
+      if (b.also) out.push(b.also, ...(family === 'violent' ? [LANE] : []));
     });
     if (l.length) {
       out.push({
@@ -859,6 +1125,8 @@ function branchNotes(i) {
         url: l[0].url,
       });
       out.push(NO_NOTICE);
+      /* What the person says to each earlier conviction, and what is then left to prove. It stands in the lawyer's own pages only. */
+      l[0].admitted.forEach(n => out.push({ text: n.text, cite: n.cite, url: l[0].url, admitted: true }));
       out.push(SCORE[family]);
     }
     if (l.some(b => b.rank === 2)) {
@@ -867,10 +1135,15 @@ function branchNotes(i) {
     }
   }
   /* Two sections that set a minimum for the same conviction: the greater one controls. */
-  const apart = i.branches.map(b => b.family).filter(k => TOLD.has(k));
+  const apart = i.branches.map(b => b.family).filter(k => TOLD.has(k)),
+    /* Two statutes on repeat offenders reach it, and which of them controls is for counsel. The Short report has it too [B02]. */
+    both = ['violent', 'sexual'].every(k => apart.includes(k));
   if (apart.length && new Set([...apart, ...(i.minimum.fixed ? ['fixed'] : [])]).size > 1)
     out.push({
-      text: 'Where two mandatory minimums reach one conviction, the greater one controls. They are not added together.',
+      both,
+      text: `Where two mandatory minimums reach one conviction, the greater one controls. They are not added together.${
+        both ? ' ' + SAYS.B02 : ''
+      }`,
       cite: '42 Pa.C.S. § 9716',
       url: Limits.link('42', '9716'),
     });
@@ -898,8 +1171,8 @@ const NOTICE =
     },
   },
   LANE = {
-    text: 'The Superior Court has held that no jury finding is needed for that. The Pennsylvania Supreme Court has not decided it.',
-    cite: 'Commonwealth v. Lane, 941 A.2d 34 (Pa. Super. 2008) (en banc), as described in Commonwealth v. Lane, No. 1051 EDA 2019, slip op. 4 n.5 (Pa. Super. May 21, 2021) (non-precedential)',
+    text: 'The Superior Court has read § 9714(a)(2) as any term of 25 years or more, up to life without parole, and has held that no jury finding is needed for life. The Pennsylvania Supreme Court has not decided it.',
+    cite: 'Commonwealth v. Lane, 941 A.2d 34, ¶¶ 6–10 (Pa. Super. 2008) (en banc), as described in Commonwealth v. Lane, No. 1051 EDA 2019, slip op. 4 n.5 (Pa. Super. May 21, 2021) (non-precedential)',
   },
   SEQUENCE = {
     violent: {
@@ -945,13 +1218,23 @@ const EACH = {
     cite: 'Commonwealth v. Fields, 107 A.3d 738 (Pa. 2014); Commonwealth v. Buchanan, 2026 PA Super 200 (Sept. 11, 2026)',
   },
 };
+const WHICH = {
+  lawyer: true,
+  text: SAYS.B02,
+  cite: '42 Pa.C.S. §§ 9714, 9716, 9718.2',
+  url: Limits.link('42', '9716'),
+};
 function minView(i, row) {
   const f = i.minimum.fixed,
-    more = i.minimum.when.length;
+    more = i.minimum.when.length,
+    held = i.held.length > 0;
   let text,
     tone = 'none';
   if (!f && !more && row.entry && ANOTHER.test(row.entry.cite)) {
     text = 'Depends on the underlying crime';
+    tone = 'depends';
+  } else if (!f && held) {
+    text = 'Held back';
     tone = 'depends';
   } else if (!f) {
     text = NOTE[i.minimum.note] || i.minimum.note || (more ? 'Depends' : row.entry ? 'None found' : 'Not checked');
@@ -992,15 +1275,32 @@ function minView(i, row) {
       cite: '42 Pa.C.S. § 9718.5',
       url: Limits.link('42', '9718.5'),
     });
-  return { text, tone, notes, caution: (f && warned(f).caution) || '', cite: f ? f.cite : '', url: f ? f.url : '' };
+  return {
+    text,
+    tone,
+    notes,
+    held,
+    caution: [
+      f && warned(f).caution,
+      f &&
+        held &&
+        `Another minimum, under ${i.held
+          .map(h => h.section)
+          .join(' and ')}, is held back until a conflict is resolved.`,
+    ]
+      .filter(Boolean)
+      .join(' '),
+    cite: f ? f.cite : '',
+    url: f ? f.url : '',
+  };
 }
-/* The range at each prior record score, held to this charge's legal limits, short enough for a button. Days, hours and years are never shortened to a letter. */
-const mini = r => {
+/* The range at each prior record score, held to this charge's legal limits, short enough for a button. Days, hours and years are never shortened to a letter. noRc: a conviction bars restrictive conditions, so they are not offered. */
+const mini = (r, noRc) => {
   const x = r.info.range,
-    rc = / \(RC\)/.test(x.big);
+    rc = !noRc && / \(RC\)/.test(x.big);
   if (x.days)
     return `${x.sum.sanctions ? 'RS–' : ''}${x.days} days P${
-      x.rcWords ? ` / ${x.rcWords.replace(/ months?$/, '')} RC` : ''
+      x.rcWords && !noRc ? ` / ${x.rcWords.replace(/ months?$/, '')} RC` : ''
     }`;
   const t = x.big
     .replace(GLOSS, '')
@@ -1022,16 +1322,21 @@ const spoken = t =>
       .replace(' / ', ', with ')
       .replace(/(\d)[–-](?=\d)/g, '$1 to '),
   );
-export const aloud = r => spoken(r.range.words) + (r.range.rc ? ', or probation with restrictive conditions' : '');
-function stripView(c, row, about) {
+export const aloud = r =>
+  r.range.name
+    ? 'life maximum'
+    : spoken(r.range.words) + (r.range.rc ? ', or probation with restrictive conditions' : '');
+function stripView(c, row, about, noRc) {
   const cells = matrixRow(row.ogs);
   if (!cells) return null;
   return [0, 1, 2, 3, 4].map(p => {
-    const r = rowAt(c, String(p), about);
+    const r = rowAt(c, String(p), about),
+      /* No score brings a sentence of its own there: the court decides (LEE). */
+      same = r.range && r.range.name;
     return {
       prs: String(p),
-      text: r.range ? mini(r) : cellText(cells[p].text),
-      say: r.range ? aloud(r) : spoken(cellWords(cells[p].text)),
+      text: same ? 'Life' : r.range ? mini(r, noRc) : cellText(cells[p].text),
+      say: r.range ? aloud(noRc ? { range: { ...r.range, rc: false } } : r) : spoken(cellWords(cells[p].text)),
       printed: r.range && r.range.held ? spoken(cellWords(cells[p].text)) : '',
       level: cells[p].level,
     };
@@ -1154,12 +1459,21 @@ const lead = list =>
       RANK[b.status] - RANK[a.status] ||
       fileOrder.get(a.rule.id) - fileOrder.get(b.rule.id),
   )[0] || null;
-const placed = m => ({ ...m, area: areaOf(m.rule), general: general(m.rule) });
+/* A review card that reaches every charge speaks of this one once an answer about it settles the question. */
+const placed = m => ({
+  ...m,
+  area: areaOf(m.rule),
+  general: general(m.rule) && !(m.rule.status === 'review' && m.status === 'yes'),
+});
 function consequences(row, info, left) {
   return matchRules(rules, row, info, left).map(placed);
 }
 /* Where an open fact would change the grade, a rule that only some of the possible grades bring turns on that fact. One that several other grades bring names those grades, because the fact behind the first of them would be too narrow.
    Two rules with the same words, such as the DNA sample for a felony and for a misdemeanor, are one rule here. */
+const NAMES_GRADE = /\b(?:is|as) a (?:felony|misdemeanor)\b|\bgraded\b/;
+const saysOf = ({ rule: r }) => JSON.stringify([r.subject, r.title, r.text, r.needs, r.bars, r.duration, r.relief]);
+/* A rule of the grade that the facts entered meet stands before one that waits for something else. */
+const fitsFirst = (a, b) => !!b.fits - !!a.fits;
 function eitherWay(list, row, info) {
   const others = info.branches
       .filter(b => b.grade && b.grade !== row.grade)
@@ -1167,7 +1481,7 @@ function eitherWay(list, row, info) {
         const x = other({ row, info }, b);
         return { b, then: consequences(x.row, x.info, []) };
       }),
-    says = ({ rule: r }) => JSON.stringify([r.subject, r.title, r.text, r.needs, r.bars, r.duration, r.relief]),
+    says = saysOf,
     has = (l, m) => l.some(q => says(q) === says(m)),
     more = new Map();
   if (!others.length) return list;
@@ -1184,8 +1498,21 @@ function eitherWay(list, row, info) {
   );
   return [
     ...list.map(m => {
-      const not = m.status === 'yes' && others.find(o => !has(o.then, m));
-      return not ? { ...m, status: 'depends', needs: not.b.unless } : m;
+      const not = m.status !== 'review' && others.find(o => !has(o.then, m));
+      if (!not) return m;
+      /* The grades that bring this rule: the printed one, and any other possible one that has it too. */
+      const printed = [row.grade, ...others.filter(o => has(o.then, m)).map(o => o.b.grade)];
+      if (m.status === 'yes') return { ...m, status: 'depends', needs: not.b.unless, printed };
+      /* A rule that already waits for a fact waits for the grade as well. */
+      const own = needsOf(m);
+      return {
+        ...m,
+        printed,
+        ...(!NAMES_GRADE.test(own) &&
+          printed.every(gradeWords) && {
+            needs: [`the offense is ${anyGrade(printed)}`, own].filter(Boolean).join(', and '),
+          }),
+      };
     }),
     ...[...more.values()].map(({ m, from }) => {
       const only =
@@ -1197,7 +1524,9 @@ function eitherWay(list, row, info) {
       return {
         ...m,
         status: m.status === 'yes' ? 'depends' : m.status,
-        needs: [only, m.status === 'depends' && needsOf(m).replace(/\.$/, '')].filter(Boolean).join(', and '),
+        needs: [only, (m.status === 'depends' || alongside(m)) && needsOf(m).replace(/\.$/, '')]
+          .filter(Boolean)
+          .join(', and '),
         branch: from[0].id,
         only,
         /* The facts entered so far meet the condition of one of these grades. */
@@ -1207,7 +1536,7 @@ function eitherWay(list, row, info) {
         among: row.grade === 'Summary' ? others.length : 0,
       };
     }),
-  ].sort((a, b) => RANK[b.status] - RANK[a.status]); // what is sure first, what needs review last, as without another grade
+  ].sort((a, b) => RANK[b.status] - RANK[a.status] || fitsFirst(a, b)); // what is sure first, what needs review last, as without another grade
 }
 /* Some suspensions come once for each conviction, even from one crash (stacks), so two counts bring two terms. DUI counts bring one for each drive: whether a second conviction from one drive adds a term is not settled, and a rule of its own says so (lic-dui-second-count). Rules under one heading are counted together. */
 const DUI_TERM = /^lic-dui-/;
@@ -1286,7 +1615,9 @@ export function byArea(whole, profile) {
         ? lead(telling.filter(m => m.rule.subject === 'license'))
         : null;
     if (license) {
-      headline = `${top.rule.title}. ${suspensionLine(all, license)}`;
+      headline = `${top.rule.title}. ${suspensionLine(all, license)}${
+        license.reading ? ', if ' + license.reading : ''
+      }`;
       named = [top, license];
     } else if (top && top.rule.subject === 'license') headline = suspensionLine(all, top);
     /* What a commercial driver surely loses stands in the line too, because it can outlast the suspension. */
@@ -1447,21 +1778,41 @@ export function bySubject(list) {
 /* A license, a job or a role with no rule. It must never read as good news, so the same words stand on every surface. */
 export const NO_RULE = 'No rule found. That is not a clearance.';
 const isWork = id => /^job:|^(?:cdl|children|elder|health|military|publicjob)$/.test(id);
+/* The line of a row about the defendant names its gravest rule and counts the others, so that one heading never stands for a separate ground. The grounds for one exclusion from Medicare and Medicaid are named together when they have the same label: “for health fraud, or for patient abuse”. */
+function rowOf(top, specific) {
+  const each = specific.filter(
+      (m, i) => m.rule.title !== top.rule.title && specific.findIndex(q => q.rule.title === m.rule.title) === i,
+    ),
+    ban = top.rule.subject === 'health-exclusion' && top.rule.title.slice(0, top.rule.title.indexOf(' for ') + 1),
+    same = ban ? each.filter(m => m.status === top.status && m.rule.title.startsWith(ban + 'for ')) : [],
+    more = each.length - same.length;
+  return {
+    named: [top, ...same],
+    headline:
+      [top.rule.title, ...same.map(m => m.rule.title.slice(ban.length))].join(', or ') +
+      (more ? `, plus ${more} more` : ''),
+  };
+}
 /* What matters for this person. A health board brings the Medicare and Medicaid rules with it. */
 const boardRow = (list, slug) => {
   const own = list.filter(m => m.rule.subject === 'lic:' + slug),
     wide = list.filter(
       m => m.rule.subject === 'licensing' || (m.rule.subject === 'health-license' && HEALTH.has(slug)),
     ),
-    top = lead(own) || wide.find(m => !m.general) || null;
+    top = lead(own) || wide.find(m => !m.general) || null,
+    all = [...own, ...wide];
   return {
     id: 'lic:' + slug,
     label: boardName(slug),
-    list: [...own, ...wide],
+    list: all,
     top,
-    named: top ? [top] : wide,
     status: top ? top.status : 'review',
-    headline: top ? top.rule.title : NO_RULE + ' The board can still weigh the offense',
+    ...(top
+      ? rowOf(
+          top,
+          all.filter(m => !m.general),
+        )
+      : { named: wide, headline: NO_RULE + ' The board can still weigh the offense' }),
   };
 };
 /* The private questions that nobody has answered and that a rule here turns on, the ones with a deadline first. Work with children has a notice of its own (duties.js). */
@@ -1526,9 +1877,8 @@ function pick(list, subjects, label, id) {
     label,
     list: all,
     top,
-    named: top ? [top] : [],
     status: top ? top.status : 'none',
-    headline: top ? top.rule.title : isWork(id) ? NO_RULE : 'No rule found',
+    ...(top ? rowOf(top, specific) : { named: [], headline: isWork(id) ? NO_RULE : 'No rule found' }),
   };
 }
 /* One list for the whole case: each rule once, with each charge's own answer, in the same order whatever order the charges were added. */
@@ -1541,8 +1891,8 @@ export function merge(views) {
     v.consequences.forEach(m => {
       const k = key(m),
         old = by.get(k),
-        /* A rule that needs a conviction waits for one where nobody has said how the charge ended. */
-        maybe = !!v.maybe && !m.rule.turnsOn,
+        /* A rule that needs a conviction waits for one where nobody has said how the charge ended. One that never needs a conviction does not: “if there is a conviction” would be wrong for an arrest, a program or what was done. */
+        maybe = !!v.maybe && !m.rule.turnsOn && !m.rule.unconvicted,
         status = maybe && m.status === 'yes' ? 'depends' : m.status,
         one = {
           id: v.id,
@@ -1565,7 +1915,7 @@ export function merge(views) {
     }),
   );
   return [...by.values()].sort(
-    (a, b) => RANK[b.status] - RANK[a.status] || fileOrder.get(a.rule.id) - fileOrder.get(b.rule.id),
+    (a, b) => RANK[b.status] - RANK[a.status] || fitsFirst(a, b) || fileOrder.get(a.rule.id) - fileOrder.get(b.rule.id),
   );
 }
 /* The rules that an answer took off the list, each once with its reason and its charges. Nothing is dropped without a trace. */
@@ -1574,7 +1924,12 @@ export function leftOutOf(views) {
   views.forEach(v =>
     [
       ...v.leftOut.map(x => ({ title: x.rule.title, why: x.why, cite: x.cite })),
-      ...(v.info.ruled || []).map(x => ({ title: x.title || FAMILY[x.family].out, why: x.why, cite: x.cite })),
+      ...(v.info.ruled || []).map(x => ({
+        title: x.title || FAMILY[x.family].out,
+        why: x.why,
+        check: x.check,
+        cite: x.cite,
+      })),
     ].forEach(x => {
       const k = JSON.stringify([x.title, x.why]);
       if (!by.has(k)) by.set(k, { ...x, ids: [] });
@@ -1583,19 +1938,27 @@ export function leftOutOf(views) {
   );
   return [...by.values()];
 }
+/* The two ends of a score that is not settled: “OGS 13 or 14”, “PRS 0 or 1”, and “PRS 0 to 2” where another lies between them. */
+export const scoreSpan = (b, k) =>
+  b.ends && b.ends[0][k]
+    ? `${k.toUpperCase()} ${b.ends[0][k]} ${k === 'prs' && b.between ? 'to' : 'or'} ${b.ends[1][k]}`
+    : '';
 /* Another range of one charge, named by what brings it: “With harm to a listed animal (OGS 9)”. Where only a longer minimum moves the range, its section stands there. Where only the maximum is longer, and lets the range reach further, that is named. A result that fits what was entered says so. */
 export const rangeAltName = (b, v) =>
   `With ${b.label.charAt(0).toLowerCase() + b.label.slice(1)}${b.status === 'fits' ? ', as entered' : ''} (${
     [
       b.grade !== v.row.grade && gradeText(b.grade),
-      b.ogs && b.ogs !== v.row.ogs && 'OGS ' + b.ogs,
-      b.prs !== v.row.prs && 'PRS ' + b.prs,
+      scoreSpan(b, 'ogs') || (b.ogs && b.ogs !== v.row.ogs && 'OGS ' + b.ogs),
+      scoreSpan(b, 'prs') || (b.prs !== v.row.prs && 'PRS ' + b.prs),
     ]
       .filter(Boolean)
       .join(', ') || ((b.maximum || b.most?.life) && !b.floor ? 'longer maximum' : b.section)
   })`;
 export const rangeAltText = (b, v) =>
-  b.range.words + (b.range.rc && !v.noRc ? ', or probation with restrictive conditions (RC), if eligible' : '');
+  b.range.words +
+  (b.range.rc && !v.noRc
+    ? `, or ${b.range.rcAt ? `with ${b.range.rcAt} ` : ''}probation with restrictive conditions (RC), if eligible`
+    : '');
 /* “Charge 1”, or “Applies: charge 1. Depends: charge 2.” when one label would overstate the weaker charge. A rule that another count brought names that count. */
 export function whose(m) {
   if (!m.each) return '';
@@ -1638,16 +2001,26 @@ const TURNS = {
   inchoate:
     'This rule turns on the maximum sentence, which is not stated for an attempt, solicitation or conspiracy to commit this offense. Confirm it.',
 };
+/* A rule about an open question of law can also have conditions of its own. They stay needed whichever way the question is answered, so its card prints them too. */
+const alongside = m => m.status === 'review' && m.rule.status === 'review' && !!m.rule.needs;
 /* The condition a rule waits for. An answer that settled a part of it leaves its own words in m.needs. Where the answers met all of it, only the conviction is missing. */
 export function needsOf(m) {
   const met = (m.each || []).some(x => x.met) && m.each.every(x => x.met || x.status !== m.status),
     own =
-      !met && (m.branch || (m.status === 'depends' && (m.needs || m.rule.status === 'depends' || !waits(m).length)))
+      !met &&
+      (m.branch ||
+        alongside(m) ||
+        (m.status === 'depends' && (m.needs || m.rule.status === 'depends' || !waits(m).length)))
         ? m.needs || m.rule.needs || ''
         : '',
     ids = waits(m);
   return [ids.length && convicted(ids), own].filter(Boolean).join(', and ');
 }
+/* How that condition opens. “Applies if” would say that an open question is settled once the conditions are met. */
+export const needsLead = m =>
+  alongside(m) && !m.branch && !m.only && !waits(m).length && !/^there is a conviction on /.test(m.needs || '')
+    ? 'Also needed'
+    : 'Applies if';
 export function maxNote(m) {
   if (!m.byMax) return '';
   const each = (m.each || [{ byMax: m.byMax }]).filter(x => x.byMax),
@@ -1749,6 +2122,30 @@ function dayNotes(l, views) {
     },
   ];
 }
+/* A saved ruling that the answers contradict, said once for the whole case. closed: it stands with what may not be relied on, ahead of the totals and at the head of a report's preview. client: what the client's first page says instead. */
+const conflictNotes = (views, live) =>
+  ['violent', 'sexual'].flatMap(family => {
+    const on = live.filter(v => v.info.held.some(h => h.family === family));
+    if (!on.length) return [];
+    const h = on[0].info.held.find(x => x.family === family);
+    return {
+      stop: true,
+      key: true,
+      closed: true,
+      settle: 'history',
+      text:
+        views.length < 2
+          ? h.text
+          : `Conflicting history on ${chargesOf(on.map(v => v.id))}. ${SAYS.B01} The saved ruling under ${
+              h.section
+            } counts more earlier convictions than the answers here allow. No repeat-offender figure or total is available for ${
+              on.length > 1 ? 'them' : 'it'
+            } until you resolve the conflict. The totals here leave that result out. If the ruling stands, they are too low.`,
+      client: plain.figures.conflict,
+      cite: h.cite,
+      url: h.url,
+    };
+  });
 export function caseView(state, side = state.side) {
   const about = aboutOf(state, side),
     list = listOf(state, side),
@@ -1762,6 +2159,7 @@ export function caseView(state, side = state.side) {
     outcome: v.outcome,
     /* No sentence follows a charge that merged or ended without a conviction, or one that is no crime on the answers entered. */
     can: !v.row.none && !noSentence(v.charge),
+    held: isHeld(v) && !noSentence(v.charge),
   }));
   /* Which counts carry a sentence is settled here, not by the calculator, which only guesses from the offense number (engine/events.mjs). */
   const plan = arrange(items);
@@ -1782,6 +2180,8 @@ export function caseView(state, side = state.side) {
     v.twin = plan.twins.get(v.id) || null;
     v.counted = totals ? totals.counted.includes(v.id) : true;
     v.can = items[i].can;
+    /* A count that merged carries no sentence, and so no review of one. */
+    v.consequences = v.consequences.filter(m => ofSentence(m.rule, v));
     v.maybe = v.outcome === 'unknown';
     v.event = kindOf(v.row) ? eventWord(v.row) : (v.info.branches || []).some(b => b.once) ? 'incident' : '';
   });
@@ -1792,10 +2192,17 @@ export function caseView(state, side = state.side) {
     /* A charge without figures says nothing about the others. */
     on = live.filter(v => !v.row.none),
     drives = eventsOf(items.filter((_, i) => !isOut(views[i].charge)));
+  if (live.length > 1) live.forEach(v => (v.among = true));
   notes.push(...plan.notes.map(n => ({ ...n, lawyer: true })));
   notes.unshift(
+    ...conflictNotes(views, live),
     ...[
-      closedNote(live, chargesOf),
+      misfitNote(live, chargesOf),
+      ...closedNotes(live, chargesOf),
+      oddDayNote(
+        state,
+        live.map(v => [v.id, v.charge]),
+      ),
       acquittalNote(views, chargesOf),
       crashNote(on, chargesOf),
       childNote(on, chargesOf),
@@ -1827,6 +2234,10 @@ export function caseView(state, side = state.side) {
           drive: drives.get(v.id),
           consequences: rulesOf[i].map(m => (m.area ? m : placed(m))),
         })),
+        /* No rule between counts can use one without figures. Its own rules stand. */
+        ...live
+          .filter(isHeld)
+          .map(v => ({ id: v.id, maybe: v.maybe, drive: drives.get(v.id), consequences: v.consequences })),
         ...left.filter(v => v.row.entry).map(v => ({ id: v.id, out: v.outcome, consequences: ending(v) })),
       ].sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)),
     );
@@ -1834,7 +2245,11 @@ export function caseView(state, side = state.side) {
     views.forEach((v, i) => {
       if (isOut(v.charge)) return;
       items[i].noRc = true;
-      Object.assign(v, closed(v.min, found), !v.noRc && { solo: solo(v.row, v.info, true) });
+      Object.assign(
+        v,
+        closed(v.min, found),
+        !v.noRc && { solo: solo(v.row, v.info, true), strip: stripView(v.charge, v.row, v.about, true) },
+      );
     });
   if (totals) {
     /* The same charge with more earlier offenses, for DUIs sentenced on one day. */
@@ -1847,8 +2262,10 @@ export function caseView(state, side = state.side) {
     };
     beside(finish(totals, items), [...scenarios(items), ...plan.results(later)]);
     notes.push(...dayNotes(totals.scenarios, views));
-    for (const k of Object.keys(EACH))
-      if (totals.scenarios.some(x => x.family === k && x.ids.length > 1)) notes.push(EACH[k]);
+    const each = Object.keys(EACH).filter(k => totals.scenarios.some(x => x.family === k && x.ids.length > 1));
+    notes.push(...each.map(k => EACH[k]));
+    /* More than one count can carry the longer minimum. What that leaves to be looked at is said once, for the lawyer [B02]. */
+    if (each.length) notes.push(WHICH);
   }
   notes.push(...[weaponNote(on, chargesOf), unansweredNote(on, chargesOf)].filter(Boolean));
   return {
@@ -1889,19 +2306,26 @@ export function hitsOf(state) {
   const one = (c, n, more) => {
     let v = charge(c, state.prs, n, about);
     /* A notice that an arrest starts now does not wait for the figures of the charge. */
-    if (isClosed(v)) {
+    if (lacksLaw(v)) {
       undated = undated || aboutOf({ ...state, dates: { ...state.dates, offense: '' } }, 'charged');
       v = charge({ ...c, facts: { ...c.facts, offenseDate: '' } }, state.prs, n, undated);
     }
+    /* What an arrest on the charge as filed started does not turn on the line that its figures were worked out for since. */
+    const filed =
+      c.filed && !more?.offer
+        ? charge({ ...c, spec: { ...c.spec, ...c.filed }, filed: undefined }, state.prs, n, { ...about, reading: true })
+        : { consequences: [] };
     return {
       uid: c.uid,
       n,
       name: nameOf(v.row),
-      rules: v.consequences.map(x => x.rule.id),
+      rules: [...new Set([...v.consequences, ...filed.consequences].map(x => x.rule.id))],
       maybe: Object.fromEntries(v.consequences.filter(x => x.only && !x.fits).map(x => [x.rule.id, x.only])),
       dv: !!v.row.adjustments?.dv,
       contempt: isContempt(v),
-      offenseDate: (c.facts || {}).offenseDate || about.offense,
+      /* Whether it involved neglect or abuse of a patient, where somebody has answered. */
+      care: (c.facts || {}).careLink || '',
+      offenseDate: realDay((c.facts || {}).offenseDate || about.offense),
       out: isOut(c) ? stateOf(outcomeOf(c)) : '',
       beside: !!state.offer,
       ...more,
@@ -1948,15 +2372,54 @@ export const sidesOf = s =>
     ['offer', 'Offer', s.offer],
   ].filter(x => x[2] && x[2].length);
 export const isDuiLine = c => c.spec.offense !== undefined && /^75 Pa\.C\.S\. § 3802/.test(entry(c.spec.offense).cite);
+/* An answer about what a score leaves out, and the reason for a separate score, belong to the number they were given for. With another number both are asked again [A05]. */
+const LEAVES = ['outDui', 'outRaiser', 'outBan'],
+  toldOf = c => LEAVES.filter(k => (c.facts || {})[k]);
+function unsaid(c) {
+  const { ownWhy, ...rest } = c,
+    said = toldOf(c);
+  return said.length ? { ...rest, facts: { ...c.facts, ...Object.fromEntries(said.map(k => [k, ''])) } } : rest;
+}
+const giveWhy = (c, id, q) => {
+  const { ownWhy, ...rest } = c,
+    f = c.facts || {},
+    asked = LEAVES.includes(id);
+  /* The question about this score is a reason too. Picking it answers the question, and another reason takes that answer back. */
+  if (asked) return { ...rest, facts: { ...f, [id]: 'yes' } };
+  return {
+    ...rest,
+    ...(q && f[q] === 'yes' && { facts: { ...f, [q]: '' } }),
+    ...(id && { ownWhy: id }),
+  };
+};
+const onOne = (s, uid, fn) => {
+  const l = x => x && x.map(c => (c.uid === uid ? fn(c) : c));
+  return { ...s, charges: l(s.charges), offer: l(s.offer) };
+};
+/* The case with a score of its own for one charge, or, with p null, with the case score for it again. why: the reason, where the app itself knows it. */
+export const withOwn = (s, uid, p, why = '') =>
+  onOne(s, uid, c => {
+    const { ownBy, ...rest } = c,
+      { ownWhy, ...bare } = rest,
+      next = { ...(p === null ? bare : rest), own: p },
+      then = (own(c) ?? s.prs) === (p ?? s.prs) ? next : unsaid(next);
+    return why ? giveWhy(then, why) : then;
+  });
+/* The reason somebody picks for it. q: the question about its score that belongs to the charge (prior.mjs), if it has one. */
+export const withWhy = (s, uid, id, q) => onOne(s, uid, c => giveWhy(c, id, q));
 /* The case as it would be with another score. ask = { to, basis, counts, duiTo }. A charge that someone scored by itself keeps its score. With the convictions entered, each DUI charge gets the score without the earlier DUI convictions, and says so. */
 export function withScore(s, { to, basis = '', counts, duiTo = null }) {
-  const one = c => {
-    if (!counts || (own(c) !== null && c.ownBy !== 'worked')) return c;
-    const { ownBy, ...rest } = c;
-    return duiTo !== null && duiTo !== to && isDuiLine(c)
-      ? { ...rest, own: duiTo, ownBy: 'worked' }
-      : { ...rest, own: null };
-  };
+  const given = c => {
+      if (!counts || (own(c) !== null && c.ownBy !== 'worked')) return c;
+      const { ownBy, ...rest } = c;
+      return duiTo !== null && duiTo !== to && isDuiLine(c)
+        ? { ...rest, own: duiTo, ownBy: 'worked' }
+        : { ...rest, own: null };
+    },
+    one = c => {
+      const then = given(c);
+      return (own(c) ?? s.prs) === (own(then) ?? to) ? then : unsaid(then);
+    };
   return {
     ...s,
     prs: to,
@@ -1966,7 +2429,109 @@ export function withScore(s, { to, basis = '', counts, duiTo = null }) {
     offer: s.offer ? s.offer.map(one) : s.offer,
   };
 }
-/* What that would change, charge by charge on both sides. ask.uid: the charge whose score was being changed, if it was one. */
+/* “66–78” for “66 to 78 months (5 years 6 months to 6 years 6 months)”. The sheet says once that it counts in months. */
+const brief = t =>
+  eitherOf(t)
+    ? eitherOf(t)
+        .map(([words, ogs]) => `${brief(words)} with ${ogs}`)
+        .join(', or ')
+    : t.replace(/ \([^()]*\)/g, '').replace(/^(\d+) to (\d+) months$/, '$1–$2');
+/* Every other figure of one side that a score can move: the total range and the total probation, concurrent and consecutive, then each result that a fact still open would bring, for the total and for a charge. The range of each charge stands in a list of its own. */
+function scoredOf(v) {
+  const out = new Map(),
+    several = v.totals && v.totals.counted.length > 1,
+    With = t => 'with ' + t.charAt(0).toLowerCase() + t.slice(1);
+  for (const r of several ? v.totals.rows.filter(r => ['range', 'probation'].includes(r.key)) : [])
+    for (const l of linesOf(r))
+      out.set([r.key, l.alt ? l.id : ''].join('|'), {
+        what: r.key === 'probation' ? 'Probation' : '',
+        of: l.alt ? l.name.replace(/^With/, 'with') : '',
+        texts: [l.both || l.together, l.both || l.apart],
+      });
+  v.live.forEach(x =>
+    x.ranges.forEach(b =>
+      out.set(['charge', x.id, b.id].join('|'), {
+        what: v.live.length > 1 ? `Charge ${x.id}` : 'This charge',
+        of: With(b.label),
+        texts: [b.range.words],
+      }),
+    ),
+  );
+  return out;
+}
+/* The figures of one side that differ: [{ name, from, to, say, alt }], the totals first. alt: a result that turns on a fact still open. A total that moves alike whether the sentences run together or in sequence is one entry. */
+function movesBetween(a, b) {
+  const [was, then] = [scoredOf(a), scoredOf(b)],
+    shown = t => (t === undefined ? 'not shown' : t === '—' ? 'no score' : t),
+    name = (z, way) => {
+      const t = [z.what, way].filter(Boolean).join(', ');
+      return cap(t.charAt(0) + t.slice(1).replace(/, C/, ', c')) + (z.of && (way ? ', ' : ' ') + z.of);
+    };
+  return [...new Set([...was.keys(), ...then.keys()])]
+    .flatMap(k => {
+      const [x, y] = [was.get(k), then.get(k)],
+        z = y || x,
+        pair = z.texts.map((_, i) => [x, y].map(q => shown(q && q.texts[i]))),
+        same = pair.length > 1 && pair[0].join() === pair[1].join(),
+        one = ([from, to], way) => ({
+          name: name(z, way),
+          alt: !!z.of,
+          from: brief(from),
+          to: brief(to),
+          say: [spoken(from), spoken(to)],
+          moves: from !== to,
+        });
+      return pair.length < 2
+        ? [one(pair[0], '')]
+        : same
+        ? [one(pair[0], 'Concurrent or consecutive')]
+        : [one(pair[0], 'Concurrent'), one(pair[1], 'Consecutive')];
+    })
+    .filter(x => x.moves)
+    .sort((x, y) => x.alt - y.alt);
+}
+/* The charges of one side with a conviction that bars restrictive conditions for the whole sentence, and those with one that may. */
+function barsRc(v) {
+  const l = v.consequences.filter(m => /^rp-(?:listed|sex|listed-facts)$/.test(m.rule.id)),
+    from = sure => new Set(l.flatMap(m => m.each.filter(x => (SHUT(m) && x.status === 'yes') === sure).map(x => x.id))),
+    [by, may] = [from(true), from(false)],
+    ids = v.live.map(x => x.id);
+  return { by: ids.filter(id => by.has(id)), may: ids.filter(id => may.has(id) && !by.has(id)) };
+}
+/* The page of one charge reads it by itself. A conviction beside it can still bar restrictive conditions, and that holds for the whole sentence, so the page takes it from the side the charge stands on [D11]. */
+export function onItsPage(v, state) {
+  const side = v.noRc ? null : caseView(state),
+    x = side && side.views.find(y => y.uid === v.uid);
+  return x && x.noRc
+    ? { ...v, noRc: true, rcBy: chargesOf(barsRc(side).by), min: x.min, solo: x.solo, strip: x.strip }
+    : x && x.among
+    ? { ...v, among: true }
+    : v;
+}
+/* Whether restrictive conditions can be offered on one side: the conviction that bars them for the whole sentence, one that may, or what they depend on. Nothing is said where the matrix prints them for no range of the side, before the change or after it. */
+function restrictiveOn(v, then) {
+  const printed = ({ info: { range: r } }) => r && (/ \(RC\)/.test(r.big) || r.rcWords);
+  if (![v, then].some(x => x.live.some(printed))) return null;
+  const { by, may } = barsRc(v),
+    WAIVED =
+      'unless the prosecutor waives the bar, after the victim has notice and can be heard, and the court accepts the waiver';
+  return by.length
+    ? {
+        barred: true,
+        text: `Probation with restrictive conditions (RC) is barred on this side by a conviction on ${chargesOf(
+          by,
+        )}, ${WAIVED}.`,
+        cite: '42 Pa.C.S. §§ 9802, 9804(b)(1)',
+      }
+    : {
+        barred: false,
+        text: `Probation with restrictive conditions (RC) is open only to an eligible person.${
+          may.length ? ` A conviction on ${chargesOf(may)} may bar them on this side, ${WAIVED}.` : ''
+        }${v.live.some(x => isDuiLine(x.charge)) ? ' A DUI has conditions of its own.' : ''}`,
+        cite: '42 Pa.C.S. §§ 9763(c), 9802, 9804(b)(1)',
+      };
+}
+/* What that would change on both sides: the range of each charge, and then every other figure that moves with it. ask.uid: the charge whose score was being changed, if it was one. Each side is read with all its charges, so a conviction on one bars what it bars on the others [D11]. */
 export function scoreChange(s, ask) {
   const next = withScore(s, ask),
     at = (v, as = 'text') =>
@@ -1977,37 +2542,48 @@ export function scoreChange(s, ask) {
         : outside(v)
         ? NO_RANGE.toLowerCase()
         : 'no range yet',
+    /* The charge with a score of its own, and nothing else changed. */
+    aloneTo = c => (ask.duiTo !== undefined && ask.duiTo !== null && isDuiLine(c) ? ask.duiTo : ask.to),
+    alone = (side, c) => caseView(withOwn(s, ask.uid, aloneTo(c)), side),
     sides = sidesOf(s).map(([side, label, list]) => {
-      const was = aboutOf(s, side),
-        then = aboutOf(next, side),
-        now = listOf(next, side),
-        ids = idsOf(list);
+      const was = caseView(s, side),
+        then = caseView(next, side),
+        now = listOf(next, side);
       return {
         side,
         label,
+        follows: movesBetween(was, then),
+        rc: restrictiveOn(was, then),
         rows: list.map((c, i) => {
-          const a = charge(c, s.prs, ids[i], was),
-            b = charge(now[i], next.prs, ids[i], then),
-            alone = charge(
-              { ...c, own: ask.duiTo !== undefined && ask.duiTo !== null && isDuiLine(c) ? ask.duiTo : ask.to },
-              s.prs,
-              ids[i],
-              was,
-            );
+          const a = was.views[i],
+            b = then.views[i],
+            asked = c.uid === ask.uid && alone(side, c),
+            one = asked && asked.views[i];
           return {
             uid: c.uid,
-            id: ids[i],
+            id: a.id,
             title: a.title[0],
             name: nameOf(a.row),
             count: c.count || '',
             prs: [a.prs, b.prs],
             from: at(a),
             to: at(b),
-            alone: { prs: alone.prs, to: at(alone), say: at(alone, 'say') },
+            ...(one && {
+              alone: {
+                prs: one.prs,
+                /* The sheet worked this number out without the earlier DUI convictions, and that is its reason. */
+                why: aloneTo(c) !== ask.to ? 'outDui' : '',
+                to: at(one),
+                say: at(one, 'say'),
+                follows: movesBetween(was, asked),
+              },
+            }),
             say: [at(a, 'say'), at(b, 'say')],
             kept: own(c) !== null && own(now[i]) === own(c),
             outside: outside(b),
             leaves: now[i].ownBy === 'worked',
+            /* What was said about the old number is asked again. */
+            again: toldOf(c).some(k => !(now[i].facts || {})[k]),
           };
         }),
       };
@@ -2197,6 +2773,7 @@ const BY_TITLE = /^(?:rc-|lic-(?:aa-dui-leaving-scene|aggravated-assault-vehicle
     'rrri-sex',
     'rrri-trafficking',
     'rrri-trafficking-amount',
+    'rrri-fentanyl-over',
     'rrri-dui',
     'rrri-weapon',
     'rrri-listed-facts',
@@ -2233,13 +2810,14 @@ const LEFT_OPEN = {
     'lic-dui-beside-homicide': 'dui-suspension',
     'interlock-companion': 'dui-interlock',
   };
+/* The client's sentence for a rule. While a conflict holds its figure back, or once the sentence on a Drug Act count is entered, the rule has another one (engine/answers.mjs, engine/qualifying.mjs). */
+export const sentenceOf = r => (r.held && plain.held[r.id]) || (r.terms && plain.terms[r.id]) || plain.rules[r.id];
 export function topicOf(r) {
   const raises = RAISES[r.id] || [],
     bar = BARS.find(([re]) => re.test(r.id));
   if (bar) return { topic: bar[1], weight: HEAVIER.has(r.id) ? 1 : 0, raises };
   const board = isBoard(r.subject),
-    e =
-      board || r.subject === 'licensing' || r.subject === 'health-license' ? plain.boards[r.title] : plain.rules[r.id];
+    e = board || r.subject === 'licensing' || r.subject === 'health-license' ? plain.boards[r.title] : sentenceOf(r);
   if (!e || !e.topic || BY_TITLE.test(r.id)) return { topic: '', weight: 0, raises };
   return {
     topic: (board ? r.subject + ' ' : '') + e.topic,
@@ -2287,7 +2865,7 @@ export function compareView(c) {
   ]
     .filter(Boolean)
     .join(' ');
-  if (!out.empty && (out.empty = uncompared(a, b, chargesOf))) out.closed = true;
+  if (!out.empty && (out.empty = uncompared(a, b, chargesOf))) out.closed = uncomparedBy(a, b);
   if (out.empty) return out;
   const get = (v, k) => v.totals && v.totals.rows.find(r => r.key === k),
     say = (v, k) => {
@@ -2402,7 +2980,11 @@ export function compareView(c) {
           asks: ASKS[m.rule.id] || (t.topic === 'petition' && !t.weight ? 'petition' : ''),
           power,
           times: times(l, m.rule),
+          ids: [...(m.ids || [])],
+          cites: [m.rule.authority[0].cite],
         });
+      old.ids = [...new Set([...old.ids, ...(m.ids || [])])].sort((x, y) => x - y);
+      if (!old.cites.includes(m.rule.authority[0].cite)) old.cites.push(m.rule.authority[0].cite);
       if (RANK[m.status] > RANK[old.status]) old.status = m.status;
       if (power > old.power) {
         old.power = power;
@@ -2420,6 +3002,12 @@ export function compareView(c) {
         ? [...g.values()].filter(e => e.topic === topic || e.raises.includes(topic)).sort((x, y) => y.power - x.power)
         : [],
     leader = (g, topic) => on(g, topic)[0];
+  const several = a.live.length > 1 || b.live.length > 1,
+    sections = e => e.cites.map(t => t.split('(')[0].trim()),
+    about = (q, e) =>
+      !!e.topic &&
+      (q.topic === e.topic || q.raises.includes(e.topic) || e.raises.includes(q.topic)) &&
+      sections(e).some(t => sections(q).includes(t));
   const answers = (q, e) => q.key !== e.key && RANK[q.status] >= RANK[e.status] && q.weight >= e.weight,
     moot = (e, l, old) =>
       l.some(
@@ -2529,12 +3117,20 @@ export function compareView(c) {
       else added.push(e);
     });
     [...added, ...turned].forEach(e => rest.delete(e.key));
+    /* With several charges, a rule that ends beside one that stays under the same section can read as a contradiction. So both say which charge and which rule brings them. */
+    const brings = (l, others) =>
+      l.map(e =>
+        !several || e.board || e.tail || !e.ids.length || !others.some(q => !q.board && about(q, e))
+          ? e
+          : { ...e, tail: ` (${chargesOf(e.ids)}, ${e.cites.join('; ')})` },
+      );
     const same = (e, q) => q.board && q.title === e.title,
       only = g => e => ![...g.values()].some(q => same(e, q)),
-      still = [...rest.values()],
+      still = brings([...rest.values()], gone),
+      ends = brings(gone, [...rest.values()]),
       sayRest = l => speak(l, e => [...R.values()].every(q => !same(e, q) || rest.has(q.key)));
     return {
-      gone: speak(gone, only(R)),
+      gone: speak(ends, only(R)),
       added: speak(added, only(L)),
       turned: speak(turned, e =>
         [...L.values(), ...R.values()].every(
@@ -2625,6 +3221,9 @@ export function factsFor(row) {
     out = [],
     started = !!row.adjustments.inchoate,
     strangle = /^18 Pa\.C\.S\. § 2718/.test(e.cite) ? e.cls : '',
+    /* What was taken decides whether a weapon can add points to a theft. */
+    item = weaponOn(e, row.facts),
+    warn = item.known ? '' : (a.dw && a.dw.caveat) || item.warn || '',
     answers = (id, sets) => generalAnswers(id, row.said || {}, sets);
   if (p.kind === 'murder' || p.kind === 'unknown') return out;
   if (['plus', 'maxOf', 'same'].includes(p.kind))
@@ -2653,24 +3252,30 @@ export function factsFor(row) {
           : 'Not an F-1 offense: same score.',
       cite: `204 Pa. Code § 303a.3(a)(3)(i)(${a.inchoate.rule})`,
     });
-  if (a.dw && a.dw.excluded)
+  if (a.dw && (a.dw.excluded || item.out))
     out.push({
       id: 'dw',
       kind: 'none',
       label: 'Deadly weapon',
-      why: `Not added for this offense: ${a.dw.excluded}.`,
-      cite: '204 Pa. Code § 303a.3(b)(5)(i)',
+      why: `Not added for this offense: ${a.dw.excluded || item.out}.`,
+      kept: weaponSaid(row.said),
+      /* An answer that would have raised the score, and a rule that leaves it out [B07]. */
+      check: weaponSaid(row.said) && SAYS.B07,
+      cite: item.cite || '204 Pa. Code § 303a.3(b)(5)(i)',
     });
   else if (a.dw)
     out.push({
       id: 'dw',
       kind: 'choice',
       label: 'Deadly weapon',
-      ...answers('dw', strangle === 'F-1' || !!a.dw.caveat),
+      ...answers('dw', strangle === 'F-1' || (!!a.dw.caveat && !item.known)),
       disabled: a.dw.disabled,
       why:
-        'Possessed adds 2 points. Used adds 3. Not when a weapon is an element of the offense.' +
-        (a.dw.caveat ? ' ' + a.dw.caveat : '') +
+        'Possessed adds 2 points. Used adds 3. ' +
+        (item.waits
+          ? 'Never for the theft of a firearm, so nothing is added before “What was taken?” is answered.'
+          : 'Not when a weapon is an element of the offense.') +
+        (warn && !item.waits ? ' ' + warn : '') +
         (strangle === 'F-1'
           ? ' One ground for this first-degree felony is the use of an instrument of crime. If that is the ground here, the points are not added again.'
           : ''),
@@ -2728,14 +3333,28 @@ export function factsFor(row) {
   return out;
 }
 /* ---- facts that decide which rule reaches a charge (questions.js) ---- */
+/* The DUI counts of one side that the entered history contradicts, by the reason: what the form says before the entries are saved. */
+export function misfitsOf(state, side = state.side) {
+  const l = listOf(state, side),
+    ids = idsOf(l),
+    about = aboutOf(state, side),
+    by = new Map();
+  l.forEach((c, i) => {
+    if (isOut(c)) return;
+    const v = charge(c, state.prs, ids[i], about);
+    if (isHeld(v)) by.set(v.row.none.why, [...(by.get(v.row.none.why) || []), ids[i]]);
+  });
+  return [...by].map(([why, ids]) => ({ why, ids }));
+}
 const LAW = Object.keys(blankLaw()),
   TIER_ASK = { custodian: 'custodian', servitude: 'servitude', date: 'offenseDate' };
 /* The questions this charge raises, whatever has been answered: an answered question stays on the page, so it can be corrected. Earlier convictions and DUI matters are asked once for the case, so those come back as 'violent', 'sexual' or 'dui'. */
 export function asksOf(v) {
   if (!v.row.entry) return [];
-  if (isClosed(v)) return ['offenseDate'];
+  if (lacksLaw(v)) return ['offenseDate'];
   const facts = Object.fromEntries(Object.entries(v.charge.facts || {}).filter(([k]) => !LAW.includes(k))),
-    { row, info } = rowAt({ ...v.charge, facts }, v.prs),
+    { behind, history } = v.about || {},
+    { row, info } = rowAt({ ...v.charge, facts }, v.prs, behind ? { ...ALONE, behind } : ALONE),
     t = info.raw.tier,
     dui = new Set(matchRules(rules, row, info).flatMap(m => DUI_ASKS[m.rule.metBy] || []));
   return [
@@ -2748,7 +3367,12 @@ export function asksOf(v) {
       ...asksFor(v),
       ...((v.charge.facts || {}).offenseDate ? ['offenseDate'] : []),
     ]),
-  ].filter(a => !COUNT[a] || !COUNT[a].after || COUNT[a].after(v.charge.facts || {}));
+  ].filter(
+    a =>
+      (!COUNT[a] || !COUNT[a].after || COUNT[a].after(v.charge.facts || {})) &&
+      /* Without an earlier DUI matter there is no DUI conviction to leave out. */
+      !(a === 'outDui' && history && history.dui === 'none'),
+  );
 }
 /* Which kinds of earlier conviction matter to any charge of the case, on either side. */
 export const earlierKinds = state => {
@@ -2771,17 +3395,68 @@ function duiText(h, about) {
       : 'None counts as a prior offense'
   }`;
 }
+/* Whether the earlier DUI matters of the case are still open: nobody has answered, or an entry lacks something that decides if it counts. */
+export function duiOpen(state) {
+  const h = state.history || {},
+    about = aboutOf(state);
+  return h.dui === 'some'
+    ? !mattersOf(h).length || priorCount(h, about.offense, about.sentencing).missing.length > 0
+    : h.dui !== 'none';
+}
 /* “None”, “2 entered, 1 date missing”: what the case says about one kind, in a few words. */
 export function earlierText(state, kind) {
   const h = state.history || {};
   if (kind === 'dui') return duiText(h, aboutOf(state));
-  const r = priors(h, kind, aboutOf(state).offense);
-  if (r.ruled) return EARLIER[kind].ruling.find(o => o[0] === r.ruled)[1] + ', as ruled';
-  if (h[kind] === 'none') return 'None';
-  if (h[kind] !== 'some') return 'Not known';
-  const n = (h.list || []).filter(x => x.kind === kind).length;
-  if (!n) return 'Yes, none entered yet';
-  return `${n} entered${r.missing.length ? '. Still open: ' + r.missing.join('; ') : ''}`;
+  const r = entered(h, kind, aboutOf(state).offense),
+    n = (h.list || []).filter(x => x.kind === kind).length,
+    no = (h.list || []).filter(x => x.kind === kind && x.admitted === 'no').length,
+    ruling = rulingsOf(state)[kind],
+    said =
+      h[kind] === 'none'
+        ? 'None'
+        : h[kind] !== 'some'
+        ? 'Not known'
+        : !n
+        ? 'Yes, none entered yet'
+        : `${n} entered${no ? `, ${no} denied` : ''}${r.missing.length ? '. Still open: ' + r.missing.join('; ') : ''}`;
+  if (!ruling) return said;
+  /* The ruling without its sentence, because a sentence is only right for the count it was made on and only while nothing contradicts it. */
+  const words = EARLIER[kind].ruling.find(o => o[0] === h.ruling[kind])[1],
+    against = conflictedCounts(state, kind);
+  if (against.length)
+    return `A conflict. The saved ruling, “${words.replace(/:.*$/, '')},” does not fit the ${
+      h[kind] === 'none' ? 'answer “No”' : n > 1 ? 'convictions entered' : 'conviction entered'
+    }`;
+  if (ruling.open)
+    return `${words.replace(/:.*$/, '')}, as ruled. Still open: which charge the court’s ruling covers. ${said}`;
+  return words + ', as ruled' + (ruling.counts.length > 1 ? ' for ' + chargesOf(ruling.tied) : '');
+}
+/* The counts on which a saved ruling and the answers contradict each other, by their numbers. */
+export const conflictedCounts = (state, kind) => {
+  const about = aboutOf(state),
+    at = l =>
+      idsOf(l).filter((_, i) => {
+        const c = l[i];
+        return (
+          !isOut(c) &&
+          c.spec.offense !== undefined &&
+          rowAt(c, own(c) ?? state.prs, about).info.held.some(x => x.family === kind)
+        );
+      });
+  return [...new Set([...at(state.charges || []), ...at(state.offer || [])])];
+};
+/* The notes of one charge as its page places them: first what stops a figure or changes one, each at the top, then the cautions beside the figures, then the rest further down. Nothing is said in two places. → { top, marks, keys, rest } */
+export function notesOnPage(v) {
+  const all = notesFor(v, true),
+    top = v.alerts,
+    marks = all.filter(n => n.change && n.stop),
+    keys = all.filter(n => n.key && !n.stop);
+  return {
+    top,
+    marks,
+    keys,
+    rest: all.filter(n => !keys.includes(n) && !marks.includes(n) && !top.some(t => t.text === n.text)),
+  };
 }
 /* What has to be true for there to be a crime at all, where the answers leave it open. */
 export const onlyIf = v =>
@@ -2814,10 +3489,20 @@ export function notesFor(v, forScreen) {
   if (!forScreen && v.gap) out.push({ key: true, ...v.gap });
   if (i.range) (forScreen && v.range && v.range.why ? i.range.notes.slice(1) : i.range.notes).forEach(n => out.push(n)); // the first one is already printed under the range
   (i.attempt || []).forEach(n => out.push({ ...n, key: !n.settled }));
-  if (v.row.ogs === 'H5')
+  if (courtSets(v))
     out.push({
       stop: true,
       key: true,
+      lee: true,
+      /* On the screen the answer itself says the first part (rangeView). */
+      text: forScreen ? LEE.printed : `${LEE.name}. Life maximum. ${LEE.says} ${LEE.printed}`,
+      cite: LEE.cite,
+    });
+  else if (v.row.ogs === 'H5')
+    out.push({
+      stop: true,
+      key: true,
+      lee: true,
       text: 'The published matrix prints LWOP in row H5. Pennsylvania’s Supreme Court has since rejected automatic life without parole for every second-degree murder conviction without an individual assessment of culpability. The court may still impose life without parole after that assessment. This tool does not calculate a sentence under that decision.',
       cite: 'Commonwealth v. Lee, 357 A.3d 356, 395–97 & nn.18, 20 (Pa. 2026)',
     });
@@ -3054,8 +3739,13 @@ export const rangeLine = v =>
     : (v.range.min ? 'Minimum ' + v.range.words.replace(/^At least/, 'at least') : v.range.words) +
       (v.range.rc && !v.noRc ? ' or RC' : '');
 /* The longest sentence in a few words, with the longest other one that an open or entered fact would bring: “20 years, or 50 under § 9714”. */
-export function maxLine(v) {
-  const alts = altsOf(v.solo, 'maximum'),
+/* skip: results that are told in a block of their own (figures.jsx). */
+export function maxLine(v, skip) {
+  const all = altsOf(v.solo, 'maximum').filter(a => !(skip && skip.has(a.id))),
+    held = all.filter(a => a.held),
+    alts = all.filter(a => !a.held),
+    /* A result that a conflict holds back has no figure to put beside this one. Its name keeps this one from reading as the last word. */
+    back = held.length ? `, with the ${held.map(a => a.section).join(' and ')} result held back` : '',
     UNIT = { y: 12, m: 1, d: 1 / 30 },
     size = a => {
       const t = a.both || a.together,
@@ -3063,11 +3753,13 @@ export function maxLine(v) {
       return /^Life/.test(t) ? Infinity : m ? m[1] * UNIT[m[2]] : 0;
     },
     top = [...alts].sort((a, b) => size(b) - size(a))[0];
-  if (!top) return v.max;
+  if (!top) return v.max + back;
   const t = top.both || top.together;
-  return `${v.max}, or ${/years$/.test(v.max) ? t.replace(/ years$/, '') : t} under ${top.section}`.replace(
-    'or Life',
-    'or life',
+  return (
+    `${v.max}, or ${/years$/.test(v.max) ? t.replace(/ years$/, '') : t} under ${top.section}`.replace(
+      'or Life',
+      'or life',
+    ) + back
   );
 }
 /* The mandatory minimum in a few words, with every other one that an open or entered fact would bring: “90 days, or restrictive probation, or 1 year under §§ 3803, 3804”. */
@@ -3076,6 +3768,21 @@ export const minLine = v =>
     v.min.text.replace(/\.$/, ''),
     ...floorsBeside(v.solo).map(a => `${altText(a).replace(/, or restrictive probation$/, '')} under ${a.section}`),
   ].join(', or ');
+/* What is still open about one charge, in two words for the head of its page. The earlier record comes first, because the grade, the minimum and the score can all turn on it. A question that moves only the fine is told beside the fine. */
+const RECORD = new Set(['violent', 'sexual', 'murder', 'dui', 'prior']);
+export function openWords(v) {
+  const l = (v.info.branches || []).filter(b => b.status === 'open' && movesOf(b).some(k => k !== 'fine'));
+  return l.some(b => RECORD.has(b.family)) ? 'History open' : l.length ? 'A fact is open' : '';
+}
+/* What is said when a charge joins the case. A line that was picked from a search is only a candidate while a fact that its figures turn on is open, so the words say that it stands there to compare, and what is missing. n: the number it keeps in the case. */
+export function addedWords(state, uid, n) {
+  const v = caseView(state).views.find(x => x.uid === uid),
+    open = v ? openWords(v) : '',
+    where = state.side === 'offer' && state.offer ? ' to the offer' : '';
+  return `Added${where}${open ? ' for comparison' : ''} as charge ${n}${
+    open ? (open === 'History open' ? ' · history needed' : ' · a fact is needed') : ''
+  }`;
+}
 /* The other two figures a judge asks for, in one line that fits under the range. */
 export const beneath = v => {
   if (isClosed(v)) return 'No figures for this charge.';
@@ -3086,6 +3793,8 @@ export const beneath = v => {
     '. ' +
     (v.min.tone === 'yes'
       ? 'Mandatory minimum ' + low(minLine(v))
+      : v.min.held
+      ? 'Mandatory minimum held back until a conflict is resolved'
       : v.min.tone === 'depends'
       ? 'Mandatory minimum depends on the facts'
       : v.row.entry
@@ -3110,22 +3819,45 @@ export const scoreNote = v =>
     : priorNote(v);
 /* What this score may have to leave out (engine/prior.mjs), said where the score is chosen. */
 const priorNote = v => {
+  /* A charge entered by its grade alone has no statute. */
+  const e = v.row.entry,
+    gun = e && /^18 Pa\.C\.S\. § 6105\(a\)\(1\)/.test(e.cite) && gunNote(e);
+  if (gun) return gun;
   const b = (v.info.branches || []).find(x => x.family === 'prior');
   if (!b) return null;
-  if (b.id === 'outDui' && /prior conviction 75-3735/.test(v.row.entry.desc))
+  if (b.id === 'outDui' && /prior conviction 75-3735/.test(e.desc))
     return {
       text: 'Leave out the homicide by vehicle conviction that raised this grade too. ' + b.say,
       cite: '204 Pa. Code § 303a.4(b)(4)(i), (ii)',
       url: b.url,
     };
-  if (/^18 Pa\.C\.S\. § 6105\(a\)\(1\)/.test(v.row.entry.cite))
-    return {
-      text: 'An earlier § 6105 conviction that makes this charge a first-degree felony is left out of this score. If the ban comes from a listed felony or a drug felony, whether that conviction counts is an open question. If this charge is a first-degree misdemeanor, the ban did not raise its grade. Under the older wording the Superior Court let it be counted: Keiper (2005) and Myers (2024, full court, with no majority opinion). The Supreme Court agreed to review Myers on April 7, 2025. No decision was found as of December 25, 2026.',
-      cite: '204 Pa. Code § 303a.4(b)(4)(i); Commonwealth v. Keiper, 887 A.2d 317 (Pa. Super. 2005); Commonwealth v. Myers, 324 A.3d 528 (Pa. Super. 2024) (en banc), appeal granted, 336 A.3d 256 (Pa. 2025)',
-      url: 'https://static.case.law/a2d/887/html/0317-01.html',
-    };
   return { text: b.say, cite: b.cite, url: b.url };
 };
+/* A charge of having a firearm while banned from it: what raised its grade, and what only established the ban [A05]. 18 Pa.C.S. § 6105(a.1)(1) and (1.1)(i)(A), (B), read December 27, 2026. */
+const LEFT = 'Whether it has to be left out of this score is an open question.';
+function gunNote(e) {
+  const again = /previous conviction/i.test(e.desc),
+    felony = /^F/.test(e.cls);
+  if (!felony)
+    return /\bconvicted of\b/i.test(e.desc)
+      ? {
+          text: 'The conviction behind the ban only establishes the ban. It did not raise the grade of this misdemeanor, so the rule on raised grades does not name it.',
+          cite: '204 Pa. Code § 303a.4(b)(4)(i)',
+          url: Limits.link('18', '6105'),
+        }
+      : null;
+  return {
+    text: `Confirm which prior changed the grade or maximum. ${
+      again
+        ? 'The earlier § 6105 conviction raised this charge to a first-degree felony, § 6105(a.1)(1.1)(i)(A), so it is left out of this score. The felony behind the ban establishes the ban. Whether that one has to be left out too is an open question.'
+        : /^F-1/.test(e.cls)
+        ? `The first-degree grade rests on possession, control or reach, § 6105(a.1)(1.1)(i)(B), not on an earlier § 6105 conviction. The felony behind the ban establishes the ban and, by itself, a second-degree felony, (a.1)(1). ${LEFT}`
+        : `The felony behind the ban makes this charge a second-degree felony, § 6105(a.1)(1). ${LEFT}`
+    } Under the older wording the Superior Court let it be counted: Keiper (2005) and Myers (2024, full court, with no majority opinion). A panel followed Myers on December 9, 2026 in Bush, which is not precedential. The Supreme Court agreed to review Myers on April 7, 2025. No decision was found as of December 27, 2026.`,
+    cite: '204 Pa. Code § 303a.4(b)(4)(i); Commonwealth v. Keiper, 887 A.2d 317 (Pa. Super. 2005); Commonwealth v. Myers, 324 A.3d 528 (Pa. Super. 2024) (en banc), appeal granted, 336 A.3d 256 (Pa. 2025); Commonwealth v. Bush, No. 2231 EDA 2025 (Pa. Super. Dec. 9, 2026) (non-precedential)',
+    url: 'https://static.case.law/a2d/887/html/0317-01.html',
+  };
+}
 export const EDITION = whole('8th Edition, offenses from January 1, 2024');
 /* Immigration is told as one warning, in court and to the client. The flags behind it are for the lawyer. */
 export const IMMIGRATION =

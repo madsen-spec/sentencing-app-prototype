@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Immigration, part 4 of 4
 
@@ -8,16 +8,26 @@ These are the app’s own rules in this area, with the status, the reach and the
 
 ## Immigration (continued)
 
+### Racketeering or gambling business: aggravated felony risk {#imm-rico-gambling}
+
+**Review.** An offense described in the federal racketeering statute, the illegal gambling business statute or, for a repeat offense, the wire wagering statute is an aggravated felony when a sentence of one year or more may be imposed. The sentence actually imposed does not matter. The Pennsylvania elements must be compared with the federal statutes. No published decision on these sections was found.
+
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
+- **Reach:** 18 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 911 (4 lines), 5512 (3 lines), 5513 (6 lines), 5514 (5 lines).
+- **Authority:** [8 U.S.C. § 1101(a)(43)(J)](https://www.law.cornell.edu/uscode/text/8/1101); [18 U.S.C. § 1962](https://www.law.cornell.edu/uscode/text/18/1962); [18 U.S.C. § 1955](https://www.law.cornell.edu/uscode/text/18/1955); [18 U.S.C. § 1084](https://www.law.cornell.edu/uscode/text/18/1084).
+- **Drafting confidence (not a legal opinion):** medium. 18 U.S.C. §§ 1084, 1955 and 1962 were read. Section 1955 needs a business of five or more people that runs more than 30 days or takes in $2,000 in a day.
+- **Rule id:** `imm-rico-gambling`
+
 ### Mandatory immigration custody can start at arrest or charge {#imm-custody-act}
 
 **Depends.** Custody without bond is mandatory for a person who is inadmissible on certain entry or document grounds and is arrested for, charged with, convicted of, or admits burglary, theft, larceny, shoplifting, assault of a law enforcement officer, or a crime resulting in death or serious bodily injury. A conviction is not required. The terms take their meaning from the place where the acts occurred.
 
 - **Applies if:** the person is inadmissible for being here without admission or parole, for immigration fraud or a false claim to citizenship, or for lacking valid entry documents. Ask this privately the same day. Not knowing is not a no.
-- **Relief:** The law was signed on January 29, 2025. In 2026 a federal judge in Philadelphia held that it does not reach an arrest in 2006. That does not bind other judges, so ask for the date of the arrest or charge. Outside this rule, the Third Circuit held in August 2026 that people arrested inside the country years after entering without inspection are entitled to a bond hearing. The Supreme Court is reviewing that question in another case.
+- **Relief:** A person outside this rule can still be held without bond on another ground, § 1226(c)(1)(A) to (D). For two people arrested inside the country years after entering without inspection, the Third Circuit held in August 2026 that § 1226(a) governs, which allows a bond hearing. It noted that § 1226(c) did not apply to them. A hearing is not a release. The Supreme Court is reviewing that question in another case, so confirm the current law. Custody need not follow a release at once (Nielsen v. Preap). The arrest or charge law was signed on January 29, 2025. In 2026 a federal judge in Philadelphia held that it does not reach an arrest in 2006. That does not bind other judges, so ask for the date of the arrest or charge.
 - **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The text does not name attempt, conspiracy or solicitation.
 - **Reach:** 479 of the 2,761 lines in the listing, under 59 sections.
-- **Authority:** [8 U.S.C. § 1226(c)(1)(E), (c)(2)](https://www.law.cornell.edu/uscode/text/8/1226); [Buele Morocho v. Warden Philadelphia FDC, Nos. 26-1150, 26-1454 (3d Cir. Aug. 28, 2026)](https://www2.ca3.uscourts.gov/opinarch/261150p.pdf); [Cibrian Matute v. Jamison, No. 2:25-cv-07093 (E.D. Pa. Feb. 18, 2026)](https://storage.courtlistener.com/recap/gov.uscourts.paed.647438/gov.uscourts.paed.647438.17.0.pdf) (persuasive).
-- **Drafting confidence (not a legal opinion):** medium. Added by the Laken Riley Act, Pub. L. 119-1 (2025). The inadmissibility grounds are § 1182(a)(6)(A), (6)(C) and (7). Supreme Court review is in Sukmanowski v. Barbosa da Cunha, No. 26-104 (cert. granted Oct. 1, 2026). The question there is § 1225(b)(2)(A), not § 1226(c). Sections 4120 and 7613 are listed because Pennsylvania calls them identity theft and computer theft. Whether that is theft here was not found decided. Cibrian Matute concerned a 2006 shoplifting arrest. The government conceded that the law has no retroactive effect, though an immigration judge had applied it.
+- **Authority:** [8 U.S.C. § 1226(c)(1)(E), (c)(2)](https://www.law.cornell.edu/uscode/text/8/1226); [8 U.S.C. § 1226(a), (c)(1)(A) to (D)](https://www.law.cornell.edu/uscode/text/8/1226); [Buele Morocho v. Warden Philadelphia FDC, Nos. 26-1150, 26-1454 (3d Cir. Aug. 28, 2026)](https://www2.ca3.uscourts.gov/opinarch/261150p.pdf); [Nielsen v. Preap, 586 U.S. 392 (2019)](https://www.supremecourt.gov/opinions/18pdf/16-1363_a86c.pdf); [Cibrian Matute v. Jamison, No. 2:25-cv-07093 (E.D. Pa. Feb. 18, 2026)](https://storage.courtlistener.com/recap/gov.uscourts.paed.647438/gov.uscourts.paed.647438.17.0.pdf) (persuasive).
+- **Drafting confidence (not a legal opinion):** medium. Added by the Laken Riley Act, Pub. L. 119-1 (2025). The inadmissibility grounds are § 1182(a)(6)(A), (6)(C) and (7). Supreme Court review is in Sukmanowski v. Barbosa da Cunha, No. 26-104 (cert. granted Oct. 1, 2026). The question there is § 1225(b)(2)(A), not § 1226(c). Sections 4120 and 7613 are listed because Pennsylvania calls them identity theft and computer theft. Whether that is theft here was not found decided. Cibrian Matute concerned a 2006 shoplifting arrest. The government conceded that the law has no retroactive effect, though an immigration judge had applied it. Buele Morocho decided two consolidated cases, of people who entered in 2001 and in 2014, and said that § 1226(c) was not applicable there (slip op. at 6 n.3).
 - **Rule id:** `imm-custody-act`
 
 ### If removable on a criminal ground, detention without bond may follow {#imm-custody-general}

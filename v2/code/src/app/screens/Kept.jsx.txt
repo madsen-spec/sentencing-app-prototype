@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { TriangleAlert } from 'lucide-preact';
 import {
@@ -25,21 +25,37 @@ const HERE = native ? 'device' : 'browser',
     unread: 'a saved list that could not be read',
   };
 const list = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
-/* What an erase left behind, in words. x: what eraseAll returned, or state.left. */
+/* The store of the window did not let a case go, or cannot be read. Nobody can say then that it is gone. */
+const UNSURE = `${
+  native ? 'This app' : 'This window'
+} may still contain the earlier case. Erasure is not confirmed. Do not share the device.`;
+/* What an erase left on the device, in words. x: what eraseAll returned, or state.left. */
 export const leftWords = x =>
-  list(
-    [
-      ...(x.left || []).map(k => LEFT[k] || k),
-      x.temporary && 'a temporary copy of a PDF',
-      x.here && (native ? 'what the open app holds' : 'what this window holds'),
-    ].filter(Boolean),
-  );
+  list([...(x.left || []).map(k => LEFT[k] || k), x.temporary && 'a temporary copy of a PDF'].filter(Boolean));
 
-/* The number that an erase leaves behind keeps old cases closed. Without it they can open again. */
+/* The number that an erase leaves behind keeps old cases closed. Without it they can open again. A case that the window did not let go stays closed once its ID is written down. */
 const after = x =>
-  x.told && !(x.left || []).some(k => ['recents', 'unread'].includes(k))
+  x.told && (!x.here || x.shut) && !(x.left || []).some(k => ['recents', 'unread'].includes(k))
     ? 'The app does not open it any more.'
     : 'It may come back after a reload.';
+/* What is still there, the window first: nobody can say that the case in it is gone. */
+const LeftOver = ({ x, lead }) => {
+  const there = leftWords(x);
+  return (
+    <>
+      <b>{x.here ? UNSURE : there ? lead : 'Not finished.'}</b> {there && `Still on this device: ${there}. `}
+      {(x.here || there) && after(x)}
+    </>
+  );
+};
+/* What to do where a second try does not help. It takes out everything, so what is still needed is kept elsewhere first. */
+const LastResort = () => (
+  <p class="foot">
+    If that does not help, save other work, then{' '}
+    {native ? 'delete the app from this phone' : 'clear this site’s data in the browser settings'}. Downloads, shared
+    copies and backups are separate.
+  </p>
+);
 
 /* Where the case on the screen is kept, right under its label, with the two things a person can do about it. */
 export function KeptLine() {
@@ -60,20 +76,22 @@ export function KeptLine() {
     return (
       <p class="foot keeps" data-kept="empty">
         {native
-          ? 'New work ends when the app closes, unless you press Keep.'
-          : 'New work stays in this window until you press Keep.'}
+          ? 'Temporary workspace. New work ends when the app closes, unless you press Keep.'
+          : 'Temporary workspace. New work stays in this window until you press Keep.'}
       </p>
     );
   return (
     <div class="keeps" data-kept={kept ? 'device' : 'window'}>
       <p class="foot">
         {kept
-          ? 'Kept on this device until you erase it. No password protects it.'
+          ? `Kept on this device until you erase it. No password protects it. ${
+              native ? 'Anyone who can open this app' : 'Anyone with access to this browser profile'
+            } may see it.`
           : native
-          ? 'Not kept. It ends when the app closes, and the phone can close the app while you use another one.'
+          ? 'Temporary workspace. Not kept. It ends when the app closes, and the phone can close the app while you use another one.'
           : s.fragile
-          ? 'Not kept. This browser holds it for this page only, so a reload loses it.'
-          : 'Not kept. It is in this window only and ends when you close it.'}
+          ? 'Temporary workspace. Not kept. This browser holds it for this page only, so a reload loses it.'
+          : 'Temporary workspace. Not kept. It is in this window only and ends when you close it.'}
       </p>
       {refused && (
         <p class="foot warn" role="alert">
@@ -132,15 +150,16 @@ export function StoreNotes() {
       {s.left && (
         <div class="notice stop" role="status">
           <p>
-            <TriangleAlert size={18} aria-hidden="true" /> Erasing was not finished. Still on this device:{' '}
-            {leftWords(s.left)}. {after(s.left)}
+            <TriangleAlert size={18} aria-hidden="true" /> <LeftOver x={s.left} lead="Erasing was not finished." />
           </p>
+          {s.left.here && <LastResort />}
           <button
             type="button"
             class="link"
             onClick={run(async () => {
               const r = await eraseRest();
-              if (!r.left.length && !r.temporary && r.told) toast('Erased. Nothing old is left on this device');
+              if (!r.left.length && !r.temporary && !r.here && r.told)
+                toast('Erased. Nothing old is left on this device');
             })}
           >
             {busy ? 'Erasing…' : 'Try again'}
@@ -155,7 +174,9 @@ export function StoreNotes() {
               ? `This ${HERE} does not let the app read or write its storage. ${
                   native ? 'Nothing can be kept.' : 'Nothing can be kept, and what was kept before is not shown.'
                 }`
-              : `This ${HERE} ${s.trouble.full ? 'has no room for' : 'did not take'} the last change. ${ONLY_HERE}`}
+              : `This ${HERE} ${s.trouble.full ? 'has no room for' : 'did not take'} the last change. ${
+                  s.trouble.drop ? 'A case that you deleted is still on this device.' : ONLY_HERE
+                }`}
           </p>
           <button
             type="button"
@@ -230,17 +251,13 @@ export function Erase() {
     return (
       <div class="group pad" role="alert" tabIndex={-1} ref={box} data-erased="no">
         <p>
-          <b>{r.left.length || r.temporary || r.here ? 'Some saved data could not be removed.' : 'Not finished.'}</b>{' '}
-          {leftWords(r) && `Still on this device: ${leftWords(r)}. ${after(r)}`}{' '}
+          <LeftOver x={r} lead="Some saved data could not be removed." />{' '}
           {!r.told && 'Close other windows of the app, or they can write old cases back.'}
         </p>
         <button type="button" class="btn red full" onClick={go}>
           Try again
         </button>
-        <p class="foot">
-          If trying again does not help,{' '}
-          {native ? 'delete the app from this phone.' : 'clear the data of this site in the settings of the browser.'}
-        </p>
+        <LastResort />
       </div>
     );
   return step === 'sure' ? (

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the tests of the December 24, 2026 review share: one fictional case is read on every surface at once, so a correction in one place cannot hide a wrong figure in another.
    Every expected value in these tests was worked out by hand from the statute or the printed matrix, never copied from the app. */
 import { test, assert, server, M, rules, list, mk, byCite, done } from '../setup.mjs';
@@ -15,7 +15,9 @@ jsPDF.API.events.push([
       real = doc.text,
       own = (doc.said = []);
     doc.text = function (s, x, y) {
-      for (const line of [].concat(s)) own.push({ page: doc.getCurrentPageInfo().pageNumber, s: String(line), x, y });
+      const page = doc.getCurrentPageInfo().pageNumber,
+        bold = /bold/i.test(doc.getFont().fontStyle);
+      for (const line of [].concat(s)) own.push({ page, s: String(line), x, y, bold });
       return real.apply(doc, arguments);
     };
   },

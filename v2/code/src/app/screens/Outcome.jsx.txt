@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { CircleCheck, CircleQuestionMark, CircleSlash, Merge } from 'lucide-preact';
 import { edit, state as live, toast, useDraft } from '../store.js';
 import { listOf, nb, cap, chargesOf, fullName } from '../model.js';
@@ -156,7 +156,9 @@ export function EventAsk({ asks, onEach }) {
       aria-label={`Did ${chargesOf(a.ids)} come from one ${a.word}?`}
       key={a.ids.join()}
     >
-      <p>{nb(`Did ${chargesOf(a.ids)} come from one ${a.word}? The totals show both until you say.`)}</p>
+      <p>
+        {nb(`Did ${chargesOf(a.ids)} come from one ${a.word}? Until you say, the totals count a sentence on each.`)}
+      </p>
       <div class="pair">
         <button type="button" class="btn quiet" onClick={() => answer(a, true)}>
           One {a.word}

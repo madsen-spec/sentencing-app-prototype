@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Whether an approval still fits what is in this copy of the app. Nothing is approved now: content/approval.json has no rules and no release in it.
    A recorded approval would look like this, and only an attorney can give one:
      "rules": { "lic-dui-18": { "by": "name", "date": "YYYY-MM-DD", "print": { law, when, client, tests, engine, all } } }

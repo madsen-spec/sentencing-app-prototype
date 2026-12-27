@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Runs the calculator's modules (see PROVENANCE.json) without a page around them.
  * The only figures defined in this file are in OWN and WHEN, below. Attempts are finished in attempt.mjs. Offenses the list does not have are in unlisted.mjs, and a grade that turns on an answer is settled in grading.mjs. */
 import './self.js';
@@ -24,7 +24,17 @@ import { exact, rangeWords, totalWords } from './spans.mjs';
 import { blankDiversion } from './diversion.mjs';
 import { fullFine } from './fines.mjs';
 import { blankRemoval } from './removal.mjs';
-import { adultVictim, blankFindings, findingsOn, generalOn, heard, lineAbove, servitudeOf } from './findings.mjs';
+import { blankTerms } from './qualifying.mjs';
+import {
+  adultVictim,
+  blankFindings,
+  findingsOn,
+  generalOn,
+  heard,
+  itemAsked,
+  lineAbove,
+  servitudeOf,
+} from './findings.mjs';
 export { isOwn, offered, ownHits, ownKnown, ownLines, specOf } from './unlisted.mjs';
 
 const S = globalThis.self;
@@ -168,9 +178,10 @@ export const WHEN = [
     url: law('18', '6314'),
   },
 ];
-/* The relationship already makes these crimes what they are, so it cannot raise the score as well: 204 Pa. Code § 303a.3(b)(3). */
+/* The relationship already makes these crimes what they are, or gives them their grade, so it cannot raise the score as well: 204 Pa. Code § 303a.3(b)(3). */
 export const familyIsElement = e =>
-  /^18 Pa\.C\.S\. § (2902\(c\)|2903\(c\)|3131\(a\)(\(1\))?$|3132\(a\)\(2\))/.test(e.cite);
+  /^18 Pa\.C\.S\. § (2902\(c\)|2903\(c\)|3131\(a\)(\(1\))?$|3132\(a\)\(2\))/.test(e.cite) ||
+  /^own:promoting-\d-in-care$/.test(e.id);
 /* Lines the statute grades differently than the Commission's list does. The list's grade is shown, with a note. What a conviction brings goes by the statute. */
 const REGRADED = [
   [/^30 Pa\.C\.S\. § 5507\([abc]\)/, 'F-3', 'M-1'], // a felony only under subsection (d): § 5507(e)
@@ -331,6 +342,7 @@ export const blankLaw = () => ({
   ...blankWork(), // a bank job, an auctioneer's license, health care work (work.mjs)
   ...blankDiversion(), // probation without verdict, and what a drug charge rests on (diversion.mjs)
   ...blankRemoval(), // the term ordered and the victim loss, for immigration law (removal.mjs)
+  ...blankTerms(), // the sentence on a Drug Act count, for clearing the record (qualifying.mjs)
   ...blankFindings(), // what raises the score of a line (findings.mjs)
   custodian: '',
   servitude: '',
@@ -360,12 +372,15 @@ export const blankLaw = () => ({
   publicIntent: '',
   harmIntent: '',
   persisted: '',
+  priorOrder: '',
   retailValue: '',
   retailOffense: '',
   retailKind: '',
   willful: '',
   noticeTimely: '',
   mcarePrior: '',
+  compelled: '',
+  inCare: '',
   gainStatus: '',
   gain: '',
   gainOther: '',
@@ -391,6 +406,9 @@ function plain(e) {
     'note',
     'errata',
     'own',
+    'answered',
+    'ordinary',
+    'fineOnly',
     'clear',
     'lost',
   ])
@@ -406,7 +424,7 @@ const pick = (blank, given) => {
 /* The score of one line with everything that was entered: the general enhancements, which the calculator adds, and then the findings that reach the line (findings.mjs).
  * It also works for a line of another grade, so a result that a fact would bring counts the same findings. */
 function score(e, given, facts) {
-  const adjustments = heard(given, facts),
+  const adjustments = heard(given, facts, e),
     removed = Logic.removeUnavailableAdjustments(e, adjustments);
   /* The school zone rule reaches only the crimes it names, not an attempt or a conspiracy: 204 Pa. Code § 303a.3(b)(5)(ii)(B); Commonwealth v. Adams, 760 A.2d 33, 39–40 (Pa. Super. 2000). */
   if (adjustments.inchoate) adjustments.school = false;
@@ -443,21 +461,35 @@ export function makeRow(spec, id = 1) {
     history: spec.history || blankHistory(),
     person: spec.person || {},
     beside: spec.beside || null,
+    /* The convictions entered on the score sheet, where the score of this count rests on them (prior.mjs). */
+    behind: spec.behind || null,
     scoreSteps: [],
     penaltyFacts: {},
   };
   const chosen = idOf(spec);
   if (chosen !== null) {
-    let e = entry(chosen);
+    let e = entry(chosen),
+      waiting = null;
     const g = settle(e, row.facts, index.list, !!row.adjustments.inchoate);
     if (g) {
       e = g.entry;
       Object.assign(row, { asks: g.asks, gradeNotes: g.notes, moved: g.moved || null, none: g.none, only: g.only });
-      row.open = g.open.map(o => ({
-        ...o,
-        entry: plain(o.entry),
-        ogs: score(o.entry, row.adjustments, row.facts).ogs,
-      }));
+      row.open = g.open.map(o => {
+        const r = score(o.entry, row.adjustments, row.facts),
+          /* A weapon that adds nothing to that line before it is known what was taken (findings.mjs). */
+          item = r.general.find(x => x.theft && x.waits);
+        waiting ||= item;
+        return {
+          ...o,
+          entry: plain(o.entry),
+          ogs: r.ogs,
+          ...(item && {
+            needs: o.needs.map(n =>
+              n === 'what was taken' ? n + ', which also decides whether the weapon adds points' : n,
+            ),
+          }),
+        };
+      });
     }
     row.sourceKind = 'offense';
     row.entry = plain(e);
@@ -474,7 +506,10 @@ export function makeRow(spec, id = 1) {
     row.scoreSteps = r.steps;
     row.needsUnderlying = r.needsUnderlying;
     row.findings = r.found;
-    row.general = r.general;
+    /* A summary offense has no score, so what was entered about a weapon stands for the felony that it could still be. */
+    row.general = !r.general.length && waiting ? [waiting] : r.general;
+    /* Why no points for a weapon can ever be added on this line, where the rule leaves it out. */
+    row.weaponRule = (Logic.adjustability(e).dw || {}).excluded || '';
     if (above) row.lineAbove = plain(above);
     if (row.none) Object.assign(row, { grade: '', ogs: '', general: [], findings: null });
   } else if (spec.omni !== undefined && spec.omni !== null) {
@@ -539,8 +574,8 @@ export const keepRc = info => {
 const BRANCHED = /^42 Pa\.C\.S\. § 97(?:14|15|17|18|18\.2)\(a\)/;
 const branched = (row, info) => {
   info.cov = !!info.short.violentPriorNote;
-  if (row.sourceKind !== 'offense' || row.none) return { ...info, branches: [], ruled: [] };
-  const { list, ruled } = branchesOf(S.SGChargeLimits, row, info, info.cov, info.raw.tier),
+  if (row.sourceKind !== 'offense' || row.none) return { ...info, branches: [], ruled: [], held: [] };
+  const { list, ruled, held } = branchesOf(S.SGChargeLimits, row, info, info.cov, info.raw.tier),
     said = new Map();
   list
     .filter(b => b.when)
@@ -549,10 +584,15 @@ const branched = (row, info) => {
     ...info,
     branches: list,
     ruled,
+    held,
     short: { ...info.short, violentPriorNote: '' },
     minimum: {
       ...info.minimum,
-      when: [...info.minimum.when.filter(w => !BRANCHED.test(w.cite)), ...said.values()],
+      when: [
+        ...info.minimum.when.filter(w => !BRANCHED.test(w.cite)),
+        ...said.values(),
+        ...held.map(h => ({ text: h.short, cite: h.cite, url: h.url, held: true })),
+      ],
     },
   };
 };
@@ -567,7 +607,11 @@ const NONE = {
 };
 const settled = (row, info) => {
   const blank = { ...info.minimum, fixed: null, when: [], stack: null, after: null, note: '' };
-  info = { ...info, asks: row.asks || [], only: row.only || '' };
+  info = {
+    ...info,
+    asks: [...new Set([...(row.asks || []), ...(itemAsked(row.entry) ? ['retailKind'] : [])])],
+    only: row.only || '',
+  };
   /* closed: the law of that day is not in this copy (currency.mjs). Then nothing is known, which is not the same as no sentence. */
   if (row.none) {
     const say = row.none.closed ? 'Not shown' : 'None';

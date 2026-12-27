@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The client summary in its own words. Every sentence is in content/plain.json, so the wording can be read and changed there. This file only decides which ones print, and in what order. */
 import plain from '../../content/plain.json';
 import {
@@ -13,9 +13,12 @@ import {
   minimums,
   needs,
   provisional,
+  sentenceOf,
 } from './model.js';
 import { RANK } from './areas.js';
-import { clientChanges } from './currency.js';
+import { clientChanges, isOdd } from './currency.js';
+import { isHeld } from './misfit.js';
+import { mixedOf } from '../engine/scenarios.mjs';
 
 /* ---- figures ---- */
 const shape = (s, whole) =>
@@ -50,6 +53,35 @@ export const tagged = (text, charges) => (charges ? text.replace(/\.(”?)$/, '$
 export const led = (text, charges, side = '') => (charges ? `${cap(charges)}${side}: ${low(text)}` : text);
 /* An offense that was chosen by its grade, and the facts that moved a score. */
 export const clientName = v => plain.figures.grades[v.row.grade] || `An offense with a gravity score of ${v.row.ogs}`;
+/* The charges on the first page, one line each: the offense, which offense of its kind the line stands for, and the grade in words. Lines that would read alike keep their variant. */
+const NTH = { '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth' },
+  nthOf = t => {
+    /* “1st/2nd offense” is either one, and “2nd or later offense or for resale” does not need a second one. */
+    if (/\b1st\/2nd offense|offense or for\b/.test(t)) return '';
+    if (/\bSecond or subsequent offense\b/.test(t)) return 'second or later';
+    const m = /\b(1st|2nd|3rd|4th)( or later|\/later)? offense\b/.exec(t);
+    return m ? NTH[m[1]] + (m[2] ? ' or later' : '') : '';
+  },
+  UNGRADED = { M: 'misdemeanor', F: 'felony', Contempt: 'contempt case' };
+export function clientCharges(views) {
+  const parts = views.map(v => {
+      if (!v.row.entry) return { name: clientName(v), more: '', end: '' };
+      const [name, more = ''] = v.title,
+        nth = nthOf(more),
+        grade = low((plain.figures.grades[v.row.grade] || '').replace(/^An? /, '')) || UNGRADED[v.row.grade] || '';
+      return {
+        name,
+        more: more.split(/ \(|: |; /)[0],
+        end: (nth && plain.first.nth.replace('{0}', nth)) + (grade && ` (${grade})`),
+      };
+    }),
+    /* A line without a grade, such as murder, says which one it is too. */
+    alike = p => !p.end || parts.filter(q => q.name + q.end === p.name + p.end).length > 1;
+  return parts.map((p, i) => ({
+    id: views[i].id,
+    text: p.name + (p.more && alike(p) ? `: ${/^[A-Z]{2}/.test(p.more) ? p.more : low(p.more)}` : '') + p.end,
+  }));
+}
 export const clientFacts = v => {
   const l = v.applied.map(a => plain.figures.facts[a.replace(/, (?:[+−]|set at )\d+$/, '')]).filter(Boolean);
   return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
@@ -57,26 +89,45 @@ export const clientFacts = v => {
 /* Another result that a fact would bring: the condition first, then the figure. A result that fits what the lawyer entered says that it is not decided yet, and who decides it. */
 const inYourWords = t => plain.figures.ifs.reduce((s, [a, b]) => s.split(a).join(b), t);
 export const clientAlt = (a, key) => {
-  const say = t => (key === 'range' ? low(rangeWords(t, /^(At least )?\d/.test(t))) : tell(t));
+  /* A result that a conflict holds back has no figure and no condition to name. */
+  if (a.held) return [tagged(plain.figures.held, a.charges)];
+  /* A range that turns on a score nobody has settled is for the lawyer. The client reads that it is open, and no number [A04]. */
+  if (a.either === 'ogs') return [`If ${inYourWords(a.if)}: ${low(plain.figures.unsure)}`];
+  /* What is left of a prior record score is worked out by the lawyer. The client reads the lowest end, with the one condition that brings it [A05]. */
+  const say = t => (key === 'range' ? low(rangeWords(t, /^(At least )?\d/.test(t))) : tell(t)),
+    r = a.either ? a.low : a;
   return [
-    `If ${inYourWords(a.if)}: ${
-      a.both || a.together === a.apart
-        ? ended(say(a.both || a.together)).replace(/\.?$/, '.')
-        : `${say(a.together)} if the sentences run at the same time. ${cap(
-            say(a.apart),
+    `If ${inYourWords((a.either && a.ifLow) || a.if)}: ${
+      r.both || r.together === r.apart
+        ? ended(say(r.both || r.together)).replace(/\.?$/, '.')
+        : `${say(r.together)} if the sentences run at the same time. ${cap(
+            say(r.apart),
           )} if they run one after another.`
     }`,
-    ...(a.status === 'fits' ? [plain.figures.fitsFor[a.family] || plain.figures.fits] : []),
+    /* Beside a line for everything that is established, what a part of it still needs has been told there. */
+    ...(a.status === 'fits' && a.still ? [plain.figures.fitsFor[a.family] || plain.figures.fits] : []),
     ...(a.once ? [tell(a.once)] : []),
-    ...(a.also ? [tell(a.also.text)] : []),
-    ...(a.mixed ? [plain.figures.mixed] : []),
+    ...(a.also ? (a.also.each || [a.also.text]).map(tell) : []),
+    ...(a.unsettled && key === 'range' ? [plain.figures.unsure] : []),
+    ...(a.mixed
+      ? [
+          (mixedOf(a.mixed).on ? plain.figures.mixedOn : plain.figures.mixed).replace(
+            'higher than',
+            mixedOf(a.mixed).lower ? 'higher or lower than' : 'higher than',
+          ),
+        ]
+      : []),
   ];
 };
 /* The range one charge would have with another score or grade. */
 export const clientRangeAlt = (b, v) =>
-  `If ${inYourWords(b.if)}: ${low(rangeWords(b.range.words, b.range.min))}${
-    b.range.rc && !v.noRc ? ', or probation with strict conditions' : ''
-  }.`;
+  `If ${inYourWords((b.range.either && b.ifLow) || b.if)}: ${
+    b.range.either === 'ogs'
+      ? low(plain.figures.unsure)
+      : low(rangeWords((b.range.low || b.range).words, b.range.min)) +
+        ((b.range.low || b.range).rc && !v.noRc ? ', or probation with strict conditions' : '') +
+        '.'
+  }`;
 /* The guideline range is a range for the minimum, and the sheet always says so. */
 export const rangeWords = (words, min) =>
   !min
@@ -88,9 +139,15 @@ export const rangeWords = (words, min) =>
     : tell(words);
 /* An offense that the Commission does not list has the default score for its grade. */
 export const NO_CRIME = plain.figures.nocrime;
-/* A charge whose law is not in this copy, because of the day of the offense (currency.js). */
-export const CLOSED = plain.figures.closed,
-  UNCOMPARED = plain.figures.uncompared;
+/* A charge without figures: its law is not in this copy, because of the day of the offense (currency.js), or its line and the entered history do not fit (misfit.js). */
+export const closedFor = v =>
+  isHeld(v) ? plain.figures.number.charge : isOdd(v) ? plain.figures.badday.charge : plain.figures.closed;
+/* by: the reasons why the two sides are not compared: 'bad' for an entry that is no day, 'day' or 'held'. */
+export const uncomparedFor = by =>
+  by.map(
+    k =>
+      ({ held: plain.figures.number.uncompared, bad: plain.figures.badday.uncompared }[k] || plain.figures.uncompared),
+  );
 export const standIn = v => (v.range && provisional(v) ? plain.figures.standin : '');
 export const clientRange = v =>
   !v.range
@@ -100,7 +157,11 @@ export const clientRange = v =>
 /* The shortest sentence the law requires, first as an answer, then each one that turns on a fact. */
 export function clientMinimum(v) {
   const list = minimums(v),
-    facts = conditionsOf(v).length > 0 && list[0].status === 'depends' && !v.info.minimum.note;
+    facts =
+      v.info.minimum.when.some(w => !w.held) &&
+      conditionsOf(v).length > 0 &&
+      list[0].status === 'depends' &&
+      !v.info.minimum.note;
   const l = [
     facts && 'It depends on the facts.',
     ...list.map(k => (k.caution ? tell(k.text).replace(/\.?$/, '. ') + tell(k.caution) : tell(k.text))),
@@ -110,7 +171,8 @@ export function clientMinimum(v) {
 /* What the law adds to the totals. Notes on which charges merge are for the lawyer, so the client gets one line that covers them. */
 export function clientNotes(v) {
   const merges = n => plain.figures.merge.starts.some(s => n.text.startsWith(s)),
-    out = v.notes.filter(n => !n.lawyer && !merges(n)).map(n => tell(n.text));
+    /* A note with words of its own for the client stands on the first page (report.js). */
+    out = v.notes.filter(n => !n.lawyer && !n.client && !merges(n)).map(n => tell(n.text));
   /* What a statute says about release, for a charge that is counted. An attempt is not named there. */
   const own = plain.figures.notes.flatMap(([cite, say]) => {
     const at = v.live
@@ -159,20 +221,40 @@ export const isBoard = r => r.subject.startsWith('lic:') || r.subject === 'licen
 const VARIANTS = plain.variants.map(v => [new RegExp(v.rules), v.say]),
   COMMISSIONS = new Set(boards.filter(b => /Commission/.test(b.name)).map(b => 'lic:' + b.slug));
 export const variantOf = r => VARIANTS.findIndex(([re]) => re.test(r.id));
+/* A ban whose length goes by earlier cases. Once the lawyer has said how many there were (engine/work.mjs, period), the sentence names the one length that follows, and the next one says what was entered. A ban for life has no day on which to ask. */
+function lasting(e, earlier) {
+  const { any, apply, none } = plain.periods,
+    p = earlier && plain.periods[earlier],
+    out = [...any, ...(earlier === 'more' ? [apply] : [])];
+  return p && e.more
+    ? { ...e, say: e.say.replace(none.for, p.for), more: [p.say, ...e.more.filter(t => !out.includes(t))] }
+    : e;
+}
+/* The sentence that the lawyer entered for a Drug Act count, named with its figures so that another one is easy to spot. */
+const ENTERED = 'your lawyer entered,',
+  withTerms = (e, terms) =>
+    terms
+      ? {
+          ...e,
+          say: e.say.replace(ENTERED, `${ENTERED} ${terms === 'no confinement' ? 'no time in jail' : terms},`),
+        }
+      : e;
 export function entryOf(r) {
-  const e = isBoard(r) ? plain.boards[r.title] : plain.rules[r.id];
+  const e = isBoard(r) ? plain.boards[r.title] : sentenceOf(r);
   if (!e) return null;
   const full = typeof e === 'string' ? { say: e } : { ...e };
-  if (!isBoard(r)) return full;
+  if (!isBoard(r)) return withTerms(lasting(full, r.earlier), r.terms);
   const own = VARIANTS[variantOf(r)];
   if (own) full.say = own[1];
   if (COMMISSIONS.has(r.subject)) full.say = full.say.replace(/\b([Tt])he Board\b/g, '$1he Commission');
   return full;
 }
-/* A rule that only another possible grade of the charge brings (model.js, eitherWay) opens with that grade, unless its own words already do. The sentence after it stays the one that both sides of an offer are compared by. */
+/* Where the grade is open, a rule that only some of the possible grades bring (model.js, eitherWay) opens with its grade, unless its own words already do. The sentence after it stays the one that both sides of an offer are compared by. */
 const gradeLead = (say, grades, among) => {
-  if (!grades.length || /\bthis (?:is|was)(?: graded)?(?: as)? an? |struck down/i.test(say)) return '';
-  const l = grades.map(g => low(plain.figures.grades[g]));
+  const l = grades.map(g => plain.figures.grades[g] && low(plain.figures.grades[g]));
+  /* A client cannot do much with “no set grade,” so there the sentence stays as it is. */
+  if (!l.length || !l.every(Boolean) || /\bthis (?:is|was)(?: graded| treated)?(?: as)? an? |struck down/i.test(say))
+    return '';
   return among > 1 && grades.length === among
     ? 'If this is graded above a summary offense'
     : 'If this is graded as ' + (l.length < 3 ? l.join(' or ') : l.slice(0, -1).join(', ') + ' or ' + l[l.length - 1]);
@@ -190,7 +272,7 @@ function rowsOf(list) {
       key = scope + '|' + e.say,
       each = (m.each || m.ids.map(id => ({ id, status: m.status }))).map(x => ({
         ...x,
-        grades: m.grades || [],
+        grades: m.grades || m.printed || [],
         among: m.among || 0,
       })),
       old = rows.get(key);

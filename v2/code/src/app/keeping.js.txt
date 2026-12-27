@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Where a case is kept: in this window alone, or on the device. New work stays in the window until someone presses Keep, and what is on the device stays there until someone erases it.
    store.js holds what is on the screen. This file moves it between the screen and the two stores (platform.js), and puts it together with what other windows of the same browser wrote (disk.js, merge.js). There is no screen here. */
 import { clearShared, device, lock, nameOfKey, native, session, windows } from './platform.js';
@@ -83,6 +83,82 @@ export function openKeeping({ state, blank, paint, say }) {
     if (state.court && (waitsFor(state.current) || !listOf(state.current).some(x => !isOut(x)))) state.court = false;
   };
 
+  /* ---- what this window has to let go ---- */
+  /* The keys of this window's store. The first three hold cases. */
+  const CASES = ['current', 'loose', 'unsaved'],
+    KEYS = [...CASES, 'recents', 'place', 'windows'],
+    /* What stood under a key when someone cleared or erased it: { text, id }, with the ID of the case that was cleared, or none after an erase. No text: it could not be read. It stays here until the store has been read again without it. */
+    olds = new Map(),
+    /* The IDs of the cases that a reload must not open, because the store may still hold them. */
+    shut = new Set(),
+    idsIn = text => {
+      const x = parse(text);
+      return [x, ...(Array.isArray(x) ? x : []), ...((x && x.list) || []).map(y => y && y.mine)]
+        .map(y => y && y.id)
+        .filter(id => typeof id === 'string');
+    };
+  /* Whether their IDs were written down for a reload. */
+  let written = false;
+  /* Notes what stands there before it goes. id: only an entry with that case in it. A store that never opened in this page has nothing of a case that began in it. */
+  function note(keys, id = null) {
+    for (const k of keys) {
+      const text = session.read(k);
+      if (text === undefined ? !olds.has(k) && (!id || session.opened()) : text && (!id || idsIn(text).includes(id)))
+        olds.set(k, { text, id });
+    }
+  }
+  /* Whether an old entry may still be there: the same text, or a store that cannot be read. */
+  function lingers() {
+    for (const [k, { text }] of [...olds]) {
+      const now = session.read(k);
+      if (now !== undefined && (text === undefined ? now === null : now !== text)) olds.delete(k);
+    }
+    return olds.size > 0;
+  }
+  /* Writes down which cases a reload must not open: in this window, or on the device where the window does not take it. True if one of them has it. */
+  async function seal() {
+    const mine = new Set([state.current, ...state.loose, ...state.cases].map(c => c.id));
+    for (const [k, { text }] of olds) if (CASES.includes(k)) idsIn(text).forEach(id => shut.add(id));
+    mine.forEach(id => shut.delete(id));
+    const text = JSON.stringify([...shut].slice(-60));
+    written = true;
+    /* Cases that nobody could ever read have no ID here. */
+    if ([...olds.values()].some(x => x.text === undefined) && !session.opened()) return false;
+    if (session.set('out', text)) return true;
+    try {
+      await device.set('out', text);
+      return (await device.get('out')) === text;
+    } catch {
+      return false;
+    }
+  }
+  async function unseal() {
+    shut.clear();
+    written = false;
+    session.del('out');
+    try {
+      if (await device.get('out')) await device.del('out');
+    } catch {
+      /* it names cases that are gone */
+    }
+  }
+  /* The warning ends once nothing old is there any more. */
+  function released() {
+    const x = state.left;
+    if (x && x.here) state.left = x.left.length || x.temporary ? { ...x, here: false } : null;
+    if (shut.size || written) unseal();
+  }
+  /* Looks again after something was taken out. → whether an old case may still be in this window. The screen says so until it is gone. */
+  async function lookHere() {
+    if (!lingers()) {
+      released();
+      return false;
+    }
+    const safe = await seal();
+    state.left = { left: [], told: true, temporary: false, ...state.left, here: true, shut: safe };
+    return true;
+  }
+
   /* ---- this window ---- */
   const texts = new WeakMap(),
     textOf = c => {
@@ -120,6 +196,8 @@ export function openKeeping({ state, blank, paint, say }) {
     ];
     state.fragile = !(ok[0] && ok[1] && ok[2]);
     if (state.fragile) say('fragile');
+    /* New work has taken the place of what the store did not let go. */
+    if (state.left && state.left.here && !lingers()) released();
   }
 
   /* ---- the device ---- */
@@ -192,7 +270,7 @@ export function openKeeping({ state, blank, paint, say }) {
     }
     const was = state.trouble,
       waiting = dirty.size || drops.size || patch;
-    state.trouble = r.ok || !waiting ? null : { full: !!r.full, off: !!r.off };
+    state.trouble = r.ok || !waiting ? null : { full: !!r.full, off: !!r.off, drop: drops.size > 0 };
     /* Saving also takes out cases from before an erase. What is still there is named. */
     if (r.ok && (clean || state.left)) {
       const { told = true, temporary = false, here = false, left: old = [] } = state.left || {},
@@ -200,7 +278,7 @@ export function openKeeping({ state, blank, paint, say }) {
           k === 'cases' || k === 'current' ? r.bad.includes(k) || (old.includes(k) && !told) : old.includes(k),
         );
       clean = left.length > 0;
-      state.left = clean || temporary || here ? { left, told, temporary, here } : null;
+      state.left = clean || temporary || here ? { ...state.left, left, told, temporary, here } : null;
     }
     if (state.trouble || was || r.erased || r.lost.length) toWindow();
     if (state.trouble && !was && !quiet) say('unsaved', r.full);
@@ -374,6 +452,13 @@ export function openKeeping({ state, blank, paint, say }) {
   /* Takes everything out of the device, this window and the phone's cache, then reads all three again.
      rest: only what an earlier try left behind. What was entered since then stays. */
   async function erase({ rest = false } = {}) {
+    const was = state.left;
+    /* Only this window still holds something, so the device is left alone. */
+    if (rest && was && was.here && !was.left.length && !was.temporary && was.told) {
+      const here = await empty();
+      paint();
+      return { left: [], told: true, temporary: false, here, shut: !!(state.left && state.left.shut), windows: 0 };
+    }
     clearTimeout(saver);
     saver = 0;
     state.erasing = true;
@@ -401,7 +486,8 @@ export function openKeeping({ state, blank, paint, say }) {
     let r = await out();
     if (rest) state.damaged = false;
     else {
-      session.keys().forEach(session.del);
+      [state.current, ...state.loose, ...state.cases].forEach(c => shut.add(c.id));
+      note(session.keys() || KEYS);
       Object.assign(state, {
         cases: [],
         loose: [],
@@ -416,7 +502,7 @@ export function openKeeping({ state, blank, paint, say }) {
       });
     }
     const temporary = !(await clearShared()),
-      here = !rest && session.keys().length > 0;
+      here = await empty();
     /* Another window may have been writing its last change. It has heard of the erase by now, so what stands there again is taken out once more. What is there after that is named. */
     const far = await others.ask();
     let again = await standing();
@@ -427,11 +513,26 @@ export function openKeeping({ state, blank, paint, say }) {
     state.erasing = false;
     if (missed) look();
     const left = DATA.filter(k => r.left.includes(k) || again.includes(k));
-    state.left = left.length || temporary || here ? { left, told: r.told, temporary, here } : null;
+    state.left = left.length || temporary || here ? { ...state.left, left, told: r.told, temporary, here } : null;
     /* How the app looks stays, and a change of it that was still waiting too. */
     if (patch) persist();
     paint();
-    return { left, told: r.told, temporary, here, windows: far.filter(n => n > 0).length };
+    return {
+      left,
+      told: r.told,
+      temporary,
+      here,
+      shut: !!(state.left && state.left.shut),
+      windows: far.filter(n => n > 0).length,
+    };
+  }
+  /* Takes what was noted out of this window and looks again. What was entered since then goes straight back. */
+  async function empty() {
+    note([...olds].filter(([, x]) => x.text === undefined).map(([k]) => k));
+    [...olds.keys()].forEach(session.del);
+    const here = await lookHere();
+    if (state.ready) toWindow();
+    return here;
   }
   const others = windows(() => [state.current, ...state.loose].filter(c => !isKept(c.id) && !isEmpty(c)).length);
 
@@ -443,19 +544,22 @@ export function openKeeping({ state, blank, paint, say }) {
       unsaved = here('unsaved'),
       at = here('place') || {},
       own = here('current'),
-      names = l => (Array.isArray(l) ? l.map(lineId).filter(x => x !== null) : []);
+      names = l => (Array.isArray(l) ? l.map(lineId).filter(x => x !== null) : []),
+      /* Cases that were cleared or erased while this window did not let them go. None is opened. */
+      closed = new Set([...(here('out') || []), ...(parse(await textAt('out')) || [])]),
+      isOpen = x => isCase(x) && !closed.has(x.id);
     session.set('windows', JSON.stringify([...earlier, me].slice(-12)));
     if (held) {
       state.cases = [...held.entries.values()].map(x => listed(x, BLANK)).filter(c => !isEmpty(c));
       if (held.settings) state.settings = { ...state.settings, ...held.settings };
-      state.damaged = !!held.damaged || (await there('unread'));
+      state.damaged = !!held.damaged || !!(await textAt('unread'));
       clean = disk.undone(held);
     } else state.trouble = { off: true, bad: [] };
-    state.loose = (here('loose') || []).filter(isCase).map(x => listed(x, BLANK));
+    state.loose = (here('loose') || []).filter(isOpen).map(x => listed(x, BLANK));
     state.recents = [...new Set([...names(here('recents')), ...names(held && held.recents)])].slice(0, 8);
     /* Changes from before a reload that the device had not taken. */
     for (const { mine, base } of (unsaved && unsaved.list) || []) {
-      if (!isCase(mine)) continue;
+      if (!isOpen(mine)) continue;
       const c = listed(mine, BLANK);
       disk.resume(c.id, base, unsaved.era);
       if (find(c.id)) put(c);
@@ -464,9 +568,9 @@ export function openKeeping({ state, blank, paint, say }) {
     }
     /* The case of this window, then the one this window had open, then the one the device had open last. */
     const byId = id => [...state.cases, ...state.loose].find(x => x.id === id);
-    if (isCase(own) && !isKept(own.id)) state.current = listed(own, BLANK);
+    if (isOpen(own) && !isKept(own.id)) state.current = listed(own, BLANK);
     else {
-      if (isCase(own) && byId(own.id)) {
+      if (isOpen(own) && byId(own.id)) {
         const { value, more } = joined(pack(listed(own, BLANK)), pack(byId(own.id)));
         put(unpack(value, BLANK));
         if (more) touch(own.id);
@@ -491,14 +595,22 @@ export function openKeeping({ state, blank, paint, say }) {
     state.current = onScreen(state.current);
     settleScreen();
     state.ready = true;
+    /* Taken out now, or named again on the screen. */
+    if (closed.size) {
+      closed.forEach(id => {
+        shut.add(id);
+        note(CASES, id);
+      });
+      await empty();
+    }
     paint();
     if (dirty.size || clean) persist();
   }
-  const there = async key => {
+  const textAt = async key => {
     try {
-      return !!(await device.get(key));
+      return (await device.get(key)) || null;
     } catch {
-      return false;
+      return null;
     }
   };
 
@@ -564,6 +676,8 @@ export function openKeeping({ state, blank, paint, say }) {
     },
     /* Takes a case out. Returns the way to put it back. */
     drop(c) {
+      note(CASES, c.id);
+      shut.add(c.id);
       if (isKept(c.id)) {
         drops.set(c.id, c);
         dirty.delete(c.id);
@@ -571,6 +685,21 @@ export function openKeeping({ state, blank, paint, say }) {
       state.cases = without(state.cases, c.id);
       state.loose = without(state.loose, c.id);
       persist();
+    },
+    /* Saves, then looks for a case that was just taken out. → stuck: the device did not let it go. back: another window had just changed it, so it stays. here: this window may still hold it. */
+    async sure(id) {
+      await save();
+      const here = shut.has(id) && (await lookHere()),
+        stuck = drops.has(id);
+      paint();
+      return { stuck, back: !stuck && isKept(id), here };
+    },
+    /* Undo: the case belongs to this window again, so its old entry is no leftover and a reload may open it. */
+    again(id) {
+      for (const [k, x] of [...olds]) if (x.id === id || idsIn(x.text).includes(id)) olds.delete(k);
+      shut.delete(id);
+      if (olds.size) seal();
+      else released();
     },
     /* Puts a case back that was on the device. */
     restore(c, at) {

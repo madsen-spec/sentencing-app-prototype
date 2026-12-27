@@ -1,10 +1,10 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
-# Work and public office, part 1 of 4
+# Work and public office, part 1 of 5
 
 These are the app’s own rules in this area, with the status, the reach and the sources of each. [How to read them](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/).
 
-Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/) · [Part 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/)
+Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/) · [Part 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/) · [Part 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/) · [Part 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-5/)
 
 ## Work with children
 
@@ -49,7 +49,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 **Review.** The child-care list names a felony under 18 Pa.C.S. § 5902(b). Act 41 of 2026 moved promoting prostitution to new § 3027, and the list was not updated. A reference to a replaced statute can carry over to the new one. Whether it does here is unsettled. The list never named former § 5902(b.1). Former § 5902(d) called its offense a violation of subsection (b).
 
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 35 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3027 (16 lines), 5902 (19 lines).
+- **Reach:** 45 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3027 (26 lines), 5902 (19 lines).
 - **Authority:** [23 Pa.C.S. § 6344(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.044.000..HTM); [18 Pa.C.S. § 3027 (Act 41 of 2026)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.027.000..HTM); [1 Pa.C.S. § 1937(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.037.000..HTM); [Act 41 of 2026, P.L. 492 (deleting 18 Pa.C.S. § 5902(b) through (e))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM).
 - **Drafting confidence (not a legal opinion):** medium. No decision found. § 3027 took effect 60 days after July 20, 2026.
 - **Rule id:** `childcare-promoting-prostitution-new`
@@ -113,6 +113,18 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 - **Drafting confidence (not a legal opinion):** high. The lines are those of civ-custody-founded-report in civic.json.
 - **Rule id:** `childcare-founded-report`
 
+### Mandated reporter: a separate duty to report others {#childcare-mandated-report}
+
+**Review.** A mandated reporter must report at once a reasonable suspicion of child abuse. From January 20, 2027 the duty also covers child sexual abuse material, real or artificially generated, even if a minor made or showed it, and hazing. A written report follows an oral one within 48 hours. Staff of an institution also tell the person in charge. The day of the suspicion decides, not that of the offense.
+
+- **Also needed:** the person is a mandated reporter and had reasonable cause to suspect such conduct.
+- **Relief:** Check privilege before anything is disclosed, § 6311.1(b)(2). If the timing is uncertain, settle it now. This is not the 72-hour written notice that a worker gives about the worker’s own arrest, conviction or listing, and a report alone is no founded report.
+- **Attempt, solicitation or conspiracy:** the same rule applies.
+- **Reach:** 46 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 2802 (6 lines), 2803 (4 lines), 3131 (6 lines), 6312 (30 lines).
+- **Authority:** [23 Pa.C.S. § 6311(a) to (c), (e)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.011.000..HTM); [23 Pa.C.S. § 6313(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.013.000..HTM); [23 Pa.C.S. § 6311.1(b)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.011.001..HTM); [23 Pa.C.S. § 6304(f)(2)(i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.004.000..HTM); [Act 87 of 2026, §§ 1 to 3](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0087..HTM).
+- **Drafting confidence (not a legal opinion):** medium. Read on December 27, 2026. The act was approved October 22, 2026 and takes effect in 90 days. It adds 18 Pa.C.S. §§ 2802, 2803, 3131 and 6312 to the acts of one child against another that count as child abuse, and leaves §§ 6311(a), 6344 and 6344.3 as they are. It has no clause on a suspicion from before that day.
+- **Rule id:** `childcare-mandated-report`
+
 ## School employment
 
 ### Barred from school employment, no time limit {#school-lifetime}
@@ -156,7 +168,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 - **How long:** Until ten years after the sentence expires.
 - **Relief:** Commonwealth Court held this bar unconstitutional as applied to a groundskeeper with a felony for a false statement in a gun purchase (Megraw, 2018, unreported). The bar otherwise stays in force.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 1,128 of the 2,761 lines in the listing, under 157 sections.
+- **Reach:** 1,138 of the 2,761 lines in the listing, under 157 sections.
 - **Authority:** [24 P.S. § 1-111(f.1)(1), (j)(4)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true); [Pa. Department of Education, Act 82 guidance](https://www.pa.gov/agencies/education/programs-and-services/educators/clearances/acts-laws-and-regulations/act-82-guidance) (agency); [Megraw v. School Dist. of Cheltenham Twp., No. 577 C.D. 2017 (Pa. Cmwlth. May 1, 2018) (unreported)](https://www.pacourts.us/assets/opinions/Commonwealth/out/577CD17_5-1-18.pdf) (persuasive).
 - **Drafting confidence (not a legal opinion):** high. The statute says “date of expiration of the sentence.” The mention of parole and probation is a reading of those words.
 - **Rule id:** `school-ten-year`
@@ -176,7 +188,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 
 **Depends.** A person convicted more than once under 75 Pa.C.S. § 3802(a) through (d), where the offense is graded a first-degree misdemeanor, may not hold covered school employment until three years after the most recent sentence expires. A DUI graded a felony falls under the ten-year rule. A school employee must give the school written notice, on the required form, within 72 hours after an arrest or conviction. § 1-111(j)(4).
 
-- **Applies if:** the person has more than one actual conviction under § 3802(a) through (d); if not, the five-year rule for first-degree misdemeanors may govern.
+- **Applies if:** the person has more than one actual conviction under § 3802(a) through (d); with only one conviction, the five-year rule for first-degree misdemeanors may govern.
 - **How long:** Until three years after the sentence expires.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 40 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (40 lines).
@@ -200,7 +212,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 **Review.** The Public School Code lists a felony under 18 Pa.C.S. § 5902(b). Act 41 of 2026 moved promoting prostitution to new § 3027 and did not change the list. The ten-year felony bar applies either way. Whether the bar with no time limit carries over is unsettled. Former § 5902(d) called its offense a violation of subsection (b).
 
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 35 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3027 (16 lines), 5902 (19 lines).
+- **Reach:** 45 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3027 (26 lines), 5902 (19 lines).
 - **Authority:** [24 P.S. § 1-111(e)(1)](https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1949&ActNum=0014.&SessInd=0&act=14&chpt=1&sctn=11&subsctn=0&iFrame=true); [18 Pa.C.S. § 3027 (Act 41 of 2026)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.030.027.000..HTM); [1 Pa.C.S. § 1937(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.037.000..HTM); [Act 41 of 2026, P.L. 492 (deleting 18 Pa.C.S. § 5902(b) through (e))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM).
 - **Drafting confidence (not a legal opinion):** medium. § 1-111(e)(3) covers similar offenses under a former Pennsylvania law, so an older § 5902(b) conviction stays on the list.
 - **Rule id:** `school-promoting-prostitution-new`
@@ -231,11 +243,12 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 
 ### Educator discipline can rest on the conduct {#educator-other-discipline}
 
-**Review.** The Professional Standards and Practices Commission must direct discipline if it finds that the conduct itself was immorality, incompetency, intemperance, cruelty, negligence or another listed ground. The grade does not matter. An acquittal, diversion, withdrawal or dismissal does not prevent it. A school must report a misdemeanor or felony arrest or conviction to the state within 15 days of discovery.
+**Review.** Conduct alone can support discipline, whatever the grade, if the Commission finds a listed ground such as immorality or negligence, even after acquittal, diversion, dismissal or withdrawal. The chief school administrator must report a misdemeanor or felony arrest, indictment or conviction in writing within 15 days of discovery. A police criminal complaint, a criminal information and a guilty or no contest plea count.
 
+- **Relief:** The report is the school’s and goes to the Department of Education on its own form. Check the educator’s own 72-hour duties at once. They are separate.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
-- **Authority:** [24 P.S. §§ 2070.9b(b), 2070.9c(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM); [24 P.S. § 2070.9a(a)(2)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM).
+- **Authority:** [24 P.S. §§ 2070.9b(b), 2070.9c(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM); [24 P.S. §§ 2070.1b, 2070.9a(a)(2), (c)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM).
 - **Drafting confidence (not a legal opinion):** medium. The conduct ground has no grade limit, so it reaches a third-degree misdemeanor and an ungraded offense. It is separate from revocation on a certified conviction: 24 P.S. § 2070.9b(a)(2). The kind of discipline is for the Commission. It reaches a summary offense for the same reason.
 - **Rule id:** `educator-other-discipline`
 
@@ -270,7 +283,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 **Review.** This offense is on the Older Adults Protective Services Act list, or replaced one that is. Peake v. Commonwealth declared that lifetime hiring ban unconstitutional on its face and barred its enforcement. Nixon had already held it invalid as applied. The text was never repealed. Nursing homes, personal care homes and home health agencies still run checks and may weigh the conviction individually.
 
 - **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The list does not mention attempt, solicitation or conspiracy.
-- **Reach:** 869 of the 2,761 lines in the listing, under 53 sections.
+- **Reach:** 879 of the 2,761 lines in the listing, under 53 sections.
 - **Authority:** [35 P.S. § 10225.503(a)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1987/0/0079..HTM); [Peake v. Commonwealth, 132 A.3d 506 (Pa. Cmwlth. 2015) (en banc)](https://www.pacourts.us/assets/opinions/Commonwealth/out/216MD15_12-30-15.pdf); [Nixon v. Commonwealth, 839 A.2d 277 (Pa. 2003)](https://cases.justia.com/pennsylvania/supreme-court/J-34-2003mo.pdf); [Pa. Department of Aging, criminal history background check page](https://www.pa.gov/agencies/aging/resources-for-aging-professionals/criminal-history-bkgnd-check) (agency).
 - **Drafting confidence (not a legal opinion):** medium. Nixon rests on the employees’ challenge as applied to them; Peake reaches the ban on its face. The Department of Aging page says no appeal was taken. No replacement statute was found as of the check date. § 3027 is included as the successor to § 5902(b). Felonies under former § 5902(d) are included because it called the offense a violation of subsection (b).
 - **Rule id:** `eldercare-list-unconstitutional`

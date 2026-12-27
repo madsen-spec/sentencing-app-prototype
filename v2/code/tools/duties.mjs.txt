@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The duties of rules/duties.json: the check that tools/rules.mjs runs on them, and the pages that tools/review-sheet.mjs prints for the attorney. */
 export const esc = s =>
   String(s ?? '')
@@ -9,6 +9,8 @@ export const esc = s =>
     .replace(/(§§?) /g, '$1\u00a0');
 export const AREAS = [
   ['children', 'Work with children'],
+  ['entry', 'Entry to child care'],
+  ['care', 'Health and elder care'],
   ['guns', 'Guns'],
   ['orders', 'Protection orders and contempt'],
   ['custody', 'The custody form'],
@@ -20,6 +22,10 @@ const EACH = ['id', 'area', 'title', 'text', 'to', 'how', 'when', 'short', 'cite
   /* The client's words: what each list of sentences is for. */
   SAID = {
     yes: 'When it is due or in force',
+    each: 'With more than one event, before their dates',
+    conviction: 'While no conviction is entered',
+    listing: 'While no listing is entered',
+    sooner: 'What can bring the dates forward',
     ask: 'While something has to be asked',
     open: 'While the day is unknown or past',
     ahead: 'Before it begins',
@@ -32,6 +38,7 @@ const EACH = ['id', 'area', 'title', 'text', 'to', 'how', 'when', 'short', 'cite
     notice: 'After a notice, where no charge brings it',
     over: 'When it has ended',
     civil: 'In a civil petition',
+    route: 'While nobody knows how the contempt case was started',
     more: 'What to do',
     temporary: 'What to do under a temporary order',
     afterMore: 'What to do after the plea or verdict',
@@ -57,10 +64,16 @@ export function problemsOf(duties, client, ruleIds) {
     for (const k of [...EACH, ...(d.area === 'children' ? WITH_ROLES : IN_WORDS)])
       if (blank(d[k]) && k !== 'authority') err('missing ' + k);
     if (!AREAS.some(([id]) => id === d.area)) err('unknown area');
-    if ([d.title, d.before].some(t => (t || '').length > 70)) err('title over 70 characters');
-    if ((d.text || '').length > 420) err('text over 420 characters');
-    if (!Array.isArray(d.authority) || !d.authority.length || d.authority.some(a => !a || !a.cite || !a.url))
-      err('authority: each needs a cite and a link');
+    /* A contempt case that was started by a civil petition is read with words of its own. */
+    for (const [x, where] of [[d, ''], ...(d.civil ? [[d.civil, ' (civil)']] : [])]) {
+      if (where)
+        for (const k of [...EACH, ...IN_WORDS])
+          if (!['id', 'area', 'when'].includes(k) && blank(x[k])) err('missing ' + k + where);
+      if ([x.title, x.before].some(t => (t || '').length > 70)) err('title over 70 characters' + where);
+      if ((x.text || '').length > 420) err('text over 420 characters' + where);
+      if (!Array.isArray(x.authority) || !x.authority.length || x.authority.some(a => !a || !a.cite || !a.url))
+        err('authority: each needs a cite and a link' + where);
+    }
     if (ruleIds) for (const id of rulesOf(d)) if (!ruleIds.has(id)) err('names ' + id + ', which is not a rule here');
     const p = (client || {})[d.id];
     if (!p) {
@@ -100,10 +113,8 @@ function clientWords(p) {
       .join('')
   );
 }
-const card = (d, p, more) =>
-  `<article id="duty-${esc(d.id)}"><label class="ok"><input type="checkbox"><span>Approve</span></label><div><h4>${esc(
-    d.title,
-  )}</h4><p>${esc(d.text)}</p><dl>${[
+const body = (d, p, more) =>
+  `<p>${esc(d.text)}</p><dl>${[
     row('Title before a plea', esc(d.before)),
     row('Starts', esc(d.starts || (d.events || []).join(', '))),
     row('Last moment', esc(d.last || (d.hours ? `${d.hours} hours after the event` : ''))),
@@ -113,12 +124,19 @@ const card = (d, p, more) =>
     row('If it is missed', esc(d.penalty)),
     row('Also', esc(d.after)),
     row('Short report', esc(d.short)),
-    row('Client sheet', clientWords(p)),
+    row('Client sheet', p === null ? '' : clientWords(p)),
     row('In force', esc(d.version)),
     row('Authority', links(d.authority || [])),
-    more(d),
+    more,
     row('Note', esc(d.note)),
-  ].join('')}</dl><p class="id">${esc(d.id)}</p></div></article>`;
+  ].join('')}</dl>`;
+/* One approval covers the whole entry, so what a civil petition changes stands in the same place. */
+const card = (d, p, more) =>
+  `<article id="duty-${esc(d.id)}"><label class="ok"><input type="checkbox"><span>Approve</span></label><div><h4>${esc(
+    d.title,
+  )}</h4>${body(d, p, more(d))}${
+    d.civil ? `<h4>In a civil petition: ${esc(d.civil.title)}</h4>${body(d.civil, null, '')}` : ''
+  }<p class="id">${esc(d.id)}</p></div></article>`;
 /* The pages for the attorney: every duty, with its trigger, its last moment, its authority and what the client reads. more: further rows for one duty, such as its status. */
 export const dutiesHtml = (duties, client, more = () => '') =>
   `<section id="duties"><h2>What can be due at once <small>${

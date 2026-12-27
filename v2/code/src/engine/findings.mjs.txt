@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The findings that change an offense gravity score, each as a fact of the count.
  *
  * The listing gives every line a score. Some facts raise it: 204 Pa. Code § 303a.3(b). The court decides them at sentencing, by a preponderance of the evidence, § 303a.3(b)(1).
@@ -21,6 +21,7 @@
  * 42 Pa.C.S. §§ 9720.2, 9720.5, 9720.6, 9754(a); 75 Pa.C.S. §§ 3316.1, 3732, 3732.1; 1 Pa.C.S. § 1910.
  */
 import './self.js';
+import { SAYS } from './accepted.mjs';
 import { longDate } from './tiers.mjs';
 const S = globalThis.self,
   link = (t, s) => S.SGChargeLimits.link(t, s),
@@ -692,10 +693,46 @@ export function generalAnswers(id, said, sets) {
     ],
   };
 }
-/* What was entered, in the form the calculator reads: nothing is added for what nobody answered, for a no, for an allegation and for what was counted another way. */
-export const heard = (given, facts) => ({
+/* What was answered about a weapon, in the words of the page: “Used, found by the court”. Nothing for a no, or for no answer. */
+export function weaponSaid(said) {
+  const { value, options, basis } = generalAnswers('dw', said || {}),
+    words = (l, k) => l.find(o => o[0] === k)[1];
+  return !/^(possessed|used)$/.test(value)
+    ? ''
+    : words(options, value) +
+        (basis.value ? ', ' + words(basis.options, basis.value).replace(/^./, c => c.toLowerCase()) : '');
+}
+/* A deadly weapon and a theft. No points are added to “theft when property stolen is a firearm”, 204 Pa. Code § 303a.3(b)(5)(i)(C)(VIII). The calculator reads that off the words of a line (logic.js), and a line can take in a firearm and other property at once. So what was taken decides, here, for every page alike.
+ * out    a firearm was taken: no points, whatever was answered about a weapon
+ * waits  a felony line of retail theft, and nobody has said what was taken: no points until then. A misdemeanor line cannot be for a firearm, which makes it a felony at any price, 18 Pa.C.S. § 3929(b)(1)(v)
+ * warn   a theft that does not name what was taken, where the app has no question for it
+ * known  it was something else, so there is nothing to warn of */
+const STOLEN = {
+    out: 'theft when the property stolen is a firearm',
+    cite: '204 Pa. Code § 303a.3(b)(5)(i)(C)(VIII)',
+    warn: 'Does not apply if the property stolen was a firearm.',
+    waits: 'what was taken',
+  },
+  SHOP = /^18 Pa\.C\.S\. § 3929\(a\)/,
+  THEFT = /^18 Pa\.C\.S\. § 39(?:2[1-57]|29\.3|32|34|36)(?![\d.])/,
+  NAMED = /\((?:anhydrous ammonia|motorized vehicle)\)\s*$/i;
+export const itemAsked = e => !!e && SHOP.test(e.cite) && /^F-[23]$/.test(e.cls);
+const leftOut = item => !!(item.out || item.waits);
+export function weaponOn(e, facts) {
+  const shop = SHOP.test(e.cite),
+    kind = (shop && facts.retailKind) || '';
+  if (kind === 'firearm') return { out: STOLEN.out, cite: STOLEN.cite };
+  if (kind) return { known: true };
+  if (itemAsked(e)) return { waits: STOLEN.waits };
+  return shop || (THEFT.test(e.cite) && !NAMED.test(e.desc)) ? { warn: STOLEN.warn } : {};
+}
+/* What was entered for a line, in the form the calculator reads: nothing is added for what nobody answered, for a no, for an allegation and for what was counted another way, or for a weapon where a firearm was or may have been what was taken. */
+export const heard = (given, facts, e) => ({
   ...given,
-  dw: /^(possessed|used)$/.test(given.dw) && !/^(alleged|counted)$/.test(facts.dwBasis) ? given.dw : 'none',
+  dw:
+    /^(possessed|used)$/.test(given.dw) && !/^(alleged|counted)$/.test(facts.dwBasis) && !leftOut(weaponOn(e, facts))
+      ? given.dw
+      : 'none',
   school: YES(given.school),
   gang: YES(given.gang),
   dv: YES(given.dv),
@@ -703,10 +740,11 @@ export const heard = (given, facts) => ({
 /* The general enhancements this line can take, each with what was answered. family: the relationship is an element of the crime. */
 export function generalOn(e, given, facts, adjustments, family) {
   const a = S.SGLogic.adjustability(e),
+    item = weaponOn(e, facts),
     /* The ground that already sets the grade of a strangulation: 18 Pa.C.S. § 2718(d)(2)(i), (3)(ii). */
     strangle = /^18 Pa\.C\.S\. § 2718/.test(e.cite) ? e.cls : '',
     can = {
-      dw: a.dw && !a.dw.excluded && !a.dw.disabled,
+      dw: a.dw && !a.dw.excluded && !a.dw.disabled && !item.out,
       dv: a.dv && !family,
       school: a.school && !adjustments.inchoate,
       gang: a.gang && !a.gang.disabled,
@@ -716,8 +754,10 @@ export function generalOn(e, given, facts, adjustments, family) {
       yes = x.id === 'dw' ? /^(possessed|used)$/.test(v) : YES(v),
       basis = x.id === 'dw' ? facts.dwBasis : v,
       sets = (x.id === 'dw' && strangle === 'F-1') || (x.id === 'dv' && strangle === 'F-2'),
-      /* Terrorism and ecoterrorism are crimes of violence only as § 9714(g) says, so a gang counts there once that is confirmed. */
-      waits = x.id === 'gang' && yes && !adjustments.gang,
+      /* Terrorism and ecoterrorism are crimes of violence only as § 9714(g) says, so a gang counts there once that is confirmed. A weapon counts in a theft once it is known that no firearm was taken. */
+      gang = x.id === 'gang' && yes && !adjustments.gang,
+      theft = x.id === 'dw' && !!item.waits,
+      waits = gang || (theft && yes && basis !== 'counted'),
       state =
         v === 'counted' || (yes && basis === 'counted')
           ? 'counted'
@@ -731,11 +771,17 @@ export function generalOn(e, given, facts, adjustments, family) {
       label: x.label,
       question: x.question,
       cite: x.cite,
-      adds: x.adds,
-      points: x.id === 'dw' && state === 'yes' ? (v === 'used' ? 3 : 2) : [].concat(x.points),
+      adds: theft && yes ? points(v === 'used' ? 3 : 2) : x.adds,
+      points: x.id === 'dw' && (state === 'yes' || waits) ? (v === 'used' ? 3 : 2) : [].concat(x.points),
       state,
       alleged: basis === 'alleged',
-      waits: waits ? a.gang.confirmation.replace(/^The/, 'whether the').replace(/\.$/, '') : '',
+      waits: gang
+        ? a.gang.confirmation.replace(/^The/, 'whether the').replace(/\.$/, '')
+        : waits
+        ? 'whether a firearm was taken'
+        : '',
+      /* theft: a yes here adds points only if no firearm was taken, and that is not entered. */
+      theft,
       basis: BASIS[basis] || '',
       that: x.that(v),
       sets,
@@ -1124,6 +1170,22 @@ export function make(a, row, info, { add, rule: out }) {
     });
   for (const g of row.general || [])
     if (g.state === 'counted') out({ family: 'score', why: g.reason, cite: '204 Pa. Code § 303a.3(b)(3)' });
+  /* An answer about a weapon that a rule leaves out. The points go, and the answer stays with the reason [B07]. */
+  const item = weaponOn(row.entry, row.facts),
+    kept = weaponSaid(row.said),
+    no = row.weaponRule;
+  if (kept && (item.out || no))
+    out({
+      family: 'score',
+      title: 'Points for a deadly weapon',
+      why: `${
+        item.out
+          ? 'What was taken is a firearm, and no points are ever added for a weapon in that theft.'
+          : `The rule on weapon points leaves this offense out: ${no}.`
+      } Your answer about the weapon, “${kept}”, is kept and adds nothing.`,
+      check: SAYS.B07,
+      cite: item.cite || '204 Pa. Code § 303a.3(b)(5)(i)',
+    });
   if (!f) return;
   for (const i of f.items)
     if (i.reason)
@@ -1309,7 +1371,14 @@ export const unanswered = row => {
     held = g => g.alleged || !!g.waits;
   return {
     unanswered: l.filter(g => !held(g)).map(g => g.label),
-    uncounted: l.filter(held).map(g => `${g.label} (${g.alleged ? 'only alleged' : 'a condition is still open'})`),
+    uncounted: l
+      .filter(held)
+      .map(
+        g =>
+          `${g.label} (${
+            g.alleged ? 'only alleged' : g.theft ? 'it is not entered what was taken' : 'a condition is still open'
+          })`,
+      ),
   };
 };
 /* What nobody has answered in a case, beside its totals. No second result is printed for these: the figures are the ones without them, and the note says so. */
@@ -1324,7 +1393,8 @@ export function unansweredNote(views, names) {
           x.label.charAt(0).toLowerCase() + x.label.slice(1) + (views.length > 1 ? ` (${names(ids)})` : ''),
         ]),
     blank = told(g => !g.alleged && !g.waits),
-    rest = told(g => g.alleged || !!g.waits);
+    rest = told(g => g.alleged || !!g.waits),
+    theft = views.filter(v => (v.row.general || []).some(g => g.theft && g.state === 'open')).map(v => v.id);
   if (!blank.length && !rest.length) return null;
   return {
     text: [
@@ -1338,6 +1408,10 @@ export function unansweredNote(views, names) {
         `Entered but not counted, because it is only alleged or a condition is still open: ${and(
           rest.map(x => x[1]),
         )}.`,
+      theft.length &&
+        `No points are added for a weapon where a firearm was taken, and it is not entered what was taken on ${
+          views.length > 1 ? names(theft) : 'this charge'
+        }.`,
       DECIDES,
     ]
       .filter(Boolean)

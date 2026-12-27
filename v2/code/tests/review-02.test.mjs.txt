@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 [P02, E01, E02, E10, D05, B05]. One conditional sentencing result drives the minimum, the maximum, the range and the totals.
    42 Pa.C.S. § 9714(a)(1), (a)(2), (a.1): 10 years with one earlier conviction for a crime of violence, 25 years with two or more from separate criminal transactions, and a maximum of twice the minimum.
    42 Pa.C.S. § 9718(a)(1), (a)(2), (c), (c.1): 2 years when the victim is under 16, 5 years when under 13, with notice before conviction and proof at trial beyond a reasonable doubt.
@@ -64,7 +64,8 @@ test('two from separate transactions: 25 years, a maximum of 50, 62 in sequence,
   const v = M.caseView(sample({ history: TWO, dates })),
     s = v.totals.scenarios.find(x => x.id === 'violent-two');
   assert.deepEqual(both(s.minimum), ['25 years', '25 years 90 days']);
-  assert.deepEqual(both(s.maximum), ['50 years', '62 years']);
+  /* Corrected by hand on December 27, 2026, for accepted decision A02: the figures are the same, and a maximum that is only the pair of a mandatory minimum now reads “or more”, because it is no limit. */
+  assert.deepEqual(both(s.maximum), ['50 years or more', '62 years or more']);
   assert.match(flat(s.also.text), /life .*without parole/i);
   assert.match(flat(s.also.text), /public safety/i);
   const said = await everywhere(sample({ history: TWO, dates }));
@@ -166,16 +167,16 @@ test('two crimes of violence in one episode after two strikes bring one 25-year 
     return v.totals.scenarios.find(x => x.id === 'violent-two');
   };
   const same = two(['A', 'A']);
-  assert.deepEqual(both(same.maximum), ['50 years', '70 years']);
+  assert.deepEqual(both(same.maximum), ['50 years or more', '70 years or more']);
   assert.deepEqual(both(same.minimum), ['25 years', '25 years']);
   assert.match(same.maximum.once, /One criminal episode brings only one such term/);
   assert.doesNotMatch(same.maximum.once, /separate episodes/);
   const unknown = two(['', '']);
-  assert.deepEqual(both(unknown.maximum), ['50 years', '70 years']);
+  assert.deepEqual(both(unknown.maximum), ['50 years or more', '70 years or more']);
   assert.match(unknown.maximum.once, /If the charges came from separate episodes, each can carry its own: 100 years/);
   assert.match(unknown.minimum.once, /each can carry its own: 50 years/);
   const apart = two(['A', 'B']);
-  assert.deepEqual(both(apart.maximum), ['50 years', '100 years']);
+  assert.deepEqual(both(apart.maximum), ['50 years or more', '100 years or more']);
   assert.deepEqual(both(apart.minimum), ['25 years', '50 years']);
   assert.equal(apart.maximum.once, '');
 });
@@ -263,7 +264,19 @@ test('where two mandatory minimums reach one count the greater one controls, and
       dates,
     }),
   );
-  assert.deepEqual(v.totals.scenarios.map(s => both(s.minimum)[0]).sort(), ['10 years', '5 years']);
+  /* Both together and each alone (review-27.test.mjs): together they bring the greater one, not 15 years. */
+  assert.deepEqual(
+    v.totals.scenarios.map(s => [s.id, both(s.minimum)[0]]),
+    [
+      ['together', '10 years'],
+      ['violent-one', '10 years'],
+      ['child-13', '5 years'],
+    ],
+  );
+  assert.deepEqual(
+    row(v, 'minimum').alts.map(a => both(a)[0]),
+    ['10 years', '5 years'],
+  );
   assert.match(flat(JSON.stringify(v.views[0].min.notes)), /the greater one controls\. They are not added together/);
 });
 test('on paper the alternative stands on the same page as the ordinary total', async () => {
@@ -271,6 +284,10 @@ test('on paper the alternative stands on the same page as the ordinary total', a
     const p = await pages(kind, sample({ dates })),
       at = p.findIndex(t => /32 years/.test(t));
     assert.ok(at >= 0, kind + ' has no total');
-    assert.match(p[at], /62 years/, `${kind}: page ${at + 1} gives 32 years alone`);
+    /* Corrected by hand on December 27, 2026. The client’s first page had 50 and 62 years in the row of the maximum, where they read as a limit. Accepted decision A02 says instead that 25 to 50 years illustrates one term and that a longer one may be possible, on the same page. */
+    if (kind === 'client') {
+      assert.match(p[at], /25 to 50 years illustrates one term\. A longer sentence may be possible\./);
+      assert.doesNotMatch(p[at], /62 years/);
+    } else assert.match(p[at], /62 years/, `${kind}: page ${at + 1} gives 32 years alone`);
   }
 });

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 {
  "area": "changes",
  "checked": "2026-12-25",
@@ -1381,10 +1381,10 @@
    "event": "filing",
    "place": "Northampton County",
    "posted": "2026-12-26",
-   "what": "A private complaint of contempt for a noneconomic PFA violation, or a civil contempt petition, starts at the PFA Office. The order is local to one county. Police charges are not covered.",
+   "what": "A private complaint of contempt for a noneconomic PFA violation, or a civil contempt petition about an order of that county, starts at the PFA Office. The order is local to one county. Police charges are not covered.",
    "held": "after",
    "said": true,
-   "why": "The order is effective December 14, 2026 by its own words. A local rule takes effect not less than 30 days after publication, which is January 25, 2027. Keep both days until an attorney has decided.",
+   "why": "The order is effective December 14, 2026 by its own words. A local rule takes effect not less than 30 days after publication, which is January 25, 2027. Confirm the current filing instructions and the order’s effective authority with the court, above all for filings from December 14 through January 24. The later day does not settle it.",
    "lines": [],
    "rules": [
     "contempt-local"
@@ -1415,23 +1415,34 @@
    "title": "Unlawful towing",
    "date": "2026-12-17",
    "event": "offense",
-   "what": "18 Pa.C.S. § 7332 is new. It sets fines only and states no grade. This app has no line for it.",
-   "held": "none",
-   "lines": [],
-   "rules": [],
-   "outputs": [],
+   "what": "18 Pa.C.S. § 7332 is new. It sets fines and, for a third violation of subsection (b) or (c), the impoundment of a tow truck. It names no grade and no jail term, so this app shows no score and no maximum for it.",
+   "held": "after",
+   "lines": [
+    "own:towing-terms-first",
+    "own:towing-terms-repeat",
+    "own:towing-scene-first",
+    "own:towing-scene-repeat",
+    "own:towing-keeping-first",
+    "own:towing-keeping-repeat"
+   ],
+   "rules": [
+    "towing-impound"
+   ],
+   "outputs": [
+    "fine"
+   ],
    "authority": [
     {
      "cite": "18 Pa.C.S. § 7332; Act 46 of 2026",
-     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/PDF/18/18.PDF",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.073.032.000..HTM",
      "status": "in force"
     }
    ],
    "verified": {
-    "by": "Two source readings for this repair. No attorney has approved it.",
-    "on": "2026-12-25"
+    "by": "The act and the sections were read for this repair. No attorney has approved it.",
+    "on": "2026-12-27"
    },
-   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+   "test": "tests/review-42.test.mjs: a towing offense from before December 17, 2026 has no figures"
   },
   {
    "id": "act-75-2026-restitution",
@@ -1570,6 +1581,29 @@
    "test": "tests/review-19.test.mjs: a change that passed after the check marks what it touches, even inside 60 days"
   },
   {
+   "id": "dhs-records-2026",
+   "title": "Release of mental health treatment records",
+   "date": "2026-12-26",
+   "event": "now",
+   "what": "The Department of Human Services adopted a rule on the confidentiality and release of mental health treatment records, 55 Pa. Code §§ 5100.31 and 5100.32. It was not opened for this copy. No figure and no consequence in this app turns on it. Before disclosing treatment records, check the confidentiality law that applies, the permitted purpose and any required order. A sentencing proceeding alone is not authorization to release records.",
+   "held": "none",
+   "lines": [],
+   "rules": [],
+   "outputs": [],
+   "authority": [
+    {
+     "cite": "56 Pa.B. 8223 (December 26, 2026)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-52/1909.html",
+     "status": "not opened"
+    }
+   ],
+   "verified": {
+    "by": "Named in the review of December 25, 2026. The rule was not opened. No attorney has approved it.",
+    "on": "2026-12-27"
+   },
+   "test": "tests/review-19.test.mjs: a change that touches no output marks nothing"
+  },
+  {
    "id": "rule-590-2027",
    "title": "What the court must ask before a plea",
    "date": "2027-01-01",
@@ -1637,36 +1671,34 @@
   },
   {
    "id": "act-87-2026",
-   "title": "Child abuse exclusions and mandated reporters",
+   "title": "Reports of child sexual abuse material and hazing",
    "date": "2027-01-20",
-   "event": "offense",
-   "what": "The act changes what is left out of child abuse and who must report it. Its text could not be opened, so nothing here holds it.",
-   "held": "before",
-   "lines": [
-    "L1189"
-   ],
+   "event": "suspicion",
+   "what": "A mandated reporter must also report child sexual abuse material, real or artificially generated, even if a minor made or showed it, and hazing or aggravated hazing. Such acts of one child against another also count as child abuse. The rules on a founded report do not change.",
+   "held": "both",
+   "later": {
+    "always": "The act does not say what applies to a suspicion that goes on after that day. Settle it now and do not wait."
+   },
+   "said": true,
+   "lines": [],
    "rules": [
-    "civ-custody-founded-report",
-    "childcare-founded-report",
-    "educator-founded-report"
+    "childcare-mandated-report"
    ],
    "outputs": [
-    "note",
-    "work",
-    "custody"
+    "work"
    ],
    "authority": [
     {
-     "cite": "Act 87 of 2026, 23 Pa.C.S. ch. 63",
-     "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-46/1672.html",
-     "status": "not opened"
+     "cite": "Act 87 of 2026; 23 Pa.C.S. §§ 6304(f)(2)(i), 6311(c), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0087..HTM",
+     "status": "future"
     }
    ],
    "verified": {
-    "by": "Date read in the official list of acts. The act itself was not opened. No attorney has approved it.",
-    "on": "2026-12-25"
+    "by": "The act and the sections were read for this repair. No attorney has approved it.",
+    "on": "2026-12-27"
    },
-   "test": "tests/review-19.test.mjs: an act that could not be opened leaves no definite result from its first day"
+   "test": "tests/review-42.test.mjs: the wider duty to report goes by the day of the suspicion"
   },
   {
    "id": "act-84-2026",
@@ -1791,7 +1823,7 @@
     "by": "One source reading for this repair. No attorney has approved it.",
     "on": "2026-12-25"
    },
-   "test": "tests/review-19.test.mjs: an act that could not be opened leaves no definite result from its first day"
+   "test": "tests/review-19.test.mjs: a later text that this copy does not hold leaves no definite result from its first day"
   },
   {
    "id": "act-89-2026",
@@ -2138,14 +2170,6 @@
    "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-40/1445.html"
   },
   {
-   "cite": "Act 87 of 2026",
-   "find": "Act 87 of 2026",
-   "status": "not opened",
-   "on": "2026-12-25",
-   "note": "Every source tried refused. The title, the date and the 90 days come from the official list of acts.",
-   "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-46/1672.html"
-  },
-  {
    "cite": "Commonwealth v. Charles-Richardson, 2026 PA Super 27",
    "find": "2026 PA Super 27",
    "status": "not opened",
@@ -2160,6 +2184,14 @@
    "on": "2026-12-25",
    "note": "It counts one point for each of the new enhancements, and it says that it is no formal action and no legal opinion. The Commission has adopted no rule.",
    "url": ""
+  },
+  {
+   "cite": "56 Pa.B. 8223",
+   "find": "56 Pa.B. 8223",
+   "status": "not opened",
+   "on": "2026-12-27",
+   "note": "The official site does not allow automated reading. The title, the date and the sections come from the review of December 25, 2026.",
+   "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-52/1909.html"
   }
  ],
  "sources": [

@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Immigration, part 3 of 4
 
@@ -106,13 +106,24 @@ These are the app’s own rules in this area, with the status, the reach and the
 
 ### DUI alone is not a named deportation ground, but risks remain {#imm-dui}
 
-**Review.** Leocal held that a DUI offense requiring no more than negligence is not a crime of violence. A single DUI is not named as a ground of deportation. But the Board treats driving under the influence while knowingly barred from driving as a crime of moral turpitude. DUI convictions also affect bond, discretion and good moral character. Two or more in the relevant period raise a presumption against good moral character.
+**Review.** Under Leocal a DUI offense that needs only negligence is not a crime of violence. A single DUI is not a named ground of deportation. But the Board treats driving under the influence while knowingly barred from driving as a crime of moral turpitude. A DUI arrest or conviction also affects bond and discretion. Two or more convictions in the relevant period raise a rebuttable presumption against good moral character.
 
 - **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
-- **Reach:** 490 of the 2,761 lines in the listing, under 3 sections: 75 Pa.C.S. §§ 1543 (2 lines), 3802 (346 lines); 30 Pa.C.S. § 5502 (142 lines).
+- **Reach:** 346 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3802 (346 lines).
 - **Authority:** [Leocal v. Ashcroft, 543 U.S. 1 (2004)](https://www.law.cornell.edu/supremecourt/text/03-583); [Matter of Vucetic, 28 I&N Dec. 276 (BIA 2021)](https://www.justice.gov/eoir/file/1381766/dl?inline) (agency); [Matter of Castillo-Perez, 27 I&N Dec. 664 (A.G. 2019)](https://www.justice.gov/eoir/page/file/1213196/dl) (agency); [Roman Sanchez v. Att’y Gen., No. 24-2279 (3d Cir. Aug. 15, 2025)](https://www2.ca3.uscourts.gov/opinarch/242279p.pdf); [Matter of Palma-Olvera, 29 I&N Dec. 355 (BIA 2025)](https://www.justice.gov/eoir/media/1421101/dl) (agency); [Matter of Morales Cuxun, 30 I&N Dec. 121 (BIA 2026)](https://www.justice.gov/eoir/media/1463806/dl?inline) (agency).
-- **Drafting confidence (not a legal opinion):** medium. Vucetic concerned a New York offense and follows Matter of Lopez-Meza, 22 I&N Dec. 1188 (BIA 1999). Matter of Torres-Varela, 23 I&N Dec. 78 (BIA 2001), held that an Arizona DUI with two or more priors is not a crime involving moral turpitude. It did not involve a suspended license. Section 1543(b)(1.1) uses a .02 level or a test refusal and does not state a knowledge element, so its match with the Board cases is not settled. Castillo-Perez sets the presumption, and Roman Sanchez applied it to Pennsylvania and New Jersey DUIs. H.R. 875 (119th Cong.), which would add a DUI ground, passed the House in June 2025. No enactment was found as of December 23, 2026.
+- **Drafting confidence (not a legal opinion):** medium. Vucetic concerned a New York offense and follows Matter of Lopez-Meza, 22 I&N Dec. 1188 (BIA 1999). Matter of Torres-Varela, 23 I&N Dec. 78 (BIA 2001), held that an Arizona DUI with two or more priors is not a crime involving moral turpitude. It did not involve a suspended license. Section 1543(b)(1.1) and boats have a rule of their own, imm-boat-suspended. Castillo-Perez sets the presumption, and Roman Sanchez applied it to Pennsylvania and New Jersey DUIs. H.R. 875 (119th Cong.), which would add a DUI ground, passed the House in June 2025. No enactment was found as of December 23, 2026.
 - **Rule id:** `imm-dui`
+
+### Boats and driving while suspended: not counted as a DUI by itself {#imm-boat-suspended}
+
+**Review.** The good character presumption speaks of impaired driving of a motor vehicle. A boat offense, or driving while suspended with alcohol or drugs, does not automatically count as a DUI. Read the elements and the record: notice of the suspension, the .02 alcohol level, a listed drug or its metabolite, or a refused test. Whether it is a crime of moral turpitude or a controlled substance offense is open.
+
+- **Relief:** Get advice on this exact offense before a plea, a payment of a summary fine or a program. Bond and discretion can turn on the conduct, whatever the offense is called.
+- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it.
+- **Reach:** 144 of the 2,761 lines in the listing, under 2 sections: 75 Pa.C.S. § 1543 (2 lines); 30 Pa.C.S. § 5502 (142 lines).
+- **Authority:** [Matter of Castillo-Perez, 27 I&N Dec. 664, 665 n.1 (A.G. 2019)](https://www.justice.gov/eoir/page/file/1213196/dl) (agency); [Matter of Vucetic, 28 I&N Dec. 276 (BIA 2021)](https://www.justice.gov/eoir/file/1381766/dl?inline) (agency); [75 Pa.C.S. § 1543(b)(1.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.015.043.000..HTM); [30 Pa.C.S. § 5502](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/30/00.055.002.000..HTM); [8 U.S.C. § 1227(a)(2)(A), (B)](https://www.law.cornell.edu/uscode/text/8/1227).
+- **Drafting confidence (not a legal opinion):** medium. Castillo-Perez, at 665 n.1, uses “DUI” for offenses that make it unlawful to operate a motor vehicle while impaired. Vucetic concerned a New York offense with a knowledge element. Section 1543(b) has no word such as “knowingly”; for an earlier version the Supreme Court of Pennsylvania required proof of actual notice of the suspension, Commonwealth v. Zimmick, 653 A.2d 1217 (Pa. 1995) (not read at an official source). Section 1543(b)(1.1) can rest on any amount of a listed drug or its metabolite, on .02 alcohol or on a refused breath test. No decision on how it or § 5502 is read in immigration law was found. The first offense is a summary offense and is covered too.
+- **Rule id:** `imm-boat-suspended`
 
 ### Drug DUI: one subsection held outside the drug deportation ground {#imm-dui-drug}
 
@@ -281,14 +292,4 @@ These are the app’s own rules in this area, with the status, the reach and the
 - **Authority:** [8 U.S.C. § 1101(a)(43)(K)(iii)](https://www.law.cornell.edu/uscode/text/8/1101); [8 U.S.C. § 1182(a)(2)(H)](https://www.law.cornell.edu/uscode/text/8/1182); [8 U.S.C. § 1227(a)(2)(F)](https://www.law.cornell.edu/uscode/text/8/1227).
 - **Drafting confidence (not a legal opinion):** medium. Unlawful restraint in involuntary servitude (§ 2902) is matched because § 1101(a)(43)(K)(iii) also names 18 U.S.C. § 1584. Section 3014 resembles 18 U.S.C. § 1592, which § 1101(a)(43)(K)(iii) does not list, so the aggravated felony match for § 3014 is weaker. The inadmissibility and deportation grounds for trafficking can still apply to it.
 - **Rule id:** `imm-trafficking`
-
-### Racketeering or gambling business: aggravated felony risk {#imm-rico-gambling}
-
-**Review.** An offense described in the federal racketeering statute, the illegal gambling business statute or, for a repeat offense, the wire wagering statute is an aggravated felony when a sentence of one year or more may be imposed. The sentence actually imposed does not matter. The Pennsylvania elements must be compared with the federal statutes. No published decision on these sections was found.
-
-- **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Attempt and conspiracy are covered. The statute does not mention solicitation, so that needs separate review.
-- **Reach:** 18 of the 2,761 lines in the listing, under 4 sections: 18 Pa.C.S. §§ 911 (4 lines), 5512 (3 lines), 5513 (6 lines), 5514 (5 lines).
-- **Authority:** [8 U.S.C. § 1101(a)(43)(J)](https://www.law.cornell.edu/uscode/text/8/1101); [18 U.S.C. § 1962](https://www.law.cornell.edu/uscode/text/18/1962); [18 U.S.C. § 1955](https://www.law.cornell.edu/uscode/text/18/1955); [18 U.S.C. § 1084](https://www.law.cornell.edu/uscode/text/18/1084).
-- **Drafting confidence (not a legal opinion):** medium. 18 U.S.C. §§ 1084, 1955 and 1962 were read. Section 1955 needs a business of five or more people that runs more than 30 days or takes in $2,000 in a day.
-- **Rule id:** `imm-rico-gambling`
 

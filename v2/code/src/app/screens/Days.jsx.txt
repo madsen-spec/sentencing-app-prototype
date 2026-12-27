@@ -1,9 +1,9 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
-/* The days that a change in the law asks for beside the ones every case has: another day for one offense among several, and the day a program was accepted. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* The days that a change in the law asks for beside the ones every case has: another day for one offense among several, the day a program was accepted, and the day on which a mandated reporter had cause to suspect someone. */
 import { useMemo, useState } from 'preact/hooks';
 import { caseView, nb, splitDesc, wordsOf } from '../model.js';
 import { idsOf } from '../counts.js';
-import { PROGRAM } from '../questions.js';
+import { PROGRAM, SUSPICION } from '../questions.js';
 import { openDays } from '../paper.js';
 import { entry } from '../../engine/index.mjs';
 import { Fold } from '../ui.jsx';
@@ -20,9 +20,12 @@ const nameOf = c =>
     [' in the offer', c.offer || []],
   ];
 /* Asked only where a known change turns on it, or where it was entered before. */
-export function ProgramDay({ c, value, onChange }) {
-  const asked = useMemo(() => openDays(c, caseView(c)).some(k => k.event === 'program'), [c]);
-  return value || asked ? <Question q={PROGRAM} value={value} onChange={onChange} /> : null;
+const LATER = { program: PROGRAM, suspicion: SUSPICION };
+export function LaterDays({ c, dates, onChange }) {
+  const asked = useMemo(() => openDays(c, caseView(c)).map(k => k.event), [c]);
+  return Object.entries(LATER)
+    .filter(([k]) => dates[k] || asked.includes(k))
+    .map(([k, q]) => <Question key={k} q={q} value={dates[k] || ''} onChange={t => onChange(k, t)} />);
 }
 /* { uid: day } of the charges that have a day of their own. */
 export const ownDays = c =>

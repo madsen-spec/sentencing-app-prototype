@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Sex-offense registration, part 1 of 2
 
@@ -10,10 +10,10 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 
 ### Sex offender registration for life (Tier III) {#reg-tier3}
 
-**Applies.** This is a Tier III sexual offense. The person must register with the State Police for life and appear in person four times a year, or monthly with no residence. A new name, address, job, school, phone, vehicle, temporary lodging, internet names or professional license must be reported in person within three business days, and travel abroad 21 days ahead. The rule covers offenses on or after December 20, 2012.
+**Applies.** This is a Tier III sexual offense, for conduct since December 20, 2012. The person must register with the State Police for life and appear in person four times a year, or monthly with no residence. A new, changed or ended name, address, job, school, phone, vehicle, temporary lodging, internet names or professional license must be reported in person within three business days, and travel abroad 21 days ahead.
 
 - **How long:** Life, in person four times a year.
-- **Relief:** After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse. Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Changes must still be reported in person. Confirm eligibility with the State Police.
+- **Relief:** After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse. Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Each call is due within three business days of the date the State Police set. Changes must still be reported in person. Confirm eligibility with the State Police.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 53 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 2901 (8 lines), 3121 (12 lines), 3122.1, 3123 (8 lines), 3124.1, 3124.2 (2 lines), 3125 (14 lines), 3126 (5 lines), 4302 (2 lines).
 - **Authority:** [42 Pa.C.S. § 9799.14(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(3), (a.2), (c), (e)(3), (g), (h)(1), (i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [42 Pa.C.S. § 9799.25(a), (a.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM); [Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)](https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf).
@@ -22,48 +22,48 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 
 ### Sex offender registration for 25 years (Tier II) {#reg-tier2}
 
-**Applies.** This is a Tier II sexual offense. The person must register with the State Police for 25 years and appear in person twice a year. A person with no residence appears monthly. Most changes, including address, job, phone, vehicle and email, must be reported in person within three business days. The rule covers offenses committed on or after December 20, 2012.
+**Applies.** This is a Tier II sexual offense. The person must register with the State Police for 25 years and appear in person twice a year, or monthly with no residence. An address, job, school, phone, vehicle, email or license that is new, changes or ends must be reported in person within three business days, and travel abroad 21 days ahead. The rule covers offenses on or after December 20, 2012.
 
 - **How long:** 25 years, in person twice a year.
-- **Relief:** Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.
+- **Relief:** Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Each call is due within three business days of the date the State Police set. Confirm eligibility with the State Police.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 75 of the 2,761 lines in the listing, under 9 sections: 18 Pa.C.S. §§ 3011 (3 lines), 3027 (8 lines), 3122.1, 3124.2 (2 lines), 3126 (6 lines), 5903 (8 lines), 6312 (18 lines), 6318 (28 lines), 6320.
-- **Authority:** [42 Pa.C.S. § 9799.14(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(2), (e)(2), (g), (h)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [42 Pa.C.S. § 9799.25(a), (a.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM); [Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)](https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf).
+- **Authority:** [42 Pa.C.S. § 9799.14(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(2), (e)(2), (g), (h)(1), (i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [42 Pa.C.S. § 9799.25(a), (a.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM); [Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)](https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf).
 - **Drafting confidence (not a legal opinion):** high. Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(c)(1), (1.1), (1.2), (1.3), (2), (3), (4), (5), (6). § 3124.3 has its own rule because it joined the list in 2025. § 3027(b) exists only for conduct on or after its effective date (Commission lists September 18, 2026).
 - **Rule id:** `reg-tier2`
 
 ### Sex offender registration for 25 years (Tier II, former law) {#reg-tier2-former-5902}
 
-**Applies.** Section 5902(b.1) was a listed Tier II offense until Act 41 of 2026 replaced it with § 3027(b), effective September 18, 2026. Tier II still includes a similar offense under a former Pennsylvania law. The person must register for 25 years and appear in person twice a year. No appellate decision applying that clause to § 5902(b.1) after Act 41 was found.
+**Applies.** Section 5902(b.1) was Tier II until Act 41 of 2026 put § 3027(b) in its place on September 18, 2026. Tier II still includes a similar offense under a former law. The person registers for 25 years and appears in person twice a year. What is new, changes or ends must be reported in person within three business days, and travel abroad 21 days ahead. No appellate decision on that clause after Act 41 was found.
 
 - **How long:** 25 years, in person twice a year.
-- **Relief:** Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Confirm eligibility with the State Police.
+- **Relief:** Someone who complies for the first three years, with no conviction in that time punishable by more than one year, appears in person once a year and may complete the other checks by telephone. Each call is due within three business days of the date the State Police set. Confirm eligibility with the State Police.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 16 of the 2,761 lines in the listing, under 1 section: 18 Pa.C.S. § 5902 (16 lines).
-- **Authority:** [42 Pa.C.S. § 9799.14(c)(2), (17)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(2), (e)(2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [Act 41 of 2026, P.L. 492 (eff. 60 days after July 20, 2026)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM); [1 Pa.C.S. § 1962](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.062.000..HTM).
+- **Authority:** [42 Pa.C.S. § 9799.14(c)(2), (17)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(2), (e)(2), (g), (i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [Act 41 of 2026, P.L. 492 (eff. 60 days after July 20, 2026)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM); [1 Pa.C.S. § 1962](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.062.000..HTM).
 - **Drafting confidence (not a legal opinion):** medium. Act 41 has no savings clause for § 9799.14(c)(2). The conclusion rests on (c)(17), similar offense under a former law of this Commonwealth. The eight promoting acts in former (b.1) were compared with § 3027(b) and are nearly word for word the same; the grade rose from F-3 to F-1. 1 Pa.C.S. § 1962 treats a statute repealed and reenacted at the same time in substantially the same terms as continued. The State Police list still showed § 5902(b.1) as Tier II when checked.
 - **Rule id:** `reg-tier2-former-5902`
 
 ### Sex offender registration for 15 years (Tier I) {#reg-tier1}
 
-**Applies.** This is a Tier I sexual offense. The person must register with the State Police for 15 years and appear in person once a year. A person with no residence appears monthly. Most changes, including address, job, phone, vehicle and email, must be reported in person within three business days. The rule covers offenses committed on or after December 20, 2012.
+**Applies.** This is a Tier I sexual offense. The person must register with the State Police for 15 years and appear in person once a year, or monthly with no residence. An address, job, school, phone, vehicle, email or license that is new, changes or ends must be reported in person within three business days, and travel abroad 21 days ahead. The rule covers offenses on or after December 20, 2012.
 
 - **How long:** 15 years, in person once a year.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 27 of the 2,761 lines in the listing, under 8 sections: 18 Pa.C.S. §§ 2902 (2 lines), 2903, 2910 (2 lines), 3124.2 (2 lines), 3126, 6301, 6312 (12 lines), 7507.1 (6 lines).
-- **Authority:** [42 Pa.C.S. § 9799.14(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [42 Pa.C.S. § 9799.25(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM); [Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)](https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf).
+- **Authority:** [42 Pa.C.S. § 9799.14(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1), (i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [42 Pa.C.S. § 9799.25(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM); [Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)](https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf).
 - **Drafting confidence (not a legal opinion):** high. Assumes the offense was committed on or after December 20, 2012 (Subchapter H). Older offenses are covered by the reg-older rules. Matches § 9799.14(b)(1), (2), (4), (5), (6), (8), (9), (10). §§ 3011(a)(1), (2) and 3013 are in reg-tier1-trafficking because they joined the list in January 2023. § 2904 is in reg-custody. The 15 years is tolled during incarceration, § 9799.15(c). Osman (Pa. 2026) footnote 2 describes Tier I as a ten-year period; the statute says 15. Torsilieri upheld Subchapter H against irrebuttable-presumption and punishment challenges on its record.
 - **Rule id:** `reg-tier1`
 
 ### Sex offender registration for 15 years (Tier I) {#reg-tier1-trafficking}
 
-**Applies.** This is a Tier I sexual offense. Act 144 of 2022 added it to the list effective in January 2023. The person must register with the State Police for 15 years and appear in person once a year. A person with no residence appears monthly. Most changes must be reported in person within three business days. The act does not say whether it reaches earlier conduct, and no appellate decision on that question was found.
+**Applies.** This Tier I sexual offense joined the list in January 2023 (Act 144 of 2022). The person registers with the State Police for 15 years and appears in person once a year, or monthly with no residence. What is new, changes or ends must be reported in person within three business days, and travel abroad 21 days ahead. The act does not say whether it reaches earlier conduct, and no appellate decision on that was found.
 
 - **Applies if:** the attempt, conspiracy or solicitation was committed on or after May 8, 2024.
 - **How long:** 15 years, in person once a year.
 - **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. Act 16 of 2024 put an attempt, conspiracy or solicitation to commit this offense on the list effective May 8, 2024. Whether it reaches earlier conduct is not settled.
 - **Reach:** 11 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3011 (3 lines), 3013 (8 lines).
-- **Authority:** [42 Pa.C.S. § 9799.14(b)(4.1), (4.2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [Act 144 of 2022, P.L. 2066 (eff. 60 days after Nov. 3, 2022)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2022/0/0144..HTM); [1 Pa.C.S. § 1926](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.026.000..HTM); [Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)](https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf); [Act 16 of 2024, P.L. 360 (eff. May 8, 2024)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM).
+- **Authority:** [42 Pa.C.S. § 9799.14(b)(4.1), (4.2)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [42 Pa.C.S. § 9799.15(a)(1), (e)(1), (g), (h)(1), (i)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [Act 144 of 2022, P.L. 2066 (eff. 60 days after Nov. 3, 2022)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2022/0/0144..HTM); [1 Pa.C.S. § 1926](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.026.000..HTM); [Commonwealth v. Torsilieri, 316 A.3d 77 (Pa. 2024)](https://www.pacourts.us/assets/opinions/SUPREME/out/J-25-2023mo%20-%20105953728268094284.pdf); [Act 16 of 2024, P.L. 360 (eff. May 8, 2024)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM).
 - **Drafting confidence (not a legal opinion):** high. The date in reg-tier1, December 20, 2012, does not fit these two sections. The app covers offenses on or after January 1, 2024, so the 2023 date is always met there. For earlier conduct the definition of sexually violent offense (§ 9799.12) points one way and 1 Pa.C.S. §§ 1926 and 1953 point the other. The 60th day after November 3, 2022 was January 2, 2023, the observed New Year holiday, so the exact day is left out.
 - **Rule id:** `reg-tier1-trafficking`
 
@@ -273,41 +273,28 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 - **Drafting confidence (not a legal opinion):** medium. Subchapter I. Registration for periods still running; credit rules in § 9799.54. SVPs register for life and appear quarterly, § 9799.60(a). Two or more convictions of ten-year offenses also give life, § 9799.55(b)(1). § 9799.55 names § 5902(b) and (b.1). § 5902(d) is included because former (d) deemed that conduct promoting prostitution in violation of (b). No attorney has confirmed this reading.
 - **Rule id:** `reg-older-promoting`
 
-## Sexually violent predator assessment
+## First registration
 
-### State assessment for sexually violent predator status {#svp-assessment}
+### Registration starts at sentencing, or within 48 hours {#reg-start}
 
-**Applies.** After conviction and before sentencing, the court must order an assessment by the Sexual Offenders Assessment Board. The order goes to the Board within 10 days of conviction. The Board has 90 days from conviction to report to the district attorney. A hearing is held if the district attorney files for one. This applies to every tier. Section 9799.58 has a matching rule for older offenses listed in § 9799.55.
+**Applies.** For a sentence to a state or county facility, the court orders the person at sentencing to report at once to the county probation and parole office to register. On county probation, that office must register the person within 48 hours. Each later appearance falls within the 10 days before the date the State Police set. A missing notice is no defense, and a knowing failure to register or appear is a felony.
 
-- **How long:** Before sentencing.
+- **How long:** From sentencing.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 182 of the 2,761 lines in the listing, under 22 sections: 18 Pa.C.S. §§ 2901 (8 lines), 2902 (2 lines), 2903, 2910 (2 lines), 3011 (6 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
-- **Authority:** [42 Pa.C.S. § 9799.24(a), (b), (d), (e)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.024..HTM); [42 Pa.C.S. § 9799.12](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.012..HTM); [42 Pa.C.S. § 9799.58(a), (d), (e)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.058..HTM); [Act 16 of 2024, P.L. 360 (eff. May 8, 2024)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM).
-- **Drafting confidence (not a legal opinion):** high. A sexually violent offense is any Tier I, II or III offense committed on or after December 20, 2012 (§ 9799.12), and the tier list includes attempt, conspiracy and solicitation. Former § 5902(b.1) depends on the former-law clause, see reg-tier2-former-5902. Older offenses are assessed under Subchapter I, § 9799.58, with the same 10-day and 90-day periods. §§ 3011(a)(1), (2) and 3013 joined the tier list in January 2023. An attempt, conspiracy or solicitation for them joined on May 8, 2024 (Act 16 of 2024) and is in svp-assessment-conditional.
-- **Rule id:** `svp-assessment`
+- **Authority:** [42 Pa.C.S. § 9799.19(l), (p)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.019..HTM); [42 Pa.C.S. § 9799.23(a), (b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.023..HTM); [42 Pa.C.S. § 9799.25(b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM); [18 Pa.C.S. § 4915.1(a), (b)(1), (c)(1), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.049.015.001..HTM).
+- **Drafting confidence (not a legal opinion):** high. The office takes the information and sends it to the State Police. A facility confirms it again before release, § 9799.19(l). A federal probationer appears at an approved registration site within 48 hours of sentencing, § 9799.19(p)(2). The registration period itself starts on release or on a sentence without confinement and stops while the person is locked up, § 9799.15(b), (c). The court must explain the duty and have the person sign a form, § 9799.23(a); a court that fails to do so does not lift the duty, § 9799.23(b)(1). Read December 27, 2026 at the General Assembly’s pages.
+- **Rule id:** `reg-start`
 
-### State assessment for sexually violent predator status {#svp-assessment-conditional}
+### Registration starts at sentencing, or within 48 hours {#reg-start-conditional}
 
-**Depends.** If this conviction is a tiered sexual offense, the court must order an assessment by the Sexual Offenders Assessment Board after conviction and before sentencing. The Board has 90 days from conviction to report to the district attorney.
+**Depends.** If this conviction brings registration, the first step comes at once. For a sentence to a state or county facility, the court orders the person at sentencing to report to the county probation and parole office to register. On county probation, that office must register the person within 48 hours. A missing notice is no defense, and a knowing failure to register is a felony.
 
 - **Applies if:** the conviction falls within the tier list in 42 Pa.C.S. § 9799.14 (see the registration entry).
-- **How long:** Before sentencing.
+- **How long:** From sentencing.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 26 of the 2,761 lines in the listing, under 6 sections: 18 Pa.C.S. §§ 901, 902, 903, 2904 (3 lines), 3012 (18 lines), 3124.3 (2 lines).
-- **Authority:** [42 Pa.C.S. § 9799.24(a), (d), (e)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.024..HTM); [42 Pa.C.S. § 9799.12](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.012..HTM); [42 Pa.C.S. § 9799.14](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.014..HTM); [Act 16 of 2024, P.L. 360 (eff. May 8, 2024)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2024/0/0016..HTM).
-- **Drafting confidence (not a legal opinion):** high.
-- **Rule id:** `svp-assessment-conditional`
-
-### Lifetime registration and monthly counseling if found a predator {#svp-designation}
-
-**Depends.** A sexually violent predator registers for life whatever the tier and appears in person four times a year. While not incarcerated, the person must attend counseling at least monthly and pay for it unless unable to pay. Police give written notice to neighbors and others. The Pennsylvania Supreme Court has held these requirements are not criminal punishment.
-
-- **Applies if:** the conviction is a tiered sexual offense and the court finds, by clear and convincing evidence at a hearing before sentencing, that the person is a sexually violent predator.
-- **How long:** Life, with counseling at least monthly.
-- **Relief:** After at least 25 years, not counting time in custody, a person with no conviction in that time punishable by more than one year may petition the sentencing court. The 25 years run from release from custody after the most recent conviction if that is later. The court orders an assessment, holds a hearing and may refuse.
-- **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 208 of the 2,761 lines in the listing, under 28 sections: 18 Pa.C.S. §§ 901, 902, 903, 2901 (8 lines), 2902 (2 lines), 2903, 2904 (3 lines), 2910 (2 lines), 3011 (6 lines), 3012 (18 lines), 3013 (8 lines), 3027 (8 lines), 3121 (12 lines), 3122.1 (2 lines), 3123 (8 lines), 3124.1, 3124.2 (6 lines), 3124.3 (2 lines), 3125 (14 lines), 3126 (12 lines), 4302 (2 lines), 5902 (16 lines), 5903 (8 lines), 6301, 6312 (30 lines), 6318 (28 lines), 6320, 7507.1 (6 lines).
-- **Authority:** [42 Pa.C.S. § 9799.24(e)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.024..HTM); [42 Pa.C.S. § 9799.15(a)(6), (a.2), (d), (f)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.015..HTM); [42 Pa.C.S. § 9799.36](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.036..HTM); [42 Pa.C.S. § 9799.27](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.027..HTM); [Commonwealth v. Butler, 226 A.3d 972 (Pa. 2020)](https://cases.justia.com/pennsylvania/supreme-court/2020-25-wap-2018.pdf).
-- **Drafting confidence (not a legal opinion):** high. The standard is a mental abnormality or personality disorder that makes the person likely to engage in predatory sexually violent offenses, § 9799.12. Missing counseling can be prosecuted under 18 Pa.C.S. § 4915.1. § 9799.36 sets no end date.
-- **Rule id:** `svp-designation`
+- **Authority:** [42 Pa.C.S. § 9799.19(l), (p)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.019..HTM); [42 Pa.C.S. § 9799.23(a), (b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.023..HTM); [42 Pa.C.S. § 9799.25(b), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.099.025..HTM); [18 Pa.C.S. § 4915.1(a), (b)(1), (c)(1), (d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.049.015.001..HTM).
+- **Drafting confidence (not a legal opinion):** high. The office takes the information and sends it to the State Police. A facility confirms it again before release, § 9799.19(l). A federal probationer appears at an approved registration site within 48 hours of sentencing, § 9799.19(p)(2). The registration period itself starts on release or on a sentence without confinement and stops while the person is locked up, § 9799.15(b), (c). The court must explain the duty and have the person sign a form, § 9799.23(a); a court that fails to do so does not lift the duty, § 9799.23(b)(1). Read December 27, 2026 at the General Assembly’s pages.
+- **Rule id:** `reg-start-conditional`
 

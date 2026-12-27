@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The one place that speaks by itself. What an edit did and the result it left are said together, once, after the change has settled. Nothing else on a page is a live region, or a screen reader would say the same figure two or three times.
    A sheet and Court view are dialogs, and a reader may leave out what stands outside of an open dialog, so each of them holds a region of its own and the topmost one speaks. */
 import { useEffect, useRef } from 'preact/hooks';

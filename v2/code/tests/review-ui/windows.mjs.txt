@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the tests of items 8 and 20 share: two windows of one browser, barriers that the test controls, and copies of the app that are changed on their way to the window. No file is changed for any of it. */
 import fs from 'node:fs';
 import { dataPrint } from '../../src/engine/versions.mjs';

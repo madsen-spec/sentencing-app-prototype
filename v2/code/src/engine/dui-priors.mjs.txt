@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Earlier DUI matters: what each one is, when it counts, and what it changes.
  *
  * history.dui: '' | 'none' | 'some'. Each matter stands in history.list with kind 'dui':
@@ -27,11 +27,13 @@
  *
  * Read in the statutes as they stood on December 25, 2026: 75 Pa.C.S. §§ 1603, 1611, 3735, 3802 to 3807, 3814; Act 58 of 2025; Act 36 of 2026.
  */
+import { isDay } from './calendar.mjs';
+import { dated } from './history.mjs';
+
 export const ACT58 = '2025-12-22',
   ANY_FROM = '2027-11-20'; // § 3805(a.1) as Act 36 of 2026 rewrites it, 16 months after July 20, 2026
 const DAY = 864e5,
-  utc = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8)),
-  isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+  utc = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8));
 export const spell = s =>
   new Date(utc(s)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
 
@@ -87,7 +89,7 @@ const EDGE =
   'whether the ten years had run, because their last day was a weekend day, February 29 or a day that may be a legal holiday, 1 Pa.C.S. § 1908';
 
 /* ---- one matter, one question ---- */
-export const mattersOf = h => ((h && h.list) || []).filter(x => x.kind === 'dui');
+export const mattersOf = h => ((h && h.list) || []).filter(x => x.kind === 'dui').map(dated);
 const saidOf = h => (h && h.dui) || '',
   IS_CONVICTION = /^(?:dui|h1|unsure|juvenile)$/,
   IS_ARD = /^(?:accepted|completed)$/,
@@ -488,9 +490,9 @@ function eitherText(prior, done, anew) {
   if (done === 'yes') return `${every([...facts, LATER])}. There no prior offense is enough. ${SILENT}`;
   return done === 'no' ? CLEAN : `${every(facts)}, or ${LATER}. There no prior offense is enough. ${SILENT}`;
 }
-/* § 1611(a), (c), with § 1603: a DUI conviction, an ARD or a reported refusal, each time as a commercial driver, from separate incidents. */
+/* § 1611(a), (c), with § 1603: a DUI conviction, an ARD or a reported refusal, each time as a commercial driver, from separate incidents. The statute asks what the person was at the time of the violation. A license that the person has today answers nothing about that day, so the profile is not read here. */
 export function commercial(row) {
-  const said = factsOf(row).commercial || (row.person && row.person.cdl ? 'yes' : '');
+  const said = factsOf(row).commercial;
   return said === 'yes'
     ? YES
     : said === 'no'
@@ -501,9 +503,11 @@ export function commercial(row) {
       }
     : { answer: 'open' };
 }
+const HERE = 'the person was a commercial driver at the time of this offense too';
 const BEFORE_M = '2006-01-01'; // § 1611(m) leaves out older offenses in a personal vehicle, and the entry does not say what was driven
 export function commercialTwice(row) {
-  if (commercial(row).answer !== 'yes' || saidOf(row.history) !== 'some') return { answer: 'no' };
+  const now = commercial(row).answer;
+  if (now === 'no' || saidOf(row.history) !== 'some') return { answer: 'no' };
   const D = factsOf(row).offenseDate,
     read = mattersOf(row.history).map(x => {
       if (x.commercial === 'no') return { answer: 'no' };
@@ -516,8 +520,9 @@ export function commercialTwice(row) {
       else if (x.offense < BEFORE_M) missing.push('an incident before 2006 counts, § 1611(c), (m)');
       return missing.length ? { answer: 'open', missing } : YES;
     });
-  if (read.some(r => r.answer === 'yes')) return YES;
-  const l = read.find(r => r.answer === 'open');
+  /* After an earlier incident that counts, this one brings the lifetime loss or nothing. One year is then no possible result, so the open answer takes the place of that rule too. */
+  if (read.some(r => r.answer === 'yes')) return now === 'yes' ? YES : { answer: 'open', needs: HERE, instead: true };
+  const l = now === 'yes' && read.find(r => r.answer === 'open');
   return l ? { answer: 'open', needs: l.missing.join(', and ') } : { answer: 'no' };
 }
 /* Two DUI counts of one case from separate incidents. Each conviction counts only if the person was a commercial driver at that incident. */
@@ -552,5 +557,5 @@ export const DUI_ASKS = {
   'dui-ard-bar': ['hurt', 'passenger', 'dui'],
   'interlock-exception': ['restoration', 'dui'],
   cdl: ['commercial'],
-  'cdl-twice': ['dui'],
+  'cdl-twice': ['commercial', 'dui'],
 };

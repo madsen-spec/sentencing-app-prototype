@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 17 [K2.5, R28, R29, R30, E09]. Four separate ways to clear a record, each with its bars, its missing facts and its own clock.
    The expected values were worked out by hand from the statutes, never copied from the app:
    - 18 Pa.C.S. § 9122.1(a), (a.1): a petition after 7 or 10 years free of conviction for an offense punishable by one year or more. (b)(1), (b)(2): records and people shut out. (b.1): counting.
@@ -688,11 +688,15 @@ test('Act 41 of 2026: the new sections on prostitution stand in Article B, the o
      § 9122.3(a)(1) shuts an Article B offense out of automatic sealing at any grade. § 9122.1(b)(1) shuts it out of a petition only above 2 years.
      2732: § 3027(a)(5), M-2. 2733: the same as a second offense, M-1. 1037: former § 5902(b)(4), M-2. */
   /* The new sections cover offenses from September 18, 2026 on, the old one offenses through September 17, 2026. */
-  const own = (id, offense) => ids(M.caseView(sheet([id], { dates: { offense } })), 1).filter(x => /^rc-/.test(x));
+  const own = (id, offense, facts = {}) =>
+      ids(M.caseView(sheet([charge(id, facts)], { dates: { offense } })), 1).filter(x => /^rc-/.test(x)),
+    plain = { compelled: 'no', inCare: 'no' };
   assert.deepEqual(
-    [own(2732, '2026-09-18'), own(2733, '2026-09-18'), own(1037, '2026-09-17')],
+    [own(2732, '2026-09-18', plain), own(2733, '2026-09-18', plain), own(1037, '2026-09-17')],
     [['rc-petition-only'], ['rc-misd-never'], ['rc-automatic']],
   );
+  /* § 3027(c)(1)(i)(B), (C): compulsion, or a person in the defendant's care, makes it a third-degree felony. Until both are answered, that felony stands beside the misdemeanor [Z03]. */
+  assert.deepEqual(own(2732, '2026-09-18'), ['rc-felony-never', 'rc-petition-only']);
   assert.deepEqual(
     [2732, 2733, 1037].map(id => rec(id).person),
     [true, true, false],

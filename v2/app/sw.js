@@ -1,9 +1,9 @@
 /* Keeps the public test version on the device, so it opens with no signal.
    A page load goes to the network first, so a newer version is seen as soon as the browser's own copy is too old, within about ten minutes. With no answer in three seconds, or an error from the server, the kept page opens instead. Everything else has its content in its name or belongs to this version, so the kept copy is used. */
-const KEY = 'colloquy2-0f3d5900d8af',
-  FILES = ["./","assets/PublicSans-400-Co_fady5.js","assets/PublicSans-600-BONniXSx.js","assets/PublicSans-700-9KXbVmgh.js","assets/empty-BVbAFEK2.js","assets/index-9d2x2DBT.css","assets/index-zYYZx96_.js","assets/jspdf.es.min-DzyJEW6W.js","assets/public-sans-latin-400-normal-8Rpg0ruU.woff2","assets/public-sans-latin-500-normal-NlrCPXnF.woff2","assets/public-sans-latin-600-normal-Fru-LXNs.woff2","assets/public-sans-latin-700-normal-BqJmxWdE.woff2","assets/web-BCjFPDBo.js","assets/web-BYZ2U2u2.js","assets/web-D4CKcxt9.js","assets/web-DQAvycIk.js","assets/web-DyACuHG9.js","assets/web-ote7xI-r.js","assets/web-z2OkIlgE.js","favicon.svg","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest"],
+const KEY = 'colloquy2-24572fdd78e8',
+  FILES = ["./","assets/PublicSans-400-Co_fady5.js","assets/PublicSans-600-BONniXSx.js","assets/PublicSans-700-9KXbVmgh.js","assets/empty-BVbAFEK2.js","assets/index-BNk59NVY.css","assets/index-PGI9IFzk.js","assets/jspdf.es.min-Beog9dHW.js","assets/public-sans-latin-400-normal-8Rpg0ruU.woff2","assets/public-sans-latin-500-normal-NlrCPXnF.woff2","assets/public-sans-latin-600-normal-Fru-LXNs.woff2","assets/public-sans-latin-700-normal-BqJmxWdE.woff2","assets/web--7laLTwR.js","assets/web-BZlwuk0c.js","assets/web-COWJtG_S.js","assets/web-D4RZuCXm.js","assets/web-MQZveq1J.js","assets/web-eDXbIxHp.js","assets/web-oeDTSgID.js","favicon.svg","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest"],
   /* the files that this version's page asks for */
-  MAIN = ["assets/index-9d2x2DBT.css","assets/index-zYYZx96_.js"];
+  MAIN = ["assets/index-BNk59NVY.css","assets/index-PGI9IFzk.js"];
 /* While a new version is being published, the server may still send the old page beside the new files. Such a set is not kept, and the browser tries again later. */
 const fill = async () => {
   const kept = await caches.open(KEY);

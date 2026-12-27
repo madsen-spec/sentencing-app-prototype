@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Every main screen
 
@@ -6,7 +6,7 @@ One made-up case on a phone, from the first search through the plea colloquy and
 
 The case is aggravated assault, a loaded firearm carried by a person barred from having one, and a second DUI, with a prior record score of 2. [The Three counts example](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/three-counts/) adds a deadly weapon, so its figures are higher.
 
-The pictures were taken from the running app, version 0.2.0, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.
+The pictures were taken from the running app, version 0.2.1, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.
 
 The text under each phone picture is what the app gives a screen reader, so it can stand in for the picture. It leaves out the bar at the bottom, which moves between Charges, Case, Matrix and Guide. The matrix is written out as a table. A word such as “button” or “heading” at the start of a line names the kind of element. The iPad pictures and the dark one have no text.
 
@@ -137,7 +137,7 @@ list
   listitem
     button "Unlawful contact"
 heading "Not in the list?" [level=2]
-button "Unlisted offense Uses the omnibus score for its grade"
+button "Unlisted offense A felony or misdemeanor only. Uses the omnibus score for its grade"
 button "I know the gravity score Goes straight to the guideline range"
 ```
 
@@ -192,78 +192,7 @@ button "Add § 2702(a)(6), Aggravated assault: cause fear of serious bodily inju
 heading "18 Pa.C.S. § 2702(a)(7)" [level=2]
 button "Use tear gas/electronic device against police, etc. Aggravated assault F-2 Prior offense group 3 10 OGS"
 button "Add § 2702(a)(7), Aggravated assault: use tear gas/electronic device against police, etc., F2, to the case"
-heading "18 Pa.C.S. § 2702(a)(8)" [level=2]
-button "Cause bodily injury (against child under 6 by person at least 18) Aggravated assault F-2 Prior offense group 3 13 OGS"
-button "Add § 2702(a)(8), Aggravated assault: cause bodily injury (against child under 6 by person at least 18), F2, to the case"
-button "Attempt bodily injury (against child under 6 by person at least 18) Aggravated assault F-2 Prior offense group 3 11 OGS"
-button "Add § 2702(a)(8), Aggravated assault: attempt bodily injury (against child under 6 by person at least 18), F2, to the case"
-heading "18 Pa.C.S. § 2702(a)(9)" [level=2]
-button "Cause serious bodily injury (against child under 13 by person at least 18) Aggravated assault F-1 Prior offense group 3 20 OGS"
-button "Add § 2702(a)(9), Aggravated assault: cause serious bodily injury (against child under 13 by person at least 18), F1, to the case"
-button "Attempt serious bodily injury (against child under 13 by person at least 18) Aggravated assault F-1 Prior offense group 3 18 OGS"
-button "Add § 2702(a)(9), Aggravated assault: attempt serious bodily injury (against child under 13 by person at least 18), F1, to the case"
-heading "18 Pa.C.S. § 2606(a)" [level=2]
-button "Causes serious bodily injury Aggravated assault of unborn child F-1 Prior offense group 4 20 OGS"
-button "Add § 2606(a), Aggravated assault of unborn child (causes serious bodily injury), F1, to the case"
-button "Attempts to cause serious bodily injury Aggravated assault of unborn child F-1 Prior offense group 4 18 OGS"
-button "Add § 2606(a), Aggravated assault of unborn child (attempts to cause serious bodily injury), F1, to the case"
-heading "30 Pa.C.S. § 5502.3(a)" [level=2]
-button "Aggravated assault by watercraft while operating under influence F-2 Prior offense group 3 16 OGS"
-button "Add § 5502.3(a), Aggravated assault by watercraft while operating under influence, F2, to the case"
-heading "30 Pa.C.S. § 5502.4(a)" [level=2]
-button "Serious bodily injury Aggravated assault by watercraft F-3 Prior offense group 2 11 OGS"
-button "Add § 5502.4(a), Aggravated assault by watercraft (serious bodily injury), F3, to the case"
-heading "75 Pa.C.S. § 3732.1(a)" [level=2]
-button "Aggravated assault by vehicle F-3 Prior offense group 2 11 OGS"
-button "Add § 3732.1(a), Aggravated assault by vehicle, F3, to the case"
-button "With one additional factor from each of the following two categories present during the criminal incident: A) DUI conviction or texting (§ 3316) and B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) (Category A and Category B) Aggravated assault by vehicle F-3 Prior offense group 2 15 OGS"
-button "Add § 3732.1(a), Aggravated assault by vehicle: with one additional factor from each of the following two categories present during the criminal incident: A) DUI conviction or texting (§ 3316) and B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) (Category A and Category B), F3, to the case"
-button "With one additional factor from each of the following two categories present during the criminal incident: A) DUI conviction or texting (§ 3316) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category A and Category C) Aggravated assault by vehicle F-3 Prior offense group 2 15 OGS"
-button "Add § 3732.1(a), Aggravated assault by vehicle: with one additional factor from each of the following two categories present during the criminal incident: A) DUI conviction or texting (§ 3316) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category A and Category C), F3, to the case"
-button "With one additional factor from each of the following two categories present during the criminal incident: B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category B and Category C) Aggravated assault by vehicle F-3 Prior offense group 2 13 OGS"
-button "Add § 3732.1(a), Aggravated assault by vehicle: with one additional factor from each of the following two categories present during the criminal incident: B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category B and Category C), F3, to the case"
-button "With one additional factor present during the criminal incident: A) DUI conviction, texting (§ 3316), required to be licensed (§ 1501) or B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category A or Category B or Category C) Aggravated assault by vehicle F-3 Prior offense group 2 13 OGS"
-button "Add § 3732.1(a), Aggravated assault by vehicle: with one additional factor present during the criminal incident: A) DUI conviction, texting (§ 3316), required to be licensed (§ 1501) or B) active work zone (§ 3326), emergency vehicle (§ 3325), or emergency response area (§ 3327) and C) required to be licensed (§ 1501), operating privilege suspended/revoked (§ 1543) (Category A or Category B or Category C), F3, to the case"
-heading "75 Pa.C.S. § 3735.1(a)" [level=2]
-button "Aggravated assault by vehicle while DUI F-2 Prior offense group 3 16 OGS"
-button "Add § 3735.1(a), Aggravated assault by vehicle while DUI, F2, to the case"
-heading "75 Pa.C.S. § 3735.1(a.1)" [level=2]
-button "Required to be licensed (§ 1501) or operating privilege suspended/revoked (§ 1543) Aggravated assault by vehicle while DUI F-2 Prior offense group 3 17 OGS"
-button "Add § 3735.1(a.1), Aggravated assault by vehicle while DUI: required to be licensed (§ 1501) or operating privilege suspended/revoked (§ 1543), F2, to the case"
-heading "18 Pa.C.S. § 3125(a)(1)" [level=2]
-button "Without consent Aggravated indecent assault F-2 Prior offense group 4 15 OGS"
-button "Add § 3125(a)(1), Aggravated indecent assault: without consent, F2, to the case"
-button "Of a child with out consent (victim under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS"
-button "Add § 3125(a)(1), Aggravated indecent assault: of a child with out consent (victim under 13 years), F1, to the case"
-heading "18 Pa.C.S. § 3125(a)(2)" [level=2]
-button "Forcible compulsion Aggravated indecent assault F-2 Prior offense group 4 15 OGS"
-button "Add § 3125(a)(2), Aggravated indecent assault: forcible compulsion, F2, to the case"
-button "Of a child/forcible compulsion (victim under 13 years) Aggravated indecent assault F-1 Prior offense group 4 20 OGS"
-button "Add § 3125(a)(2), Aggravated indecent assault: of a child/forcible compulsion (victim under 13 years), F1, to the case"
-heading "18 Pa.C.S. § 3125(a)(3)" [level=2]
-button "Threat of forcible compulsion Aggravated indecent assault F-2 Prior offense group 4 17 OGS"
-button "Add § 3125(a)(3), Aggravated indecent assault: threat of forcible compulsion, F2, to the case"
-button "Of a child/threat of forcible compulsion (victim under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS"
-button "Add § 3125(a)(3), Aggravated indecent assault: of a child/threat of forcible compulsion (victim under 13 years), F1, to the case"
-heading "18 Pa.C.S. § 3125(a)(4)" [level=2]
-button "Unconscious victim Aggravated indecent assault F-2 Prior offense group 4 16 OGS"
-button "Add § 3125(a)(4), Aggravated indecent assault: unconscious victim, F2, to the case"
-button "Of a child/unconscious victim (victim under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS"
-button "Add § 3125(a)(4), Aggravated indecent assault: of a child/unconscious victim (victim under 13 years), F1, to the case"
-heading "18 Pa.C.S. § 3125(a)(5)" [level=2]
-button "Substantially impaired victim Aggravated indecent assault F-2 Prior offense group 4 17 OGS"
-button "Add § 3125(a)(5), Aggravated indecent assault: substantially impaired victim, F2, to the case"
-button "Of a child/substantially impaired victim (under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS"
-button "Add § 3125(a)(5), Aggravated indecent assault: of a child/substantially impaired victim (under 13 years), F1, to the case"
-heading "18 Pa.C.S. § 3125(a)(6)" [level=2]
-button "Mentally disabled victim Aggravated indecent assault F-2 Prior offense group 4 17 OGS"
-button "Add § 3125(a)(6), Aggravated indecent assault: mentally disabled victim, F2, to the case"
-button "Of a child/mentally disabled victim (under 13 years) Aggravated indecent assault F-1 Prior offense group 4 21 OGS"
-button "Add § 3125(a)(6), Aggravated indecent assault: of a child/mentally disabled victim (under 13 years), F1, to the case"
-heading "18 Pa.C.S. § 3125(a)(7)" [level=2]
-button "Victim under 13 years Aggravated indecent assault F-2 Prior offense group 4 17 OGS"
-button "Add § 3125(a)(7), Aggravated indecent assault: victim under 13 years, F2, to the case"
-button "Show 1 more"
+… and 72 more lines of the same kind
 ```
 
 ## One charge {#charge}
@@ -278,7 +207,7 @@ What a screen reader is given:
 
 ```
 article
-  button "Back to results": Results
+  button "Back to results"
   button "New search"
   button "Add to case"
   paragraph: 18 Pa.C.S. § 2702(a)(1)
@@ -288,12 +217,19 @@ article
     paragraph: Standard range for the minimum
     paragraph: 60 to 72 months
     paragraph: 5 to 6 years
+    paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
     term: Mandatory minimum
     definition: Depends on the facts
     term: Maximum
-    definition: 20 years, or 50 under § 9714
+    definition: 20 years, or 50 years or more under § 9714
     term: Restrictive conditions (RC)
     definition: Not in this range
+    term: Fine
+    definition: Up to $25,000
+    navigation "On this page"
+      button "Change facts"
+      button "Consequences"
+      button "Sources"
     term: Grade
     definition: F-1
     term: Gravity score
@@ -314,14 +250,14 @@ article
     paragraph
       text: Under Alleyne, the facts that trigger the minimum for a victim over 60, both ages and that the victim was not a police officer, must be proved to a jury beyond a reasonable doubt, not found by a judge at sentencing. No decision was found that settles whether § 9717 can still be enforced.
       link "42 Pa.C.S. § 9717(a); Alleyne v. United States, 570 U.S. 99, 103 (2013); Commonwealth v. Russell, 209 A.3d 419, 424–25 & n.8 (Pa. Super. 2019)"
-    figure
-      img "Standard range 60 to 72 months (5 to 6 years). Highest minimum the law allows 10 years. Maximum 20 years."
     term: Mitigated
     definition: 51 to under 60 months
     term: Aggravated
     definition: More than 72 up to 81 months
+    heading "How minimum and maximum terms relate" [level=2]
+      button "How minimum and maximum terms relate"
     term: Ordinary maximum
-    definition: "20 years With two or more earlier crimes of violence (§ 9714): 50 years"
+    definition: "20 years With two or more earlier crimes of violence (§ 9714): 50 years or more"
     term: Fine
     definition: Up to $25,000
     term: Mandatory minimum
@@ -329,6 +265,7 @@ article
       button "Depends"
   heading "Do first" [level=2]
   button "Work with children Ask now Ask in private about paid or volunteer work with children. Written notice may be due within 72 hours of the arrest."
+  button "Child-care centers: entry while the case is open Ask now Ask today whether the person goes into a child-care center or home, for work or even to pick up a child. While the case is open the operator may have to keep the person out."
   button "Ask in private Firearms, citizenship, custody"
   heading "Facts that change the score" [level=2]
   switch "Attempt, solicitation or conspiracy F-1 offense: one point less. 204 Pa. Code § 303a.3(a)(3)(i)(A)"
@@ -578,7 +515,7 @@ dialog "Immigration"
       link "Padilla v. Kentucky, 559 U.S. 356 (2010)"
       link "8 U.S.C. § 1227(a)(2)(A)(iii)"
       link "Matter of A-V-O-, 30 I&N Dec. 44 (BIA 2026)"
-    paragraph: Draft, version 942290d6. Federal text as published through Dec. 17, 2026.
+    paragraph: Draft, version 62dc41b6. Federal text as published through Dec. 17, 2026.
   article
     heading "Travel abroad before the case ends is a risk of its own" [level=4]
     text: Depends
@@ -590,7 +527,7 @@ dialog "Immigration"
       link "Blanche v. Lau, 609 U.S. 1 (2026)"
       link "8 U.S.C. § 1101(a)(13)(C)(v)"
       link "8 U.S.C. § 1182(a)(2)(A)"
-    paragraph: Draft, version a7febf00. Federal text as published through Dec. 17, 2026.
+    paragraph: Draft, version 4cefc744. Federal text as published through Dec. 17, 2026.
   article
     heading "Aggravated assault: crime of violence question is unsettled" [level=4]
     text: Depends
@@ -623,12 +560,14 @@ dialog "Immigration"
     paragraph: Custody without bond is mandatory for a person who is inadmissible on certain entry or document grounds and is arrested for, charged with, convicted of, or admits burglary, theft, larceny, shoplifting, assault of a law enforcement officer, or a crime resulting in death or serious bodily injury. A conviction is not required. The terms take their meaning from the place where the acts occurred.
     paragraph: Applies if the person is inadmissible for being here without admission or parole, for immigration fraud or a false claim to citizenship, or for lacking valid entry documents. Ask this privately the same day. Not knowing is not a no.
     term: Relief
-    definition: The law was signed on January 29, 2025. In 2026 a federal judge in Philadelphia held that it does not reach an arrest in 2006. That does not bind other judges, so ask for the date of the arrest or charge. Outside this rule, the Third Circuit held in August 2026 that people arrested inside the country years after entering without inspection are entitled to a bond hearing. The Supreme Court is reviewing that question in another case.
+    definition: A person outside this rule can still be held without bond on another ground, § 1226(c)(1)(A) to (D). For two people arrested inside the country years after entering without inspection, the Third Circuit held in August 2026 that § 1226(a) governs, which allows a bond hearing. It noted that § 1226(c) did not apply to them. A hearing is not a release. The Supreme Court is reviewing that question in another case, so confirm the current law. Custody need not follow a release at once (Nielsen v. Preap). The arrest or charge law was signed on January 29, 2025. In 2026 a federal judge in Philadelphia held that it does not reach an arrest in 2006. That does not bind other judges, so ask for the date of the arrest or charge.
     paragraph
       link "8 U.S.C. § 1226(c)(1)(E), (c)(2)"
+      link "8 U.S.C. § 1226(a), (c)(1)(A) to (D)"
       link "Buele Morocho v. Warden Philadelphia FDC, Nos. 26-1150, 26-1454 (3d Cir. Aug. 28, 2026)"
+      link "Nielsen v. Preap, 586 U.S. 392 (2019)"
       link "Cibrian Matute v. Jamison, No. 2:25-cv-07093 (E.D. Pa. Feb. 18, 2026)"
-    paragraph: Draft, version fe829f05. Federal text as published through Dec. 17, 2026.
+    paragraph: Draft, version 5132263a. Federal text as published through Dec. 17, 2026.
   article
     heading "If it is a crime involving moral turpitude, no petty offense exception" [level=4]
     text: Review
@@ -674,7 +613,7 @@ dialog "Immigration"
       link "Sunuwar v. Att’y Gen., 989 F.3d 239 (3d Cir. 2021)"
       link "Matter of Obshatko, 27 I&N Dec. 173 (BIA 2017)"
       link "23 Pa.C.S. § 6114"
-    paragraph: Draft, version 57036ff5. Federal text as published through Dec. 17, 2026.
+    paragraph: Draft, version 5a3c5e1e. Federal text as published through Dec. 17, 2026.
   article
     heading "Immigration law uses its own definition of conviction" [level=4]
     text: Review
@@ -687,7 +626,7 @@ dialog "Immigration"
       link "Acosta v. Ashcroft, 341 F.3d 218 (3d Cir. 2003)"
       link "Rodriguez v. Att’y Gen., 844 F.3d 392 (3d Cir. 2016)"
       link "Orabi v. Att’y Gen., 738 F.3d 535 (3d Cir. 2014)"
-    paragraph: Draft, version 9cf1b38b. Federal text as published through Dec. 17, 2026.
+    paragraph: Draft, version 41a85979. Federal text as published through Dec. 17, 2026.
   article
     heading "The full maximum of the sentence counts, including suspended time" [level=4]
     text: Review
@@ -723,13 +662,15 @@ button "Court view"
 button "Saved cases"
 button "New case"
 heading "Do first" [level=2]
+button "Private review before a plea or program Every case Go over it alone with every client, whatever is known. Open it to see what to verify."
 button "Work with children Ask now Ask in private about paid or volunteer work with children. Written notice may be due within 72 hours of the arrest. Charge 1"
+button "Child-care centers: entry while the case is open Ask now Ask today whether the person goes into a child-care center or home, for work or even to pick up a child. While the case is open the operator may have to keep the person out. Charge 1"
 button "Ask in private Firearms, citizenship, custody, protection orders, commercial driving, licensed work, health and elder care, public employment, military service, housing and benefits"
 text: Test label
 textbox "Test label Made-up facts only. No real name, initials, docket number or other identifying fact."
   /placeholder: Made up, such as DEMO ONLY
 text: Made-up facts only. No real name, initials, docket number or other identifying fact.
-paragraph: Not kept. It is in this window only and ends when you close it.
+paragraph: Temporary workspace. Not kept. It is in this window only and ends when you close it.
 button "Keep on this device"
 button "Clear"
 text: Prior record score
@@ -751,7 +692,7 @@ button "Dates and earlier convictions Crimes of violence: not known. Earlier DUI
 heading "Charges" [level=2]
 button "Add a charge to the case": Add
 button "Edit, remove charges": Edit
-button "Charge 1, Aggravated assault, Cause serious bodily injury. Prior record score 2, shared score. Standard range for the minimum 60 to 72 months. Restrictive conditions are not in this range. Mandatory minimum depends on the facts. Maximum 20 years, or 50 under § 9714. See the note on this line.": 1 Aggravated assault Cause serious bodily injury Minimum 60 to 72 months (5 to 6 years) Max 20 years, or 50 under § 9714 See the note on this line
+button "Charge 1, Aggravated assault, Cause serious bodily injury. Prior record score 2, shared score. Standard range for the minimum 60 to 72 months. Restrictive conditions are not in this range. Mandatory minimum depends on the facts. Maximum 20 years, or 50 years or more under § 9714. See the note on this line.": 1 Aggravated assault Cause serious bodily injury Minimum 60 to 72 months (5 to 6 years) Max 20 years, or 50 years or more under § 9714 See the note on this line
 button "Charge 1: convicted or still open. Change"
 button "Charge 2, Firearms: persons not to possess, Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach). Prior record score 2, shared score. Standard range for the minimum 60 to 72 months, unless an open fact applies. Restrictive conditions are not in this range. No mandatory minimum found. Maximum 20 years."': "2 Firearms: persons not to possess Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Minimum 60 to 72 months (5 to 6 years) Max 20 years"
 button "Charge 2: convicted or still open. Change"
@@ -761,23 +702,34 @@ button "Compare with an offer Copies these charges so you can change them"
 button "Plea hearing and agreement No hearing date"
 button "Plea colloquy What Rule 590 asks the record to show"
 heading "Total exposure" [level=2]
-text: Ordinary maximum Concurrent 20 years Consecutive 45 years With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 50 years Consecutive 75 years The court may instead choose life imprisonment without parole, if it finds that 25 years is not enough to protect the public safety. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) Concurrent 27 years Consecutive 47 years Each of these results changes one fact. If more than one applies, a total can be higher than any shown here. Guideline range for the minimum Concurrent 60 to 72 months
+paragraph: Prior record score assumed. Confirm what still counts for each charge before using the combined figure.
+paragraph: "Charge 3: Second offense is the filed description. Confirm the prior record before relying on this grade, minimum or fine."
+text: Ordinary maximum Concurrent 20 years Consecutive 45 years With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 50 years or more Consecutive 75 years or more With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) Concurrent 27 years Consecutive 47 years Each of these results changes one fact. If more than one applies, a total can be higher or lower than any shown here. Guideline range for the minimum Concurrent 60 to 72 months
 emphasis: 5 to 6 years
 text: Consecutive 125 to 152 months
 emphasis: 10 years 5 months to 12 years 8 months
 text: "Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) Concurrent 80 to 98 months"
-emphasis: 6 years 8 months to 8 years 2 months
+emphasis: 6 years 8 months to 8 years 2 months, with OGS 13
+text: or 84 to less than 102 months
+emphasis: 7 years to less than 8 years 6 months, with OGS 14
 text: Consecutive 140 to 170 months
-emphasis: 11 years 8 months to 14 years 2 months
-text: With the disqualifying conviction left out (charge 2, § 303a.4(b)(4)) Concurrent 60 to 72 months
+emphasis: 11 years 8 months to 14 years 2 months, with OGS 13
+text: or 144 to less than 174 months
+emphasis: 12 years to less than 14 years 6 months, with OGS 14
+text: Guideline score needs confirmation. The two ranges illustrate different assumptions. Neither is an adopted score. OGS 13 is the DUI omnibus score for a one-year minimum. OGS 14 adds the point for a later offense. 204 Pa. Code § 303a.11(c). With the disqualifying conviction left out (charge 2, § 303a.4(b)(4)) Concurrent 60 to 72 months
 emphasis: 5 to 6 years
 text: Consecutive 101 to 128 months
-emphasis: 8 years 5 months to 10 years 8 months
-text: With earlier DUIs left out (charge 3, § 303a.4(b)(4)) Concurrent 60 to 72 months
+emphasis: 8 years 5 months to 10 years 8 months, with PRS 0
+text: or 113 to 140 months
+emphasis: 9 years 5 months to 11 years 8 months, with PRS 1
+text: If the conviction that creates the ban has to be left out. PRS 0 if no other conviction counts. PRS 1 if one or two misdemeanors do. With earlier DUIs left out (charge 3, § 303a.4(b)(4)) Concurrent 60 to 72 months
 emphasis: 5 to 6 years
 text: Consecutive 123 to 150 months
-emphasis: 10 years 3 months to 12 years 6 months
-text: Mandatory minimum 90 days It could be higher on the facts of charge 1. With one earlier crime of violence (charge 1, § 9714) Concurrent 10 years Consecutive 10 years plus 90 days With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 25 years Consecutive 25 years plus 90 days With a victim under 13 (charge 1, § 9718) Concurrent 5 years Consecutive 5 years plus 90 days With a victim of 13 to 15 (charge 1, § 9718) Concurrent 2 years Consecutive 2 years plus 90 days With a victim over 60 (charge 1, § 9717) Concurrent 2 years Consecutive 2 years plus 90 days With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) 1 year Ordinary fines $1,500 to $60,000 With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
+emphasis: 10 years 3 months to 12 years 6 months, with PRS 0
+text: or 124 to 151 months
+emphasis: 10 years 4 months to 12 years 7 months, with PRS 1
+text: If this score counts an earlier DUI conviction. Mandatory minimum 90 days It could be higher on the facts of charge 1. With one earlier crime of violence (charge 1, § 9714) Concurrent 10 years Consecutive 10 years plus 90 days With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 25 years Consecutive 25 years plus 90 days With a victim under 13 (charge 1, § 9718) Concurrent 5 years Consecutive 5 years plus 90 days With a victim of 13 to 15 (charge 1, § 9718) Concurrent 2 years Consecutive 2 years plus 90 days With a victim over 60 (charge 1, § 9717) Concurrent 2 years Consecutive 2 years plus 90 days With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) 1 year Ordinary fines $1,500 to $60,000 With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
+paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
 heading "What can change the totals 8" [level=2]
   button "What can change the totals 8"
 heading "If convicted on every charge" [level=2]
@@ -796,6 +748,9 @@ button "Short report PDF with every figure and one line per area"
 button "Full report PDF with every rule, relief and citation"
 button "Client summary PDF in plain language"
 paragraph: Each opens a preview first. Nothing is saved or shared before you confirm it there.
+switch "Facts checked against the record Turn this on once every entry of the case has been compared with the record. Any change turns it off."
+paragraph: Facts not checked Legal interpretation pending Report review pending
+paragraph: Counsel decides contested facts, the law and the client’s words.
 ```
 
 ## About the defendant {#about}
@@ -951,16 +906,18 @@ button "Court view"
 button "Saved cases"
 button "New case"
 heading "Do first" [level=2]
+button "Private review before a plea or program Every case Go over it alone with every client, whatever is known. Open it to see what to verify."
 button "Work with children Ask now Ask in private about paid or volunteer work with children. Written notice may be due within 72 hours of the arrest. Charge 1"
 button "Guns while the case is open Ask now Nobody has entered which paper is on file. Look at the docket today. A complaint alone does not start this ban. An information or an indictment does. Charges 1, 2 and 3"
 button "License to carry: turn it in Ask now Ask whether there is a license to carry. This charge can end it now, before any plea. Charges 1, 2 and 3"
+button "Child-care centers: entry while the case is open Ask now Ask today whether the person goes into a child-care center or home, for work or even to pick up a child. While the case is open the operator may have to keep the person out. Charge 1"
 button "Gun bans at the plea or verdict Before the plea Plan this before the plea. The ban on having guns starts with the plea or verdict, and federal law gives no time after it. Charges 1, 2 and 3"
 button "Ask in private Citizenship, custody, protection orders, commercial driving, health and elder care, public employment, military service, housing and benefits"
 text: Test label
 textbox "Test label Made-up facts only. No real name, initials, docket number or other identifying fact."
   /placeholder: Made up, such as DEMO ONLY
 text: Made-up facts only. No real name, initials, docket number or other identifying fact.
-paragraph: Not kept. It is in this window only and ends when you close it.
+paragraph: Temporary workspace. Not kept. It is in this window only and ends when you close it.
 button "Keep on this device"
 button "Clear"
 text: Prior record score
@@ -977,12 +934,16 @@ combobox "How it is known"
   option "Checked against the record"
   option "Agreed by the parties"
 paragraph: On a DUI charge, leave out every prior DUI conviction. Open that charge and set its score there. A prior DUI that has not lapsed can still count on the other charges. A prior that raised the grade or maximum of a charge is left out of that charge’s score. Whether it also drops out of the other charges is an open question for the attorney. 204 Pa. Code § 303a.4(b)(4)
-button "About the defendant Owns firearms, nursing"
+button "About the defendant 2 private answers saved"
 button "Dates and earlier convictions Crimes of violence: not known. Earlier DUI matters: not known"
+paragraph
+  text: 2 answers saved
+  button "Review new issues"
+  button "Jump to totals"
 heading "Charges" [level=2]
 button "Add a charge to the case": Add
 button "Edit, remove charges": Edit
-button "Charge 1, Aggravated assault, Cause serious bodily injury. Prior record score 2, shared score. Standard range for the minimum 60 to 72 months. Restrictive conditions are not in this range. Mandatory minimum depends on the facts. Maximum 20 years, or 50 under § 9714. See the note on this line.": 1 Aggravated assault Cause serious bodily injury Minimum 60 to 72 months (5 to 6 years) Max 20 years, or 50 under § 9714 See the note on this line
+button "Charge 1, Aggravated assault, Cause serious bodily injury. Prior record score 2, shared score. Standard range for the minimum 60 to 72 months. Restrictive conditions are not in this range. Mandatory minimum depends on the facts. Maximum 20 years, or 50 years or more under § 9714. See the note on this line.": 1 Aggravated assault Cause serious bodily injury Minimum 60 to 72 months (5 to 6 years) Max 20 years, or 50 years or more under § 9714 See the note on this line
 button "Charge 1: convicted or still open. Change"
 button "Charge 2, Firearms: persons not to possess, Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach). Prior record score 2, shared score. Standard range for the minimum 60 to 72 months, unless an open fact applies. Restrictive conditions are not in this range. No mandatory minimum found. Maximum 20 years."': "2 Firearms: persons not to possess Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Minimum 60 to 72 months (5 to 6 years) Max 20 years"
 button "Charge 2: convicted or still open. Change"
@@ -992,28 +953,39 @@ button "Compare with an offer Copies these charges so you can change them"
 button "Plea hearing and agreement No hearing date"
 button "Plea colloquy What Rule 590 asks the record to show"
 heading "Total exposure" [level=2]
-text: Ordinary maximum Concurrent 20 years Consecutive 45 years With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 50 years Consecutive 75 years The court may instead choose life imprisonment without parole, if it finds that 25 years is not enough to protect the public safety. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) Concurrent 27 years Consecutive 47 years Each of these results changes one fact. If more than one applies, a total can be higher than any shown here. Guideline range for the minimum Concurrent 60 to 72 months
+paragraph: Prior record score assumed. Confirm what still counts for each charge before using the combined figure.
+paragraph: "Charge 3: Second offense is the filed description. Confirm the prior record before relying on this grade, minimum or fine."
+text: Ordinary maximum Concurrent 20 years Consecutive 45 years With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 50 years or more Consecutive 75 years or more With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) Concurrent 27 years Consecutive 47 years Each of these results changes one fact. If more than one applies, a total can be higher or lower than any shown here. Guideline range for the minimum Concurrent 60 to 72 months
 emphasis: 5 to 6 years
 text: Consecutive 125 to 152 months
 emphasis: 10 years 5 months to 12 years 8 months
 text: "Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) Concurrent 80 to 98 months"
-emphasis: 6 years 8 months to 8 years 2 months
+emphasis: 6 years 8 months to 8 years 2 months, with OGS 13
+text: or 84 to less than 102 months
+emphasis: 7 years to less than 8 years 6 months, with OGS 14
 text: Consecutive 140 to 170 months
-emphasis: 11 years 8 months to 14 years 2 months
-text: With the disqualifying conviction left out (charge 2, § 303a.4(b)(4)) Concurrent 60 to 72 months
+emphasis: 11 years 8 months to 14 years 2 months, with OGS 13
+text: or 144 to less than 174 months
+emphasis: 12 years to less than 14 years 6 months, with OGS 14
+text: Guideline score needs confirmation. The two ranges illustrate different assumptions. Neither is an adopted score. OGS 13 is the DUI omnibus score for a one-year minimum. OGS 14 adds the point for a later offense. 204 Pa. Code § 303a.11(c). With the disqualifying conviction left out (charge 2, § 303a.4(b)(4)) Concurrent 60 to 72 months
 emphasis: 5 to 6 years
 text: Consecutive 101 to 128 months
-emphasis: 8 years 5 months to 10 years 8 months
-text: With earlier DUIs left out (charge 3, § 303a.4(b)(4)) Concurrent 60 to 72 months
+emphasis: 8 years 5 months to 10 years 8 months, with PRS 0
+text: or 113 to 140 months
+emphasis: 9 years 5 months to 11 years 8 months, with PRS 1
+text: If the conviction that creates the ban has to be left out. PRS 0 if no other conviction counts. PRS 1 if one or two misdemeanors do. With earlier DUIs left out (charge 3, § 303a.4(b)(4)) Concurrent 60 to 72 months
 emphasis: 5 to 6 years
 text: Consecutive 123 to 150 months
-emphasis: 10 years 3 months to 12 years 6 months
-text: Mandatory minimum 90 days It could be higher on the facts of charge 1. With one earlier crime of violence (charge 1, § 9714) Concurrent 10 years Consecutive 10 years plus 90 days With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 25 years Consecutive 25 years plus 90 days With a victim under 13 (charge 1, § 9718) Concurrent 5 years Consecutive 5 years plus 90 days With a victim of 13 to 15 (charge 1, § 9718) Concurrent 2 years Consecutive 2 years plus 90 days With a victim over 60 (charge 1, § 9717) Concurrent 2 years Consecutive 2 years plus 90 days With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) 1 year Ordinary fines $1,500 to $60,000 With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
+emphasis: 10 years 3 months to 12 years 6 months, with PRS 0
+text: or 124 to 151 months
+emphasis: 10 years 4 months to 12 years 7 months, with PRS 1
+text: If this score counts an earlier DUI conviction. Mandatory minimum 90 days It could be higher on the facts of charge 1. With one earlier crime of violence (charge 1, § 9714) Concurrent 10 years Consecutive 10 years plus 90 days With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 25 years Consecutive 25 years plus 90 days With a victim under 13 (charge 1, § 9718) Concurrent 5 years Consecutive 5 years plus 90 days With a victim of 13 to 15 (charge 1, § 9718) Concurrent 2 years Consecutive 2 years plus 90 days With a victim over 60 (charge 1, § 9717) Concurrent 2 years Consecutive 2 years plus 90 days With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) 1 year Ordinary fines $1,500 to $60,000 With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
+paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
 heading "What can change the totals 8" [level=2]
   button "What can change the totals 8"
 heading "For this defendant" [level=2]
 button "Firearms Applies Pennsylvania and federal bans; no license to carry"
-button "Nursing Applies Crime of violence: 3-year wait before a license may issue"
+button "Nursing Applies Crime of violence: 3-year wait before a license may issue, plus 1 more"
 button "Medicare and Medicaid Depends Mandatory exclusion from Medicare and Medicaid for patient abuse"
 heading "If convicted on every charge" [level=2]
 button "Firearms Applies Pennsylvania and federal bans; no license to carry"
@@ -1031,6 +1003,9 @@ button "Short report PDF with every figure and one line per area"
 button "Full report PDF with every rule, relief and citation"
 button "Client summary PDF in plain language"
 paragraph: Each opens a preview first. Nothing is saved or shared before you confirm it there.
+switch "Facts checked against the record Turn this on once every entry of the case has been compared with the record. Any change turns it off."
+paragraph: Facts not checked Legal interpretation pending Report review pending
+paragraph: Counsel decides contested facts, the law and the client’s words.
 ```
 
 ## Court view: one charge {#court}
@@ -1045,17 +1020,19 @@ What a screen reader is given:
 
 ```
 group "Charge 1, Aggravated assault, Cause serious bodily injury"
-  paragraph: 18 Pa.C.S. § 2702(a)(1) F-1 OGS 18
+  paragraph: 18 Pa.C.S. § 2702(a)(1) F-1 OGS 18 PRS 2, assumed History open
   heading "Aggravated assault Cause serious bodily injury" [level=1]
-  paragraph: Prior record score 2, assumed
   paragraph: Standard range for the minimum
   paragraph: 60 to 72 months 5 to 6 years
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
   term: Mandatory minimum
   definition: Depends on the facts
   term: Maximum
-  definition: 20 years, or 50 under § 9714
+  definition: 20 years, or 50 years or more under § 9714
   term: Restrictive conditions (RC)
   definition: Not in this range
+  term: Fine
+  definition: Up to $25,000
   list "Range at each prior record score"
     listitem: Score 0 , 36 to 48 months
     listitem: Score 1 , 48 to 60 months
@@ -1069,12 +1046,12 @@ group "Charge 1, Aggravated assault, Cause serious bodily injury"
   paragraph
     text: Under Alleyne, the facts that trigger the minimum for a victim over 60, both ages and that the victim was not a police officer, must be proved to a jury beyond a reasonable doubt, not found by a judge at sentencing. No decision was found that settles whether § 9717 can still be enforced.
     link "42 Pa.C.S. § 9717(a); Alleyne v. United States, 570 U.S. 99, 103 (2013); Commonwealth v. Russell, 209 A.3d 419, 424–25 & n.8 (Pa. Super. 2019)"
-  figure
-    img "Standard range 60 to 72 months (5 to 6 years). Highest minimum the law allows 10 years. Maximum 20 years."
   term: Mitigated
   definition: 51 to under 60 months
   term: Aggravated
   definition: More than 72 up to 81 months
+  heading "How minimum and maximum terms relate" [level=2]
+    button "How minimum and maximum terms relate"
   heading "Facts in this score" [level=2]
   term: Attempt, solicitation or conspiracy
   definition: Not added
@@ -1097,32 +1074,36 @@ group "Charge 1, Aggravated assault, Cause serious bodily injury"
   paragraph: Check each one off as it is covered.
   list
     listitem
-      button "Ordinary maximum sentence 20 years With two or more earlier crimes of violence (§ 9714): 50 years. The court may instead choose life imprisonment without parole, if it finds that 25 years is not enough to protect the public safety."
+      checkbox "Ordinary maximum sentence"
+      text: "With two or more earlier crimes of violence (§ 9714): 50 years or more. With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety."
     listitem
-      button "Fine Up to $25,000"
+      checkbox "Fine"
     listitem
-      button "Mandatory minimum Depends At least 10 years if the person had already been convicted of a crime of violence. At least 25 years with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform. The maximum is then twice that minimum. Needs timely notice and proof of the earlier convictions. § 9714(a.1), (d). 42 Pa.C.S. § 9714(a)"
+      checkbox "Mandatory minimum"
+      text: The maximum is then twice that minimum. Needs timely notice and proof of the earlier convictions. § 9714(a.1), (d). 42 Pa.C.S. § 9714(a)
     listitem
-      button "Mandatory minimum Depends At least 2 years if the victim was under 16, or at least 5 years if the victim was under 13. Needs notice before conviction, and the age proved at trial beyond a reasonable doubt. § 9718(c), (c.1). 42 Pa.C.S. § 9718(a)(1)–(2)"
+      checkbox "Mandatory minimum"
+      text: Needs notice before conviction, and the age proved at trial beyond a reasonable doubt. § 9718(c), (c.1). 42 Pa.C.S. § 9718(a)(1)–(2)
     listitem
-      button "Mandatory minimum Depends At least 2 years if the person is under 60 and the victim is over 60 and not a police officer. Unsettled: no decision was found on whether § 9717 can still be enforced. 42 Pa.C.S. § 9717(a)"
+      checkbox "Mandatory minimum"
+      text: "Unsettled: no decision was found on whether § 9717 can still be enforced. 42 Pa.C.S. § 9717(a)"
     listitem
-      button "Firearms Applies Pennsylvania and federal bans; no license to carry"
+      checkbox "Firearms"
       button "Details: Firearms"
     listitem
-      button "Driving Depends 1-year suspension if a vehicle was essentially involved"
+      checkbox "Driving"
       button "Details: Driving"
     listitem
-      button "Immigration Depends If you are not a U.S. citizen, a plea or conviction can lead to deportation, detention, or loss of the right to stay, return or become a citizen."
+      checkbox "Immigration"
       button "Details: Immigration"
     listitem
-      button "Professional licenses Applies Listed by 29 of 29 state boards"
+      checkbox "Professional licenses"
       button "Details: Professional licenses"
     listitem
-      button "Work and public office Applies School employment, public office"
+      checkbox "Work and public office"
       button "Details: Work and public office"
     listitem
-      button "Family, housing and civic life Applies Child custody, jury service, DNA sample and 2 more"
+      checkbox "Family, housing and civic life"
       button "Details: Family, housing and civic life"
   paragraph
     text: "Statutes behind the figures:"
@@ -1133,7 +1114,7 @@ group "Charge 1, Aggravated assault, Cause serious bodily injury"
     link "42 Pa.C.S. § 9718(a), (c)–(e)"
     link "42 Pa.C.S. § 9756(a)–(c.2)"
     link "42 Pa.C.S. § 9726(b)–(d); 18 Pa.C.S. § 1101(8)–(9)"
-  paragraph: Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. Confirm every figure before you use it in court. No list of consequences is complete. “Depends” and “Review” turn on a fact or an open question. An area that is not listed has no rule in the app for this charge. Programs, supervision and record clearing are on the Case page.
+  paragraph: "Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. One known change in the law took effect since then: Police animals of the Office of Attorney General, December 26, 2026. The statements it touches are marked. Confirm every figure before you use it in court. No list of consequences is complete. “Depends” and “Review” turn on a fact or an open question. An area that is not listed has no rule in the app for this charge. Programs, supervision and record clearing are on the Case page."
 ```
 
 ## Court view: all charges {#court-total}
@@ -1149,22 +1130,25 @@ What a screen reader is given:
 ```
 group "Total exposure"
   paragraph: 3 charges in the totals.
+  paragraph: PRS 2, assumed History open Offense date not entered
   heading "Total exposure" [level=1]
+  paragraph: Prior record score assumed. Confirm what still counts for each charge before using the combined figure.
+  paragraph: "Charge 3: Second offense is the filed description. Confirm the prior record before relying on this grade, minimum or fine."
   heading "Ordinary maximum" [level=2]
   paragraph: Concurrent 20 years
   paragraph: Consecutive 45 years
   paragraph
-    text: With two or more earlier crimes of violence (charge 1, § 9714) 50 years
+    text: With two or more earlier crimes of violence (charge 1, § 9714) 50 years or more
     emphasis: concurrent
-    text: 75 years
+    text: 75 years or more
     emphasis: consecutive
-    text: The court may instead choose life imprisonment without parole, if it finds that 25 years is not enough to protect the public safety.
+    text: With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety.
   paragraph
     text: With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) 27 years
     emphasis: concurrent
     text: 47 years
     emphasis: consecutive
-    text: Each of these results changes one fact. If more than one applies, a total can be higher than any shown here.
+    text: Each of these results changes one fact. If more than one applies, a total can be higher or lower than any shown here.
   paragraph
     text: Counts a separate sentence on each charge in the totals. Charges that arise from a single criminal act merge into one sentence if all elements of one are included in the other. Mark a charge that merges as merged.
     link "42 Pa.C.S. § 9765"
@@ -1178,7 +1162,7 @@ group "Total exposure"
     text: If the total minimum in state prison is four years or more, the court must add 12 months of reentry supervision after the whole sentence. Any parole the Parole Board grants during the same incarceration satisfies it. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with probation under § 9718.5. It is not in the totals.
     link "61 Pa.C.S. § 6137.2"
   paragraph
-    text: No release date is calculated. Credit for time in custody, another sentence, backtime or a detainer can change it. Where parole is possible, the Parole Board or the judge decides it.
+    text: The judge’s sentence, custody credit, other holds and parole decisions can affect release. This page does not give a release date. Where parole is possible, the Parole Board or the judge decides it.
     link "42 Pa.C.S. § 9760; 61 Pa.C.S. §§ 6132, 6138"
   heading "Guideline range for the minimum" [level=2]
   paragraph
@@ -1190,19 +1174,30 @@ group "Total exposure"
   paragraph: "Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804."
   paragraph
     text: With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) 80 to 98 months
-    emphasis: 6 years 8 months to 8 years 2 months, concurrent
+    emphasis: 6 years 8 months to 8 years 2 months, with OGS 13, concurrent
+    text: or 84 to less than 102 months
+    emphasis: 7 years to less than 8 years 6 months, with OGS 14, concurrent
     text: 140 to 170 months
-    emphasis: 11 years 8 months to 14 years 2 months, consecutive
+    emphasis: 11 years 8 months to 14 years 2 months, with OGS 13, consecutive
+    text: or 144 to less than 174 months
+    emphasis: 12 years to less than 14 years 6 months, with OGS 14, consecutive
+    text: Guideline score needs confirmation. The two ranges illustrate different assumptions. Neither is an adopted score. OGS 13 is the DUI omnibus score for a one-year minimum. OGS 14 adds the point for a later offense. 204 Pa. Code § 303a.11(c).
   paragraph
     text: With the disqualifying conviction left out (charge 2, § 303a.4(b)(4)) 60 to 72 months
     emphasis: 5 to 6 years, concurrent
     text: 101 to 128 months
-    emphasis: 8 years 5 months to 10 years 8 months, consecutive
+    emphasis: 8 years 5 months to 10 years 8 months, with PRS 0, consecutive
+    text: or 113 to 140 months
+    emphasis: 9 years 5 months to 11 years 8 months, with PRS 1, consecutive
+    text: If the conviction that creates the ban has to be left out. PRS 0 if no other conviction counts. PRS 1 if one or two misdemeanors do.
   paragraph
     text: With earlier DUIs left out (charge 3, § 303a.4(b)(4)) 60 to 72 months
     emphasis: 5 to 6 years, concurrent
     text: 123 to 150 months
-    emphasis: 10 years 3 months to 12 years 6 months, consecutive
+    emphasis: 10 years 3 months to 12 years 6 months, with PRS 0, consecutive
+    text: or 124 to 151 months
+    emphasis: 10 years 4 months to 12 years 7 months, with PRS 1, consecutive
+    text: If this score counts an earlier DUI conviction.
   heading "Mandatory minimum" [level=2]
   paragraph: 90 days
   paragraph: It could be higher on the facts of charge 1.
@@ -1235,12 +1230,13 @@ group "Total exposure"
   heading "Ordinary fines, added together" [level=2]
   paragraph: $1,500 to $60,000
   paragraph: With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
-  paragraph: Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. Confirm every figure before you use it in court.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
+  paragraph: "Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. One known change in the law took effect since then: Police animals of the Office of Attorney General, December 26, 2026. The statements it touches are marked. Confirm every figure before you use it in court."
 ```
 
 ## Court view: plea colloquy {#court-plea}
 
-**The way there:** Go one page further. Choose “Enter the hearing date,” enter December 28, 2026 and save. Then open Court view again and go to its last page.
+**The way there:** Go one page further. Choose “Enter the hearing date,” enter December 28, 2026 and save. The app comes back to this page.
 
 **What to judge:** Whether this list matches what a Pennsylvania court must put on the record on that day before it accepts a plea.
 
@@ -1251,90 +1247,96 @@ What a screen reader is given:
 ```
 group "Plea colloquy"
   heading "Plea colloquy" [level=1]
+  paragraph: Hearing through December 31, 2026
   paragraph
     text: "What the rule asks the record to show, with this case’s figures. Hearing on Dec 28, 2026: the rule in force through December 31, 2026."
     link "Pa.R.Crim.P. 590 and Comment, as in force through December 31, 2026"
     text: If the plea is not finished by that day, enter the new date and go over the new list.
   paragraph
-    text: A check here is a reminder. It does not show that the plea is valid.
+    img "A check mark means:"
+    text: Reviewed on the facts shown. Recheck after a change. The court’s inquiry and private legal advice remain separate.
+  paragraph
+    text: It does not show that the plea is valid.
     button "Change the hearing or the agreement"
   heading "Asked on the record (A)(3), Comment" [level=2]
   paragraph: In open court. The judge asks, or lets either attorney ask.
   list
     listitem
-      button "The plea is voluntary and understanding (A)(3)"
+      checkbox "The plea is voluntary and understanding": The plea is voluntary and understanding (A)(3)
     listitem
-      button "The nature of charge 1 Comment (1) Aggravated assault: Cause serious bodily injury"
+      checkbox "The nature of charge 1"
     listitem
-      button "The nature of charge 2 Comment (1) Firearms: persons not to possess: Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach)"
+      checkbox "The nature of charge 2"
     listitem
-      button "The nature of charge 3 Comment (1) DUI: Highest rate of alcohol: BAC at least .16 (2nd offense)"
+      checkbox "The nature of charge 3"
     listitem
-      button "A factual basis for charge 1 Comment (2)"
+      checkbox "A factual basis for charge 1": A factual basis for charge 1 Comment (2)
     listitem
-      button "A factual basis for charge 2 Comment (2)"
+      checkbox "A factual basis for charge 2": A factual basis for charge 2 Comment (2)
     listitem
-      button "A factual basis for charge 3 Comment (2)"
+      checkbox "A factual basis for charge 3": A factual basis for charge 3 Comment (2)
     listitem
-      button "The right to a trial by jury Comment (3)"
+      checkbox "The right to a trial by jury": The right to a trial by jury Comment (3)
     listitem
-      button "Presumed innocent until found guilty Comment (4)"
+      checkbox "Presumed innocent until found guilty": Presumed innocent until found guilty Comment (4)
     listitem
-      button "The range of sentences and fines for charge 1 Comment (5) Up to 20 years, the ordinary maximum. Fine: up to $25,000. Guidelines: minimum 60 to 72 months (5 to 6 years). Up to 50 years if the person had already been convicted of two or more crimes of violence from separate criminal transactions, the second committed after the sentence for the first and a chance to reform. 42 Pa.C.S. § 9714(a)(2), (a.1), (d)."
+      checkbox "The range of sentences and fines for charge 1"
+      emphasis: A maximum of 50 years or more if the person had already been convicted of two or more crimes of violence from separate criminal transactions, the second committed after the sentence for the first and a chance to reform. 42 Pa.C.S. § 9714(a)(2), (a.1), (d).
+      emphasis: With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety. 42 Pa.C.S. § 9714(a)(2), (a.1), (e).
+      button "Sources: The range of sentences and fines for charge 1"': Sources
     listitem
-      button "The range of sentences and fines for charge 2 Comment (5) Up to 20 years. Fine: up to $25,000. Guidelines: minimum 60 to 72 months (5 to 6 years). Guidelines: 36 to 48 months (3 to 4 years) if the conviction that creates the ban has to be left out and is the only one behind this score. 204 Pa. Code § 303a.4(b)(4)(i)."
+      checkbox "The range of sentences and fines for charge 2"
+      emphasis: "Guidelines: 36 to 48 months (3 to 4 years) with PRS 0, or 48 to 60 months (4 to 5 years) with PRS 1 if the conviction that creates the ban has to be left out. 204 Pa. Code § 303a.4(b)(4)(i). PRS 0 if no other conviction counts. PRS 1 if one or two misdemeanors do."
+      button "Sources: The range of sentences and fines for charge 2"': Sources
     listitem
-      button
-        text: The range of sentences and fines for charge 3 Comment (5)
-        emphasis: "Up to 5 years, the ordinary maximum. Fine: $1,500 to $10,000, the ordinary limit. Guidelines: minimum 5 to 8 months."
-        emphasis: Up to 7 years if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4).
-        emphasis: "Guidelines: 20 to 26 months (1 year 8 months to 2 years 2 months) if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4)."
-        emphasis: "Guidelines: 3 to 6 months if every conviction behind this score is an earlier DUI. 204 Pa. Code § 303a.4(b)(4)(ii)."
-        emphasis: "Fine: $2,500 to $15,000 if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4)."
+      checkbox "The range of sentences and fines for charge 3"
+      emphasis: Up to 7 years if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4).
+      emphasis: "Guidelines: 20 to 26 months (1 year 8 months to 2 years 2 months) with OGS 13, or 24 to less than 30 months (2 years to less than 2 years 6 months) with OGS 14 if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4). Guideline score needs confirmation. The two ranges illustrate different assumptions. Neither is an adopted score. OGS 13 is the DUI omnibus score for a one-year minimum. OGS 14 adds the point for a later offense. 204 Pa. Code § 303a.11(c)."
+      emphasis: "Guidelines: 3 to 6 months with PRS 0, or 4 to 7 months with PRS 1 if this score counts an earlier DUI conviction. 204 Pa. Code § 303a.4(b)(4)(ii). PRS 0 if no other conviction counts. PRS 1 if one or two misdemeanors do."
+      emphasis: "Fine: $2,500 to $15,000 if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4)."
+      button "Sources: The range of sentences and fines for charge 3"': Sources
     listitem
-      button "The judge is not bound by a plea agreement unless the judge accepts it Comment (6)"
+      checkbox "The judge is not bound by a plea agreement unless the judge accepts it": The judge is not bound by a plea agreement unless the judge accepts it Comment (6)
   heading "Papers and the agreement (B), Comment" [level=2]
   list
     listitem
-      button "Any written colloquy is read, completed and signed by the defendant, made part of the record, and supplemented by some questions asked aloud Comment"
+      checkbox "Any written colloquy is read, completed and signed by the defendant, made part of the record, and supplemented by some questions asked aloud": Any written colloquy is read, completed and signed by the defendant, made part of the record, and supplemented by some questions asked aloud Comment
     listitem
-      button "Counsel for both sides state the terms of the agreement on the record in open court, with the defendant present (B)(1) The terms have not been entered. Add them under Plea hearing and agreement."
+      checkbox "Counsel for both sides state the terms of the agreement on the record in open court, with the defendant present"
     listitem
-      button "Asked separately by the judge: the defendant understands and voluntarily accepts the terms (B)(2)"
+      checkbox "Asked separately by the judge: the defendant understands and voluntarily accepts the terms"': "Asked separately by the judge: the defendant understands and voluntarily accepts the terms (B)(2)"
   heading "From case law, not Rule 590" [level=2]
   list
     listitem
-      button "The sentences can run one after another Commonwealth v. Persinger, 615 A.2d 1305 (Pa. 1992)"
+      checkbox "The sentences can run one after another": The sentences can run one after another Commonwealth v. Persinger, 615 A.2d 1305 (Pa. 1992)
     listitem
-      button
-        text: The longest total if every sentence runs one after another Persinger; Commonwealth v. Carter, 656 A.2d 463 (Pa. 1995)
-        emphasis: 45 years, the ordinary maximum
-        emphasis: 75 years if the person had already been convicted of two or more crimes of violence from separate criminal transactions, the second committed after the sentence for the first and a chance to reform. 42 Pa.C.S. § 9714(a)(2), (a.1), (d).
-        emphasis: The court may instead choose life imprisonment without parole, if it finds that 25 years is not enough to protect the public safety.
-        emphasis: 47 years if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4).
-        emphasis: Each of these results changes one fact. If more than one applies, a total can be higher than any shown here.
-        emphasis: Counts a separate sentence on each charge in the totals. Charges that arise from a single criminal act merge into one sentence if all elements of one are included in the other. Mark a charge that merges as merged. 42 Pa.C.S. § 9765.
-        emphasis: "Nobody has answered yet: deadly weapon (charges 1 and 3), family or household member (charge 1) and criminal gang (charge 1). The figures here leave that out. A yes would raise the gravity score: a deadly weapon by 2 points if it was possessed or 3 if it was used, a family or household member by 2 points, and a criminal gang by 2 points. The court decides at sentencing, by a preponderance of the evidence. 204 Pa. Code § 303a.3(b)(1), (5)."
-        emphasis: If the total minimum in state prison is four years or more, the court must add 12 months of reentry supervision after the whole sentence. Any parole the Parole Board grants during the same incarceration satisfies it. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with probation under § 9718.5. It is not in the totals. 61 Pa.C.S. § 6137.2.
-        emphasis: No release date is calculated. Credit for time in custody, another sentence, backtime or a detainer can change it. Where parole is possible, the Parole Board or the judge decides it. 42 Pa.C.S. § 9760; 61 Pa.C.S. §§ 6132, 6138.
-  heading "Not in the rule until January 1, 2027" [level=2]
-  paragraph: Worth covering at an earlier hearing too.
+      checkbox "The longest total if every sentence runs one after another"
+      emphasis: 75 years or more if the person had already been convicted of two or more crimes of violence from separate criminal transactions, the second committed after the sentence for the first and a chance to reform. 42 Pa.C.S. § 9714(a)(2), (a.1), (d).
+      emphasis: With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety.
+      emphasis: 47 years if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4).
+      emphasis: Each of these results changes one fact. If more than one applies, a total can be higher or lower than any shown here.
+      emphasis: Counts a separate sentence on each charge in the totals. Charges that arise from a single criminal act merge into one sentence if all elements of one are included in the other. Mark a charge that merges as merged. 42 Pa.C.S. § 9765.
+      emphasis: "Nobody has answered yet: deadly weapon (charges 1 and 3), family or household member (charge 1) and criminal gang (charge 1). The figures here leave that out. A yes would raise the gravity score: a deadly weapon by 2 points if it was possessed or 3 if it was used, a family or household member by 2 points, and a criminal gang by 2 points. The court decides at sentencing, by a preponderance of the evidence. 204 Pa. Code § 303a.3(b)(1), (5)."
+      emphasis: If the total minimum in state prison is four years or more, the court must add 12 months of reentry supervision after the whole sentence. Any parole the Parole Board grants during the same incarceration satisfies it. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with probation under § 9718.5. It is not in the totals. 61 Pa.C.S. § 6137.2.
+      emphasis: The judge’s sentence, custody credit, other holds and parole decisions can affect release. This page does not give a release date. Where parole is possible, the Parole Board or the judge decides it. 42 Pa.C.S. § 9760; 61 Pa.C.S. §§ 6132, 6138.
+      button "Sources: The longest total if every sentence runs one after another"': Sources
+  heading "Earlier hearing • review existing duties" [level=2]
+  paragraph: Rule 590 names these only from January 1, 2027. Duties that exist already do not wait for that day, such as counsel’s advice on immigration. Padilla v. Kentucky, 559 U.S. 356, 369, 374 (2010).
   list
     listitem
-      button "Identity, and the capacity to understand and take part"
+      checkbox "Identity, and the capacity to understand and take part"
     listitem
-      button "Satisfaction with counsel"
+      checkbox "Satisfaction with counsel"
     listitem
-      button
-        text: Any mandatory sentence
-        emphasis: "Charge 1: At least 10 years if the person had already been convicted of a crime of violence. At least 25 years with two or more from separate criminal transactions, the second committed after the sentence for the first and a chance to reform. 42 Pa.C.S. § 9714(a). The maximum is then twice that minimum. Needs timely notice and proof of the earlier convictions. § 9714(a.1), (d)."
-        emphasis: "Charge 1: At least 2 years if the victim was under 16, or at least 5 years if the victim was under 13. 42 Pa.C.S. § 9718(a)(1)–(2). Needs notice before conviction, and the age proved at trial beyond a reasonable doubt. § 9718(c), (c.1)."
-        emphasis: "Charge 1: At least 2 years if the person is under 60 and the victim is over 60 and not a police officer. 42 Pa.C.S. § 9717(a). Unsettled: no decision was found on whether § 9717 can still be enforced."
-        emphasis: "Charge 3: 90 days. 75 Pa.C.S. § 3804(c)(2)."
-        emphasis: "Charge 3: 1 year if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4)."
+      checkbox "Any mandatory sentence"
+      emphasis: "Charge 1: At least 2 years if the victim was under 16, or at least 5 years if the victim was under 13. 42 Pa.C.S. § 9718(a)(1)–(2). Needs notice before conviction, and the age proved at trial beyond a reasonable doubt. § 9718(c), (c.1)."
+      emphasis: "Charge 1: At least 2 years if the person is under 60 and the victim is over 60 and not a police officer. 42 Pa.C.S. § 9717(a). Unsettled: no decision was found on whether § 9717 can still be enforced."
+      emphasis: "Charge 3: 90 days. 75 Pa.C.S. § 3804(c)(2)."
+      emphasis: "Charge 3: 1 year if the earlier conviction is under § 3802(h)(1), DUI after diversion, and that diversion program ended no more than 10 years before this offense. 18 Pa.C.S. §§ 1101(3), 1103(3); 75 Pa.C.S. §§ 3803(b)(4.1)(i.1), 3804(c)(3), (c.2), 3806(b)(4)."
+      button "Sources: Any mandatory sentence"': Sources
     listitem
-      button "Immigration warning, given to every defendant If the defendant is not a citizen of the United States, a conviction may have consequences of deportation, exclusion from admission to the United States, or denial of naturalization under federal law."
-  paragraph: Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. Confirm every figure before you use it in court.
+      checkbox "Immigration warning, given to every defendant"
+  paragraph: "Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. One known change in the law took effect since then: Police animals of the Office of Attorney General, December 26, 2026. The statements it touches are marked. Confirm every figure before you use it in court."
 ```
 
 ## What an offer changes {#offer}
@@ -1362,9 +1364,9 @@ dialog "What the offer changes"
   emphasis: concurrent
   text: 25 years
   emphasis: consecutive
-  paragraph: "As charged. With two or more earlier crimes of violence (charge 1, § 9714): 50 years concurrent, 75 years consecutive."
+  paragraph: "As charged. With two or more earlier crimes of violence (charge 1, § 9714): 50 years or more concurrent, 75 years or more consecutive."
   paragraph: "As charged. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): 27 years concurrent, 47 years consecutive."
-  paragraph: "Offer. With two or more earlier crimes of violence (charge 1, § 9714): 50 years concurrent, 55 years consecutive."
+  paragraph: "Offer. With two or more earlier crimes of violence (charge 1, § 9714): 50 years or more concurrent, 55 years or more consecutive."
   paragraph: "Offer. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): 27 years."
   heading "Guideline range for the minimum" [level=3]
   text: As charged 60 to 72 months
@@ -1376,11 +1378,11 @@ dialog "What the offer changes"
   text: 65 to 80 months
   emphasis: 5 years 5 months to 6 years 8 months, consecutive
   paragraph: "Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804."
-  paragraph: "As charged. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): 80 to 98 months (6 years 8 months to 8 years 2 months) concurrent, 140 to 170 months (11 years 8 months to 14 years 2 months) consecutive."
-  paragraph: "As charged. With the disqualifying conviction left out (charge 2, § 303a.4(b)(4)): 60 to 72 months (5 to 6 years) concurrent, 101 to 128 months (8 years 5 months to 10 years 8 months) consecutive."
-  paragraph: "As charged. With earlier DUIs left out (charge 3, § 303a.4(b)(4)): 60 to 72 months (5 to 6 years) concurrent, 123 to 150 months (10 years 3 months to 12 years 6 months) consecutive."
-  paragraph: "Offer. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): 80 to 98 months (6 years 8 months to 8 years 2 months)."
-  paragraph: "Offer. With earlier DUIs left out (charge 3, § 303a.4(b)(4)): 60 to 72 months (5 to 6 years) concurrent, 63 to 78 months (5 years 3 months to 6 years 6 months) consecutive."
+  paragraph: "As charged. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): 80 to 98 months (6 years 8 months to 8 years 2 months) with OGS 13, or 84 to less than 102 months (7 years to less than 8 years 6 months) with OGS 14 concurrent, 140 to 170 months (11 years 8 months to 14 years 2 months) with OGS 13, or 144 to less than 174 months (12 years to less than 14 years 6 months) with OGS 14 consecutive."
+  paragraph: "As charged. With the disqualifying conviction left out (charge 2, § 303a.4(b)(4)): 60 to 72 months (5 to 6 years) concurrent, 101 to 128 months (8 years 5 months to 10 years 8 months) with PRS 0, or 113 to 140 months (9 years 5 months to 11 years 8 months) with PRS 1 consecutive."
+  paragraph: "As charged. With earlier DUIs left out (charge 3, § 303a.4(b)(4)): 60 to 72 months (5 to 6 years) concurrent, 123 to 150 months (10 years 3 months to 12 years 6 months) with PRS 0, or 124 to 151 months (10 years 4 months to 12 years 7 months) with PRS 1 consecutive."
+  paragraph: "Offer. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): 80 to 98 months (6 years 8 months to 8 years 2 months) with OGS 13, or 84 to less than 102 months (7 years to less than 8 years 6 months) with OGS 14."
+  paragraph: "Offer. With earlier DUIs left out (charge 3, § 303a.4(b)(4)): 60 to 72 months (5 to 6 years) concurrent, 63 to 78 months (5 years 3 months to 6 years 6 months) with PRS 0, or 64 to 79 months (5 years 4 months to 6 years 7 months) with PRS 1 consecutive."
   heading "Mandatory minimum" [level=3]
   text: As charged 90 days Offer 90 days
   paragraph: It could be higher on the facts of charge 1.
@@ -1394,6 +1396,7 @@ dialog "What the offer changes"
   text: As charged $1,500 to $60,000 Offer $1,500 to $35,000
   paragraph: "As charged. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): $2,500 to $65,000."
   paragraph: "Offer. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): $2,500 to $40,000."
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
   heading "Consequences that change" [level=3]
   article
     heading "Work and public office" [level=4]
@@ -1401,8 +1404,8 @@ dialog "What the offer changes"
     paragraph: School employment, public office
     text: Offer Applies
     paragraph: School employment, public office
-    paragraph: "Not listed with the offer: Seven-year bar to a TWIC card and hazmat endorsement."
-    paragraph: "Can still apply with the offer: Possible seven-year bar to a TWIC card and hazmat endorsement."
+    paragraph: "Not listed with the offer: Seven-year bar to a TWIC card and hazmat endorsement (charge 2, 49 C.F.R. § 1572.103)."
+    paragraph: "Can still apply with the offer: Possible seven-year bar to a TWIC card and hazmat endorsement (charge 1, 49 C.F.R. § 1572.103)."
   article
     heading "Immigration" [level=4]
     text: As charged Depends
@@ -1412,7 +1415,7 @@ dialog "What the offer changes"
     paragraph: "Not listed with the offer: Firearm or explosive device: deportation ground at any sentence; Prohibited possession may be an aggravated felony at any sentence."
   paragraph: "Draft rules, not yet approved by an attorney. No change: firearms; driving; sex-offense registration; professional licenses; record clearing. Same subjects, but not all the same rules: family, housing and civic life; programs and supervision. A rule that is not listed is not a promise that nothing follows."
   button "Remove the offer"
-  paragraph: "Firearms: persons not to possess: Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach): removed from the offer. Total exposure with the offer. Ordinary maximum 20 years concurrent, 25 years consecutive, unless an open fact applies. Guideline range for the minimum 60 to 72 months concurrent, 65 to 80 months consecutive, unless an open fact applies. Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. Mandatory minimum 90 days, unless an open fact applies. It could be higher on the facts of charge 1. Ordinary fines $1,500 to $35,000, unless an open fact applies."
+  paragraph: "Firearms: persons not to possess: Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach): removed from the offer. Filed charge 2 is out of the offer’s sentence. Check any earlier deadlines. Total exposure with the offer. Ordinary maximum 20 years concurrent, 25 years consecutive, unless an open fact applies. Guideline range for the minimum 60 to 72 months concurrent, 65 to 80 months consecutive, unless an open fact applies. Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. Mandatory minimum 90 days, unless an open fact applies. It could be higher on the facts of charge 1. Ordinary fines $1,500 to $35,000, unless an open fact applies."
 ```
 
 ## Before a PDF is made {#preview}
@@ -1432,16 +1435,20 @@ dialog "Check the PDF first"
     button "Close"
   paragraph: Client summary
   paragraph: Not for a real client. In this test version you can save the summary to look at it, but not share it.
+  paragraph: Review the selected details before saving or exporting. Previously downloaded copies remain separate.
   term: File
-  definition: TEST_Colloquy_Offer_Client-summary_v20261225-174046.pdf
+  definition: TEST_Colloquy_Offer_Client-summary_v20261227-162935.pdf
   term: Written for
   definition: The client
   term: Side
   definition: Offer
   term: Contents
   definition: The same results in plain words
+  term: Review
+  definition: Facts not checked Legal interpretation pending Report review pending
   term: Length
-  definition: 12 pages
+  definition: 13 pages
+  button "Read it here as a page"
   heading "Charges" [level=2]
   heading "In the PDF: 2" [level=3]
   list
@@ -1464,6 +1471,7 @@ dialog "Check the PDF first"
     listitem: Work with children. Ask in private about paid or volunteer work with children. Written notice may be due within 72 hours of the arrest.
     listitem: Guns while the case is open. Nobody has entered which paper is on file. Look at the docket today. A complaint alone does not start this ban. An information or an indictment does.
     listitem: "License to carry: turn it in. Ask whether there is a license to carry. This charge can end it now, before any plea."
+    listitem: "Child-care centers: entry while the case is open. Ask today whether the person goes into a child-care center or home, for work or even to pick up a child. While the case is open the operator may have to keep the person out."
     listitem: Gun bans at the plea or verdict. Plan this before the plea. The ban on having guns starts with the plea or verdict, and federal law gives no time after it. The plea hearing is on Monday, December 28, 2026.
     listitem: "Not asked yet: citizenship, custody, protection orders, commercial driving, health and elder care, public employment, military service and housing and benefits."
     listitem: The prior record score is assumed. Nobody has checked it.
@@ -1472,7 +1480,8 @@ dialog "Check the PDF first"
     listitem: "Charge 1: At least 2 years if the victim was under 16, or at least 5 years if the victim was under 13. Needs notice before conviction, and the age proved at trial beyond a reasonable doubt. § 9718(c), (c.1)."
     listitem: "Charge 1: At least 2 years if the person is under 60 and the victim is over 60 and not a police officer. Unsettled: no decision was found on whether § 9717 can still be enforced."
     listitem: 4 points under “What can change the totals” on Case.
-    listitem: "Not entered: the day of the offense (charges 1 and 3) and the day of the license step (charge 3). These changes in the law turn on them: Eighth Edition of the sentencing guidelines (Jan. 1, 2024); Child abuse exclusions and mandated reporters (Jan. 20, 2027); Ignition interlock before the license comes back (Nov. 20, 2027); Ignition interlock driver’s license (Nov. 20, 2027)."
+    listitem: "One known change in the law took effect after this copy was checked on December 23, 2026: Police animals of the Office of Attorney General, December 26, 2026. The statements it touches are marked."
+    listitem: "Not entered: the day of the offense (charges 1 and 3) and the day of the license step (charge 3). These changes in the law turn on them: Eighth Edition of the sentencing guidelines (Jan. 1, 2024); Ignition interlock before the license comes back (Nov. 20, 2027); Ignition interlock driver’s license (Nov. 20, 2027)."
     listitem: Draft rules, not yet approved by an attorney.
   heading "Private answers" [level=2]
   paragraph: "Someone who reads the PDF can learn or guess these: owns firearms, nursing, dates of the case. Check who will receive it."
@@ -1543,7 +1552,7 @@ Level E. State Confinement. Aggravated or mitigated: ± 9
 Level F. State Confinement/ Max >20 years. Aggravated or mitigated: ± 12
 Level G. Murder 3. Mitigated: −12
 Level H. Murder 1, Murder 2. Aggravated or mitigated: ± 24
-OGS: offense gravity score. PRS: prior record score. RS: restorative sanctions. P: months of probation. RC: months of restrictive conditions. <: less than the figure that follows. SL: statutory limit, the longest minimum sentence the law allows, which is half the maximum. LWOP: life without parole. 204 Pa. Code §§ 303a.5(c)(2)(iii), 303a.14
+OGS: offense gravity score. PRS: prior record score. RS: restorative sanctions. P: months of probation. RC: months of restrictive conditions. <: less than the figure that follows. SL: statutory limit, the longest minimum sentence the law allows, which is half the maximum. LWOP: life without parole. #2 in a cell: charge 2 of the case stands there. 204 Pa. Code §§ 303a.5(c)(2)(iii), 303a.14
 ```
 
 ## Guide {#guide}
@@ -1651,7 +1660,7 @@ dialog "Privacy and saved data"
     heading "Privacy and saved data" [level=2]
     button "Close"
   paragraph: Lookups run in this browser. The app has no account and no analytics, and it sends nothing you type or choose.
-  paragraph: Use made-up facts only. No real name, initials, docket number or other identifying fact.
+  paragraph: "Fictional cases only. Use made-up facts: no real name, initials, docket number or other identifying fact. This browser can restore a session. Anyone with access to this browser profile may see what is kept. Saving a PDF makes a separate copy that erasing here cannot remove."
   heading "What is kept, and where" [level=3]
   list
     listitem: New work, recent charges and the last search stay in this window. A reload keeps them, and closing the window ends them. A browser that opens its last windows again can bring them back.
@@ -1661,7 +1670,7 @@ dialog "Privacy and saved data"
   paragraph: Saving makes a separate copy outside this app. Erasing cases here does not erase downloads, backups or copies you shared.
   paragraph: This test version is a web page, so GitHub, which hosts it, records the internet address of each visitor. It does not receive what you type or choose. The app asks there whether a newer copy is out, and it keeps the day of the last answer in this browser. A browser may clear kept cases after a week without a visit. What you typed on the start page is apart from the app. “Start over” there erases it.
   button "Erase saved data"
-  paragraph: Group 3, 2 convictions. Prior record score 3.
+  paragraph
 ```
 
 ## Sources and limits {#limits}
@@ -1692,15 +1701,15 @@ dialog "Sources and limits"
   heading "What each area covers" [level=3]
   list
     listitem: Family, housing and civic life. Does not cover Canadian or other foreign entry rules, benefits during incarceration, military discipline of current members, the conduct waiver the military may require for some misdemeanors, or Election Code convictions, which are not in the offense listing. Property forfeiture covers the state statutes tied to a listed offense, including the waste laws and the ban on traffic signal devices. It does not cover federal forfeiture, contraband fishing and boating gear, or the return of property held as evidence. A protection from abuse order and contempt of one (23 Pa.C.S. § 6114) are entered as cases of their own, under About the defendant, and contempt is also a charge in the list.
-    listitem: Driving. Of the summary offenses that are not in the listing it covers reckless driving (75 Pa.C.S. § 3736) and driving while suspended or revoked (§ 1543) alone. Does not cover points, unpaid-citation or insurance suspensions, juvenile consent decrees, out-of-state convictions, CDL out-of-service rules, CDL serious traffic violations other than reckless driving, or every detail of the Act 36 of 2026 interlock changes effective Nov. 20, 2027. The interlock and suspension rules name the main ones. Underage-alcohol and false-ID offenses no longer suspend a license (18 Pa.C.S. § 6310.4 was repealed by Act 95 of 2018), so those lines show no license rule.
+    listitem: Driving. Of the summary offenses that are not in the listing it covers reckless driving (75 Pa.C.S. § 3736), careless driving (§ 3714), open containers (§ 3809) and driving while suspended or revoked (§ 1543) alone. Points are stated for careless driving only. Does not cover unpaid-citation or insurance suspensions, juvenile consent decrees, out-of-state convictions, CDL out-of-service rules, CDL serious traffic violations other than reckless driving, or every detail of the Act 36 of 2026 interlock changes effective Nov. 20, 2027. The interlock and suspension rules name the main ones. Underage-alcohol and false-ID offenses no longer suspend a license (18 Pa.C.S. § 6310.4 was repealed by Act 95 of 2018), so those lines show no license rule.
     listitem: "Firearms. Covers bars that follow a conviction: firearms, the license to carry, the license to sell firearms, stun guns, explosives and body armor. The federal explosives ban also reaches a two-year misdemeanor that involved a firearm or an explosive; the app shows it only where the section itself concerns one. The federal ban on a current drug user is shown only on drug charges and on driving or boating under the influence of drugs. It does not cover bars from mental health commitments, juvenile adjudications, immigration status, fugitive status, probation or bail conditions, prior-law convictions, or carry permits in other states. No Pennsylvania entry means § 6105 does not list the offense; the federal ban may still apply."
     listitem: Immigration. Names criminal grounds of deportation, inadmissibility and immigration custody for the more common Pennsylvania offenses. Does not cover relief from removal, naturalization, asylum bars, DACA, TPS or visa rules, juvenile adjudications, or the ransom category at § 1101(a)(43)(H), and says little about vacated or modified sentences. An offense that shows only the general entries has not been cleared as safe.
     listitem: Professional licenses. Covers the 29 boards and commissions of the Bureau of Professional and Occupational Affairs that have a conviction schedule in 49 Pa. Code ch. 43b. It does not cover the State Board of Electrical Licensure, created by Act 108 of 2026, which has no schedule yet. Lawyers, teachers, insurance, banking, securities, gaming, liquor, medical marijuana, EMS, notaries, pilots, ride-share drivers, security guards, facility employment bans and exclusion from federal health programs are under Work and public office. Commercial drivers are under Driving. Interstate compact licenses other than the multistate nursing license are not covered. Some schedules also list offenses that are not on the sentencing list. Medicaid provider fraud, 62 P.S. § 1407, is matched here. Others, such as federal health care fraud, are not.
     listitem: Sex-offense registration. Covers Pennsylvania registration, predator assessment, mandatory Tier III probation and repeat sexual offender sentencing for the offenses in the listing. It does not cover federal registration, out-of-state or military convictions, residency or school rules, the penalties for failing to register, or prison treatment programs under 42 Pa.C.S. § 9718.1. Current-law entries assume an offense on or after December 20, 2012, unless an entry gives a later date. They also assume a person who lives, works, studies, is jailed or is supervised in Pennsylvania (42 Pa.C.S. § 9799.13).
-    listitem: Programs and supervision. This app has no line for unlawful towing, 18 Pa.C.S. § 7332, in effect since December 17, 2026. The section sets fines only and states no grade. Does not cover county ARD policies, treatment courts, county fees, monthly supervision fees, the smaller surcharges on other Vehicle Code violations (75 Pa.C.S. § 6506(a)(1), (8), (9)), merger of specific offense pairs, sentences run together across cases, or effects of a particular prior record. On a summary offense the only cost it names is the emergency medical services cost. Probation without verdict is shown as conditions to check, and no result says that a person qualifies for it. Restitution, and judgments for fines and costs, are covered under Family, housing and civic life. Record clearing covers sealing and expungement after a conviction, under 18 Pa.C.S. §§ 9122 to 9122.3. It does not cover charges that ended without a conviction, ARD, juvenile records, convictions in federal court or other states, or how to apply for a pardon.
+    listitem: Programs and supervision. Unlawful towing, 18 Pa.C.S. § 7332, in effect since December 17, 2026, is here with its fines and the impoundment of a tow truck. The section states no grade and no jail term, so no score, no maximum and no general consequence is shown for it. Does not cover county ARD policies, treatment courts, county fees, monthly supervision fees, the smaller surcharges on other Vehicle Code violations (75 Pa.C.S. § 6506(a)(1), (8), (9)), merger of specific offense pairs, sentences run together across cases, or effects of a particular prior record. On a summary offense the only cost it names is the emergency medical services cost. Probation without verdict is shown as conditions to check, and no result says that a person qualifies for it. Restitution, and judgments for fines and costs, are covered under Family, housing and civic life. Record clearing covers sealing and expungement after a conviction, under 18 Pa.C.S. §§ 9122 to 9122.3. It does not cover charges that ended without a conviction, ARD, juvenile records, convictions in federal court or other states, or how to apply for a pardon.
     listitem: Work and public office. State licensing boards are under Professional licenses. Does not cover state troopers, sheriffs’ deputies, constables, judges’ pensions, taxi and limousine drivers, federal employment or security clearances, military service, or local hiring ordinances. Federal and out-of-state convictions are not mapped.
   paragraph: General information about Pennsylvania law, not legal advice. Using the app does not create an attorney-client relationship. Colloquy is not affiliated with or endorsed by the Pennsylvania Commission on Sentencing or any other government body.
-  paragraph: Test version 0.2.0
+  paragraph: Test version 0.2.1
   paragraph
 ```
 

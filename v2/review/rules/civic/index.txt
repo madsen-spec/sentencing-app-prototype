@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Family, housing and civic life, part 1 of 4
 
@@ -27,15 +27,16 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 - **Applies if:** the person, or someone in the person’s household, is a party to a custody case, or a custody order is still in force.
 - **How long:** For as long as the court has jurisdiction over custody.
 - **Attempt, solicitation or conspiracy:** confirm that the rule reaches it. The custody statute does not mention attempt, solicitation or conspiracy.
-- **Reach:** 783 of the 2,761 lines in the listing, under 52 sections.
+- **Reach:** 1,176 of the 2,761 lines in the listing, under 53 sections.
 - **Authority:** [Pa.R.Civ.P. 1915.3-2(a)(2) to (5), (c)](https://www.pacodeandbulletin.gov/secure/pacode/data/231/chapter1915/s1915.3-2.html); [23 Pa.C.S. § 5329(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM); [23 Pa.C.S. § 5330](https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-5330/).
 - **Drafting confidence (not a legal opinion):** high. The rule has read this way since July 1, 2025. Before the first in-person contact the dates are others: a responding party serves the first form one day before that contact or 30 days after service of the pleading, whichever is first, and files it by the contact or the 30th day. The part “Do this first” works the dates out and keeps the two apart. The rule does not define a change in circumstances. A new charge for a listed offense, a plea, a conviction or contempt of a protection order is treated as one here, and an arrest without a charge goes to the lawyer. Under § 5330 the other party can ask for an expedited hearing while a listed charge is pending. Theft, forgery and most fraud offenses are not on the list, and the app never says that they have no effect on custody.
 - **Rule id:** `civ-custody-form`
 
-### Custody court review may apply to this drug conviction {#civ-custody-drug}
+### Custody court review of this drug conviction is not settled {#civ-custody-drug}
 
-**Review.** The custody statute requires review of certain drug convictions. It cites section 13(a)(1) of the Controlled Substance Act, which covers adulterated or misbranded drugs, but describes the manufacture, sale, delivery or possession of any controlled substance. The state custody form asks each party to disclose any such conviction. Whether the required review reaches this subsection is unsettled.
+**Review.** The statewide custody form asks about this kind of drug conduct, and it has its own service and filing dates. That does not decide whether the judge must review this conviction. Section 5329(a) cites section 13(a)(1) of the Drug Act, on adulterated or misbranded drugs, but describes the manufacture, sale, delivery or possession of any controlled substance. Whether it reaches this subsection is not settled.
 
+- **Also needed:** the person, or someone in the person’s household, asks for any form of custody. If the review applies, the court must consider the conduct, find that the party does not pose a threat of harm to the child, and weigh all the circumstances.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 393 of the 2,761 lines in the listing, under 2 sections: 35 P.S. §§ 780-113 (390 lines), 780-113.4 (3 lines).
 - **Authority:** [23 Pa.C.S. § 5329(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.053.029.000..HTM); [Pa.R.Civ.P. 1915.3-2(c) (criminal record or abuse history form)](https://www.pacourts.us/Storage/media/pdfs/20250425/164922-1of2020-ruletext.pdf).
@@ -83,7 +84,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 
 **Depends.** Parental rights may be terminated involuntarily when the parent is the father of a child conceived as a result of rape or incest. If the other parent files on this ground and all other legal requirements are met, the rights must be terminated. No planned adoption is required.
 
-- **Applies if:** the convicted person is the father of a child conceived as a result of the offense.
+- **Applies if:** the person is the father of a child conceived as a result of the offense.
 - **Attempt, solicitation or conspiracy:** the rule does not apply.
 - **Reach:** 15 of the 2,761 lines in the listing, under 2 sections: 18 Pa.C.S. §§ 3121 (12 lines), 4302 (3 lines).
 - **Authority:** [23 Pa.C.S. § 2511(a)(7)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.011.000..HTM); [23 Pa.C.S. § 2514](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.025.014.000..HTM).
@@ -203,7 +204,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 
 - **Relief:** A record may be expunged after a reversal, an unconditional pardon, or a sample taken by mistake.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 1,690 of the 2,761 lines in the listing, under 186 sections.
+- **Reach:** 1,695 of the 2,761 lines in the listing, under 186 sections.
 - **Authority:** [44 Pa.C.S. § 2303](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.003.000..HTM); [44 Pa.C.S. § 2316](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.016.000..HTM); [44 Pa.C.S. § 2321](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/44/00.023.021.000..HTM).
 - **Drafting confidence (not a legal opinion):** high. Inchoate felonies are felonies under 18 Pa.C.S. § 905 and so fall in paragraph (1). Section 2303 was amended by Act 41 of 2026, effective 60 days after July 20, 2026.
 - **Rule id:** `civ-dna-felony`
@@ -273,7 +274,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 - **How long:** Only while confined.
 - **Relief:** Voting eligibility returns on release, including release on parole.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 1,757 of the 2,761 lines in the listing, under 193 sections.
+- **Reach:** 1,767 of the 2,761 lines in the listing, under 193 sections.
 - **Authority:** [25 P.S. § 2602(w) (Election Code § 102(w))](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM); [Pa. Department of State, Criminal Status and Voting](https://www.pa.gov/agencies/vote/voter-support/your-rights-and-the-law/criminal-status-and-voting) (agency); [25 Pa.C.S. § 1301(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/25/00.013.001.000..HTM); [Mixon v. Commonwealth, 759 A.2d 442 (Pa. Cmwlth. 2000) (en banc), aff’d, 783 A.2d 763 (Pa. 2001)](https://www.pacourts.us/assets/opinions/Commonwealth/out/384MD99.pdf); [Gray v. Department of State, No. 442 M.D. 2023 (Pa. Cmwlth. Dec. 20, 2024) (unreported), aff’d, No. 2 WAP 2025 (Pa. Oct. 23, 2025)](https://wwwsecure.pacourts.us/assets/opinions/Commonwealth/out/442MD23_12-20-24.pdf?cb=1) (persuasive).
 - **Drafting confidence (not a legal opinion):** high. Mixon was read in full. It upheld the rule against voting while confined for a felony. It held the five-year registration bar in former 25 P.S. § 961.501 had no rational basis. It was decided on preliminary objections and affirmed in a one-line order. The legislature repeated the same words in 25 Pa.C.S. § 1301(a) in 2002, and no decision striking that section by name was found. Gray followed Mixon on voting while confined and was affirmed in a one-line order. The U.S. Supreme Court denied review (No. 25-6770). Election Code § 1852 (25 P.S. § 3552) separately removes the vote for four years after a willful Election Code violation. The offense data has no Title 25 lines.
 - **Rule id:** `civ-voting-felony`

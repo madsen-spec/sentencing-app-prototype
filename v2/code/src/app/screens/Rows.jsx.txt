@@ -1,9 +1,10 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The charges on Case, row by row: taking one out, putting it back where it stood, and what comes after an offer was copied. */
 import { flushSync } from 'preact/compat';
 import { Trash2 } from 'lucide-preact';
 import { removeCharge, set, state, useHeld, useStore } from '../store.js';
-import { caseView, listOf } from '../model.js';
+import { caseView, listOf, nb } from '../model.js';
+import { idsOf } from '../counts.js';
 import { sayTotals } from '../spoken.js';
 import { tell, tellResult } from '../voice.jsx';
 import { tap, thud } from '../platform.js';
@@ -24,7 +25,12 @@ export function takeOut(uid) {
     order = was.order ? [...was.order, ...now.filter(x => !was.order.includes(x))] : now,
     side = c.side === 'offer' && c.offer ? 'the offer' : 'the case';
   if (!v) return;
-  const row = { title: v.title, side };
+  /* Taking a filed charge out of the offer ends its part of the sentence and nothing else. */
+  const more =
+      side === 'the offer' && idsOf(c.charges).includes(v.id)
+        ? `Filed charge ${v.id} is out of the offer’s sentence. Check any earlier deadlines.`
+        : '',
+    row = { title: v.title, side, more };
   removeCharge(uid, {
     order,
     say: (text, undo) => {
@@ -37,14 +43,42 @@ export function takeOut(uid) {
       rows: { ...state.held.rows, [keyOf(c)]: { order, gone: { ...was.gone, [uid]: row } } },
     },
   });
-  tell(`${nameOf(v)}: removed from ${side}`);
+  tell(`${nameOf(v)}: removed from ${side}${more && '. ' + more}`);
   /* Case may only come to the screen now, so it has no earlier result to compare with. */
   tellResult('.case', sayTotals(caseView(state.current)) || 'No charge is left');
 }
-/* line(v, tail) draws one charge. tail stands at the end of the row, where its state is otherwise. after: what the rows together leave open. */
-export function ChargeRows({ v, line, after }) {
+/* Takes a charge out, and leaves the focus on its Undo. */
+const remove = uid => {
+  thud();
+  flushSync(() => takeOut(uid));
+  to('undo-' + uid);
+};
+/* The two ways out of the offer, on the row of the charge itself [C06]. The line under the list says what they leave open. */
+export function OfferActs({ v, onOutcome }) {
+  const name = `charge ${v.id}, ${nameOf(v)}`;
+  return (
+    <div class="line-acts">
+      <button type="button" class="link" data-outcome={v.id} aria-label={`Change outcome, ${name}`} onClick={onOutcome}>
+        Change outcome
+      </button>
+      <button
+        type="button"
+        class="link"
+        data-id={'out-' + v.uid}
+        aria-label={`Remove from offer, ${name}`}
+        aria-describedby="keeps"
+        onClick={() => remove(v.uid)}
+      >
+        Remove from offer
+      </button>
+    </div>
+  );
+}
+/* line(v, tail) draws one charge. tail stands at the end of the row, where its state is otherwise. after: what the rows together leave open. onCompare: opens the two sides beside each other. */
+export function ChargeRows({ v, line, after, onCompare }) {
   useStore();
-  const [edit] = useHeld('edit', false),
+  const [on] = useHeld('edit', false),
+    edit = on && v.side !== 'offer',
     { order, gone } = held(),
     here = v.views.map(x => x.uid),
     all = order ? [...order, ...here.filter(u => !order.includes(u))] : here,
@@ -64,11 +98,7 @@ export function ChargeRows({ v, line, after }) {
                 class="add danger"
                 data-id={'out-' + uid}
                 aria-label={`Remove charge ${x.id}, ${nameOf(x)}`}
-                onClick={() => {
-                  thud();
-                  flushSync(() => takeOut(uid));
-                  to('undo-' + uid);
-                }}
+                onClick={() => remove(uid)}
               >
                 <Trash2 size={18} aria-hidden="true" />
               </button>
@@ -80,7 +110,13 @@ export function ChargeRows({ v, line, after }) {
               <b>{g.title[0]}</b>
               <small>
                 {g.title[1] && g.title[1] + '. '}Removed from {g.side}
+                {g.more && '. ' + nb(g.more)}
               </small>
+              {g.more && (
+                <button type="button" class="link" onClick={onCompare}>
+                  Compare totals
+                </button>
+              )}
             </span>
             <button
               type="button"
@@ -90,7 +126,7 @@ export function ChargeRows({ v, line, after }) {
               onClick={() => {
                 thud();
                 flushSync(g.undo);
-                to(edit ? 'out-' + uid : uid);
+                to(edit || v.side === 'offer' ? 'out-' + uid : uid);
                 tell(`${g.title.filter(Boolean).join(': ')}: back in ${g.side}`);
               }}
             >
@@ -124,30 +160,13 @@ export function EditRows() {
 const same = (a, b) => JSON.stringify({ ...a, uid: 0 }) === JSON.stringify({ ...b, uid: 0 });
 /* While the offer is still a copy, there is nothing to compare. This says so for as long as it is true. */
 export function Copied({ c }) {
-  const [edit, setEdit] = useHeld('edit', false),
-    n = c.charges.length;
+  const n = c.charges.length;
   if (c.side !== 'offer' || !c.offer || !n || c.offer.length !== n || !c.offer.every((x, i) => same(x, c.charges[i])))
     return null;
   return (
     <p class="copied">
       The offer is a copy of the {n > 1 ? n + ' charges' : 'charge'}. Open {n > 1 ? 'one' : 'it'} to change it
       {n > 1 && ', or remove one'}.
-      {!edit && (
-        <>
-          {' '}
-          <button
-            type="button"
-            class="link"
-            onClick={() => {
-              tap();
-              flushSync(() => setEdit(true));
-              document.querySelector('.rows [data-id^="out-"]')?.focus({ preventScroll: true });
-            }}
-          >
-            Edit charges
-          </button>
-        </>
-      )}
     </p>
   );
 }

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A saved case and the version of the law it was worked out with.
    Each count is stored with the permanent record of its line (registry.mjs), and the case with the version of the rules and the figures it showed. When a later version opens it, nothing is worked out anew in silence:
      a line with new words or a new score keeps its count, and the old figures stand beside the new ones until someone has looked at them;
@@ -8,6 +8,8 @@ import { release } from 'virtual:versions';
 import { LABELS, changesOf, findLine, recordOf, rowsOf } from '../engine/registry.mjs';
 import { entry, ownKnown } from '../engine/index.mjs';
 import { ownId } from '../engine/unlisted.mjs';
+import { stamp as clockAt } from '../engine/calendar.mjs';
+import { plansApart } from '../engine/duties.mjs';
 import { risksOf } from '../engine/risks.mjs';
 import registry from '../data/registry.json';
 import { checked } from './data.js';
@@ -73,8 +75,10 @@ export const packOne = x => {
   if (x.spec.own !== undefined && x.spec.own !== null)
     return ownKnown(ownId(x.spec.own)) ? { ...rest, rec: ownRecord(x.spec.own) } : rest;
   if (x.spec.offense === undefined) return x;
-  const rec = recordOf(x.spec.offense);
-  return { ...rest, line: lineName(x.spec.offense), ...(rec && { rec }) };
+  const rec = recordOf(x.spec.offense),
+    /* The line it was filed under is stored in the same way, because a later list can number it differently. */
+    filed = x.filed && x.filed.offense !== undefined ? { filed: packOne({ spec: x.filed }) } : {};
+  return { ...rest, ...filed, line: lineName(x.spec.offense), ...(rec && { rec }) };
 };
 export function pack(c) {
   const { aside = [], ...rest } = c,
@@ -93,7 +97,9 @@ export function pack(c) {
 export const unpackOne = x => {
   if (!isCharge(x)) return null;
   const at = lineOf(x),
-    { rec, line, figures, left, ...rest } = x;
+    { rec, line, figures, left, filed, ...rest } = x,
+    was = filed && unpackOne(filed);
+  if (was) rest.filed = was.spec;
   return !FOUND.includes(at.status)
     ? null
     : at.entry === null
@@ -128,7 +134,12 @@ export function unpack(stored, blank) {
     charges: all('charges'),
     offer: Array.isArray(stored.offer) ? all('offer') : null,
     was: Array.isArray(stored.was) ? all('was') : [],
-    events: Array.isArray(stored.events) ? stored.events : [],
+    /* A delivery that was still to come when the case was saved is a plan. The app before this one kept it as if the notice had been given. */
+    events: Array.isArray(stored.events)
+      ? stored.updated
+        ? plansApart(stored.events, clockAt(stored.updated))
+        : stored.events
+      : [],
     risks: risksOf(stored),
   };
   delete c.aside;
@@ -184,14 +195,17 @@ function figuresOf(c, side) {
           maximum: maxLine(x),
           minimum: (x.min && x.min.text) || '',
           depends: o.conditional
-            .map(
-              k =>
-                `${cap(k.when)}: ${
-                  [k.minimum && 'at least ' + span(k.minimum), k.maximum && 'at most ' + span(k.maximum)]
-                    .filter(Boolean)
-                    .join(', ') || 'another result'
-                }`,
-            )
+            .map(k => {
+              const figures = [
+                k.minimum && 'at least ' + span(k.minimum),
+                k.maximum &&
+                  (k.maximum.orMore ? `a maximum of ${span(k.maximum)} or more` : 'at most ' + span(k.maximum)),
+              ].filter(Boolean);
+              /* A result that is held back says so in sentences of its own and has no figure to name. */
+              return !figures.length && /\.$/.test(k.when)
+                ? cap(k.when).slice(0, -1)
+                : `${cap(k.when)}: ${figures.join(', ') || 'another result'}`;
+            })
             .join('. '),
           fine: x.fine || '',
         },

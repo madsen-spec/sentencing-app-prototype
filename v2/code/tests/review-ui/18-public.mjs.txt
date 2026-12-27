@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 18, the public test version [E14]: it never hands a client's summary to another app. A reviewer can look at the summary and save it on the device, with the words that it is not for a real client. The lawyer's own reports keep the share sheet. Only the web build has this, so the plain build is checked for the opposite. */
 import { kept, seed, weapon } from './kit.mjs';
 

@@ -1,8 +1,9 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What still has to be known before one line of a result list is the right one, and which lines each answer leaves. The screen asks. Nothing here opens, adds or chooses a line, and a blank is not a no: every line it could bring stays, under a heading that says when it fits. */
 import { getIndex, repeats } from './model.js';
-import { duiKind, filterOf } from './find.js';
+import { duiKind, filterOf, find } from './find.js';
 import { UNKNOWN } from './questions.js';
+import { asksRetail, isRetail, retailParts } from './retail.js';
 
 const words = e => (e.parent ? e.parent.desc + ' ' : '') + e.desc;
 /* ---- DUI: the tier, a passenger under 18, and how the earlier case ended ---- */
@@ -14,12 +15,14 @@ const TIERS = ['General', 'High', 'Highest', 'Drugs', 'Refusal'],
   minor = e => /minor occupant/.test(words(e)),
   /* The grade rises after an earlier conviction under § 3735, whatever else is answered. */
   homicide = e => /prior conviction 75-3735/.test(words(e));
-/* The one offense number that every DUI line of the list carries, or 0. */
-const numberOf = list => {
-  const dui = list.filter(e => LAW.test(e.cite)),
-    n = new Set(dui.map(e => NUMBER.exec(words(e))?.[1] || 0));
-  return dui.length > list.length * 0.6 && n.size === 1 ? +[...n][0] : 0;
-};
+/* Whether the list is one of DUI lines, and the one offense number that they all carry, or 0. */
+const isDui = list => list.filter(e => LAW.test(e.cite)).length > list.length * 0.6,
+  numberOf = list => {
+    const n = new Set(list.filter(e => LAW.test(e.cite)).map(e => NUMBER.exec(words(e))?.[1] || 0));
+    return isDui(list) && n.size === 1 ? +[...n][0] : 0;
+  },
+  /* A line is not a finding: the number of the offense and the passenger decide the grade, and the search knows neither. */
+  CANDIDATE = 'Select a candidate. Confirm the prior and passenger facts before using a sentence.';
 /* The lines for a DUI after diversion name the subsection that was violated. */
 const goesWith = (h, e) => {
   const [, sub] = LAW.exec(e.cite),
@@ -155,14 +158,39 @@ const joined = groups => {
   }
   return out.filter(g => g.items.length);
 };
-/* res: what find() returned. said: the chip (kind) and the answers (child, past) of this search, each '' or null until it is given.
-   head, kinds, kind: the choice above the list. asks: the questions, with the answers so far. parts: the lines, each part with the case it fits. own: the summary offense to point to. facts: what an answer already says about the charge. */
-export function narrow(res, { kind = null, child = '', past = '' } = {}) {
+/* Which answers above the list a line takes along to its charge: only what the charge itself asks. */
+export const goesAlong = (facts, e) =>
+  Object.fromEntries(Object.entries(facts).filter(([k]) => k === 'passenger' || asksRetail(e, k)));
+/* res: what find() returned. said: the chip (kind) and the answers of this search (child and past for a DUI, taken, nth and price for retail theft), each '' or null until it is given.
+   lead: what to confirm before a line is used. head, kinds, kind: the choice above the list. asks: the questions, with the answers so far. parts: the lines, each part with the case it fits. own: the summary offense to point to. lost: why the lines are others than the search asked for. facts: what the answers say about the charge. */
+export function narrow(res, { kind = null, child = '', past = '', taken = '', nth = '', price = '' } = {}) {
   const all = res.results.map(r => r.e),
     by = filterOf(all),
     n = numberOf(all),
-    own = (res.topics.includes('retail') && !all[0].own && all.find(e => e.own)) || null,
-    none = { head: '', by, kinds: by.all, kind, asks: [], facts: {}, own };
+    none = {
+      lead: isDui(all) ? CANDIDATE : '',
+      lost: '',
+      head: '',
+      by,
+      kinds: by.all,
+      kind,
+      asks: [],
+      facts: {},
+      own: null,
+    };
+  if (res.retail) {
+    const { parts, ...above } = retailParts(res.retail, { taken, nth, price }),
+      rest = all.filter(e => !isRetail(e));
+    return {
+      ...none,
+      ...above,
+      kinds: [],
+      parts: [
+        ...parts.map(({ lines, ...p }) => ({ ...p, groups: [{ key: p.when, cite: '', items: lines }] })),
+        ...(rest.length ? [{ when: 'Other retail theft offenses', groups: grouped(rest) }] : []),
+      ],
+    };
+  }
   if (n) {
     const of = e => duiKind(e) || 'Other',
       kinds = [...TIERS, 'Other'].filter(k => all.some(e => of(e) === k)),
@@ -174,6 +202,7 @@ export function narrow(res, { kind = null, child = '', past = '' } = {}) {
     if (!asks.some(a => a.key === 'child')) said.child = '';
     return {
       ...none,
+      lead: asks.length && asks.every(a => a.value) ? '' : CANDIDATE,
       head: `${NAMES[n]} DUI: choose the tier`,
       kinds: kinds.length > 1 ? kinds : [],
       kind: at,
@@ -209,4 +238,13 @@ export function narrow(res, { kind = null, child = '', past = '' } = {}) {
       },
     ].filter(p => p.groups.length),
   };
+}
+/* Whether the list of a search, with its answers, holds this line. */
+export function holds(q, view, id) {
+  const res = find(q, { noCorrection: view.plain, read: view.read });
+  return res.which
+    ? res.which.listed.some(x => x.lines.some(e => e.id === id))
+    : res.results.some(r => r.e.id === id) ||
+        (res.results.length > 0 &&
+          narrow(res, { ...view, kind: null }).parts.some(p => p.groups.some(g => g.items.some(e => e.id === id))));
 }

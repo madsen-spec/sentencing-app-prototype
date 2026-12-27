@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Whether the rules and the lists in this copy are the ones its calculator was built with. A browser can keep an old file beside a new one, and a figure made from such a pair was never tested. So the start compares each file with the print taken when this copy was built. With one difference nothing is calculated (main.jsx). */
 import built from 'virtual:versions';
 import { dataPrint } from '../engine/versions.mjs';

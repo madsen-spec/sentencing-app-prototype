@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 {
  "area": "work",
  "checked": "2026-12-23",
@@ -1043,7 +1043,7 @@
    ],
    "confidence": "medium",
    "duration": "Until three years after the sentence expires",
-   "needs": "the person has more than one actual conviction under § 3802(a) through (d); if not, the five-year rule for first-degree misdemeanors may govern",
+   "needs": "the person has more than one actual conviction under § 3802(a) through (d); with only one conviction, the five-year rule for first-degree misdemeanors may govern",
    "note": "A prior ARD counts as a prior offense for some purposes but may not be a conviction for this rule."
   },
   {
@@ -1594,8 +1594,9 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "Educator discipline can rest on the conduct",
-   "text": "The Professional Standards and Practices Commission must direct discipline if it finds that the conduct itself was immorality, incompetency, intemperance, cruelty, negligence or another listed ground. The grade does not matter. An acquittal, diversion, withdrawal or dismissal does not prevent it. A school must report a misdemeanor or felony arrest or conviction to the state within 15 days of discovery.",
+   "text": "Conduct alone can support discipline, whatever the grade, if the Commission finds a listed ground such as immorality or negligence, even after acquittal, diversion, dismissal or withdrawal. The chief school administrator must report a misdemeanor or felony arrest, indictment or conviction in writing within 15 days of discovery. A police criminal complaint, a criminal information and a guilty or no contest plea count.",
    "authority": [
     {
      "cite": "24 P.S. §§ 2070.9b(b), 2070.9c(a)",
@@ -1604,7 +1605,7 @@
      "read": true
     },
     {
-     "cite": "24 P.S. § 2070.9a(a)(2)",
+     "cite": "24 P.S. §§ 2070.1b, 2070.9a(a)(2), (c)",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM",
      "weight": "binding",
      "read": true
@@ -1612,7 +1613,8 @@
    ],
    "confidence": "medium",
    "outlasts": "educator",
-   "note": "The conduct ground has no grade limit, so it reaches a third-degree misdemeanor and an ungraded offense. It is separate from revocation on a certified conviction: 24 P.S. § 2070.9b(a)(2). The kind of discipline is for the Commission. It reaches a summary offense for the same reason."
+   "note": "The conduct ground has no grade limit, so it reaches a third-degree misdemeanor and an ungraded offense. It is separate from revocation on a certified conviction: 24 P.S. § 2070.9b(a)(2). The kind of discipline is for the Commission. It reaches a summary offense for the same reason.",
+   "relief": "The report is the school’s and goes to the Department of Education on its own form. Check the educator’s own 72-hour duties at once. They are separate."
   },
   {
    "id": "eldercare-list-unconstitutional",
@@ -2025,15 +2027,21 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "HHS Office of Inspector General, About Reinstatements",
+     "url": "https://oig.hhs.gov/exclusions/about-reinstatements/",
+     "weight": "agency",
+     "read": true
     }
    ],
    "confidence": "high",
-   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once. For fraud or theft against another government program, exclusion is optional, with 3 years as a baseline",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense, on any mandatory ground. Permanent with two or more. Several counts on one occasion count once. For fraud or theft against another government program, exclusion is optional, with 3 years as a baseline",
    "needs": "the offense was connected with health care delivery, a health care program or another government program",
    "inchoateNote": "The statute asks whether the offense relates to fraud or theft. It does not mention attempt or conspiracy.",
    "outlasts": "health",
    "note": "Burglary and robbery are issue lines: both can relate to a theft, and the statute reaches a felony “relating to” theft. Getting a controlled substance by fraud, forgery or deception, § 780-113(a)(12), is a felony relating to fraud. Morgan upheld mandatory exclusion for a plea to the matching federal crime, 21 U.S.C. § 843(a)(3). It rejected the argument that the fraud must be financial (537–39), but its holding is only that the Secretary’s reading was “at the very least, a permissible one to which we must defer” (539). That is deference under Chevron, which the Supreme Court has since overruled, and the decision does not bind Pennsylvania courts.",
-   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled."
+   "relief": "Reinstatement is a separate step and does not happen by itself. The person must ask the Inspector General in writing after the date in the notice, and OIG says the process can start 90 days before it. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand. Whether ARD without a guilty plea counts as a conviction is not settled."
   },
   {
    "id": "mcare-federal-exclusion",
@@ -2058,13 +2066,25 @@
    "inchoate": "depends",
    "title": "Separate exclusion from all federal health care programs",
    "text": "This is a federal action apart from the state bar. The government must exclude the person from Medicare, Medicaid and every other federal health care program. For this bar, “convicted” includes a plea, a finding of guilt and a program where judgment was withheld. A diversion may still trigger it. An attorney must check.",
-   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once",
-   "relief": "A waiver is possible in some cases, 42 U.S.C. § 1320a-7(c)(3)(B). The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled.",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense, on any mandatory ground. Permanent with two or more. Several counts on one occasion count once",
+   "relief": "A waiver is possible in some cases, 42 U.S.C. § 1320a-7(c)(3)(B). Reinstatement is a separate step and does not happen by itself. The person must ask the Inspector General in writing after the date in the notice, and OIG says the process can start 90 days before it. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand. Whether ARD without a guilty plea counts as a conviction is not settled.",
    "authority": [
     {
      "cite": "42 U.S.C. § 1320a-7(a)(1), (a)(3), (c)(3)(B), (c)(3)(G), (i)",
      "url": "https://uscode.house.gov/us/usc/t42/s1320a-7/",
      "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "42 C.F.R. §§ 1001.3001, 1001.3002, 1001.3005",
+     "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "HHS Office of Inspector General, About Reinstatements",
+     "url": "https://oig.hhs.gov/exclusions/about-reinstatements/",
+     "weight": "agency",
      "read": true
     }
    ],
@@ -2216,13 +2236,19 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "HHS Office of Inspector General, About Reinstatements",
+     "url": "https://oig.hhs.gov/exclusions/about-reinstatements/",
+     "weight": "agency",
+     "read": true
     }
    ],
    "confidence": "high",
    "duration": "3 years as a baseline. If program related, at least 5 years, and longer with an earlier occasion of conviction for a mandatory-exclusion offense",
    "needs": "the offense was connected with health care or a government-funded program",
    "outlasts": "health",
-   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion."
+   "relief": "Reinstatement is a separate step and does not happen by itself. The person must ask the Inspector General in writing after the date in the notice, and OIG says the process can start 90 days before it. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand."
   },
   {
    "id": "health-patient-abuse",
@@ -2318,13 +2344,19 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "HHS Office of Inspector General, About Reinstatements",
+     "url": "https://oig.hhs.gov/exclusions/about-reinstatements/",
+     "weight": "agency",
+     "read": true
     }
    ],
    "confidence": "high",
-   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense, on any mandatory ground. Permanent with two or more. Several counts on one occasion count once",
    "needs": "the offense involved neglect or abuse of a patient in the delivery of health care. Care means any service for physical, mental or emotional needs, whoever pays",
    "outlasts": "health",
-   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled."
+   "relief": "Reinstatement is a separate step and does not happen by itself. The person must ask the Inspector General in writing after the date in the notice, and OIG says the process can start 90 days before it. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand. Whether ARD without a guilty plea counts as a conviction is not settled."
   },
   {
    "id": "health-drug-felony",
@@ -2403,13 +2435,19 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "HHS Office of Inspector General, About Reinstatements",
+     "url": "https://oig.hhs.gov/exclusions/about-reinstatements/",
+     "weight": "agency",
+     "read": true
     }
    ],
    "confidence": "high",
-   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense, on any mandatory ground. Permanent with two or more. Several counts on one occasion count once",
    "needs": "the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the felony relates to one of those drug acts",
    "note": "Acquisition by fraud, (a)(12), is included because it often involves prescriptions. Whether it relates to prescription or dispensing can be contested. §§ 911, 3505 and 7512 count only if the underlying crime was one of those drug acts.",
-   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled."
+   "relief": "Reinstatement is a separate step and does not happen by itself. The person must ask the Inspector General in writing after the date in the notice, and OIG says the process can start 90 days before it. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand. Whether ARD without a guilty plea counts as a conviction is not settled."
   },
   {
    "id": "health-drug-misdemeanor",
@@ -2476,12 +2514,18 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "HHS Office of Inspector General, About Reinstatements",
+     "url": "https://oig.hhs.gov/exclusions/about-reinstatements/",
+     "weight": "agency",
+     "read": true
     }
    ],
    "confidence": "high",
    "duration": "3 years as a baseline",
    "needs": "the person is or ever was a health care provider, owner, manager or worker in the health care industry, and the offense relates to one of those drug acts",
-   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion."
+   "relief": "Reinstatement is a separate step and does not happen by itself. The person must ask the Inspector General in writing after the date in the notice, and OIG says the process can start 90 days before it. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand."
   },
   {
    "id": "health-obstruction",
@@ -2526,12 +2570,18 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "HHS Office of Inspector General, About Reinstatements",
+     "url": "https://oig.hhs.gov/exclusions/about-reinstatements/",
+     "weight": "agency",
+     "read": true
     }
    ],
    "confidence": "medium",
    "needs": "the investigation or audit concerned health care fraud, patient abuse, a covered drug offense or federal health care funds",
    "duration": "3 years as a baseline",
-   "relief": "The exclusion does not end by itself. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion."
+   "relief": "Reinstatement is a separate step and does not happen by itself. The person must ask the Inspector General in writing after the date in the notice, and OIG says the process can start 90 days before it. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand."
   },
   {
    "id": "health-any-offense",
@@ -2605,7 +2655,7 @@
    ],
    "inchoate": "yes",
    "title": "Any offense tied to patient neglect or abuse can bring exclusion",
-   "text": "Exclusion from federal health care programs is mandatory after “any offense” that the Inspector General finds entailed, or resulted in, neglect or abuse of a patient in the delivery of health care. Care means any service for physical, mental or emotional needs, whoever pays. The facts count, so a plea to a lesser charge may not avoid it. A plea or a program that withholds judgment counts as a conviction.",
+   "text": "Exclusion from federal health programs is mandatory after “any offense” the Inspector General finds entailed, or resulted in, neglect or abuse of a patient in health care. Care means any service for physical, mental or emotional needs, whoever pays. A judgment, a finding of guilt, an accepted guilty or no contest plea, or a program that withholds judgment can count. Check a summary offense or a diversion by itself.",
    "authority": [
     {
      "cite": "42 U.S.C. § 1320a-7(a)(2)",
@@ -2636,16 +2686,22 @@
      "url": "https://www.ecfr.gov/current/title-42/section-1001.3001",
      "weight": "binding",
      "read": true
+    },
+    {
+     "cite": "HHS Office of Inspector General, About Reinstatements",
+     "url": "https://oig.hhs.gov/exclusions/about-reinstatements/",
+     "weight": "agency",
+     "read": true
     }
    ],
    "confidence": "medium",
-   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense. Permanent with two or more. Several counts on one occasion count once",
+   "duration": "At least 5 years. At least 10 with one earlier occasion of conviction for a mandatory-exclusion offense, on any mandatory ground. Permanent with two or more. Several counts on one occasion count once",
    "outlasts": "health",
-   "note": "The companion of health-patient-abuse for every other charge. In a case where another count brings that rule, the rule speaks for both. The quoted words and the definition of care are in 42 C.F.R. § 1001.101(b). § 1001.2 defines a patient as widely. A summary offense is taken in because the regulation says “any offense.” Whether it is a “criminal offense” under the statute was not checked against a decision.",
+   "note": "The companion of health-patient-abuse for every other charge. While nothing on this count is answered, the named rule on another count speaks for both. Once the tie to care is answered here, this count keeps its own line, whatever another count brings. The quoted words and the definition of care are in 42 C.F.R. § 1001.101(b). § 1001.2 defines a patient as widely. The facts count, so a plea to a lesser charge may not avoid it. A summary offense is taken in because the regulation says “any offense.” Whether it is a “criminal offense” under the statute was not checked against a decision.",
    "yieldsTo": [
     "health-patient-abuse"
    ],
-   "relief": "The exclusion does not end by itself, and expungement does not undo it. The person must apply after the period, and the Inspector General must grant reinstatement. A conviction that is reversed or vacated on appeal is a ground for withdrawing the exclusion. Whether ARD without a guilty plea counts as a conviction is not settled."
+   "relief": "Expungement does not undo it. Reinstatement is a separate step and does not happen by itself. The person must ask the Inspector General in writing after the date in the notice, and OIG says the process can start 90 days before it. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand. Whether ARD without a guilty plea counts as a conviction is not settled."
   },
   {
    "id": "police-certification",
@@ -8569,6 +8625,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "A diversion program can bring the same bank bar",
    "text": "A pretrial diversion or similar program counts like a conviction if it suspends or ends the prosecution in exchange for restitution, drug or alcohol rehabilitation, anger management or community service. Finishing the program does not by itself end the bar. An expungement order may. Pennsylvania ARD with one of these conditions fits those words. No decision on ARD was found.",
    "needs": "the person agrees to enter such a program for an offense involving dishonesty, breach of trust or money laundering. A program that asks for none of the four needs a separate review",
@@ -8769,6 +8826,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "A founded child abuse report ends a teaching certificate",
    "text": "If a child abuse report names the educator, a guilty or no contest plea or a finding of guilt on the same facts makes it founded. The Commission must then direct revocation of the certificate and employment eligibility. ARD on the same facts makes a report founded too, but whether revocation must follow is not settled. A juvenile consent decree or a final protection-from-abuse order can also make a report founded.",
    "needs": "a child abuse report covers the same facts, names the educator as the perpetrator and is founded",
@@ -8862,6 +8920,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "A founded child abuse report bars work with children",
    "text": "A plea, a finding of guilt or ARD on the same facts makes a child abuse report founded. For five years after the abuse, the person it names may not be hired or approved for child-care work, other covered paid work with children or covered volunteer work. At a child day-care center, group day-care home or family child-care home, any listing as a perpetrator is a bar, with no time limit.",
    "needs": "a child abuse report covers the same facts and names the person as the perpetrator",
@@ -8889,6 +8948,62 @@
    "duration": "Five years after the abuse. No time limit at a day-care center or home",
    "note": "The lines are those of civ-custody-founded-report in civic.json.",
    "outlasts": "family"
+  },
+  {
+   "id": "childcare-mandated-report",
+   "area": "work",
+   "subject": "childcare",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "18:2802",
+      "18:2803",
+      "18:3131",
+      "18:6312"
+     ]
+    }
+   ],
+   "inchoate": "yes",
+   "unconvicted": true,
+   "title": "Mandated reporter: a separate duty to report others",
+   "text": "A mandated reporter must report at once a reasonable suspicion of child abuse. From January 20, 2027 the duty also covers child sexual abuse material, real or artificially generated, even if a minor made or showed it, and hazing. A written report follows an oral one within 48 hours. Staff of an institution also tell the person in charge. The day of the suspicion decides, not that of the offense.",
+   "needs": "the person is a mandated reporter and had reasonable cause to suspect such conduct",
+   "relief": "Check privilege before anything is disclosed, § 6311.1(b)(2). If the timing is uncertain, settle it now. This is not the 72-hour written notice that a worker gives about the worker’s own arrest, conviction or listing, and a report alone is no founded report.",
+   "authority": [
+    {
+     "cite": "23 Pa.C.S. § 6311(a) to (c), (e)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.011.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6313(a)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.013.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6311.1(b)(2)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.011.001..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "23 Pa.C.S. § 6304(f)(2)(i)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.063.004.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "Act 87 of 2026, §§ 1 to 3",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0087..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Read on December 27, 2026. The act was approved October 22, 2026 and takes effect in 90 days. It adds 18 Pa.C.S. §§ 2802, 2803, 3131 and 6312 to the acts of one child against another that count as child abuse, and leaves §§ 6311(a), 6344 and 6344.3 as they are. It has no clause on a suspicion from before that day."
   }
  ],
  "coverage": "State licensing boards are under Professional licenses. Does not cover state troopers, sheriffs’ deputies, constables, judges’ pensions, taxi and limousine drivers, federal employment or security clearances, military service, or local hiring ordinances. Federal and out-of-state convictions are not mapped."

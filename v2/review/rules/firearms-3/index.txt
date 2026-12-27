@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Firearms, part 3 of 3
 
@@ -73,7 +73,7 @@ These are the app’s own rules in this area, with the status, the reach and the
 - **How long:** No end date after a conviction; before one, while the indictment or information is pending.
 - **Relief:** A person may apply to the Attorney General for relief (18 U.S.C. § 845(b)). ATF ordinarily will not grant it until two years after probation or parole ends (27 C.F.R. § 555.142(c)).
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 2,167 of the 2,761 lines in the listing, under 235 sections.
+- **Reach:** 2,172 of the 2,761 lines in the listing, under 235 sections.
 - **Authority:** [18 U.S.C. § 842(i)(1)](https://www.law.cornell.edu/uscode/text/18/842); [18 U.S.C. § 841(l)](https://www.law.cornell.edu/uscode/text/18/841); [18 U.S.C. § 845(a)(4), (5), (b)](https://www.law.cornell.edu/uscode/text/18/845); [18 U.S.C. § 843(b)(1), (6)](https://www.law.cornell.edu/uscode/text/18/843); [27 C.F.R. §§ 555.11, 555.26(c)(1)](https://www.ecfr.gov/current/title-27/section-555.26) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.26)); [27 C.F.R. § 555.142(c)](https://www.ecfr.gov/current/title-27/section-555.142) ([unofficial copy](https://www.law.cornell.edu/cfr/text/27/555.142)).
 - **Drafting confidence (not a legal opinion):** high.
 - **Rule id:** `fa-ex-g1`

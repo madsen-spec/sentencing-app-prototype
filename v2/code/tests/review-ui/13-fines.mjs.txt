@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 13 [D05, B02, F2.11, F4.12]. A fine that a gain can raise: the ordinary limit first, the other one with its condition, and nothing read from the value of the property. */
 import { charge, demo, seed, kept, AGG, DUI, THEFT } from './kit.mjs';
 const plain = t =>
@@ -22,12 +22,20 @@ export default ({ test, open, tab, court, assert, close }) => {
   test('B02 the gain is asked for, and only a gain over half the limit moves the fine', async () => {
     const p = await open();
     await detail(p, charge('a1', THEFT));
-    const fine = p.locator('.detail dl > div', { hasText: /fine/i }).first(),
+    /* Under the range a short row has the fine too, since the repair of December 27 [C07]. The whole of it stands further down. */
+    const fine = p.locator('.detail dl:not(.figures) > div', { hasText: /fine/i }).first(),
+      short = p.locator('.detail .figures > div', { hasText: /^Fine/ }),
       ask = p.locator('.detail select[aria-label="Did the person gain anything from the offense?"]'),
       amount = p.locator('.detail label', { hasText: 'Amount of the gain' }).locator('input');
     assert.match(
       plain(await fine.innerText()),
       /Ordinary fine Up to \$15,000 With a proven gain of more than \$7,500 \(§ 1101\(8\)\): Up to twice the gain/,
+    );
+    /* The name and the figure one by one: the row has no box of its own (display: contents), and for such a row Safari's engine gives out the text without the space between the two. */
+    assert.deepEqual(
+      (await short.locator('dt, dd').allInnerTexts()).map(plain),
+      ['Fine', 'Up to $15,000, or up to twice the gain under § 1101(8)'],
+      'the short row does not read as the last word',
     );
     assert.equal(await amount.count(), 0, 'no amount is asked for before there is a gain');
     await ask.selectOption('proven');

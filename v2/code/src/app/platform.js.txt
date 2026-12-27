@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Everything that differs between a phone build and a browser. */
 import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
@@ -51,43 +51,61 @@ export const device = native
       set: (key, value) => localStorage.setItem(PRE + key, value),
       del: key => localStorage.removeItem(PRE + key),
     };
-/* What belongs to this window alone. It outlives a reload and ends with the window. Where the browser refuses it, it is held in memory and ends with the page. */
+/* What belongs to this window alone. It outlives a reload and ends with the window. Where the browser refuses it, it is held in memory and ends with the page.
+   A browser can refuse a write or a removal, or say nothing and leave what stood there. So each is read again, and nothing counts as stored or as gone before that. */
 const memory = new Map();
+let opened = false;
 export const session = {
-  get(key) {
+  /* Whether the browser has let this page look into the store at least once. */
+  opened: () => opened,
+  /* What the browser itself holds under a key: its text, null for nothing, undefined where it does not let the app look. */
+  read(key) {
     try {
-      return sessionStorage.getItem(PRE + key) ?? memory.get(key) ?? null;
+      const text = sessionStorage.getItem(PRE + key);
+      opened = true;
+      return text || null;
     } catch {
-      return memory.get(key) ?? null;
+      return undefined;
     }
   },
+  /* What only the memory has is newer than an entry that the browser did not let go. */
+  get: key => memory.get(key) ?? session.read(key) ?? null,
   /* False when only the memory has it. */
   set(key, value) {
     try {
       sessionStorage.setItem(PRE + key, value);
+    } catch {
+      /* it is read again next */
+    }
+    if (session.read(key) === (value || null)) {
       memory.delete(key);
       return true;
-    } catch {
-      session.del(key);
-      memory.set(key, value);
-      return false;
     }
+    session.del(key);
+    memory.set(key, value);
+    return false;
   },
+  /* True once it has been read again and nothing is there. What cannot be taken out is written over with nothing. */
   del(key) {
     memory.delete(key);
-    try {
-      sessionStorage.removeItem(PRE + key);
-    } catch {
-      /* it was refused, so nothing is there */
+    for (const how of ['removeItem', 'setItem', 'removeItem']) {
+      try {
+        sessionStorage[how](PRE + key, '');
+      } catch {
+        /* it is read again next */
+      }
+      if (session.read(key) === null) return true;
     }
+    return false;
   },
+  /* The keys that hold something, or null where the browser does not let the app look. */
   keys() {
     try {
       return Object.keys(sessionStorage)
-        .filter(k => k.startsWith(PRE))
+        .filter(k => k.startsWith(PRE) && sessionStorage.getItem(k))
         .map(k => k.slice(PRE.length));
     } catch {
-      return [];
+      return null;
     }
   },
 };
@@ -194,6 +212,13 @@ export const statusBar = quiet(
       style: strips ? SystemBarsStyle.Default : dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
     }),
 );
+/* Brings a heading to the top of the page and gives it the focus, so a keyboard and a screen reader go on from there. */
+export function goTo(h, behavior) {
+  if (!h) return;
+  bring(h, 'start', behavior);
+  h.tabIndex = -1;
+  h.focus({ preventScroll: true });
+}
 /* The person has asked for less movement. */
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Brings a part of the page into view by moving the app's own scrollers, the inner one first. scrollIntoView would also move a page that shows the app in a frame. */

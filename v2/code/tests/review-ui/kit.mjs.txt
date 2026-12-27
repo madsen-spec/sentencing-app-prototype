@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The fictional cases that the interface tests of the December 24, 2026 review share. Line numbers are those of the reviewed list; tests/review/kit.mjs checks that they still name the same lines. */
 export const AGG = 98, // § 2702(a)(1), caused serious bodily injury, F-1, OGS 18
   DUI = 2034, // 75 Pa.C.S. § 3802(c), second offense, M-1, OGS 9
@@ -51,9 +51,9 @@ export async function seed(p, c) {
   await p.reload();
   await p.waitForSelector('.tabs');
 }
-/* How the charge on one line ended: the button at the end of the line, one answer, Save. */
+/* How the charge on one line ended: its button, one answer, Save. As charged the button is the mark at the end of the line. Since December 27 a charge of the offer has the words "Change outcome" under it instead [C06]. */
 export async function ends(p, n, how) {
-  await p.locator('.line .state').nth(n).click();
+  await p.locator('.line [data-outcome]').nth(n).click();
   await p.locator('.sheet').getByRole('radio', { name: how }).check();
   await p.locator('.sheet .btn', { hasText: 'Save' }).click();
   await p.locator('.sheet').waitFor({ state: 'detached' });

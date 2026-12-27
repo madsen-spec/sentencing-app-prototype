@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Conditional guideline-factor reference; no OGS arithmetic or state changes.
  * Numeric table rows follow § 303a.12. Detailed conditions are in § 303a.3(b)(6).
  * Fixed OGS 27 combination/order is intentionally not decided here.

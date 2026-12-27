@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { state as live, useDraft, savePlea } from '../store.js';
 import { PLEA } from '../questions.js';
 import { blankPlea, blankSide, isDay, versionOf, NO_DATE, NOT_HERE, VERSIONS } from '../hearing.js';

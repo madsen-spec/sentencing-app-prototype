@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 24 [C09]. Numbers read one way everywhere. 53 to 71 months is 4 years 5 months to 5 years 11 months, never 4.4 to 5.9 years. Ninety days stay ninety days.
    Every expected value was worked out by hand.
    The sample: 48 + 4 + 1 = 53 and 60 + 7 + 4 = 71 months. 53 = 4 × 12 + 5. 71 = 5 × 12 + 11.
@@ -464,9 +464,12 @@ test('the figures of a table stand in two straight columns and nothing is cut of
       const parts = drawn.filter(t => /5 years 11 months|^53 to 71 months/.test(t.s));
       if (kind !== 'client') assert.ok(parts.length > 1, kind + ': the long range is not there');
     }
+  /* With this many urgent steps the whole table stands on the next page, never cut in two [P01, P02]. The page that has it is read. */
   const { drawn } = await print('short', tested('charged')),
-    one = drawn.filter(t => t.page === 1);
-  /* Each figure of the first page stands under the name of its own column. */
+    head0 = drawn.find(t => /^Guideline range for$/.test(t.s));
+  assert.ok(head0 && head0.page <= 2, 'the figures do not stand on one of the first two pages');
+  const one = drawn.filter(t => t.page === head0.page);
+  /* Each figure of that table stands under the name of its own column. */
   for (const [column, figures] of [
     [/^Guideline range for$/, /^(?:48 to 60|53 to 71) months$/],
     [/^Maximum$/, /^(?:20|32) years$/],

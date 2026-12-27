@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
 import {
@@ -18,26 +18,15 @@ import {
   ChevronLeft,
 } from 'lucide-preact';
 import { STATUS } from './areas.js';
-import { captionOf } from './figures.jsx';
-import { ruleStatus } from './approval.js';
+import { captionOf, resultsOf } from './figures.jsx';
+import { eitherOf } from '../engine/scenarios.mjs';
+import { ruleStatus, stamp } from './approval.js';
 import { federalThrough } from './currency.js';
 import { changesOf, cited } from './currency.js';
 import { calm, tap } from './platform.js';
 import { clearToast, dropDraft, saveDraft, state } from './store.js';
 import { Voice, tell } from './voice.jsx';
-import {
-  EDITION,
-  HOURS,
-  Limits,
-  cap,
-  chargesOf,
-  maxNote,
-  nb,
-  needsOf,
-  rangeAltName,
-  rangeAltText,
-  rcNote,
-} from './model.js';
+import { EDITION, HOURS, Limits, cap, chargesOf, maxNote, nb, needsLead, needsOf, rcNote } from './model.js';
 
 const ICONS = { Crosshair, Car, MapPin, Plane, Award, Briefcase, House, Route, FileCheck };
 export const AreaIcon = ({ name }) => {
@@ -53,6 +42,17 @@ export const Dots = ({ as: T = 'small', list, ...o }) => (
     ))}
   </T>
 );
+/* Inside every answer, right under its figures: what this is and what it is not. */
+export const Stamp = () => <p class="foot stamp">{nb(stamp())}</p>;
+/* What somebody has to confirm before a figure is used, right beside the figure (paper.js) [A03, A05]. */
+export const Checks = ({ list }) =>
+  list.length > 0 && (
+    <div class="checks">
+      {list.map(t => (
+        <p key={t}>{nb(t)}</p>
+      ))}
+    </div>
+  );
 export const Pill = ({ status }) => <span class={'pill ' + status}>{STATUS[status]}</span>;
 
 export function Segmented({ label, value, options, onChange, disabled }) {
@@ -322,18 +322,45 @@ export const RangeCap = ({ v }) => (
     {v.ranges.length > 0 && ', unless a fact below applies'}
   </p>
 );
-/* The range under each result that an open fact would bring, right under the ordinary one and never after a scroll. */
+/* Every other result that an open fact would bring, right under the ordinary one: what brings it, its range, and the figures that go with that range. */
 export const OtherRanges = ({ v }) =>
   v.ranges.length > 0 && (
     <dl class="other-ranges">
-      {v.ranges.map(b => (
+      {resultsOf(v).map(b => (
         <div>
-          <dt>{nb(rangeAltName(b, v))}</dt>
-          <dd>{nb(rangeAltText(b, v))}</dd>
+          <dt>{nb(b.name)}</dt>
+          <dd>{b.two ? b.two.map(t => <span class="way">{nb(t)} </span>) : nb(b.range)}</dd>
+          <dd class="rest">{nb(b.rest)}</dd>
+          {b.note && <dd class="rest">{nb(b.note)}</dd>}
         </div>
       ))}
     </dl>
   );
+/* How the two ends of a sentence relate, drawn to scale. That is another question than the range answers, so the scale waits behind its name, and it says what the half of the maximum is. */
+export function Scale({ v, open, onFlip }) {
+  const { bar } = v;
+  if (!bar) return null;
+  const long = (bar.say || {}).max,
+    adjective = /^\d+ (year|month|day)s?$/.test(long || '') ? long.replace(/ (year|month|day)s?$/, '-$1') : '';
+  return (
+    <div class="scale-fold">
+      <Fold level="h2" label="How minimum and maximum terms relate" open={open} onFlip={onFlip}>
+        <ExposureBar bar={bar} range={v.range} min={v.min.text} />
+        {bar.kind !== 'probation' && !bar.life && (
+          <p class="foot">
+            {nb(
+              adjective
+                ? `For an ordinary ${adjective} maximum imposed, half is ${bar.say.half}.`
+                : `For an ordinary maximum of ${long} imposed, half is ${bar.say.half}.`,
+            )}{' '}
+            A shorter maximum changes that limit.{' '}
+            <Cite cite="42 Pa.C.S. § 9756(b)(1)" url={Limits.link('42', '9756')} />
+          </p>
+        )}
+      </Fold>
+    </div>
+  );
+}
 /* A range short enough for a button, broken only between its parts. */
 export const tight = t => tie(t.replace(/–/g, '–\u2060').replace(/ (?=(?:P|RC)\b)/g, '\u00a0'));
 const tie = t =>
@@ -363,8 +390,16 @@ const Terms = ({ t }) =>
     .split(/(\(?(?:to (?:less than )?)?\d+ years? \d+ months?[,)]?)/)
     .map((x, i) => (i % 2 ? <span class="whole">{tie(x)}</span> : tie(x)));
 export const Years = ({ t, how }) => {
-  const m = inYears(t);
-  return m ? (
+  /* Two ranges for one result, each with the score it goes with, stand under each other. */
+  const two = eitherOf(t),
+    m = inYears(t);
+  return two ? (
+    two.map(([words, ogs], i) => (
+      <span class="way">
+        <Years t={(i ? 'or ' : '') + words} how={[`with ${ogs}`, how].filter(Boolean).join(', ')} />{' '}
+      </span>
+    ))
+  ) : m ? (
     <>
       {tie(m[1] + (m[3] || ''))}
       <em class="yrs">
@@ -507,14 +542,15 @@ export const ConsequenceRow = ({ a, onOpen }) => (
   />
 );
 
-export function RuleText({ m, charges }) {
+/* level: the heading of the rule, one below the heading it stands under. */
+export function RuleText({ m, charges, level: H = 'h4' }) {
   const max = maxNote(m),
     needs = needsOf(m);
   const r = m.rule;
   return (
     <article class="rule">
       <header>
-        <h4>{nb(r.title)}</h4>
+        <H>{nb(r.title)}</H>
         <Pill status={m.status} />
       </header>
       <p>{nb(r.text)}</p>
@@ -528,7 +564,8 @@ export function RuleText({ m, charges }) {
       {needs && (
         <div class="needs">
           <p>
-            <b>Applies if</b> {nb(needs.replace(/^applies if\s+/i, ''))}
+            <b>{needsLead(m) === 'Applies if' ? 'Applies if' : needsLead(m) + ':'}</b>{' '}
+            {nb(needs.replace(/^applies if\s+/i, ''))}
             {r.bars.length || needs.includes('. ') ? '.' : ''}
           </p>
           {r.bars.length > 0 && (
@@ -730,7 +767,8 @@ function usePast() {
   }, []);
   return past;
 }
-export const Bar = ({ title, onBack, backLabel, children }) => (
+/* under: a line of its own below the row, which stays in view with it. */
+export const Bar = ({ title, onBack, backLabel, under, children }) => (
   <div class={'bar' + (usePast() ? ' past' : '')}>
     {onBack ? (
       <button type="button" class="back" aria-label={'Back to ' + backLabel.replace(/^R/, 'r')} onClick={onBack}>
@@ -744,6 +782,7 @@ export const Bar = ({ title, onBack, backLabel, children }) => (
       {title}
     </span>
     <span class="bar-acts">{children}</span>
+    {under}
   </div>
 );
 export const Notes = ({ list }) => (

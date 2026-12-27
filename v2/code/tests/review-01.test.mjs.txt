@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 1 [P01, D06, R09]. 42 Pa.C.S. § 9718.2 reaches only an offense that § 9799.14 itself lists, with that paragraph's exceptions.
    § 9799.14(b)(3) leaves out a parent, guardian or other lawful custodian, and § 3124.2(a.6)(1) is on no tier.
    § 9718.2(a)(1): at least 25 years when, at the time of the offense, the person had already been convicted of a listed or equivalent offense. (a)(2): life for two or more from separate criminal
@@ -71,7 +71,8 @@ test('§ 3124.2(a.1), line 266: no history, one, two, one transaction, two trans
   assert.equal(none.rule, undefined, 'the rule stays although the person has no earlier conviction');
   const one = results(266, HISTORY.one);
   assert.deepEqual(one.ids, ['sexual-one:fits']);
-  assert.deepEqual([one.min('sexual-one'), one.max('sexual-one')], ['25 years', '50 years']);
+  /* Corrected by hand on December 27, 2026, for accepted decision A02: the figures are the same, and a maximum that is only the pair of a mandatory minimum now reads “or more”, because it is no limit. */
+  assert.deepEqual([one.min('sexual-one'), one.max('sexual-one')], ['25 years', '50 years or more']);
   const together = results(266, some(first, prior('p2', '2014-01-10', '2015-05-01', '2015-08-01', 'A')));
   assert.deepEqual(together.ids, ['sexual-one:fits'], 'two from one transaction');
   const two = results(266, HISTORY.two);
@@ -129,7 +130,7 @@ test('interference with custody: who the person is to the child decides, and a b
     }
     const none = results(id, HISTORY.one, { custodian: 'none' });
     assert.deepEqual(none.ids, ['sexual-one:fits'], `line ${id}, neither parent nor custodian`);
-    assert.equal(none.max('sexual-one'), '50 years');
+    assert.equal(none.max('sexual-one'), '50 years or more');
     const unknown = results(id, HISTORY.one);
     assert.deepEqual(unknown.ids, ['sexual-one:open'], `line ${id}, not known`);
     assert.match(unknown.get('sexual-one').needs, /parent, guardian or other lawful custodian/);
@@ -144,7 +145,7 @@ test('in a mixed case only the listed count carries the minimum, and the other k
     v.views.map(x => x.info.branches.filter(b => b.family === 'sexual').map(b => b.id)),
     [[], ['sexual-one']],
   );
-  assert.deepEqual([flat(s.maximum.together), flat(s.maximum.apart)], ['50 years', '57 years']);
+  assert.deepEqual([flat(s.maximum.together), flat(s.maximum.apart)], ['50 years or more', '57 years or more']);
   assert.deepEqual([flat(row(v, 'maximum').together), flat(row(v, 'maximum').apart)], ['7 years', '14 years']);
   const rule = v.consequences.find(m => m.rule.id === 'sexrepeat');
   assert.deepEqual(rule.ids, [2], 'the rule names the listed count alone');

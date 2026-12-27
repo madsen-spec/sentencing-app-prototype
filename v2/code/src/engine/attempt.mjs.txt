@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The maximum for an attempt, a solicitation or a conspiracy.
  * 18 Pa.C.S. § 905(a) gives each the grade of the crime itself, so its maximum is the crime's own: Commonwealth v. Hoke, 962 A.2d 664 (Pa. 2009).
  * One point stays open. Where the crime's statute sets a longer term than its grade does, or adds to it for a prior conviction or a minor, no decision was found

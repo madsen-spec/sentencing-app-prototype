@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Offenses that the Commission's list does not have, and summary offenses, which the guidelines do not cover.
  *
  * A charge names one of these lines by its key: { own: 'reckless-driving' } or { offense: 'own:reckless-driving' }. A key never changes, so a saved case finds its line again.
@@ -18,9 +18,14 @@
  *   nth       the offenses it covers, first to last, for a search that says “second offense”
  *   under     a value it stays under, for a search with an amount
  *   within    the subsection whose grade it is, where that is wider than its citation
+ *   answered  only the answers on a charge lead to it (grading.mjs), so it is never offered beside a list. The Commission lists the paragraph, but not for the fact that sets this grade
+ *   ordinary  the ordinary grade of its paragraph. The Commission lists that paragraph only with a fact that raises it, so this line stands before the listed ones (find.js)
+ * and two more:
+ *   from      the first day of a new offense, as a date in the Commission's own form. An offense before that day has no figures (currency.js)
+ *   fineOnly  the statute sets a fine and names no grade and no jail term. Only a rule that names its section reaches it, as with contempt (consequences.mjs)
  *
  * A listed line always comes first. A line with a score of its own is left out as soon as the Commission lists its section: see offered().
- * Read in the official statutes on December 25, 2026.
+ * Read in the official statutes on December 25, 2026. Harassment, underage alcohol, careless driving, open containers and towing on December 27, 2026.
  */
 const pad = n => String(n).padStart(3, '0'),
   at = (title, section) => {
@@ -88,9 +93,9 @@ const provisional = (ogs, pog) => ({
       url: at('23', '6114'),
     },
     {
-      text: 'A civil contempt petition is a different case. It can mean jail until the person complies, never more than six months, and it has no $300 to $1,000 fine.',
+      text: 'A civil contempt petition is a different case, in the court that issued the order. It can mean jail until the person complies or shows the intent to comply, never more than six months, and it has no $300 to $1,000 fine.',
       cite: '23 Pa.C.S. § 6114.1',
-      url: 'https://codes.findlaw.com/pa/title-23-pacsa-domestic-relations/pa-csa-sect-23-6114-1/',
+      url: 'https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.014.001..HTM',
     },
   ],
   /* A protection order in the words of a charging paper or of a client. */
@@ -141,6 +146,87 @@ const PROVIDER =
     cite: '75 Pa.C.S. § 1543(b)(1), (2)',
     url: at('75', '1543'),
   },
+  /* ---- harassment, 18 Pa.C.S. § 2709(a)(1) to (3) ---- */
+  HARASSED = [
+    {
+      key: true,
+      text: 'It becomes a third-degree misdemeanor, one degree higher, if the person has previously violated an order issued under 23 Pa.C.S. § 6108 that involves the same victim, family or household member. An order that is only in force does not show that. The statute does not say how the earlier violation has to be shown, so an attorney must check it.',
+      cite: '18 Pa.C.S. § 2709(c)(1), (3)',
+      url: at('18', '2709'),
+    },
+    {
+      text: 'Every form of this offense needs the intent to harass, annoy or alarm the other person. Lewd, threatening, anonymous, late-night and other repeated messages, § 2709(a)(4) to (7), and the cyber harassment of a child, (a.1), are third-degree misdemeanors on lines of their own.',
+      cite: '18 Pa.C.S. § 2709(a), (a.1), (c)(2)',
+      url: at('18', '2709'),
+    },
+  ],
+  /* ---- a person under 21 and alcohol, 18 Pa.C.S. § 6308 ---- */
+  UNDERAGE = [
+    {
+      key: true,
+      text: 'The fine is up to $500 for a first violation and up to $1,000 for each later one. Section 6308(b) names only the fine. The jail term of up to 90 days comes from the general rule for summary offenses in the Crimes Code.',
+      cite: '18 Pa.C.S. §§ 1105, 6308(b)',
+      url: at('18', '6308'),
+    },
+    {
+      key: true,
+      text: 'A program or another disposition before judgment counts as a violation when the next one is counted, though it is no conviction.',
+      cite: '18 Pa.C.S. § 6308(c)(2); 42 Pa.C.S. § 1520(a)',
+      url: at('18', '6308'),
+    },
+    {
+      text: 'It covers a person under 21 who buys or tries to buy, drinks or has liquor, a malt beverage or a brewed beverage, or carries it knowing that and meaning to. That it was drunk in another place is no defense.',
+      cite: '18 Pa.C.S. § 6308(a)',
+      url: at('18', '6308'),
+    },
+    {
+      text: 'No license suspension comes with it. Section 6310.4, which required one, was repealed, and the repeal took effect on April 22, 2019.',
+      cite: 'Act 95 of 2018; former 18 Pa.C.S. § 6310.4',
+      url: 'https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.063.010.004..HTM',
+    },
+    {
+      text: 'The police must tell the parents or the guardian of a minor who is arrested. That is a duty of the police and not of the person charged.',
+      cite: '18 Pa.C.S. § 6308(d)',
+      url: at('18', '6308'),
+    },
+    {
+      text: 'Title 75 has a § 6308 too. Its subsection (d) is a third-degree misdemeanor about records that the police may inspect, and has nothing to do with alcohol.',
+      cite: '75 Pa.C.S. § 6308(d)',
+      url: at('75', '6308'),
+    },
+  ],
+  /* ---- careless driving, 75 Pa.C.S. § 3714 ---- */
+  CARELESS = {
+    text: 'Careless driving is driving in careless disregard for the safety of persons or property. Willful or wanton disregard is reckless driving, § 3736, which is a different offense with a six-month suspension.',
+    cite: '75 Pa.C.S. §§ 3714(a), 3736(a)',
+    url: at('75', '3714'),
+  },
+  /* ---- towing, 18 Pa.C.S. § 7332 ---- */
+  TOWED = [
+    {
+      key: true,
+      text: 'The section says “commits an offense” and sets fines. It names no grade and no jail term. Section 106(d) makes an offense declared a crime with no class a second-degree misdemeanor, and § 106(c) has the marks of a summary offense. Which one fits, and so whether a jail term or a gravity score applies, is for an attorney to settle. This app shows neither.',
+      cite: '18 Pa.C.S. §§ 106(c), (d), 7332(a) to (d)',
+      url: at('18', '7332'),
+    },
+    {
+      key: true,
+      text: 'The section is new. It applies to an offense on or after December 17, 2026.',
+      cite: 'Act 46 of 2026',
+      url: act(2026, 46),
+    },
+    {
+      text: 'It speaks of a “second or subsequent” violation and does not say how earlier ones are counted, or how far back. Only paragraph (d)(1) says “per violation.”',
+      cite: '18 Pa.C.S. § 7332(d)',
+      url: at('18', '7332'),
+    },
+  ],
+  IMPOUND = {
+    key: true,
+    text: 'For a third or later violation of subsection (b) or (c), an officer may also impound a tow truck that the operator owns, until the penalties are paid and a court finds that the operator complies.',
+    cite: '18 Pa.C.S. § 7332(d)(5)',
+    url: at('18', '7332'),
+  },
   FLAT = {
     text: `For a summary traffic offense with a maximum of 90 days or less, a court may impose a flat term since ${FLAT_DAY}. The rule does not rule out work release, or probation in place of jail, including probation with restrictive conditions.`,
     cite: '42 Pa.C.S. § 9756(c.2)',
@@ -164,6 +250,13 @@ const earlier = (then, cite, url) => ({
   cite,
   url,
 });
+/* “Underage” alone means alcohol here. Selling or giving it to a minor, a false ID and a DUI under 21 are other offenses, with lines of their own. */
+const DRINKING =
+    /^(?!.*\b(?:furnish|sell|sale|sold|giv|induc|false|fake|dui|dwi|driv|operat|sex|girl|boy))(?:.*\bunder[ -]?age\b\s*(?:$|(?:drink|alcohol|possess|consum|purchas|liquor|beer))|.*\bunder[ -]?21\b.*(?:drink|alcohol|liquor|beer)|.*\bminors? in possession\b|\s*mip\s*$|.*(?:purchase|consum|possess|transport)\w*.*(?:alcohol|liquor|beer|beverage).*\bminors?\b)/,
+  CARELESSLY = /careless/,
+  OPENED =
+    /\bopen(?:ed)?\s+(?:alcohol\w*\s+)?(?:containers?|alcohol|bottles?|beers?|liquor|cans?)\b|\bdrinking\s+(?:in|while)\b.*\b(?:car|vehicle|driving|truck)\b/,
+  TOWING = /\btow(?:ing|ed|s)?\b|\bimpound/;
 const summary = { cls: 'Summary', ogs: '', pog: '' },
   crimes = { ...summary, most: { days: 90 }, fine: 'Up to $300' };
 const LINES = [
@@ -244,6 +337,71 @@ const LINES = [
     find: /eligibility card|medicaid|medical assistance/,
   },
   ...[
+    ['(a)(5)', 'solicit to patronize'],
+    ['(a)(6)', 'procure for patron'],
+    ['(a)(7)', 'transport, procure or pay for transportation'],
+    ['(a)(8)', 'lease or permit a place for prostitution'],
+    ['(a)(9)', 'solicit or receive any benefit'],
+  ].flatMap(([para, words]) =>
+    [
+      ['compelled', 'compulsion'],
+      ['in-care', 'spouse, child, ward or someone in the actor’s care'],
+    ].map(([ground, what]) => ({
+      key: `promoting-${para[4]}-${ground}`,
+      cite: '18 Pa.C.S. § 3027' + para,
+      desc: `Promoting prostitution: ${words} (${what})`,
+      cls: 'F-3',
+      ogs: '9',
+      pog: 'POG2',
+      most: { years: 7 },
+      fine: 'Up to $15,000',
+      url: at('18', '3027'),
+      asks: ['compelled', 'inCare'],
+      answered: true,
+      notes: [
+        {
+          key: true,
+          provisional: true,
+          text: 'Provisional: the Commission lists this paragraph by the number of the offense and not for this ground, so gravity score 9 and prior offense group 2 are the default for a third-degree felony. It gives score 9 and group 3 to every other third-degree felony of § 3027. An attorney must confirm them.',
+          cite: '204 Pa. Code §§ 303a.3(a)(4), 303a.11(a)',
+          url: code('303a.11'),
+        },
+        {
+          key: true,
+          text: 'Two grounds make this a third-degree felony even on a first or second offense: the actor compels another to engage in or promote prostitution, or promotes the prostitution of the actor’s spouse, child or ward, or of anyone for whose care, protection or support the actor is responsible. No earlier offense is needed.',
+          cite: '18 Pa.C.S. § 3027(c)(1)(i)(B)–(C)',
+          url: at('18', '3027'),
+        },
+        {
+          key: true,
+          text:
+            ground === 'in-care'
+              ? 'The relationship already makes the grade, so the family points are not added for the same fact. If compulsion is proved too, whether both can count is for an attorney to settle.'
+              : 'If the grade rests on a relationship and not on compulsion, no family points are added for the same fact, and the score is 9.',
+          cite: '204 Pa. Code § 303a.3(b)(3), (5)(iv)',
+          url: code('303a.3'),
+        },
+      ],
+      find: /(?!)/,
+    })),
+  ),
+  ...[
+    ['harassment-contact', '(a)(1)', 'physical contact, or an attempt or threat of it'],
+    ['harassment-following', '(a)(2)', 'following the person in or about a public place'],
+    ['harassment-conduct', '(a)(3)', 'a course of conduct or repeated acts with no legitimate purpose'],
+  ].map(([key, para, words]) => ({
+    ...crimes,
+    key,
+    cite: '18 Pa.C.S. § 2709' + para,
+    desc: `Harassment: ${words} (summary offense)`,
+    url: at('18', '2709'),
+    asks: ['priorOrder'],
+    notes: [OUTSIDE, CRIMES_SUMMARY, ...HARASSED],
+    ordinary: true,
+    /* Cyber harassment has lines of its own in the listing, and sexual harassment is no offense under this section. */
+    find: /^(?!.*\b(?:cyber|sexual)).*\bharass/,
+  })),
+  ...[
     ['disorderly-fighting', '(a)(1)', 'fighting, threatening, or violent or tumultuous behavior'],
     ['disorderly-noise', '(a)(2)', 'unreasonable noise'],
     ['disorderly-language', '(a)(3)', 'obscene language or an obscene gesture'],
@@ -305,6 +463,22 @@ const LINES = [
     under: 150,
     within: '3929(a)',
   },
+  ...[
+    ['first', 'first violation', 'Up to $500', [1, 1]],
+    ['repeat', 'second or later violation', 'Up to $1,000', [2, Infinity]],
+  ].map(([step, which, fine, nth]) => ({
+    ...crimes,
+    key: 'underage-alcohol-' + step,
+    cite: '18 Pa.C.S. § 6308(a)',
+    desc: `Underage alcohol: a person under 21 who buys, tries to buy, drinks, has or knowingly carries it, ${which} (summary offense)`,
+    fine,
+    url: at('18', '6308'),
+    asks: [],
+    notes: [OUTSIDE, ...UNDERAGE],
+    find: DRINKING,
+    named: DRINKING,
+    nth,
+  })),
   {
     ...summary,
     key: 'suspended-first',
@@ -515,6 +689,140 @@ const LINES = [
     find: /reckless driv/,
   },
   {
+    ...summary,
+    key: 'careless-driving',
+    cite: '75 Pa.C.S. § 3714(a)',
+    desc: 'Careless driving: careless disregard for the safety of persons or property (summary offense)',
+    most: { none: true },
+    fine: '$25',
+    url: at('75', '3714'),
+    asks: [],
+    notes: [
+      OUTSIDE,
+      { ...NO_JAIL, key: true },
+      {
+        key: true,
+        text: 'If the violation unintentionally caused a death, the fine is $500 and the license is suspended for six months. If it unintentionally caused serious bodily injury, the fine is $250 and the suspension is three months. Each has a line of its own here.',
+        cite: '75 Pa.C.S. §§ 1532(b)(1), (5), 3714(b), (c)',
+        url: at('75', '3714'),
+      },
+      {
+        text: 'The $25 is the fine for a violation of the Vehicle Code that has no other penalty. Costs come on top of it.',
+        cite: '75 Pa.C.S. § 6502(a)',
+        url: at('75', '6502'),
+      },
+      CARELESS,
+    ],
+    find: CARELESSLY,
+  },
+  ...[
+    ['death', '(b)', 'a death', '$500', 'homicide by vehicle, § 3732, needs recklessness or gross negligence'],
+    [
+      'injury',
+      '(c)',
+      'serious bodily injury',
+      '$250',
+      'aggravated assault by vehicle, § 3732.1, needs recklessness or gross negligence',
+    ],
+  ].map(([key, para, what, fine, other]) => ({
+    ...summary,
+    key: 'careless-driving-' + key,
+    cite: '75 Pa.C.S. § 3714' + para,
+    desc: `Careless driving: unintentionally caused ${what} (summary offense)`,
+    most: { none: true },
+    fine,
+    url: at('75', '3714'),
+    asks: [],
+    notes: [
+      OUTSIDE,
+      { ...NO_JAIL, key: true },
+      CARELESS,
+      {
+        text: `The harm has to be a result of the violation and unintended. A charge of ${other}.`,
+        cite: `75 Pa.C.S. §§ 3714${para}, ${key === 'death' ? '3732' : '3732.1'}(a)`,
+        url: at('75', key === 'death' ? '3732' : '3732.1'),
+      },
+    ],
+    find: CARELESSLY,
+  })),
+  {
+    ...summary,
+    key: 'open-container',
+    cite: '75 Pa.C.S. § 3809(a)',
+    desc: 'Open container: an open alcoholic drink, or drinking alcohol or using a controlled substance, in a vehicle on a highway (summary offense)',
+    most: { none: true },
+    fine: '$25',
+    url: at('75', '3809'),
+    asks: [],
+    notes: [
+      OUTSIDE,
+      { ...NO_JAIL, key: true },
+      {
+        key: true,
+        text: 'It reaches the driver and any occupant. It leaves out a passenger in the passenger area of a vehicle used mainly to carry people for pay, such as a bus, taxi or limousine, and a person in the living quarters of a house coach or house trailer.',
+        cite: '75 Pa.C.S. § 3809(a), (b)',
+        url: at('75', '3809'),
+      },
+      {
+        text: 'It stands in the chapter on DUI, but it is no DUI. The list for habitual offenders leaves § 3809 out by name, and the schedule of points does not name it. Check a DUI charge from the same stop on its own.',
+        cite: '75 Pa.C.S. §§ 1535(a), 1542(b)(1.1), 3806(a)',
+        url: at('75', '1542'),
+      },
+      {
+        text: 'The $25 is the fine for a violation of the Vehicle Code that has no other penalty. Costs come on top of it.',
+        cite: '75 Pa.C.S. § 6502(a)',
+        url: at('75', '6502'),
+      },
+    ],
+    find: OPENED,
+    named: OPENED,
+  },
+  ...[
+    [
+      'terms',
+      '(a)',
+      'Unlawful towing: no public address, registration, or posted name, fees and hours',
+      'Up to $750 for each violation',
+      'Up to $1,500',
+    ],
+    [
+      'scene',
+      '(b)',
+      'Unlawful towing: at a crash, with no written notice, without being summoned, or with a signature as a condition',
+      'Up to $2,500',
+      'Up to $5,000',
+    ],
+    [
+      'keeping',
+      '(c)',
+      'Unlawful towing: refusing release, an itemized bill, a form of payment or an inspection, or fees not posted',
+      'Up to $2,500',
+      'Up to $5,000',
+    ],
+  ].flatMap(([key, para, words, once, again]) =>
+    [
+      ['first', 'first violation', once, [1, 1]],
+      ['repeat', 'second or later violation', again, [2, Infinity]],
+    ].map(([step, which, fine, nth]) => ({
+      key: `towing-${key}-${step}`,
+      cite: '18 Pa.C.S. § 7332' + para,
+      desc: `${words} (${which})`,
+      cls: '',
+      ogs: '',
+      pog: '',
+      most: { words: 'The statute names no jail term' },
+      fine,
+      url: at('18', '7332'),
+      asks: [],
+      from: '12/17/2026',
+      fineOnly: true,
+      notes: [...TOWED, ...(para !== '(a)' && step === 'repeat' ? [IMPOUND] : [])],
+      find: TOWING,
+      named: TOWING,
+      nth,
+    })),
+  ),
+  {
     key: 'pfa-contempt',
     cite: '23 Pa.C.S. § 6114',
     desc: 'Indirect criminal contempt: violation of a protection from abuse order',
@@ -554,7 +862,7 @@ const entryOf = l => ({
   pog: l.pog,
   me: '',
   errata: 0,
-  eff: '',
+  eff: l.from || '',
   act: '',
   note: null,
   group: '',
@@ -564,6 +872,9 @@ const entryOf = l => ({
   grade: l.cls === 'Summary' ? 'summary' : l.cls.toLowerCase(),
   asks: l.asks,
   notes: l.notes,
+  ...(l.answered && { answered: true }),
+  ...(l.ordinary && { ordinary: true }),
+  ...(l.fineOnly && { fineOnly: true }),
 });
 const BY = new Map(LINES.map(l => [PREFIX + l.key, l])),
   ENTRY = new Map(LINES.map(l => [PREFIX + l.key, entryOf(l)]));
@@ -608,7 +919,7 @@ export const idOf = spec =>
 const sectionOf = cite => String(cite).replace(/(§§?\s*[\d.-]*\d).*$/, '$1');
 export const offered = list => {
   const listed = new Set(list.filter(x => !x.removed).map(x => sectionOf(x.cite)));
-  return ownLines().filter(e => e.cls === 'Summary' || !listed.has(sectionOf(e.cite)));
+  return ownLines().filter(e => !e.answered && (e.cls === 'Summary' || !listed.has(sectionOf(e.cite))));
 };
 
 /* ---- in a search ---- */

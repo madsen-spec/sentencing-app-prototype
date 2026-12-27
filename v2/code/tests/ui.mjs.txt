@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The app in real browser engines: WebKit (iPhone, iPad) and Chromium (Android). Needs a fresh `npm run build`.
    usage: node tests/ui.mjs [webkit|chromium] [only-regex]   With no engine, both run side by side. PAGES=2 opens fewer pages at a time, for a busy computer.
    DIST=dist-web runs it on the public test version (npm run build:web), with the tests of its line at the top and of the browser's Back.
@@ -116,6 +116,7 @@ async function look(p, q, n = 0) {
   await p.waitForSelector('.detail');
 }
 const text = async (p, s) => (await p.locator(s).first().innerText()).replace(/\u2060/g, '').replace(/\u00a0/g, ' ');
+const plainOf = t => t.replace(/\s+/g, ' ').trim();
 const shut = async p => {
   await p.keyboard.press('Escape');
   await p.waitForSelector('.sheet', { state: 'detached' });
@@ -285,7 +286,7 @@ test('nicknames, numbers and typing mistakes find the charge', async () => {
   await p.waitForSelector('.hint');
   assert.equal(
     (await p.locator('.hint').innerText()).replace(/\u2060/g, '').replace(/\s+/g, ' '),
-    'No line lists § 3735(a)(1)(iii). These are the lines under § 3735(a)(1).',
+    'No exact match. Related sections are shown for reference. You entered § 3735(a)(1)(iii). These are the lines under § 3735(a)(1). Open one to check it before you add it.',
   );
   assert.equal(await p.locator('.line').count(), 2);
   await find(p, '780-115');
@@ -377,7 +378,8 @@ test('a case of version 0.1.2 opens on the right charge after the list changes, 
     fact = { inchoate: false, dw: 'none', school: false, gang: false, gangConfirmed: false, dv: false, underlying: '' },
     /* As that version wrote it: a number that no longer fits, with the words of the line. */
     one = (uid, line) => ({ uid, spec: { offense: 635 }, line, facts: fact, own: null, counted: true });
-  await add(p, 'retail theft');
+  /* A line of the listing. Since December 27 a search for retail theft alone begins with the summary offense, which the listing does not have [C01]. */
+  await add(p, 'retail theft 3rd offense');
   await p.waitForFunction(() => sessionStorage['colloquy2.current']);
   const { line } = await p.evaluate(() => JSON.parse(sessionStorage['colloquy2.current']).charges[0]),
     c = {
@@ -448,10 +450,13 @@ test('client details move the right rows to the top', async () => {
     ['Not a U.S. citizen', 'Owns firearms', 'Licensed or regulated work', 'Custody case'],
     ['nursing', 'job:ems', 'job:rideshare'],
   );
-  assert.match(
-    await text(p, '[data-id=about]'),
-    /Not a U\.S\. citizen, owns firearms, custody case, nursing, EMS certification, ride-share driving/i,
-  );
+  /* Since the repair of December 27 the closed row counts the private answers and never names them, because someone beside the person can read it [C04]. The answers themselves stand in the sheet. */
+  assert.equal(plainOf(await text(p, '[data-id=about]')), 'About the defendant 4 private answers saved');
+  await p.locator('[data-id=about]').click();
+  for (const x of ['Not a U.S. citizen', 'Owns firearms', 'Licensed or regulated work', 'Custody case'])
+    assert.equal(await says(p, x).getAttribute('aria-checked'), 'true', x);
+  for (const w of [/Nursing/, /EMS certification/, /Ride-share driving/i]) assert.match(await text(p, '.sheet'), w);
+  await shut(p);
   const rows = await text(p, 'section:has(> h2:text-is("For this defendant"))');
   for (const w of ['Immigration', 'Firearms', 'Nursing', 'Child custody']) assert.match(rows, new RegExp(w));
   assert.match(rows, /Pennsylvania and federal bans/);
@@ -467,7 +472,7 @@ test('court view: pages, check marks, arrow keys, Escape and focus', async () =>
   assert.equal(await p.locator('.toast').count(), 0);
   assert.match(await text(p, '.court header'), /Charge 1 of 2/);
   await p.locator('.page').first().locator('.say button').first().click();
-  assert.equal(await p.locator('.say [aria-pressed=true]').count(), 1);
+  assert.equal(await p.locator('.say [aria-checked=true]').count(), 1);
   assert.ok(await p.evaluate(() => document.activeElement.closest('.court')), 'focus is in court view');
   await p.keyboard.press('ArrowRight');
   await p.waitForFunction(() => /Charge 2/.test(document.querySelector('.court header').innerText));
@@ -772,7 +777,8 @@ test('an open sheet stays open when a tablet is turned', async () => {
   }
   await p.locator('.sheet .btn', { hasText: 'Save' }).click();
   await p.waitForSelector('.sheet', { state: 'detached' });
-  assert.match(await text(p, '[data-id=about]'), /Owns firearms/i);
+  /* The row counts the answers and does not name them [C04]. */
+  assert.match(await text(p, '[data-id=about]'), /1 private answer saved/);
   await close(p);
 });
 test('phone gestures: a swipe from the left edge goes back, and the keyboard moves the tabs aside', async () => {
@@ -897,7 +903,8 @@ test('one charge can carry its own prior record score, on its page and in court'
   await p.locator('.detail .prs button').nth(4).click();
   const big = await text(p, '.detail .big strong');
   await court(p);
-  assert.match(await text(p, '.page:nth-of-type(1) .cap'), /Prior record score 4, for this charge only/);
+  /* The score and its basis stand in the first line of the page, with the statute, since the repair of December 27 [C07]. */
+  assert.match(await text(p, '.page:nth-of-type(1) .where'), /PRS 4, for this charge only/);
   assert.match(await p.locator('.page').first().locator('.prs [aria-current=true] .n').innerText(), /Score\s4/);
   assert.match(await p.locator('.page').nth(1).locator('.prs [aria-current=true] .n').innerText(), /Score\s1/);
   await p.keyboard.press('Escape');
@@ -1061,6 +1068,8 @@ test('the hatched part of the bar is as tall as the bar, and the widest figure i
     await p.locator('.prs button').nth(4).click();
     await court(p);
     assert.equal(await text(p, '.giant strong'), '48–120');
+    /* The scale waits behind its name since the repair of December 27 [C02]. */
+    await p.locator('.page:not([inert]) .scale-fold .fold').click();
     assert.equal((await box('.track .over')).height, (await box('.track')).height, size);
     const right = await p.evaluate(() => {
       const g = document.createRange();
@@ -1078,6 +1087,7 @@ if (eng === 'chromium')
     await p.emulateMedia({ forcedColors: 'active' });
     await look(p, 'burglary');
     await p.locator('.prs button').nth(2).click();
+    await p.locator('.detail .scale-fold .fold').click(); // the scale waits behind its name since the repair of December 27 [C02]
     for (const s of ['.prs', '.segmented'])
       assert.notEqual(await color(s + ' [aria-checked=true]'), await color(s + ' [aria-checked=false]'), s);
     assert.notEqual(await color('.track .std'), await color('.track'));
@@ -1454,7 +1464,8 @@ const WALK = [
     'offer',
     async p => {
       await row(p, 'Compare with an offer').click();
-      await p.locator('.line .state').nth(0).click();
+      /* In an offer the outcome is a line of its own under each charge [C06]. */
+      await p.locator('.line [data-outcome]').nth(0).click();
       await p.waitForSelector('.sheet');
     },
   ],
@@ -1594,8 +1605,8 @@ function audit(big) {
             if (line(end + 1, end + 2).top > line(at, at + 1).bottom - 2)
               out.push('a dot left at the end of a line: ' + id(e));
           } else if (line(end - 4, end).top > line(at, at + 3).bottom - 2) {
-            /* On the smallest phone in double type a date can be wider than its column. There it may break, and only before its year. */
-            const tight = innerWidth / parseFloat(getComputedStyle(de).fontSize) <= 11.5,
+            /* On a phone in double type a date can be wider than its column. There it may break, and only before its year. At 390 points it was cut inside the year until the repair of December 27, 2026. */
+            const tight = innerWidth / parseFloat(getComputedStyle(de).fontSize) <= 12.5,
               day = line(end - 6, end - 5).top < line(at, at + 3).bottom - 2,
               year = line(end - 4, end - 3).top === line(end - 1, end).top;
             if (!tight || !day || !year) out.push('a date over two lines: ' + id(e));
@@ -1630,7 +1641,7 @@ function audit(big) {
   const flat = words.filter(
     ([e]) =>
       !e.closest(
-        '.tops, .bar, .searchbar, .mx-score, .tabs, .toast-box, thead, .sheet-head, .sheet-acts, .court > header',
+        '.tops, .bar, .searchbar, .mx-score, .mx-at, .side-pin, .tabs, .toast-box, thead, .sheet-head, .sheet-acts, .court > header',
       ) && !slides(e),
   );
   let hits = 0;
@@ -1998,7 +2009,8 @@ test('the heading over the scores fits a small phone at twice the usual type', a
   for (const width of [280, 320, 360]) {
     const p = await open('small', { big: 200 });
     await size(p, width, 653);
-    await look(p, 'retail theft');
+    /* A charge with a range. A search for retail theft alone now begins with the summary offense, which has no score row [C01]. */
+    await look(p, 'retail theft 3rd offense');
     await p.waitForSelector('.detail .prs');
     const over = await p.evaluate(() => {
       const d = document.scrollingElement;

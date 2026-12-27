@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { native } from '../platform.js';
 /* What opens in place of the app when its rules and its calculator come from different versions (fit.js). It shows no figure, and it opens no case. */
 export const Unfit = ({ files }) => (

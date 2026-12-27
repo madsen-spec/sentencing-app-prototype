@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useRef, useState } from 'preact/hooks';
 import { Minus, Plus, Calculator, CalendarClock, ShieldCheck, Info, SunMoon } from 'lucide-preact';
 import { useStore, useHeld, useDraft, dropDraft, askScore, settings } from '../store.js';
@@ -279,7 +279,12 @@ function Data({ onClose }) {
             : 'Lookups run in this browser. The app has no account and no analytics, and it sends nothing you type or choose.'}
         </p>
         <p>
-          <b>Use made-up facts only.</b> No real name, initials, docket number or other identifying fact.
+          <b>Fictional cases only.</b> Use made-up facts: no real name, initials, docket number or other identifying
+          fact.{' '}
+          {native
+            ? 'Anyone who can open this app may see what is kept.'
+            : 'This browser can restore a session. Anyone with access to this browser profile may see what is kept.'}{' '}
+          Saving a PDF makes a separate copy that erasing here cannot remove.
         </p>
         <h3>What is kept, and where</h3>
         <ul>

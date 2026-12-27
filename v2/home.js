@@ -363,13 +363,17 @@ const frame = () => {
   const box = document.createElement('div'),
     past = document.createElement('a'),
     f = document.createElement('iframe'),
-    p = document.createElement('p');
+    p = document.createElement('p'),
+    own = document.createElement('a');
   past.href = '#try';
   past.className = 'skip';
   past.textContent = 'Skip the app and go to the things to try';
   f.src = './app/';
   f.title = 'The app, at phone size';
-  p.textContent = 'This is the app at phone size. Tap it to try it.';
+  /* The way in when the frame stays empty, for one because a browser blocks it. */
+  own.href = './app/';
+  own.textContent = 'open it on a page of its own';
+  p.append('This is the app at phone size. Tap it to try it, or ', own, '.');
   box.append(past, f, p);
   $('#phone').append(box);
 };

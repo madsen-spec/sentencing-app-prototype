@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A new DUI after a conviction for DUI after diversion, 75 Pa.C.S. § 3802(h)(1), and what the entered matters say about a DUI line.
  *
  * Such a conviction raises the next DUI above the ordinary second or third offense: the grade, § 3803, the minimum and the fine, § 3804, and the order of the sentences, § 3804(c.2).
@@ -173,13 +173,26 @@ function sentence(k, set, grades, needs, fits) {
       : upTo(low) + '.'
   } ${term}${missing}`;
 }
+/* Decision A04: both scores are shown to counsel, and neither is adopted until the Commission lists the offense or says which one applies. */
+const NEITHER =
+    'Guideline score needs confirmation. The two ranges illustrate different assumptions. Neither is an adopted score.',
+  WHICH = (low, high) =>
+    `OGS ${low} is the DUI omnibus score for a one-year minimum. OGS ${high} adds the point for a later offense.`;
 /* Where the score of the raised result comes from. */
-function scoreNote(ogs, floor, grade, later) {
+function scoreNote(ogs, floor, grade, doubt) {
+  if (doubt)
+    return {
+      key: true,
+      text: `${NEITHER} ${WHICH(
+        Math.min(ogs, doubt),
+        Math.max(ogs, doubt),
+      )} The Commission has not listed this offense.`,
+      cite: '204 Pa. Code §§ 303a.3(a)(4), 303a.11(c)',
+      url: INFLUENCE.url,
+    };
   const plain = influence(75, floor),
     why =
-      later && ogs > plain
-        ? 'a one-year minimum, with one point more because this is a third offense. Whether that point applies here is open'
-        : ogs > plain
+      ogs > plain
         ? GRADES[grade].words
         : floor.y
         ? 'a one-year minimum'
@@ -236,7 +249,9 @@ export function duiResults(a, row, info, { f, started, add, rule }) {
         : 'neither earlier conviction is under § 3802(h)(1)';
   Object.keys(grades).forEach((grade, i) => {
     /* The printed score stays if it is the higher one, § 303a.3(a)(4)(iii)(B). */
-    const ogs = Math.max(influence(75, floor, grade, set.later), Number(row.entry.ogs) || 0);
+    const ogs = Math.max(influence(75, floor, grade, set.later), Number(row.entry.ogs) || 0),
+      /* The score with that point the other way: whether it belongs to a one-year minimum is not settled. */
+      doubt = floor.y ? influence(75, floor, grade, set.later ? 0 : 1) : 0;
     add({
       id: i ? 'dui-h1-up' : 'dui-h1',
       family: 'dui',
@@ -263,13 +278,18 @@ export function duiResults(a, row, info, { f, started, add, rule }) {
       fine: fineOf(set, grade) + (/, plus .*$/.exec(info.short.fine) || [''])[0],
       stack: { with: 'all', cite: '75 Pa.C.S. § 3804(c.2)', url: PENALTY },
       moves: ['maximum', 'minimum', 'range', 'probation', 'fine'],
+      /* The same doubt as in scoreNote(), in short for the range in the totals, where the notes of the charge do not stand. */
+      ...(doubt && { ogsElse: String(doubt) }),
+      unsure: doubt
+        ? `${NEITHER} ${WHICH(Math.min(ogs, doubt), Math.max(ogs, doubt))} 204 Pa. Code § 303a.11(c).`
+        : `Gravity score not settled: ${ogs} from the DUI omnibus table. 204 Pa. Code § 303a.11(c).`,
       needs: i ? [...needs, 'which of the two grades the court applies'] : needs,
       asks: ['history'],
       still: 'The judge counts the earlier offenses at sentencing, from the record. § 3806(b)(2).',
       proof: 'The judge counts the earlier offenses at sentencing, from the record. § 3806(b)(2).',
       ...(!i && {
         say: sentence(k, set, grades, needs, fits),
-        more: [scoreNote(ogs, floor, grade, set.later), HOME, ...(+row.prs > 0 && f.outDui !== 'yes' ? [COUNTED] : [])],
+        more: [scoreNote(ogs, floor, grade, doubt), HOME, ...(+row.prs > 0 && f.outDui !== 'yes' ? [COUNTED] : [])],
       }),
       cite,
       url: GRADING,
@@ -357,6 +377,12 @@ function deathNote(row) {
           }. Without one the offense is a second-degree felony with at least 3 years for each death. Use that line, or correct the entries.`,
           cite: '75 Pa.C.S. § 3735(a)(1)(i), (a)(2)',
           url: KILLED,
+          misfit: {
+            why: `This line is for a person with an earlier DUI matter, and ${
+              h.dui === 'none' ? 'you entered none' : 'nothing you entered counts as one'
+            }.`,
+            short: 1,
+          },
         };
   if (one.answer === 'no') return null;
   return one.answer === 'yes'
@@ -366,6 +392,10 @@ function deathNote(row) {
         text: `You entered an earlier DUI matter that came before this sentence. The offense is then ${then}. Use the line marked “prior DUI.”`,
         cite,
         url: KILLED,
+        misfit: {
+          why: 'This line is for a person with no earlier DUI matter, and you entered one that came before this sentence.',
+          short: 0,
+        },
       }
     : {
         key: true,
@@ -378,6 +408,7 @@ function deathNote(row) {
 }
 
 /* ---- what the entered matters say about the line ---- */
+/* misfit: the line and the entries cannot both be right. why: that, in words for the notice in place of the figures (dui-lines.mjs). short: how many more earlier offenses the line asks for than the entries give. Another drive in the same case could be one of them. */
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'],
   NTH = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'],
   priors = n => `${COUNT[n] || n} prior offense${n > 1 ? 's' : ''}`,
@@ -396,7 +427,7 @@ function numberNote(k, row, f) {
     ]
       .filter(Boolean)
       .join('; '),
-    note = text => ({ stop: true, key: true, text, cite, url: PRIOR });
+    note = (text, misfit) => ({ stop: true, key: true, text, cite, url: PRIOR, misfit });
   /* The Commission prints § 3802(h)(1) for a first offense after diversion only. Two ordinary prior offenses besides make it a third offense as well. */
   if (k.n === 'h')
     return low < 2
@@ -405,6 +436,12 @@ function numberNote(k, row, f) {
           `What you entered comes to ${low < high ? 'at least ' : ''}${priors(
             low,
           )}, so this is also a third or later offense. This line is for a first offense after diversion. Sections 3803 and 3804 then set a higher grade and minimum, which are not calculated here.${why}`,
+          {
+            why: `This line is for a first offense after diversion. What you entered comes to ${
+              low < high ? 'at least ' : ''
+            }${priors(low)}, so this is also a third or later offense, with a higher grade and minimum.${why}`,
+            short: 0,
+          },
         );
   const need = k.n - 1,
     less = high < need,
@@ -422,10 +459,9 @@ function numberNote(k, row, f) {
           cite,
           url: PRIOR,
         };
+  const comes = `What you entered comes to ${known ? '' : less ? 'at most ' : 'at least '}${priors(less ? high : low)}`;
   return note(
-    `What you entered comes to ${known ? '' : less ? 'at most ' : 'at least '}${priors(
-      less ? high : low,
-    )}, so this is ${known && low ? offense(low + 1) : 'not ' + offense(k.n)}${
+    `${comes}, so this is ${known && low ? offense(low + 1) : 'not ' + offense(k.n)}${
       less ? ', unless another DUI in this case counts too' : ''
     }.${why} ${
       !known
@@ -434,6 +470,12 @@ function numberNote(k, row, f) {
         ? 'Use the line with that number, or correct the entries.'
         : 'Use the line for a first offense, or correct the entries.'
     }`,
+    {
+      why: `This line is for ${offense(k.n)}${k.more ? ' or a later one' : ''}. ${
+        c.said === 'none' ? 'You answered that there is no earlier DUI matter' : comes
+      }, ${known ? 'which makes this ' + offense(low + 1) : 'so this cannot be ' + offense(k.n)}.${why}`,
+      short: less ? need - high : 0,
+    },
   );
 }
 /* § 3803(a)(3): an earlier conviction for homicide by vehicle while DUI makes any DUI a third-degree felony, without a limit in time. The list has lines of their own for that. */
@@ -441,7 +483,14 @@ function homicideNote(k, row, f) {
   const h = row.history || {},
     l = mattersOf(h),
     hit = l.find(x => x.what === '3735'),
-    note = text => ({ stop: true, key: true, text, cite: '75 Pa.C.S. § 3803(a)(3)', url: GRADING });
+    note = (text, why) => ({
+      stop: true,
+      key: true,
+      text,
+      cite: '75 Pa.C.S. § 3803(a)(3)',
+      url: GRADING,
+      ...(why && { misfit: { why, short: 0 } }),
+    });
   if (k.n === 'h') return null;
   if (hit && !k.killed && !(k.level === 'C' && k.n > 2)) {
     const before = hit.convicted && f.offenseDate && hit.convicted < f.offenseDate;
@@ -449,11 +498,14 @@ function homicideNote(k, row, f) {
       `You entered an earlier conviction for homicide by vehicle while DUI. ${
         before ? 'It makes' : 'If it came first, it makes'
       } this a third-degree felony, however long ago it was. Use the line marked “prior conviction 75-3735.”`,
+      before &&
+        'You entered a conviction for homicide by vehicle while DUI that came before this offense. It makes this a third-degree felony, however long ago it was. This line is for a person without one.',
     );
   }
   if (k.killed && (h.dui === 'none' || (h.dui === 'some' && l.length && !hit && l.every(x => x.what))))
     return note(
       'This line is for a person with an earlier conviction for homicide by vehicle while DUI, and you entered none. Add it, or use the ordinary line.',
+      'This line is for a person with an earlier conviction for homicide by vehicle while DUI, and you entered none.',
     );
   return null;
 }
@@ -470,6 +522,7 @@ function chargeNote(k, row, f) {
       text: 'This line does not fit what you entered. ' + why,
       cite,
       url: OFFENSE,
+      misfit: { why: 'This line is for DUI after diversion. ' + why, short: 0 },
     });
     if (D && D < ACT58)
       return wrong(

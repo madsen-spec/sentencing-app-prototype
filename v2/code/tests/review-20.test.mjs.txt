@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 20 [D14, D11, D12, B09]. What an erase leaves in the store, what an old window can write back, and what a PDF is called and said to hold before it is made. The storage tests use a store in memory whose keys can be made to refuse a write or a removal. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

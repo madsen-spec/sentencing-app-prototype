@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The charge sheet's arithmetic: what the added charges come to if they run together, and if they run one after another.
  * Pure: no DOM, storage or requests. It adds the figures each charge already shows and decides no merger.
  *  - Consecutive minimums add up, and so do consecutive maximums: 42 Pa.C.S. § 9757; 204 Pa. Code § 303a.1(d) (aggregate).

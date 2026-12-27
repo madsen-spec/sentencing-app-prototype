@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What an answer in the app does to a rule that waits for it. A rule names its question in metBy, and the entry here reads the answer from the charge, the case or the person.
  *
  * Each entry returns { answer, why, cite, needs }:
@@ -8,6 +8,7 @@
  * A 'yes' with waits: true is met as far as the answers go, while someone still has to act or another fact is open. The rule stays on “depends,” with its own needs.
  * It may also return status, where the answer calls for a label of its own, and say: { title, text, needs, bars, duration, relief }, the rule's own words with the answer worked in, such as the day on which a bar ends.
  * An entry can carry across(row, rows, s), for words that turn on every count in the case that waits for the same answer. It returns those words, and status and needs where they change. consequences.mjs asks it in together().
+ * An 'open' with instead: true takes the place of the rules named in insteadOf, where the answers leave only this one or nothing.
  * A blank is never a “no.”
  *
  * s: the subject of consequences.mjs (subjectOf). row: the charge, with row.facts, row.history and row.person. r: the rule that asks.
@@ -18,10 +19,14 @@ import { WORK } from './work.mjs';
 import { childAnswer, homeBar, rolesOf } from './duties.mjs';
 import { DIVERSION } from './diversion.mjs';
 import { REMOVAL } from './removal.mjs';
+import { QUALIFYING } from './qualifying.mjs';
 const OPEN = { answer: 'open' },
   YES = { answer: 'yes' };
 const NONE_LISTED = 'You answered that there is no earlier conviction for an offense listed in § 9799.14.',
-  NONE_OLDER = 'You answered that there is none under the older registration law.';
+  NONE_OLDER = 'You answered that there is none under the older registration law.',
+  listed = row => priors(row.history, 'sexual', (row.facts || {}).offenseDate),
+  /* “None” is taken only while no saved ruling says otherwise. */
+  noneListed = row => (row.history || {}).sexual === 'none' && !listed(row).conflict;
 export const ANSWERS = {
   /* The charge says that the victim is a family or household member. The switch is about a completed crime. */
   family: s => (s.family && !s.inchoate ? YES : OPEN),
@@ -31,7 +36,19 @@ export const ANSWERS = {
   tier: s => (s.tier.answer === 'yes' ? YES : OPEN),
   /* An earlier conviction for an offense listed in 42 Pa.C.S. § 9799.14. Entered convictions are not proof, so they never turn the rule into “applies.” */
   'prior-sexual': (s, row) => {
-    const h = priors(row.history, 'sexual', (row.facts || {}).offenseDate);
+    const h = listed(row);
+    if (h.conflict)
+      return {
+        answer: 'open',
+        status: 'review',
+        needs: 'the court’s ruling on earlier convictions stands',
+        say: {
+          title: 'Repeat sexual offender: held back until a conflict is resolved',
+          text: 'A saved court ruling counts more earlier convictions than the answers entered here allow. Until someone settles which is right, no result under § 9718.2 is shown.',
+          duration: 'Held back',
+          held: true,
+        },
+      };
     return h.can.length === 1 && !h.can[0]
       ? {
           answer: 'no',
@@ -47,7 +64,7 @@ export const ANSWERS = {
   /* The two-conviction rules. § 9799.14(d)(16): a Tier I or II offense becomes Tier III after an earlier listed conviction. A ruling on § 9718.2 says nothing about it, and for
      §§ 901 to 903 the crime that was aimed at can put the count on Tier III by itself. */
   'prior-registrable': (s, row) =>
-    s.tier.ask !== 'object' && (row.history || {}).sexual === 'none'
+    s.tier.ask !== 'object' && noneListed(row)
       ? { answer: 'no', why: NONE_LISTED, cite: '42 Pa.C.S. § 9799.14(d)(16)' }
       : OPEN,
   /* § 9799.14(d)(17): one present conviction and one under the older law, § 9799.55, whose list is not the list of § 9799.14. */
@@ -57,7 +74,7 @@ export const ANSWERS = {
       : OPEN,
   /* Either of the two. */
   'prior-either': (s, row) =>
-    s.tier.ask !== 'object' && (row.history || {}).sexual === 'none' && (row.history || {}).older === 'none'
+    s.tier.ask !== 'object' && noneListed(row) && (row.history || {}).older === 'none'
       ? { answer: 'no', why: NONE_LISTED + ' ' + NONE_OLDER, cite: '42 Pa.C.S. § 9799.14(d)(16), (17)' }
       : OPEN,
   /* Approval of a foster or adoptive home. The applicant is barred at any age. A person who lives there counts from the age of 18 and from 30 days in one calendar year. */
@@ -95,4 +112,6 @@ export const ANSWERS = {
   ...WORK,
   ...DIVERSION,
   ...REMOVAL,
+  /* The sentence that keeps a Drug Act conviction inside “qualifying offense.” */
+  ...QUALIFYING,
 };

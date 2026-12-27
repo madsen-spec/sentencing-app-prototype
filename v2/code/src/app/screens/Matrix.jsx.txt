@@ -1,19 +1,25 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { flushSync } from 'preact/compat';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { useStore, useHeld, set } from '../store.js';
 import { matrix } from '../data.js';
 import { blankFactsOf, caseView, cellText, cellWords, charge, hoursOf, HOURS, nb, plainText } from '../model.js';
 import { LEVELS, AGGMIT, LEVEL_CITE } from '../../data/text.js';
-import { AggMit, Cite, PrsStrip, Segmented, Sheet, Whole } from '../ui.jsx';
+import { AggMit, Cite, Dots, PrsStrip, Segmented, Sheet, Stamp, Whole } from '../ui.jsx';
 import { UnlistedScores } from './Unlisted.jsx';
 import { bring, tap } from '../platform.js';
-import { tight, useRoom } from '../room.js';
-import { sayCell } from '../spoken.js';
+import { tight, useRoom, useTall } from '../room.js';
+import { nameCell, sayCell, whose } from '../spoken.js';
 
 const SCORES = [0, 1, 2, 3, 4];
 /* How the matrix is shown, and the cell chosen last with the case it was chosen in. A change of the case starts again at its first charge. */
 const kept = { of: '', at: null, form: null };
+/* Second-degree murder by an adult: the row still prints life without parole, and Commonwealth v. Lee ended it as an automatic sentence. */
+const REVIEW = {
+  row: 'Second-degree murder: not automatic. Individual review required.',
+  says: 'Second-degree murder requires individual review. The printed life-without-parole entry cannot be applied automatically. Check culpability, procedural posture and current authority.',
+  cite: 'Commonwealth v. Lee, 357 A.3d 356, 395–97 (Pa. 2026); Commonwealth v. Collado, 2026 PA Super 269, slip op. 13–16',
+};
 /* Brings the chosen cell under the headers of its row and its column. */
 export function showCell() {
   const el = document.querySelector('.mx [aria-current]'),
@@ -85,14 +91,21 @@ export function Matrix() {
           kept.at = [r.ogs, p];
           setCell({ ...c, ogs: r.ogs, prs: p, ids: m });
         }}
-        aria-label={`OGS ${r.ogs}, PRS ${p}: ${sayCell(c.text)}, level ${c.level}${
+        aria-label={`OGS ${r.ogs}, PRS ${p}: ${nameCell(r.ogs, c.text)}, level ${c.level}${
           m ? ', charge ' + m.join(', ') : ''
         }`}
       >
         <i class="lvl" aria-hidden="true">
           {c.level}
         </i>
-        {form === 'one' ? <span>{long(c.text)}</span> : printed(c.text)}
+        {form === 'one' ? (
+          <span>
+            {long(c.text)}
+            {r.ogs === 'H5' && <small>{nb(REVIEW.row)}</small>}
+          </span>
+        ) : (
+          printed(c.text)
+        )}
         {m && (
           <em>
             {form === 'one' && 'Charge '}
@@ -112,6 +125,7 @@ export function Matrix() {
             What the letters mean
           </button>
         </p>
+        <Stamp />
       </header>
       <div class="mx-form">
         <Segmented
@@ -146,6 +160,19 @@ export function Matrix() {
           </div>
         )}
       </div>
+      {!none && (
+        <Chosen
+          list={[
+            whose(marks[ogs + '|' + prs], s.current),
+            nb('OGS ' + ogs),
+            nb('PRS ' + prs),
+            nb(brief(matrix.rows.find(r => r.ogs === ogs).cells[prs].text) + (ogs === 'H5' ? ' as printed' : '')),
+            ogs === 'H5'
+              ? 'not automatic, individual review required'
+              : /RC/.test(matrix.rows.find(r => r.ogs === ogs).cells[prs].text) && 'check RC eligibility',
+          ]}
+        />
+      )}
       {form === 'one' ? (
         <>
           <div class="mx-score">
@@ -180,14 +207,23 @@ export function Matrix() {
             </thead>
             <tbody>
               {matrix.rows.map((r, i) => (
-                <tr>
-                  <th scope="row" class={r.ogs === ogs ? 'on' : ''}>
-                    <span>{r.ogs}</span>
-                  </th>
-                  {shown.map(p => (
-                    <td>{one(r, i, p)}</td>
-                  ))}
-                </tr>
+                <>
+                  <tr>
+                    <th scope="row" class={r.ogs === ogs ? 'on' : ''}>
+                      <span>{r.ogs}</span>
+                    </th>
+                    {shown.map(p => (
+                      <td>{one(r, i, p)}</td>
+                    ))}
+                  </tr>
+                  {r.ogs === 'H5' && (
+                    <tr class="mx-note">
+                      <td colSpan={1 + shown.length}>
+                        <small>{nb(REVIEW.row)}</small>
+                      </td>
+                    </tr>
+                  )}
+                </>
               ))}
             </tbody>
           </table>
@@ -217,14 +253,22 @@ export function Matrix() {
       <p class="foot out">
         OGS: offense gravity score. PRS: prior record score. RS: restorative sanctions. P: months of probation. RC:
         months of restrictive conditions. &lt;: less than the figure that follows. SL: statutory limit, the longest
-        minimum sentence the law allows, which is half the maximum. LWOP: life without parole.{' '}
-        <cite>{nb('204 Pa. Code §§ 303a.5(c)(2)(iii), 303a.14')}</cite>
+        minimum sentence the law allows, which is half the maximum. LWOP: life without parole. #2 in a cell: charge 2 of
+        the case stands there. <cite>{nb('204 Pa. Code §§ 303a.5(c)(2)(iii), 303a.14')}</cite>
       </p>
       <UnlistedScores />
       {cell && <Cell c={cell} onClose={() => setCell(null)} />}
     </div>
   );
 }
+/* The chosen cell in words, above the table for as long as it is read: whose it is, its two scores, what the rule prints there, and what that does not settle [C08]. A cell is a place in a table and no finding that someone is eligible. */
+const Chosen = ({ list }) => (
+  <div class="mx-at" ref={useTall('--at')}>
+    <Dots as="p" list={list} />
+  </div>
+);
+/* “4 to 7 months”: the printed range alone, in whole words. */
+const brief = text => sayCell(text).replace(/, (?:or probation with|such as) .*$/, '');
 /* Where the five columns are wider than the screen, the table moves under its two headers, and a button names the scores that are out of view and brings them in. */
 function Pan({ children }) {
   const box = useRef(),
@@ -290,13 +334,33 @@ const long = text =>
       .replace(/, such as .*$/, '')
       .replace(' / ', ' with ')
       .replace(/(\d)-(?=\d)/g, '$1 to '),
-  ).replace(/(\d)\u00a0to\u00a0/g, '$1 to ');
+  ).replace(/(\d)[ \u00a0]to\u00a0/g, '$1 to ');
 /* One cell: its range, what aggravated and mitigated mean for it, and the rule for its level. */
 function Cell({ c, onClose }) {
   const words = cellWords(c.text),
+    lee = c.ogs === 'H5',
+    /* Nothing is added to an entry that is no number of months, or taken from it. */
+    fixed = /LWOP/.test(c.text),
     v = charge({ uid: 'cell', spec: { ogs: c.ogs }, facts: blankFactsOf(), own: String(c.prs) }, null);
   return (
-    <Sheet title={cellText(c.text)} sub={`Gravity score ${c.ogs}, prior record score ${c.prs}`} onClose={onClose}>
+    <Sheet
+      title={cellText(c.text) + (lee ? ', as printed' : '')}
+      sub={
+        <Dots
+          as="span"
+          list={[
+            nb(`Gravity score ${c.ogs}, prior record score ${c.prs}`),
+            c.ids && nb((c.ids.length > 1 ? 'charges ' : 'charge ') + c.ids.join(' and ')),
+          ]}
+        />
+      }
+      onClose={onClose}
+    >
+      {lee && (
+        <p class="lee-first">
+          {nb(REVIEW.says)} <cite class="cite">{nb(REVIEW.cite)}</cite>
+        </p>
+      )}
       {words && (
         <p class="lede">
           <Whole t={words} />
@@ -307,14 +371,32 @@ function Cell({ c, onClose }) {
           {nb(hoursOf(c))} <Cite cite={HOURS} />
         </p>
       )}
+      {/RC/.test(c.text) && (
+        <p class="foot top">
+          {nb(
+            'Probation with restrictive conditions (RC) is open only to an eligible person. The place in the table does not show who is.',
+          )}{' '}
+          <Cite cite="42 Pa.C.S. § 9763(c), (d)" />
+        </p>
+      )}
+      <Stamp />
       <AggMit v={v} />
       <dl class="def">
         <dt>Level {c.level}</dt>
         <dd>{nb(plainText(LEVELS[c.level]))}</dd>
-        <dt>Aggravated</dt>
-        <dd>{nb(plainText(AGGMIT[c.level][0]))}</dd>
-        <dt>Mitigated</dt>
-        <dd>{nb(plainText(AGGMIT[c.level][1]))}</dd>
+        {fixed ? (
+          <>
+            <dt>Aggravated or mitigated</dt>
+            <dd>Not worked out. The printed entry is not a number of months.</dd>
+          </>
+        ) : (
+          <>
+            <dt>Aggravated</dt>
+            <dd>{nb(plainText(AGGMIT[c.level][0]))}</dd>
+            <dt>Mitigated</dt>
+            <dd>{nb(plainText(AGGMIT[c.level][1]))}</dd>
+          </>
+        )}
       </dl>
       <p class="cites">
         <cite class="cite">{nb(`204 Pa. Code §§ 303a.5(c)(3)${LEVEL_CITE[c.level]}, 303a.14`)}</cite>

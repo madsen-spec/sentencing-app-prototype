@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 24 [C09]. Exact years beside months, days that stay days, straight columns, and nothing cut off on a phone 320 pixels wide. */
 import { demo, charge, seed, toPlea, AGG, DUI, RETAIL } from './kit.mjs';
 const INTERLOCK = 1783, // 75 Pa.C.S. § 3808(a)(1), maximum 90 days
@@ -96,6 +96,8 @@ export default ({ test, open, tab, court, text, assert, close }) => {
       ]) {
         await p.locator('.line-main').nth(i).click();
         await p.waitForSelector('.detail');
+        /* The scale waits behind its name since the repair of December 27 [C02]. */
+        await p.locator('.detail .scale-fold .fold').click();
         assert.match(plain(await text(p, '.detail .scale')), new RegExp(`${half} highest minimum ${most} maximum`));
         assert.deepEqual(await p.evaluate(wrong), [], 'charge ' + (i + 1));
         await p.locator('.detail button', { hasText: 'Case' }).first().click();
@@ -149,6 +151,7 @@ export default ({ test, open, tab, court, text, assert, close }) => {
       ]) {
         await p.locator('.line-main').nth(i).click();
         await p.waitForSelector('.detail');
+        await p.locator('.detail .scale-fold .fold').click();
         const said = plain(await text(p, '.detail'));
         /* A label and its figure since item 22 [C08], no longer a sentence with a full stop. */
         assert.match(said, new RegExp(`Maximum ${days} days\\b`));

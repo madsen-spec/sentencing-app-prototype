@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the first readings of the app found on December 24, 2026. Each point stays fixed. */
 import { test, assert, server, M, rules, list, mk, byCite, done } from './setup.mjs';
 const { JOBS } = await server.ssrLoadModule('/src/app/areas.js');
@@ -73,7 +73,9 @@ test('an answer the app already has settles the rule that waits for it', () => {
   assert.equal(ruleOf(home, 'pr-assault').status, 'yes');
   const is = (profile, facts) => ruleOf(sheet([{ ...mk(dui, facts) }], { profile }).views[0], 'cdl-dui')?.status;
   assert.equal(is({}), 'depends');
-  assert.equal(is({ cdl: true }), 'yes');
+  /* This line expected “yes” until December 26, 2026. 75 Pa.C.S. § 1611(a)(1) asks whether the person was a commercial driver “at the time the violation occurred,” so a license today does not settle it (finding K1-1). The answer for that day does. */
+  assert.equal(is({ cdl: true }), 'depends');
+  assert.equal(is({ cdl: true }, { commercial: 'yes' }), 'yes');
 });
 
 test('a minimum that means five years or more is served in state prison, and a shorter one does not say so', () => {

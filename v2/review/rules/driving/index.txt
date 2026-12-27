@@ -1,4 +1,4 @@
-﻿Test version 0.2.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Driving, part 1 of 3
 
@@ -42,7 +42,7 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 - **Applies if:** the conviction is a felony and a court determines that a vehicle was essentially involved in it.
 - **How long:** 1 year.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 1,058 of the 2,761 lines in the listing, under 175 sections.
+- **Reach:** 1,068 of the 2,761 lines in the listing, under 175 sections.
 - **Authority:** [75 Pa.C.S. § 1532(a)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true).
 - **Drafting confidence (not a legal opinion):** high. This matches every felony line by design.
 - **Rule id:** `lic-felony-vehicle`
@@ -315,15 +315,15 @@ Part 1 (this page) · [Part 2](https://madsen-spec.github.io/sentencing-app-prot
 - **Drafting confidence (not a legal opinion):** high. Section 1532(b)(1) names § 3736. Strawn holds that “each violation of any offense identified in Section 1532(b) will trigger a separate license suspension,” even from one episode.
 - **Rule id:** `lic-reckless`
 
-### 6-month license suspension {#lic-damage-attended}
+### 6-month license suspension {#lic-careless-death}
 
-**Applies.** PennDOT suspends the operating privilege for six months on a conviction for leaving the scene of an accident involving damage to an attended vehicle or property. Each conviction carries its own term, added to any other suspension from the same episode.
+**Applies.** When PennDOT receives the certified record of the conviction, it must suspend the operating privilege for six months. Each conviction carries its own term, added to any other suspension from the same episode.
 
 - **How long:** 6 months.
-- **Relief:** No occupational limited license until the suspension is fully served. § 1553(d)(11).
+- **Relief:** The list of suspensions that close off an occupational limited license, § 1553(d), does not name § 3714. Check its other conditions.
 - **Attempt, solicitation or conspiracy:** the rule does not apply.
-- **Reach:** 1 of the 2,761 lines in the listing, under 1 section: 75 Pa.C.S. § 3743.
-- **Authority:** [75 Pa.C.S. § 1532(b)(1)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=32&subsctn=0&iFrame=true); [75 Pa.C.S. § 1553(d)(11)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chpt=15&sctn=53&subsctn=0&iFrame=true); [Strawn v. PennDOT, 17 A.3d 320 (Pa. 2011)](https://static.case.law/a3d/17/html/0320-01.html).
-- **Drafting confidence (not a legal opinion):** high. Strawn holds that “each violation of any offense identified in Section 1532(b) will trigger a separate license suspension,” even from one episode. It did not reach merger: the driver did not dispute that none of the offenses was a lesser included one (n.10).
-- **Rule id:** `lic-damage-attended`
+- **Reach:** No line of the listing brings it by itself.
+- **Authority:** [75 Pa.C.S. § 1532(b)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.015.032.000..HTM); [75 Pa.C.S. § 3714(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.037.014.000..HTM); [75 Pa.C.S. § 1553(d)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.015.053.000..HTM); [Strawn v. PennDOT, 17 A.3d 320 (Pa. 2011)](https://static.case.law/a3d/17/html/0320-01.html).
+- **Drafting confidence (not a legal opinion):** high. Read on December 27, 2026. Section 1532(b)(1) names § 3714(b). The certified record has to show subsection (b) and not the ordinary offense.
+- **Rule id:** `lic-careless-death`
 

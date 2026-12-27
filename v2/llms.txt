@@ -1,4 +1,4 @@
-# Colloquy, test version 0.2.0
+# Colloquy, test version 0.2.1
 
 > A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. It gives the sentencing guideline range, the maximum, any mandatory minimum and the fine for a charge, and what a conviction does to firearms, driving, licenses, immigration status, work and more. Draft: an AI tool drafted the rules, the wording and the code, and no attorney has approved the rules. Every case is made up. Not legal advice.
 
@@ -17,8 +17,8 @@ The pages below are plain text, except the start page, the app, the sample repor
 ## Sample reports from one made-up case
 
 - [Short report](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/short-report.pdf): 6 pages
-- [Full report](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/full-report.pdf): 40 pages
-- [Client summary](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/client-summary.pdf): 10 pages
+- [Full report](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/full-report.pdf): 42 pages
+- [Client summary](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/client-summary.pdf): 11 pages
 
 ## Worked examples
 
@@ -43,35 +43,36 @@ The pages below are plain text, except the start page, the app, the sample repor
 
 - [Rules to check first](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/check/index.txt): 30 rules
 - [Firearms, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms/index.txt): 15 rules
-- [Firearms, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/index.txt): 23 rules
+- [Firearms, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-2/index.txt): 24 rules
 - [Firearms, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/firearms-3/index.txt): 15 rules
 - [Driving, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving/index.txt): 26 rules
-- [Driving, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-2/index.txt): 15 rules
-- [Driving, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-3/index.txt): 24 rules
-- [Sex-offense registration, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/registration/index.txt): 25 rules
-- [Sex-offense registration, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/registration-2/index.txt): 2 rules
+- [Driving, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-2/index.txt): 18 rules
+- [Driving, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/driving-3/index.txt): 25 rules
+- [Sex-offense registration, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/registration/index.txt): 24 rules
+- [Sex-offense registration, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/registration-2/index.txt): 5 rules
 - [Immigration, part 1 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration/index.txt): 23 rules
 - [Immigration, part 2 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-2/index.txt): 25 rules
 - [Immigration, part 3 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-3/index.txt): 27 rules
-- [Immigration, part 4 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-4/index.txt): 9 rules
+- [Immigration, part 4 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/immigration-4/index.txt): 10 rules
 - [Professional licenses, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing/index.txt): 178 rules
 - [Professional licenses, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-2/index.txt): 90 rules
 - [Professional licenses, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/licensing-3/index.txt): 19 rules
-- [Work and public office, part 1 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/index.txt): 25 rules
-- [Work and public office, part 2 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/index.txt): 29 rules
-- [Work and public office, part 3 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/index.txt): 35 rules
-- [Work and public office, part 4 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/index.txt): 21 rules
+- [Work and public office, part 1 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work/index.txt): 26 rules
+- [Work and public office, part 2 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/index.txt): 25 rules
+- [Work and public office, part 3 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/index.txt): 19 rules
+- [Work and public office, part 4 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/index.txt): 40 rules
+- [Work and public office, part 5 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-5/index.txt): 1 rules
 - [Family, housing and civic life, part 1 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/index.txt): 28 rules
 - [Family, housing and civic life, part 2 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/index.txt): 35 rules
-- [Family, housing and civic life, part 3 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-3/index.txt): 33 rules
+- [Family, housing and civic life, part 3 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-3/index.txt): 34 rules
 - [Family, housing and civic life, part 4 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-4/index.txt): 12 rules
-- [Programs and supervision, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/index.txt): 36 rules
-- [Programs and supervision, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/index.txt): 34 rules
-- [Programs and supervision, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-3/index.txt): 3 rules
-- [Record clearing, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record/index.txt): 28 rules
-- [Record clearing, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/index.txt): 2 rules
-- [Every rule in one list, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/list/index.txt): 626 rules
-- [Every rule in one list, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/list-2/index.txt): 211 rules
+- [Programs and supervision, part 1 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing/index.txt): 28 rules
+- [Programs and supervision, part 2 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-2/index.txt): 26 rules
+- [Programs and supervision, part 3 of 3](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/sentencing-3/index.txt): 25 rules
+- [Record clearing, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record/index.txt): 26 rules
+- [Record clearing, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/record-2/index.txt): 7 rules
+- [Every rule in one list, part 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/list/index.txt): 635 rules
+- [Every rule in one list, part 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/list-2/index.txt): 221 rules
 
 ## Data
 
