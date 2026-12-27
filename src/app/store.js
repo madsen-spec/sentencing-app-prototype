@@ -1,6 +1,17 @@
 import { useState, useLayoutEffect } from 'preact/hooks';
 import { ONLY_HERE, native } from './platform.js';
-import { newCharge, newUid, listOf, findCharge, own, withScore, scoreChange } from './model.js';
+import {
+  addedWords,
+  newCharge,
+  newUid,
+  listOf,
+  findCharge,
+  own,
+  withOwn,
+  withScore,
+  withWhy,
+  scoreChange,
+} from './model.js';
 import { blankHistory } from '../engine/history.mjs';
 import { childAnswer } from '../engine/duties.mjs';
 import { blankRisks } from '../engine/risks.mjs';
@@ -134,7 +145,7 @@ export function saveDraft(key, fn) {
   }
 }
 /* The filter and length of a result list belong to its search, so Back returns to the same list. */
-const VIEW = { grade: null, more: 40, plain: false };
+const VIEW = { grade: null, more: 40, plain: false, read: '' };
 export const viewOf = q => (state.view.q === q ? state.view : { q, ...VIEW });
 export const setView = (q, patch) => {
   state.view = { ...viewOf(q), ...patch };
@@ -279,20 +290,20 @@ export function useScore(ask) {
   if (everyCharge(c).length > 1)
     toast(`Score ${ask.to} now applies to ${n} ${n === 1 ? 'charge' : 'charges'}`, takeBack(c, state.current));
 }
-/* A score for one charge. The case score and every other charge stay as they are. */
-export function useOwnScore(uid, p) {
+/* A score for one charge. The case score and every other charge stay as they are. why: its reason, where the app worked it out (model.js, withOwn). */
+export function useOwnScore(uid, p, why) {
   const c = state.current,
     x = findCharge(c, uid);
   if (!x || own(x) === p) return;
-  edit(y => {
-    const z = findCharge(y, uid);
-    z.own = p;
-    delete z.ownBy;
-  });
+  edit(y => Object.assign(y, withOwn(y, uid, p, why)));
   toast(
     p === null ? 'This charge takes the case score again' : `Score ${p} for this charge only`,
     takeBack(c, state.current),
   );
+}
+/* Why it has one [A05]. q: the question about its score that belongs to this charge. */
+export function setOwnWhy(uid, id, q) {
+  edit(y => Object.assign(y, withWhy(y, uid, id, q)));
 }
 export function setBasis(b) {
   edit(c => {
@@ -322,11 +333,7 @@ export function addCharge(spec, facts, { quiet, say = toast } = {}) {
     });
   };
   /* The number the count keeps, which is not its place in the list once a count was taken out (counts.js). */
-  if (!quiet)
-    say(
-      (side === 'offer' ? 'Added to the offer as charge ' : 'Added as charge ') + findCharge(state.current, c.uid).n,
-      undo,
-    );
+  if (!quiet) say(addedWords(state.current, c.uid, findCharge(state.current, c.uid).n).replace(' · ', ', '), undo);
   return c.uid;
 }
 /* order: the rows as they stand on the screen, with those that were taken out before. Undo puts the charge back between the neighbors that are still there. */
@@ -366,6 +373,15 @@ export function patchCharge(uid, fn) {
     const c = findCharge(x, uid);
     if (c) fn(c);
   });
+}
+
+/* Answers on the page of one charge. Gives back the way to undo them. */
+export function answerFacts(uid, f) {
+  const was = state.current;
+  patchCharge(uid, x => {
+    x.facts = { ...x.facts, ...f };
+  });
+  return takeBack(was, state.current);
 }
 
 /* The offer starts as a copy of the charges. The charges as filed stay as they are. */
@@ -461,7 +477,7 @@ export function openCase(id) {
   const c = keeping.find(id);
   if (c && state.current.id !== id) turn(c);
 }
-/* Gives back the way to undo it. The list keeps the row in place, so a second tap cannot delete the next case. */
+/* Gives back the way to undo it, and with it what a second look at the stores finds (keeping.js). The list keeps the row in place, so a second tap cannot delete the next case. */
 export function deleteCase(id) {
   const kept = isKept(id),
     where = kept ? 'cases' : 'loose',
@@ -475,7 +491,8 @@ export function deleteCase(id) {
     state.open = null;
   }
   paint();
-  return () => {
+  const undo = () => {
+    keeping.again(id);
     if (kept) keeping.restore(gone, Math.max(0, at));
     if (open && isEmpty(state.current)) state.current = gone;
     else if (!kept && !state.loose.some(c => c.id === id))
@@ -483,12 +500,27 @@ export function deleteCase(id) {
     persist();
     paint();
   };
+  return Object.assign(undo, { sure: keeping.sure(id) });
 }
-/* Takes the case off the screen. A kept one leaves the device too, so the screen asks first. */
-export function clearCase() {
-  const kept = isKept(state.current.id),
-    undo = deleteCase(state.current.id);
-  toast(kept ? 'Deleted from this device' : 'Case cleared', undo);
+/* Takes the case off the screen. A kept one leaves the device too, so the screen asks first. Nothing is called deleted or cleared before both stores have been read again. */
+export async function clearCase() {
+  const { id } = state.current,
+    kept = isKept(id),
+    undo = deleteCase(id);
+  if (!undo) return;
+  const { stuck, back, here } = await undo.sure;
+  /* That another window changed it has been said. */
+  if (back) return;
+  toast(
+    stuck
+      ? 'Not deleted yet'
+      : here
+      ? 'The case is off the screen'
+      : kept
+      ? 'Deleted from this device'
+      : 'Case cleared',
+    undo,
+  );
 }
 /* Until then a case is in this window alone. */
 export async function keepCase(id = state.current.id) {

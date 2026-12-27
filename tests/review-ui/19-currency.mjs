@@ -7,13 +7,17 @@ import path from 'node:path';
 import { AGG, DUI, THEFT, charge, demo, kept, seed } from './kit.mjs';
 import { pdfText } from '../review/pdftext.mjs';
 
-const CHILD = 1189, // § 6301(a)(1)(ii), a course of conduct of a sexual nature. Act 87 changes 23 Pa.C.S. ch. 63, which it names
+const CHILD = 1189, // § 6301(a)(1)(ii), a course of conduct of a sexual nature
+  /* Retail theft, which can keep a person from work at a bank. The amounts for that change on October 1, 2027, by the day of the plea, 12 C.F.R. § 314.1(b)(2), and nobody can know them yet.
+     Until December 27, 2026 Act 87 of 2026 stood here, which nobody had opened. It has been read since and reaches no figure and no line (tests/review-42.test.mjs). */
+  BANK = 595,
+  UNKNOWN = { offense: '2026-11-02', hearing: '2027-10-01' },
   KINDS = { short: 'Short report', full: 'Full report', client: 'Client summary' },
   /* Six changes after the check, with the words that the app has for each. The first three lie inside 60 days. */
   PASSED = [
     ['2026-12-26', 'December 26, 2026', 'Police animals of the Office of Attorney General'],
     ['2027-01-01', 'January 1, 2027', 'What the court must ask before a plea'],
-    ['2027-01-20', 'January 20, 2027', 'Child abuse exclusions and mandated reporters'],
+    ['2027-01-20', 'January 20, 2027', 'Reports of child sexual abuse material and hazing'],
     ['2027-04-20', 'April 20, 2027', 'Child Victim Recovery Fee after a conviction'],
     ['2027-10-01', 'October 1, 2027', 'Dollar limits for bank work are adjusted'],
     ['2027-11-20', 'November 20, 2027', 'Ignition interlock before the license comes back'],
@@ -54,6 +58,15 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
     save = async p => {
       await p.locator('.sheet .btn', { hasText: 'Save' }).click();
       await p.waitForSelector('.sheet', { state: 'detached' });
+    },
+    /* The card on work at a bank, opened from the Case page. */
+    bank = async p => {
+      await p.locator('button.row', { hasText: /^Work and public office/ }).click();
+      await p.waitForSelector('.sheet');
+      await fold(p, 'Banking');
+      const t = await words(p, '.sheet .rule:has-text("Bank employment bar applies unless an exception fits")');
+      await shut(p);
+      return t;
     },
     /* The line of a charge on the Case page. */
     charges = async p => (await p.locator('.case .line').allInnerTexts()).map(flat),
@@ -212,30 +225,23 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
     await close(p);
   });
 
-  /* ---- an unread act, inside 60 days ---- */
-  test('U01 a law that this copy never read stops the result from its first day: January 19 against January 20, 2027', async () => {
-    /* January 25, 2027 is 33 days after the check. */
+  /* ---- a later text that nobody can know yet ---- */
+  /* The amounts reach work at a bank and no figure, so the card stops and the totals stay. A law that reaches a figure is tested with a made-up act in tests/review-19.test.mjs. */
+  test('U01 a later text that this copy does not hold stops its own card from its first day: September 30 against October 1, 2027', async () => {
     const p = await open('phone', { day: '2027-01-25' }),
-      STOP = /This copy was checked on December 23, 2026 and does not hold the later text\. Do not rely on this/;
-    for (const [day, stopped] of [
-      ['2027-01-19', false],
-      ['2027-01-20', true],
+      STOP =
+        /This copy was checked on December 23, 2026 and does not hold the later text\. Do not rely on this for a plea or verdict on or after that day\./;
+    for (const [hearing, stopped] of [
+      ['2027-09-30', false],
+      ['2027-10-01', true],
     ]) {
-      await seed(p, demo({ dates: { offense: day }, charges: [charge('a1', CHILD)] }));
+      await seed(p, demo({ dates: { offense: '2026-11-02', hearing }, charges: [charge('a1', BANK)] }));
       await tab(p, 'Case');
-      /* Ahead of the totals, and not in a fold. */
-      assert.equal(STOP.test(await words(p, '.totals')), stopped, day);
-      assert.equal(await p.locator('.totals .notice.stop').count(), stopped ? 1 : 0, day);
-      await p.locator('button.row', { hasText: /^Family, housing/ }).click();
-      await p.waitForSelector('.sheet');
-      await fold(p, 'Child custody');
-      const rule = p.locator('.sheet .rule', { hasText: 'Child abuse report becomes founded' }).first();
-      assert.match(flat(await rule.innerText()), stopped ? /Review/ : /Depends/, day);
-      await shut(p);
-      await court(p);
-      assert.equal(STOP.test(await words(p, '.court .page:not([inert])')), stopped, day + ' in the court view');
-      await p.keyboard.press('Escape');
-      await p.waitForSelector('.court', { state: 'detached' });
+      assert.match(await words(p, '.totals'), /1 to 4 months/, hearing);
+      assert.equal(await p.locator('.totals .notice.stop').count(), 0, hearing);
+      const rule = await bank(p);
+      assert.match(rule, stopped ? /^Bank employment .* fits Review/ : /^Bank employment .* fits Depends/, hearing);
+      assert.equal(STOP.test(rule), stopped, hearing);
     }
     await close(p);
   });
@@ -484,11 +490,11 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
     }: each known change that passed is said beside the failed look`, async () => {
       const at = await site(),
         p = await warm(at);
-      await seed(p, demo({ dates: { offense: '2027-01-20' }, charges: [charge('a1', CHILD), charge('a2', AGG)] }));
+      await seed(p, demo({ dates: UNKNOWN, charges: [charge('a1', BANK), charge('a2', AGG)] }));
       at.mode = mode;
       /* A server that never answers costs seven seconds at each start, so there the three changes inside 60 days are enough. */
       const list = mode === 'slow' ? PASSED.slice(0, 3) : PASSED;
-      for (const [day, words, title] of list) {
+      for (const [day, named, title] of list) {
         await on(p, day);
         await says(
           p,
@@ -496,13 +502,14 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
         );
         const t = await sheet(p);
         assert.ok(t.includes(WHY[mode]), day + ': ' + WHY[mode]);
-        assert.ok(t.includes(`${title}, ${words}`), `${day}: ${title}`);
+        assert.ok(t.includes(`${title}, ${named}`), `${day}: ${title}`);
         await shut(p);
         /* Nothing that the later law reaches stands as settled, and the rest can still be read. */
         await tab(p, 'Case');
         const c = await charges(p);
         assert.equal(c.length, 2);
-        assert.match(await p.locator('.totals').innerText(), /does not hold the later text/);
+        assert.match(await words(p, '.totals'), /\d+ to \d+ months/);
+        assert.match(await bank(p), /fits Review.*does not hold the later text/);
       }
       at.close();
       await close(p);
@@ -510,7 +517,14 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
   test('U02 all three reports made without a connection carry the failed look, the change that passed and the open point', async () => {
     const at = await site(),
       p = await warm(at);
-    await seed(p, demo({ dates: { offense: '2027-01-20' }, charges: [charge('a1', CHILD)] }));
+    await seed(
+      p,
+      demo({
+        dates: UNKNOWN,
+        charges: [charge('a1', BANK)],
+        profile: { licensed: true, boards: ['job:banking'] },
+      }),
+    );
     at.mode = 'gone';
     await on(p, '2027-01-25');
     await tab(p, 'Case');
@@ -526,7 +540,11 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
       );
       assert.match(
         list.join(' '),
-        kind === 'client' ? /Ask your lawyer before you rely on it/ : /does not hold the later text/,
+        {
+          short: /does not hold the law for that day/,
+          full: /does not hold the later text/,
+          client: /Ask your lawyer before you rely on it/,
+        }[kind],
         kind,
       );
     }

@@ -14,6 +14,8 @@ const reaches = rules.filter(
     M.areaOf(r) !== 'sentencing' &&
     (r.area !== 'work' || WORK_FOR_ALL.has(r.subject) || M.FLAG_SUBJECTS.has(r.subject)),
 );
+/* The three answers about earlier occasions of an exclusion (engine/work.mjs, period). */
+const EARLIER = ['none', 'one', 'more'];
 const say = e => (typeof e === 'string' ? e : [e.say || '', ...(e.more || [])].join(' ').trim());
 /* An entry may add sentences under its first one. Each is held to the same rules. */
 const each = l =>
@@ -24,6 +26,8 @@ const all = [
   ...plain.variants.map(v => [v.rules, v.say]),
   ...plain.words.map(([k, t]) => ['word ' + k, t]),
   ...Object.entries(plain.stays).map(([k, t]) => ['stays ' + k, t]),
+  ...Object.entries(plain.held).map(([k, e]) => ['held ' + k, e]),
+  ...EARLIER.map(k => ['periods ' + k, plain.periods[k].say]),
 ];
 test('every rule that can reach the client has its sentence, and no sentence is left over', () => {
   assert.deepEqual(
@@ -54,6 +58,22 @@ test('each thing a plea does not end has its sentence for the client', () => {
     Object.keys(M.STAYS).filter(k => !plain.stays[k]),
     [],
   );
+});
+test('an answer about earlier occasions takes the place of sentences that the entries really have', () => {
+  const { any, apply, none } = plain.periods,
+    waits = rules.filter(r => ['care', 'exclusion'].includes(r.metBy)).map(r => [r, entry(r)]);
+  assert.ok(waits.length >= 5);
+  for (const [r, e] of waits) {
+    assert.ok(e.say.includes(none.for), r.id);
+    for (const t of [...any, apply]) assert.ok(e.more.includes(t), `${r.id}: ${t}`);
+    for (const k of EARLIER) {
+      const now = entry({ ...r, earlier: k });
+      assert.ok(now.say.includes(plain.periods[k].for), `${r.id}, ${k}`);
+      assert.equal(now.more[0], plain.periods[k].say);
+      any.forEach(t => assert.ok(!now.more.includes(t), `${r.id}, ${k}: ${t}`));
+      assert.equal(now.more.includes(apply), k !== 'more', `${r.id}, ${k}: a ban for life has no day on which to ask`);
+    }
+  }
 });
 test('the sentences speak to the client in plain words', () => {
   for (const [k, e] of each(all)) {
@@ -557,14 +577,14 @@ test('the offers read by hand keep their answers on the client’s page', () => 
   );
 });
 test('a further line of the offer is new only where nothing as strong was there before', () => {
-  const put = (l, s) =>
+  const put = (l, s, facts) =>
       l.map((c, i) => ({
-        ...(typeof c === 'number' ? mk(c) : { spec: { omni: c.omni }, facts: M.blankFactsOf(), own: null }),
+        ...(typeof c === 'number' ? mk(c, facts) : { spec: { omni: c.omni }, facts: M.blankFactsOf(), own: null }),
         uid: s + i,
       })),
-    at = (a, b, profile = {}) => {
+    at = (a, b, profile = {}, facts = {}) => {
       const o = T.clientOffer(
-        M.compareView({ charges: put(a, 'a'), offer: put(b, 'b'), prs: '0', side: 'charged', profile }),
+        M.compareView({ charges: put(a, 'a', facts), offer: put(b, 'b', facts), prs: '0', side: 'charged', profile }),
         profile,
       );
       return (k, re) => o[k].filter(r => re.test(r.text) || r.rules.some(id => re.test(id))).map(r => r.text);
@@ -627,7 +647,8 @@ test('a further line of the offer is new only where nothing as strong was there 
   assert.deepEqual(o('added', /housing/), []);
   o = at([593, 164, 2362], [593, 164, 237], { children: true });
   assert.deepEqual(o('added', /^childcare-daycare-registry$/), []);
-  /* Three ways to lose commercial driving for a year are one answer, and the sentences both sides share are all kept. */
+  /* Three ways to lose commercial driving for a year are one answer, and the sentences both sides share are all kept.
+     December 26, 2026, finding K1-1: § 1611(a)(1) looks to the day of the violation, so the answer for that day makes the line sure. A commercial license in the profile, which this test used before, leaves it open. */
   for (const [a, b] of [
     [[2031, 2675], [2031]],
     [[2675], [2031]],
@@ -638,12 +659,17 @@ test('a further line of the offer is new only where nothing as strong was there 
       [1772, 2675],
     ],
   ]) {
-    o = at(a, b, { cdl: true });
-    one(
-      o('sure', /^If you had a commercial license/),
-      /for at least 1 year\. .*A second major offense from a separate event means a ban for life\.$/,
-    );
-    assert.deepEqual([...o('gone', /commercial license/), ...o('added', /commercial license/)], []);
+    for (const [facts, kind] of [
+      [{ commercial: 'yes' }, 'sure'],
+      [{}, 'maybe'],
+    ]) {
+      o = at(a, b, { cdl: true }, facts);
+      one(
+        o(kind, /^If you had a commercial license/),
+        /for at least 1 year\. .*A second major offense from a separate event means a ban for life\.$/,
+      );
+      assert.deepEqual([...o('gone', /commercial license/), ...o('added', /commercial license/)], []);
+    }
   }
   /* A longer possible ban that ends is told beside the shorter one that stays or comes. */
   o = at([1607, 21], [423, 21]);

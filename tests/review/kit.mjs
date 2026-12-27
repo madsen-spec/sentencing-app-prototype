@@ -14,7 +14,9 @@ jsPDF.API.events.push([
       real = doc.text,
       own = (doc.said = []);
     doc.text = function (s, x, y) {
-      for (const line of [].concat(s)) own.push({ page: doc.getCurrentPageInfo().pageNumber, s: String(line), x, y });
+      const page = doc.getCurrentPageInfo().pageNumber,
+        bold = /bold/i.test(doc.getFont().fontStyle);
+      for (const line of [].concat(s)) own.push({ page, s: String(line), x, y, bold });
       return real.apply(doc, arguments);
     };
   },

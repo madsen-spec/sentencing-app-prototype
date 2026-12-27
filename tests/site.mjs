@@ -6,6 +6,8 @@ import { spawn } from 'node:child_process';
 import http from 'node:http';
 import net from 'node:net';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import { serve } from '../tools/site/screens.mjs';
 import tries from '../web/site/tries.mjs';
@@ -39,7 +41,7 @@ const SIZE = { small: [320, 568], phone: [390, 844], ipad: [820, 1180], low: [10
   WORDS = 'no one two three four five six seven eight nine ten eleven twelve'.split(' ');
 
 /* before: a script that runs in the page ahead of its own, for a browser that refuses something. ready: is given the browser profile before its first page. by: another browser than the one the tests share. */
-async function visit(at = '', size = 'phone', { before, ready, by = browser, ...o } = {}, top = url) {
+async function visit(at = '', size = 'phone', { before, ready, watch, by = browser, ...o } = {}, top = url) {
   const c = await by.newContext({
     viewport: { width: SIZE[size][0], height: SIZE[size][1] },
     hasTouch: true,
@@ -48,9 +50,15 @@ async function visit(at = '', size = 'phone', { before, ready, by = browser, ...
     ...o,
   });
   if (ready) await ready(c);
+  if (watch) await c.tracing.start({ screenshots: true, snapshots: true });
   const p = await c.newPage();
   p.setDefaultTimeout(15000);
   p.trouble = [];
+  /* everything the browser said and every request that came to nothing, for a test that keeps them when it fails */
+  p.said = [];
+  p.lost = [];
+  p.on('console', m => p.said.push(`${m.type()}  ${m.text()}  ${m.location().url}`));
+  p.on('requestfailed', r => p.lost.push(`${r.url()}  ${r.failure()?.errorText || ''}`));
   p.on('pageerror', e => p.trouble.push(e.message));
   /* cut: the test has taken the connection away. Then the browser notes that the look for a newer copy found no server, which the app says too. */
   p.on(
@@ -72,6 +80,49 @@ const close = async p => {
   assert.deepEqual(p.trouble, []);
   await p.context().close();
 };
+/* Runs a check on a page that was opened with “watch”. When it fails, the page as it stood, what the browser said, the requests that failed, a picture and a trace go into a folder, and the message names it.
+   PROOF=<folder> says where. The trace opens with `npx playwright show-trace`. */
+async function proven(p, check) {
+  try {
+    await check();
+  } catch (e) {
+    const dir = fs.mkdtempSync(path.join(process.env.PROOF || os.tmpdir(), `colloquy-site-${eng}-`)),
+      put = async (name, what) => {
+        try {
+          fs.writeFileSync(path.join(dir, name), await what());
+        } catch (x) {
+          fs.writeFileSync(path.join(dir, name + '.txt'), 'could not be saved: ' + x.message);
+        }
+      };
+    await put('page.html', () => p.content());
+    await put('frames.txt', async () =>
+      (
+        await Promise.all(p.frames().map(async f => `${f.url()}\n${await f.content().catch(x => x.message)}`))
+      ).join('\n\n'),
+    );
+    await put('window.json', () =>
+      p.evaluate(() =>
+        JSON.stringify({
+          width: innerWidth,
+          height: innerHeight,
+          wide: matchMedia('(min-width: 1020px) and (min-height: 540px)').matches,
+          frames: document.querySelectorAll('iframe').length,
+          state: document.readyState,
+        }),
+      ),
+    );
+    await put('console.txt', () => p.said.join('\n'));
+    await put('requests.txt', () => p.lost.join('\n'));
+    await put('page.png', () => p.screenshot());
+    await p
+      .context()
+      .tracing.stop({ path: path.join(dir, 'trace.zip') })
+      .catch(() => {});
+    e.message += '\nWhat the page showed is in ' + dir;
+    e.stack = e.message + '\n' + e.stack.split('\n').slice(1).join('\n');
+    throw e;
+  }
+}
 const tab = (p, t) => p.locator('.tabs button', { hasText: t }).click(),
   search = async (p, q) => {
     await tab(p, 'Charges');
@@ -99,10 +150,16 @@ const tab = (p, t) => p.locator('.tabs button', { hasText: t }).click(),
     (await p.locator(s).first().innerText()).replace(/[\u2060\u200b]/g, '').replace(/\u00a0/g, ' ');
 
 /* ---- the start page ---- */
+/* The app beside the list is put there by the page's own script, and it loads on its own. A count before that says nothing, so each step is waited for, no longer than its limit. */
+const appBeside = async p => {
+  await p.locator('#phone iframe').waitFor({ state: 'attached', timeout: 15000 });
+  await p.frameLocator('#phone iframe').locator('.tabs').waitFor({ timeout: 30000 });
+};
 for (const size of Object.keys(SIZE))
   test(`start page: ${size}`, async () => {
     for (const colorScheme of ['light', 'dark']) {
       const p = await visit('', size, { colorScheme });
+      if (size === 'desk') await appBeside(p);
       await p.waitForLoadState('networkidle');
       const seen = await p.evaluate(() => ({
         wide: document.documentElement.scrollWidth - innerWidth,
@@ -114,7 +171,6 @@ for (const size of Object.keys(SIZE))
         small: [...document.querySelectorAll('.btn, .picks label, .check')]
           .map(e => e.getBoundingClientRect())
           .filter(r => r.width && (r.height < 43.5 || r.width < 43.5)).length,
-        frame: document.querySelectorAll('iframe').length,
         tasks: document.querySelectorAll('.tries > li').length,
       }));
       assert.ok(seen.wide <= 0, 'scrolls sideways by ' + seen.wide);
@@ -123,15 +179,81 @@ for (const size of Object.keys(SIZE))
       seen.heads.forEach((h, i) => i && assert.ok(h - seen.heads[i - 1] < 2, 'a heading level is skipped'));
       assert.equal(seen.unnamed, 0);
       assert.equal(seen.small, 0);
-      assert.equal(seen.frame, size === 'desk' ? 1 : 0);
       assert.equal(seen.tasks, tries.length);
-      if (size === 'desk') await p.frameLocator('iframe').locator('.tabs').waitFor();
-      else assert.ok(await p.locator('.peek img').isVisible());
+      if (size !== 'desk') assert.ok(await p.locator('.peek img').isVisible());
       /* where the app is not beside the list, every task leads to it */
       assert.equal(await p.locator('.tries .go a').first().isVisible(), size !== 'desk');
       await close(p);
     }
   });
+test('start page: on a wide screen the app runs beside the list, and only once', async () => {
+  const p = await visit('', 'desk', { watch: true }),
+    frames = () => p.locator('iframe').count();
+  await proven(p, async () => {
+    await appBeside(p);
+    assert.equal(await frames(), 1);
+    /* A window that is made small and wide again keeps the one it has. */
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await p.waitForTimeout(300);
+    assert.equal(await frames(), 1);
+  });
+  await close(p);
+});
+test('start page: a window that becomes wide gets the app then', async () => {
+  const p = await visit('', 'phone', { watch: true });
+  await proven(p, async () => {
+    await p.waitForLoadState('networkidle');
+    assert.equal(await p.locator('iframe').count(), 0);
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await appBeside(p);
+    assert.equal(await p.locator('iframe').count(), 1);
+  });
+  await close(p);
+});
+test('start page: on a phone, a small tablet and a low window the app is not loaded, and the links lead to it', async () => {
+  for (const size of Object.keys(SIZE).filter(s => s !== 'desk')) {
+    const asked = [],
+      p = await visit('', size, { ready: c => c.on('request', r => asked.push(r.url())) });
+    await p.waitForLoadState('networkidle');
+    await p.waitForTimeout(300);
+    assert.equal(await p.locator('iframe').count(), 0, size);
+    /* The small picture in the tab belongs to the app too, so the address of the app and its code are what counts. */
+    assert.deepEqual(
+      asked.filter(u => /\/app\/(?:$|assets\/)/.test(u)),
+      [],
+      size,
+    );
+    for (const l of ['a.btn[href="./app/"]', 'a.peek[href="./app/"]', '.tries .go a'])
+      assert.ok(await p.locator(l).first().isVisible(), `${size}: ${l}`);
+    await close(p);
+  }
+});
+test('start page: when the app beside the list does not load, two links still open it', async () => {
+  for (const which of ['a.btn[href="./app/"]', '.phone p a']) {
+    const p = await visit('', 'desk', {
+      /* The worker of the app asks for the same page. That request belongs to no window, so it goes on. */
+      ready: c =>
+        c.route('**/app/', r =>
+          !r.request().serviceWorker() && r.request().frame().parentFrame() ? r.abort() : r.continue(),
+        ),
+    });
+    await p.locator('#phone iframe').waitFor({ state: 'attached' });
+    await p.waitForLoadState('networkidle');
+    assert.equal(p.lost.filter(u => /\/app\//.test(u)).length, 1, 'the app was not held back');
+    /* Asked of the window around it: Safari's engine never answers for a page that was held back. */
+    assert.equal(
+      await p.locator('#phone iframe').evaluate(f => f.contentDocument?.querySelectorAll('.tabs').length ?? 0),
+      0,
+    );
+    /* the browser's own note about the page that was held back */
+    p.trouble = [];
+    await p.locator(which).click();
+    await p.locator('.tabs').waitFor();
+    assert.match(p.url(), /\/app\/$/);
+    await close(p);
+  }
+});
 test('start page: says that it is a draft before it offers the app, and offers it in the first view', async () => {
   const p = await visit(),
     note = await said(p, '.note'),
@@ -184,7 +306,7 @@ test('start page: says that it is a draft before it offers the app, and offers i
 test('start page: the app can be passed with the keyboard on a wide screen', async () => {
   const p = await visit('', 'desk');
   const past = p.locator('.skip');
-  await p.frameLocator('iframe').locator('.tabs').waitFor();
+  await appBeside(p);
   assert.ok((await past.boundingBox()).width < 2);
   await past.focus();
   assert.ok((await past.boundingBox()).width > 100);
@@ -728,7 +850,8 @@ test('tasks: all of them, one after another', async () => {
       want = {
         'dui second': /^75 Pa\.C\.S\. § 3802\(a\)\(1\)\nGeneral impairment.*2nd offense/,
         'pwid cocaine 12 grams': /^35 P\.S\. § 780-113\(a\)\(30\)\nCocaine \(10 to under 50 g\)/,
-        3929: /^18 Pa\.C\.S\. § 3929\(a\)\(1\)\n/,
+        /* Retail theft asks first, and its lines stand under what the open facts would make of them [C01]. */
+        3929: /^First offense, under \$150\?\nFirst offense, under \$150 \(summary offense\)\n§ 3929\(a\)\(1\)/,
       };
     assert.deepEqual(asked.sort(), Object.keys(want).sort());
     for (const q of asked) {

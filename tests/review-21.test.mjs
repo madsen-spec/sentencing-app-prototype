@@ -141,8 +141,10 @@ test('the same questions for a first and a third offense, and none where they ch
   /* The search named the tier, so the questions stand there at once. */
   assert.deepEqual(asked(narrow('dui 2nd offense highest')), ['child', 'past']);
   /* No offense number, another crime, or lines that are already for a DUI after diversion: nothing to ask. */
-  for (const q of ['dui', '3802(c)', 'dui after ard', 'burglary', 'pwid cocaine 12 grams', '3929'])
+  for (const q of ['dui', '3802(c)', 'dui after ard', 'burglary', 'pwid cocaine 12 grams'])
     assert.deepEqual(asked(narrow(q)), [], q);
+  /* Changed by hand on December 27, 2026: “3929” used to ask nothing. The December 26 review asks for the history and for what was taken before a line of retail theft is used [C01]. */
+  assert.deepEqual(asked(narrow('3929')), ['taken', 'nth']);
 });
 test('without an answer no line stands alone, whatever tier is chosen', () => {
   for (const q of ['dui 1st offense', 'dui second', 'dui 3rd offense', 'dui 4th offense'])
@@ -186,12 +188,10 @@ test('“3929” shows the way to the summary offense at the top, not below 25 f
     assert.equal(own.cls, 'Summary', q);
     assert.equal(own.cite, '18 Pa.C.S. § 3929(a)(1)', q);
     assert.match(words(own), /under \$150/, q);
-    /* It stands with the other lines of its subsection too, once. */
-    const at = n.parts[0].groups.findIndex(g => g.items.includes(own));
-    assert.equal(at, 0, q + ': the summary offense stands under another heading');
+    /* Changed by hand on December 27, 2026: it stood after the listed lines of its subsection. It now leads the list, once and as a question, “First offense, under $150?” [C01]. */
+    assert.equal(lines(n)[0].id, own.id, q);
+    assert.equal(n.parts[0].ask, true, q);
     assert.equal(lines(n).filter(e => e.id === own.id).length, 1, q);
-    /* The listed lines keep their order, and one of them is still the first. */
-    assert.equal(typeof lines(n)[0].id, 'number', q);
   }
   /* § 3929(b)(1)(i) covers every act under (a), so the way is shown under another subsection as well. */
   assert.equal(narrow('3929(a)(2)').own.cls, 'Summary');
@@ -236,11 +236,12 @@ test('no suggestion where the search already says what was taken or how, or name
     'theft by deception $8,000',
     'theft of services $8,000',
     'theft of car $8,000',
-    'retail theft $8,000',
     '3921(a) $8,000',
     'burglary',
   ])
     assert.ok(!narrow(q).parts.some(p => p.when), q);
+  /* Changed by hand on December 27, 2026: a search for retail theft now has parts of its own, by price, number of the offense and what was taken [C01]. It still suggests no movable property. */
+  assert.ok(!narrow('retail theft $8,000').parts.some(p => /Movable/.test(p.when)));
 });
 test('a grade chosen from the list keeps the suggestion only where it has that grade', () => {
   const at = kind => narrow('theft $8,000', { kind });

@@ -273,7 +273,9 @@ test('totals: death, floors, alternatives to jail, and what is left out', () => 
   assert.ok(row(v, 'minimum').gaps.some(g => /which was not checked/.test(g)));
   v = sheet([line('18 Pa.C.S. § 2502(b)')]);
   assert.equal(say(row(v, 'minimum')), 'Depends on the court’s assessment');
-  assert.match(say(row(v, 'range')), /current law differs/);
+  /* This asked for the printed label with "current law differs" after it. The court's own assessment now comes first [D13, December 26, 2026]. */
+  assert.match(say(row(v, 'range')), /^Set by the court after it assesses individual culpability/);
+  assert.match(say(row(v, 'range')), /Commonwealth v\. Lee; historical matrix entry: LWOP/);
   /* No row is left with a bare “Depends on the facts” when there is one charge, and nothing is said twice. */
   for (const e of list) {
     const s = sheet([e.id]);

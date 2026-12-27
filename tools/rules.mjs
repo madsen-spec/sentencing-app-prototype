@@ -78,7 +78,7 @@ else if (cmd === 'check' || cmd === 'all') {
     if (
       r.bars !== undefined &&
       !(
-        r.status === 'depends' &&
+        r.needs &&
         Array.isArray(r.bars) &&
         r.bars.length &&
         r.bars.every(l => l.length === 2 && l.every(s => typeof s === 'string' && s && !/[.:]$/.test(s)))
@@ -89,6 +89,8 @@ else if (cmd === 'check' || cmd === 'all') {
       err(r.id + ': stacks is for a license suspension that surely follows');
     if (r.afterwards !== undefined && !(r.afterwards === true && r.turnsOn === 'case'))
       err(r.id + ': afterwards is for a duty on an open charge that also covers how the charge ended');
+    if (r.unconvicted !== undefined && !(r.unconvicted === true && !r.turnsOn))
+      err(r.id + ': unconvicted is for a rule that needs no conviction, and one with turnsOn says so already');
     if (r.metBy !== undefined && !MET_BY.includes(r.metBy)) err(r.id + ': metBy names an answer in answers.mjs');
     for (const c of [...(r.match || []), ...(r.except || []), ...(r.beside?.match || []), ...(r.beside?.except || [])])
       for (const k of Object.keys(c)) if (!CLAUSE.includes(k)) err(r.id + ': unknown key in a clause: ' + k);

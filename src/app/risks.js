@@ -1,7 +1,7 @@
 /* What can be due now, or already bars something, because of guns, a custody case, a protection order or a contempt case about one, in words for the screen, the reports and the client. The engine works out the rows and their dates (engine/risks.mjs). rules/duties.json and content/plain.json hold the sentences.
    Nothing here is a clearance. A fact that nobody knows is a question, and the state period of up to 60 days is never called permission to keep a gun. */
 import plain from '../../content/plain.json';
-import { ELSEWHERE, LOCAL, isLater, orderNow, risksDue, risksOf } from '../engine/risks.mjs';
+import { ELSEWHERE, LOCAL, countiesOf, isCivil, isLater, orderNow, risksDue, risksOf } from '../engine/risks.mjs';
 import {
   dayOf,
   dayWords,
@@ -43,13 +43,31 @@ const OPEN = {
   ungraded:
     'This drug offense has a maximum of two years and no stated grade. Whether the two-year limit for a state misdemeanor in 18 U.S.C. § 921(a)(20)(B) reaches it is open.',
   relation:
-    'Who the victim was decides this: a current or former spouse, a parent of the person’s child, a child or ward, or someone who lived with the person. For the federal ban a current or recent dating partner can count too. The charge does not have to say so.',
+    'Who the victim was decides this: a current or former spouse, the other parent of the person’s child, the person’s child or ward, or someone with whom the person lived as a spouse, parent or guardian. A sibling, another relative or a housemate alone does not count. For the federal ban a serious dating partner, now or recently, can count too. The charge does not have to say so.',
   domestic:
     'Whether this offense has physical force as an element is open. Courts may look at the charging paper and the plea record. Advise as if it counts.',
   bail: 'Read the bail bond for a term on guns. It can be stricter than any statute.',
+  moral:
+    'The rule names crimes of moral corruptness and gives no list. Whether this offense is one is open. Advise as if it is.',
+  violence:
+    'The rule names crimes of physical violence, child abuse and child neglect and gives no list. Whether this offense is one is open. Advise as if it is.',
   start:
     'Some decisions speak of a conviction together with the sentence (Commonwealth v. Getkin, 251 A.3d 425 n.7). The plea or verdict is the earlier day, so it leads here.',
 };
+/* The ties to the victim that start the 24 hours, and why a wider answer does not. score: the answer that raises the score, 23 Pa.C.S. § 6102. family: an answer of an earlier version. */
+const IF_TIED = 'If it was a spouse or a live-in partner, now or before, a co-parent, or the person’s child or ward',
+  TIE = {
+    spouse: 'a spouse or former spouse',
+    coparent: 'the other parent of the person’s child',
+    child: 'the person’s child or ward',
+    home: 'someone with whom the person lived as a spouse, parent or guardian',
+  },
+  WIDER = {
+    score:
+      'The score counts the victim as a family or household member. That is a wider group: another relative or a former intimate partner is in it too. So it does not settle this. Enter the exact tie.',
+    family:
+      'An earlier answer says that the victim was family or lived with the person. That took in more than the ties that count. Enter the exact tie.',
+  };
 /* What is open is a fact about the charge or the record, and not a point of law. only: the fact that decides the grade (model.js, hitsOf). */
 const FACTS = ['only', 'fact', 'second', 'repeat'],
   factual = r => (r.why || []).length > 0 && r.why.every(w => w.what === 'grade' || FACTS.includes(w.what)),
@@ -97,10 +115,10 @@ const GUNS = {
         'Plan this before the plea. Within 24 hours of a conviction every gun goes to the police or a licensed dealer, and any license to the sheriff.' +
         hearingWords(r),
       ask: r.event
-        ? `Ask today who the victim was. If it was family or someone who lived with the person, the 24 hours after ${since(
-            r,
-          )} ${r.due ? 'end at ' + byWords(r.due) : 'may be running now'}.`
-        : 'Ask who the victim was before the plea. If it was family or someone who lived with the person, every gun must be turned in within 24 hours of a conviction.' +
+        ? `Ask today exactly who the victim was. ${IF_TIED}, the 24 hours after ${since(r)} ${
+            r.due ? 'end at ' + byWords(r.due) : 'may be running now'
+          }.`
+        : `Ask exactly who the victim was before the plea. ${IF_TIED}, every gun must be turned in within 24 hours of a conviction.` +
           hearingWords(r),
       open: 'The day of the plea or verdict is not entered. The 24 hours may be running now. Act today.',
     }[r.status]),
@@ -147,7 +165,9 @@ const LICENSE_FROM = {
 };
 const licenseFrom = r =>
   LICENSE_FROM[r.from] ||
-  `24 hours after the plea or verdict on ${namesOf(r.after)}${r.relation ? ', if the victim was family' : ''}`;
+  `24 hours after the plea or verdict on ${namesOf(r.after)}${
+    r.relation ? ', if the victim had one of the ties that count' : ''
+  }`;
 
 /* ---- protection orders ---- */
 const KIND = { emergency: 'Emergency order', temporary: 'Temporary order', final: 'Final order' };
@@ -265,7 +285,12 @@ const surrenderWords = r => {
 
 /* ---- contempt of an order ---- */
 const HOW = { private: 'a private complaint', police: 'a charge by the police', civil: 'a civil petition' };
-const tenthWords = d => `the tenth day after ${d.from}`;
+/* Until the route is known, the day that only a criminal case has is kept and said with that condition. */
+const NO_DAY = 'A civil petition has no such day. Ask today how the case was started.';
+const issuedBy = c =>
+  c === ELSEWHERE
+    ? 'the court that issued the order, in another state and with rules of its own'
+    : `the court that issued the order${c ? ', in ' + countyWords(c) : ''}`;
 function caseWords(r, now) {
   const k = r.contempt;
   if (!k)
@@ -273,9 +298,10 @@ function caseWords(r, now) {
       r.counts,
     )}). Ask today for the order, the paper that started the case and the hearing date.`;
   const filed = `Filed${k.filed ? ' on ' + day(k.filed) : ''}${k.how ? ' as ' + HOW[k.how] : ''}.`.replace(
-    /^Filed\.$/,
-    '',
-  );
+      /^Filed\.$/,
+      '',
+    ),
+    { sure, latest } = r.by;
   if (k.result)
     return k.result === 'guilty'
       ? 'The person was found in contempt. Ask whether the court extended the order.'
@@ -286,15 +312,27 @@ function caseWords(r, now) {
     return dayOf(k.heard) >= dayOf(now)
       ? `${filed} The hearing is on ${weekdayWords(dayOf(k.heard))}.`.trim()
       : `${filed} The hearing was on ${day(k.heard)}, and its result is not entered. Ask today.`.trim();
+  if (isCivil(k))
+    return `${filed} It belongs to ${issuedBy(
+      k.order,
+    )}. No statute sets a day for the hearing. Ask that court today for its procedure and the hearing date.`;
   return (
     {
-      due: r.due && `${filed} The hearing is to be scheduled by ${weekdayWords(r.due)}, ${tenthWords(r.by.first)}.`,
-      counsel:
+      due:
         r.due &&
-        `${filed} The ten days ended on ${day(
-          r.due,
-        )}, and no hearing is entered. Counsel decides today what to ask for.`,
-      open: `${filed} The day of filing is not entered. A hearing is to be scheduled within ten days of it. Ask for the docket today.`,
+        (sure
+          ? `${filed} The hearing is to be scheduled by ${weekdayWords(r.due)}, the tenth day after filing.`
+          : `${filed} If this is criminal contempt, the hearing is to be scheduled by ${weekdayWords(
+              r.due,
+            )}, the tenth day after filing. ${NO_DAY}`),
+      counsel: `${filed} The ten days ${sure ? '' : 'of a criminal contempt case '}ended ${
+        r.due ? 'on ' + day(r.due) : 'no later than ' + day(latest)
+      }, and no hearing is entered. ${sure ? '' : NO_DAY + ' '}Counsel decides today what to ask for.`,
+      open: `${filed} The day of filing is not entered. ${
+        sure ? 'A' : 'In criminal contempt a'
+      } hearing is to be scheduled within ten days of it${
+        latest ? `, so no later than ${weekdayWords(latest)}, ten days after the approval` : ''
+      }. ${sure ? '' : NO_DAY + ' '}Ask for the docket today.`,
     }[r.status] || ''
   ).trim();
 }
@@ -306,28 +344,34 @@ const OUTSIDE = {
   filed: 'The Northampton order on contempt cases covers filings from December 14, 2026.',
 };
 function casePoints(r) {
-  const k = r.contempt;
+  const k = r.contempt,
+    civil = k && isCivil(k);
   if (!k) return ['Enter the contempt case under About the defendant. It stays there whatever happens to the charge.'];
   if (k.result)
     return [
       k.result === 'guilty' &&
-        'The court must extend the order if the plaintiff asks. 23 Pa.C.S. § 6114(b)(4). Enter the new last day of the order.',
+        (civil
+          ? 'Read what the court ordered, what will end the jail and on what day it ends at the latest. Under 23 Pa.C.S. § 6114.1(c) it ends when the person complies or shows the intent to comply, and never lasts more than six months.'
+          : 'The court must extend the order if the plaintiff asks. 23 Pa.C.S. § 6114(b)(4). Enter the new last day of the order.'),
     ];
-  const places = [...new Set([k.order, k.violation].filter(c => c && c !== ELSEWHERE))],
+  const places = [...new Set(countiesOf(k).filter(c => c && c !== ELSEWHERE))],
     here = places.includes(LOCAL.county),
-    gaps = [!k.order && 'the county that entered the order', !k.violation && 'the county of the violation'].filter(
-      Boolean,
-    );
+    gaps = [
+      !k.order && 'the county that entered the order',
+      !civil && !k.violation && 'the county of the violation',
+    ].filter(Boolean);
   return [
-    k.how === 'civil' &&
-      'This is a civil petition under 23 Pa.C.S. § 6114.1. The court can order jail until the person complies, never for more than six months. The fine of $300 to $1,000 belongs to indirect criminal contempt.',
+    (!k.how || gaps.length > 0) &&
+      'Confirm the issuing court and type of proceeding before filing or relying on a hearing date.',
+    civil &&
+      'This is a civil petition under 23 Pa.C.S. § 6114.1. The court can order jail until the person complies or shows the intent to comply, never for more than six months. The fine of $300 to $1,000 belongs to indirect criminal contempt.',
+    civil &&
+      'A separate criminal complaint about the same event is a case of its own, with its own dates from its filing. Ask whether there is one, and enter it as another contempt case.',
     !k.how &&
       'Find out who filed it. A private complaint, a charge by the police and a civil petition follow different steps.',
-    r.by.local &&
-      r.by.law &&
-      `In Northampton County the hearing is also to be scheduled within ten days of approval, by ${weekdayWords(
-        r.by.local.due,
-      )}. The earlier day leads.`,
+    k.approval === 'approved' &&
+      k.how === 'private' &&
+      'The District Attorney’s approval starts no new ten days. 23 Pa.C.S. § 6113(f) counts from the filing.',
     gaps.length &&
       `Not entered: ${gaps.join(
         ' and ',
@@ -363,6 +407,7 @@ function casePoints(r) {
       isClosed(r.due) &&
       'The tenth day falls on a weekend or a holiday. 1 Pa.C.S. § 1908 leaves such a day out, so the court may count to the next business day. Plan for the calendar day.',
     !r.refused &&
+      !civil &&
       'Whether the ten days are the time to schedule the hearing or to hold it is not settled. Ask the court early.',
   ];
 }
@@ -377,19 +422,21 @@ const approvalWords = r =>
   localWords = r => {
     const k = r.contempt;
     return r.local.branch === 'civil'
-      ? 'A civil petition starts at the PFA Office and goes to the Motions Judge, who issues a rule to show cause and schedules a hearing within ten days. There is no review by the District Attorney. The sheriff serves it.'
+      ? 'A civil petition about an order from there starts at the PFA Office and goes to the Motions Judge, who issues a rule to show cause and schedules a hearing within ten days. There is no review by the District Attorney. The sheriff serves it.'
       : k.approval === 'approved'
-      ? `Approved${k.decided ? ' on ' + day(k.decided) : ''}. The Motions Judge schedules the hearing within ten days${
-          r.by.local ? ', by ' + weekdayWords(r.by.local.due) : ''
-        }, and may approve a warrant. The sheriff serves the papers.`
+      ? `Approved${
+          k.decided ? ' on ' + day(k.decided) : ''
+        }. The Motions Judge schedules the hearing and may approve a warrant. The sheriff serves the papers.`
       : k.approval === 'disapproved'
       ? 'Disapproved. The person who filed it may petition the Court of Common Pleas under Rule 506(B)(2), or file a civil petition about an ongoing or a future violation.'
       : 'A private complaint starts at the PFA Office, which sends it to the District Attorney. No answer is entered.';
   },
   localPoints = r => [
+    'Confirm the current filing instructions and effective authority with the court before relying on this local order. No paper may be refused because of a local rule, Pa.R.J.A. 103(d)(8).',
     r.local.early &&
-      'The local order is dated December 14, 2026 and says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication, to January 25, 2027, so its force before that day is open. No paper may be refused because of a local rule, Rule 103(d)(8).',
-    'The local order does not say that a complaint filed somewhere else is void. 23 Pa.C.S. § 6113.1 also names the court, the District Attorney and a magisterial district judge.',
+      'The local order is dated December 14, 2026 and says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication, to January 25, 2027, so its force before that day is open.',
+    r.local.branch !== 'civil' &&
+      'The local order does not say that a complaint filed somewhere else is void. 23 Pa.C.S. § 6113.1(a) also names the court, the District Attorney and a magisterial district judge where the violation happened.',
   ];
 
 /* ---- the custody form ---- */
@@ -470,8 +517,25 @@ function custodyPoints(r) {
   ];
 }
 
+/* ---- a person in care, and the door of a child-care center ---- */
+const CARE = {
+  'care-abuse': r =>
+    r.status === 'ask'
+      ? 'Ask today whether the case is about a person in the care of a facility where this person works. If so, a report can be due at once, and the facility must act.'
+      : 'Counsel decides today whether a report is due at once, who makes it, and what the person may say. Expect supervision or suspension, and after charges no access to the people in care.',
+  'childcare-entry': () =>
+    'Ask today whether the person goes into a child-care center or home, for work or even to pick up a child. While the case is open the operator may have to keep the person out.',
+};
+const carePoints = r => [
+  'The tie to a patient does not show that the facility is covered, that the event has to be reported, or whose duty it is. Confirm each.',
+  'A report can be a statement of the person. Weigh the privilege against self-incrimination before anything is reported or said.',
+  r.status === 'ask' &&
+    'Answer “Did it involve neglect or abuse of a patient in the delivery of health care?” on the charge. A no takes this row away.',
+];
+
 /* ---- one row ---- */
 const DONE = {
+  'childcare-entry': 'Advised',
   'gun-domestic': 'Turned in',
   'gun-transfer': 'Transferred',
   'gun-license': 'Turned in',
@@ -487,8 +551,21 @@ export const doneWords = rule => DONE[rule] || '';
 const OWN = new Set(Object.keys(DONE));
 /* Whether the offense counts as domestic violence turns on an element that is open. */
 const unsettled = r => (r.why || []).some(w => w.what === 'domestic');
+const LAST = r => (r.until ? byWords(r.until) + ' at the latest' : byWords(r.due)),
+  HOURS = r => `between ${byWords(r.due)} and ${byWords(r.until)}`,
+  /* Why the day that was entered for a step does not count. */
+  oddly = r =>
+    r.odd && !r.given
+      ? `Not confirmed: ${
+          r.odd === 'gap'
+            ? `there was no ${exactly(r.said)}, because the clocks went forward`
+            : `the day entered for this step, ${exactly(r.said)}, is still to come`
+        }. `
+      : '';
 function whenOf(r, now) {
-  const own = GUNS[r.rule]
+  const own = CARE[r.rule]
+    ? CARE[r.rule](r)
+    : GUNS[r.rule]
     ? GUNS[r.rule](r)
     : r.rule === 'order-force'
     ? forceWords(r, now)
@@ -502,17 +579,25 @@ function whenOf(r, now) {
     ? localWords(r)
     : custodyWords(r);
   if (r.status === 'check')
-    return `${DONE[r.rule]} on the last day. The time ended at ${byWords(r.due)}. Enter the hour.`;
+    return r.until
+      ? `${DONE[r.rule]} ${isTime(r.given) ? 'at' : 'on'} ${exactly(
+          r.given,
+        )}. Whether that was in time turns on an hour that is not entered. The time ends ${HOURS(r)}.`
+      : `${DONE[r.rule]} on the last day. The time ended at ${byWords(r.due)}. Enter the hour.`;
   if (r.given && OWN.has(r.rule))
     return `${DONE[r.rule]} ${isTime(r.given) ? 'at' : 'on'} ${exactly(r.given)}${
-      r.status === 'late' ? `, after the time had ended at ${byWords(r.due)}` : r.due ? ', in time' : ''
+      r.status === 'late' ? `, after the time had ended at ${LAST(r)}` : r.due ? ', in time' : ''
     }.`;
+  if (r.status === 'maybe')
+    return `The 24 hours may have ended. The hour they run from is not entered, so they end ${HOURS(r)}. ${
+      r.rule === 'gun-license' ? 'Turn it in today.' : 'Call counsel and turn the guns in today, by a lawful route.'
+    }`;
   if (r.rule === 'gun-license' && r.due)
     return r.status === 'overdue'
-      ? `This was due by ${byWords(r.due)}, ${licenseFrom(r)}. Turn it in today.`
+      ? `This was due by ${LAST(r)}, ${licenseFrom(r)}. Turn it in today.`
       : `Due by ${byWords(r.due)}, ${licenseFrom(r)}.`;
   if (r.status === 'overdue' && (r.rule === 'order-surrender' || r.rule === 'gun-domestic'))
-    return `The 24 hours ended at ${byWords(r.due)}. Call counsel and turn the guns in today, by a lawful route.`;
+    return `The 24 hours ended at ${LAST(r)}. Call counsel and turn the guns in today, by a lawful route.`;
   if (r.status === 'due' && r.rule === 'gun-domestic')
     return `Due by ${byWords(r.due)}, 24 hours after the plea or verdict. ${
       unsettled(r)
@@ -540,15 +625,17 @@ function pointsOf(r) {
       ? localPoints(r)
       : r.area === 'custody'
       ? custodyPoints(r)
+      : r.rule === 'care-abuse'
+      ? carePoints(r)
       : [
           ...open(r.why),
+          r.rule === 'gun-domestic' && r.wider && WIDER[r.wider],
           r.rule === 'gun-domestic' &&
             r.dating &&
-            'The victim is entered as a dating partner. The federal ban reaches a current or recent dating partner for a conviction since June 25, 2022. Whether the state’s 24 hours reach one is not settled, so treat them as running.',
+            'The victim is entered as a serious dating partner. The federal ban reaches a serious dating relationship, current or recent, for a conviction since June 25, 2022. A casual date is not one. Whether the state’s 24 hours reach one is not settled, so treat them as running.',
           r.rule === 'gun-domestic' &&
-            !r.relation &&
-            !r.dating &&
-            'The victim is entered as family or as someone who lived with the person. Confirm which relationship the record shows.',
+            (r.ties || []).length > 0 &&
+            `The victim is entered as ${r.ties.map(t => TIE[t]).join(' and as ')}. Confirm it in the record.`,
           r.rule === 'gun-pending' && OPEN.bail,
           r.rule === 'gun-plea' && r.status === 'force' && !r.sentenced && OPEN.start,
           r.hourUnknown &&
@@ -574,27 +661,29 @@ function pointsOf(r) {
 /* What the client reads: the sentence of the duty in plain words, then the day. */
 function clientOf(r, title) {
   const p = plain.duties[r.rule],
-    civil = r.contempt && r.contempt.how === 'civil',
+    civil = r.contempt && isCivil(r.contempt),
     end = r.due && byWords(r.due),
     asked = r.rule === 'order-surrender' && r.order.surrender !== 'yes',
     body =
       (r.status === 'over' && p.over) ||
       (civil && p.civil) ||
+      (r.contempt && !r.contempt.how && p.route) ||
       (factual(r) && (r.event ? p.afterFact : p.fact)) ||
       (r.stage === 'notice' && p.notice) ||
       (r.event &&
         ['counsel', 'due', 'overdue', 'open'].includes(r.status) &&
         ((unsettled(r) && p.unsettled) || p.after)) ||
       p[r.status] ||
-      ((asked || ['counsel', 'plea'].includes(r.status)) && p.ask) ||
+      ((asked || (['counsel', 'plea'].includes(r.status) && r.rule !== 'care-abuse')) && p.ask) ||
       p.yes,
     when = OWN.has(r.rule)
       ? {
           due: end && `Do this by ${end}.`,
+          maybe: 'The time may already have ended. Call your lawyer now. It still has to be done today.',
           overdue:
             end &&
             `${
-              isTime(r.due) ? 'The time ended at ' + end : 'The last day was ' + weekdayWords(r.due)
+              isTime(r.due) ? 'The time ended at ' + LAST(r) : 'The last day was ' + weekdayWords(r.due)
             }. Call your lawyer now. It still has to be done today.`,
           open: end
             ? `If so, the time ends at ${end}. Call your lawyer today.`
@@ -617,7 +706,18 @@ function clientOf(r, title) {
       : r.event && r.event.at && r.rule === 'gun-plea' && r.status === 'force'
       ? `This has been so since ${day(r.event.at)}.`
       : '';
+  const step = STEP[r.rule];
   return {
+    /* One of the two steps of the custody form, where both stand in one block. */
+    line:
+      step &&
+      `${step[0] === 'File' ? 'File it with the court' : 'Get it to the other side'}: ${
+        r.status === 'due'
+          ? `by ${end}.`
+          : r.status === 'overdue'
+          ? `the last day was ${weekdayWords(r.due)}. Call your lawyer now. It still has to be done today.`
+          : 'the day is not on this page. The time may be running now. Call your lawyer today.'
+      }`,
     title: (civil && p.civilTitle) || (r.event && p.afterTitle) || p.title || title,
     first: [...body, when].filter(Boolean).join(' '),
     more:
@@ -634,6 +734,8 @@ const LEFT = {
   order: 'You answered that there is no protection order against the person and no contempt case.',
   family: 'You answered that there is no custody case or custody order.',
   victim: 'You answered that the victim was not family, not a partner, and did not live with the person.',
+  relative:
+    'You answered that the victim was another relative or a housemate. That alone is not a tie that 18 U.S.C. § 921(a)(33) or 18 Pa.C.S. § 6105(c)(9) names. It can be one if the person stood in the place of a parent, guardian or spouse.',
 };
 /* list: the duties of rules/duties.json that are not about work with children. hits: every charge with the rules it matches (model.js). */
 export function riskView(state, hits, now, list) {
@@ -649,9 +751,9 @@ export function riskView(state, hits, now, list) {
     });
   return {
     rows: rows.map(r => {
-      const civil = r.contempt && r.contempt.how === 'civil' && r.duty.civil,
+      const civil = r.contempt && isCivil(r.contempt) && r.duty.civil,
         duty = civil ? { ...r.duty, ...civil } : r.duty,
-        when = whenOf(r, now),
+        when = oddly(r) + whenOf(r, now),
         soon = r.status === 'due' && OWN.has(r.rule) && r.due;
       return {
         ...r,
@@ -675,39 +777,69 @@ export function riskView(state, hits, now, list) {
     })),
   };
 }
-/* What the client reads first, in as few blocks as the subjects allow. The two steps of the custody form stand in one block, each with its own day. What the District Attorney and the county do stands under the contempt case it belongs to. In a long list the blocks that are not due keep their first line of advice. */
-const PAIR = { 'custody-serve': 'custody-file', 'custody-first-serve': 'custody-first-file' };
+/* What the client reads first, in as few blocks as the subjects allow. The notices of one rule stand in one block, with a line for each event. So do the two steps of the custody form, each with its own day, and the one that is due first is read first. What the District Attorney and the county do stands under the contempt case it belongs to. In a long list the blocks that are not due keep their first line of advice. */
+const PAIR = {
+  'custody-serve': 'custody-file',
+  'custody-file': 'custody-serve',
+  'custody-first-serve': 'custody-first-file',
+  'custody-first-file': 'custody-first-serve',
+};
+/* The short words for a task, by its area, its rule and how it stands (plain.json, “brief”). A step with a day of its own, an order and a case that is open have none: they always stand in full. */
+const briefOf = d => {
+  const area = plain.first.brief[d.area],
+    say = area && !d.event && !d.due && (area.each[d.rule] || {})[d.status];
+  return say === undefined || say === false || say === null ? null : { area: d.area, text: say };
+};
 export function clientBlocks(rows) {
-  const open = rows.filter(d => d.now || d.status === 'ahead'),
+  /* The door of a child-care center is asked about with the other questions of the first page. */
+  const open = rows.filter(d => (d.now || d.status === 'ahead') && d.rule !== 'childcare-entry'),
     under = new Set(),
     blocks = [];
   for (const d of open) {
-    const file = PAIR[d.rule] && open.find(x => x.rule === PAIR[d.rule]),
+    if (under.has(d)) continue;
+    const p = plain.duties[d.rule],
+      mate = PAIR[d.rule] && open.find(x => x.rule === PAIR[d.rule]),
+      /* The words for the pair stand with the step that goes to the other side. */
+      pair = mate && [p, plain.duties[mate.rule]].find(x => x.each),
+      /* The other events of the same notice. */
+      also = d.event && d.client.line ? open.filter(x => x !== d && x.rule === d.rule && x.client.line) : [],
       about =
         d.rule === 'contempt-case'
           ? open.filter(x => x.id === d.id && ['contempt-approval', 'contempt-local'].includes(x.rule))
-          : [];
-    if (file) under.add(file);
-    about.forEach(x => under.add(x));
-    const both = file && plain.duties[d.rule].both;
+          : [],
+      events = [d, ...also].map(x => x.event && x.event.kind),
+      /* What can still start another time, while it has not happened. */
+      later = d.area === 'children' && d.event ? ['conviction', 'listing'].filter(k => !events.includes(k)) : [];
+    [mate, ...also, ...about].filter(Boolean).forEach(x => under.add(x));
     blocks.push({
       row: d,
-      rules: [d, file, ...about].filter(Boolean).map(x => x.rule),
-      title: both || d.client.title,
-      first: d.client.first,
+      brief: mate || also.length || about.length ? null : briefOf(d),
+      /* How a notice is given and what a failure costs is read with it, on the first page. */
+      whole: d.area === 'children' && !!d.event,
+      rules: [d, mate, ...about].filter(Boolean).map(x => x.rule),
+      title: pair ? pair.both : d.client.title,
+      first: pair ? pair.each.join(' ') : also.length ? p.each.join(' ') : d.client.first,
+      lines: pair || also.length ? [d, mate, ...also].filter(Boolean).map(x => x.client.line) : [],
       more: [
-        ...(file ? [file.client.first] : []),
-        ...d.client.more,
-        ...(file ? file.client.more : []),
+        ...(d.rule === 'educator-notice' && open.some(x => x.rule === 'school-notice') ? [] : d.client.more),
+        ...(mate ? [...mate.client.more, ...(pair.sooner || [])] : []),
+        ...[later.flatMap(k => p[k] || []).join(' ')].filter(Boolean),
         ...about.flatMap(x => [x.client.first, ...x.client.more]),
       ],
     });
   }
-  const list = blocks.filter(b => !under.has(b.row));
-  return list.map(({ row, ...b }) => ({ ...b, more: list.length > 5 && isLater(row) ? b.more.slice(0, 1) : b.more }));
+  /* A row of the District Attorney or the county can come before the case it belongs to. */
+  const list = blocks.filter(b => !under.has(b.row)),
+    /* The precautions about guns stand together, once, beside the first alert that speaks of them. */
+    guns = list.find(b => b.row.area === 'guns' || b.row.rule === 'order-surrender');
+  return list.map(({ row, ...b }) => ({
+    ...b,
+    ...(b.rules === (guns && guns.rules) && { now: plain.first.guns }),
+    more: list.length > 5 && isLater(row) ? b.more.slice(0, 1) : b.more,
+  }));
 }
 /* ---- what stands beside a comparison ---- */
-/* The words for a contempt case. {counts} stands for the charge that the offer leaves out. */
+/* The words for a contempt case. route: nobody has entered how it was started. {counts} stands for the charge that the offer leaves out. */
 export const APART = {
   contempt: {
     title: 'Contempt of a protection order',
@@ -718,6 +850,11 @@ export const APART = {
     title: 'Civil contempt petition',
     text: 'It is a case of its own. The offer does not end it.',
     cite: '23 Pa.C.S. § 6114.1',
+  },
+  route: {
+    title: 'Contempt case about a protection order',
+    text: 'It is a case of its own, and how it was started is not entered. The offer does not end it. Ask whether it is criminal or civil contempt.',
+    cite: '23 Pa.C.S. §§ 6114(b), (d), 6114.1',
   },
   line: {
     title: 'Contempt of a protection order',
@@ -750,7 +887,7 @@ export function apartOf(state, hits, now) {
   if (on)
     for (const k of contempts)
       if (!k.result) {
-        const kind = k.how === 'civil' ? 'civil' : 'contempt';
+        const kind = isCivil(k) ? 'civil' : k.how ? 'contempt' : 'route';
         l.push({ ...APART[kind], client: plain.apart[kind], key: k.id });
       }
   if (!(on && contempts.length)) {

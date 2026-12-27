@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-preact';
 import { nb, newUid } from '../model.js';
-import { RISK, YESNO } from '../questions.js';
+import { RISK, RISK_LEAD, YESNO } from '../questions.js';
 import { OTHER_BANS } from '../risks.js';
 import { blankContempt, blankOrder } from '../../engine/risks.mjs';
 import { tap } from '../platform.js';
@@ -16,8 +16,8 @@ export const Victims = ({ list, r, change }) =>
       q={{
         kind: 'choice',
         label: v.label,
-        why: v.name + '. Family is a spouse or former spouse, a parent of the person’s child, or a child or ward.',
-        options: RISK.victim,
+        why: v.name + '. ' + RISK.victimWhy,
+        options: RISK.victimOf(r.victim[v.uid]),
       }}
       value={r.victim[v.uid] || ''}
       onChange={t =>
@@ -98,6 +98,7 @@ export function RiskFacts({ id, r, change, victims = [] }) {
   if (id === 'family')
     return (
       <div class="under" data-id="facts-family">
+        <p class="foot">{RISK_LEAD.custody}</p>
         <Facts
           list={RISK.custody}
           of={r.custody}

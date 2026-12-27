@@ -31,7 +31,9 @@ const worker = (more = {}, ids = [INDECENT]) =>
       { profile: { children: true, childRole: 'employee' }, now: '2026-12-21T09:00', ...more },
     ),
   role = r => ({ profile: { children: true, childRole: r } }),
-  duties = (state, rule = 'cps-notice') => M.caseView(state).duties.filter(x => x.rule === rule);
+  duties = (state, rule = 'cps-notice') => M.caseView(state).duties.filter(x => x.rule === rule),
+  /* The door of a child-care center is a rule about every person, whatever their work [K5-3 in review-29]. */
+  byRole = v => v.duties.filter(x => x.rule !== 'childcare-entry');
 
 test('the client’s first page tells a covered employee about the 72 hours before anything else', async () => {
   const p = await pages('client', worker()),
@@ -116,7 +118,7 @@ test('a last day on a weekend gives no extra time, and says that is a question',
 test('no role with children: no notice, with the reason kept. Not asked: a question, not silence', async () => {
   for (const profile of [{ children: false }, { children: true, childRole: 'none' }]) {
     const v = M.caseView(worker({ profile, events: [ARREST] }));
-    assert.deepEqual(v.duties, []);
+    assert.deepEqual(byRole(v), []);
     assert.match(v.dutiesOut[0].why, /no work or volunteering with children/);
   }
   for (const [profile, words] of [
@@ -129,8 +131,12 @@ test('no role with children: no notice, with the reason kept. Not asked: a quest
     assert.match(d.when, /may be due within 72 hours/);
   }
   const p = await pages('client', worker({ profile: {} }));
-  assert.match(p[0], /Do you work or volunteer with children/);
-  assert.match(p[0], /Call your lawyer now/);
+  /* Corrected by hand on December 27, 2026: page one has the words of accepted decision A09, so that the figures and what they assume fit beside them. The question itself stands right behind it. */
+  assert.match(
+    p[0],
+    /Some work with children may require written notice within 72 hours of a qualifying event\. Call your lawyer now/,
+  );
+  assert.match(p[0] + p[1], /Do you work or volunteer with children/);
 });
 test('a role that may be covered goes to counsel at once', () => {
   const [d] = duties(worker({ ...role('edge'), events: [ARREST] }));
@@ -138,14 +144,16 @@ test('a role that may be covered goes to counsel at once', () => {
   assert.match(d.when, /lawyer decides today whether notice is due, to whom/);
 });
 test('word of a founded or indicated listing starts a clock of its own, whatever the charge is', () => {
+  /* The clock stands after the listing: word of one that is still to come starts nothing [D17 in review-29]. */
   const listing = { id: 'e9', kind: 'listing', at: '2026-12-22T09:00' },
-    d = duties(worker({ events: [ARREST, listing] }, [THEFT]));
+    now = '2026-12-22T12:00',
+    d = duties(worker({ events: [ARREST, listing], now }, [THEFT]));
   assert.deepEqual(
     d.map(x => [x.event.kind, x.due]),
     [['listing', '2026-12-25T09:00']],
   ); // retail theft bars no position
   assert.deepEqual(
-    duties(worker({ events: [ARREST, listing] })).map(x => x.due),
+    duties(worker({ events: [ARREST, listing], now })).map(x => x.due),
     ['2026-12-23T10:00', '2026-12-25T09:00'],
   );
 });
@@ -230,7 +238,13 @@ test('a notice that only a fact about the record would bring names that fact, an
   assert.match(sure.client.first, /You must report/);
 });
 test('a school employee is told to report a listing, as an open question', () => {
-  const [d] = duties(worker({ events: [{ id: 'e9', kind: 'listing', at: '2026-12-22T09:00' }], ...role('school') }));
+  const [d] = duties(
+    worker({
+      events: [{ id: 'e9', kind: 'listing', at: '2026-12-22T09:00' }],
+      now: '2026-12-22T12:00',
+      ...role('school'),
+    }),
+  );
   assert.equal(d.due, '2026-12-25T09:00');
   assert.ok(d.points.some(t => /not settled/.test(t)));
 });
@@ -270,7 +284,7 @@ test('the household notice has no test of days, leaves out a person under 18, an
   assert.ok(eighteen.points.some(t => /over 18/.test(t)));
   assert.ok(eighteen.points.some(t => /parent gives this notice/.test(t)));
   const young = M.caseView(h({ homeAge: '17' }));
-  assert.deepEqual(young.duties, []);
+  assert.deepEqual(byRole(young), []);
   assert.match(young.dutiesOut[0].why, /under 18/);
   const text = duties(h({}), 'home-notice')[0].duty;
   assert.match(text.text, /within 30 days/);

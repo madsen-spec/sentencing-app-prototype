@@ -26,7 +26,18 @@ export const worse = (a, b) => (rank(b) > rank(a) ? b : a);
 /* The outputs that make up a sentence. Where one of them has no law behind it, none of them prints. */
 export const FIGURES = ['score', 'range', 'grade', 'maximum', 'minimum', 'fine'];
 /* The days that can decide. An offense cannot lie ahead of the work on the case. The others can. */
-export const EVENTS = ['offense', 'hearing', 'plea', 'sentencing', 'license', 'release', 'filing', 'program', 'now'];
+export const EVENTS = [
+  'offense',
+  'hearing',
+  'plea',
+  'sentencing',
+  'license',
+  'release',
+  'filing',
+  'program',
+  'suspicion',
+  'now',
+];
 
 let table = { checked: '', read: '', changes: [], authorities: [], sources: [], postings: [] };
 const pad = n => String(n).padStart(4, '0');
@@ -57,9 +68,11 @@ export function ageOf(checked, today) {
   const days = daysBetween(checked, today);
   return { state: days > MAX_AGE ? 'old' : 'fresh', days };
 }
-/* The changes that took effect after the check, up to and with today. One is enough to say so, however young the copy is. */
+/* The changes that took effect after the check, up to and with today. One is enough to say so, however young the copy is. A change that no statement of this app turns on is listed and brings no warning. */
 export const passedSince = (checked, today, list = table.changes) =>
-  isDay(checked) && isDay(today) ? list.filter(c => c.date > checked && c.date <= today).map(c => c.id) : [];
+  isDay(checked) && isDay(today)
+    ? list.filter(c => c.date > checked && c.date <= today && c.outputs.length).map(c => c.id)
+    : [];
 export const nextAfter = (today, list = table.changes) =>
   list.filter(c => c.date > today && c.outputs.length).sort((a, b) => (a.date < b.date ? -1 : 1))[0] || null;
 
@@ -68,7 +81,7 @@ export const nextAfter = (today, list = table.changes) =>
 export const sideOf = (c, day) =>
   !isDay(day) ? '' : day < c.date ? 'before' : c.until && day <= c.until ? 'open' : 'after';
 const holds = (c, side) => c.held === 'both' || c.held === side;
-/* days: { offense, hearing, sentencing, license, release, filing, program }. A plea is entered on the day of the hearing. */
+/* days: { offense, hearing, sentencing, license, release, filing, program, suspicion }. A plea is entered on the day of the hearing. The day on which a reporter had cause to suspect something is never taken from the offense. */
 const dayFor = (c, days) => (c.event === 'plea' ? days.plea || days.hearing : days[c.event]) || '';
 export function judge(c, days, late = []) {
   const passed = late.includes(c.id),
@@ -89,6 +102,8 @@ export function judge(c, days, late = []) {
   if (!side) return out(!fresh && !passed && c.event === 'offense' ? 'soon' : 'date');
   if (side === 'open') return out('review', { why: 'start' });
   if (side === 'before') {
+    /* A state of things, such as a suspicion, can begin before the change and go on after it. */
+    if (c.later && c.later.always) return out('review', { why: 'always' });
     /* The day that decides lies before the change, and an event that follows it does not. */
     for (const other of Object.keys(c.later || {})) {
       const d = dayFor({ event: other }, days);

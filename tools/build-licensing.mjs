@@ -951,8 +951,17 @@ for (const b of B) {
       match: [{ cite: ['18:3027'] }],
       inchoate: 'yes',
       title: "Possible match to the Board's schedule",
-      text: "The Board's schedule lists promoting prostitution under former § 5902(b) and (b.1). Act 41 of 2026 moved that offense to § 3027, and the schedule has not been updated. The schedule also lists an equivalent Pennsylvania crime in effect at the time of the offense, which may reach § 3027. Whether the presumption applies is unsettled. The Board may still weigh the offense on its nature.",
-      authority: [R(435, '(a)(3)(viii), (xi)'), A('18 Pa.C.S. § 3027', cons(18, 30, 27)), S3113('(b)')],
+      duration: 'If the presumption applies, it ends 5 years after conviction',
+      text: "The Board's schedule lists promoting prostitution under former § 5902(b) and (b.1), and an equivalent Pennsylvania crime. Act 41 of 2026 moved the offense to § 3027 and the schedule was not updated, so compare the elements. If the Board finds them equivalent, the offense is directly related and raises a rebuttable presumption of substantial risk. If not, the Board can still weigh the conduct individually.",
+      relief:
+        'The presumption can be rebutted with proof of rehabilitation. After 5 years the offense is no longer treated as directly related. The Board may still find a substantial risk from the conduct in an individual assessment.',
+      authority: [
+        R(435, '(a)(3)(viii), (xi)'),
+        R(404, '(a)'),
+        R(452),
+        A('18 Pa.C.S. § 3027', cons(18, 30, 27)),
+        S3113('(b)'),
+      ],
     });
 
   if (b.drug === 'schedule')

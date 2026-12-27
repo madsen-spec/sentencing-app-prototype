@@ -14,10 +14,11 @@
  *            tier: [1,2,3], where 42 Pa.C.S. § 9799.14 lists this very subsection in one of these tiers, or would on a fact that is still open (0 stands for §§ 901 to 903, which name no object crime). tiers.mjs answers it.
  *            tierSure: true | false, whether that answer is settled or still waits for the fact,
  *            summary: true, where the count is a summary offense. A clause without it never reaches one, because most rules speak of a crime, a felony or a misdemeanor,
- *            (contempt of court needs no key of its own: only a clause that names its section in cite reaches it, for the same reason)
+ *            (contempt of court needs no key of its own: only a clause that names its section in cite reaches it, for the same reason. The same holds for an offense whose statute sets a fine and names no grade and no jail term, unlisted.mjs)
+ *            overTerm: true | false, whether the sentence entered for a count under § 13 of the Drug Act reaches a limit of 18 Pa.C.S. § 9102, so that it is no “qualifying offense” (qualifying.mjs). A blank is false: nobody has said so,
  *            act: ['deliver','intent','possess','open','ask'], what a drug conviction rests on, for 21 U.S.C. § 862. diversion.mjs answers it: 'open' where no limits are settled, 'ask' where nobody has said }
  * metBy: the name of a question in answers.mjs that the rule waits for, such as 'tier' or 'cdl'. With the answer the rule applies, or it is left out and matchRules says why. The answer can also put its own words in the place of the rule's, such as the day on which a bar ends.
- * metBy with insteadOf and no beside: the rule says nothing until the answers bring it. Then it takes the place of the rules it names on the same charge, or stands beside them while its own needs are open.
+ * metBy with insteadOf and no beside: the rule says nothing until the answers bring it. Then it takes the place of the rules it names on the same charge, or stands beside them while its own needs are open. An open answer with instead: true takes their place as well, because it leaves none of them possible.
  * Four optional marks keep the offer comparison honest about what a plea to another charge does not end:
  *   turnsOn    the rule never turns on the conviction, but on 'order' a protection order, 'case' the open charge, 'property' how property was used, 'conduct' what was done,
  *              'petition' a civil petition by the victim, 'killing' a willful and unlawful killing, 'use' drug use, or 'refusal' and 'refusal-boat' a refused chemical test.
@@ -25,8 +26,10 @@
  *   partly     the rule as listed ends with the charge, but part of the subject turns on something else: 'conduct', 'family', 'educator', or 'admission' what the person did or admitted.
  *   explains   true marks a rule that only states a limit on another one, so it is never listed as something a plea takes away.
  * One optional mark goes with turnsOn 'case': afterwards: true, for a duty that also covers how the charge ended, such as the report that an insurance producer owes. It stays after a withdrawal or an acquittal.
+ * One optional mark says that no conviction on the charge is needed for what the card says: unconvicted: true, for advice before a plea, custody that starts at an arrest, a program in place of a conviction, or a decision that rests on what was done.
+ *   Such a card never waits for a conviction where the end of the charge is not known. A rule with turnsOn does not need it.
  * Four optional keys say how the counts of one case work on each other. They work in together(), never on one charge alone:
- *   yieldsTo   [rule ids]   the rule is left out where another count surely brings one of these, such as a bar on the same program. A rule whose status is 'review' also makes way for one of these that is 'depends'.
+ *   yieldsTo   [rule ids]   the rule is left out where another count surely brings one of these, such as a bar on the same program. A rule whose status is 'review' makes way for one of these that is 'depends' too, but only while nothing on its own charge settles it. Once an answer does, it stays, whatever another count brings.
  *   beside     { match, except, rules }   the rule speaks only where another count fits these clauses, or surely brings one of these rules. Its own match and except still test its own charge.
  *              may: [rule ids] that another count may bring but does not surely bring. The rule then stands beside the ones in insteadOf and replaces none of them.
  *              event: 'apart', where the two counts came from separate events (same-event.mjs), or 'one', where they may have come from one. A rule with 'one' stands beside the ones in insteadOf on the later count and replaces none.
@@ -44,6 +47,7 @@
 import { Limits, Logic, Totals, analyze, makeRow, statuteGrade, tier } from './index.mjs';
 import { ANSWERS } from './answers.mjs';
 import { drugAct } from './diversion.mjs';
+import { termsOf } from './qualifying.mjs';
 import { relation } from './same-event.mjs';
 const RANK = { yes: 3, depends: 2, review: 1 };
 export const TURNS_ON = [
@@ -60,7 +64,7 @@ export const TURNS_ON = [
   MET_BY = Object.keys(ANSWERS),
   CLAUSE = [
     ...['cite', 'range', 'desc', 'notDesc', 'grade', 'src', 'maxOver', 'maxAtMost', 'maxUnknown'],
-    ...['leastMax', 'cov', 'family', 'inchoate', 'all', 'tier', 'tierSure', 'summary', 'act'],
+    ...['leastMax', 'cov', 'family', 'inchoate', 'all', 'tier', 'tierSure', 'summary', 'act', 'overTerm'],
   ],
   OUTLASTS = ['harm', 'family', 'housing', 'sheriff', 'health', 'educator', 'admission'],
   PARTLY = ['conduct', 'family', 'educator', 'admission'];
@@ -86,7 +90,8 @@ const leastOf = f =>
     : 0;
 export function subjectOf(row, info) {
   const p = Limits.identify(row),
-    lim = info.limit;
+    lim = info.limit,
+    maxMost = lim.life || lim.orLife ? Infinity : lim.other ? lim.other.most : lim.months;
   return {
     title: p.title,
     key: p.key,
@@ -95,7 +100,7 @@ export function subjectOf(row, info) {
     grade: Logic.gradeOf(statuteGrade(row)),
     src: p.src,
     max: lim.life ? Infinity : lim.orLife || lim.months,
-    maxMost: lim.life || lim.orLife ? Infinity : lim.other ? lim.other.most : lim.months,
+    maxMost,
     plain: lim.unknown || lim.orLife || lim.other ? '' : lim.plain || '',
     least: isInchoate(row) ? 0 : leastOf(info.minimum.fixed),
     unknown: !!lim.unknown && !lim.orLife,
@@ -105,8 +110,10 @@ export function subjectOf(row, info) {
     listed: !!row.entry,
     summary: row.grade === 'Summary',
     contempt: row.grade === 'Contempt',
+    fineOnly: !!row.entry?.fineOnly,
     tier: row.entry ? tier(row) : { answer: 'no', tier: null },
     act: drugAct(row, isInchoate(row)),
+    overTerm: p.title === '35' && under(p.key, '780-113') && termsOf(row.facts, maxMost).state === 'over',
   };
 }
 export function clauseHolds(c, s) {
@@ -115,7 +122,7 @@ export function clauseHolds(c, s) {
     const [t, k] = x.split(':');
     return t === s.title && under(s.key, k);
   });
-  if (s.contempt && !named) return false;
+  if ((s.contempt || s.fineOnly) && !named) return false;
   if (c.cite || c.range) {
     /* A range that ends on a whole number takes in that section's decimals (5503.1); one that ends on a decimal stops there. */
     const b = (c.range || []).some(x => {
@@ -140,6 +147,7 @@ export function clauseHolds(c, s) {
   if (c.tier && !(s.tier.answer !== 'no' && c.tier.includes(s.tier.tier || 0))) return false;
   if (c.tierSure !== undefined && c.tierSure !== (s.tier.answer === 'yes')) return false;
   if (c.act && !c.act.includes(s.act)) return false;
+  if (c.overTerm !== undefined && c.overTerm !== s.overTerm) return false;
   return !!(
     c.all ||
     c.cite ||
@@ -182,8 +190,8 @@ export function matchRules(rules, row, info, left = []) {
         : []
     ).filter(Boolean);
   const holds = (r, x) => r.match.some(c => clauseHolds(c, x)) && !(r.except || []).some(c => clauseHolds(c, x));
-  /* A line of the app's own that it does not grade (unlisted.mjs): whether a conviction is a crime at all is open, so nothing about it is certain. */
-  const ungraded = !!(row.entry && row.entry.own && !row.grade);
+  /* A line of the app's own that it does not grade (unlisted.mjs): whether a conviction is a crime at all is open, so nothing about it is certain. Where the statute only sets a fine, no rule about crimes reaches the line, and one that names its section keeps its own condition. */
+  const ungraded = !!(row.entry && row.entry.own && !row.grade && !row.entry.fineOnly);
   for (const r of rules) {
     if (r.beside) continue;
     const strict = holds(r, s),
@@ -210,7 +218,7 @@ export function matchRules(rules, row, info, left = []) {
       if (r.inchoate === 'no') continue;
       if (r.inchoate === 'depends' && status === 'yes') status = 'depends';
     }
-    if (r.insteadOf && met.answer === 'yes') r.insteadOf.forEach(id => replaced.add(id));
+    if (r.insteadOf && (met.answer === 'yes' || met.instead)) r.insteadOf.forEach(id => replaced.add(id));
     out.push({
       rule: met && met.say ? { ...r, ...met.say } : r,
       status,
@@ -232,6 +240,10 @@ function across(on, lists) {
     });
   });
 }
+/* The review of probation looks to the offense for which probation was imposed, 42 Pa.C.S. § 9774.1(i). A count that merged carries no sentence, so it has no review of its own and stands in the way of none. Everything that follows from the conviction stays. can: this count may carry a sentence. twin, counted: settled law merges it into another count of the same event (events.mjs). */
+const OF_SENTENCE = new Set(['probation-review']);
+const without = v => v.can === false || (v.counted === false && !!v.twin && v.twin.known && !v.twin.open);
+export const ofSentence = (rule, v) => !OF_SENTENCE.has(rule.subject) || !without(v);
 /* The condition a rule waits for when it needs a conviction that nobody has confirmed. */
 export const convicted = ids => 'there is a conviction on ' + Totals.names(ids);
 /* What the counted charges of one case do to each other. list: [{ id, row, info, consequences }]. Returns each charge's rules in the same order; a rule that another count brought names it in 'by'.
@@ -258,7 +270,7 @@ export function together(rules, list, all = list) {
           q =>
             !q.maybe &&
             (m.rule.status === 'review'
-              ? (m.rule.yieldsTo || []).some(id => q.named.has(id))
+              ? m.status === 'review' && (m.rule.yieldsTo || []).some(id => q.named.has(id))
               : any(q, m.rule.yieldsTo)),
         ),
     );
@@ -266,10 +278,16 @@ export function together(rules, list, all = list) {
       const gives = new Set(l.filter(m => r.insteadOf.includes(m.rule.id))),
         /* event: the rule speaks only of counts from separate events (apart), or only where the two may have come from one (one). Then it stands beside the later count's own rule and takes nothing away. */
         near = (gives.size && fit(r, o.s) ? rest : []).filter(
-          q => !r.beside.event || (relation(o.v.row, q.v.row) === 'apart') === (r.beside.event === 'apart'),
+          q =>
+            ofSentence(r, q.v) &&
+            (!r.beside.event || (relation(o.v.row, q.v.row) === 'apart') === (r.beside.event === 'apart')),
         ),
         /* pair: an answer read from both counts together, such as a commercial driver at each of two incidents. */
         pair = r.metBy && ANSWERS[r.metBy].pair,
+        /* An answer about this charge alone gives the rule its words, as it does in matchRules(). */
+        own = (r.metBy && !pair && gives.size && ANSWERS[r.metBy](o.s, o.v.row, r)) || {},
+        words = own.say ? { ...r, ...own.say } : r,
+        needs = own.needs || r.needs,
         said = new Map(near.map(q => [q, pair ? pair(o.v.row, q.v.row).answer : ''])),
         fits = near.filter(q => said.get(q) !== 'no' && (fit(r.beside, q.s) || any(q, r.beside.rules))),
         sure = fits.filter(q => said.get(q) === 'yes'),
@@ -293,9 +311,9 @@ export function together(rules, list, all = list) {
         l = [
           ...l,
           {
-            rule: r,
+            rule: words,
             status: status === 'yes' ? 'depends' : status,
-            needs: [convicted(ifSo), status === 'depends' && r.needs].filter(Boolean).join(', and '),
+            needs: [convicted(ifSo), status !== 'yes' && needs].filter(Boolean).join(', and '),
             inchoate: false,
             byMax: false,
             by: ifSo,
@@ -309,8 +327,9 @@ export function together(rules, list, all = list) {
         l = [
           ...l.filter(m => !gives.has(m) || stays(m)),
           {
-            rule: r,
+            rule: words,
             status: one && status === 'yes' ? 'depends' : status,
+            ...(own.needs && { needs: own.needs }),
             ...(one && { needs: one.only, branch: one.branch, only: one.only, grades: one.grades, among: one.among }),
             inchoate: false,
             byMax: false,

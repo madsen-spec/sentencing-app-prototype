@@ -6,7 +6,8 @@
  *   Each ban on guns has a basis, a start and a relief of its own. The state period of up to 60 days is only the last day to sell or transfer, and it never runs beside an order or a domestic violence conviction.
  *   Two dates that the law sets apart are never merged, and of two dates for one step the earlier one leads.
  */
-import { dayOf, instant, isDay, isTime, plusDays, plusHours } from './calendar.mjs';
+import { dayOf, instant, isDay, isTime, plusDays, plusHours, span } from './calendar.mjs';
+import { oddOf } from './duties.mjs';
 import { courtDayAfter, courtDayBefore, isClosed } from './holidays.mjs';
 
 export const COUNTIES =
@@ -69,8 +70,11 @@ const thing = x => !!x && typeof x === 'object' && !Array.isArray(x),
   each = (shape, l, name) =>
     Array.isArray(l) ? l.filter(thing).map((x, i) => ({ id: String(x.id || name + (i + 1)), ...fill(shape, x) })) : [],
   kept = (x, ok) => (thing(x) ? Object.fromEntries(Object.entries(x).filter(([, v]) => ok(v))) : {}),
-  /* Who the victim of a charge was: family is a current or former spouse, a co-parent, a child or ward, or someone who lived with the person. dating is a current or recent dating partner and nothing more. */
-  VICTIM = ['family', 'dating', 'none'];
+  /* Who the victim of a charge was to the person. Both laws name four ties, 18 U.S.C. § 921(a)(33)(A)(ii) and 18 Pa.C.S. § 6105(c)(9): a current or former spouse, the other parent of the person's child, the person's child or ward, and someone who lived with the person as a spouse, parent or guardian (home).
+     dating is a serious dating partner, now or recently, and nothing more. Only the federal law names it. other is another relative or a housemate, which alone is no tie that either law names.
+     family is the answer of an earlier version. It took in more than these ties, so it is kept and asked again. */
+  TIES = ['spouse', 'coparent', 'child', 'home'],
+  VICTIM = [...TIES, 'dating', 'other', 'none', 'family'];
 export const blankOrder = id => ({ id, ...fill(ORDER) });
 export const blankContempt = id => ({ id, ...fill(CONTEMPT) });
 /* The facts as a whole, whatever a saved case holds. victim: who the victim was, by the id of the charge. done: when a step was taken, by the key of its row. proof: whether there is proof of it. */
@@ -92,19 +96,26 @@ const start = t => (isTime(t) ? t : t ? t + 'T00:00' : ''),
   /* The last moment of a day, or the moment itself. */
   end = t => (isTime(t) ? instant(t) : instant(t + 'T23:59')),
   earliest = l => l.filter(x => x && x.due).sort((a, b) => end(a.due) - end(b.due))[0] || null;
-/* Where a step stands: done in time, done late, overdue, or due. A day without an hour lasts until midnight. A step done on the last day without an hour is checked where the time ended at an hour. */
-const stands = (due, now, done) =>
+/* Where a step stands: done in time, done late, overdue, or due. A day without an hour lasts until midnight. until: the last moment at which the time can have ended, where the hour of the event is not known. Between the two the step may be overdue (maybe), and whether one that was done came in time is checked (check). A step done on the last day without an hour is checked where the time ended at an hour. */
+const stands = (due, now, done, until = due) =>
   done
-    ? due && end(start(done)) > end(due)
+    ? due && span(done)[0] > end(until)
       ? 'late'
-      : due && isTime(due) && !isTime(done) && done === dayOf(due)
+      : due && span(done)[1] > end(due)
       ? 'check'
       : 'given'
     : !due
     ? 'open'
-    : instant(now) > end(due)
+    : instant(now) > end(until)
     ? 'overdue'
+    : instant(now) > end(due)
+    ? 'maybe'
     : 'due';
+/* The hours after an event: when they end, and the last moment at which they can have ended where only its day is known. */
+const hoursAfter = (t, n) => ({
+  due: t ? plusHours(start(t), n) : '',
+  until: isDay(t) ? plusHours(plusDays(t, 1) + 'T00:00', n) : '',
+});
 
 /* ---- protection orders ---- */
 /* An order ends on its last day. 23 Pa.C.S. § 6108(e)(1)(ii): a contempt petition or charge that was filed before that day, and not yet decided, carries it on. Where the day of filing is not known it is taken to be in time. */
@@ -146,39 +157,42 @@ export function surrenderBy(o) {
   return earliest(
     [o.kind !== 'temporary' && o.entered && ['entry', o.entered], o.served && ['service', o.served]]
       .filter(Boolean)
-      .map(([from, t]) => ({ from, at: t, due: plusHours(start(t), 24), hourUnknown: isDay(t) })),
+      .map(([from, t]) => ({ from, at: t, ...hoursAfter(t, 24), hourUnknown: isDay(t) })),
   );
 }
 
 /* ---- contempt of a protection order ---- */
-/* Northampton County Administrative Order 2026-13, 56 Pa.B. 8203. It is dated December 14, 2026 and says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication on December 26, 2026, so until January 25, 2027 the day it took effect is an open question. */
+/* Two kinds of case can follow one event, and nothing passes from one to the other.
+ * Indirect criminal contempt, by private complaint or by the police: 23 Pa.C.S. § 6113(f) has the hearing scheduled within ten days of filing, § 6114(a.1) gives it to the county of the violation and to the county of the order, and § 6114(b) sets the fine and the jail.
+ * Civil contempt, by petition: § 6114.1(a) names the court that issued the order and no other, and no statute sets a day for the hearing. */
+export const isCivil = k => k.how === 'civil';
+/* Northampton County Administrative Order 2026-13, 56 Pa.B. 8203. It is dated December 14, 2026 and says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication on December 26, 2026, so until January 25, 2027 the day it took effect is an open question. That it can be relied on after that day is for the court to confirm. */
 export const LOCAL = { county: 'Northampton', from: '2026-12-14', sure: '2027-01-25' };
-/* Whether the local order reaches this case. Either county is enough: 23 Pa.C.S. § 6114(a.1) gives both of them the case. No county is ever assumed. */
+/* The counties that can have the case. No county is ever assumed. */
+export const countiesOf = k => (isCivil(k) ? [k.order] : [k.order, k.violation]);
+/* Whether the local order reaches this case. */
 export function localRule(k) {
   const no = why => ({ answer: 'no', why }),
-    day = dayOf(k.filed);
-  if (k.order !== LOCAL.county && k.violation !== LOCAL.county)
-    return k.order && k.violation ? no('county') : { answer: 'ask', ask: ['county'] };
+    day = dayOf(k.filed),
+    places = countiesOf(k);
+  if (!places.includes(LOCAL.county)) return places.every(Boolean) ? no('county') : { answer: 'ask', ask: ['county'] };
   if (k.how === 'police') return no('police');
   if (k.kind === 'emergency') return no('kind');
   if (day && day < LOCAL.from) return no('filed');
   if (k.how === 'private' && k.economic === 'yes') return no('economic');
-  const ask = [
-    !k.how && 'how',
-    !k.kind && 'kind',
-    !day && 'filed',
-    k.how !== 'civil' && !k.economic && 'economic',
-  ].filter(Boolean);
+  const ask = [!k.how && 'how', !k.kind && 'kind', !day && 'filed', !isCivil(k) && !k.economic && 'economic'].filter(
+    Boolean,
+  );
   return ask.length
     ? { answer: 'ask', ask }
-    : { answer: 'yes', branch: k.how === 'civil' ? 'civil' : 'criminal', early: day < LOCAL.sure };
+    : { answer: 'yes', branch: isCivil(k) ? 'civil' : 'criminal', early: day < LOCAL.sure };
 }
-/* The hearing: ten days from filing in every county, 23 Pa.C.S. § 6113(f), and in Northampton also ten days from approval. Both are kept, and the earlier one leads. */
+/* The hearing on criminal contempt: ten days from filing in every county, 23 Pa.C.S. § 6113(f). An approval by the District Attorney starts no new ten days. A complaint is filed before it is approved, so where only the approval is known its tenth day is the last on which the ten days can end.
+ * sure: the route is known. While it is not, the day is kept, because missing it costs the most. */
 export function hearingBy(k) {
-  const law = k.filed ? { from: 'filing', due: plusDays(dayOf(k.filed), 10) } : null,
-    here = [k.order, k.violation].includes(LOCAL.county) && k.approval === 'approved' && k.decided,
-    local = here ? { from: 'approval', due: plusDays(dayOf(k.decided), 10) } : null;
-  return { first: earliest([law, local]), law, local };
+  if (isCivil(k)) return { sure: true, due: '', latest: '' };
+  const after = t => (t ? plusDays(dayOf(t), 10) : '');
+  return { sure: !!k.how, due: after(k.filed), latest: k.filed || k.approval !== 'approved' ? '' : after(k.decided) };
 }
 
 /* ---- the custody form, Pa.R.Civ.P. 1915.3-2 ---- */
@@ -225,7 +239,7 @@ export function custodyDates(c, now, from = '') {
 /* ---- guns, and the rows of the whole case ---- */
 export const TRANSFER_DAYS = 60;
 export const transferBy = day => plusDays(dayOf(day), TRANSFER_DAYS);
-/* Which of these counts a duty reaches: surely, or on a question. when.open pairs the id of a rule with what is open. A third part, 'dv', holds the pair back until somebody has said that the victim was family or a partner.
+/* Which of these counts a duty reaches: surely, or on a question. when.open pairs the id of a rule with what is open. A third part, 'dv', holds the pair back until an answer names a tie to the victim or leaves one possible.
    A rule in hit.maybe is one that only a fact would bring, such as one about an earlier conviction. The duty is then open on that fact, and says it. by names the two lists to read. */
 const reach = (duty, hits, by = ['sure', 'open']) => {
   const [firm, loose] = by.map(k => (duty.when || {})[k] || []),
@@ -255,9 +269,11 @@ const standsNow = h => !h.gone && !h.out;
 /* The charges for which it matters who the victim was: a domestic violence rule reaches them, surely or once somebody has said so. */
 export const askVictim = (duty, hits) =>
   hits.filter(h => standsNow(h) && reach(duty, [{ ...h, dv: true }]).answer !== 'no');
-const RANK = 'overdue due open force counsel ask plea local check ahead late given over'.split(' ');
+const RANK = 'overdue maybe due open force counsel ask plea local check ahead late given over'.split(' ');
 /* What stands behind the rest in a long list: a ban already in force, what comes later, and what is done. A ban on having guns after a plea or verdict is never put there. */
 export const isLater = r => !r.leads && ['force', 'plea', 'local', 'ahead', 'late', 'given', 'over'].includes(r.status);
+/* A step that somebody has to take, or a ban that holds now. The reminder to talk in private before a plea comes right after these, on the screen and on paper. */
+export const isPressing = r => ['overdue', 'maybe', 'due', 'open', 'force', 'counsel'].includes(r.status);
 /* The most urgent first. The ban on having guns after a plea or verdict leads, so the state's days to sell are never read before it. Rows that share a place are ordered by their last moment. */
 export const byUrgency = (a, b) =>
   !!b.leads - !!a.leads ||
@@ -272,12 +288,13 @@ export const byUrgency = (a, b) =>
  * Returns rows without words, and what an answer left out. A row: { rule, duty, area, id, key, status, due, counts, why, … } */
 export function risksDue({ list, person, risks, hits: all, events = [], now, hearing = '' }) {
   const p = person || {},
-    /* An answer about the victim of a charge goes before the fact that raises its score. */
+    /* An answer about the victim of a charge goes before the fact that raises its score. That fact is about a wider group, 23 Pa.C.S. § 6102: a sibling or a former intimate partner raises the score too. So it brings the question up, and never settles it. tied: the answer names a tie that starts the 24 hours. dv: it names one or leaves one possible. */
     hits = all.map(h => {
-      const victim = risks.victim[h.uid] || (h.dv ? 'family' : '');
-      return { ...h, victim, dv: ['family', 'dating'].includes(victim) };
+      const victim = risks.victim[h.uid] || (h.dv ? 'score' : ''),
+        tied = victim === 'dating' || TIES.includes(victim);
+      return { ...h, victim, tied, dv: tied || ['score', 'family'].includes(victim) };
     }),
-    others = l => l.filter(h => h.victim !== 'none'),
+    others = l => l.filter(h => !['none', 'other'].includes(h.victim)),
     duty = id => list.find(d => d.id === id),
     rows = [],
     left = [],
@@ -286,10 +303,16 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
     push = (id, status, more = {}) => {
       const d = duty(id),
         key = more.id ? id + ':' + more.id : id;
-      if (d) rows.push({ rule: id, area: d.area, duty: d, key, due: '', counts: [], why: [], ...more, status });
+      /* odd: why the day that was entered for the step does not count. */
+      const said = risks.done[key] || '',
+        odd = oddOf(said, now);
+      if (d)
+        rows.push({ rule: id, area: d.area, duty: d, key, due: '', counts: [], why: [], said, odd, ...more, status });
     },
     done = (key, since) => {
       const t = risks.done[key] || '';
+      /* A step cannot have been taken later than now, or at an hour that never was. */
+      if (oddOf(t, now)) return '';
       /* A step taken before the event belongs to an earlier one. */
       return t && since && end(start(t)) < instant(start(since)) ? '' : t;
     };
@@ -339,36 +362,46 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
       });
     const home = hit('gun-domestic', others),
       near = reach(duty('gun-domestic') || {}, others(unsettled)),
-      known = l => l.some(h => h.dv),
-      dating = l => known(l) && !l.some(h => h.victim === 'family'),
-      stranger = reach(
-        duty('gun-domestic') || {},
-        hits.filter(h => h.victim === 'none' && !h.offer).map(h => ({ ...h, dv: true })),
+      known = l => l.some(h => h.tied),
+      /* What the row says of the victim: the ties that were entered, a dating partner alone, or the wider answer that stands in place of one. */
+      whose = l => ({
+        relation: !known(l),
+        ties: TIES.filter(t => l.some(h => h.victim === t)),
+        dating: known(l) && !l.some(h => TIES.includes(h.victim)),
+        wider: known(l) ? '' : ['score', 'family'].find(t => l.some(h => h.victim === t)) || '',
+      }),
+      /* An answer that names no such tie, on a charge that the duty would reach with one. */
+      outside = ['none', 'other'].filter(
+        x =>
+          reach(
+            duty('gun-domestic') || {},
+            hits.filter(h => h.victim === x && !h.offer).map(h => ({ ...h, dv: true })),
+          ).answer !== 'no',
       );
     if (home) {
       const t = home.e.at,
-        due = t ? plusHours(start(t), 24) : '',
+        { due, until } = hoursAfter(t, 24),
         given = done('gun-domestic', t);
       /* Who the victim was decides it, so the hours are not said to run until somebody has answered that. */
-      push('gun-domestic', known(home.r.counts) || given ? stands(due, now, given) : 'ask', {
+      push('gun-domestic', known(home.r.counts) || given ? stands(due, now, given, until || due) : 'ask', {
         ...named(home.e),
         counts: home.r.counts,
         why: home.r.why,
         due,
+        until,
         given,
         hourUnknown: isDay(t),
-        relation: !known(home.r.counts),
-        dating: dating(home.r.counts),
+        ...whose(home.r.counts),
       });
     } else if (near.answer !== 'no')
       push('gun-domestic', known(near.counts) ? 'plea' : 'ask', {
         counts: near.counts,
         why: near.why,
         hearing,
-        relation: !known(near.counts),
-        dating: dating(near.counts),
+        ...whose(near.counts),
       });
-    else if (stranger.answer !== 'no') left.push({ why: 'victim', duties: [duty('gun-domestic')] });
+    else
+      outside.forEach(x => left.push({ why: x === 'other' ? 'relative' : 'victim', duties: [duty('gun-domestic')] }));
     /* The state's 60 days: only for a ban that rests on the conviction alone. */
     const sold = hit('gun-transfer');
     if (sold && !barring.length && !(home && known(home.r.counts))) {
@@ -406,7 +439,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
         first = earliest([
           five,
           carry.stage !== 'plea' && order && { ...order, from: 'order' },
-          carry.stage !== 'plea' && home && home.e.at && { due: plusHours(start(home.e.at), 24), from: 'conviction' },
+          carry.stage !== 'plea' && home && home.e.at && { ...hoursAfter(home.e.at, 24), from: 'conviction' },
         ]),
         after = first && first.from === 'conviction' ? home.r.counts : [],
         given = done('gun-license', risks.notice);
@@ -415,7 +448,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
         !risks.carry && !risks.notice
           ? 'ask'
           : given || first
-          ? stands(first ? first.due : '', now, given)
+          ? stands(first ? first.due : '', now, given, (first && first.until) || (first ? first.due : ''))
           : carry.stage === 'plea'
           ? 'plea'
           : carry.answer === 'open'
@@ -430,6 +463,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
               ? byPlea.counts
               : [],
           due: first ? first.due : '',
+          until: (first && first.until) || '',
           from: first ? first.from : '',
           /* The conviction behind the 24 hours, and whether its victim is known. */
           after,
@@ -461,14 +495,21 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
     const by = surrenderBy(o),
       key = 'order-surrender:' + o.id,
       given = done(key, by && by.at);
-    push('order-surrender', o.surrender === 'yes' || given ? stands(by ? by.due : '', now, given) : 'open', {
-      id: o.id,
-      order: o,
-      due: by ? by.due : '',
-      from: by ? by.from : '',
-      hourUnknown: !!by && by.hourUnknown,
-      given,
-    });
+    push(
+      'order-surrender',
+      o.surrender === 'yes' || given
+        ? stands(by ? by.due : '', now, given, (by && by.until) || (by ? by.due : ''))
+        : 'open',
+      {
+        id: o.id,
+        order: o,
+        due: by ? by.due : '',
+        until: by ? by.until : '',
+        from: by ? by.from : '',
+        hourUnknown: !!by && by.hourUnknown,
+        given,
+      },
+    );
   }
   /* A contempt count on the list, or one that left it, with nothing entered about the case behind it. */
   const line = hits.filter(h => h.contempt);
@@ -482,14 +523,15 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
     const h = hearingBy(k),
       local = localRule(k),
       day = dayOf(now),
-      over = !!h.first && day > h.first.due,
+      /* Without a day of filing, the ten days are over for certain once the last day on which they can end has passed. */
+      over = !!(h.due || h.latest) && day > (h.due || h.latest),
       /* After a disapproval there is no hearing to wait for, unless a court orders one. */
       refused = k.how === 'private' && k.approval === 'disapproved' && !k.heard,
       base = {
         id: k.id,
         contempt: k,
         local,
-        due: h.first && !refused ? h.first.due : '',
+        due: refused ? '' : h.due,
         by: h,
         refused,
         home: risks.county,
@@ -504,7 +546,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
           : 'open'
         : over || refused
         ? 'counsel'
-        : h.first
+        : h.due
         ? 'due'
         : 'open',
       base,
@@ -515,9 +557,26 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
         ...base,
         due: '',
         /* Still with the District Attorney on the tenth day. */
-        tenth: !k.approval && !!h.law && day >= h.law.due,
+        tenth: !k.approval && !!h.due && day >= h.due,
       });
     if (local.answer === 'yes') push('contempt-local', 'local', { ...base, due: '' });
+  }
+
+  /* ---- a person in care ---- */
+  /* The answer on a charge that it involved neglect or abuse of a patient sends this to counsel. Until somebody has answered, it is a question for a charge of that kind. An allegation does not end with the charge. */
+  if (p.elder === true) {
+    const l = hits.filter(h => !h.offer && h.care !== 'no'),
+      told = l.filter(h => h.care === 'yes'),
+      may = reach(duty('care-abuse') || {}, l);
+    if (told.length) push('care-abuse', 'counsel', { counts: told });
+    else if (may.answer !== 'no') push('care-abuse', 'ask', { counts: may.counts });
+  }
+  /* ---- the door of a child-care center ---- */
+  /* It is about every person who is awaiting trial, or was convicted, and so not only about one who works with children. */
+  const door = reach(duty('childcare-entry') || {}, filed);
+  if (door.answer !== 'no') {
+    const given = done('childcare-entry');
+    push('childcare-entry', given ? 'given' : 'ask', { counts: door.counts, why: door.why, given });
   }
 
   /* ---- the custody form ---- */

@@ -129,9 +129,12 @@ test('every section of the full report has a bookmark on its own page', async ()
       marks.some(m => m.title.startsWith(want)),
       want,
     );
+  /* Corrected by hand on December 27, 2026, for finding P02: on page one the title of the table and the warning that no total is final are one heading, in a smaller size. */
   for (const m of marks)
     assert.ok(
-      heads.some(h => h.page === m.options.pageNumber && m.title.startsWith(h.s.replace(/\u00a0/g, ' ').trim())),
+      heads.some(h => h.page === m.options.pageNumber && m.title.startsWith(h.s.replace(/\u00a0/g, ' ').trim())) ||
+        (m.options.pageNumber === 1 &&
+          calls.some(h => h.page === 1 && h.s.startsWith(m.title + '. No final total until the records below'))),
       m.title + ' on page ' + m.options.pageNumber,
     );
   assert.equal((await check('short', s)).doc.outline.root.children.length, 0);
@@ -284,17 +287,17 @@ test('nothing the client should know is cut from the sheet, and a term is explai
 test('two DUI counts: the reports give the reason with its authority, and the client reads it plainly', async () => {
   const dui = (sub, event) => mk(byCite('75 Pa.C.S. § 3802' + sub, /1st off/), event && { event }),
     pair = (p, q, event) => state([dui(p, event), dui(q, event)]);
-  /* An open pair, and nobody has said whether it was one drive. */
+  /* An open pair, and nobody has said whether it was one drive. Changed December 27, 2026, finding D14 and decision B04: these sentences counted one sentence until somebody spoke up. */
   const s = state([dui('(a)(1)'), dui('(c)'), mk(byCite('3929(a)(1)', />\$1,000/))]);
   for (const k of ['short', 'full'])
     assert.match(
       await said(k, s),
-      /Whether charges 1 and 2 came from one drive was not entered, and whether two such counts merge is not settled\. The totals count one sentence and also show one on each\. .*Commonwealth v\. McCoy, 895 A\.2d 18, 25–27 \(Pa\. Super\. 2006\), aff’d on other grounds, 975 A\.2d 586 \(Pa\. 2009\)\. McCoy did not apply/,
+      /Whether charges 1 and 2 came from one drive was not entered, so the totals count a sentence on each and also show one sentence for both\. Even then, whether two such counts merge is not settled\. .*Commonwealth v\. McCoy, 895 A\.2d 18, 25–27 \(Pa\. Super\. 2006\), aff’d on other grounds, 975 A\.2d 586 \(Pa\. 2009\)\. McCoy did not apply/,
     );
   const words = await said('client', s);
   assert.match(
     words,
-    /Charges 1 and 2 are counted as one drive with one sentence\. Separate drives bring separate sentences, and a judge may be able to give one on each even for one drive\. Ask your lawyer\./,
+    /Charges 1 and 2 are both counted here\. If they came from one drive, a judge may be able to give only one sentence\. Ask your lawyer\./,
   );
   assert.doesNotMatch(words, /Commonwealth v\./);
   /* A settled pair from one drive: the client reads no doubt that the law does not have. */
@@ -310,6 +313,11 @@ test('two DUI counts: the reports give the reason with its authority, and the cl
     );
   assert.match(
     await said('client', pair('(a)(1)', '(d)(2)', 'A')),
+    /Charges 1 and 2 came from one drive\. That alone does not make them one sentence, so both are counted here\. A judge may be able to give only one\. Ask your lawyer\./,
+  );
+  /* A decision for that pair: one sentence first, and the client reads what else may happen. */
+  assert.match(
+    await said('client', pair('(a)(1)', '(c)', 'A')),
     /Charges 1 and 2 came from one drive and are counted as one sentence here\. A judge may be able to give a separate sentence on each\. Ask your lawyer\./,
   );
   /* A sentence of its own on each, as the lawyer entered it, or part of a crash. */
@@ -324,11 +332,11 @@ test('two DUI counts: the reports give the reason with its authority, and the cl
   );
   assert.match(
     await said('client', state([mk(1777), mk(1778)])),
-    /Charges 1 and 2 are counted as one crash with one sentence\. Separate crashes bring separate sentences\. Tell your lawyer if there was more than one crash\./,
+    /Charges 1 and 2 are both counted here\. One crash normally brings one sentence for leaving the scene\. Tell your lawyer if they came from one crash\./,
   );
   assert.match(
     await said('client', state([mk(1927), mk(1773)])),
-    /Charge 1 is not counted, because driving under the influence is part of charge 2 when both came from one crash\. Tell your lawyer if there was more than one crash\./,
+    /Charges 1 and 2 are both counted here\. If both came from one crash, driving under the influence is part of charge 2 and brings no sentence of its own\. Tell your lawyer if it was one crash\./,
   );
 });
 test('without a prior record score the pages say so and print no range', async () => {
@@ -688,7 +696,11 @@ test('the client reads what may help with the offer, in the offer’s own words'
     await at([98, 982], [430, 982]),
     /^– Charge 1 of the offer: after 10 years with no new conviction .* – Charge 2 of the offer: another conviction here keeps this record from being sealed automatically\. After 7 years .* you could ask the court to seal it\. You must first pay restitution and the fee\. Some other convictions can block it\.$/,
   );
-  assert.match(await at([430], [982]), /^– After 7 years with no new conviction .* sealed automatically/);
+  /* § 5503 is a third-degree misdemeanor or a summary offense. The 7 years are the misdemeanor's, and a summary offense has a path of its own after 5, so each says which grade it is for. */
+  assert.match(
+    await at([430], [982]),
+    /^– If this is graded as a third-degree misdemeanor, after 7 years with no new conviction .* sealed automatically.* – If this is graded as a summary offense, .* after 5 years/,
+  );
   assert.match(await at([982], [600]), /^– After 7 years .* you could ask the court to seal this record\./);
   /* Nothing is promised when the offer adds nothing, bars sealing, or holds a charge that was not checked. */
   for (const [a, b] of [
@@ -766,12 +778,14 @@ test('the convictions that bar sealing print as a list under the condition', asy
   const s = state([mk(982)]),
     full = await said('full', s),
     part = full.slice(full.lastIndexOf('Record can seal automatically after 7 years'));
+  /* The line can also be a summary offense, which has its own 5-year path, so the condition starts with the grade. */
   assert.match(
     part,
-    /Applies if There is no conviction in the waiting period .* and no other conviction bars it\. Bars the 7-year automatic path for good: a felony \(a § 780-113 drug felony only if .*\. Bars automatic sealing of this record: a conviction in the same case for an offense punishable by 5 years or more .*\. Bars a petition for good: murder, .*\. Bars a petition for 15 years: .*\. Bars a petition for 10 years: any two offenses punishable by more than 2 years\. How to count: .*\. A § 780-113 record: whether the same-case bar reaches it is not settled, § 9122\.3\(b\)\. /,
+    /Applies if The offense is a third-degree misdemeanor, and there is no conviction in the waiting period .* and no other conviction bars it\. Bars the 7-year automatic path for good: a felony \(a § 780-113 drug felony only if .*\. Bars automatic sealing of this record: a conviction in the same case for an offense punishable by 5 years or more .*\. Bars a petition for good: murder, .*\. Bars a petition for 15 years: .*\. Bars a petition for 10 years: any two offenses punishable by more than 2 years\. How to count: .*\. A § 780-113 record: whether the same-case bar reaches it is not settled, § 9122\.3\(b\)\. /,
   );
+  /* A rule on an open question of law prints its conditions too, so that the question does not hide them [R29, R30]. */
   for (const r of rules.filter(r => r.bars.length)) {
-    assert.equal(r.status, 'depends', r.id);
+    assert.ok(['depends', 'review'].includes(r.status) && r.needs, r.id);
     r.bars.flat().forEach(t => assert.doesNotMatch(t, /[.:]$/, r.id));
   }
 });

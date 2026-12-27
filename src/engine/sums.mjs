@@ -88,12 +88,18 @@ export function finish(t, items) {
     each(most, () => 'Life, or death in a qualifying case');
     each(floor, () => 'Life, or death in a qualifying case');
     each(range, () => 'Life without parole, or death');
-  } else if (isLife(range))
+  } else if (isLife(range)) {
+    /* Second-degree murder by an adult: the court assesses individual culpability, and the matrix still prints LWOP. A count with mandatory life without parole decides the total all the same. */
+    const fixed = on.some(x => x.info.range && x.info.range.sum && x.info.range.sum.alone),
+      lee = on.some(x => /individual culpability/.test(x.info.minimum.note || ''));
     each(range, v =>
-      /Details/.test(v)
-        ? 'Life without parole as printed; current law differs (Commonwealth v. Lee)'
-        : 'Life without parole',
+      !/Details/.test(v) || fixed
+        ? 'Life without parole'
+        : lee
+        ? 'Set by the court after it assesses individual culpability (Commonwealth v. Lee; historical matrix entry: LWOP)'
+        : 'Life without parole as printed; current law differs (Commonwealth v. Lee)',
     );
+  }
 
   /* One charge alone keeps its own words. The calculator's total says only “Depends on the facts.” */
   if (on.length === 1) {
@@ -183,7 +189,8 @@ export function finish(t, items) {
 
   /* Mandatory minimums that turn on a fact are never totaled as “None,” and a charge chosen by grade or score was never checked for one. */
   if (floor) {
-    const turn = on.filter(x => Totals.conditions([x]).length),
+    /* A minimum that a conflict holds back (history.mjs) has a line of its own in the totals. It is no open fact of the ordinary one. */
+    const turn = on.filter(x => Totals.conditions([x]).length && x.info.minimum.when.some(w => !w.held)),
       bare = on.filter(x => !x.row.entry),
       judged = on.filter(x => x.info.minimum.note);
     /* A minimum the court has to work out for itself is not “None” either. */

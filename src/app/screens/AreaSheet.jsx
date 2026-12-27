@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { bySubject, boardName, cap, whose } from '../model.js';
 import { notice } from '../approval.js';
-import { subjectOf } from '../areas.js';
+import { LEADS, subjectOf } from '../areas.js';
 import { Fold, Sheet, RuleText, Pill } from '../ui.jsx';
 
 export function AreaSheet({ a, title, onClose, boards = [] }) {
@@ -29,6 +29,7 @@ export function AreaSheet({ a, title, onClose, boards = [] }) {
   );
   return (
     <Sheet title={a.label} sub={title} onClose={onClose} wide>
+      {LEADS[a.id] && a.list.length > 0 && <p class="foot top area-lead">{LEADS[a.id]}</p>}
       {many ? (
         <div class="folds">
           {subjects.map(s => (

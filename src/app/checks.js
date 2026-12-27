@@ -1,4 +1,5 @@
-/* What has been gone over in court. A check belongs to one side of one case as it stood when the check was made: its charges, their facts and scores, the agreement, the day of the hearing and the version of the rule. When any of these changes, every check on that side is taken off and kept apart as an earlier one, with the reason. The app never makes a check itself. */
+/* What has been gone over in court. A check belongs to one side of one case as it stood when the check was made: its charges, their facts and scores, what is known about the person, the agreement, the day of the hearing and the version of the rule. When any of these changes, every check on that side is taken off and kept apart as an earlier one, with the reason. The app never makes a check itself. */
+import { risksOf } from '../engine/risks.mjs';
 import { lineName } from './model.js';
 import { number } from './counts.js';
 import { WORDING, pleaOf, versionOf } from './hearing.js';
@@ -20,6 +21,8 @@ export function print(x) {
 export const WHY = {
   charges: 'the charges changed',
   facts: 'a fact of the case changed',
+  /* The same words on purpose. Other people can read the screen in court, so it never says which private fact it was. */
+  person: 'a fact of the case changed',
   score: 'a prior record score changed',
   terms: 'the plea or its terms changed',
   hearing: 'the hearing date changed',
@@ -29,12 +32,38 @@ export const WHY = {
   older: 'they were made in an earlier version of the app',
 };
 const lineOf = c => (c.spec.offense === undefined ? c.spec : lineName(c.spec.offense));
+/* Only what somebody entered, in one order. A blank is left out, so a form that is opened and saved as it was changes nothing. */
+function entered(x) {
+  if (Array.isArray(x)) {
+    const l = x.map(entered).filter(y => y !== undefined);
+    return l.length ? l.sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1)) : undefined;
+  }
+  if (x && typeof x === 'object') {
+    const l = Object.keys(x)
+      .sort()
+      .map(k => [k, entered(x[k])])
+      .filter(([, y]) => y !== undefined);
+    return l.length ? Object.fromEntries(l) : undefined;
+  }
+  return x === '' || x === null ? undefined : x;
+}
+/* What is known about the person, and what has happened to them: the private answers, guns, custody, protection orders and contempt cases, and each arrest, plea or listing with its day. It changes the advice before a plea on both sides. That a notice was given or a step was taken is a record, not a fact the advice rests on. */
+function personOf(c) {
+  const { done, proof, orders, contempts, ...risks } = risksOf(c),
+    bare = l => l.map(({ id, given, planned, got, written, proof, ...x }) => x);
+  return entered({
+    profile: c.profile,
+    risks: { ...risks, orders: bare(orders), contempts: bare(contempts) },
+    events: bare((c.events || []).filter(e => e.at)),
+  });
+}
 export function signOf(c, side) {
   const l = side === 'offer' ? c.offer || [] : c.charges,
     { hearing = '', ...days } = c.dates || {};
   return {
     charges: print(l.map(x => [x.uid, lineOf(x), x.counted, x.outcome || '', x.count || ''])),
     facts: print([l.map(x => x.facts || {}), days, c.history || {}]),
+    person: print(personOf(c)),
     score: print([c.prs, c.prsBasis || '', c.counts || {}, l.map(x => x.own ?? null)]),
     terms: print(pleaOf(c, side)),
     hearing: print(hearing),
@@ -47,6 +76,8 @@ export const marksOf = (c, side) => checksOf(c, side).marks;
 /* The most recent set that was taken off this side, unless new checks have been made since. */
 export const lastTaken = (c, side = c.side) =>
   Object.keys(marksOf(c, side)).length ? null : (c.past || []).filter(x => x.side === side).slice(-1)[0] || null;
+/* A set that went because something private changed. The lawyer's own page says so (Case.jsx), the court view does not. */
+export const isPrivate = t => !!t && t.why.includes('person');
 
 /* These change a copy of the case. */
 export function takeOff(c, side, why, at = Date.now()) {
@@ -66,14 +97,19 @@ export function mark(c, side, key, label) {
   else marks[key] = label;
   c.checks = { ...c.checks, [side]: { sign: Object.keys(marks).length ? signOf(c, side) : null, marks } };
 }
+/* What has changed since a set was made. An earlier version of the app did not write down all that a check rests on, so nobody can tell, and its checks go for that reason. */
+function changed(sign, now) {
+  const l = Object.keys(now),
+    has = k => !!sign && sign[k] !== undefined;
+  return [...(l.every(has) ? [] : ['older']), ...l.filter(k => has(k) && sign[k] !== now[k])];
+}
 /* Run after every change of the case, and when one is opened. was: the case before, so an earlier set names the hearing it was made for. at: the time to name as the end of the old checks. */
 export function renew(c, was = c, at = Date.now()) {
   number(c, was);
   for (const side of ['charged', 'offer']) {
     const { sign, marks } = checksOf(c, side);
     if (!Object.keys(marks).length) continue;
-    const now = signOf(c, side),
-      why = side === 'offer' && !c.offer ? ['offer'] : Object.keys(now).filter(k => !sign || sign[k] !== now[k]);
+    const why = side === 'offer' && !c.offer ? ['offer'] : changed(sign, signOf(c, side));
     if (!why.length) continue;
     const kept = { ...c, dates: was.dates, plea: was.plea };
     takeOff(kept, side, why, at);

@@ -78,7 +78,11 @@ test('a charge in an offer is said with its side, its original count, its score 
     filed[0],
     /^As charged, charge 1, Aggravated assault, .*Standard range for the minimum 66 to 78 months\. /,
   );
-  assert.match(filed[0], /Restrictive conditions are not in this range\..*Maximum 20 years, or 50 under § 9714\.$/);
+  /* Corrected by hand on December 27, 2026, for accepted decision A02: 50 years is only the pair of the 25-year minimum and no limit, so it is said with “or more”. */
+  assert.match(
+    filed[0],
+    /Restrictive conditions are not in this range\..*Maximum 20 years, or 50 years or more under § 9714\.$/,
+  );
   /* An aggravated assault in the same case closes restrictive conditions for all of it: 42 Pa.C.S. §§ 9802, 9804. */
   for (const t of filed.slice(1)) assert.match(t, /Restrictive conditions barred unless waived\./);
 });
@@ -133,7 +137,7 @@ test('a line of the results says what its button adds and to which side', () => 
     'Add § 3921(a), Theft by unlawful taking: movable property (more than $2,000 to $25,000), F3, to the case',
   );
 });
-test('words that belong together stay together, and on the smallest phone in double type a date breaks before its year only', () => {
+test('words that belong together stay together, and on a phone in double type a date breaks before its year only', () => {
   const S = '\u00a0', // a space that does not break
     now = t => M.nb(t).replaceAll(S, '~').replaceAll('\u2060', '');
   try {
@@ -143,7 +147,9 @@ test('words that belong together stay together, and on the smallest phone in dou
     M.ties.loose = true;
     assert.equal(now('Closed until December 23, 2026, § 9122.'), 'Closed until December~23, 2026, §~9122.');
     assert.equal(now(`Closed until January${S}2027, §${S}9122.`), 'Closed until January 2027, §~9122.');
-    assert.equal(now('A minimum of 20 to 26 months.'), 'A minimum of 20~to~26~months.');
+    /* Since the repair of December 27 a range and a list of charges may break there too, before “to” and before “and”: tied, they were wider than the line, and the word at the end was split. */
+    assert.equal(now('A minimum of 20 to 26 months.'), 'A minimum of 20 to~26~months.');
+    assert.equal(now('Not entered (charges 1, 2 and 4).'), 'Not entered (charges~1, 2 and~4).');
     assert.equal(now('18 Pa.C.S. §§ 9122 to 9122.5'), '18~Pa.C.S. §§~9122 to~9122.5');
   } finally {
     M.ties.loose = false;

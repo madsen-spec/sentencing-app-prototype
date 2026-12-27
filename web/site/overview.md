@@ -42,11 +42,27 @@ This web version runs the same code as the phone app. The iPhone and Android pro
 - Two lines of the published Code are left out. They are a first and a later offense of retail sale of a product containing ephedrine, 35 P.S. § 780-113(a)(40). The Commission’s corrections take them off the listing.
 - The listing also has lines from two other Commission lists: newly enacted offenses, dated September 22, 2026, and a reference list of offenses with an omnibus score. The Commission says that neither list should be used in official court communications, and the app says so on each of those lines.
 - The Commission documents that were used are named at the top of [src/data/offenses.json](@/code/src/data/offenses.json.txt).
-- The app has a few entries of its own for offenses that are not on the listing: a willful failure to give the 72-hour notice in 23 Pa.C.S. § 6344.3, Medicaid provider fraud in 62 P.S. § 1407, contempt of a protection order, and some summary offenses (a first retail theft under $150, disorderly conduct, driving while suspended, reckless driving). A score on one of these is the default for an unlisted offense and is marked provisional. Summary offenses and contempt have no guideline range.
+- The app has a few entries of its own for offenses that are not on the listing: a willful failure to give the 72-hour notice in 23 Pa.C.S. § 6344.3, Medicaid provider fraud in 62 P.S. § 1407, contempt of a protection order, unlawful towing in 18 Pa.C.S. § 7332, and some summary offenses (harassment, a first retail theft under $150, disorderly conduct, underage alcohol, careless and reckless driving, an open container, driving while suspended). A score on one of these is the default for an unlisted offense and is marked provisional. Summary offenses and contempt have no guideline range. Towing has its fines alone, because the statute names no grade and no jail term.
 - Not covered: all other summary offenses, juvenile cases, federal and out-of-state charges, and offenses before 2024.
 - The app does not decide whether offenses merge, does not recommend a sentence and does not predict what a judge will do. Where DUI counts may come from one drive, it asks, and shows the totals both ways until that is answered.
 - Pennsylvania acts of 2026 were read through No. 119, dated November 23, 2026. A later act is not in the app. These pages do not list the acts that were read.
 - The sources cited for the rules were opened and read while the rules were drafted, nearly all of them on or before {{checked}}. [The rules index](@/review/rules/) states any exceptions, and says what each area leaves out. The app has the same list under Guide, Sources and limits.
+
+## What changed since 0.2.0
+
+0.2.0 stood at this address before. Reviews of it on December 26, 2026, made with AI tools, found wrong results. If you tried 0.2.0, do not rely on what it showed. A case kept in 0.2.0 opens here, and the app names each figure that changed. Tests and comments in the code carry the numbers of those reviews, such as “D01,” and of wording that was chosen that day, such as “A02.” Neither means that an attorney approved anything. The reviews themselves are not among these pages.
+
+- **A court ruling and a later answer.** In 0.2.0 a saved ruling still brought life in prison after the answer was changed to No, on the screen and in all three reports. Now the app names the conflict and gives no repeat-offender figure until it is settled.
+- **A filed DUI and the history.** A line for a second or third offense that does not fit the earlier cases you entered shows no figure until the two agree.
+- **Results that apply together.** Two established increases of one case give one total. A term after two earlier convictions reads “or more” and is one example, not a limit. Second-degree murder no longer reads as life without parole by itself.
+- **Clocks.** A 72-hour notice closes only when the person who received it, the writing and the proof are entered. Nothing is called late until every possible hour would make it late.
+- **The plea.** A mark on the list goes away when any fact behind it changes, such as citizenship, a license or a gun.
+- **The score.** Weapon points no longer reach the theft of a firearm. A score of its own for one count asks for the reason.
+- **The search.** It asks before it adds a retail theft or a DUI that could be more than one line. A subsection that can be read two ways shows both readings.
+- **Dates.** A day that is not on the calendar brings no figure.
+- **Erasing.** The app says that a case is erased only after it has looked again.
+- **The reports.** Page one stands on its own. A report can be read as a page in the app.
+- **New.** Summary harassment, underage alcohol, careless driving, open containers and unlawful towing, and several laws that start between December 2026 and November 2027.
 
 ## What changed since the first test version
 
@@ -65,8 +81,9 @@ The first test version, 0.1.1, is still at [its old address]({{first}}). A revie
 
 Known to be unfinished:
 
-- On the screens, the side of the case and the open facts do not yet stand beside every number, as they do in the reports. In Court view the totals come after the charges.
-- The reports cannot yet be read as a web page. The PDFs have tags for headings, tables and reading order, but nobody has tried them with a screen reader. Do not count them as accessible.
+- In Court view the totals come after the charges, one press away. The screens do not name the version beside each number, as the reports do.
+- The PDFs have tags for headings, tables and reading order, and each report can be read as a page in the app. Nobody has tried either with a screen reader. Do not count them as accessible.
+- There is no place yet for a dated list of earlier convictions, for the waiver of a bar to restrictive probation, or for a date that is in dispute.
 - On a tablet, the letter of the sentence level can touch the figures in the widest cells of the matrix.
 - Many points of law wait for an attorney’s decision. Where one is open, the app is meant to say so or to show both results. A place where it does neither is worth a report.
 

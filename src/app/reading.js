@@ -40,15 +40,36 @@ export function linksOf(x) {
   return [...all].sort((a, b) => b[0].length - a[0].length);
 }
 
+/* The headings that a link in the report leads to: words → address on the page. The first part of a name is the one that is meant, as in the PDF. */
+export function placesOf(nodes) {
+  const out = new Map(),
+    heads = new Set();
+  const walk = l =>
+    l.forEach(n => {
+      if (n.tag === 'h2' && n.text) heads.add(n.text);
+      if (n.tag === 'a') out.set(n.to, n.to.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+      walk(n.kids || []);
+    });
+  walk(nodes);
+  for (const s of out.keys()) if (!heads.has(s)) out.delete(s);
+  return out;
+}
+
 const safe = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-function html(node, links) {
+function html(node, links, places, used = new Set()) {
   /* A picture stands here as its words. */
-  const n = node.tag === 'figure' ? { ...node, tag: 'p', soft: true } : node;
+  const n = node.tag === 'figure' ? { ...node, tag: 'p', soft: true } : node,
+    to = n.tag === 'a' && places.get(n.to),
+    here = n.tag === 'h2' && !used.has(n.text) && places.get(n.text);
+  if (here) used.add(n.text);
   const inside =
       parts(n.text || '', links)
         .map(p => (typeof p === 'string' ? safe(p) : `<a href="${safe(p.url)}">${safe(p.text)}</a>`))
-        .join('') + (n.kids || []).map(k => html(k, links)).join(' '),
+        .join('') + (n.kids || []).map(k => html(k, links, places, used)).join(' '),
     more = [
+      to && ` href="#${to}"`,
+      to && namesIt(n) && ` aria-label="${safe(n.say)}"`,
+      here && ` id="${here}"`,
       n.tag === 'th' && ` scope="${n.scope === 'col' ? 'col' : 'row'}"`,
       n.cols > 1 && ` colspan="${n.cols}"`,
       n.rows > 1 && ` rowspan="${n.rows}"`,
@@ -58,6 +79,8 @@ function html(node, links) {
       .join('');
   return `<${n.tag}${more}>${inside}</${n.tag}>${/^(?:h\d|p|ul|table|tr|li)$/.test(n.tag) ? '\n' : ''}`;
 }
+/* A name for a link that says more than the words that are seen. It has to hold those words, so that someone who speaks to the screen can say what stands there. */
+export const namesIt = n => n.say && n.say.includes(n.text);
 const STYLE = `:root{color-scheme:light dark}
 body{margin:0;font:1.0625rem/1.5 "Public Sans",system-ui,sans-serif}
 main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
@@ -73,6 +96,11 @@ th[scope=col]{font-size:.9em}
 td p:first-child,b{font-weight:600}
 .soft{font-size:.92em;opacity:.85}
 @media (max-width:38rem){table,tr,th,td{display:block;border:0;padding:0}tr{border-top:1px solid #8886;padding:.5em 0}td{padding-left:1em}}`;
+function wholeOf(nodes) {
+  const places = placesOf(nodes),
+    used = new Set();
+  return nodes.map(n => html(n, nodes.links, places, used)).join('');
+}
 /* nodes: doc.reading of a report. */
 export const page = (nodes, { title = nodes.title } = {}) =>
   `<!doctype html>
@@ -86,7 +114,7 @@ export const page = (nodes, { title = nodes.title } = {}) =>
 </head>
 <body>
 <main>
-${nodes.map(n => html(n, nodes.links)).join('')}</main>
+${wholeOf(nodes)}</main>
 </body>
 </html>
 `;

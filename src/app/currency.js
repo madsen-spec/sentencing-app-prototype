@@ -14,11 +14,12 @@ import {
   ruleMark,
   spanOf,
 } from '../engine/currency.mjs';
-import { dayWords, nowHere } from '../engine/calendar.mjs';
+import { dayWords, noDay, nowHere } from '../engine/calendar.mjs';
 import { endsOf, entry } from '../engine/index.mjs';
 import { idOf } from '../engine/registry.mjs';
 import { isOwn } from '../engine/unlisted.mjs';
 import { isOut } from './counts.js';
+import { isHeld } from './misfit.js';
 
 /* The day in Pennsylvania. The device only says what time it is now. A test, or a saved case that is looked at again, can bring its own. */
 export const todayOf = state => ((state && state.now) || nowHere()).slice(0, 10);
@@ -45,6 +46,7 @@ const DAY_OF = {
     release: 'the day of release',
     filing: 'the day of the filing',
     program: 'the day of acceptance into the program',
+    suspicion: 'the day of the suspicion',
     now: 'the day on which it is applied',
   },
   ONE = {
@@ -56,6 +58,7 @@ const DAY_OF = {
     release: 'a release',
     filing: 'a filing',
     program: 'an acceptance into a program',
+    suspicion: 'a suspicion',
     now: 'a decision',
   };
 export const dayOfEvent = k => DAY_OF[k];
@@ -70,14 +73,17 @@ export const daysOf = (facts, about = {}) => ({
 /* The part of the case that these days come from. A key stands only where it holds something, so a case without it reads as before. */
 export const datesFor = state => {
   const d = state.dates || {},
-    days = Object.fromEntries(['hearing', 'filing', 'program'].filter(k => d[k]).map(k => [k, d[k]])),
+    days = Object.fromEntries(['hearing', 'filing', 'program', 'suspicion'].filter(k => d[k]).map(k => [k, d[k]])),
     late = passedSince(checked, todayOf(state));
   return { ...(Object.keys(days).length && { eventDays: days }), ...(late.length && { late }) };
 };
 
 /* ---- the listing of a count ---- */
 const lineOf = row => (!row.entry ? '' : isOwn(row.entry.id) ? row.entry.id : idOf(row.entry.id) || '');
-const spanFor = row => (!row.entry || isOwn(row.entry.id) ? null : spanOf(row.entry.eff, endsOf(entry(row.entry.id))));
+const spanFor = row =>
+  !row.entry || (isOwn(row.entry.id) && !row.entry.eff)
+    ? null
+    : spanOf(row.entry.eff, isOwn(row.entry.id) ? null : endsOf(entry(row.entry.id)));
 const countOf = (row, about, rules = []) => ({
   line: lineOf(row),
   span: spanFor(row),
@@ -89,15 +95,36 @@ const from = c => `${ONE[c.event]} from ${day(c.date)} on`,
   changed = (c, m) => (m.late || c.date <= checked ? 'changed' : 'changes');
 /* “Bank work after a conviction: the law changed on October 1, 2024, by the day of the plea or verdict.” */
 const turnOf = (c, m) => `${c.title}: the law ${changed(c, m)} on ${day(c.date)}, by ${DAY_OF[c.event]}.`;
+/* What stands where this copy cannot give the answer: a later text that it does not hold, a copy that is too old, a look for updates that failed [E04]. The second is for the copy as a whole. */
+export const LAW_OPEN = 'Current law needs review for this issue. No final answer here.',
+  COPY_OPEN = 'Current law needs review. No final answer here.';
 /* The change lies beyond what this copy holds. */
 const beyond = (c, m, what = 'this') =>
-  `${turnOf(c, m)} This copy was checked on ${day(
+  `${turnOf(c, m)} ${LAW_OPEN} This copy was checked on ${day(
     checked,
   )} and does not hold the later text. Do not rely on ${what} for ${ONE[c.event]} on or after that day.`;
-/* A count that this app must not calculate: the offense is older than the guidelines it holds, the listing was not in force on that day, or the law of that day is not in this copy. */
+/* An entry that stands for no day, such as February 30. Nobody can say which guidelines or which law it brings, so the count has no figure until the entry is corrected. It is shown as it was made, and the day for the whole case never takes its place. */
+const ODD_DAY = 'its offense date is not a day on the calendar',
+  WAITS =
+    'an invalid offense date. Check the original document. No range or total that depends on this date is available.';
+function oddDay(entry, own) {
+  const { cite, url } = changeOf('eighth-edition').authority[0];
+  return {
+    closed: true,
+    odd: true,
+    state: 'odd',
+    stop: 'Invalid offense date',
+    text: `This charge has ${WAITS} The entry${own ? '' : ' for the whole case'} is “${entry}.”`,
+    cite,
+    url,
+  };
+}
+export const isOdd = v => !!(v.row.none && v.row.none.odd);
+/* A count that this app must not calculate: the entry for its day is no day, the offense is older than the guidelines it holds, the listing was not in force on that day, or the law of that day is not in this copy. */
 export function closedBy(row, about) {
-  const f = countOf(row, about),
-    c = ofCount(f, about.late);
+  const f = countOf(row, about);
+  if (noDay(f.days.offense)) return oddDay(f.days.offense, f.days.offense !== about.offense);
+  const c = ofCount(f, about.late);
   if (!c.closed) return null;
   const own = { closed: true, state: c.figures };
   if (c.figures === 'outside') {
@@ -119,15 +146,15 @@ export function closedBy(row, about) {
     return {
       ...own,
       stop: 'Not the listing for that day',
-      text: `This line does not fit what you entered. The offense is from ${day(
-        f.days.offense,
-      )}, and the listing is for offenses ${
-        c.fit === 'early' ? `from ${day(f.span.from)} on` : `through ${day(f.span.to)}`
-      }. ${
+      text: `This line does not fit what you entered. The offense is from ${day(f.days.offense)}, and the ${
+        isOwn(row.entry.id) ? 'section' : 'listing'
+      } is for offenses ${c.fit === 'early' ? `from ${day(f.span.from)} on` : `through ${day(f.span.to)}`}. ${
         c.fit === 'late'
           ? (ends && ends.next) || 'Choose the listing for that day.'
           : t && t.held === 'after'
-          ? 'There is no older listing.'
+          ? isOwn(row.entry.id)
+            ? 'The section is new, and there is no older version.'
+            : 'There is no older listing.'
           : 'Choose the listing for that day.'
       } ${NOTHING}`,
       cite: (ends && ends.cite) || (t && t.authority[0].cite) || '',
@@ -146,43 +173,103 @@ export function closedBy(row, about) {
 const earlier = c => c.was || `This is the law for ${from(c)}. What applied before that day is not in this app.`;
 /* The case-wide sentence about the counts that were closed. */
 export const isClosed = v => !!(v.row.none && v.row.none.closed);
-export function closedNote(views, name) {
-  const shut = views.filter(isClosed);
-  if (!shut.length) return null;
-  const upper = s => s.charAt(0).toUpperCase() + s.slice(1),
-    many = shut.length > 1,
-    it = many ? 'them' : 'it',
-    /* With no other charge there are no totals and no list to leave it out of. */
-    rest =
-      shut.length === views.length
+/* The law for its day is not in this copy, so neither the figures nor the rules can be shown. A count whose line and history do not fit has its law here, and only its figures wait (misfit.js). */
+export const lacksLaw = v => isClosed(v) && !isHeld(v);
+export const closedNotes = (views, name) =>
+  [
+    [isOdd, many => `${many ? 'have' : 'has'} ${WAITS}`],
+    [
+      v => lacksLaw(v) && !isOdd(v),
+      many => `${many ? 'are' : 'is'} not calculated, because of the day of the offense.`,
+    ],
+  ].flatMap(([is, words]) => {
+    const shut = views.filter(is);
+    if (!shut.length) return [];
+    const ids = name(shut.map(v => v.id)),
+      many = shut.length > 1,
+      it = many ? 'them' : 'it',
+      /* With no other charge there are no totals and no list to leave it out of. */
+      rest = views.every(lacksLaw)
         ? ''
         : ` The totals and the lists leave ${it} out. No rule that looks at the other charges counts ${it}.`;
-  return {
-    stop: true,
-    key: true,
-    closed: true,
-    text: `${upper(name(shut.map(v => v.id)))} ${
-      many ? 'are' : 'is'
-    } not calculated, because of the day of the offense.${rest}`,
-    cite: shut[0].row.none.cite,
-    url: shut[0].row.none.url,
-  };
+    return {
+      stop: true,
+      key: true,
+      closed: true,
+      text: `${ids.charAt(0).toUpperCase() + ids.slice(1)} ${words(many)}${rest}`,
+      cite: shut[0].row.none.cite,
+      url: shut[0].row.none.url,
+    };
+  });
+/* The other days of a case that stand for no day on the calendar. Each counts as not entered, so nothing is worked out from it, and the entry stays as it was made. The day of the offense has a notice of its own (closedNotes). */
+const DATED = [
+    ['hearing', 'the plea hearing'],
+    ['sentencing', 'sentencing'],
+    ['program', 'acceptance into a program'],
+    ['filing', 'the filing'],
+    ['suspicion', 'the suspicion'],
+  ],
+  BEFORE = [
+    ['offense', 'the offense'],
+    ['accepted', 'the ARD acceptance'],
+    ['completed', 'the end of the program'],
+    ['convicted', 'conviction'],
+    ['sentenced', 'sentence'],
+    ['released', 'release'],
+  ],
+  ON_COUNT = [
+    ['released', 'release'],
+    ['restoration', 'the license step'],
+  ];
+export function oddDays(state, list = []) {
+  const from = (at, fields, of = '') =>
+    fields.filter(([k]) => noDay(at[k])).map(([k, words]) => `The day of ${words}${of}, ${at[k]},`);
+  return [
+    ...from(state.dates || {}, DATED),
+    ...((state.history || {}).list || []).flatMap(x =>
+      from(x, BEFORE, x.kind === 'dui' ? ' in an earlier DUI matter' : ' of an earlier conviction'),
+    ),
+    ...list.flatMap(([id, c]) => from(c.facts || {}, ON_COUNT, ` on charge ${id}`)),
+  ];
+}
+export function oddDayNote(state, list) {
+  const l = oddDays(state, list);
+  return l.length
+    ? {
+        stop: true,
+        key: true,
+        closed: true,
+        text: `${l.length > 1 ? 'Check these dates' : 'Check a date'}. ${l
+          .map(t => t + ' is not on the calendar.')
+          .join(' ')} ${
+          l.length > 1 ? 'They count as not entered until they are' : 'It counts as not entered until it is'
+        } corrected from the original document.`,
+      }
+    : null;
 }
 
 /* Two sides are compared only where every count on both is calculated. A count without figures would look like a gain of the offer. */
+const WITHOUT = [
+  ['bad', isOdd, many => (many ? 'because their offense date is not a day on the calendar' : 'because ' + ODD_DAY)],
+  ['day', v => lacksLaw(v) && !isOdd(v), () => 'because of the day of the offense'],
+  ['held', isHeld, many => `because ${many ? 'their lines' : 'its line'} and the entered history do not match`],
+];
 export const uncompared = (a, b, name) => {
   const said = [
     [a, 'As charged'],
     [b, 'In the offer'],
-  ]
-    .map(([v, side]) => [side, v.live.filter(isClosed).map(x => x.id)])
-    .filter(([, ids]) => ids.length)
-    .map(
-      ([side, ids]) =>
-        `${side}, ${name(ids)} ${ids.length > 1 ? 'are' : 'is'} not calculated, because of the day of the offense.`,
-    );
+  ].flatMap(([v, side]) =>
+    WITHOUT.map(([, is, why]) => [v.live.filter(is).map(x => x.id), why])
+      .filter(([ids]) => ids.length)
+      .map(
+        ([ids, why]) =>
+          `${side}, ${name(ids)} ${ids.length > 1 ? 'are' : 'is'} not calculated, ${why(ids.length > 1)}.`,
+      ),
+  );
   return said.length ? said.join(' ') + ' The figures would leave that out, so the two sides are not compared.' : '';
 };
+/* The reasons behind that sentence, for the client's own words: 'bad', 'day', 'held'. */
+export const uncomparedBy = (a, b) => WITHOUT.filter(([, is]) => [...a.live, ...b.live].some(is)).map(([key]) => key);
 
 /* ---- the marks on rules and figures ---- */
 /* The words of one mark, or null where the app's own text already says it. */
@@ -331,7 +418,7 @@ export function noticesFor(state, update = null) {
       short: `Checked ${shortDay(checked)}, ${age.days} days ago.`,
       text: `This copy was checked on ${day(checked)}. That was ${
         age.days
-      } days ago. Check for changes in the law before you rely on it.`,
+      } days ago. ${COPY_OPEN} Check for changes in the law before you rely on it.`,
     });
   if (update) out.push(update);
   return out;
@@ -363,7 +450,7 @@ export function clientSources(state) {
 }
 
 /* ---- the whole case ---- */
-const NAMES = ['offense', 'hearing', 'sentencing', 'license', 'filing', 'program', 'release'];
+const NAMES = ['offense', 'hearing', 'sentencing', 'license', 'filing', 'program', 'suspicion', 'release'];
 /* view: caseView(state). Which known changes touch this case and how each stands, which days are missing, and which sources are under review. */
 export function currencyOf(state, view) {
   const by = new Map(),
@@ -437,7 +524,7 @@ export const STANDS = {
   ahead: 'The later text applies. It was read before it took effect.',
   date: 'Turns on a day that is not entered.',
   review: 'Not settled for the day entered.',
-  crosses: 'This app does not hold the law for that day.',
+  crosses: `This app does not hold the law for that day. ${LAW_OPEN}`,
   line: 'The listing was not in force on that day.',
   outside: 'Outside this app.',
 };

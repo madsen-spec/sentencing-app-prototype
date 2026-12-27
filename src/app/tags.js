@@ -1,7 +1,7 @@
 /* The outline of a report inside its PDF: which words are a heading, a paragraph, a list or a cell of a table, and in which order they are read. A screen reader follows it. Without it a PDF is only words at places on a page.
    jsPDF writes no tags, so this file adds them: marks around every piece of text while the pages are drawn, and at the end the tree of elements that points to those marks. ISO 32000-1, sections 14.6 to 14.8.
    Lines, bars, boxes and the repeated head and foot of a page are marked as decoration, so they are not read out.
-   What this does not do: the page numbers in “At a glance” are links, and those are not in the tree. */
+   A place that can be pressed is an object of its own beside the page. It stands in the tree together with the words that are seen there, and it says where it leads [P03]. */
 const TYPE = {
   h1: 'H1',
   h2: 'H2',
@@ -13,6 +13,7 @@ const TYPE = {
   tr: 'TR',
   th: 'TH',
   td: 'TD',
+  a: 'Link',
   b: 'Span',
   span: 'Span',
   figure: 'Figure',
@@ -31,6 +32,9 @@ export function grouped(kids) {
   }
   return out;
 }
+/* Words that no page shows, in the form that every reader takes. */
+const hidden = s =>
+  `<FEFF${[...Array(s.length).keys()].map(i => s.charCodeAt(i).toString(16).padStart(4, '0')).join('')}>`;
 const attributes = n => {
   const l = [
     n.tag === 'th' && `/Scope /${n.scope === 'col' ? 'Column' : 'Row'}`,
@@ -40,11 +44,7 @@ const attributes = n => {
   return (
     (l.length ? ` /A <</O /Table ${l.join(' ')}>>` : '') +
     /* A picture is read by its words. */
-    (n.tag === 'figure'
-      ? ` /Alt <FEFF${[...(n.text || '')]
-          .flatMap(c => [...Array(c.length).keys()].map(i => c.charCodeAt(i).toString(16).padStart(4, '0')))
-          .join('')}>`
-      : '')
+    (n.tag === 'figure' ? ` /Alt ${hidden(n.text || '')}` : '')
   );
 };
 export function tagger(doc) {
@@ -70,9 +70,23 @@ export function tagger(doc) {
     /* nodes: from grouped(). Called once, when every page is drawn. */
     close(nodes) {
       const page = n => `${doc.getPageInfo(n).objId} 0 R`,
-        parents = new Map();
+        parents = new Map(),
+        height = doc.internal.pageSize.getHeight(),
+        links = [];
+      /* link: { page, box: [left, top, right, bottom], to, top, say }. Its key follows those of the pages. */
+      const find = l =>
+        l.forEach(n => {
+          if (n.link) links.push(Object.assign(n.link, { key: doc.getNumberOfPages() + links.length }));
+          find(n.kids || []);
+        });
+      find(nodes);
       let root = 0;
-      events.subscribe('putPage', ({ pageNumber }) => write(`/StructParents ${pageNumber - 1} /Tabs /S`));
+      events.subscribe('putPage', ({ pageNumber }) => {
+        write(`/StructParents ${pageNumber - 1} /Tabs /S`);
+        const mine = links.filter(l => l.page === pageNumber);
+        mine.forEach(l => (l.id = doc.internal.newObjectDeferred()));
+        if (mine.length) write(`/Annots [${mine.map(l => l.id + ' 0 R').join(' ')}]`);
+      });
       events.subscribe('putCatalog', () => write(`/MarkInfo <</Marked true>> /StructTreeRoot ${root} 0 R`));
       events.subscribe('postPutResources', () => {
         const { newObjectDeferred, newObjectDeferredBegin } = doc.internal,
@@ -82,6 +96,16 @@ export function tagger(doc) {
             write('endobj');
           };
         parents.clear();
+        links.forEach(({ id, page: on, box: [x1, y1, x2, y2], to, top, say, key }) =>
+          put(
+            id,
+            `<</Type /Annot /Subtype /Link /P ${page(on)} /Rect [${[x1, height - y2, x2, height - y1]
+              .map(n => n.toFixed(2))
+              .join(' ')}] /Border [0 0 0] /F 4 /Dest [${page(to)} /XYZ 0 ${(height - top).toFixed(
+              2,
+            )} 0] /StructParent ${key} /Contents ${hidden(say)}>>`,
+          ),
+        );
         root = newObjectDeferred();
         /* → the number of the element, or 0 for one that holds nothing. */
         const element = (n, parent) => {
@@ -95,7 +119,11 @@ export function tagger(doc) {
               return p === on ? String(m) : `<</Type /MCR /Pg ${page(p)} /MCID ${m}>>`;
             }),
             kids = (n.kids || []).map(k => element(k, body || id)).filter(Boolean),
-            all = [...own, ...kids.map(k => `${k} 0 R`)],
+            all = [
+              ...own,
+              ...kids.map(k => `${k} 0 R`),
+              ...(n.link ? [`<</Type /OBJR /Pg ${page(n.link.page)} /Obj ${n.link.id} 0 R>>`] : []),
+            ],
             /* An empty corner of a table stays, so that every row has the same number of cells. */
             keep = all.length || n.tag === 'td' || n.tag === 'th',
             at = on ? ` /Pg ${page(on)}` : '';
@@ -107,6 +135,7 @@ export function tagger(doc) {
                 }]>>`
               : 'null',
           );
+          if (n.link) parents.set(n.link.key + 1, id);
           if (body)
             put(body, keep ? `<</Type /StructElem /S /LBody /P ${id} 0 R${at} /K [${all.join(' ')}]>>` : 'null');
           return keep ? id : 0;
@@ -119,7 +148,7 @@ export function tagger(doc) {
           tree,
           `<</Nums [${[...parents]
             .sort((a, b) => a[0] - b[0])
-            .map(([p, l]) => `${p - 1} [${l.map(id => `${id} 0 R`).join(' ')}]`)
+            .map(([p, l]) => `${p - 1} ${Array.isArray(l) ? `[${l.map(id => `${id} 0 R`).join(' ')}]` : `${l} 0 R`}`)
             .join(' ')}]>>`,
         );
         put(

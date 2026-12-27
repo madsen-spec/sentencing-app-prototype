@@ -237,9 +237,14 @@ test('guns: the business-practices exclusion stays open at every stage, and othe
 });
 test('guns: the corrected rules say what each statute bars', () => {
   const t = id => flat(rules.find(r => r.id === id).text);
+  /* Finding R01: § 922(n) is about guns and ammunition in commerce, and a complaint alone does not start it. That it does not name possession stands with the bail terms, which can bar it. */
   assert.match(
     t('fa-fed-g1-business'),
-    /§ 922\(n\) would bar shipping, transporting and receiving guns, not possession/,
+    /information or indictment, not a complaint alone, would bar shipping or transporting either .* and receiving any that moved in it, § 922\(n\)/,
+  );
+  assert.match(
+    flat(rules.find(r => r.id === 'fa-fed-g1-business').relief),
+    /Section 922\(n\) does not name possession/,
   );
   assert.match(t('fa-fed-922n'), /information/);
   assert.match(t('fa-fed-922n'), /A criminal complaint alone does not trigger it/);
@@ -323,8 +328,9 @@ test('guns: the last day to sell or transfer is day 60, on a weekend too, and ne
   assert.deepEqual(rowsOf({ ...kase([RETAIL], { gun: true }), ...convicted('2027-03-03') }, 'gun-transfer'), []);
   /* An active order controls: 24 hours, not 60 days. */
   assert.deepEqual(rowsOf(s({ profile: { gun: true, order: true }, risks: { orders: [FINAL] } }), 'gun-transfer'), []);
+  /* Finding K3-1: the answer behind the score takes in a sibling or a former intimate partner. Only a tie that § 921(a)(33) names starts the 24 hours. */
   const [home] = rowsOf(
-    { ...kase([[SIMPLE, { dv: true }]], { gun: true }), ...convicted('2027-03-03T14:30') },
+    { ...kase([SIMPLE], { gun: true }, { victim: { c1: 'spouse' } }), ...convicted('2027-03-03T14:30') },
     'gun-domestic',
   );
   assert.equal(home.due, '2027-03-04T14:30');
@@ -347,17 +353,20 @@ test('guns: who the victim was decides the 24 hours after a conviction, and a bl
   /* Nobody knows: ask today, with the hour at which the time would end. */
   assert.equal(one(s()).status, 'ask');
   assert.match(one(s()).when, /2:30 p\.m\. on Thursday, March 4, 2027/);
-  assert.equal(one(s('family')).status, 'due');
-  assert.equal(one(s('family')).due, '2027-03-04T14:30');
+  /* Finding K3-1: “family” was one answer for several ties and for some that do not count. It is asked again now, and the exact tie starts the hours. */
+  assert.equal(one(s('family')).status, 'ask');
+  assert.equal(one(s('spouse')).status, 'due');
+  assert.equal(one(s('spouse')).due, '2027-03-04T14:30');
   /* The 24 hours are the time to turn guns in. They are no more a permission than the 60 days are. */
-  assert.match(one(s('family')).when, /The ban on having a gun has already begun/);
-  assert.match(one(s('family')).client.first, /You may not have a gun or ammunition now/);
-  assert.match(one(s('family')).client.more.join(' '), /Do not move a gun on your own\. Your lawyer can arrange/);
+  assert.match(one(s('spouse')).when, /The ban on having a gun has already begun/);
+  assert.match(one(s('spouse')).client.first, /You may not have a gun or ammunition now/);
+  /* “Do not arrange to move or transfer guns on your own” stands beside the first alert now (accepted choice A08, review-39). */
+  assert.match(one(s('spouse')).client.more.join(' '), /Your lawyer can arrange a lawful way to turn each gun in/);
   assert.match(one(s('dating')).when, /The federal ban on having a gun has already begun/);
   /* Disorderly conduct has no sure element of force. The hours are shown, the ban is treated as in force, and nothing is said to be settled. */
   const [open] = rowsOf(
     {
-      ...kase([at('5503(a)(1)', 'M-3')], { gun: true }, { victim: { c1: 'family' } }),
+      ...kase([at('5503(a)(1)', 'M-3')], { gun: true }, { victim: { c1: 'spouse' } }),
       ...convicted('2027-03-03T14:30'),
     },
     'gun-domestic',
@@ -382,7 +391,8 @@ test('guns: who the victim was decides the 24 hours after a conviction, and a bl
     rowsOf(kase([[SIMPLE, { dv: true }]], { gun: true }, { victim: { c1: 'none' } }), 'gun-domestic').length,
     0,
   );
-  assert.equal(rowsOf(kase([[SIMPLE, { dv: true }]], { gun: true }), 'gun-domestic')[0].status, 'plea');
+  /* Finding K3-1: that fact alone raises the question, because it takes in more than the ties that count. */
+  assert.equal(rowsOf(kase([[SIMPLE, { dv: true }]], { gun: true }), 'gun-domestic')[0].status, 'ask');
   /* Theft has no force in it, so nobody asks who the victim was. */
   assert.equal(rowsOf(kase([THEFT], { gun: true }), 'gun-domestic').length, 0);
 });
@@ -1092,11 +1102,14 @@ test('contempt: the statute counts ten days from filing in every county, and the
   assert.doesNotMatch(one(s({ filed: '2027-03-05' })).points.join(' '), /1908/);
   assert.equal(one(s({ filed: '' })).status, 'open');
   assert.equal(one(s({}, '2027-03-14T09:00')).status, 'counsel');
-  /* Northampton: also ten days from approval. */
+  /* Corrected on December 27, 2026, finding D12: this test used to expect a second ten days in Northampton, counted from the approval. § 6113(f) counts from the filing, and the local order promises no new ten days. A complaint is filed before it is approved, so an approval gives only the last day on which the ten days can end. */
   const n = { order: 'Northampton', violation: 'Northampton', approval: 'approved', decided: '2027-03-09' };
   assert.equal(one(s(n)).due, '2027-03-13');
-  assert.match(one(s(n)).points.join(' '), /March 19, 2027/);
-  assert.equal(one(s({ ...n, filed: '' })).due, '2027-03-19');
+  assert.doesNotMatch(words(one(s(n))), /March 19, 2027/);
+  assert.match(one(s(n)).points.join(' '), /approval starts no new ten days/);
+  assert.equal(one(s({ ...n, filed: '' })).due, '');
+  assert.match(one(s({ ...n, filed: '' })).when, /no later than Friday, March 19, 2027/);
+  assert.equal(one(s({ ...n, filed: '' }, '2027-03-20T09:00')).status, 'counsel');
   /* A hearing that is over is never announced to the client as the next one. */
   const set = d => flat(strings([one(s({ heard: d })).client]).join(' '));
   assert.match(set('2027-03-10'), /Your hearing is on Wednesday, March 10, 2027/);
@@ -1266,20 +1279,32 @@ test('client: what belongs to one case stands in one block, and every step keeps
         custody: { met: 'yes', change: '2027-03-03', set: 'no' },
       },
     ),
-    open = M.caseView(s).duties.filter(d => d.now || d.status === 'ahead'),
+    rows = M.caseView(s).duties.filter(d => d.now || d.status === 'ahead'),
+    /* Whether the person goes into a child-care center is one of the questions with a box to check on the first page, so it has no block of its own (K5-3 in review-29). */
+    door = rows.find(d => d.rule === 'childcare-entry'),
+    open = rows.filter(d => d !== door),
     blocks = W.clientBlocks(M.caseView(s).duties),
-    text = b => flat([b.title, b.first, ...b.more].join(' '));
+    text = b => flat([b.title, b.first, ...b.lines, ...b.more].join(' ')),
+    /* A row with a block of its own is said in full. One that shares a block has a line there with its day (review-29). */
+    said = d => [d.client.first, d.client.line].filter(Boolean).map(flat);
   /* The second date of the form, the District Attorney and the county each go under another row. */
   assert.ok(open.length > 8);
   assert.equal(blocks.length, open.length - 3);
   /* No sentence is lost: each row is said once. */
   for (const d of open)
-    assert.equal(blocks.filter(b => text(b).includes(flat(d.client.first))).length, 1, d.key + ' is not said once');
+    assert.equal(blocks.filter(b => said(d).some(t => text(b).includes(t))).length, 1, d.key + ' is not said once');
+  assert.equal(
+    (await pages('client', s)).join(' ').split(flat(door.client.first)).length,
+    2,
+    'the box is not there once',
+  );
   const form = blocks.filter(b => /custody/i.test(b.title));
   assert.equal(form.length, 1);
-  assert.match(form[0].first, /Monday, March 8, 2027/);
-  assert.doesNotMatch(form[0].first, /March 17/);
-  assert.match(form[0].more[0], /filed with the court.*Wednesday, March 17, 2027/);
+  /* Two steps, two days, the earlier one first, each on a line of its own. */
+  assert.equal(form[0].lines.length, 2);
+  assert.match(form[0].lines[0], /other side: .*Monday, March 8, 2027/);
+  assert.doesNotMatch(form[0].lines[0], /March 17/);
+  assert.match(form[0].lines[1], /with the court: .*Wednesday, March 17, 2027/);
   const contempt = blocks.filter(b => /contempt/i.test(b.title));
   assert.equal(contempt.length, 1);
   assert.match(text(contempt[0]), /District Attorney must approve/);
@@ -1293,7 +1318,7 @@ test('client: what belongs to one case stands in one block, and every step keeps
   assert.ok(few.find(b => /before you plead/i.test(b.title)).more.length === 3);
   /* The attorney's short report names every row and its section, however long the list is. */
   const p = (await pages('short', s)).join(' ');
-  for (const d of open) {
+  for (const d of rows) {
     assert.ok(p.includes(flat(d.title)), d.title);
     assert.ok(p.includes(flat(d.duty.cite)), d.duty.cite);
   }

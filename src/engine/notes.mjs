@@ -197,7 +197,7 @@ const after = e =>
     url: law('75', '3803'),
   };
 /* Two DUI counts from one drive. The totals count one and cite Hill, where both counts were under § 3802(a)(1). Each pair of subsections here names the decision found for it, or says that none was found.
- * open marks a pair that no controlling decision settles, and brief is what the Case screen says about it. Both results then stand in the totals. The reports print more, with the authority on each side. Read on CourtListener, the courts' and the General Assembly's sites on December 23 to 25, 2026. No citator was run. */
+ * open marks a pair that no controlling decision settles, and brief is what the Case screen says about it. Both results then stand in the totals. one marks an open pair for which a decision gives one sentence, on that pair or on the one next to it, so that result comes first there. For every other open pair a sentence on each comes first, because § 9765 merges nothing unless the elements do. The reports print more, with the authority on each side. Read on CourtListener, the courts' and the General Assembly's sites on December 23 to 25, 2026. No citator was run. */
 const OPINION = 'https://www.courtlistener.com/opinion/',
   HILL = 'Commonwealth v. Hill, 238 A.3d 399 (Pa. 2020)',
   HILL_AT = OPINION + '4791144/commonwealth-v-hill-b-aplt/',
@@ -246,6 +246,7 @@ export const DUI_PAIRS = {
     cite: 'Commonwealth v. Burton, No. 1468 WDA 2017, slip op. at 12–15 (Pa. Super. July 12, 2019) (non-precedential)',
     url: OPINION + '4639203/com-v-burton-j/',
     open: true,
+    one: true,
     brief: 'Burton, a non-precedential 2019 decision, gives one sentence, but it did not compare the elements.',
     more: `Burton did not apply the elements test of 42 Pa.C.S. § 9765, so two sentences are possible. A later published decision relied on Burton for two counts under § 3802(d)(1) (${GIVEN}).`,
     also: [{ cite: 'Given', url: GIVEN_AT }],
@@ -255,6 +256,7 @@ export const DUI_PAIRS = {
     cite: 'see Commonwealth v. McCoy, 895 A.2d 18, 25–27 (Pa. Super. 2006) (counts under § 3802(a)(1) and (c))',
     url: MCCOY_AT,
     open: true,
+    one: true,
     brief: 'No decision was found on these two. McCoy merges (a)(1) with (c), but it did not compare the elements.',
     more: `McCoy did not apply the elements test of 42 Pa.C.S. § 9765, so two sentences are possible. ${FARROW} A published 2009 decision with counts under § 3802(a)(1) and (b) says that general impairment merges with the counts set by alcohol level, but the merger it decided was of the § 3802(b) count into aggravated assault by vehicle while driving under the influence (Commonwealth v. Schmohl, 975 A.2d 1144, 1150 (Pa. Super. 2009)).`,
     also: [
@@ -268,6 +270,7 @@ export const DUI_PAIRS = {
     cite: 'Commonwealth v. McCoy, 895 A.2d 18, 25–27 (Pa. Super. 2006), aff’d on other grounds, 975 A.2d 586 (Pa. 2009)',
     url: MCCOY_AT,
     open: true,
+    one: true,
     brief:
       'McCoy gives one sentence, but it did not compare the elements, and a later decision disapproves the cases it rests on.',
     more:

@@ -3,7 +3,7 @@
    It states what the app says. It does not say that the law was checked, and nothing here approves a rule. */
 import { Totals } from '../engine/index.mjs';
 import { movesOf } from '../engine/branches.mjs';
-import { other } from '../engine/scenarios.mjs';
+import { bothScores, other } from '../engine/scenarios.mjs';
 import { clauseHolds, subjectOf } from '../engine/consequences.mjs';
 import { EXHAUST } from '../engine/fines.mjs';
 import { figureSources } from '../engine/notes.mjs';
@@ -88,6 +88,9 @@ function fineOf(words) {
 const orderOf = s => s && { after: s.with, source: s.cite };
 /* The result under each fact that can still change it. maximum null: that fact leaves the maximum as it is. A grade, a score, a range, a fine or an order of its own is there only where the fact changes it. */
 function conditionalOf({ row, info: i }) {
+  const scored = x => ({ score: { gravity: x.row.ogs, prior: x.row.prs }, range: rangeOf(x.info.range) }),
+    /* Two scores, and nobody has settled which one applies: each with its range, and neither is the score of the result. */
+    eitherOf = b => bothScores(b).map(e => scored(other({ row, info: i }, { ...b, ...e })));
   const named = i.branches.map(b => {
       const x = other({ row, info: i }, b),
         moves = movesOf(b).includes('range');
@@ -96,18 +99,19 @@ function conditionalOf({ row, info: i }) {
         status: b.status,
         when: b.if,
         ...(b.grade && { grade: b.grade }),
-        ...(moves && { score: { gravity: x.row.ogs, prior: x.row.prs }, range: rangeOf(x.info.range) }),
+        ...(moves && (bothScores(b) ? { either: eitherOf(b) } : scored(x))),
         minimum: b.life ? { life: true } : term(b.floor),
         maximum: b.life
           ? { life: true }
           : b.maximum || b.most
           ? maximumOf(x.info.limit)
           : b.ceiling
-          ? { n: b.ceiling / 12, unit: 'years' }
+          ? { n: b.ceiling / 12, unit: 'years', ...(b.also && { orMore: true }) }
           : null,
         ...(b.fine && { fine: fineOf(b.fine) || { words: b.fine } }),
         ...(b.stack && { order: orderOf(b.stack) }),
-        ...(b.also && { mayAlso: { life: true, source: b.also.cite } }),
+        /* Life as the court's own choice belongs to § 9714(a)(2) alone. Section 9718.2 has no such sentence. */
+        ...(b.also && b.family === 'violent' && { mayAlso: { life: true, source: b.also.cite } }),
         source: b.cite,
         open: b.needs,
         proof: b.proof,
@@ -120,7 +124,7 @@ function conditionalOf({ row, info: i }) {
           n = /^At least (\d+) (year|month|day)s?\b/.exec(w.text);
         return {
           id: title ? `${title}:${section}` : w.cite,
-          status: 'open',
+          status: w.held ? 'held' : 'open',
           when: w.text,
           minimum: n && { n: +n[1], unit: n[2] + 's' },
           maximum: null,

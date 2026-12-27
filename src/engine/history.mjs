@@ -14,14 +14,21 @@
  *            released: '' | 'YYYY-MM-DD',     the day of release
  *            strike: '' | 'yes' | 'no',       was that case itself sentenced under § 9714(a)(1)?
  *            event: '' | 'A' | 'B' …,         which criminal transaction it came from; the same letter means the same one
- *            admitted: '' | 'yes' | 'no' }],  whether the person admits it. This is noted beside the proof and never takes its place
+ *            admitted: '' | 'yes' | 'no' }],  whether the person admits it. This is noted beside the proof and never takes its place (admissionNotes)
  *   notice: { violent: '' | 'yes' | 'no', sexual: … },          has the Commonwealth given notice that it will proceed under the statute?
  *   ruling: { violent: '' | 'none' | 'one' | 'two', sexual: … } what the sentencing court has decided, if it has
+ *   covers: { violent: [uid, …], sexual: … },                   the counts that ruling was made on, as filed
+ *   scope: { violent: 'yes' | 'no' | 'open' | 'none', sexual: … } what covers means for the one count that is read here (model.js, rulingsOf). It is worked out and never stored:
+ *            yes: the ruling was made on this count, no: on another one, open: nobody has said on which of several, none: it fits no count of the case
  *   dui: '' | 'none' | 'some',         earlier DUI matters. Their entries stand in the same list with kind 'dui' and have fields of their own (dui-priors.mjs) }
  *
  * A blank is never read as “no.” The answer is the set of outcomes the facts still allow: 0, 1 or 2 (two or more) earlier convictions that count.
+ * A ruling does not override an answer that contradicts it. Then can is empty and conflict is true, and nothing that turns on earlier convictions is worked out until someone settles which of the two is right.
  * The prior record score is not read here. It counts other things in another way, so it proves nothing under these statutes.
  */
+import { SAYS } from './accepted.mjs';
+import { noDay, realDay } from './calendar.mjs';
+
 export const blankHistory = () => ({
   violent: '',
   sexual: '',
@@ -31,7 +38,14 @@ export const blankHistory = () => ({
   notice: { violent: '', sexual: '' },
   ruling: { violent: '', sexual: '' },
 });
-const RULED = { none: [0], one: [1], two: [2] };
+/* How many earlier convictions a ruling counts, or null where the court has not ruled. */
+export const numberRuled = r => ({ none: 0, one: 1, two: 2 }[r] ?? null);
+/* An earlier matter with only the days that exist. An entry such as February 30 counts as not entered (calendar.mjs), and the case says so (model.js, dayNotice). */
+const DAYS = ['offense', 'accepted', 'completed', 'convicted', 'sentenced', 'released'];
+export const dated = x =>
+  DAYS.some(k => noDay(x[k]))
+    ? { ...x, ...Object.fromEntries(DAYS.filter(k => k in x).map(k => [k, realDay(x[k])])) }
+    : x;
 export const KINDS = {
   violent: 'crime of violence',
   sexual: 'offense listed in 42 Pa.C.S. § 9799.14',
@@ -43,6 +57,8 @@ export const KINDS = {
  * A conviction that merged and carried no sentence: raised and left open in Commonwealth v. Lowmiller, 2021 PA Super 149. */
 const CONFINED = 'whether the person was confined on each earlier sentence, and the day of release',
   RELEASED = 'the day of release from each earlier sentence',
+  APART = 'whether the earlier convictions came from separate criminal transactions',
+  WHICH = 'which charge the court’s ruling covers',
   TOO_SOON = 'whether an earlier conviction counts when the next offense came before release from its sentence';
 export function counts(x, offenseDate) {
   if (x.listed === 'no') return { answer: 'no', why: 'The earlier offense does not count for this statute.' };
@@ -112,13 +128,12 @@ function inOrder(first, second, kind, offenseDate) {
   return missing.length ? { answer: 'open', missing } : { answer: 'yes' };
 }
 
-export function priors(history, kind, offenseDate = '') {
+/* What the answer and the entries say by themselves, whatever the court has ruled. */
+export function entered(history, kind, offenseDate = '') {
   const h = history || {},
-    said = h[kind] || '',
-    ruled = (h.ruling && h.ruling[kind]) || '';
-  if (RULED[ruled]) return { can: RULED[ruled], known: true, missing: [], left: [], said, ruled };
+    said = h[kind] || '';
   if (said === 'none') return { can: [0], known: true, missing: [], left: [], said };
-  const list = (h.list || []).filter(x => x.kind === kind);
+  const list = (h.list || []).filter(x => x.kind === kind).map(dated);
   if (said !== 'some' || !list.length)
     return {
       can: [0, 1, 2],
@@ -137,26 +152,23 @@ export function priors(history, kind, offenseDate = '') {
     yes = read.filter(r => r.answer === 'yes').map(r => r.x),
     may = read.filter(r => r.answer === 'open').map(r => r.x),
     missing = new Set(read.flatMap(r => r.missing || [])),
-    names = l => new Set(l.map(x => x.event).filter(Boolean)),
-    bare = l => l.filter(x => !x.event).length;
-  /* The fewest and the most separate transactions these convictions can come from. */
-  const least = Math.min(2, Math.max(names(yes).size, yes.length ? 1 : 0)),
-    most = Math.min(2, names([...yes, ...may]).size + bare([...yes, ...may]));
-  let two = most < 2 ? 'no' : least === 2 ? 'yes' : 'open';
-  if (two === 'open' && yes.length + may.length > 1 && bare([...yes, ...may]))
-    missing.add('whether the earlier convictions came from separate criminal transactions');
-  if (two !== 'no') {
-    /* Any two of them from different transactions, in the right order, are enough. */
-    const all = [...yes, ...may].filter(x => x),
-      pairs = all.flatMap(a =>
-        all.filter(b => b !== a && !(a.event && a.event === b.event)).map(b => inOrder(a, b, kind, offenseDate)),
-      );
-    if (!pairs.some(p => p.answer === 'yes')) {
-      const [best] = pairs.filter(p => p.answer === 'open').sort((p, q) => p.missing.length - q.missing.length);
-      two = best ? 'open' : 'no';
-      if (best) best.missing.forEach(m => missing.add(m));
-    }
-  }
+    /* Two of them bring the higher result only if the same two are sure to count, came from different transactions and stand in the right order. What one pair proves never helps another pair. */
+    pairs = [...yes, ...may]
+      .flatMap((a, _, all) =>
+        all
+          .filter(b => b !== a && !(a.event && a.event === b.event))
+          .map(b => {
+            const order = inOrder(a, b, kind, offenseDate);
+            return {
+              ...order,
+              sure: yes.includes(a) && yes.includes(b) && order.answer === 'yes' && !!a.event && !!b.event,
+              gaps: [...(a.event && b.event ? [] : [APART]), ...(order.missing || [])],
+            };
+          }),
+      )
+      .filter(p => p.answer !== 'no'),
+    two = pairs.some(p => p.sure) ? 'yes' : pairs.length ? 'open' : 'no';
+  if (two === 'open') pairs.reduce((a, b) => (b.gaps.length < a.gaps.length ? b : a)).gaps.forEach(m => missing.add(m));
   const can = [];
   if (!yes.length) can.push(0);
   if (yes.length + may.length && two !== 'yes') can.push(1);
@@ -168,6 +180,74 @@ export function priors(history, kind, offenseDate = '') {
     missing: [...missing],
     left: read.filter(r => r.answer === 'no').map(r => ({ id: r.x.id, why: r.why })),
   };
+}
+/* The same with the ruling. It speaks for the counts it was made on and for no other: of two offenses with a conviction between them, only the later one followed it.
+ * The answer that there is no earlier conviction at all is about the person, so a ruling that counts one contradicts it on every count.
+ * most: the most that the answer and the entries leave possible, where the ruling counts more. A ruling that counts fewer is no conflict, because the court can leave out a conviction that the entries would allow. */
+export function priors(history, kind, offenseDate = '') {
+  const h = history || {},
+    ruled = (h.ruling && h.ruling[kind]) || '',
+    n = numberRuled(ruled),
+    scope = (h.scope && h.scope[kind]) || 'yes',
+    facts = entered(h, kind, offenseDate),
+    most = Math.max(...facts.can);
+  if (n === null) return facts;
+  if (scope === 'none' || (n > most && (scope === 'yes' || facts.said === 'none')))
+    return { can: [], known: false, missing: [], left: facts.left, said: facts.said, ruled, conflict: true, most };
+  if (scope === 'no') return facts;
+  if (scope === 'open') return { ...facts, missing: [...facts.missing, WHICH] };
+  return { can: [n], known: true, missing: [], left: [], said: facts.said, ruled };
+}
+/* What the person says to each earlier conviction that can count, in words. It moves no figure: the court decides on the complete record, by a preponderance of the evidence, and an answer noted here does not say which facts the person meant.
+ * So a “yes” says what the record still has to establish, and a “no” or a blank says what is disputed or not proved.
+ * If either side contests the record, the court must hold a hearing: 42 Pa.C.S. §§ 9714(d), 9718.2(c), read December 27, 2026. Once the court has ruled, there is nothing left to say here.
+ * → [{ said, ids, text, cite, own }], one entry for each answer, or for each conviction (each). own: the same without the name of the conviction. */
+const DAY = t =>
+    new Date(t + 'T12:00Z').toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }),
+  listed = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
+export function admissionNotes(history, kind, offenseDate = '', each = false) {
+  const h = history || {};
+  if (h[kind] !== 'some' || numberRuled(h.ruling && h.ruling[kind]) !== null) return [];
+  const all = (h.list || [])
+      .filter(x => x.kind === kind)
+      .map((x, i) => ({ x: dated(x), n: i + 1 }))
+      .filter(({ x }) => counts(x, offenseDate).answer !== 'no'),
+    what =
+      all.length > 1
+        ? 'identity, conviction, dates, separate transactions and sequence'
+        : 'identity, conviction and dates',
+    record = 'Obtain the record before relying on this increase.',
+    note = (said, l) => {
+      const many = l.length > 1,
+        own =
+          said === 'yes'
+            ? `admission recorded for ${many ? 'these priors' : 'this prior'} only. ${
+                SAYS.B03
+              } Identify what the record establishes about ${what}. A note here does not establish a valid admission or waive a jury issue.`
+            : said === 'no'
+            ? `the person denies ${
+                many ? 'them' : 'it'
+              }. Disputed until the record shows them: ${what}. ${record} If either side contests the record, the court must hold a hearing.`
+            : `no answer on whether the person admits ${many ? 'them' : 'it'}. Not proved here: ${what}. ${record}`;
+      return {
+        said,
+        ids: l.map(({ x }) => x.id),
+        text: `Earlier conviction${many ? 's' : ''} ${listed(
+          l.map(({ x, n }) => n + (x.convicted ? ` (${DAY(x.convicted)})` : '')),
+        )}: ${own}`,
+        own: own.charAt(0).toUpperCase() + own.slice(1),
+        cite: kind === 'sexual' ? '42 Pa.C.S. § 9718.2(c)' : '42 Pa.C.S. § 9714(d)',
+      };
+    };
+  return ['no', '', 'yes'].flatMap(said => {
+    const l = all.filter(({ x }) => (x.admitted || '') === said);
+    return each ? l.map(q => note(said, [q])) : l.length ? note(said, l) : [];
+  });
 }
 /* The day before that many years, for a look-back that counts from the offense date. */
 export const yearsBefore = (date, n) => {

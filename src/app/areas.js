@@ -1,4 +1,5 @@
 /* How consequence rules are grouped on screen and on paper. No legal rule is stated here. */
+import { SAYS } from '../engine/accepted.mjs';
 export const AREAS = [
   { id: 'firearms', label: 'Firearms', icon: 'Crosshair' },
   { id: 'driving', label: 'Driving', icon: 'Car' },
@@ -11,6 +12,14 @@ export const AREAS = [
   { id: 'record', label: 'Record clearing', icon: 'FileCheck' },
 ];
 const MOVE = { 'record-clearing': 'record', 'sex-probation': 'sentencing' };
+/* What has to be kept apart before the rules of an area are read [B08, A06]. It stands above them on the screen and in both of the lawyer's reports, where the area says anything. */
+export const LEADS = {
+  registration: SAYS.B08,
+  driving:
+    'License suspension, ignition interlock and the commercial license are separate checks. The grade of the charge does not settle them.',
+  sentencing:
+    'Placement, RRRI eligibility and waiver, restrictive conditions, reentry supervision and release are separate checks.',
+};
 export const areaOf = rule => MOVE[rule.subject] || rule.area;
 
 export const SUBJECTS = {
@@ -27,6 +36,7 @@ export const SUBJECTS = {
   boating: 'Boating',
   'hunting-fishing': 'Hunting and fishing',
   registration: 'Registration',
+  'registration-start': 'First registration',
   svp: 'Sexually violent predator assessment',
   'sex-probation': 'Added probation',
   'sex-repeat': 'Repeat-offense minimums',
@@ -73,6 +83,8 @@ export const SUBJECTS = {
   rrri: 'RRRI minimum',
   'treatment-program': 'State Drug Treatment Program',
   'restrictive-probation': 'Restrictive probation',
+  immunity: 'Immunity',
+  alternative: 'Disposition before judgment',
   ard: 'ARD',
   'without-verdict': 'Probation without verdict',
   place: 'County or state',

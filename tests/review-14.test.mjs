@@ -675,9 +675,10 @@ test('search finds the new entries by section and by plain words, after any list
     assert.ok(!r.citeNoMatch, q + ' is not called unknown');
     assert.ok(!(r.topics || []).includes('vehicle'), q);
   }
-  /* A listed line comes first, and the summary offense follows. */
+  /* Corrected by hand on December 27, 2026 [C01]: a search for retail theft starts with the first offense under $150, which is a summary offense, and its lines follow in the order of § 3929(b)(1). A felony line in front of it was read as the usual grade. */
+  assert.equal(first('retail theft'), 'own:retail-theft-summary');
+  /* Elsewhere a listed line comes first, and the summary offense follows. */
   for (const [q, own] of [
-    ['retail theft', 'own:retail-theft-summary'],
     ['disorderly conduct', 'own:disorderly-fighting'],
     ['driving while suspended', 'own:suspended-first'],
     ['1543', 'own:suspended-first'],
@@ -698,8 +699,8 @@ test('a listed assignment is used first: an own scored line gives way once the C
   assert.ok(!left.includes('mcare-fraud-first'));
   assert.ok(left.includes('clearance-notice'));
   assert.ok(Engine.offered(Engine.getIndex().list).some(e => e.own === 'mcare-fraud-first'));
-  /* None of the scored own lines stands beside a listed line today. */
-  for (const e of Engine.ownLines().filter(e => e.ogs))
+  /* None of the scored own lines stands beside a listed line today. The felony that § 3027(c)(1)(i)(B) and (C) make of a listed first or second offense is not a line to choose: only the answers on that listed line lead to it (review-40). */
+  for (const e of Engine.ownLines().filter(e => e.ogs && !e.answered))
     assert.ok(!Engine.getIndex().list.some(x => !x.removed && x.cite === e.cite), e.cite);
   /* § 3929(a)(1), F-3: listed at 7. The default for a third-degree felony would be 9. */
   assert.equal(Engine.getIndex().list[595].ogs, '7');

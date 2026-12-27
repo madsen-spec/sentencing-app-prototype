@@ -1,13 +1,30 @@
+import { useMemo } from 'preact/hooks';
 import { ChevronRight, Plus } from 'lucide-preact';
 import { edit, set, state as live, useDraft, useHeld, useStore } from '../store.js';
 import { COUNT, DATES, DUI_ASKED, DUI_WHAT, DUI_WHY, EARLIER, HOW, UNKNOWN, YESNO } from '../questions.js';
-import { asksOf, chargesOf, earlierKinds, earlierText, nb, questionsOf } from '../model.js';
+import { RECORDS } from '../paper.js';
+import {
+  asksOf,
+  carriersOf,
+  chargesOf,
+  conflictedCounts,
+  earlierKinds,
+  earlierText,
+  misfitsOf,
+  nb,
+  newUid,
+  questionsOf,
+  splitDesc,
+  wordsOf,
+} from '../model.js';
+import { entry } from '../../engine/index.mjs';
+import { admissionNotes } from '../../engine/history.mjs';
+import { dayWords, noDay } from '../../engine/calendar.mjs';
 import { idsOf } from '../counts.js';
-import { isClosed } from '../currency.js';
-import { DraftSheet, Segmented } from '../ui.jsx';
-import { newUid } from '../model.js';
+import { lacksLaw } from '../currency.js';
+import { Cite, DraftSheet, Segmented, Switch } from '../ui.jsx';
 import { useStill } from './Facts.jsx';
-import { OwnDays, ProgramDay, ownDays, putOwnDays } from './Days.jsx';
+import { LaterDays, OwnDays, ownDays, putOwnDays } from './Days.jsx';
 
 /* What may stand in a field for a number, and the keyboard that goes with it. Anything else is not taken. */
 const TYPED = {
@@ -23,7 +40,7 @@ export function Question({ q, value, onChange }) {
     head = (
       <span>
         <b>{q.label}</b>
-        {(q.why || q.cite) && (
+        {!q.brief && (q.why || q.cite) && (
           <small>
             {q.why && nb(q.why)} {q.cite && <cite>{nb(q.cite)}</cite>}
           </small>
@@ -32,9 +49,9 @@ export function Question({ q, value, onChange }) {
     );
   if (q.kind === 'choice')
     return (
-      <div class="switch-row stack ask-row">
+      <div class={'switch-row ask-row ' + (q.brief ? 'brief' : 'stack')}>
         {head}
-        {q.options.length > 3 || q.long ? (
+        {q.brief || q.options.length > 3 || q.long ? (
           <select
             aria-label={q.label}
             value={value}
@@ -60,28 +77,36 @@ export function Question({ q, value, onChange }) {
         )}
       </div>
     );
-  const typed = TYPED[q.kind];
-  return (
-    <label class="switch-row ask-row">
-      {head}
-      <input
-        type={typed ? 'text' : 'date'}
-        inputmode={typed ? typed.mode : undefined}
-        maxLength={typed ? typed.long : undefined}
-        placeholder={typed ? 'Not known' : undefined}
-        autocomplete="off"
-        value={value}
-        onChange={e => {
-          const t = e.currentTarget.value.trim().replace(/\s*%$/, '');
-          if (typed && t && !typed.ok.test(t)) {
-            e.currentTarget.value = value;
-            return;
-          }
-          still(e.currentTarget);
-          onChange(t);
-        }}
-      />
-    </label>
+  const typed = TYPED[q.kind],
+    field = (
+      <label class="switch-row ask-row">
+        {head}
+        <input
+          type={typed ? 'text' : 'date'}
+          inputmode={typed ? typed.mode : undefined}
+          maxLength={typed ? typed.long : undefined}
+          placeholder={typed ? 'Not known' : undefined}
+          autocomplete="off"
+          value={value}
+          onChange={e => {
+            const t = e.currentTarget.value.trim().replace(/\s*%$/, '');
+            if (typed && t && !typed.ok.test(t)) {
+              e.currentTarget.value = value;
+              return;
+            }
+            still(e.currentTarget);
+            onChange(t);
+          }}
+        />
+      </label>
+    );
+  return typed ? (
+    field
+  ) : (
+    <>
+      {field}
+      <OddDay value={value} onClear={() => onChange('')} />
+    </>
   );
 }
 /* On a charge: the facts that decide which rule reaches it. The answers belong to this charge alone. Earlier convictions and dates belong to the case, so they open a sheet that says so. */
@@ -116,7 +141,7 @@ export function LawFacts({ v, onChange, mine }) {
               : own.some(a => COUNT[a].person)
               ? 'What you answer about the person counts for every drug charge in the case. The other answers are for this charge only. '
               : 'These answers are for this charge only. ')}
-          {!isClosed(v) && 'A blank is not a no. Until a fact is known, every result it could bring is shown.'}
+          {!lacksLaw(v) && 'A blank is not a no. Until a fact is known, every result it could bring is shown.'}
         </p>
       </div>
     </section>
@@ -132,7 +157,17 @@ export function HistorySheet({ onClose }) {
       own: ownDays(c),
     },
     [d, change] = useDraft('history-draft', from),
-    kinds = earlierKinds({ ...c, history: d.history });
+    asked = earlierKinds({ ...c, history: d.history }),
+    /* A saved ruling is always in sight, also where no charge is left that it could reach. */
+    kinds = ['violent', 'sexual', 'dui'].filter(k => asked.includes(k) || (d.history.ruling || {})[k]),
+    /* The case as it would stand once this is saved. The form says what does not fit before that. */
+    next = useMemo(() => {
+      const x = JSON.parse(JSON.stringify(c));
+      x.dates = d.dates;
+      x.history = d.history;
+      putOwnDays(x, d.own || {});
+      return x;
+    }, [c, d]);
   const setH = fn => change(x => fn(x.history));
   return (
     <DraftSheet
@@ -160,12 +195,12 @@ export function HistorySheet({ onClose }) {
             }
           />
         ))}
-        <ProgramDay
+        <LaterDays
           c={c}
-          value={d.dates.program || ''}
-          onChange={t =>
+          dates={d.dates}
+          onChange={(k, t) =>
             change(x => {
-              x.dates.program = t;
+              x.dates[k] = t;
             })
           }
         />
@@ -180,7 +215,11 @@ export function HistorySheet({ onClose }) {
         }
       />
       {kinds.map(k =>
-        k === 'dui' ? <DuiMatters h={d.history} setH={setH} /> : <Earlier kind={k} h={d.history} setH={setH} />,
+        k === 'dui' ? (
+          <DuiMatters h={d.history} setH={setH} next={next} />
+        ) : (
+          <Earlier kind={k} h={d.history} setH={setH} next={next} />
+        ),
       )}
       {!kinds.length && (
         <p class="foot top">
@@ -196,9 +235,59 @@ export function HistorySheet({ onClose }) {
   );
 }
 const blank = () => ({ violent: '', sexual: '', dui: '', older: '', list: [], notice: {}, ruling: {} });
-function Earlier({ kind, h, setH }) {
+const COUNTED = { one: 'one earlier conviction', two: 'two or more earlier convictions' };
+/* A ruling and an answer that do not fit each other. Either can be the wrong one, so nothing is cleared here, and nothing is worked out from them until one is changed. */
+const Conflict = ({ ruled, none, at }) => (
+  <p class="notice stop after" role="status">
+    {nb(
+      `The saved ruling and the answers do not fit. The ruling counts ${COUNTED[ruled]}, and ${
+        none ? 'the answer above is “No.”' : 'the convictions entered above do not allow that many.'
+      } Nothing was removed. Change whichever is wrong. Until then no repeat-offender result is shown for ${chargesOf(
+        at,
+      )}.`,
+    )}
+  </p>
+);
+/* The counts a ruling was made on. A ruling on one offense does not decide another, so with several it is asked. */
+function Covers({ kind, counts, covers, setH }) {
+  return (
+    <div class="group pad after" role="group" aria-label="Which charges does the ruling cover?">
+      <div class="head">
+        <b>Which charges does the ruling cover?</b>
+      </div>
+      {counts.map(({ n, on, charge }) => (
+        <Switch
+          label={`Charge ${n}`}
+          why={splitDesc(wordsOf(entry(charge.spec.offense)))
+            .filter(Boolean)
+            .join(': ')}
+          checked={on.some(c => covers.includes(c.uid))}
+          onChange={yes =>
+            setH(y => {
+              const rest = covers.filter(uid => !on.some(c => c.uid === uid));
+              y.covers = { ...y.covers, [kind]: yes ? [...rest, charge.uid] : rest };
+            })
+          }
+        />
+      ))}
+      <p class="foot">
+        A ruling on one offense does not decide another. Until a charge is marked, each one goes by the convictions and
+        dates entered.
+      </p>
+    </div>
+  );
+}
+function Earlier({ kind, h, setH, next }) {
   const E = EARLIER[kind],
     list = h.list.filter(x => x.kind === kind),
+    ruled = (h.ruling || {})[kind] || '',
+    counts = carriersOf(next, kind),
+    covers = (h.covers || {})[kind] || [],
+    /* The count that the ruling was made on is no longer in the case. */
+    lost = covers.length > 0 && !counts.some(x => x.on.some(c => covers.includes(c.uid))),
+    against = ruled ? conflictedCounts(next, kind) : [],
+    /* What an answer on an admission leaves to be proved, right under the question. */
+    left = admissionNotes(h, kind, (next.dates || {}).offense || '', true),
     q = (label, options, value, onChange) => (
       <Question q={{ kind: 'choice', label, options }} value={value} onChange={onChange} />
     ),
@@ -279,6 +368,13 @@ function Earlier({ kind, h, setH }) {
                 t => put(x.id, { event: t }),
               )}
               {q('Does the person admit it?', YESNO, x.admitted || '', t => put(x.id, { admitted: t }))}
+              {left
+                .filter(n => n.ids.includes(x.id))
+                .map(n => (
+                  <p class="foot" role="status">
+                    {nb(n.own)} <Cite cite={n.cite} />
+                  </p>
+                ))}
             </div>
           ))}
           <button
@@ -316,26 +412,37 @@ function Earlier({ kind, h, setH }) {
           />
         </div>
       )}
-      {h[kind] !== 'none' && (
+      {against.length > 0 && <Conflict ruled={ruled} none={h[kind] === 'none'} at={against} />}
+      {/* The ruling stays here whatever is answered above it. */}
+      {(h[kind] !== 'none' || ruled) && (
         <div class="group pad after">
           {q('Has the Commonwealth given notice?', YESNO, (h.notice || {})[kind] || '', t =>
             setH(y => {
               y.notice = { ...y.notice, [kind]: t };
             }),
           )}
-          {q('What has the court ruled?', E.ruling, (h.ruling || {})[kind] || '', t =>
+          {q('What has the court ruled?', E.ruling, ruled, t =>
             setH(y => {
               y.ruling = { ...y.ruling, [kind]: t };
+              /* A ruling is kept with the count it was made on, so it never passes to one that is added later. */
+              y.covers = { ...y.covers, [kind]: !t ? [] : counts.length === 1 ? [counts[0].uid] : covers };
             }),
           )}
         </div>
+      )}
+      {ruled && !counts.length && (
+        <p class="foot">No charge in this case can carry this result now, so the ruling changes no figure.</p>
+      )}
+      {ruled && (counts.length > 1 || (lost && counts.length > 0)) && (
+        <Covers kind={kind} counts={counts} covers={covers} setH={setH} />
       )}
     </section>
   );
 }
 /* Earlier DUI matters. Each statute asks its own question of the same case, so the day of acceptance, of completion, of conviction and of sentence are kept apart (src/engine/dui-priors.mjs). */
-function DuiMatters({ h, setH }) {
+function DuiMatters({ h, setH, next }) {
   const list = h.list.filter(x => x.kind === 'dui'),
+    against = misfitsOf(next),
     put = (id, f) =>
       setH(x => {
         Object.assign(
@@ -348,6 +455,7 @@ function DuiMatters({ h, setH }) {
       <h2>
         {EARLIER.dui.label} <cite>{nb(EARLIER.dui.cite)}</cite>
       </h2>
+      <p class="foot top">{RECORDS}</p>
       <div class="group pad">
         <Question
           q={{
@@ -413,6 +521,15 @@ function DuiMatters({ h, setH }) {
           </p>
         </>
       )}
+      {against.map(({ why, ids }) => (
+        <p class="notice stop after" role="status">
+          {nb(
+            `${why} Nothing was changed. Correct the entries here, or choose the line that fits on the charge page. Until then no figure is shown for ${chargesOf(
+              ids,
+            )}.`,
+          )}
+        </p>
+      ))}
     </section>
   );
 }
@@ -446,7 +563,19 @@ const one = kind => ({
 });
 /* The row that opens the sheet, with what has been entered. */
 export const dayText = t =>
-  new Date(t + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  noDay(t)
+    ? dayWords(t)
+    : new Date(t + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+/* Under a date field. A saved or copied case can hold an entry that is no day, such as February 30, and the field itself then looks empty. The entry is shown as it was made, and nothing else is put in its place. */
+export const OddDay = ({ value, onClear }) =>
+  noDay(value) ? (
+    <p class="when-odd" role="status">
+      {nb(`The entry “${value}” is not a day on the calendar. Check the original document, then enter the day.`)}{' '}
+      <button type="button" class="link" onClick={onClear}>
+        Clear the entry
+      </button>
+    </p>
+  ) : null;
 export const historyLine = c => {
   const day = dayText,
     d = c.dates || {},
@@ -464,4 +593,11 @@ const ownDayLine = c => {
   const ids = idsOf(c.charges).filter((_, i) => (c.charges[i].facts || {}).offenseDate);
   return ids.length && c.charges.length > 1 ? 'Another day for ' + chargesOf(ids) : '';
 };
-export const openHistory = () => set({ held: { ...live.held, history: true } });
+/* Under a notice about a ruling and an answer that do not fit, or about a DUI line and the entered matters: the way to the form that settles it. From Court view and from the totals it opens on the Case page. */
+const REVIEW = { history: 'Review earlier convictions', dui: 'Review earlier DUI matters' };
+export const ReviewHistory = ({ n, open = () => set({ court: false, tab: 'case', held: { case: 'history' } }) }) =>
+  REVIEW[n.settle] ? (
+    <button type="button" class="link" onClick={open}>
+      {REVIEW[n.settle]}
+    </button>
+  ) : null;

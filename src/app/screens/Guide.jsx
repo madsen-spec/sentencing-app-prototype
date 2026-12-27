@@ -278,7 +278,12 @@ function Data({ onClose }) {
             : 'Lookups run in this browser. The app has no account and no analytics, and it sends nothing you type or choose.'}
         </p>
         <p>
-          <b>Use made-up facts only.</b> No real name, initials, docket number or other identifying fact.
+          <b>Fictional cases only.</b> Use made-up facts: no real name, initials, docket number or other identifying
+          fact.{' '}
+          {native
+            ? 'Anyone who can open this app may see what is kept.'
+            : 'This browser can restore a session. Anyone with access to this browser profile may see what is kept.'}{' '}
+          Saving a PDF makes a separate copy that erasing here cannot remove.
         </p>
         <h3>What is kept, and where</h3>
         <ul>

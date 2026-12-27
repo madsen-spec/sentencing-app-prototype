@@ -5,8 +5,12 @@ import { notice } from './approval.js';
 import { lawPoints } from './paper.js';
 import { asides } from './settle.js';
 import { idsOf, number, stateOf } from './counts.js';
-import { outOfTotals } from './ended.js';
+import { outOfTotals, scopeLine } from './ended.js';
+import { reviewParts } from './review.js';
 
+/* At the head of the last look before a PDF is made. */
+export const LOOK =
+  'Review the selected details before saving or exporting. Previously downloaded copies remain separate.';
 export const REPORTS = {
   short: {
     label: 'Short report',
@@ -102,6 +106,8 @@ export function outputOf(kind, c, v, at = new Date()) {
     ...REPORTS[kind],
     file: fileName(kind, v.side, at),
     side: offer ? 'Offer' : 'As charged',
+    /* Who has checked what [C01]. The client's sheet does not carry it, so the preview is where it is read. */
+    review: reviewParts(c),
     counts: {
       in: v.live.map(x => ({
         title: title(x),
@@ -119,6 +125,8 @@ export function outputOf(kind, c, v, at = new Date()) {
       c.prs === null
         ? 'Not chosen'
         : `${c.prs}, ${basisOf(c)}${c.prsBasis === 'record' || c.prsBasis === 'agreed' ? '' : ', not confirmed'}`,
+    /* Which charges the figures cover, where one of them has none. It stands before them. */
+    scope: scopeLine(v),
     figures: rows
       .filter(r => !r.alt)
       .map(r => ({

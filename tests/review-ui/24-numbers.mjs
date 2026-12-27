@@ -95,6 +95,8 @@ export default ({ test, open, tab, court, text, assert, close }) => {
       ]) {
         await p.locator('.line-main').nth(i).click();
         await p.waitForSelector('.detail');
+        /* The scale waits behind its name since the repair of December 27 [C02]. */
+        await p.locator('.detail .scale-fold .fold').click();
         assert.match(plain(await text(p, '.detail .scale')), new RegExp(`${half} highest minimum ${most} maximum`));
         assert.deepEqual(await p.evaluate(wrong), [], 'charge ' + (i + 1));
         await p.locator('.detail button', { hasText: 'Case' }).first().click();
@@ -148,6 +150,7 @@ export default ({ test, open, tab, court, text, assert, close }) => {
       ]) {
         await p.locator('.line-main').nth(i).click();
         await p.waitForSelector('.detail');
+        await p.locator('.detail .scale-fold .fold').click();
         const said = plain(await text(p, '.detail'));
         /* A label and its figure since item 22 [C08], no longer a sentence with a full stop. */
         assert.match(said, new RegExp(`Maximum ${days} days\\b`));

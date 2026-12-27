@@ -21,12 +21,12 @@ export const same = (a, b) => a === b || canon(a) === canon(b);
 
 /* These say which window wrote a version and what it had on its screen. They are never in conflict. */
 export const WINDOW = ['side', 'page', 'updated', 'rev', 'seen', 'by', 'era', 'law', 'shown'];
-/* Fields that mean something only together: a score with how it is known, and a line of the list with its record. */
+/* Fields that mean something only together: a score with how it is known, and a line of the list with its record and with the line that was filed. */
 const TOGETHER = {
   case: [['prs', 'prsBasis', 'counts']],
   charge: [
-    ['own', 'ownBy'],
-    ['spec', 'line', 'rec'],
+    ['own', 'ownBy', 'ownWhy'],
+    ['spec', 'line', 'rec', 'filed'],
   ],
 };
 const LISTS = ['charges', 'offer', 'was'],
@@ -48,6 +48,9 @@ export function mergeCase(base, mine, theirs, me = '') {
     if (path[0] === 'checks' && last === 'sign') return [m, t].find(x => x && !same(x, b)) || m || t;
     if (same(m, t) || same(m, b)) return t;
     if (same(t, b)) return m;
+    /* That the facts were checked is one record: the newer one. review.js compares it with the merged case afterwards. */
+    if (path.length === 1 && last === 'factsChecked')
+      return [m, t].filter(Boolean).sort((x, y) => (y.at || 0) - (x.at || 0))[0];
     /* The number of a count follows from the list, so it is worked out again below. */
     if (last === 'n' && LISTS.includes(path[0])) return t ?? m;
     /* What an earlier version of the app showed (saved.js) is one record, never a choice. The oldest is the one to look at. */

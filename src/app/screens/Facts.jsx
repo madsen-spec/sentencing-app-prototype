@@ -37,7 +37,9 @@ export function Weapon({ v, onChange }) {
   if (f.kind === 'none')
     return (
       <p class="foot weapon-no">
-        <b>{f.label}.</b> {nb(f.why)} <cite>{nb(f.cite)}</cite>
+        <b>{f.label}.</b> {nb(f.why)} {f.kept && nb(`Your answer, “${f.kept}”, is kept and adds nothing. `)}
+        <cite>{nb(f.cite)}</cite>
+        {f.check && ' ' + f.check}
       </p>
     );
   const w = v.range ? weaponRanges(v) : {},
@@ -150,12 +152,15 @@ function beside(f) {
     .map(([, words, n]) => words + ': ' + n)
     .join('. ');
 }
-/* The same findings where nothing is changed: each with what was entered for it, and for a weapon the range each answer would bring. */
+/* The same findings where nothing is changed: each with what was entered for it, and for a weapon the range each answer would bring. An answer that a rule leaves out stays in sight, with the rule. */
 export function FactsShown({ v, change }) {
   const row = v.row,
-    facts = [...questionsOf(row).map(q => ({ ...q, kind: 'answer' })), ...factsFor(row).filter(f => f.kind !== 'none')],
+    facts = [
+      ...questionsOf(row).map(q => ({ ...q, kind: 'answer' })),
+      ...factsFor(row).filter(f => f.kind !== 'none' || f.kept),
+    ],
     answer = f => f.options.find(o => o[0] === f.value)[1],
-    armed = v.range && facts.some(f => f.id === 'dw'),
+    armed = v.range && facts.some(f => f.id === 'dw' && f.kind !== 'none'),
     w = armed ? weaponRanges(v) : {},
     said = armed ? weaponRanges(v, aloud) : {};
   if (!facts.length) return null;
@@ -169,7 +174,14 @@ export function FactsShown({ v, change }) {
             <div>
               <dt>{f.label}</dt>
               <dd>
-                {f.id === 'dw' ? (
+                {f.kind === 'none' ? (
+                  <>
+                    {f.kept}{' '}
+                    <small>
+                      {nb(f.why)} {f.check}
+                    </small>
+                  </>
+                ) : f.id === 'dw' ? (
                   <ul>
                     {f.options.map(([k, words]) => (
                       <li class={at === k ? 'on' : ''} aria-current={at === k ? 'true' : undefined}>
@@ -189,7 +201,7 @@ export function FactsShown({ v, change }) {
                 ) : (
                   at || 'Not chosen'
                 )}
-                {beside(f) && <small>{beside(f)}</small>}
+                {f.kind !== 'none' && beside(f) && <small>{beside(f)}</small>}
               </dd>
             </div>
           );

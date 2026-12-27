@@ -9,6 +9,12 @@ export const ONLY_UNLISTED = {
   cite: '204 Pa. Code §§ 303a.3(a)(4), 303a.11(a)',
   url: 'https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s303a.11.html',
 };
+/* A summary offense has no line in the lists either, and that is no reason to give it a score. */
+export const NO_SCORE = {
+  text: 'A summary offense is not on the lists and has no gravity score. The guidelines do not cover it, so do not choose a score for one.',
+  cite: '204 Pa. Code § 303a.2(a)(1)',
+  url: 'https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s303a.2.html',
+};
 /* The group in the table is a default as well. The general rule on groups comes first. */
 export const DEFAULT_GROUP = {
   text: 'The prior offense group shown is the default. An unlisted third-degree felony or first-degree misdemeanor is in group 3 if it is in chapters 25 to 32 of Title 18 or in the Uniform Firearms Act, or is listed in 42 Pa.C.S. § 9799.14. Group 4 is for a crime of violence under 42 Pa.C.S. § 9714(g).',

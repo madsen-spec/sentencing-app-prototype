@@ -96,7 +96,17 @@ export default ({ test, open, tab, court, close, look, assert, url }) => {
     await day(1).fill(given.slice(0, 10));
     await hour(1).fill(given.slice(11));
     assert.match(await said(p, '.sheet .stand'), /Given/);
+    /* It is done once the form also says who received it, that it was in writing and that something shows it (53-asks.mjs). */
+    for (const q of [/^Did it go to/, /^Was it in writing/, /^Is there proof/])
+      await p
+        .locator('.sheet')
+        .getByRole('radiogroup', { name: q })
+        .getByRole('radio', { name: 'Yes', exact: true })
+        .click();
     await save(p);
+    /* What is done steps behind one row since the repair of December 27 [C04]. */
+    assert.equal(await p.locator('[data-id=duty-cps-notice]').count(), 0);
+    await p.locator('[data-id=done-due]').click();
     assert.match(await said(p, '[data-id=duty-cps-notice]'), /Given/);
     await p.waitForTimeout(400);
     const c = await kept(p);

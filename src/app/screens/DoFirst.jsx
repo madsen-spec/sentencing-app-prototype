@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'preact/hooks';
-import { ChevronDown, ChevronRight, Clock, MessageCircleQuestionMark } from 'lucide-preact';
+import { ChevronDown, ChevronRight, CircleCheck, Clock, MessageCircleQuestionMark } from 'lucide-preact';
 import { edit, state as live, useDraft, useHeld } from '../store.js';
-import { cap, hitsOf, nb, newUid } from '../model.js';
+import { cap, chargesOf, hitsOf, nb, newUid } from '../model.js';
 import { DUTIES, EVENTS, dutyView } from '../duties.js';
 import { idsOf } from '../counts.js';
 import { dated } from '../risks.js';
-import { OPENING, RESULT } from '../../engine/duties.mjs';
-import { isLater } from '../../engine/risks.mjs';
+import { nowHere } from '../../engine/calendar.mjs';
+import { OPENING, PAPERS, RESULT, plansApart } from '../../engine/duties.mjs';
+import { isLater, isPressing, risksOf } from '../../engine/risks.mjs';
 import { Cite, DraftSheet } from '../ui.jsx';
 import { ruleStatus } from '../approval.js';
 import { tap } from '../platform.js';
 import { useResult } from '../voice.jsx';
 import { YESNO } from '../questions.js';
 import { About } from './About.jsx';
+import { PrivateSheet } from './Private.jsx';
+import { SavedLine } from './Saved.jsx';
 import { Question } from './Answers.jsx';
 import { FACTS, RiskSheet } from './Risks.jsx';
 import { When } from './When.jsx';
@@ -28,6 +31,7 @@ export function useMinute() {
 /* The word beside each notice, and its tone. The tone is never the only sign. */
 const TAG = {
   overdue: ['Overdue', 'yes'],
+  maybe: ['May be overdue', 'yes'],
   due: ['Due', 'yes'],
   open: ['Check today', 'yes'],
   counsel: ['Counsel decides', 'review'],
@@ -43,32 +47,44 @@ const TAG = {
 };
 /* A step that is taken, not a notice that is given. */
 const STEP = { late: 'Done late', given: 'Done', check: 'Check the hour' },
-  tagOf = d => (d.own && STEP[d.status]) || TAG[d.status][0];
-/* What a row opens. A question about the person opens the private questions, at the one that was asked. Who the victim of a charge was is asked in the row's own sheet. tools/words.mjs opens each row the same way. */
+  /* A delivery that somebody reports is not yet one that something shows. */
+  isClaim = d => d.status === 'given' && !!d.loose,
+  tagOf = d => (d.own && STEP[d.status]) || (isClaim(d) ? 'Not confirmed' : TAG[d.status][0]),
+  toneOf = d => (isClaim(d) ? 'depends' : TAG[d.status][1]);
+/* What a row opens. A question about the person opens the private questions, at the one that was asked. Who the victim of a charge was is asked in the row's own sheet, and so is what a charge or the day of advice answers. tools/words.mjs opens each row the same way. */
+const OWN_ASK = ['gun-domestic', 'care-abuse', 'childcare-entry'];
 export const opens = d =>
   d.area === 'children'
     ? d.status === 'ask'
       ? 'about'
       : d.rule
-    : d.status === 'ask' && d.rule !== 'gun-domestic'
+    : d.status === 'ask' && !OWN_ASK.includes(d.rule)
     ? 'about:' + FACTS[d.area]
     : 'risk:' + d.key;
-/* A long list keeps what is due, open or unasked in sight. The rest goes behind one row that names it. */
+/* A long list keeps what is due, open or unasked in sight. The rest goes behind one row that names it. What is done or has ended always stands behind a row of its own, so a clock that still runs is never hidden with it and never lost under it. */
 const MANY = 6;
+const isDone = d => ['given', 'late', 'over'].includes(d.status) && !isClaim(d);
 /* What has a deadline, or has to be asked before one can be known. It stands before everything a conviction could bring. v: { duties, unasked } */
 export function DoFirst({ v, id, brief }) {
   const [open, setOpen] = useHeld(id, null),
     [more, setMore] = useHeld(id + '-more', false),
+    [past, setPast] = useHeld(id + '-done', false),
     rows = brief ? v.duties.filter(d => d.now) : v.duties,
-    later = rows.filter(isLater),
-    rest = rows.length > MANY && later.length > 1 ? later : [],
+    done = rows.filter(isDone),
+    still = rows.filter(d => !isDone(d)),
+    later = still.filter(isLater),
+    rest = still.length > MANY && later.length > 1 ? later : [],
+    shown = still.filter(d => !rest.includes(d)),
+    /* After the last of the pressing rows. A ban on having guns after a plea leads the list, and stays there. */
+    at = shown.reduce((n, d, i) => (isPressing(d) ? i + 1 : n), 0),
+    review = !brief && v.live.length > 0,
     asks = v.unasked,
     close = () => setOpen(null);
-  if (!rows.length && !asks.length) return null;
+  if (!rows.length && !asks.length && !review) return null;
   const row = d => (
     <button
       type="button"
-      class={'row due ' + TAG[d.status][1]}
+      class={'row due ' + toneOf(d)}
       data-id={'duty-' + d.rule}
       key={d.key}
       onClick={() => setOpen(opens(d))}
@@ -83,7 +99,7 @@ export function DoFirst({ v, id, brief }) {
       <span class="rt">
         <span class="rl">
           <b>{nb(d.title)}</b>
-          <span class={'pill ' + TAG[d.status][1]}>{tagOf(d)}</span>
+          <span class={'pill ' + toneOf(d)}>{tagOf(d)}</span>
         </span>
         <em>{dated(d.when)}</em>
         {!brief && d.because && <small>{nb(cap(d.because))}</small>}
@@ -91,33 +107,51 @@ export function DoFirst({ v, id, brief }) {
       <ChevronRight class="chev" size={18} aria-hidden="true" />
     </button>
   );
+  /* Rows that wait behind one row with their number and their names. */
+  const behind = (list, name, id, Icon, on, flip) =>
+    list.length > 0 && (
+      <>
+        <button type="button" class="row due more-due" data-id={id} aria-expanded={on} onClick={flip}>
+          <span class="ri">
+            <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+          </span>
+          <span class="rt">
+            <span class="rl">
+              <b>{name}</b>
+              <span class="tally">{list.length}</span>
+            </span>
+            {!on && <small>{nb(list.map(d => d.title).join('. ') + '.')}</small>}
+          </span>
+          <ChevronDown class="chev" size={18} aria-hidden="true" />
+        </button>
+        {on && list.map(row)}
+      </>
+    );
+  const filed = v.side === 'offer' && !brief ? startedBy(rows) : [];
   return (
     <section class="first">
-      <h2>Do first</h2>
+      <h2 tabIndex={-1}>Do first</h2>
+      {filed.length > 0 && <p class="scope">{nb(`Filed events still open: ${chargesOf(filed)}.`)}</p>}
       <div class="group">
-        {rows.filter(d => !rest.includes(d)).map(row)}
-        {rest.length > 0 && (
-          <button
-            type="button"
-            class="row due more-due"
-            data-id="more-due"
-            aria-expanded={more}
-            onClick={() => setMore(!more)}
-          >
+        {shown.slice(0, at).map(row)}
+        {/* The same words in every case. What it is about comes only when it is opened. */}
+        {review && (
+          <button type="button" class="row due depends" data-id="private" onClick={() => setOpen('private')}>
             <span class="ri">
-              <Clock size={20} strokeWidth={1.75} aria-hidden="true" />
+              <MessageCircleQuestionMark size={20} strokeWidth={1.75} aria-hidden="true" />
             </span>
             <span class="rt">
               <span class="rl">
-                <b>In force, and for later</b>
-                <span class="tally">{rest.length}</span>
+                <b>Private review before a plea or program</b>
+                <span class="pill depends">Every case</span>
               </span>
-              {!more && <small>{nb(rest.map(d => d.title).join('. ') + '.')}</small>}
+              <em>Go over it alone with every client, whatever is known. Open it to see what to verify.</em>
             </span>
-            <ChevronDown class="chev" size={18} aria-hidden="true" />
+            <ChevronRight class="chev" size={18} aria-hidden="true" />
           </button>
         )}
-        {more && rest.map(row)}
+        {shown.slice(at).map(row)}
+        {behind(rest, 'In force, and for later', 'more-due', Clock, more, () => setMore(!more))}
         {asks.length > 0 && (
           <button type="button" class="row due" data-id="asks" onClick={() => setOpen('about')}>
             <span class="ri">
@@ -130,9 +164,13 @@ export function DoFirst({ v, id, brief }) {
             <ChevronRight class="chev" size={18} aria-hidden="true" />
           </button>
         )}
+        {behind(done, 'Done or ended', 'done-due', CircleCheck, past, () => setPast(!past))}
       </div>
-      {open && /^about/.test(open) ? (
-        <About onClose={close} at={open.slice(6)} />
+      {!brief && <SavedLine from={id} v={v} />}
+      {open === 'private' ? (
+        <PrivateSheet v={v} onClose={close} />
+      ) : open && /^about/.test(open) ? (
+        <About onClose={close} at={open.slice(6)} from={id} />
       ) : open && /^risk:/.test(open) ? (
         <RiskSheet
           key={open}
@@ -147,6 +185,17 @@ export function DoFirst({ v, id, brief }) {
     </section>
   );
 }
+/* The numbers of the charges as filed that the open tasks rest on. */
+const startedBy = rows =>
+  [
+    ...new Set(
+      rows
+        .filter(d => !isDone(d))
+        .flatMap(d => d.counts || [])
+        .filter(h => !h.offer && !h.gone)
+        .map(h => h.n),
+    ),
+  ].sort((a, b) => a - b);
 const KIND = new Map(EVENTS);
 /* One notice: where it stands, the days it turns on, and the rule. Nothing changes until Save. */
 export function DutySheet({ rule, onClose }) {
@@ -156,10 +205,12 @@ export function DutySheet({ rule, onClose }) {
     now = { ...c, ...d },
     rows = dutyView(now, hitsOf(now)).duties.filter(x => x.rule === rule),
     points = [...new Set(rows.flatMap(x => x.points))],
-    /* Every case has an event that opened it. Until someone enters it, it stands here without a day. */
-    events = d.events.some(e => OPENING.includes(e.kind))
-      ? d.events
-      : [{ id: 'first', kind: 'arrest', at: '' }, ...d.events],
+    /* Every case has an event that opened it, and a charging paper. Until someone enters it, it stands here without a day. */
+    missing = [
+      ['first', OPENING, 'arrest'],
+      ['paper', PAPERS, risksOf(c).paper || 'complaint'],
+    ].filter(([, kinds]) => !d.events.some(e => kinds.includes(e.kind))),
+    events = [...missing.map(([id, , kind]) => ({ id, kind, at: '' })), ...d.events],
     charges = [
       ...c.charges.map((x, i) => [x.uid, 'Charge ' + idsOf(c.charges)[i]]),
       ...(c.offer || []).map((x, i) => [x.uid, `Offer, charge ${idsOf(c.offer)[i]}`]),
@@ -177,7 +228,7 @@ export function DutySheet({ rule, onClose }) {
   const put = (id, fn) =>
     change(x => {
       let e = x.events.find(y => y.id === id);
-      if (!e) x.events.unshift((e = { id: newUid(), kind: 'arrest', at: '' }));
+      if (!e) x.events.unshift((e = { id: newUid(), kind: missing.find(([y]) => y === id)[2], at: '' }));
       fn(e);
     });
   return (
@@ -188,7 +239,11 @@ export function DutySheet({ rule, onClose }) {
       onClose={onClose}
       onSave={() =>
         edit(x => {
-          x.events = d.events.filter(e => e.at || Object.values(e.given || {}).some(Boolean));
+          /* A delivery that is still to come is kept as a plan, and the task stays open. */
+          x.events = plansApart(
+            d.events.filter(e => e.at || [e.given, e.planned].some(l => Object.values(l || {}).some(Boolean))),
+            nowHere(),
+          );
           x.was = d.was;
         })
       }
@@ -201,7 +256,7 @@ export function DutySheet({ rule, onClose }) {
             <section key={e.id}>
               <div class="head">
                 <h2>{KIND.get(e.kind)}</h2>
-                {e.id !== 'first' && (
+                {!missing.some(([id]) => id === e.id) && (
                   <button
                     type="button"
                     class="link"
@@ -215,7 +270,7 @@ export function DutySheet({ rule, onClose }) {
                   </button>
                 )}
               </div>
-              {row && <p class={'stand ' + TAG[row.status][1]}>{dated(row.when)}</p>}
+              {row && <p class={'stand ' + toneOf(row)}>{dated(row.when)}</p>}
               <div class="group pad">
                 <When
                   label="When it happened"
@@ -253,25 +308,32 @@ export function DutySheet({ rule, onClose }) {
                 )}
                 <When
                   label="Notice given"
-                  why="Leave this blank until it was given in writing."
+                  why="Leave this blank until it was given. A day still to come is kept as a plan."
                   value={(e.given || {})[rule] || ''}
                   onChange={t =>
                     put(e.id, x => {
                       x.given = { ...x.given, [rule]: t };
+                      if (t && x.planned) delete x.planned[rule];
                     })
                   }
                 />
-                {(e.given || {})[rule] && (
-                  <Question
-                    q={{ kind: 'choice', label: 'Is there proof of delivery?', options: YESNO }}
-                    value={(e.proof || {})[rule] || ''}
-                    onChange={t =>
-                      put(e.id, x => {
-                        x.proof = { ...x.proof, [rule]: t };
-                      })
-                    }
-                  />
-                )}
+                {(e.given || {})[rule] &&
+                  [
+                    ['got', `Did it go to ${duty.to}?`],
+                    ['written', 'Was it in writing?'],
+                    ['proof', 'Is there proof of delivery?'],
+                  ].map(([k, label]) => (
+                    <Question
+                      key={k}
+                      q={{ kind: 'choice', label, options: YESNO }}
+                      value={(e[k] || {})[rule] || ''}
+                      onChange={t =>
+                        put(e.id, x => {
+                          x[k] = { ...x[k], [rule]: t };
+                        })
+                      }
+                    />
+                  ))}
               </div>
             </section>
           );
@@ -297,6 +359,7 @@ export function DutySheet({ rule, onClose }) {
           </select>
         </label>
       </div>
+      <p class="foot">The app sends no notice to anyone. It keeps what is entered here.</p>
       {d.was.length > 0 && rows.some(x => x.counts.some(h => h.gone)) && (
         <p class="notice">
           {nb(

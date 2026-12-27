@@ -545,7 +545,8 @@ test('Keep on a phone that takes nothing: it says so, keeps the case open, and t
   /* New work asks nothing of the phone's store. */
   assert.match(
     await words(line),
-    /^Not kept\. It ends when the app closes, and the phone can close the app while you use another one\./,
+    /* December 27, 2026: the accepted words of decision C02 come first. */
+    /^Temporary workspace\. Not kept\. It ends when the app closes, and the phone can close the app while you use another one\./,
   );
   assert.deepEqual(await asked(p, 'Preferences.set'), []);
   await line.locator('.chip', { hasText: 'Keep on this device' }).click();

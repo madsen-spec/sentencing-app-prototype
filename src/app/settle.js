@@ -1,7 +1,20 @@
 /* The words for what waits for a person: one thing that two windows entered in two ways (merge.js), and a saved count that this version cannot calculate (saved.js). Nothing is chosen or changed here, and there is no screen. */
 import { basisOf, boardName, cap, charge, factsFor, nameOf } from './model.js';
 import { FLAGS, ROLES } from './areas.js';
-import { COUNT, DATES, DUI_ASKED, DUI_WHAT, EARLIER, HOW, PLEA, PROGRAM, RISK, UNKNOWN, YESNO } from './questions.js';
+import {
+  COUNT,
+  DATES,
+  DUI_ASKED,
+  DUI_WHAT,
+  EARLIER,
+  HOW,
+  PLEA,
+  PROGRAM,
+  RISK,
+  SUSPICION,
+  UNKNOWN,
+  YESNO,
+} from './questions.js';
 import { EVENTS } from './duties.js';
 import { dayOf, dayWords, hourWords, isDay, isTime } from '../engine/calendar.mjs';
 import { idsOf, outcomeOf, stateOf } from './counts.js';
@@ -132,7 +145,12 @@ function placed(c, { at, keys, values }) {
     return other(where);
   }
   if (a === 'dates') {
-    const l = [...DATES, ['hearing', PLEA.hearing.label], ['program', PROGRAM.label]].find(x => x[0] === k);
+    const l = [
+      ...DATES,
+      ['hearing', PLEA.hearing.label],
+      ['program', PROGRAM.label],
+      ['suspicion', SUSPICION.label],
+    ].find(x => x[0] === k);
     return l ? ['', l[1], one(any)] : other('Dates');
   }
   if (a === 'profile') {
@@ -141,6 +159,7 @@ function placed(c, { at, keys, values }) {
     if (f) return [where, f.q || f.label, one(v => (v === undefined || v === null ? 'Not known' : any(v)))];
     if (k === 'homeAge') return [where, 'Age of the person who lives there', one(any)];
     if (k === 'homeDays') return [where, 'Days lived there in one calendar year', one(any)];
+    if (k === 'educator') return [where, 'Is the person an educator?', one(any)];
     if (k === 'boards') return [where, 'License or job', one(v => (v || []).map(boardName).join(', ') || 'None')];
     if (k === 'childRole')
       return [
@@ -165,6 +184,12 @@ function placed(c, { at, keys, values }) {
     if (b === 'notice' && EARLIER[k]) return [EARLIER[k].label, 'Has the Commonwealth given notice?', one(NO_YES)];
     if (b === 'ruling' && EARLIER[k])
       return [EARLIER[k].label, 'What has the court ruled?', one(from(EARLIER[k].ruling || []))];
+    if (b === 'covers' && EARLIER[k])
+      return [
+        EARLIER[k].label,
+        'Which charges does the ruling cover?',
+        one(v => (v || []).map(uid => countName(c, 'charges', uid, [])).join('; ') || 'None marked'),
+      ];
     if (b === 'list') {
       if (at.length === 2) return [where, 'Is this entry still there?', gone(k, early)];
       const list = (c.history || {}).list || [],
@@ -192,6 +217,9 @@ function placed(c, { at, keys, values }) {
     const x = (c.events || []).find(y => y.id === b),
       where = x ? from(EVENTS)(x.kind) : 'Events';
     if (d === 'given') return [where, 'When the notice was given', one(any)];
+    if (d === 'planned') return [where, 'When the notice is planned for', one(any)];
+    if (d === 'got') return [where, 'Did the notice go to the right person?', one(NO_YES)];
+    if (d === 'written') return [where, 'Was the notice in writing?', one(NO_YES)];
     if (d === 'proof') return [where, 'Is there proof of the notice?', one(any)];
     return k === 'at' ? [where, 'When it happened', one(any)] : other(where);
   }

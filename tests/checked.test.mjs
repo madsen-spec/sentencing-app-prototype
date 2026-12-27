@@ -72,7 +72,9 @@ test('an answer the app already has settles the rule that waits for it', () => {
   assert.equal(ruleOf(home, 'pr-assault').status, 'yes');
   const is = (profile, facts) => ruleOf(sheet([{ ...mk(dui, facts) }], { profile }).views[0], 'cdl-dui')?.status;
   assert.equal(is({}), 'depends');
-  assert.equal(is({ cdl: true }), 'yes');
+  /* This line expected “yes” until December 26, 2026. 75 Pa.C.S. § 1611(a)(1) asks whether the person was a commercial driver “at the time the violation occurred,” so a license today does not settle it (finding K1-1). The answer for that day does. */
+  assert.equal(is({ cdl: true }), 'depends');
+  assert.equal(is({ cdl: true }, { commercial: 'yes' }), 'yes');
 });
 
 test('a minimum that means five years or more is served in state prison, and a shorter one does not say so', () => {

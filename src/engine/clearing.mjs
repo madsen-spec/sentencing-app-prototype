@@ -9,7 +9,9 @@
  *   pardon: 'none', 'asked', 'granted' (kind not known), 'conditional', 'unconditional' or '', age, released: the last day of confinement or supervision, supervision: 'ended', 'open', 'none' (never confined or supervised) or '', arrests: [days] or null, prosecutions: [days] or null }.
  * A later conviction that matters by its kind carries the fields of recordOf too. */
 import { subjectOf } from './consequences.mjs';
+import { qualifying } from './qualifying.mjs';
 import { addMonths } from './supervision.mjs';
+export { qualifying };
 const blank = x => x === null || x === undefined || x === '';
 /* true, false, or null where the facts do not tell. */
 const some = (l, f) =>
@@ -62,12 +64,6 @@ export function recordOf(view) {
   };
 }
 
-/* 18 Pa.C.S. § 9102: a qualifying offense is one under § 13 of the Drug Act, unless a minimum of 30 months or more or a maximum of 60 months or more was imposed on it. Either limit alone defeats it. Whether a sentence after revocation is the one "imposed on the offense" is open. */
-export function qualifying({ drug, minimum, maximum, revoked = false }) {
-  if (!drug || (!blank(minimum) && minimum >= 30) || (!blank(maximum) && maximum >= 60)) return 'no';
-  if (revoked) return 'review';
-  return blank(minimum) || blank(maximum) ? 'open' : 'yes';
-}
 /* §§ 9122.1(b.1), 9122.3(a.1): counts on one docket with one offense tracking number are one conviction. For automatic sealing that ends where the docket holds more than two felonies. least and most: how few and how many convictions the counts can be while a docket or number is blank. */
 export function counted(list, { cap = false } = {}) {
   const known = x => !blank(x.docket) && !blank(x.otn),

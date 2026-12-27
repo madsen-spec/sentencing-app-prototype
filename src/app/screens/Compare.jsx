@@ -1,5 +1,5 @@
 import { APART_HEAD, STAYS_HEAD, compareView, nb } from '../model.js';
-import { AreaIcon, Pill, Sheet, Years } from '../ui.jsx';
+import { AreaIcon, Pill, Sheet, Stamp, Years } from '../ui.jsx';
 import { leftAside } from '../settle.js';
 import { dropOffer } from '../store.js';
 import { bring } from '../platform.js';
@@ -89,6 +89,7 @@ export function Compare({ c, onClose }) {
               <Notes a={f.a} b={f.b} />
             </div>
           ))}
+          <Stamp />
         </section>
       )}
       <Lines head={APART_HEAD} list={x.apart} />

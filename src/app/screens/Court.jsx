@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { X, ChevronLeft, ChevronRight, Check, Info } from 'lucide-preact';
 import { useStore, useHeld, set, say, clearSaid, setPage } from '../store.js';
 import {
@@ -20,40 +20,159 @@ import {
   floorsBeside,
   linesOf,
   basisOf,
+  openWords,
   nb,
   IMMIGRATION,
 } from '../model.js';
 import { leftAside, leftOffPlea } from '../settle.js';
 import { notice } from '../approval.js';
-import { isClosed, sourcesLine } from '../currency.js';
+import { isClosed, lacksLaw, sourcesLine } from '../currency.js';
 import { figureSources } from '../../engine/notes.mjs';
 import { useMinute } from './DoFirst.jsx';
 import {
   AggMit,
+  Checks,
   Cite,
   Dots,
-  ExposureBar,
   KeyNotes,
   OtherRanges,
   Pill,
   PrsTable,
   RangeCap,
   RangeNotes,
+  Scale,
+  Stamp,
   Years,
 } from '../ui.jsx';
 import { Aloud, Figures, within } from '../figures.jsx';
+import { firstChecks, noReason } from '../paper.js';
 import { placeOf, sayCount, sayRow, sayTotals, sayWhich } from '../spoken.js';
 import { FactsShown } from './Facts.jsx';
 import { Shut, openFigures } from './Currency.jsx';
 import { AreaSheet } from './AreaSheet.jsx';
-import { plea } from '../plea.js';
+import { CHECKED, plea } from '../plea.js';
 import { lastTaken, marksOf, WHY } from '../checks.js';
-import { dayText } from './Answers.jsx';
-import { NOT_ADDED, notInTotals } from '../ended.js';
-import { calm, keepAwake, tap } from '../platform.js';
-import { longest } from '../room.js';
+import { ReviewHistory, dayText } from './Answers.jsx';
+import { Filed } from './Readings.jsx';
+import { NOT_ADDED, notInTotals, scopeLine } from '../ended.js';
+import { calm, goTo, keepAwake, tap } from '../platform.js';
+import { longest, tight, useRoom } from '../room.js';
+import { linksOf, parts } from '../reading.js';
 import { Voice, useResult } from '../voice.jsx';
 
+/* The Tab key goes around inside Court view, in both directions, and never out to the case behind it or to the browser. */
+function around(e) {
+  const all = [
+      ...document.querySelectorAll('.front :is(a[href], button, input, select, textarea, summary):not(:disabled)'),
+    ].filter(x => !x.closest('[inert]') && x.getClientRects().length && x.tabIndex >= 0),
+    [first, last] = [all[0], all.at(-1)],
+    at = document.activeElement,
+    /* The page itself has the focus when it opens. It stands before its own controls and after the buttons over it. */
+    out = !at || !at.closest('.front');
+  if (!first) return;
+  if (e.shiftKey ? at === first || out : at === last || out) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
+}
+let lines = 0;
+const plenty = n => `${n} more ${n === 1 ? 'result' : 'results'} below`;
+/* One item of a list. Its box has a short name and one result as its description. A reader of the screen would otherwise hear every result of a count, up to 400 words, as the name of one button. The other results stand below as text of their own, and the sources open apart from the box.
+   still: an item to read, on a list that cannot be worked through yet. It has no button and no box, so nothing can look checked. */
+function Line({ on, onCheck, label, cite, value, status, open, under = [], sources = [], still }) {
+  const id = useRef('line' + ++lines).current,
+    [shown, setShown] = useState(false),
+    values = [].concat(value || []),
+    small = under.filter(Boolean),
+    more = values.length - 1 + small.length,
+    pill = status && status !== 'none',
+    first = (
+      <span class="rt">
+        <span class="rl">
+          <b>
+            <span id={id}>{nb(label)}</span> {cite && <cite>{nb(cite)}</cite>}
+          </b>
+          {pill && (
+            <span id={id + 'is'}>
+              <Pill status={status} />
+            </span>
+          )}
+        </span>
+        {values.length > 0 && <em id={id + 'first'}>{nb(values[0])}</em>}
+        {more > 0 && (
+          <span id={id + 'more'} hidden>
+            {plenty(more)}
+          </span>
+        )}
+      </span>
+    ),
+    rest = (more > 0 || sources.length > 0) && (
+      <div class="say-words">
+        {values.slice(1).map(t => (
+          <em>{nb(t)}</em>
+        ))}
+        {small.map(t => (
+          <small>{nb(t)}</small>
+        ))}
+        {sources.length > 0 && (
+          <>
+            <button
+              type="button"
+              class="link"
+              aria-expanded={shown}
+              aria-label={'Sources: ' + label}
+              onClick={() => setShown(!shown)}
+            >
+              Sources
+            </button>
+            {shown && (
+              <ul class="say-sources">
+                {sources.map(k => (
+                  <li>
+                    <Cite cite={k.text} url={k.url} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+      </div>
+    );
+  if (still)
+    return (
+      <li>
+        <div class="say-main still">{first}</div>
+        {rest}
+      </li>
+    );
+  return (
+    <li>
+      <button
+        type="button"
+        class="say-main"
+        role="checkbox"
+        aria-checked={on}
+        aria-labelledby={id}
+        aria-describedby={
+          [pill && 'is', values.length > 0 && 'first', more > 0 && 'more']
+            .filter(Boolean)
+            .map(t => id + t)
+            .join(' ') || undefined
+        }
+        onClick={onCheck}
+      >
+        <i>{on && <Check size={18} strokeWidth={3} aria-hidden="true" />}</i>
+        {first}
+      </button>
+      {open && (
+        <button type="button" class="say-more" aria-label={'Details: ' + label} onClick={open}>
+          <Info size={20} aria-hidden="true" />
+        </button>
+      )}
+      {rest}
+    </li>
+  );
+}
 /* One charge per page, in type that reads at arm's length, then the totals and the plea. */
 export function Court() {
   const s = useStore(),
@@ -61,19 +180,25 @@ export function Court() {
     v = caseView(c),
     box = useRef(),
     [area, setArea] = useHeld('court', null),
+    [scale, setScale] = useHeld('scale', false),
     result = useResult('.court'),
     totals = pleaPage(v) > v.live.length;
+  useRoom();
   const kinds = [...v.live.map(x => ({ x })), ...(totals ? [{ totals: true }] : []), { plea: true }],
     pages = kinds.length,
     page = Math.min(c.page || 0, pages - 1),
     at = useRef({ n: page, w: 0 }),
-    turn = useRef();
+    turn = useRef(),
+    /* The charge that was on the screen last, for the way back from the totals. */
+    from = useRef(0);
+  if (kinds[page].x) from.current = page;
   /* The arrows turn pages from anywhere but a control that uses them itself. */
   useLayoutEffect(() => {
     keepAwake(true);
     const k = e => {
       if (window.__closeSheet || e.defaultPrevented) return;
       if (e.key === 'Escape') set({ court: false });
+      if (e.key === 'Tab') around(e);
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (d && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
         e.preventDefault();
@@ -122,22 +247,31 @@ export function Court() {
   /* Someone else can read this screen, so it names the time and the section, never the reason. */
   /* The section of a gun, custody or protection order rule would give the reason away, so there only the time is named. */
   const urgent = v.duties.filter(d => d.now),
-    dated = urgent.find(d => d.due && ['overdue', 'due'].includes(d.status)),
+    dated = urgent.find(d => d.due && ['overdue', 'maybe', 'due'].includes(d.status)),
+    may = { overdue: 'was due', maybe: 'may have been due', due: 'is due' },
     stands = l => urgent.some(d => l.includes(d.status)),
     soon = dated
       ? dated.area === 'children'
-        ? `${dated.status === 'overdue' ? 'A notice was due' : 'Notice due'} by ${dated.by}. ${dated.duty.cite}`
-        : `${dated.status === 'overdue' ? 'A step was due' : 'A step is due'} by ${dated.by}. See Do first on Case.`
+        ? `${dated.status === 'due' ? 'Notice due' : 'A notice ' + may[dated.status]} by ${dated.by}. ${
+            dated.duty.cite
+          }`
+        : `A step ${may[dated.status]} by ${dated.by}.`
       : stands(['open', 'counsel', 'ask', 'check'])
-      ? 'A time limit may be running. See Do first on Case.'
+      ? 'A time limit may be running.'
       : stands(['plea'])
-      ? 'Something has to be settled before a plea. See Do first on Case.'
+      ? 'Something has to be settled before a plea.'
       : urgent.length
-      ? 'Other matters stay open whatever happens here. See Do first on Case.'
+      ? 'Other matters stay open whatever happens here.'
       : '';
+  /* Leaves Court view for the list it speaks of, which stands at the top of Case. */
+  const toUrgent = () => {
+    set({ court: false, tab: 'case', open: null });
+    setTimeout(() => goTo(document.querySelector('.first h2'), 'instant'));
+  };
   const now = kinds[page],
     lacks = leftAside(c, v.side),
-    who = [v.side === 'offer' && 'Offer', c.label.trim()].filter(Boolean).join(' · '),
+    /* Which side it is stands before the name of the case, and in large type it stands there alone. */
+    who = [v.side === 'offer' ? 'Offer' : 'As charged', !tight() && c.label.trim()].filter(Boolean).join(' · '),
     marks = marksOf(c, v.side),
     any = Object.keys(marks).length > 0,
     taken = lastTaken(c, v.side);
@@ -161,42 +295,30 @@ export function Court() {
     </button>
   );
   /* of: the charge the line belongs to, for the list of earlier checks. */
-  const line = ({ key, of, label, cite, value, status, open, under = [] }) => (
-    <li>
+  const line = ({ key, of, ...x }) => (
+    <Line
+      {...x}
+      on={!!marks[key]}
+      onCheck={() => {
+        tap();
+        say(key, of ? `${of}: ${x.label}` : x.label);
+      }}
+    />
+  );
+  /* One step to the totals, and one step back to the charge that was on the screen. */
+  const back = kinds[Math.min(from.current, kinds.length - 1)].x || kinds[0].x,
+    hop = totals && (
       <button
         type="button"
-        class="say-main"
-        aria-pressed={!!marks[key]}
-        onClick={() => {
-          tap();
-          say(key, of ? `${of}: ${label}` : label);
-        }}
+        class="link hop"
+        aria-label={now.totals ? `Back to charge ${back.id}, ${back.title[0]}` : 'Totals, all charges'}
+        onClick={() => go(now.totals ? kinds.findIndex(k => k.x === back) : kinds.findIndex(k => k.totals))}
       >
-        <i>{marks[key] && <Check size={18} strokeWidth={3} aria-hidden="true" />}</i>
-        <span class="rt">
-          <span class="rl">
-            <b>
-              {nb(label)} {cite && <cite>{nb(cite)}</cite>}
-            </b>
-            {status && status !== 'none' && <Pill status={status} />}
-          </span>
-          {[].concat(value || []).map(t => (
-            <em>{nb(t)}</em>
-          ))}
-          {under.filter(Boolean).map(t => (
-            <small>{nb(t)}</small>
-          ))}
-        </span>
+        {now.totals ? (innerWidth < 500 || tight() ? 'Charge ' : 'Back to charge ') + back.id : 'Totals'}
       </button>
-      {open && (
-        <button type="button" class="say-more" aria-label={'Details: ' + label} onClick={open}>
-          <Info size={20} aria-hidden="true" />
-        </button>
-      )}
-    </li>
-  );
+    );
   return (
-    <div class="court" role="dialog" aria-modal="true" aria-label="Court view">
+    <div class={'court' + (tight() ? ' big-type' : '')}>
       <header>
         <button type="button" class="round" aria-label="Close court view" onClick={() => set({ court: false })}>
           <X size={22} />
@@ -234,7 +356,20 @@ export function Court() {
             <ChevronRight size={22} />
           </button>
         </span>
-        {soon && <small class="soon">{nb(soon)}</small>}
+        {/* In large type on a phone only a day stands before the link, so that the answer below keeps its place. */}
+        {(hop || soon) && (
+          <div class="second">
+            {hop}
+            {soon && (
+              <small class="soon">
+                {(!tight() || dated) && nb(soon) + ' '}
+                <button type="button" class="link" onClick={toUrgent}>
+                  Urgent tasks
+                </button>
+              </small>
+            )}
+          </div>
+        )}
       </header>
       <div class="pages" ref={box} role="group" aria-label="Charges, one to a page" onScroll={scrolled}>
         {kinds.map((k, i) => (
@@ -243,13 +378,15 @@ export function Court() {
               {k.x ? (
                 <Charge
                   x={k.x}
-                  profile={c.profile}
                   basis={basisOf(c)}
+                  bare={noReason(c, k.x)}
                   line={line}
                   clear={clear}
                   taken={taken}
                   lacks={lacks}
                   many={v.views.length > 1}
+                  scale={scale}
+                  onScale={() => setScale(!scale)}
                   openArea={a => setArea({ a, x: k.x })}
                 />
               ) : k.totals ? (
@@ -265,7 +402,7 @@ export function Court() {
         <AreaSheet
           a={area.a}
           title={area.x.title.filter(Boolean).join(': ')}
-          boards={c.profile.licensed ? c.profile.boards : []}
+          boards={[]}
           onClose={() => setArea(null)}
         />
       )}
@@ -285,17 +422,17 @@ function Basis() {
 }
 function Taken({ t }) {
   if (!t) return null;
-  const why = t.why.filter(w => w !== 'cleared').map(w => WHY[w]);
+  const why = [...new Set(t.why.filter(w => !['cleared', 'older'].includes(w)).map(w => WHY[w]))];
   return (
     <details class="taken">
       <summary>
-        {why.length ? (
-          <span>
-            Something the earlier checks depended on has changed: {why.join(', and ')}. Go over each item again.
-          </span>
-        ) : (
-          <span>The earlier checks were cleared.</span>
-        )}{' '}
+        <span>
+          {why.length
+            ? `Something the earlier checks depended on has changed: ${why.join(', and ')}. Go over each item again.`
+            : t.why.includes('older')
+            ? `The earlier checks do not count now, because ${WHY.older}. Go over each item again.`
+            : 'The earlier checks were cleared.'}
+        </span>{' '}
         <b>
           Show {t.marks.length} earlier {t.marks.length === 1 ? 'check' : 'checks'}
         </b>
@@ -316,23 +453,31 @@ function Taken({ t }) {
   );
 }
 const Nothing = () => null;
-function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }) {
+/* Someone else can read this screen. The areas are therefore the ones that everyone gets: no answer about the person changes a word here. The Case page has the private view. */
+const ANYONE = {};
+function Charge({ x, basis, bare, line, clear, taken, lacks, many, scale, onScale, openArea }) {
   const all = notesFor(x, true),
-    keys = all.filter(n => n.key && !n.stop),
+    /* A DUI line that the entered history contradicts has rules to go over, and no figure (misfit.js). */
+    shut = isClosed(x),
+    keys = shut ? [] : all.filter(n => n.key && !n.stop),
     marks = all.filter(n => n.change && n.stop),
-    from = figureSources(x.row, x.info),
+    from = shut ? [] : figureSources(x.row, x.info),
     own = x.charge.own !== null && x.charge.own !== undefined,
     note = scoreNote(x),
     /* A charge whose law is not in this app has its notice here, and nothing to read out. */
-    Cols = isClosed(x) ? Nothing : 'div',
-    warn = x.row.ogs === 'H5' && notesFor(x).find(n => n.stop && /H5/.test(n.text)),
+    Cols = lacksLaw(x) ? Nothing : 'div',
+    warn = all.find(n => n.lee),
     change = (
-      <button type="button" class="link" onClick={() => set({ court: false, tab: 'case', open: { uid: x.uid } })}>
+      <button
+        type="button"
+        class="link"
+        onClick={() => set({ court: false, tab: 'case', open: { uid: x.uid, court: true } })}
+      >
         Change it on the charge page
       </button>
     );
   const key = (label, value) => [x.uid, label, value].join('|');
-  const rows = [
+  const figures = () => [
     [
       altsOf(x.solo, 'maximum').length ? 'Ordinary maximum sentence' : 'Maximum sentence',
       x.maxFull,
@@ -354,8 +499,11 @@ function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }
       null,
       [...(i ? [] : floorsBeside(x.solo).map(a => `${altName(a)}: ${altText(a)}.`)), k.caution, k.cite],
     ]),
+  ];
+  const rows = [
+    ...(shut ? [] : figures()),
     ...(x.row.entry
-      ? byArea(x.consequences, profile)
+      ? byArea(x.consequences, ANYONE)
           .filter(a => a.list.length && !['sentencing', 'record'].includes(a.id))
           .map(a => [a.label, a.id === 'immigration' ? IMMIGRATION : a.headline, a.status, a])
       : []),
@@ -373,6 +521,12 @@ function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }
             x.row.ogs &&
             x.row.ogs.length < 4 &&
             'OGS ' + x.row.ogs + (provisional(x) ? ' (provisional)' : ''),
+          /* What the figures rest on stands before the figures. */
+          x.strip &&
+            (x.prs === null
+              ? 'No prior record score'
+              : `PRS ${x.prs}, ${own ? 'for this charge only' + (bare ? ', no reason entered' : '') : basis}`),
+          !shut && openWords(x),
         ]}
       />
       <h1 style={longest(x.title[0])}>
@@ -380,9 +534,10 @@ function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }
         {x.title[1] && <span> {x.title[1]}</span>}
       </h1>
       {NOT_ADDED[x.outcome] && <p class="notice">{nb(NOT_ADDED[x.outcome])}</p>}
+      <Filed v={x} />
       {x.alerts.map(a => (
         <p class="notice stop">
-          {nb(a.text)} <Cite cite={a.cite} />
+          {nb(a.text)} <Cite cite={a.cite} /> <ReviewHistory n={a} />
         </p>
       ))}
       {marks.map(n => (
@@ -390,19 +545,13 @@ function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }
           {nb(n.text)} <Cite cite={n.cite} url={n.url} />
         </p>
       ))}
-      {isClosed(x) && <p class="foot">{change}</p>}
+      {shut && <p class="foot">{change}</p>}
       <Cols class="court-cols">
-        <div>
-          {x.strip && (
-            <p class="cap">
-              {x.prs === null
-                ? 'No prior record score is set'
-                : `Prior record score ${x.prs}, ${own ? 'for this charge only' : basis}`}
-            </p>
-          )}
+        <div class={scale ? 'scaled' : undefined}>
           {x.range ? (
             <div class="giant">
-              <RangeCap v={x} />
+              {/* In large type on a phone the number comes first, and its name right after it. */}
+              {!tight() && <RangeCap v={x} />}
               <p>
                 <strong class={x.range.small || x.range.big.length > 6 ? 'small' : ''} aria-hidden="true">
                   {x.range.big}
@@ -416,8 +565,10 @@ function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }
                   ]}
                 />
               </p>
-              <OtherRanges v={x} />
+              {tight() && <RangeCap v={x} />}
+              <Stamp />
               <Figures v={x} />
+              <OtherRanges v={x} />
             </div>
           ) : (
             <p class="ask">
@@ -430,6 +581,7 @@ function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }
               )}
             </p>
           )}
+          {!x.range && <Stamp />}
           {x.strip && (
             <>
               <PrsTable strip={x.strip} value={x.prs} />
@@ -448,9 +600,9 @@ function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }
             </p>
           )}
           <KeyNotes list={keys} />
-          <ExposureBar bar={x.bar} range={x.range} min={x.min.text} />
           <AggMit v={x} />
-          <FactsShown v={x} change={change} />
+          <Scale v={x} open={scale} onFlip={onScale} />
+          {!shut && <FactsShown v={x} change={change} />}
         </div>
         <div>
           <div class="head">
@@ -499,17 +651,37 @@ function Charge({ x, profile, basis, line, clear, taken, lacks, many, openArea }
     </>
   );
 }
+/* What the totals rest on: the score, and what is still open about the counts [readers' review, 3]. */
+function restsOn(c, v) {
+  const on = v.live.filter(x => x.strip && x.counted),
+    scores = on.map(x => (x.prs === null ? 'not chosen' : x.prs)),
+    open = on.map(openWords);
+  return [
+    on.length > 0 &&
+      (new Set(scores).size > 1
+        ? 'PRS by charge: ' + scores.join(', ')
+        : on[0].prs === null
+        ? 'No prior record score'
+        : `PRS ${on[0].prs}, ${basisOf(c)}`),
+    ['History open', 'A fact is open'].find(t => open.includes(t)),
+    !(c.dates || {}).offense && 'Offense date not entered',
+  ];
+}
 function Total({ v, lacks }) {
-  const t = v.totals,
+  const c = useStore().current,
+    t = v.totals,
     n = t.counted.length;
   return (
     <>
       <p class="where">
         {n} {n === 1 ? 'charge' : 'charges'} in the totals. {nb(notInTotals(v))}
       </p>
+      <Dots as="p" class="where" list={restsOn(c, v)} />
       <h1>Total exposure</h1>
       {lacks && <p class="notice stop">{nb(lacks)}</p>}
       <Shut v={v} />
+      {scopeLine(v) && <p class="notice stop">{nb(scopeLine(v))}</p>}
+      <Checks list={firstChecks(c, v, { open: true })} />
       <div class="court-totals">
         {['maximum', 'range', 'probation', 'minimum', 'fine']
           .map(k => t.rows.find(r => r.key === k))
@@ -567,6 +739,7 @@ function Total({ v, lacks }) {
             </div>
           ))}
       </div>
+      <Stamp />
       <p class="foot">
         <Basis /> Confirm every figure before you use it in court.
       </p>
@@ -574,35 +747,61 @@ function Total({ v, lacks }) {
   );
 }
 /* The items come from plea.js, for the day of the hearing. Without that day there is nothing to check off. */
+const Title = ({ level, children }) => (level === 3 ? <h3 class="group-title">{children}</h3> : <h2>{children}</h2>);
 function Plea({ v, line, clear, taken, lacks }) {
   const p = plea(v),
+    links = linksOf(v),
+    /* Every source that an item names and that has an address, once. */
+    sourcesOf = i => {
+      const l = (i.value || []).flatMap(t => parts(t, links).filter(x => typeof x !== 'string'));
+      return l.filter((x, n) => l.findIndex(y => y.text === x.text) === n);
+    },
+    /* The sheet closes to this page again (Case.jsx). */
     enter = words => (
-      <button type="button" class="link" onClick={() => set({ court: false, tab: 'case', held: { case: 'plea' } })}>
+      <button
+        type="button"
+        class="link"
+        onClick={() => set({ court: false, tab: 'case', open: null, held: { case: 'plea', court: true } })}
+      >
         {words}
       </button>
     ),
-    group = g => (
-      <section>
-        <h2>
-          {g.title} {g.cite && <cite>{nb(g.cite)}</cite>}
-        </h2>
-        {g.note && <p class="hint">{nb(g.note)}</p>}
-        {g.items.length > 0 && (
-          <ul class="say plea">
-            {g.items.map(i =>
-              line({
-                key: ['plea', i.id, ...(i.value || [])].join('|'),
-                of: 'Plea',
-                label: i.label,
-                cite: i.cite,
-                value: i.value,
-              }),
-            )}
-          </ul>
-        )}
-      </section>
+    group = still => g =>
+      (
+        <section>
+          <Title level={still ? 3 : 2}>
+            {g.title} {g.cite && <cite>{nb(g.cite)}</cite>}
+          </Title>
+          {g.note && <p class="hint">{nb(g.note)}</p>}
+          {g.items.length > 0 && (
+            <ul class="say plea">
+              {g.items.map(i =>
+                line({
+                  key: ['plea', i.id, ...(i.value || [])].join('|'),
+                  of: 'Plea',
+                  label: i.label,
+                  cite: i.cite,
+                  value: i.value,
+                  sources: sourcesOf(i),
+                  still,
+                }),
+              )}
+            </ul>
+          )}
+        </section>
+      ),
+    columns = (l, still) => (
+      <div class="court-cols">
+        <div>{l.slice(0, Math.ceil(l.length / 2)).map(group(still))}</div>
+        <div>{l.slice(Math.ceil(l.length / 2)).map(group(still))}</div>
+      </div>
     ),
-    half = Math.ceil(p.groups.length / 2);
+    rule = version => (
+      <>
+        {nb(version.name)}. <Cite cite={version.cite} url={version.url} />
+        {version.note && ' ' + version.note}
+      </>
+    );
   return (
     <>
       <div class="head">
@@ -614,25 +813,41 @@ function Plea({ v, line, clear, taken, lacks }) {
           <p class="notice stop">{nb(p.ask)}</p>
           <p>{enter(p.enter ? 'Enter the hearing date' : 'Change the plea hearing')}</p>
           <Taken t={taken} />
+          {p.both && (
+            <>
+              <p class="hint">{p.hold}</p>
+              {lacks && <p class="notice stop">{nb(lacks)}</p>}
+              {p.both.map(b => (
+                <section class="version" data-version={b.version.id} key={b.version.id}>
+                  <h2>{nb(b.version.heading)}</h2>
+                  <p class="hint">
+                    <Cite cite={b.version.cite} url={b.version.url} /> {b.version.note}
+                  </p>
+                  {columns(b.groups, true)}
+                </section>
+              ))}
+            </>
+          )}
         </>
       ) : (
         <>
+          <p class="version-head">{nb(p.version.heading)}</p>
           <p class="hint">
             What the rule asks the record to show, with {v.side === 'offer' ? 'the offer’s' : 'this case’s'} figures
             {v.left.length > 0 && ` for ${chargesOf(v.live.map(x => x.id))}`}. Hearing on {nb(dayText(v.hearing))}:{' '}
-            {nb(p.version.name)}. <Cite cite={p.version.cite} url={p.version.url} />
-            {p.version.note && ' ' + p.version.note}
+            {rule(p.version)}
           </p>
-          <p class="hint">
-            A check here is a reminder. It does not show that the plea is valid.{' '}
-            {enter('Change the hearing or the agreement')}
+          {/* The key to the check marks: the same mark, then what it means. */}
+          <p class="hint key">
+            <i>
+              <Check size={14} strokeWidth={3} role="img" aria-label="A check mark means:" />
+            </i>{' '}
+            {CHECKED}
           </p>
+          <p class="hint">It does not show that the plea is valid. {enter('Change the hearing or the agreement')}</p>
           {lacks && <p class="notice stop">{nb(lacks)}</p>}
           <Taken t={taken} />
-          <div class="court-cols">
-            <div>{p.groups.slice(0, half).map(group)}</div>
-            <div>{p.groups.slice(half).map(group)}</div>
-          </div>
+          {columns(p.groups)}
         </>
       )}
       <p class="foot">

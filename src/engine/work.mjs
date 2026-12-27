@@ -120,19 +120,37 @@ const PERIOD = {
     one: 'At least 10 years, because of one earlier occasion of conviction for a mandatory-exclusion offense. Several counts on one occasion count once.',
     more: 'Permanent, because of two or more earlier occasions of conviction for a mandatory-exclusion offense.',
   },
+  /* A request for reinstatement waits for the end of a set term, 42 C.F.R. § 1001.3001(a), and a permanent exclusion has none. A reversal still ends it, § 1001.3005(a). */
+  FOREVER =
+    'A permanent exclusion has no end date, so there is no day on which to ask for reinstatement. If the conviction is reversed or vacated on appeal, the exclusion must be withdrawn, back to its first day. Another exclusion can still stand. Whether ARD without a guilty plea counts as a conviction is not settled.',
+  /* earlier: the answer itself, for the client’s sentence (app/plain.js). */
   period = (row, r) => {
-    const words = PERIOD[row.facts.earlierExclusions],
+    const earlier = row.facts.earlierExclusions,
+      words = PERIOD[earlier],
       [other = ''] = / For fraud or theft against another government program.*$/.exec(r.duration || '') || [];
-    return words ? { say: { duration: words + other } } : {};
+    return words ? { duration: words + other, earlier, ...(earlier === 'more' && { relief: FOREVER }) } : null;
+  },
+  /* Found on this charge, it is the same exclusion whether or not a rule names the offense, so it goes by one name. */
+  EXCLUDED = { title: 'Mandatory exclusion from Medicare and Medicaid for patient abuse' },
+  excluded = (row, r) => {
+    const say = { ...(row.facts.careLink === 'yes' && r.metBy === 'care' && EXCLUDED), ...period(row, r) };
+    return Object.keys(say).length ? { say } : {};
   };
+/* Whether the record is filed, for an offense that § 26(a) does not name. The comparison stays the Board’s, so the rule keeps its label and says what the answer leaves open. */
+const FILED = {
+  no: 'No filing reported. The § 26(a) record-filing condition remains open. Check again for a certified or exemplified record.',
+  yes: 'Filing reported. Verify the record and date. Review the offense analogy and Act 53 before advising on suspension or revocation.',
+  '': 'Confirm whether the Board received a certified or exemplified copy.',
+};
 const ACT_53 =
   '63 Pa.C.S. § 3113 and 18 Pa.C.S. § 9124(a.1)(3) do not call for an individual assessment first. No decision was found on that.';
 export const WORK = {
   bank: bank('bank', bankTime),
   'bank-program': bank('bank-program', programTime),
   /* 63 P.S. § 734.26(a): a listed conviction during the license term, and a certified record filed with the Board. Of the inchoate crimes it names conspiracy to defraud alone. */
-  auction: (s, row) => {
-    const f = row.facts;
+  auction: (s, row, r) => {
+    const f = row.facts,
+      like = s.inchoate && ['attempt', 'solicitation'].includes(f.attempted);
     if (f.licenseTerm === 'out')
       return {
         answer: 'no',
@@ -150,7 +168,8 @@ export const WORK = {
     ].filter(Boolean);
     return {
       answer: 'open',
-      ...(s.inchoate && ['attempt', 'solicitation'].includes(f.attempted) && { status: 'review' }),
+      ...(like && { status: 'review' }),
+      ...((like || r.status === 'review') && { say: { text: `${r.text} ${FILED[f.certified] || FILED['']}` } }),
       needs: missing.length ? missing.join(', and ') : ACT_53,
     };
   },
@@ -168,7 +187,7 @@ export const WORK = {
           status: 'depends',
           needs:
             'a summary offense is a “criminal offense” under 42 U.S.C. § 1320a-7(a)(2). The regulation reaches “any offense,” 42 C.F.R. § 1001.101(b), and no decision on a summary offense was checked',
-          ...period(row, r),
+          ...excluded(row, r),
         }
       : row.facts.careLink === 'yes'
       ? {
@@ -176,9 +195,9 @@ export const WORK = {
           status: 'yes',
           needs:
             'the offense, as an attempt, a solicitation or a conspiracy, still relates to neglect or abuse of a patient',
-          ...period(row, r),
+          ...excluded(row, r),
         }
-      : { answer: 'open', ...period(row, r) },
+      : { answer: 'open', ...excluded(row, r) },
   /* The other mandatory grounds have a tie of their own to test, but the same periods. */
-  exclusion: (s, row, r) => ({ answer: 'open', ...period(row, r) }),
+  exclusion: (s, row, r) => ({ answer: 'open', ...excluded(row, r) }),
 };

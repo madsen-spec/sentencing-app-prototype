@@ -104,11 +104,13 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       side: 'offer',
       offer: [charge('b1', 2034, {}, { count: '2' }), charge('b2', 430, {}, { count: '3' })],
     });
-  const FOUR = [
+  const ANSWER = [
     ['Standard range for the minimum', /^4–7 months/],
     ['Mandatory minimum', /^90 days/],
     ['Maximum', /^5 years/],
     ['Restrictive conditions (RC)', /if eligible/i],
+    /* The fine belongs to the same result, so it stands with it and not in a second list further down, since the repair of December 27 [C07]. 75 Pa.C.S. § 3804(c)(2)(ii); 18 Pa.C.S. § 1101(4). */
+    ['Fine', /^\$1,500 to \$10,000/],
   ];
   /* The labels and the figures beside them, from the top of the answer down to the row of scores. */
   const answer = (p, box) =>
@@ -146,7 +148,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         ),
       };
     }, box);
-  test('C04 C08 the answer stands before the five scores, with the same four labels on the charge page and in Court view', async () => {
+  test('C04 C08 the answer stands before the five scores, with the same labels on the charge page and in Court view', async () => {
     for (const [w, h, big, name] of EACH) {
       const p = await at(w, h, big);
       await seed(p, OFFER());
@@ -164,8 +166,8 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         const a = await answer(p, box),
           told = name + ', ' + where;
         assert.ok(a.first, told + ': the scores stand before the range');
-        assert.equal(a.rows.length, 4, told + ': ' + JSON.stringify(a.rows));
-        FOUR.forEach(([label, figure], i) => {
+        assert.equal(a.rows.length, ANSWER.length, told + ': ' + JSON.stringify(a.rows));
+        ANSWER.forEach(([label, figure], i) => {
           assert.ok(a.rows[i][0].startsWith(label), `${told}: ${label}, not ${a.rows[i][0]}`);
           assert.match(a.rows[i][1], figure, told + ': ' + label);
         });
@@ -344,6 +346,8 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         row: flat(row),
         column: flat(column).slice(-1),
         free: { cell: free(cell), row: free(row), column: free(column) },
+        /* How many points of the cell the header of its column covers. The middle of a cell can be free while its first line is not. */
+        covered: Math.max(0, Math.round(column.getBoundingClientRect().bottom - cell.getBoundingClientRect().top)),
         mark: { row: mark(row), column: mark(column) },
       };
     });
@@ -521,6 +525,8 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         assert.equal(await p.evaluate(() => document.activeElement.dataset.id), c.id, told);
         assert.deepEqual([c.row, c.column], [String(ogs), String(prs)], told);
         assert.deepEqual(c.free, { cell: true, row: true, column: true }, told);
+        /* The words above the table take one line or three, and the headers stand under them. The cell keeps clear of where the headers are now [December 27]. */
+        assert.ok(c.covered <= 1, `${told}: the header covers ${c.covered} points of the cell`);
       }
       await close(p);
     }
@@ -1025,9 +1031,10 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     );
     await again(p, OFFER());
     await tab(p, 'Case');
-    await p.locator('.case [data-id=edit-rows]').click();
-    /* The offer keeps the numbers of the filed charges, so the row is found by its name. */
-    const gone = await heard(p, () => p.getByRole('button', { name: /^Remove charge \d, Theft by unlawful/ }).click());
+    /* The offer keeps the numbers of the filed charges, so the row is found by its name. The way out stands on the row itself [C06]. */
+    const gone = await heard(p, () =>
+      p.getByRole('button', { name: /^Remove from offer, charge \d, Theft by unlawful/ }).click(),
+    );
     once(gone, ['Theft', 'removed from the offer', '5 years', '4 to 7 months', '90 days'], 'one charge out');
     assert.doesNotMatch(gone[0], /12 years|7 years/);
     once(

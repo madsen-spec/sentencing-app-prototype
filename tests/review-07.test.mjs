@@ -39,6 +39,12 @@ const matter = (what, more = {}) => ({ id: 'd' + ++n, kind: 'dui', what, state: 
       ),
     ),
   one = (id, history, o) => view(id, history, o).views[0],
+  /* A line and entries that contradict each other bring no figures until the lawyer settles which of the two is right (review-26.test.mjs). What the statute makes of the entries is still tested here, on the line as it is printed. */
+  asPrinted = (id, history = {}, o = {}) => {
+    const s = caseOf([charge(id)], { prs: '0', dates: { offense: D }, history, ...o });
+    return M.charge(s.charges[0], s.prs, 1, { ...M.aboutOf(s), reading: true });
+  },
+  held = x => !!(x.row.none && x.row.none.held),
   on = day => ({ dates: { offense: day } }),
   H1 = /earlier § 3802\(h\)\(1\) conviction/i,
   raised = x => x.info.branches.filter(b => H1.test(b.short)),
@@ -58,7 +64,7 @@ const result = (x, i = 0) => {
     r = x.ranges.find(r => r.id === b.id);
   return [
     b.grade || x.row.grade,
-    b.ogs || x.row.ogs,
+    b.ogsElse ? [b.ogs, b.ogsElse].sort().join(' or ') : b.ogs || x.row.ogs,
     at('maximum'),
     at('minimum'),
     at('fine'),
@@ -66,9 +72,11 @@ const result = (x, i = 0) => {
   ];
 };
 const usual = x => [x.row.grade, x.row.ogs, x.max, flat(x.min.text), x.fine, flat(x.range.words)];
-const RP = ', or restrictive probation',
+/* Corrected by hand on December 27, 2026, for accepted decision A04: the score of a result with a one-year minimum is 13, or 14 with the point for a later offense. Each stands with its own range, and neither is adopted. The figures of each score are the ones that stood here before. */
+const BOTH = '12 to 18 months with OGS 13, or 16 to 22 months with OGS 14',
+  RP = ', or restrictive probation',
   M1 = ['M-1', '9', '5 years', '90 days' + RP, '$1,500 to $10,000', '3 to 6 months'],
-  F3 = ['F-3', '13', '7 years', '1 year' + RP, '$2,500 to $15,000', '12 to 18 months'];
+  F3 = ['F-3', '13 or 14', '7 years', '1 year' + RP, '$2,500 to $15,000', BOTH];
 
 /* ---- the two results ---- */
 test('an ordinary second highest-rate DUI is a first-degree misdemeanor: 5 years, 90 days, $1,500 to $10,000', () => {
@@ -105,10 +113,11 @@ test('beside a theft of 7 years both maximum columns show 14 after an (h)(1) con
   assert.deepEqual(beside(v, 'maximum'), [['14 years', '14 years']]);
   /* The other way round it is the same. */
   assert.deepEqual(beside(view([THEFT, SECOND], h1()), 'maximum'), [['14 years', '14 years']]);
-  /* The theft has a range of 1 to 4 months: 12 to 18 and 1 to 4 make 13 to 22 in both columns. */
+  /* The theft has a range of 1 to 4 months: 12 to 18 and 1 to 4 make 13 to 22 in both columns, and 16 to 22 and 1 to 4 make 17 to 26. */
+  const sum = '13 to 22 months with OGS 13, or 17 to 26 months (1 year 5 months to 2 years 2 months) with OGS 14';
   assert.deepEqual(
     beside(v, 'range').map(l => l.map(flat)),
-    [['13 to 22 months', '13 to 22 months']],
+    [[sum, sum]],
   );
 });
 test('the two minimums are added in both columns too', () => {
@@ -125,19 +134,31 @@ test('a third offense runs after the others with or without an (h)(1) conviction
   assert.deepEqual(beside(view([THIRD, THEFT]), 'maximum'), [['17 years', '17 years']]);
 });
 test('a count that has to merge adds nothing', () => {
-  /* Homicide by vehicle while DUI takes in the DUI behind it, so the DUI is not counted a second time. */
-  const death = view([HOMICIDE, SECOND], h1());
-  assert.deepEqual(words(row(death, 'maximum')), ['10 years', '10 years']);
+  /* Changed December 27, 2026, finding D14: the crash is entered here. Before, two lines that nobody had tied to one crash were taken as one. */
+  const crash = id => charge(id, { event: 'A' });
+  /* Homicide by vehicle while DUI takes in the DUI behind it, so the DUI is not counted a second time. After an earlier DUI matter the death is § 3735(a)(1)(ii), a first-degree felony. */
+  const death = view([crash(1774), crash(SECOND)], h1());
+  assert.deepEqual(words(row(death, 'maximum')), ['20 years', '20 years']);
   assert.deepEqual(beside(death, 'maximum'), []);
+  /* With nothing entered it is § 3735(a)(1)(i), a second-degree felony. That line and an earlier conviction contradict each other. */
+  assert.deepEqual(words(row(view([crash(HOMICIDE), crash(SECOND)]), 'maximum')), ['10 years', '10 years']);
+  assert.ok(held(view([crash(HOMICIDE), crash(SECOND)], h1()).views[0]));
   /* Two DUI counts from one drive: one sentence, 7 years at most. */
   const same = view([charge(SECOND, { event: 'A' }), charge(1930, { event: 'A' })], h1());
   assert.deepEqual(beside(same, 'maximum'), [['7 years', '7 years']]);
 });
-/* No decision was found on § 3802(h)(1) with the DUI behind it. 42 Pa.C.S. § 9765 asks whether one offense holds every element of the other. */
-test('a count under § 3802(h)(1) and another DUI count from one drive: one sentence is counted, and the note says when both could be sentenced', () => {
+/* No decision was found on § 3802(h)(1) with the DUI behind it. 42 Pa.C.S. § 9765 asks whether one offense holds every element of the other.
+   Changed December 27, 2026, finding D14 and decision B04: with no decision for one sentence, a sentence on each comes first. 5 years, and 6 months more if they run one after the other. */
+test('a count under § 3802(h)(1) and another DUI count from one drive: a sentence on each, one sentence beside it, and the note says when both could be sentenced', () => {
   const v = view([charge(2727, { event: 'A' }), charge(FIRST, { event: 'A' })]),
     twin = v.views[1].twin;
-  assert.deepEqual(words(row(v, 'maximum')), ['5 years', '5 years']);
+  assert.deepEqual(words(row(v, 'maximum')), ['5 years', '5 years and 6 months']);
+  assert.deepEqual(
+    row(v, 'maximum')
+      .alts.filter(a => /merge/.test(a.if))
+      .map(a => [flat(a.if), ...words(a)]),
+    [['charges 1 and 2 merge', '5 years', '5 years']],
+  );
   assert.equal(twin.with, 1);
   assert.equal(twin.open, true);
   assert.match(
@@ -159,14 +180,17 @@ test('accepting diversion, or completing it, is not a conviction and raises noth
     ['accepted', { accepted: '2022-03-01' }],
     ['completed', { accepted: '2020-03-02', completed: '2021-06-15' }],
   ]) {
-    const v = view(SECOND, some(matter(what, days)));
-    assert.equal(raised(v.views[0]).length, 0, what);
+    const history = some(matter(what, days)),
+      line = asPrinted(SECOND, history);
+    assert.equal(raised(line).length, 0, what);
     assert.ok(
-      out(v).some(t => /ARD is not a conviction under § 3802\(h\)\(1\)/.test(t)),
+      out({ live: [line] }).some(t => /ARD is not a conviction under § 3802\(h\)\(1\)/.test(t)),
       what,
     );
-    /* And without a conviction this is no second offense either. */
-    const said = notes(v.views[0]).join(' | ');
+    /* And without a conviction this is no second offense either, so the count has no figures. */
+    const x = one(SECOND, history),
+      said = notes(x).join(' | ');
+    assert.ok(held(x), what);
     assert.match(said, /An ARD alone is not a prior offense/, what);
     assert.match(said, /Shifflett, 335 A\.3d 1158/, what);
   }
@@ -228,13 +252,17 @@ test('with nothing known, both results print on every surface', async () => {
       /1 year\b/,
       /\$1,500 to \$10,000/,
       /\$2,500 to \$15,000/,
-      /12 to 18 months/,
+      /* The open range is for the lawyer. The client reads that it is not settled [A04]. */
+      w === 'client' ? /it is not settled which guideline range applies to this DUI/ : /12 to 18 months/,
     ])
       assert.match(said[w], re, w);
   }
   for (const w of ['short', 'full']) assert.match(said[w], /With an earlier § 3802\(h\)\(1\) conviction/, w);
   assert.match(said.plea, /7 years if the earlier conviction is under § 3802\(h\)\(1\)/);
-  assert.match(said.plea, /12 to 18 months if the earlier conviction is under § 3802\(h\)\(1\)/);
+  assert.match(
+    flat(said.plea),
+    /12 to 18 months with OGS 13, or 16 to 22 months with OGS 14 if the earlier conviction is under § 3802\(h\)\(1\)/,
+  );
   assert.match(said.totals, /Ordinary maximum/);
 });
 test('the row on Case and the plea page name both minimums while the record is open, and only 90 days once it is known', async () => {
@@ -305,6 +333,8 @@ test('the ten years are counted back from the offense, and where their last day 
 test('the higher sentence reaches offenses from December 22, 2025, and none before', () => {
   /* The earlier conviction came after this offense, so it counts only if its sentence came before the one here: § 3806(a), (b)(1)(ii). */
   const from = sentencing => raised(one(SECOND, h1(), { dates: { offense: '2025-12-22', sentencing } }));
+  /* On the day itself the higher sentence is there at all. A date that is one day late takes it away. */
+  assert.equal(from('2026-09-15').length, 1);
   assert.equal(from('2026-09-15')[0].status, 'fits');
   assert.equal(from('')[0].status, 'open');
   assert.match(from('')[0].needs.join('; '), /day of sentencing here/);
@@ -336,8 +366,8 @@ test('the high rate or an accident: a first-degree misdemeanor with 90 days, and
   for (const id of [2021, 1970, 1987]) {
     const x = one(id);
     assert.equal(raised(x).length, 2, String(id));
-    assert.deepEqual(result(x, 0), ['M-1', '13', 'same', '1 year' + RP, 'same', '12 to 18 months'], String(id));
-    assert.deepEqual(result(x, 1).slice(0, 3), ['F-3', '13', '7 years'], String(id));
+    assert.deepEqual(result(x, 0), ['M-1', '13 or 14', 'same', '1 year' + RP, 'same', BOTH], String(id));
+    assert.deepEqual(result(x, 1).slice(0, 3), ['F-3', '13 or 14', '7 years'], String(id));
     assert.match(notes(x).join(' | '), /§§ 3803\(b\)\(3\) and \(a\)\(4\) both fit/, String(id));
   }
   /* One earlier conviction raises every DUI count of the case at once: 5 or 7 years here with the 10 of the other count, both after everything else. */
@@ -347,15 +377,12 @@ test('the high rate or an accident: a first-degree misdemeanor with 90 days, and
     ['17 years', '17 years'],
   ]);
 });
-test('a third highest-rate offense is a second-degree felony: 10 years, $25,000, a score of 14', () => {
+test('a third highest-rate offense is a second-degree felony: 10 years, $25,000, a score of 13 or 14', () => {
   for (const id of [THIRD, 1951, 2057, 2114])
-    assert.deepEqual(
-      result(one(id)),
-      ['F-2', '14', '10 years', 'same', '$2,500 to $25,000', '16 to 22 months'],
-      String(id),
-    );
+    assert.deepEqual(result(one(id)), ['F-2', '13 or 14', '10 years', 'same', '$2,500 to $25,000', BOTH], String(id));
   /* Two earlier matters: with one of them entered, the other can still be the one. */
-  const half = one(THIRD, ordinary());
+  const half = asPrinted(THIRD, ordinary());
+  assert.ok(held(one(THIRD, ordinary())), 'until the other one is entered');
   assert.equal(raised(half)[0].status, 'open');
   assert.match(raised(half)[0].needs.join('; '), /other earlier conviction/);
   assert.equal(raised(one(THIRD, some(matter('dui', OLD), matter('h1', AFTER))))[0].status, 'fits');
@@ -390,25 +417,18 @@ test('a passenger under 18 makes it a third-degree felony at every level, and ke
     '$1,500 to $10,000' + more,
     '3 to 6 months',
   ]);
-  assert.deepEqual(result(one(2035)), [
-    'F-3',
-    '13',
-    '7 years',
-    '1 year' + RP,
-    '$2,500 to $15,000' + more,
-    '12 to 18 months',
-  ]);
+  assert.deepEqual(result(one(2035)), ['F-3', '13 or 14', '7 years', '1 year' + RP, '$2,500 to $15,000' + more, BOTH]);
   /* A second violation with a passenger adds one month: § 3804(c.1)(2)(ii). */
   const again = result(one(2036));
   assert.equal(again[3], '1 year and 1 month' + RP);
-  assert.equal(again[5], '13 to 18 months');
+  assert.equal(again[5], '13 to 18 months with OGS 13, or 16 to 22 months with OGS 14');
   /* Whether § 3804(c.1)(3) adds six months to two years here is said, not counted. */
   assert.match(notes(one(2035)).join(' | '), /6 months to 2 years more/);
   /* A third general-impairment offense with a passenger is that felony either way. */
   for (const id of [1935, 1936, 1937]) assert.equal(raised(one(id)).length, 0, String(id));
 });
 test('a line graded by an earlier homicide by vehicle keeps its felony, and the higher minimum is still shown', () => {
-  assert.deepEqual(result(one(2037)), ['F-3', '13', 'same', '1 year' + RP, '$2,500 to $15,000', '12 to 18 months']);
+  assert.deepEqual(result(one(2037)), ['F-3', '13 or 14', 'same', '1 year' + RP, '$2,500 to $15,000', BOTH]);
   assert.deepEqual(result(one(1933)).slice(0, 5), ['F-3', '9', 'same', '10 days' + RP, '$500 to $5,000']);
   assert.equal(raised(one(1938)).length, 0);
 });
@@ -435,8 +455,8 @@ test('a first offense under § 3802(h)(1) keeps its own figures, and does not fo
 });
 test('a second one has the next minimum and runs after the others, and its grade is shown both ways', () => {
   const x = one(2727);
-  assert.deepEqual(result(x, 0), ['M-1', '13', 'same', '1 year' + RP, '$2,500 to $10,000', '12 to 18 months']);
-  assert.deepEqual(result(x, 1).slice(0, 3), ['F-3', '13', '7 years']);
+  assert.deepEqual(result(x, 0), ['M-1', '13 or 14', 'same', '1 year' + RP, '$2,500 to $10,000', BOTH]);
+  assert.deepEqual(result(x, 1).slice(0, 3), ['F-3', '13 or 14', '7 years']);
   assert.deepEqual(beside(view([2727, THEFT]), 'maximum'), [
     ['12 years', '12 years'],
     ['14 years', '14 years'],
@@ -452,7 +472,11 @@ test('a second one has the next minimum and runs after the others, and its grade
   assert.deepEqual(result(older).slice(0, 5), F3.slice(0, 5));
 });
 test('a charge under § 3802(h)(1) needs a program that was completed no more than ten years before, and says so when none fits', () => {
-  const said = (history, day = D, id = 2727) => notes(one(id, history, on(day))).join(' | '),
+  const said = (history, day = D, id = 2727) => {
+      const t = notes(asPrinted(id, history, on(day))).join(' | ');
+      assert.equal(!!one(id, history, on(day)).row.none, WRONG.test(t), 'no figures where the line does not fit');
+      return t;
+    },
     ended = completed => some(matter('completed', { accepted: '2015-03-02', completed })),
     WRONG = /This line does not fit what you entered/;
   assert.doesNotMatch(said({}), WRONG);
@@ -483,7 +507,11 @@ test('a completed program and a new DUI: the note says that § 3802(h)(1) can be
 
 /* ---- does the line fit what was entered? ---- */
 test('the entered matters are counted against the number the line prints', () => {
-  const said = (id, history) => notes(one(id, history)).join(' | '),
+  const said = (id, history) => {
+      const t = notes(asPrinted(id, history)).join(' | ');
+      assert.equal(held(one(id, history)), /comes to/.test(t), 'no figures where the number does not fit');
+      return t;
+    },
     two = some(
       matter('dui', OLD),
       matter('dui', { ...OLD, offense: '2021-02-01', convicted: '2021-07-06', sentenced: '2021-07-06' }),
@@ -552,7 +580,7 @@ test('where an entry leaves the number open, the line says that its own figures 
 
 /* Item 6, question 6-5. § 3806(a) counts “any conviction” with a judgment of sentence. Whether two from one drive are one prior offense or two is open, so the number stays open. */
 test('two earlier convictions from one drive are one prior offense for sure, and two only perhaps', () => {
-  const said = (id, history) => notes(one(id, history)).join(' | '),
+  const said = (id, history) => notes(asPrinted(id, history)).join(' | '),
     pair = (more = {}) => some(matter('dui', OLD), matter('dui', { ...OLD, ...more })),
     WHICH = /Still missing: whether two convictions with the same offense date count as one prior offense or as two\./;
   for (const id of [SECOND, THIRD]) {
@@ -560,6 +588,10 @@ test('two earlier convictions from one drive are one prior offense for sure, and
     assert.doesNotMatch(said(id, pair()), /comes to/);
   }
   assert.match(said(FIRST, pair()), /comes to at least one prior offense, so this is not a first offense/);
+  assert.deepEqual(
+    [FIRST, SECOND, THIRD].map(id => held(one(id, pair()))),
+    [true, false, false],
+  );
   /* Another day, or a day nobody entered: two matters. */
   assert.match(
     said(SECOND, pair({ offense: '2019-03-03' })),
@@ -580,11 +612,16 @@ test('the higher result keeps the choice of restrictive DUI probation, and never
 });
 test('the source of the score is named, and the range is not called final', () => {
   const said = notes(one(SECOND)).join(' | ');
-  assert.match(said, /Score 13 comes from the DUI omnibus table for a one-year minimum/);
+  /* Corrected by hand on December 27, 2026, for accepted decision A04: both scores are named, and neither is adopted. */
+  assert.match(said, /Guideline score needs confirmation\. The two ranges illustrate different assumptions\./);
+  assert.match(
+    said,
+    /OGS 13 is the DUI omnibus score for a one-year minimum\. OGS 14 adds the point for a later offense\./,
+  );
   assert.match(said, /204 Pa\. Code §§ 303a\.3\(a\)\(4\), 303a\.11\(c\)/);
-  assert.match(said, /The Commission has not listed this offense\. Confirm it before relying on the range\./);
-  assert.match(notes(one(THIRD)).join(' | '), /Score 14/);
-  assert.doesNotMatch(notes(one(1930)).join(' | '), /omnibus table for a one-year minimum/);
+  assert.match(said, /Neither is an adopted score\. .*The Commission has not listed this offense\./);
+  assert.match(notes(one(THIRD)).join(' | '), /OGS 14 adds the point/);
+  assert.doesNotMatch(notes(one(1930)).join(' | '), /omnibus (?:table|score) for a one-year minimum/);
 });
 test('the DUI result borrows no words from the rules on repeat offenders', async () => {
   for (const [history, prs] of [
@@ -668,10 +705,17 @@ test('the second result is data as well: its grade, score, limits, range, fine a
     assert.equal(more.length, 0);
     assert.equal(c.status, status);
     assert.equal(c.grade, 'F-3');
-    assert.deepEqual(c.score, { gravity: '13', prior: '0' });
+    /* Corrected by hand on December 27, 2026, for accepted decision A04: the score of this result is 13 or 14, each with its own range, and neither is adopted. */
+    assert.equal(c.score, undefined);
+    assert.deepEqual(
+      c.either.map(e => [e.score.gravity, e.score.prior, e.range.from.n, e.range.to.n, e.range.from.unit]),
+      [
+        ['13', '0', 12, 18, 'months'],
+        ['14', '0', 16, 22, 'months'],
+      ],
+    );
     assert.deepEqual(c.maximum, { n: 7, unit: 'years' });
     assert.deepEqual(c.minimum, { n: 1, unit: 'years' });
-    assert.deepEqual([c.range.from.n, c.range.to.n, c.range.from.unit], [12, 18, 'months']);
     assert.deepEqual(c.fine, { from: 2500, to: 15000 });
     assert.match(c.order.source, /3804\(c\.2\)/);
     assert.equal(c.order.after, 'all');
@@ -796,8 +840,8 @@ test('before December 22, 2025 only two earlier matters bring seven years', () =
   assert.deepEqual(sevens(one(DEATH, {}, on('2025-12-22'))).length, 2);
 });
 test('one fact reaches both counts: after an (h)(1) conviction the death is at least seven years, and a DUI from another drive is one more after it', () => {
-  /* The DUI that caused the death is part of that crime and merges, 42 Pa.C.S. § 9765, so it adds nothing. */
-  const same = view([SECOND, DEATH], h1());
+  /* The DUI that caused the death is part of that crime and merges, 42 Pa.C.S. § 9765, so it adds nothing. The crash is entered here since December 27, 2026, finding D14. */
+  const same = view([charge(SECOND, { event: 'A' }), charge(DEATH, { event: 'A' })], h1());
   assert.deepEqual(beside(same, 'minimum'), [['7 years', '7 years']]);
   assert.deepEqual(words(row(same, 'maximum')), ['20 years', '20 years']);
   /* A DUI from another drive has a sentence of its own: seven years and one, 20 years and seven, § 3804(c.2). Without the (h)(1) conviction it can run at the same time. */
@@ -820,7 +864,11 @@ test('one fact reaches both counts: after an (h)(1) conviction the death is at l
   );
 });
 test('a homicide line that does not fit the entered matters says so', () => {
-  const said = (id, history) => notes(one(id, history)).join(' | ');
+  const said = (id, history) => notes(asPrinted(id, history)).join(' | ');
+  assert.deepEqual(
+    [one(HOMICIDE, ordinary()), one(DEATH, NONE), one(HOMICIDE, NONE), one(DEATH, ordinary())].map(held),
+    [true, true, false, false],
+  );
   assert.match(
     said(HOMICIDE, ordinary()),
     /first-degree felony with up to 20 years, and at least 5 years for each death/,

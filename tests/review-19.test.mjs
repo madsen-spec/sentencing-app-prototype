@@ -48,7 +48,19 @@ const words = (id, re) =>
   assert.match(Registry.recordOf(place[id]).cite + ' ' + Registry.recordOf(place[id]).desc, re, id);
 
 /* ---- (a) the table ---- */
-const EVENTS = ['offense', 'hearing', 'plea', 'sentencing', 'license', 'release', 'filing', 'program', 'now'],
+/* suspicion: the day on which a mandated reporter had cause to suspect someone. Since Act 87 of 2026 was read (December 27, 2026) it decides that act, and the offense date does not. */
+const EVENTS = [
+    'offense',
+    'hearing',
+    'plea',
+    'sentencing',
+    'license',
+    'release',
+    'filing',
+    'program',
+    'suspicion',
+    'now',
+  ],
   STATUS = [
     'in force',
     'future',
@@ -123,7 +135,8 @@ test('the known changes are in the table, each with the event that decides it', 
     ['act-75-2026-point', '2026-12-21', 'offense'],
     ['act-18-2026', '2026-12-26', 'offense'],
     ['rule-590-2027', '2027-01-01', 'hearing'],
-    ['act-87-2026', '2027-01-20', 'offense'],
+    /* 23 Pa.C.S. § 6311(e): the duty arises with “reasonable cause to suspect.” The act was read on December 27, 2026. Before that this row said “offense,” which no text supports. */
+    ['act-87-2026', '2027-01-20', 'suspicion'],
     ['act-84-2026', '2027-04-20', 'plea'],
     ['act-84-2026-program', '2027-04-20', 'program'],
     ['fdic-amounts-2027', '2027-10-01', 'plea'],
@@ -596,38 +609,29 @@ test('separate days for the license, the release and the sentence decide separat
 });
 
 /* ---- (c) a change that this copy does not hold, or has not checked ---- */
-test('an act that could not be opened leaves no definite result from its first day', async () => {
-  /* Act 87 of 2026, approved October 22, 2026, 90 days: title, date and period from the official list, the text not opened. */
-  const v = d => one('L1189', d ? { offenseDate: d } : {}),
-    id = 'educator-founded-report';
-  assert.ok(ruleOf(v('2027-01-19'), id));
-  assert.equal(ruleOf(v('2027-01-19'), id).change || null, null);
-  const m = ruleOf(v('2027-01-20'), id);
-  assert.equal(m.status, 'review');
-  assert.equal(m.change.state, 'crosses');
-  assert.match(m.change.text, /does not hold the later text/);
-  assert.match(m.change.text, /January 20, 2027/);
-  /* 12 C.F.R. § 314.1(b)(2): the amounts are adjusted on October 1, 2027, and the later amounts are not known. */
-  const bank = d =>
-    ruleOf(
-      M.caseView(caseOf([charge(595)], { dates: { hearing: d }, profile: { jobs: ['banking'] } })),
-      'banking-dishonesty-misdemeanor',
-    );
+test('a later text that this copy does not hold leaves no definite result from its first day', async () => {
+  /* 12 C.F.R. § 314.1(b)(2): the amounts are adjusted on October 1, 2027, and the later amounts are not known.
+     Until December 27, 2026 this test also used Act 87 of 2026, which nobody had opened. It has been read since. It goes by the day of a suspicion and leaves line L1189 and the rules on a founded report alone (review-42.test.mjs). */
+  const at = d =>
+      caseOf([charge(595)], { dates: { hearing: d }, profile: { licensed: true, boards: ['job:banking'] } }),
+    bank = d => ruleOf(M.caseView(at(d)), 'banking-dishonesty-misdemeanor');
   assert.equal(bank('2027-09-30').change || null, null);
   assert.equal(bank('2027-10-01').status, 'review');
+  assert.equal(bank('2027-10-01').change.state, 'crosses');
+  assert.match(bank('2027-10-01').change.text, /does not hold the later text/);
   assert.match(bank('2027-10-01').change.text, /October 1, 2027/);
-  const said = await everywhere(caseOf([line('L1189', { offenseDate: '2027-01-20' })]));
-  for (const k of ['short', 'full']) assert.match(said[k], /January 20, 2027, by the day of the offense/, k);
-  assert.match(said.client, /Part of this law changes on January 20, 2027\. Ask your lawyer before you rely on it/);
+  const said = await everywhere(at('2027-10-01'));
+  for (const k of ['short', 'full']) assert.match(said[k], /October 1, 2027, by the day of the plea or verdict/, k);
+  assert.match(said.client, /Part of this law changes on October 1, 2027\. Ask your lawyer before you rely on it/);
 });
 test('the preview of a report begins with what may not be relied on, right below its figures', async () => {
   const { outputOf } = await server.ssrLoadModule('/src/app/output.js'),
     says = (s, kind) => outputOf(kind, s, M.caseView(s)).risks.map(flat);
   for (const kind of ['short', 'full', 'client']) {
-    /* Act 87 of 2026 takes effect on January 20, 2027, and nobody has read it. */
-    const day = d => says(caseOf([charge(1189)], { now: '2027-01-25T10:00', dates: { offense: d } }), kind);
-    assert.match(day('2027-01-20')[0], /January 20, 2027.*This app does not hold the law for that day/, kind);
-    assert.doesNotMatch(day('2027-01-19').join(' '), /does not hold the law/, kind);
+    /* The amounts for bank work change on October 1, 2027, and nobody can know them yet. Act 87 of 2026, which stood here, has been read since. */
+    const day = d => says(caseOf([charge(595)], { now: '2027-10-05T10:00', dates: { hearing: d } }), kind);
+    assert.match(day('2027-10-01')[0], /October 1, 2027.*This app does not hold the law for that day/, kind);
+    assert.doesNotMatch(day('2027-09-30').join(' '), /does not hold the law/, kind);
     /* An offense from before the Eighth Edition beside one that it covers. */
     const old = says(
       caseOf([charge(98), charge(430, { offenseDate: '2023-12-31' })], { dates: { offense: '2024-06-01' } }),
@@ -741,7 +745,13 @@ test('a change that touches no output marks nothing', async () => {
 });
 test('a change this app does not state is listed and marks no rule', () => {
   const none = TABLE().changes.filter(c => c.held === 'none');
-  assert.deepEqual(none.map(c => c.id).sort(), ['act-36-2026-early', 'act-46-2026', 'act-89-2026', 'marijuana-2026']);
+  assert.deepEqual(none.map(c => c.id).sort(), [
+    /* Act 46 of 2026, unlawful towing, has lines of its own since December 27, 2026 (review-42.test.mjs). 56 Pa.B. 8223 is a records rule that no figure turns on. */
+    'act-36-2026-early',
+    'act-89-2026',
+    'dhs-records-2026',
+    'marijuana-2026',
+  ]);
   for (const c of none) assert.deepEqual([c.rules, c.lines], [[], []], c.id);
   /* 91 Fed. Reg. 22714 (Apr. 28, 2026) moved state-licensed medical marijuana to Schedule III. */
   assert.match(change('marijuana-2026').what, /This app does not say what that means/);
@@ -1141,7 +1151,8 @@ test('a decision under review, a proposed rule and an act that was not opened sa
     ['Commonwealth v. Goodwin, 2026 PA Super 54', 'en banc pending'],
     ['Commonwealth v. Jones, 2026 PA Super 283, slip op. 18', 'further review open'],
     ['In re Tarselli, 2026 PA Super 284', 'further review open'],
-    ['Act 87 of 2026', 'not opened'],
+    /* Act 87 of 2026 stood here until it was read on December 27, 2026. */
+    ['56 Pa.B. 8223 (December 26, 2026)', 'not opened'],
     ['37 Pa. Code § 80.1, 56 Pa.B. 6490', 'proposed'],
   ])
     assert.equal(labelOf(cite), label, cite);
@@ -1168,14 +1179,15 @@ test('a decision under review, a proposed rule and an act that was not opened sa
         );
 });
 test('an act that could not be opened is never proof that nothing changed', async () => {
-  const c = change('act-87-2026');
+  /* The records rule of the Department of Human Services, 56 Pa.B. 8223. Act 87 of 2026 stood here until it was read on December 27, 2026. */
+  const c = change('dhs-records-2026');
   assert.equal(c.authority[0].status, 'not opened');
-  assert.equal(c.held, 'before');
+  assert.equal(c.held, 'none');
   assert.match(c.verified.by, /was not opened/);
+  assert.match(c.what, /It was not opened for this copy/);
   const { judge, known } = await Cur(),
-    k = known().changes.find(x => x.id === 'act-87-2026');
-  assert.equal(judge(k, { offense: '2027-01-20' }).state, 'crosses');
-  assert.equal(judge(k, { offense: '2027-01-19' }).state, 'good');
+    k = known().changes.find(x => x.id === 'dhs-records-2026');
+  assert.notEqual(judge(k, {}).state, 'good', 'the app never says that this law is covered');
 });
 test('how far a federal source had been published is stated, and is not read as “no change”', async () => {
   const { lagOf } = await Cur(),
@@ -1398,12 +1410,12 @@ test('reentry supervision: twelve months after a total minimum of four years, wi
   assert.match(all.short + all.full, /total minimum in state prison is four years or more/);
   assert.match(all.client, /If the Parole Board grants you parole during that same time in prison/);
 });
-test('the towing offense that this app has no line for is named', () => {
-  /* 18 Pa.C.S. § 7332, Act 46 of 2026, in force December 17, 2026: fines only, no grade. */
+test('the towing offense is named with what the statute leaves out', () => {
+  /* 18 Pa.C.S. § 7332, Act 46 of 2026, in force December 17, 2026: fines only, no grade. The Commission has no line for it. Since December 27, 2026 the app has its fines (review-42.test.mjs), and until then this test asked for a note that it had none. */
   assert.ok(!M.getIndex().list.some(e => /§ 7332/.test(e.cite)));
   assert.match(
     JSON.parse(read('rules/sentencing.json')).coverage,
-    /unlawful towing, 18 Pa\.C\.S\. § 7332, in effect since December 17, 2026/,
+    /Unlawful towing, 18 Pa\.C\.S\. § 7332, in effect since December 17, 2026, is here with its fines.*states no grade and no jail term/,
   );
 });
 test('the guide says that earlier revocations count and that a sentence needs its findings', () => {

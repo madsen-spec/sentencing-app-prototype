@@ -1,7 +1,7 @@
 /* The scores for offenses that the Commission does not list, 204 Pa. Code § 303a.11: on the matrix, and as the warning before one is chosen. The figures and the law behind them are in engine/omnibus.mjs and the calculator. */
 import { useState } from 'preact/hooks';
 import { Logic, nb } from '../model.js';
-import { AMENDED, CLASSES, DEFAULT_GROUP, INFLUENCE, ONLY_UNLISTED, STEPS } from '../../engine/omnibus.mjs';
+import { AMENDED, CLASSES, DEFAULT_GROUP, INFLUENCE, NO_SCORE, ONLY_UNLISTED, STEPS } from '../../engine/omnibus.mjs';
 import { Cite, Fold } from '../ui.jsx';
 
 const NAMES = {
@@ -80,6 +80,7 @@ export function UnlistedScores() {
 export const WhenUnlisted = () => (
   <div class="foot top">
     <Said n={ONLY_UNLISTED} />
+    <Said n={NO_SCORE} />
   </div>
 );
 export const UnlistedNotes = () => (

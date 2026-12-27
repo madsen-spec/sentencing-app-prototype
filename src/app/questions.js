@@ -5,6 +5,7 @@
  *   kind: 'choice' with options, 'age' in whole years, 'months', 'date', 'money' in dollars, 'hours', 'level' for an alcohol level such as .159
  */
 import { DRUG_COUNT, REMOVAL_COUNT, WORK_COUNT } from './asks.js';
+import { SAYS } from '../engine/accepted.mjs';
 import { COUNTIES, ELSEWHERE } from '../engine/risks.mjs';
 export const UNKNOWN = ['', 'Not known'];
 export const YESNO = [['yes', 'Yes'], ['no', 'No'], UNKNOWN];
@@ -149,6 +150,14 @@ export const COUNT = {
     why: 'Either this or an intent to cause substantial harm makes it a third-degree misdemeanor.',
     cite: '18 Pa.C.S. § 5503(b)',
   },
+  priorOrder: {
+    kind: 'choice',
+    options: YESNO,
+    label:
+      'Had the person already violated a § 6108 protection order that involves the same victim, family or household member?',
+    why: 'If so, the offense is one degree higher, a third-degree misdemeanor in place of a summary offense. An order that is only in force does not count.',
+    cite: '18 Pa.C.S. § 2709(c)(3)',
+  },
   retailValue: {
     kind: 'money',
     label: 'Price of the merchandise',
@@ -172,8 +181,8 @@ export const COUNT = {
     kind: 'choice',
     options: [UNKNOWN, ['ordinary', 'Other merchandise'], ['firearm', 'A firearm'], ['vehicle', 'A motor vehicle']],
     label: 'What was taken?',
-    why: 'A firearm or a motor vehicle makes it a third-degree felony at any price.',
-    cite: '18 Pa.C.S. § 3929(b)(1)(v)',
+    why: 'A firearm or a motor vehicle makes it at least a third-degree felony at any price. In the theft of a firearm no points are added for a deadly weapon.',
+    cite: '18 Pa.C.S. § 3929(b)(1)(v); 204 Pa. Code § 303a.3(b)(5)(i)(C)(VIII)',
   },
   /* What a fine can be measured by (engine/fines.mjs). A question with `after` waits until another answer brings it up, and leaves the page when that answer means it is not used. */
   gainStatus: {
@@ -229,6 +238,20 @@ export const COUNT = {
     label: 'Was written notice given within 72 hours?',
     why: 'Notice in the 72nd hour is still in time.',
     cite: '23 Pa.C.S. § 6344.3(g)(1)',
+  },
+  compelled: {
+    kind: 'choice',
+    options: YESNO,
+    label: 'Did the person compel someone to engage in or promote prostitution?',
+    why: 'Compulsion makes this a third-degree felony, even on a first or second offense.',
+    cite: '18 Pa.C.S. § 3027(c)(1)(i)(B)',
+  },
+  inCare: {
+    kind: 'choice',
+    options: YESNO,
+    label: 'Was the one promoted the person’s spouse, child or ward, or someone the person was responsible for?',
+    why: 'That makes it a third-degree felony too, even on a first or second offense. It means anyone for whose care, protection or support the person is responsible. The family question for the score is wider and does not answer this.',
+    cite: '18 Pa.C.S. § 3027(c)(1)(i)(C)',
   },
   mcarePrior: {
     kind: 'choice',
@@ -318,6 +341,52 @@ export const HOW = [
   ['ard', 'ARD or another diversion'],
   ['vacated', 'Conviction vacated or overturned'],
 ];
+/* The reasons for which one charge can have a score of its own [A05]. label: in the list of choices. said: after “score 0 for this charge only,”. of: only a charge that raises this question has the choice. */
+const RULE = '204 Pa. Code § 303a.4(b)';
+export const OWN_WHY = [
+  {
+    id: 'outDui',
+    of: 'outDui',
+    label: 'Earlier DUI convictions left out',
+    said: 'earlier DUI convictions left out',
+    cite: RULE + '(4)(ii)',
+  },
+  {
+    id: 'outRaiser',
+    of: 'outRaiser',
+    label: 'The conviction that raised this charge left out',
+    said: 'the conviction that raised this charge left out',
+    cite: RULE + '(4)(i)',
+  },
+  {
+    id: 'outBan',
+    of: 'outBan',
+    label: 'The conviction behind the ban left out (open question)',
+    said: 'the conviction behind the ban left out, an open question under',
+    cite: RULE + '(4)(i)',
+  },
+  {
+    id: 'lapsed',
+    label: 'A lapsed conviction left out',
+    said: 'a lapsed conviction left out',
+    cite: RULE + '(4)(iii), (c)',
+  },
+  {
+    id: 'later',
+    label: 'A conviction not before this offense left out',
+    said: 'a conviction that did not come before this offense left out',
+    cite: RULE + '(1)',
+  },
+  { id: 'compare', label: 'Only to compare another score', said: 'entered only to compare', cite: '' },
+  {
+    id: 'other',
+    label: 'Another reason, kept in the file',
+    said: 'for another reason, which belongs in the file',
+    cite: '',
+  },
+];
+export const reasonOf = id => OWN_WHY.find(r => r.id === id) || null;
+
 /* What an earlier DUI matter was, and what is asked about each kind (src/engine/dui-priors.mjs). Each fits the closed field on a phone. */
 export const DUI_WHY =
   'Section 3802(h)(1) is DUI after a diversion program such as ARD. It took effect on December 22, 2025.';
@@ -398,6 +467,13 @@ export const PROGRAM = {
   label: 'Day of acceptance into ARD or another program',
   why: 'Decides a new fee where a program ends the case without a conviction.',
   cite: 'Act 84 of 2026, §§ 2, 3, 10',
+};
+/* For a mandated reporter. It is never the day of the offense, of a charge or of a report. */
+export const SUSPICION = {
+  kind: 'date',
+  label: 'Day on which the person, as a mandated reporter, had cause to suspect someone',
+  why: 'Decides whether the wider duty to report applies. The day of the offense, of the charge or of a report does not.',
+  cite: '23 Pa.C.S. § 6311(e); Act 87 of 2026, § 3',
 };
 /* The plea hearing. A blank is not a no. */
 export const PLEA = {
@@ -501,12 +577,14 @@ const ORDER = [
           ['civil', 'Civil petition'],
           UNKNOWN,
         ],
+        why: 'This decides which court has the case and which dates run. A private complaint and a charge by the police are criminal contempt.',
+        cite: '23 Pa.C.S. §§ 6113, 6113.1, 6114.1',
       },
     ],
     ['kind', 'Kind of order it is about', { options: KINDS }],
-    ['economic', 'Only support or other money terms were broken', {}],
+    ['economic', 'Only support or other money terms were broken', { if: k => k.how !== 'civil' }],
     ['order', 'County that entered the order', { options: PLACES }],
-    ['violation', 'County where it is said to have been broken', { options: PLACES }],
+    ['violation', 'County where it is said to have been broken', { options: PLACES, if: k => k.how !== 'civil' }],
     ['filed', 'Day it was filed', { day: true }],
     [
       'approval',
@@ -585,18 +663,29 @@ const ORDER = [
       { day: true, why: 'The license is due within five days of it.', if: r => r.carry !== 'no' },
     ],
   ];
+/* Who the victim was to the person, for the 24 hours after a conviction. The first four are the ties that both laws name (engine/risks.mjs). WIDER_ANSWER is an answer of an earlier version, which took in more than those. It is offered only where it stands. */
 const WHO = [
-  ['family', 'Family, or lived with the person'],
-  ['dating', 'Dating partner only'],
-  ['none', 'None of these'],
-  UNKNOWN,
-];
+    ['spouse', 'Spouse or former spouse'],
+    ['coparent', 'Other parent of the person’s child'],
+    ['child', 'The person’s child or ward'],
+    ['home', 'Live-in partner or partner’s child'],
+    ['dating', 'Serious dating partner only'],
+    ['other', 'Another relative, or a housemate'],
+    ['none', 'None of these'],
+    UNKNOWN,
+  ],
+  WIDER_ANSWER = ['family', 'Family or household, tie not entered'];
+/* What is said before the facts of a private answer are asked. The form of a custody case is about the household too, and serving it and filing it have a date each [B09]. */
+export const RISK_LEAD = { custody: SAYS.B09 };
 /* What is asked under three of the private answers, and who the victim of a charge was. county: the question, its options, and what it is not. */
 export const RISK = {
   gun: GUN,
   custody: CUSTODY,
   orders: ORDER,
   contempts: CONTEMPT,
-  victim: WHO,
+  victim: [...WHO, WIDER_ANSWER],
+  victimOf: v => (v === WIDER_ANSWER[0] ? [WIDER_ANSWER, ...WHO] : WHO),
+  victimWhy:
+    'The score asks about a wider group. Here only these ties count, now or in the past. A sibling, another relative or a housemate alone does not.',
   county: ['County of this criminal case', HOME, 'It is not taken for the county of an order or of a violation.'],
 };

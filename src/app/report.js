@@ -14,6 +14,7 @@ import {
   earlierKinds,
   earlierText,
   rangeAltName,
+  scoreSpan,
   rangeAltText,
   floorsBeside,
   linesOf,
@@ -24,6 +25,7 @@ import {
   chargesOf,
   whose,
   maxNote,
+  needsLead,
   needsOf,
   bareNote,
   scoreNote,
@@ -41,14 +43,20 @@ import {
   whole,
   basisOf,
   isContempt,
+  isDui,
   isSummary,
   onlyIf,
   outside,
   provisional,
+  filedAs,
+  filedText,
+  filedForClient,
 } from './model.js';
 import { figureSources } from '../engine/notes.mjs';
-import { MIXED } from '../engine/scenarios.mjs';
-import { isLater } from '../engine/risks.mjs';
+import { Limits } from '../engine/index.mjs';
+import { doubtOf, eitherOf, isMixed } from '../engine/scenarios.mjs';
+import { isLater, isPressing } from '../engine/risks.mjs';
+import { SAME_INCIDENT } from '../engine/events.mjs';
 import { clientBlocks } from './risks.js';
 import {
   tell,
@@ -56,14 +64,15 @@ import {
   rangeWords,
   clientRange,
   standIn,
-  CLOSED,
-  UNCOMPARED,
+  closedFor,
+  uncomparedFor,
   NO_CRIME,
   clientMinimum,
   clientNotes,
   clientLines,
   clientOffer,
   clientName,
+  clientCharges,
   clientFacts,
   clientAlt,
   clientRangeAlt,
@@ -71,7 +80,7 @@ import {
   led,
   wordsFor,
 } from './plain.js';
-import { STATUS, RANK, JOBS, subjectOf } from './areas.js';
+import { STATUS, RANK, JOBS, LEADS, subjectOf } from './areas.js';
 import { cited as labeled, clientSources, sourcesLine } from './currency.js';
 import {
   authority,
@@ -82,8 +91,12 @@ import {
   ruleChanges,
   ruleFoot,
   ruleStatus,
+  RECORDS,
+  filedCheck,
+  firstChecks,
   stampWords,
 } from './paper.js';
+import { isHeld, readingName } from './misfit.js';
 import { version } from './approval.js';
 import { EARLIER } from './questions.js';
 import { omitted } from './output.js';
@@ -93,13 +106,14 @@ import {
   apartForClient,
   endedForClient,
   endedLines,
+  scopeLine,
   lastingFor,
   outOfTotals,
   standing,
   twinLine,
 } from './ended.js';
 import { sharePdf } from './platform.js';
-import { clientWords } from './immigration.js';
+import { asksOn, clientWords } from './immigration.js';
 import { leftAside } from './settle.js';
 import { grouped, tagger } from './tags.js';
 import { linksOf } from './reading.js';
@@ -185,6 +199,21 @@ const paper = t =>
 
 const EDITION = 'Guidelines, 8th Edition, for offenses on or after January 1, 2024. 204 Pa. Code Ch. 303a.';
 const ORDER = ['maximum', 'range', 'probation', 'minimum', 'fine'];
+/* Long answers of a table, divided into the figure and what goes with it. */
+const CELL = [
+  /^(Set by the court) (after .+)$/,
+  /^(No automatic life without parole); (.+)$/,
+  /^((?:Up to |\$[\d,]+ to )\$[\d,]+), (or a larger amount .+)$/,
+];
+const PROOF_TOO = 'A higher minimum also needs the notice and the proof that its statute asks for.',
+  /* The open results that raise a mandatory minimum. */
+  PROVEN = new Set(['violent', 'sexual', 'murder', 'child', 'elder']),
+  /* The bar on restrictive probation in one line. The whole sentence stands behind the page (engine/sums.mjs). */
+  RC_SHUT =
+    /[Pp]robation with restrictive conditions \(RC\) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it\./,
+  RC_WAIVED = 'a conviction here bars restrictive probation unless it is waived.',
+  /* “Page 1 stands on its own.” n: the last page with the figures. */
+  standsAlone = n => (n < 2 ? 'Page 1 stands on its own.' : `Pages 1 ${n < 3 ? 'and' : 'to'} ${n} stand on their own.`);
 /* “25 years plus 90 days” → months, only to tell which of two terms is longer. */
 const length = t =>
     /life/i.test(t || '')
@@ -260,10 +289,12 @@ export async function buildReport(kind, c, v, tight = false) {
     columns = null,
     flush = 0, // where the first section begins
     reach = 0;
-  const air = tight ? 0.6 : 1;
+  /* Set a little tighter: a whole short report (tight), or the first page of the client summary, where that keeps it on one page. */
+  let snug = tight;
+  const air = () => (snug ? 0.6 : 1);
   const heads = {},
-    pageOf = {},
-    refs = [];
+    placeOf = {}, // heading → its page and its height there
+    refs = []; // the words that lead to such a place
   /* Glyphs the embedded face lacks are written in words. */
   const clean = s =>
     whole(
@@ -294,12 +325,14 @@ export async function buildReport(kind, c, v, tight = false) {
     tree = [];
   let into = { tag: 'p', kids: tree };
   const node = (tag, more, draw) => {
-    if (dry || quiet) return draw();
-    const was = into;
-    into = { tag, ...more, kids: [] };
-    was.kids.push(into);
+    if (dry || quiet) return void draw();
+    const was = into,
+      own = { tag, ...more, kids: [] };
+    was.kids.push(own);
+    into = own;
     draw();
     into = was;
+    return own;
   };
   /* A line, a bar or a box says nothing by itself. */
   const decor = draw => {
@@ -331,6 +364,13 @@ export async function buildReport(kind, c, v, tight = false) {
     if (h < FOOT - TOP) need(h);
     fn();
   };
+  /* The parts of a block, its heading first. A page that can hold all of it has it whole. A longer one runs on, and its heading still takes the first part along. */
+  const block = parts => {
+    const all = () => parts.forEach(f => f());
+    if (height(all) < FOOT - TOP) return keep(all);
+    keep(() => parts.slice(0, 2).forEach(f => f()));
+    parts.slice(2).forEach(f => keep(f));
+  };
   const font = (style, size, color = INK) => {
     doc.setFont('PS', style);
     doc.setFontSize(size);
@@ -341,7 +381,7 @@ export async function buildReport(kind, c, v, tight = false) {
     { style = 'normal', size = 10, color = INK, x = M, w = R - x, lead = 1.38, after = 0, as = 'p' } = {},
   ) => {
     font(style, size, color);
-    const h = size * lead * (tight ? 0.96 : 1),
+    const h = size * lead * (snug ? 0.96 : 1),
       all = clean(s);
     node(as, { text: all, soft: as === 'p' && color === SOFT }, () =>
       doc.splitTextToSize(all, w).forEach(l => {
@@ -351,7 +391,7 @@ export async function buildReport(kind, c, v, tight = false) {
         y += h;
       }),
     );
-    y += after * air;
+    y += after * air();
   };
   const rule = (gap = 8) => {
     decor(() => {
@@ -359,7 +399,30 @@ export async function buildReport(kind, c, v, tight = false) {
       doc.setLineWidth(0.7);
       doc.line(M, y, R, y);
     });
-    y += gap * (tight ? 0.8 : 1);
+    y += gap * (snug ? 0.8 : 1);
+  };
+  /* A bold word and the sentences after it, as one paragraph. */
+  const leadIn = (head, s, { size = 10.2, lead = 1.33, x = M, after = 0 } = {}) => {
+    const w = R - x,
+      h = size * lead * (snug ? 0.96 : 1),
+      all = clean(s),
+      gap = wide(head, 'bold', size) + size * 0.3;
+    font('normal', size);
+    const top = doc.splitTextToSize(all, w - gap)[0].trimEnd(),
+      more = all.slice(top.length).trim(),
+      l = more ? doc.splitTextToSize(more, w) : [];
+    need(h * Math.min(2, 1 + l.length));
+    node('h3', { text: clean(head) }, () => lines([clean(head)], x, y + size * 0.82, size, h, 'bold', INK));
+    node('p', { text: all }, () => {
+      lines([top], x + gap, y + size * 0.82, size, h, 'normal', INK);
+      y += h;
+      l.forEach(t => {
+        need(h);
+        lines([t], x, y + size * 0.82, size, h, 'normal', INK);
+        y += h;
+      });
+    });
+    y += after * air();
   };
   /* A dash at the left and its words beside it. */
   const bullet = (s, { size = 10.5, x = M, after = 3, lead = 1.38 } = {}) =>
@@ -371,24 +434,35 @@ export async function buildReport(kind, c, v, tight = false) {
     });
   /* The full report is long, so each section is also a bookmark in the PDF. */
   const mark = s => {
-    if (pageOf[s]) return;
-    pageOf[s] = doc.getNumberOfPages();
-    if (kind === 'full') doc.outline.add(null, clean(s).replace(/\u00a0/g, ' '), { pageNumber: pageOf[s] });
+    if (placeOf[s]) return;
+    placeOf[s] = { page: doc.getNumberOfPages(), y };
+    if (kind === 'full') doc.outline.add(null, clean(s).replace(/\u00a0/g, ' '), { pageNumber: placeOf[s].page });
   };
-  const h2 = (s, over = s) => {
-    if (y > TOP && y !== flush) y += (kind === 'client' ? 10 : 14) * air;
+  /* back: the heading of an earlier part. Its page stands at the right end of the line, as a way back to it. */
+  const h2 = (s, over = s, back = '') => {
+    if (y > TOP && y !== flush) y += (kind === 'client' ? 10 : 14) * air();
     if (!dry) {
       now = over;
       need(24);
       mark(s);
     }
+    const top = y,
+      from = placeOf[back];
     text(s, { style: 'bold', size: kind === 'client' ? 13 : 14, after: kind === 'client' ? 3 : 5, as: 'h2' });
+    if (!from || dry) return;
+    const said = `${back}: page ${from.page}`,
+      w = wide(said, 'normal', 8.5);
+    font('normal', 8.5, SOFT);
+    node('p', {}, () => {
+      const it = node('a', { text: said, to: back, say: 'Go back to ' + back }, () => put(said, R - w, top + 11.5));
+      refs.push({ node: it, label: back, page: doc.getNumberOfPages(), box: [R - w - 4, top - 1, R, top + 16] });
+    });
   };
   /* A heading never stands alone at the foot of a page: it travels with the first block under it. */
-  const section = (title, blocks) =>
+  const section = (title, blocks, back) =>
     blocks.forEach((f, i) =>
       keep(() => {
-        if (!i) h2(title);
+        if (!i) h2(title, title, back);
         f();
       }),
     );
@@ -547,6 +621,8 @@ export async function buildReport(kind, c, v, tight = false) {
     const t = v.totals;
     return !t || !t.counted.length || !several ? '' : t.left.length ? cap(chargesOf(t.counted)) + ' only' : '';
   };
+  /* Before the first number, and again on each page that the numbers run on to. */
+  const scope = scopeLine(v);
   const cited = k => `${paper(k.text)}${k.cite ? ' ' + labeled(k.cite) + '.' : ''}`;
   const once = l => {
     const seen = new Set();
@@ -611,8 +687,9 @@ export async function buildReport(kind, c, v, tight = false) {
       color: SOFT,
       after: 1,
     });
+    /* While nobody has entered any of them, they stand with the facts that are open. */
     const kinds = earlierKinds(c);
-    if (kinds.length)
+    if (kinds.some(k => earlierText(c, k) !== 'Not known'))
       text(
         `Earlier convictions: ${kinds
           .map(k => `${low(EARLIER[k].label.replace(/^Earlier /, ''))}, ${low(earlierText(c, k))}`)
@@ -621,16 +698,29 @@ export async function buildReport(kind, c, v, tight = false) {
       );
   }
   const sources = lawyer ? [EDITION, sourcesLine(c)].filter(Boolean).join(' ') : clientSources(c),
-    sided = !lawyer && (offer ? 'The offer' : 'As charged') + (several ? chargesIn : '');
+    sided =
+      !lawyer &&
+      (offer ? 'The offer' : 'As charged') +
+        (several ? chargesIn : '') +
+        (c.offer || !v.live.length ? '' : `. ${plain.first.offered}`);
   if (sided) {
-    const at = y;
+    const at = y,
+      fits = wide(sided, 'medium', 10.5) + wide(sources, 'normal', 8.5) + 20 <= R - M;
     text(sided, { style: 'medium', size: 10.5, after: 3 });
-    if (wide(sided, 'medium', 10.5) + wide(sources, 'normal', 8.5) + 20 <= R - M)
+    if (fits)
       node('p', { text: clean(sources), soft: true }, () => {
         font('normal', 8.5, SOFT);
         put(clean(sources), R, at + 8.6, { align: 'right' });
       });
-    else text(sources, { size: 8.5, color: SOFT, after: 5 });
+    /* What the client is charged with, by name and grade, before anything that counts it. */
+    if (v.live.length) {
+      const l = clientCharges(v.live),
+        name = k => (several ? k.id + '. ' : '') + k.text;
+      if (l.length < 5) l.forEach(k => text(name(k), { size: 10.2, lead: 1.33 }));
+      else text(l.map(name).join('; ') + '.', { size: 10.2, lead: 1.33 });
+      y += 3;
+    }
+    if (!fits) text(sources, { size: 8.5, color: SOFT, after: 3 });
   } else text(sources, { size: 8.5, color: SOFT, after: 5 });
   /* How a charge ended, where that is not a conviction with a sentence. It stands on the first page, because it decides what the figures hold. */
   (lawyer ? endedLines(v).map(x => x.text) : endedForClient(v)).forEach(t =>
@@ -664,15 +754,18 @@ export async function buildReport(kind, c, v, tight = false) {
 
   doc.caseName = label;
   const n = doc.getNumberOfPages();
-  refs.forEach(k => {
-    const to = pageOf[k.label];
-    if (!to) return;
-    doc.setPage(k.page);
-    decor(() => {
-      font('normal', 9.5, SOFT);
-      doc.text(String(to), R, k.y + 8.2, { align: 'right' });
-    });
-    doc.link(M, k.y - 2, R - M, k.h, { pageNumber: to });
+  /* A link is a place on a page and the words that stand there. tags.js writes both, so that a reader who hears the page finds it too [P03]. */
+  refs.forEach(({ node: it, label, page, box, number }) => {
+    const to = placeOf[label];
+    if (!to) return void (it.tag = 'span');
+    if (number) {
+      doc.setPage(page);
+      decor(() => {
+        font('normal', 9.5, SOFT);
+        doc.text(String(to.page), R, number, { align: 'right' });
+      });
+    }
+    it.link = { page, box, to: to.page, top: to.y - 4, say: `${it.say}, page ${to.page}` };
   });
   for (let i = 1; i <= n; i++) {
     doc.setPage(i);
@@ -698,11 +791,12 @@ export async function buildReport(kind, c, v, tight = false) {
     }
     /* The foot belongs to the last page. On the others it is decoration, so it is read once. */
     quiet = i < n;
-    foot(kind, c).forEach((t, k) => {
+    /* The last line stands level with the number of the page. */
+    foot(kind, c).forEach((t, k, all) => {
       font('normal', 8, SOFT);
       const size = Math.min(8, (8 * (R - M)) / doc.getTextWidth(t));
       font('normal', size, SOFT);
-      node('p', { text: clean(t), soft: true }, () => put(t, M, H - 42 + 10 * k));
+      node('p', { text: clean(t), soft: true }, () => put(t, M, H - 32 - 10 * (all.length - 1 - k)));
     });
     quiet = false;
     decor(() => {
@@ -822,64 +916,90 @@ export async function buildReport(kind, c, v, tight = false) {
     const m = /^(.*?) \(([^()]*(?:year|month)[^()]*)\)(.*)$/.exec(t);
     return m ? [m[1] + m[3], `(${m[2]})`] : [t, ''];
   }
+  /* A narrow cell has the figure in its own size and what goes with it in small type under it. “Life imprisonment” is wider than its column, and nothing else can be meant there. */
+  function cellOf(t, k) {
+    const [, a, b] = CELL.map(re => re.exec(t)).find(Boolean) || [0, t.replace(/^Life imprisonment$/, 'Life')];
+    return [{ t: a, color: INK, ...k }, b && { t: b }].filter(Boolean);
+  }
   /* The four figures of a total or of another result, as the words of four cells. big: the ordinary result, with its years. */
   function four(t, side, big) {
     const of = k => (t[k] ? t[k].both || t[k][side] || '' : ''),
-      main = t => ({ t, style: big ? 'medium' : 'normal', size: big ? 10 : 9, color: INK }),
+      main = t => cellOf(t, { style: big ? 'medium' : 'normal', size: big ? 10 : 9 }),
       jail = of('range').replace(/^(?:—|Probation only)$/, ''),
       prob = of('probation').replace(/^(?:—|None)$/, ''),
-      [months, years] = inYears(jail || (prob ? prob + ' of probation' : '–'));
+      /* Two ranges for one result, because nobody has settled its score: each stands with the score it goes with. */
+      either = eitherOf(jail),
+      [months, years] = inYears(jail || (prob ? prob + ' of probation' : '–')),
+      range = either
+        ? either.flatMap(([t, ogs], i) => {
+            const [m, y] = inYears(t);
+            return [...main((i ? 'or ' : '') + m), { t: (big && y ? y + ' ' : '') + 'with ' + ogs }];
+          })
+        : [...main(months), big && years && { t: years }];
     return [
-      [main(months), big && years && { t: years }, jail && prob && { t: `and ${inYears(prob)[0]} of probation` }],
-      [
-        main(
-          of('minimum')
-            .replace(/^None on .*$/, 'None found')
-            .replace(/^Depends on the facts of (charges? .*)$/, 'Depends ($1)') || '–',
-        ),
-      ],
-      [main(of('maximum') || '–')],
-      [main(of('fine') || '–')],
+      [...range, jail && prob && { t: `and ${inYears(prob)[0]} of probation` }],
+      main(
+        of('minimum')
+          .replace(/^None on .*$/, 'None found')
+          .replace(/^Depends on the facts of (charges? .*)$/, 'Depends ($1)') || '–',
+      ),
+      main(of('maximum') || '–'),
+      main(of('fine') || '–'),
     ].map(l => l.filter(Boolean));
   }
   /* The figures by their keys, from the rows of a total. */
   function byKey(t) {
     return Object.fromEntries(t.rows.map(r => [r.key, r]));
   }
-  /* The other results that change a figure of t, in the order they are told: one that fits what was entered comes first. */
+  /* The other results that change a figure of t, in the order they are told: everything that is established, then each part of it alone, then what is open. */
   function othersOf(t) {
-    const alts = byRows(t).flatMap(r => linesOf(r).filter(a => a.alt));
+    const alts = byRows(t).flatMap(r => linesOf(r).filter(a => a.alt)),
+      /* A row that one part moves by itself has the line of that part. What it still needs stands with the line for all of them. */
+      own = s => a => s.whole ? a.settled && !a.alone : a.id === s.id && (!s.alone || a.alone);
     return (t.scenarios || [])
-      .filter(s => alts.some(a => a.id === s.id))
-      .map(s => ({
-        ...s,
-        fits: s.status !== 'open',
-        notes: [...new Set(alts.filter(a => a.id === s.id).flatMap(a => a.gaps))].filter(g => g !== MIXED),
-        mixed: alts.some(a => a.id === s.id && a.gaps.includes(MIXED)),
-      }))
+      .filter(s => s.whole || alts.some(a => a.id === s.id))
+      .map(s => {
+        const l = alts.filter(own(s)),
+          gaps = [...new Set(l.flatMap(a => a.gaps))],
+          two = l.find(a => a.either);
+        return {
+          ...s,
+          fits: s.status !== 'open',
+          /* A score that is not settled stands beside the score itself (raised), and the notes of the charge give the reason. Two ranges never stand without the words that neither is adopted [A04], or without what has to remain for each [A05]. */
+          notes: [
+            ...(two ? [doubtOf(two.unsure)] : []),
+            ...gaps.filter(g => !isMixed(g) && !l.some(a => a.unsure === g)),
+          ],
+          mixed: gaps.find(isMixed),
+        };
+      })
       .sort((a, b) => b.fits - a.fits);
   }
-  /* The grade, the gravity score or the record score that a result has instead: “F-2, OGS 12”. */
+  function mixedOf(l) {
+    return l.map(s => s.mixed).find(Boolean);
+  }
+  /* The grade, the gravity score or the record score that a result has instead: “F-2, OGS 12”, or “F-3, OGS 13 or 14 (not settled)”. Where several counts have different ones, each is named with its count. */
   function raised(s) {
-    return [
-      ...new Set(
-        v.live.flatMap(x =>
-          x.ranges
-            .filter(b => b.id === s.id)
-            .map(b =>
-              [
-                b.grade && b.grade !== x.row.grade && gradeText(b.grade),
-                b.ogs && b.ogs !== x.row.ogs && 'OGS ' + b.ogs,
-                b.prs !== undefined && b.prs !== x.row.prs && 'PRS ' + b.prs,
-              ]
-                .filter(Boolean)
-                .join(', '),
-            ),
-        ),
-      ),
-    ]
-      .filter(Boolean)
-      .join('; ');
+    const ids = (s.parts || [s, ...(s.with || [])]).map(p => p.id),
+      by = new Map();
+    v.live.forEach(x => {
+      const l = x.ranges.filter(b => ids.includes(b.id)),
+        last = k => (l.filter(b => b[k] !== undefined && b[k] !== x.row[k]).pop() || {})[k],
+        span = k =>
+          l
+            .map(b => scoreSpan(b, k))
+            .filter(Boolean)
+            .pop(),
+        words = [
+          last('grade') && gradeText(last('grade')),
+          span('ogs') ? `${span('ogs')} (not settled)` : last('ogs') && 'OGS ' + last('ogs'),
+          span('prs') || (last('prs') !== undefined && 'PRS ' + last('prs')),
+        ]
+          .filter(Boolean)
+          .join(', ');
+      if (words) by.set(words, [...(by.get(words) || []), x.id]);
+    });
+    return by.size < 2 ? [...by.keys()].join('') : [...by].map(([w, l]) => `${cap(chargesOf(l))}: ${w}`).join('; ');
   }
   /* Another result, whole: its four figures in both orders. What is the same in both stands once. */
   function otherLine(s, alone, name = altName(s)) {
@@ -890,6 +1010,14 @@ export async function buildReport(kind, c, v, tight = false) {
       notes = () =>
         s.notes.length &&
         answerLine([{ col: 0, to: 5, words: s.notes.map(t => ({ t: paper(t), size: 8.3 })) }], { after: 4 });
+    /* A result that a conflict holds back has a place in the table and no figure in it. */
+    if (s.held)
+      return keep(() =>
+        answerLine([
+          { col: 0, to: 1, tag: 'th', words: title },
+          { col: 2, to: 5, words: [{ t: s.maximum.both + '.', style: 'medium', size: 9, color: INK }] },
+        ]),
+      );
     keep(() => {
       if (once) {
         answerLine(
@@ -945,7 +1073,7 @@ export async function buildReport(kind, c, v, tight = false) {
       [name, rest] = nameParts(x),
       left = several && !x.counted && outOfTotals(v).find(l => l.id === x.id),
       [months, years] = r ? inYears(r.words) : ['', ''],
-      figure = (t, color = INK) => ({ t, style: 'medium', size: 10, color });
+      figure = (t, color = INK) => cellOf(t, { style: 'medium', size: 10, color });
     keep(() =>
       answerLine([
         {
@@ -967,6 +1095,7 @@ export async function buildReport(kind, c, v, tight = false) {
                 .join(', '),
             },
             x.applied.length && { t: x.applied.join('; '), color: INK },
+            x.filed && { t: filedAs(x), color: INK },
             NOT_ADDED[x.outcome]
               ? { t: NOT_ADDED[x.outcome], color: INK }
               : left && { t: `Not in the totals${left.why ? `: ${left.why}` : ''}.`, color: INK },
@@ -974,113 +1103,347 @@ export async function buildReport(kind, c, v, tight = false) {
         },
         {
           col: 2,
+          ...(isHeld(x) && { to: 5 }),
           words: r
-            ? [figure(months), years && { t: years }, r.rc && !x.noRc && { t: 'or restrictive probation, if eligible' }]
+            ? [
+                ...figure(months),
+                years && { t: years },
+                r.rc && !x.noRc && { t: 'or restrictive probation, if eligible' },
+              ]
+            : isHeld(x)
+            ? [{ t: needs(x) + '.', style: 'medium', size: 9, color: INK }]
             : [{ t: paper(needs(x)), color: INK }],
         },
-        ...(x.row.none
-          ? [3, 4, 5].map(col => ({ col, words: [figure('–')] }))
+        ...(isHeld(x)
+          ? []
+          : x.row.none
+          ? [3, 4, 5].map(col => ({ col, words: figure('–') }))
           : [
-              { col: 3, words: [figure(x.min.text, TONE[x.min.tone] === SOFT ? INK : TONE[x.min.tone])] },
-              { col: 4, words: [figure(x.maxFull)] },
-              { col: 5, words: [figure(x.fine)] },
+              { col: 3, words: figure(x.min.text, TONE[x.min.tone] === SOFT ? INK : TONE[x.min.tone]) },
+              /* Beside a result that a conflict holds back, this is the ordinary limit and is called that. */
+              { col: 4, words: [...figure(x.maxFull), x.min.held && { t: 'ordinary' }] },
+              { col: 5, words: figure(x.fine) },
             ]),
       ]),
     );
   }
-  function answer() {
-    const on = v.live.filter(x => !x.row.none);
-    if (!v.live.length) return;
-    const t = several ? (counted ? v.totals : null) : on.length ? v.live[0].solo : null,
+  /* ---- page one of the lawyer's reports: a bench sheet that can be read alone [P02] ---- */
+  /* What it stands on. t: the totals, or the one charge. many: two counts or more are added up. others: every other result. */
+  function answered() {
+    const on = v.live.filter(x => !x.row.none),
+      t = several ? (counted ? v.totals : null) : on.length ? v.live[0].solo : null,
       many = several && counted && v.totals.counted.length > 1,
-      others = t ? othersOf(t) : [],
-      heads = () => answerHead('Charge');
+      others = t ? othersOf(t) : [];
+    return { on, t, many, sure: others.filter(s => s.fits), loose: others.filter(s => !s.fits), others };
+  }
+  /* The side, its charges and the condition. It stands above the figures on every page but the first, whose title says it. */
+  function conditional(open) {
+    if (open.list.length)
+      text(`${offer ? 'The offer' : 'As charged'}${several || c.offer ? chargesIn : ''}. Conditional only.`, {
+        style: 'bold',
+        size: 10,
+        after: scope ? 1 : 4,
+      });
+    if (scope) text(scope, { style: 'bold', size: 10, after: 4 });
+  }
+  /* The name of the table, and in one breath with it that nothing here is final [P02]. What has to be checked before any figure is used follows, before the first figure: the score [A05], a DUI line that prints a number [A03] and, where no line below stands for them, the facts that are open. */
+  function headOf(title, open, named) {
+    if (!dry) {
+      now = title;
+      mark(title);
+    }
+    if (!open.list.length) return text(title, { style: 'bold', size: 11.5, after: 3, as: 'h2' });
+    const l = [
+      firstChecks(c, v),
+      named && [
+        open.beside.length && `Still open: ${open.beside.join('; ')}. Each can change a figure.`,
+        open.proof && PROOF_TOO,
+      ],
+    ]
+      .map(k => (k || []).filter(Boolean).join(' '))
+      .filter(Boolean);
+    beside1(() => {
+      text(`${title}. No final ${several ? 'total' : 'figure'} until the records below are checked.`, {
+        style: 'bold',
+        size: 11,
+        x: M + 10,
+        after: 2,
+        as: 'h2',
+      });
+      l.forEach(t => text(t, { size: 8.8, lead: 1.34, x: M + 10, after: 1 }));
+      y += 6;
+    }, TONE.depends);
+  }
+  /* Every count, what is established, and the ordinary totals. home: they stand on page one. */
+  function counts({ t, many, sure, loose }, open, home) {
+    const heads = first => {
+      if (first && home) {
+        if (scope) text(scope, { style: 'bold', size: 10, after: 4 });
+      } else conditional(open);
+      answerHead('Charge');
+    };
     keep(() => {
-      const title = !several
-        ? 'The charge'
-        : v.live.length === v.views.length
-        ? 'All charges'
-        : cap(chargesOf(v.live.map(x => x.id)));
-      if (kind === 'full') h2(title);
-      else text(title, { style: 'bold', size: 11.5, after: 3, as: 'h2' });
-      heads();
+      heads(true);
       columns = heads;
       countLine(v.live[0]);
     });
     columns = heads;
     v.live.slice(1).forEach(countLine);
-    const line = s => otherLine(s, !many);
-    others.filter(s => s.fits).forEach(line);
+    sure.forEach(s => otherLine(s, !many));
     if (several && t) {
-      const name = others.some(s => s.fits) ? 'Otherwise ' : '',
+      const name = sure.some(s => !s.held) ? 'Otherwise ' : '',
         /* Where another result is open, these are called what they are. */
-        ordinary = others.length && !name ? ', ordinary' : '',
+        ordinary = (sure.length || loose.length) && !name ? ', ordinary' : '',
         which = t.left.length ? ', ' + chargesOf(t.counted) : '',
         rows = byKey(t);
-      keep(() =>
-        (many
-          ? [
-              ['Concurrent' + ordinary + which, 'together'],
-              ['Consecutive' + ordinary + which, 'apart'],
-            ]
-          : [[cap(chargesOf(t.counted)) + ' only' + ordinary, 'together']]
-        ).forEach(([word, side]) =>
-          answerLine([
-            {
-              col: 0,
-              to: 1,
-              tag: 'th',
-              words: [{ t: name ? name + low(word) : word, style: 'medium', size: 10, color: INK }],
-            },
-            ...four(rows, side, true).map((words, i) => ({ col: 2 + i, words })),
-          ]),
-        ),
+      /* The warning under the totals never moves to the next page without them. */
+      keep(
+        () =>
+          (many
+            ? [
+                ['Concurrent' + ordinary + which, 'together'],
+                ['Consecutive' + ordinary + which, 'apart'],
+              ]
+            : [[cap(chargesOf(t.counted)) + ' only' + ordinary, 'together']]
+          ).forEach(([word, side]) =>
+            answerLine([
+              {
+                col: 0,
+                to: 1,
+                tag: 'th',
+                words: [{ t: name ? name + low(word) : word, style: 'medium', size: 10, color: INK }],
+              },
+              ...four(rows, side, true).map((words, i) => ({ col: 2 + i, words })),
+            ]),
+          ),
+        open.list.length ? 60 : 0,
       );
     }
-    /* What is still open stands right under the figures it can change, before the other results. */
-    const open = openFacts(c, v);
-    if (open.list.length)
-      keep(() => {
-        const at = y;
-        node('tr', {}, () =>
-          node('td', { cols: 6 }, () => {
-            y += 2;
-            text(`Unresolved. Do not quote ${many ? 'a single total' : 'these figures as final'}.`, {
-              style: 'bold',
-              size: 10,
-              x: M + 10,
-              after: 1,
-            });
-            text(
-              `Still open: ${open.list.join('; ')}. Each can change a figure here.${
-                open.proof ? ' A higher minimum also needs the notice and the proof that its statute asks for.' : ''
-              }`,
-              { size: 9.2, x: M + 10, after: 3 },
-            );
-          }),
-        );
-        decor(() => {
-          doc.setFillColor(...TONE.depends);
-          doc.rect(M, at + 1.5, 2.4, y - at - 4, 'F');
-        });
-        y += 1;
-        rule(4.5);
-      });
-    others.filter(s => !s.fits).forEach(line);
     columns = null;
-    if (others.some(s => s.mixed)) text(MIXED, { size: 8.5, color: SOFT, after: 3 });
-    /* What the totals take for granted. */
+  }
+  /* Two orders of one figure: “10 years (consecutive: 10 years plus 90 days)”. The years in brackets behind the months stay in the table. */
+  function ordered(r, many) {
+    const [a, b] = ['together', 'apart'].map(k =>
+      (r ? r.both || r[k] || '' : '')
+        .replace(/ \([^()]*(?:year|month)[^()]*\)/g, '')
+        .replace(/^Depends on the facts of (charges? .*)$/, 'depends on $1'),
+    );
+    return a === b || !many ? a : `${a} (consecutive: ${b})`;
+  }
+  /* What one open fact would change, in a line: only the figures that it moves. A range that only follows a higher minimum stands in the table behind this page, and so does one whose score is not settled. */
+  function moved(s, rows, many) {
+    const say = (key, name) => {
+        const a = ordered(s[key], many);
+        return a && a !== ordered(rows[key], many) ? `${name} ${a}.` : '';
+      },
+      score = raised(s),
+      l = [score && score + '.', say('minimum', 'Minimum'), say('maximum', 'Maximum'), say('fine', 'Fine')].filter(
+        Boolean,
+      );
+    return [
+      ...l,
+      ...(l.length > (score ? 1 : 0) && (!score || /not settled/.test(score))
+        ? []
+        : [say('range', 'Range'), say('probation', 'Probation')]),
+    ]
+      .filter(Boolean)
+      .join(' ');
+  }
+  /* Two qualifying priors are an example of a term and no limit. Page one has the sentence that was accepted for it [A02]. What the court has to find for life stands behind the page. */
+  function strikeNote(s) {
+    return (s.notes.find(t => /^With (?:two|one) qualifying prior/.test(t)) || '').replace(
+      / The court may impose life.*$/,
+      '',
+    );
+  }
+  /* Right under the ordinary totals: that they are not final, and what each open fact would make of them, one line each. Without room for the lines it names the page that has them, and the highest of them. */
+  function unresolved({ t, many, loose, others }, open, form) {
+    if (!open.list.length) return;
+    const lead = `Unresolved. Do not quote ${many ? 'a single total' : 'these figures as final'}.`,
+      strike = loose.map(strikeNote).filter(Boolean),
+      /* One qualifying prior and two are told apart [A02]. */
+      single = loose.filter(s => /-one$/.test(s.id)).map(s => `${altName(s)}: minimum ${ordered(s.minimum, many)}.`),
+      top = key => {
+        const size = s =>
+          length(ordered(s[key], many).replace(/ \(consecutive.*$/, '')) * 1000 + length((s[key] || {}).apart || '');
+        return loose.length ? loose.reduce((a, s) => (size(s) > size(a) ? s : a)) : null;
+      },
+      rows = t && byKey(t),
+      highest = ['minimum', 'maximum']
+        .map(key => {
+          const s = top(key),
+            a = s && ordered(s[key], many);
+          return a && a !== ordered(rows[key], many) ? `${key} ${a}` : '';
+        })
+        .filter(Boolean)
+        .join(', '),
+      said = form.rows
+        ? [mixedOf(others), open.proof && loose.length && PROOF_TOO]
+        : [
+            loose.length > 0 &&
+              `The figures with each open fact are on page ${doc.getNumberOfPages() + 1}.${
+                highest ? ` The highest there: ${highest}.` : ''
+              }`,
+            ...single,
+            ...strike,
+          ];
+    keep(() => {
+      const at = y;
+      node('tr', {}, () =>
+        node('td', { cols: 6 }, () => {
+          y += 2;
+          text(lead, { style: 'bold', size: 10, x: M + 10, after: 1 });
+          if (said.some(Boolean)) text(said.filter(Boolean).join(' '), { size: 8.8, lead: 1.34, x: M + 10, after: 3 });
+        }),
+      );
+      decor(() => {
+        doc.setFillColor(...TONE.depends);
+        doc.rect(M, at + 1.5, 2.4, y - at - 4, 'F');
+      });
+    });
+    if (form.rows) loose.forEach(s => openLine(altName(s), moved(s, rows, many), strikeNote(s)));
+    const rest = form.rows ? open.rest : [];
+    if (rest.length)
+      text(`${loose.length ? 'Also open' : 'Still open'}: ${rest.join('; ')}. Each can change a figure.`, {
+        size: 8.8,
+        lead: 1.34,
+        x: M + 10,
+        after: 2,
+      });
+    y += 1;
+    rule(4.5);
+  }
+  /* One open fact at the left, and what it would change beside it. */
+  function openLine(name, says, more) {
+    const x = M + 10,
+      x2 = M + 272,
+      size = 8.6,
+      h = size * AT,
+      a = wrap(name, x2 - x - 8, 'medium', size),
+      b = wrap(says, R - x2, 'normal', size),
+      m = more ? wrap(more, R - x, 'normal', 8.3) : [],
+      body = Math.max(a.length, b.length) * h;
+    need(body + m.length * h + 3);
+    const top = y;
+    node('tr', {}, () => {
+      node('th', { text: clean(name), scope: 'row', cols: 3 }, () =>
+        lines(a, x, top + size * 0.82, size, h, 'medium', INK),
+      );
+      node('td', { cols: 3 }, () => {
+        node('p', { text: clean(says) }, () => lines(b, x2, top + size * 0.82, size, h, 'normal', INK));
+        if (more) node('p', { text: clean(more) }, () => lines(m, x, top + body + size * 0.82, 8.3, h, 'normal', SOFT));
+      });
+    });
+    y = top + body + m.length * h + 2.5 * air();
+  }
+  /* What the totals take for granted, in small print. Which counts merge is open until somebody decides it [B04]. */
+  function takenFor({ t, on, loose }, form) {
     const small = { size: 8.5, color: SOFT, after: 2 };
     if (several && t) {
-      [...new Set(byRows(t).flatMap(r => r.gaps))].forEach(g =>
-        text(paper(g.replace(/^It could be higher/, 'The mandatory minimum could be higher')), small),
-      );
-      if (v.notes.includes(MERGES)) text(cited(MERGES), small);
+      [...new Set(byRows(t).flatMap(r => r.gaps))]
+        /* Where an open result has a higher minimum, the lines above say so already. */
+        .filter(g => !/^It could be higher/.test(g) || !loose.some(s => PROVEN.has(s.family)))
+        .map(g => g.replace(/^It could be higher/, 'The mandatory minimum could be higher').replace(RC_SHUT, RC_WAIVED))
+        .forEach(g => text(paper(cap(g)), small));
+      if (v.notes.includes(MERGES)) text(`${SAME_INCIDENT} ${labeled('§ 9765')}.`, small);
       v.live
         .filter(x => x.twin)
         .forEach(x => text([twinLine(x), cap(x.twin.cite) + '.', x.twin.more].filter(Boolean).join(' '), small));
     }
-    if (on.length) text(`Authority: ${authority(v)}.`, { ...small, after: 4 });
+    if (form.sources && on.length) text(`Authority: ${authority(v)}.`, { ...small, after: 4 });
+  }
+  /* Page one, and the next where the figures do not fit on it. The figures are never cut by the end of a page: they stand whole on page one, or all of them stand on page two [P02]. */
+  function bench(short, q) {
+    if (!v.live.length) return doFirst();
+    const open = openFacts(c, v),
+      title = !several
+        ? 'The charge'
+        : v.live.length === v.views.length
+        ? 'All charges'
+        : cap(chargesOf(v.live.map(x => x.id))),
+      figures = (form, home) => {
+        keep(() => headOf(title, open, !form.rows), 60);
+        counts(q, open, home);
+        unresolved(q, open, form);
+        takenFor(q, form);
+        if (short)
+          text(
+            `${standsAlone(
+              doc.getNumberOfPages(),
+            )} The appendix has the rest: each result in full, the rules and the citations.`,
+            {
+              size: 8.5,
+              color: SOFT,
+            },
+          );
+      },
+      page1 = form => {
+        doFirst();
+        figures(form, true);
+      },
+      /* What gives way where there is no room: the authority goes behind the page, then the lines are set closer, then the lines for each open fact give way to their names. */
+      forms = [{ rows: true, sources: true }, { rows: true }, { sources: true }, {}].flatMap(f => [
+        f,
+        { ...f, snug: true },
+      ]),
+      fits = (draw, room) => f => {
+        snug = tight || !!f.snug;
+        const h = height(() => draw(f));
+
+        snug = tight;
+        return h <= room;
+      },
+      set = (draw, f) => {
+        snug = tight || !!f.snug;
+        draw(f);
+        snug = tight;
+      },
+      whole = forms.find(fits(page1, FOOT - y));
+    if (whole) set(page1, whole);
+    else {
+      doFirst();
+      headOf(title, open, true);
+      v.live.forEach(x =>
+        text(
+          [
+            (several ? x.id + '. ' : '') + fullName(x),
+            nameOf(x.row),
+            x.row.entry && gradeLine(x.row.grade).replace(/^Grade (?=[FM]\b)/, ''),
+          ]
+            .filter(Boolean)
+            .join(', ') + '.',
+          { size: 9.2, lead: 1.34, after: 1 },
+        ),
+      );
+      y += 4;
+      text('The figures are on page 2, together with what they assume.', { style: 'bold', size: 10 });
+      page();
+      const f = forms.find(fits(g => figures(g, false), FOOT - TOP)) || forms[0];
+      set(g => figures(g, false), f);
+      return f;
+    }
+    return whole;
+  }
+  /* Every other result with its four figures in both orders. */
+  function inFull({ many, loose, others }, open) {
+    if (!loose.length) return;
+    const heads = () => {
+        conditional(open);
+        answerHead('If one fact changes');
+      },
+      all = () => {
+        keep(() => {
+          h2('Every other result in full');
+          heads();
+          columns = heads;
+          otherLine(loose[0], !many);
+        });
+        columns = heads;
+        loose.slice(1).forEach(s => otherLine(s, !many));
+        columns = null;
+        if (mixedOf(others)) text(mixedOf(others), { size: 8.5, color: SOFT, after: 3 });
+      };
+    keep(all);
   }
   function byRows(t) {
     return ORDER.map(k => t.rows.find(r => r.key === k)).filter(Boolean);
@@ -1155,7 +1518,7 @@ export async function buildReport(kind, c, v, tight = false) {
     if (x.empty) {
       keep(() => {
         h2('What the offer changes');
-        text(plain ? [...waiting, ...(x.closed ? [UNCOMPARED] : []), 'Ask your lawyer.'].join(' ') : x.empty, {
+        text(plain ? [...waiting, ...uncomparedFor(x.closed || []), 'Ask your lawyer.'].join(' ') : x.empty, {
           size: plain ? 11 : 9.5,
           after: 7,
         });
@@ -1343,6 +1706,7 @@ export async function buildReport(kind, c, v, tight = false) {
       .slice(0, 3)
       .join('; ');
   }
+  /* cites: the Short report, which has no part of its own for an area. So the authority and the lead of the area stand in the row. */
   function glance(rows, cites, paged, more) {
     const RT = R - (paged ? 28 : 0),
       L1 = tight ? 12.2 : 12.6,
@@ -1371,21 +1735,31 @@ export async function buildReport(kind, c, v, tight = false) {
         : [];
       font('normal', 9.5);
       const l = plain ? [] : doc.splitTextToSize(clean(k.headline), RT - x3),
-        h = Math.max(names.length * L1, Math.max(1, l.length) * L1 + small.length * L2);
+        lead = cites && !plain && k.lead ? doc.splitTextToSize(clean(k.lead), RT - x3) : [],
+        h = Math.max(names.length * L1, (Math.max(1, l.length) + lead.length) * L1 + small.length * L2);
       need(h + 6);
-      if (paged && !dry) refs.push({ label: k.label, page: doc.getNumberOfPages(), y, h: h + 4 });
       node('tr', {}, () => {
         font('normal', 9.5, SOFT);
-        node('th', { text: clean(k.label), scope: 'row' }, () => names.forEach((t, i) => put(t, M, y + 8.2 + i * L1)));
+        const label = { text: clean(k.label) },
+          name = () => names.forEach((t, i) => put(t, M, y + 8.2 + i * L1));
+        if (!paged) node('th', { ...label, scope: 'row' }, name);
+        else
+          node('th', { scope: 'row' }, () => {
+            const it = node('a', { ...label, to: label.text, say: 'Go to ' + label.text }, name),
+              page = doc.getNumberOfPages();
+            if (it) refs.push({ node: it, label: k.label, page, box: [M, y - 2, R, y + h + 2], number: y + 8.2 });
+          });
         font('medium', 9.5, TONE[k.status]);
         node('td', { text: STATUS[k.status] }, () => put(STATUS[k.status], x2, y + 8.2));
         node('td', {}, () => {
           font('normal', 9.5, INK);
           if (l.length) node('p', { text: clean(k.headline) }, () => l.forEach((t, i) => put(t, x3, y + 8.2 + i * L1)));
+          if (lead.length)
+            node('p', { text: clean(k.lead) }, () => lead.forEach((t, i) => put(t, x3, y + 8.2 + (l.length + i) * L1)));
           font('normal', 8.5, SOFT);
           if (small.length)
             node('p', { text: clean(by), soft: true }, () =>
-              small.forEach((t, i) => put(t, x3, y + 7.6 + l.length * L1 + i * L2)),
+              small.forEach((t, i) => put(t, x3, y + 7.6 + (l.length + lead.length) * L1 + i * L2)),
             );
         });
       });
@@ -1394,7 +1768,7 @@ export async function buildReport(kind, c, v, tight = false) {
     });
   }
   /* What has a deadline, or has to be asked before one can be known, comes before every figure. Each notice is kept whole, with a bar beside it. */
-  function beside1(draw, tone) {
+  function beside1(draw, tone, tail = 6) {
     keep(() => {
       const top = y,
         page = dry || doc.getNumberOfPages();
@@ -1402,36 +1776,80 @@ export async function buildReport(kind, c, v, tight = false) {
       decor(() => {
         if (page !== doc.getNumberOfPages()) return;
         doc.setFillColor(...tone);
-        doc.rect(M, top + 1, 2.4, y - top - 7, 'F');
+        doc.rect(M, top + 1, 2.4, y - top - 1 - tail, 'F');
       });
     });
   }
-  /* What is due or has to be asked today, one line each, before the figures. The rule behind each stands after them. */
+  /* What is due or has to be asked today, before the figures. The rule behind each stands after them. A review of immigration alone with the client is a step in every case, whatever has been answered [P01, A07]. The door of a child-care center is a question that most violent charges bring, so it stands with the other questions. */
   function doFirst() {
-    const open = openDuties(),
+    const door = v.duties.find(d => d.rule === 'childcare-entry' && d.status === 'ask'),
+      due = openDuties().filter(d => d !== door),
+      asks = [...v.unasked.map(f => f.ask), ...(door ? ['entry to a child-care center'] : [])],
       most = 5,
-      row = (k, s) =>
-        keep(() => {
-          const top = y,
-            l = wrap(k, 142, 'medium', 9.2),
-            m = wrap(s, R - X2, 'normal', 9.2),
-            h = Math.max(l.length, m.length) * 12;
-          need(h + 3);
-          const at = dry ? top : y;
-          node('li', {}, () => {
-            node('b', { text: clean(k) + ':' }, () => lines(l, M, at + 7.8, 9.2, 12, 'medium', INK));
-            node('span', { text: clean(s) }, () => lines(m, X2, at + 7.8, 9.2, 12, 'normal', INK));
-          });
-          y = at + h + 2.5;
-        });
-    if (!open.length && !v.unasked.length) return;
-    text('Do first', { style: 'bold', size: 11.5, after: 2, as: 'h2' });
-    open.slice(0, most).forEach(d => row(d.title, d.paper + (several && d.because ? ` Because of ${d.because}.` : '')));
-    if (open.length > most)
-      row('And more', `${open.length - most} more after the figures, under “Do first: the rules”.`);
-    if (v.unasked.length) row('Not asked yet', `${cap(v.unasked.map(f => f.ask).join(', '))}. A blank is not a no.`);
-    y += 3;
+      shown = due.slice(0, most),
+      /* After the last step that is running, as on the screen. */
+      at = shown.reduce((n, d, i) => (isPressing(d) ? i + 1 : n), 0),
+      /* The charges behind a step are named where it is not all of them. */
+      every = chargesOf(v.live.map(x => x.id)),
+      step = d => [d.title, d.paper + (several && d.because && d.because !== every ? ` Because of ${d.because}.` : '')],
+      l = [
+        ...shown.slice(0, at).map(step),
+        ...(v.live.length
+          ? [
+              [
+                'Private immigration review before plea or diversion',
+                'Verify offense, admissions, custody and proposed sentence.',
+              ],
+            ]
+          : []),
+        ...shown.slice(at).map(step),
+        ...(due.length > most
+          ? [['And more', `${due.length - most} more after the figures, under “Do first: the rules”.`]]
+          : []),
+        ...(asks.length ? [['Not asked yet', `${cap(asks.join(', '))}. A blank is not a no.`]] : []),
+      ];
+    if (!l.length) return;
+    text('Do first', { style: 'bold', size: 11.5, after: 3, as: 'h2' });
+    steps(l);
+    y += 5 * air();
     rule(6);
+  }
+  /* Steps in two columns, each a few bold words and then what to do. The list runs down the first column and on in the second. A step is never divided. */
+  function steps(l) {
+    const w = (R - M - 20) / 2,
+      size = 9.2,
+      h = size * 1.3 * (snug ? 0.97 : 1),
+      gap = 4 * air(),
+      set = l.map(([head, s]) => {
+        const all = clean(s),
+          k = wrap(head + '.', w, 'bold', size),
+          used = wide(k[k.length - 1], 'bold', size) + size * 0.3;
+        font('normal', size);
+        const beside = w - used > 60 ? doc.splitTextToSize(all, w - used)[0].trimEnd() : '',
+          rest = all.slice(beside.length).trim();
+        return { k, used, beside, all, more: rest ? wrap(rest, w, 'normal', size) : [] };
+      }),
+      tall = q => (q.k.length + q.more.length) * h + gap,
+      high = part => part.reduce((n, q) => n + tall(q), 0),
+      room = n => Math.max(high(set.slice(0, n)), high(set.slice(n))),
+      /* It is divided where it takes the least room. */
+      half = set.map((_, i) => i + 1).reduce((a, n) => (room(n) < room(a) ? n : a), set.length);
+    need(room(half));
+    const top = y;
+    set.forEach((q, i) => {
+      const second = i >= half,
+        x = M + (second ? w + 20 : 0),
+        at = top + high(set.slice(second ? half : 0, i)) + size * 0.82,
+        last = at + (q.k.length - 1) * h;
+      node('li', {}, () => {
+        node('b', { text: clean(l[i][0]) + '.' }, () => lines(q.k, x, at, size, h, 'bold', INK));
+        node('span', { text: q.all }, () => {
+          if (q.beside) lines([q.beside], x + q.used, last, size, h, 'normal', INK);
+          lines(q.more, x, last + h, size, h, 'normal', INK);
+        });
+      });
+    });
+    y = top + room(half) - gap;
   }
   function openDuties() {
     return v.duties.filter(d => d.now || d.status === 'ahead');
@@ -1441,24 +1859,30 @@ export async function buildReport(kind, c, v, tight = false) {
     const open = openDuties(),
       done = v.duties.filter(d => !open.includes(d)),
       long = open.length > 6,
+      /* The notices of one rule share its text. Each keeps its own event, end and points. */
+      firstOf = d => open.find(x => x.rule === d.rule && x.area === 'children'),
+      heads = open.filter(d => d.area !== 'children' || firstOf(d) === d),
+      sharing = d => (d.area === 'children' ? open.filter(x => x.rule === d.rule) : [d]),
       x = M + 12,
       small = { size: 9, color: SOFT, x, after: 2 };
     if (!v.duties.length) return;
-    open.forEach((d, i) =>
+    heads.forEach((d, i) =>
       keep(() => {
         if (!i) h2('Do first: the rules');
         beside1(
           () => {
             text(d.title, { style: 'medium', size: 10, x, after: 1, as: 'h3' });
             if (!short || open.length > 5)
-              text(d.paper + (several && d.because ? ` Because of ${d.because}.` : ''), { size: 9.5, x, after: 2 });
+              sharing(d).forEach(q =>
+                text(q.paper + (several && q.because ? ` Because of ${q.because}.` : ''), { size: 9.5, x, after: 2 }),
+              );
             /* In a long list what is not due keeps its section and leaves the rule to the full report. */
             if (short) text(long && isLater(d) ? d.duty.cite + '.' : `${d.duty.short} ${d.duty.cite}.`, small);
             else {
               text(`${d.duty.text} ${d.duty.cite}.`, { size: 9.5, x, after: 3 });
               if (d.duty.penalty) text(d.duty.penalty, { size: 9.5, x, after: 3 });
               if (d.duty.after) text(d.duty.after, { size: 9.5, x, after: 3 });
-              d.points.forEach(t => text('To decide or check: ' + t, small));
+              [...new Set(sharing(d).flatMap(q => q.points))].forEach(t => text('To decide or check: ' + t, small));
               text(ruleStatus(d.rule), { ...small, size: 8.5 });
             }
             y += 6;
@@ -1479,20 +1903,36 @@ export async function buildReport(kind, c, v, tight = false) {
     );
   }
   function attorney(short) {
-    doFirst();
-    answer();
-    const areas = byArea(v.consequences, c.profile),
+    const q = answered(),
+      form = bench(short, q);
+    /* What follows starts on a page of its own. In the short report nobody has to read it [P02]. */
+    if (v.live.length) {
+      const n = doc.getNumberOfPages();
+      page();
+      if (short) {
+        h2('Appendix');
+        text(`${standsAlone(n)} Read on only for each other result in full, the rules and the citations.`, {
+          size: 9.5,
+          color: SOFT,
+          after: 6,
+        });
+      }
+    }
+    inFull(q, openFacts(c, v));
+    if (form && !form.sources && q.on.length) text(`Authority: ${authority(v)}.`, { size: 8.5, color: SOFT, after: 4 });
+    if (filedCheck(c, v).length)
+      keep(() => {
+        h2('Records to ask for');
+        text(RECORDS, { size: 9.5, after: 6 });
+      });
+    /* lead: what has to be kept apart before the rules of an area are read (areas.js). */
+    const areas = byArea(v.consequences, c.profile).map(k => ({ ...k, lead: (k.list.length && LEADS[k.id]) || '' })),
       profile = c.profile,
       chosen = profile.licensed ? (profile.boards || []).map(subjectOf) : [],
       mine = v.live.some(x => x.row.entry)
         ? forClient(v.consequences, profile).map(k => ({ ...k, headline: paper(k.headline) }))
         : [],
-      /* What the first page has said already is not said again. */
-      told = [MERGES],
-      more = [
-        ...v.conditions.map(k => ({ ...k, text: `${cap(chargesOf(k.ids))}: ${floorText(k)}` })),
-        ...v.notes.filter(k => !told.includes(k)),
-      ],
+      more = [...v.conditions.map(k => ({ ...k, text: `${cap(chargesOf(k.ids))}: ${floorText(k)}` })), ...v.notes],
       small = { size: 9, color: SOFT, after: 2 };
     const changes = () => {
       if (more.length && !one)
@@ -1536,23 +1976,36 @@ export async function buildReport(kind, c, v, tight = false) {
     if (v.consequences.length)
       areas.forEach(k => {
         if (!k.list.length)
-          return section(k.label, [
-            () =>
-              text(
-                k.status === 'off'
-                  ? 'Not covered in this version. Research it separately.'
-                  : `No rule found for ${these}. That ${
-                      k.headline === NO_RULE ? 'is not a clearance, and it ' : ''
-                    }does not mean there is no consequence.`,
-                { color: SOFT },
-              ),
-          ]);
+          return section(
+            k.label,
+            [
+              () =>
+                text(
+                  k.status === 'off'
+                    ? 'Not covered in this version. Research it separately.'
+                    : `No rule found for ${these}. That ${
+                        k.headline === NO_RULE ? 'is not a clearance, and it ' : ''
+                      }does not mean there is no consequence.`,
+                  { color: SOFT },
+                ),
+            ],
+            'At a glance',
+          );
         const blocks = bySubject(k.list)
           .filter(q => !(q.subject.startsWith('lic:') || JOBS.includes(q.subject)) || chosen.includes(q.subject))
           .flatMap(q => q.items.map(m => () => ruleBlock(m, q.label)));
         if (k.id === 'licensing') blocks.push(...boardLists(k, chosen));
         if (k.id === 'work') blocks.push(...jobList(k, chosen));
-        section(k.label, blocks);
+        if (k.id === 'immigration') blocks.unshift(...privately());
+        /* It goes with the first rule, so that it never stands alone under the heading. */
+        if (k.lead && blocks.length) {
+          const first = blocks.shift();
+          blocks.unshift(() => {
+            text(k.lead, { size: 9.5, after: 6 });
+            first();
+          });
+        }
+        section(k.label, blocks, 'At a glance');
       });
     /* What was done can still matter where a charge ended without a conviction, in the words of the offer comparison. */
     v.ended
@@ -1571,7 +2024,9 @@ export async function buildReport(kind, c, v, tight = false) {
         v.leftOut.map(
           k => () =>
             text(
-              `${several ? cap(chargesOf(k.ids)) + ': ' : ''}${k.title}. ${k.why}${k.cite ? ' ' + k.cite + '.' : ''}`,
+              `${several ? cap(chargesOf(k.ids)) + ': ' : ''}${k.title}. ${k.why}${k.check ? ' ' + k.check : ''}${
+                k.cite ? ' ' + k.cite + '.' : ''
+              }`,
               {
                 size: 9.5,
                 after: 4,
@@ -1580,6 +2035,17 @@ export async function buildReport(kind, c, v, tight = false) {
         ),
       );
     law(short);
+  }
+  /* The questions on detention and removal that these charges raise, before the rules behind them [A07]. They are the same whatever is known about the person. */
+  function privately() {
+    return asksOn(v).map((q, i) => () => {
+      if (!i) text('Ask in private about these charges', { style: 'bold', size: 10.5, after: 4, as: 'h3' });
+      leadIn(
+        `${q.name}${several ? ' (' + chargesOf(q.ids) + ')' : ''}.`,
+        `${q.text} ${q.cites.map(a => a.cite).join('; ')}.`,
+        { size: 9.5, x: M + 12, after: 4 },
+      );
+    });
   }
   /* How old this copy is, which known changes in the law reach the case, and which day is missing (paper.js). */
   function law(short) {
@@ -1594,6 +2060,45 @@ export async function buildReport(kind, c, v, tight = false) {
       h2('Dates and changes in the law');
       l.forEach(t => text(t, { size: 9, color: SOFT, after: 2 }));
     });
+  }
+  /* A DUI count whose line and history do not fit each other (misfit.js): what each reading would bring, each as a whole and under its own name. */
+  function bothReadings(x) {
+    if (x.readings.length < 2) return;
+    const cell = (t, more) => [{ t, size: 9, color: INK }, more && { t: more }];
+    x.readings.forEach((r, i) =>
+      keep(() => {
+        if (!i) answerHead('What each reading would bring');
+        const { view } = r;
+        answerLine([
+          {
+            col: 0,
+            to: 1,
+            tag: 'th',
+            words: [
+              { t: readingName(r, x.readings), size: 8.8, color: INK },
+              {
+                t: [gradeText(view.row.grade), 'OGS ' + view.row.ogs, view.prs !== null && 'PRS ' + view.prs]
+                  .filter(Boolean)
+                  .join(', '),
+              },
+            ],
+          },
+          {
+            col: 2,
+            words: view.range
+              ? cell(
+                  inYears(view.range.words)[0],
+                  view.range.rc && !view.noRc && 'or restrictive probation, if eligible',
+                )
+              : cell(paper(needs(view))),
+          },
+          { col: 3, words: cell(view.min.text) },
+          { col: 4, words: cell(view.maxFull) },
+          { col: 5, words: cell(view.fine) },
+        ]);
+      }),
+    );
+    y += 4;
   }
   /* What stands behind the figures of one charge: the parts of its range, what another fact would make of it, the limit on a minimum, the notes and the statutes. */
   function charge(x, several, short) {
@@ -1630,10 +2135,11 @@ export async function buildReport(kind, c, v, tight = false) {
         { size: 9.5, color: SOFT, after: r ? 8 : 4 },
       );
       if (NOT_ADDED[x.outcome]) text(NOT_ADDED[x.outcome], { style: 'medium', size: 9.5, after: 6 });
+      if (x.filed) text(filedText(x), { style: 'medium', size: 9.5, after: 6 });
       /* The answers leave no crime, so there is no figure to print. */
       if (x.row.none) {
         notesFor(x).forEach(k => text(cited(k), { size: 9.5, after: 4 }));
-        return rule(4);
+        return short || x.readings.length < 2 ? rule(4) : undefined;
       }
       /* The figures themselves are on page one. */
       if (r)
@@ -1648,7 +2154,7 @@ export async function buildReport(kind, c, v, tight = false) {
           ['Aggravated', x.agg || 'None', null, x.bar && x.bar.agg != null && BAND],
         ]);
     });
-    if (x.row.none) return;
+    if (x.row.none) return short ? undefined : bothReadings(x);
     /* On page one the other results stand with the totals. Here they are the ones of this charge alone. */
     const others = several ? othersOf(x.solo) : [];
     others.forEach((s, i) => {
@@ -1659,7 +2165,7 @@ export async function buildReport(kind, c, v, tight = false) {
       columns = () => answerHead('This charge alone');
     });
     columns = null;
-    if (others.some(s => s.mixed) && !short) text(MIXED, { size: 8.5, color: SOFT, after: 3 });
+    if (mixedOf(others) && !short) text(mixedOf(others), { size: 8.5, color: SOFT, after: 3 });
     const all = notesFor(x),
       from = figureSources(x.row, x.info).map(k => k.cite),
       small = { size: 9, color: SOFT, after: 2 };
@@ -1673,6 +2179,7 @@ export async function buildReport(kind, c, v, tight = false) {
           rcNote(x),
           x.min.caution && { ...x.min, text: 'Mandatory minimum: ' + low(x.min.caution) },
           ...conditionsOf(x).map(k => ({ ...k, text: 'Mandatory minimum: ' + low(floorText(k)) })),
+          ...x.min.notes.filter(k => k.admitted || k.both),
           note,
           ...all.filter(k => k.key),
           ...after,
@@ -1828,7 +2335,7 @@ export async function buildReport(kind, c, v, tight = false) {
     );
     ruleChanges(m).forEach(t => line('Change', t));
     if (needs) {
-      line('Applies if', cap(needs));
+      line(needsLead(m), cap(needs));
       r.bars.forEach(([k, t]) => line('', `${k}: ${t}.`));
     }
     if (r.relief) line('Relief', r.relief);
@@ -1838,83 +2345,185 @@ export async function buildReport(kind, c, v, tight = false) {
   }
   function client() {
     const p = c.profile,
-      first = clientBlocks(v.duties),
+      /* Two reminders stand on every sheet, whatever anybody has answered, so the page never tells what was answered [A07, B11]. */
+      { neutral, brief } = plain.first,
+      always = ['immigration', 'work'].map(k => ({
+        rules: [],
+        title: neutral[k].title,
+        first: neutral[k].text,
+        lines: [],
+        more: neutral[k].more || [],
+        brief: { area: k, text: neutral[k].text },
+      })),
+      first = [...clientBlocks(v.duties), ...always],
+      /* The door of a child-care center is one of the questions on the first page. What it means stands behind that page. */
+      door = v.duties.find(d => d.rule === 'childcare-entry' && d.now),
+      behind = door ? [{ ...door.client, first: '', lines: [], rules: [door.rule] }] : [],
       { groups: found, help } = clientLines(v, p),
       all = v.consequences.filter(m => m.area === 'immigration'),
       kinds = { rules: all.map(m => m.rule.id) },
       status = clientStatus(
-        [...first, ...found.flatMap(g => g.rows), ...help, ...(all.length ? [kinds] : [])].map(r => r.rules),
+        [...first, ...behind, ...found.flatMap(g => g.rows), ...help, ...(all.length ? [kinds] : [])].map(r => r.rules),
       );
     stamp = r => status.mark(r.rules || []);
-    const task = (d, head, words, more) =>
+    /* The room under one task. */
+    const tail = () => (snug ? 4 : 6),
+      task = (d, head, words, more) =>
         keep(() => {
           if (head) h2(head);
-          beside1(() => {
-            const x = M + 10;
-            text(d.title + stamp(d), { style: 'bold', size: 11, x, after: 1, as: 'h3' });
-            if (words) text(d.first, { size: 10.2, lead: 1.33, x, after: 2 });
-            if (more) d.more.forEach(t => bullet(t, { size: 9.8, lead: 1.33, x, after: 1 }));
-            y += 6;
-          }, TONE.yes);
+          beside1(
+            () => {
+              const x = M + 10;
+              text(d.title + stamp(d), { style: 'bold', size: 11, x, after: 1, as: 'h3' });
+              if (words) {
+                text(d.first, { size: 10.2, lead: 1.33, x, after: 2 });
+                /* What holds from this moment on, whatever the answer turns out to be. */
+                if (d.now) text(d.now, { style: 'bold', size: 10.2, lead: 1.33, x, after: 2 });
+                /* One line for each event, each with its own end. They never leave the page of the task. */
+                d.lines.forEach(t => bullet(t, { size: 10.2, lead: 1.33, x, after: 1 }));
+              }
+              if (more) d.more.forEach(t => bullet(t, { size: 9.8, lead: 1.33, x, after: 1 }));
+              y += tail();
+            },
+            TONE.yes,
+            tail(),
+          );
         }),
-      tasks = details => first.forEach((d, i) => task(d, !i && 'Do this first', true, details));
-    /* What cannot wait is asked on the first page and nowhere else. What the lawyer has answered is not asked again. */
+      tasks = details => first.forEach((d, i) => task(d, !i && 'Do this first', true, details || d.whole)),
+      /* The same tasks for a page without room: a bold word and the short sentences of each area, as one paragraph. What stands in full above is said again in full behind the page. */
+      inBrief = () => {
+        /* Work with children stands with the other words about work. */
+        const about = d => d.brief && (d.brief.area === 'children' ? 'work' : d.brief.area);
+        first
+          .filter((d, i) => !d.brief || first.findIndex(x => about(x) === about(d)) === i)
+          .forEach((d, i) => {
+            if (!d.brief) return task(d, !i && 'Do this first', true, d.whole);
+            const same = first.filter(x => about(x) === about(d)),
+              title = (neutral[about(d)] || brief[about(d)]).title,
+              words = same.flatMap(x => [x.now, (brief[x.brief.area] || {}).text, x.brief.text]).filter(Boolean);
+            keep(() => {
+              if (!i) h2('Do this first');
+              beside1(
+                () => leadIn(title + '.', [...new Set(words)].join(' '), { x: M + 10, after: tail() }),
+                TONE.yes,
+                tail(),
+              );
+            });
+          });
+      };
+    /* What cannot wait is asked on the first page and nowhere else. What the lawyer has answered is not asked again. Citizenship is never one of these questions: the reminder above stands for it on every sheet. */
     const say = plain.first,
       open = id => p[id] === undefined || p[id] === null,
       named = ids => ids.filter(open).flatMap(id => say.lists[id]),
       or = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' or ' + l[l.length - 1]),
       with0 = (t, l) => l.length && t.replace('{0}', or(l)),
-      asksOfChildren = first.some(d => (d.rules || []).some(r => /^(?:cps|school|home)-notice$/.test(r))),
+      asksOfChildren = first.some(d => (d.rules || []).some(r => /^(?:cps|school|educator|home)-notice$/.test(r))),
       care = named(asksOfChildren ? ['elder'] : ['children', 'elder']),
-      asks = [
-        open('gun') && say.tell.gun,
-        open('family') && say.tell.family,
-        open('order') && say.tell.order,
-        say.tell.bail,
-        open('noncitizen') && say.tell.noncitizen,
-        !(p.boards || []).length && p.licensed !== false && say.tell.licensed,
-        open('cdl') && say.tell.cdl,
-        with0(say.tell.care, care),
-        !['record', 'agreed'].includes(c.prsBasis) && say.tell.earlier,
-        with0(say.tell.living, named(['housing', 'military', 'publicjob'])),
-      ].filter(Boolean);
+      living = named(['housing', 'military', 'publicjob']),
+      /* Each question by its id: the sentence beside its box, and the few words that some have where the boxes stand behind the page. */
+      asked = [
+        ['gun', open('gun')],
+        ['family', open('family')],
+        ['order', open('order')],
+        ['bail', true],
+        ['licensed', !(p.boards || []).length && p.licensed !== false],
+        ['cdl', open('cdl')],
+        ['care', care.length > 0],
+        ['door', !!door],
+        ['earlier', !['record', 'agreed'].includes(c.prsBasis)],
+        ['living', living.length > 0],
+      ]
+        .filter(([, on]) => on)
+        .map(([id]) => id),
+      words = { care: or(care), living: or(living) },
+      sentence = id => (id === 'door' ? door.client.first : say.tell[id].replace('{0}', words[id])),
+      /* What has a time limit stands first. */
+      phrases = Object.keys(say.about)
+        .filter(id => asked.includes(id))
+        .map(id => say.about[id]);
     const blank = c.prs === null && !scored && v.live.some(x => x.strip),
-      rest = () => {
+      asks = why =>
         keep(() => {
           h2(
-            asks.length > 1
+            asked.length > 1
               ? 'Tell your lawyer today if any of these is true'
               : 'Tell your lawyer today if this is true',
           );
-          text(say.why, { size: 10.2, lead: 1.33, after: 3 });
-          boxes(asks);
-        });
+          text(why, { size: 10.2, lead: 1.33, after: 3 });
+          boxes(asked.map(sentence));
+        }),
+      asksInBrief = () =>
+        keep(() => leadIn('Tell your lawyer today', say.about.some.replace('{0}', or(phrases)), { after: 2 })),
+      sign = () =>
         keep(() => {
           h2('Before you sign anything');
           say.sign.forEach(t => bullet(t, { size: 10.2, lead: 1.33, after: 1.5 }));
-        });
-        inShort(blank);
+        }),
+      front = (t, numbers) => {
+        if (t.brief) inBrief();
+        else tasks(t.more);
+        if (t.lean) {
+          y += 2;
+          asksInBrief();
+        } else {
+          if (t.brief) text(say.behind, { size: 10.2, lead: 1.33 });
+          asks(say.why);
+        }
+        sign();
+        if (numbers) return inShort(blank, t);
+        if (t.over) return;
+        y += 6;
+        text(say.next, { style: 'bold', size: 10.2, lead: 1.33 });
       },
-      fits =
-        height(() => {
-          tasks(true);
-          rest();
-        }) <=
-        FOOT - y;
-    tasks(fits);
-    rest();
-    if (!fits)
-      first.filter(d => d.more.length).forEach((d, i) => task(d, !i && 'More about what to do first', false, true));
+      /* All of this belongs on the first page, the numbers with everything they assume included [A01]. Where it is too long, one thing after another gives way: the space between the lines, the details of a task, its longer words, the other results in the table, and the boxes beside the questions. Nothing is lost: what leaves the page stands right behind it. */
+      forms = [
+        { more: true, rows: true },
+        { rows: true },
+        { brief: true, rows: true },
+        { brief: true, rows: 'minimum' },
+        { brief: true, lean: true, rows: 'minimum' },
+        { brief: true, lean: true },
+      ].flatMap(t => [t, { ...t, snug: true }]),
+      fits = numbers => t => {
+        snug = !!t.snug;
+        return height(() => front(t, numbers)) <= FOOT - y;
+      },
+      /* A page that cannot hold the numbers whole leaves all of them to the next one [P02]. */
+      whole = forms.find(fits(true)),
+      /* Steps with a running clock are never shortened, so they alone can be longer than the page. Then the first page says at its top that the numbers follow. */
+      form = whole || forms.find(fits(false)) || { ...forms[forms.length - 1], over: true };
+    snug = !!form.snug;
+    if (form.over) text(say.later, { style: 'bold', size: 10.2, lead: 1.33, after: 4 });
+    front(form, !!whole);
+    snug = false;
+    if (!whole) keep(() => inShort(blank, { rows: true }));
+    if (form.lean) asks(whole ? say.whyBehind : say.why.replace(' below', ''));
+    /* Behind the page: the details of each task, after its full words where the page had only the short ones. */
+    [
+      ...first.filter(
+        d => (form.brief && d.brief && d.first !== d.brief.text) || (!form.more && d.more.length && !d.whole),
+      ),
+      ...behind,
+    ].forEach((d, i) =>
+      task(
+        { ...d, now: '' },
+        !i && 'More about what to do first',
+        !!(form.brief && d.brief && d.first !== d.brief.text),
+        true,
+      ),
+    );
     const big = { size: 11, lw: 190 },
       jail = v.live.some(x => x.range && x.range.min);
-    if (v.live.length) h2('How to read this sheet');
     if (v.live.length)
-      text(
-        `This sheet lists what the law allows for ${
-          one ? 'the charge' : 'the charges'
-        } below and what a conviction could change in your life. It is not a prediction. Your lawyer can tell you what is likely.`,
-        { size: 11.5, after: 5 },
-      );
+      keep(() => {
+        h2('How to read this sheet');
+        text(
+          `This sheet lists what the law allows for ${
+            one ? 'the charge' : 'the charges'
+          } below and what a conviction could change in your life. It is not a prediction. Your lawyer can tell you what is likely.`,
+          { size: 11.5, after: 5 },
+        );
+      });
     const without = (l, what) =>
         l.length
           ? `Pennsylvania’s sentencing guidelines do not cover ${what}, so no range is shown for ${
@@ -1965,7 +2574,8 @@ export async function buildReport(kind, c, v, tight = false) {
           { size: 9.5, color: SOFT, after: 6 },
         );
         if (standing(x)) text(standing(x), { size: 11, after: 6 });
-        if (x.row.none) return text(x.row.none.closed ? CLOSED : NO_CRIME, { size: 11, after: 6 });
+        if (filedForClient(x)) text(filedForClient(x), { size: 11, after: 6 });
+        if (x.row.none) return text(x.row.none.closed ? closedFor(x) : NO_CRIME, { size: 11, after: 6 });
         if (x.info.only) text(tell(onlyIf(x)), { size: 11, after: 6 });
         [...new Set(x.changes.map(k => k.client))].forEach(t => text(t, { size: 10.5, after: 6 }));
         if (x.info.raw.ends && !x.row.facts.offenseDate)
@@ -2004,13 +2614,18 @@ export async function buildReport(kind, c, v, tight = false) {
       }),
     );
     if (!one && counted)
-      keep(() => {
-        h2(together() || 'All charges together');
-        apart();
-        clientTotals(blank);
-        y += 1;
-        clientNotes(v).forEach(t => text(t, { size: 11, after: 4 }));
-      });
+      block([
+        () => {
+          h2(together() || 'All charges together');
+          if (scope) text(scope, { style: 'bold', size: 11, after: 4 });
+          apart();
+        },
+        ...clientTotals(blank),
+        ...clientNotes(v).map((t, i) => () => {
+          if (!i) y += 1;
+          text(t, { size: 11, after: 4 });
+        }),
+      ]);
     if (c.offer) offerTable();
     if (v.bare.length && !(c.offer && unread(v)))
       text(
@@ -2116,44 +2731,148 @@ export async function buildReport(kind, c, v, tight = false) {
       }
     }
   }
-  /* Boxes to tick, two beside each other. */
+  /* Boxes to tick, in two columns. The list runs down the first one and on in the second. */
   function boxes(l) {
     const w = (R - M - 18) / 2,
       size = 9.8,
-      h = size * 1.3;
-    for (let i = 0; i < l.length; i += 2) {
-      const two = l.slice(i, i + 2).map(t => wrap(t, w - 16, 'normal', size)),
-        tall = Math.max(...two.map(t => t.length)) * h;
-      need(tall + 3);
-      const top = y;
-      two.forEach((t, k) => {
-        const x = M + k * (w + 18);
-        decor(() => {
-          doc.setDrawColor(...SOFT);
-          doc.setLineWidth(0.7);
-          doc.rect(x, top + 0.8, 8.5, 8.5);
-        });
-        node('li', { text: clean(l[i + k]) }, () => lines(t, x + 16, top + size * 0.82, size, h, 'normal', INK));
+      h = size * 1.3,
+      gap = snug ? 2 : 3,
+      said = l.map(t => wrap(t, w - 16, 'normal', size)),
+      high = part => part.reduce((n, t) => n + t.length * h + gap, 0),
+      room = n => Math.max(high(said.slice(0, n)), high(said.slice(n))),
+      /* It is divided where it takes the least room. */
+      half = said.map((_, i) => i + 1).reduce((a, n) => (room(n) < room(a) ? n : a), l.length);
+    need(room(half));
+    const top = y;
+    said.forEach((t, i) => {
+      const second = i >= half,
+        x = M + (second ? w + 18 : 0),
+        at = top + high(said.slice(second ? half : 0, i));
+      decor(() => {
+        doc.setDrawColor(...SOFT);
+        doc.setLineWidth(0.7);
+        doc.rect(x, at + 0.8, 8.5, 8.5);
       });
-      y = top + tall + 3;
-    }
+      node('li', { text: clean(l[i]) }, () => lines(t, x + 16, at + size * 0.82, size, h, 'normal', INK));
+    });
+    y = top + room(half) - gap;
   }
-  /* The numbers on the first page: the ordinary ones, with the longest sentence and the highest minimum that another fact would bring right beside them. */
-  function inShort(blank) {
+  /* The other results on the first page. Every number comes from one set of findings that stands in its own line, so no row borrows from another set.
+     sure: what is established, all of it together. open: on top of that, the open result that adds the most to the longest sentence and the one that adds the most to the required one, each in both rows that it changes. */
+  function setsOf(t, rows) {
+    const keys = ['maximum', 'minimum'],
+      size = (r, side) => length((r && (r.both || r[side])) || ''),
+      above = (a, b) => size(a, 'together') - size(b, 'together') || size(a, 'apart') - size(b, 'apart'),
+      sure = key => altsOf(t, key).find(a => a.settled && !a.alone),
+      /* What earlier convictions for violence or a sexual offense could bring is an example of a term and no limit, so it has a sentence and no row [A02]. */
+      loose = key => altsOf(t, key).filter(a => !a.held && !a.settled && !['violent', 'sexual'].includes(a.family)),
+      ids = keys
+        .map(
+          key =>
+            loose(key)
+              .filter(a => above(a, sure(key) || rows[key]) > 0)
+              .sort((a, b) => above(b, a))[0],
+        )
+        .filter(Boolean)
+        .map(a => a.id);
+    return { sure, open: key => (keys.includes(key) ? loose(key).filter(a => ids.includes(a.id)) : []) };
+  }
+  /* The DUI counts that an earlier DUI after a diversion program raises, or could raise: the sentence each would have, and that it stands apart. */
+  function raisedDui() {
+    return v.live
+      .filter(x => x.counted)
+      .flatMap(x => (x.info.branches || []).filter(b => b.id === 'dui-h1' && b.stack).map(b => ({ x, b })))
+      .map(({ x, b }) =>
+        plain.first.dui[b.status === 'open' ? 'open' : 'fits']
+          .replace('{0}', several ? chargesOf([x.id]) : 'this charge')
+          .replace('{1}', Limits.termText(b.fixed ? b.fixed.term : Limits.term(b.floor)))
+          .replace('{2}', b.maximum % 12 ? `${b.maximum} months` : `${b.maximum / 12} years`),
+      );
+  }
+  /* The terms that earlier convictions could bring while nobody has entered them, each with the charges it reaches. */
+  function strikesOpen() {
+    const say = plain.first.strike;
+    return Object.keys(say).flatMap(id => {
+      const l = v.live
+        .filter(
+          x => (!several || x.counted) && altsOf(x.solo, 'minimum').some(a => a.id === id && !a.held && !a.settled),
+        )
+        .map(x => x.id);
+      return l.length ? [say[id].replace('{0}', several ? chargesOf(l) : 'this charge')] : [];
+    });
+  }
+  /* What the figures take for granted, in one paragraph right above them: the score, the days nobody has entered, and what a required minimum belongs to. */
+  function assumed(blank, hasRange) {
+    const say = plain.first,
+      on = v.live.filter(x => !x.row.none),
+      own = on.filter(x => x.strip && x.prs !== null && x.prs !== c.prs),
+      score =
+        c.prs !== null
+          ? c.prs +
+            (several ? ' for each charge' : '') +
+            (own.length ? `, but ${and0(own.map(x => `${x.prs} for charge ${x.id}`))}` : '')
+          : and0(own.map(x => x.prs + (several ? ` for charge ${x.id}` : ''))),
+      undated = on.filter(x => !(x.charge.facts || {}).offenseDate && !(c.dates || {}).offense),
+      /* The required minimums that stand whatever is still open, and the charge of each. */
+      floors = several ? on.filter(x => x.counted && /^\d/.test(x.min.text)) : [],
+      dui = floors.length === 1 && isDui(floors[0]);
+    return [
+      say.assume,
+      blank
+        ? say.score.none
+        : hasRange &&
+          score &&
+          say.score[['record', 'agreed'].includes(c.prsBasis) ? 'known' : 'assumed'].replace('{0}', score),
+      undated.length &&
+        (undated.length === on.length
+          ? say.undated.all
+          : say.undated.some.replace('{0}', chargesOf(undated.map(x => x.id)))),
+      undated.length && hasRange && say.undated.since,
+      ...(dui
+        ? [say.floor.dui]
+        : floors.map(x =>
+            /* “90 days, or restrictive probation” is the minimum and another sentence. The minimum alone stands here, as in the table. */
+            say.floor.other.replace('{0}', tell(x.min.text.split(', or ')[0])).replace('{1}', `charge ${x.id}`),
+          )),
+      say.home,
+    ]
+      .filter(Boolean)
+      .join(' ');
+  }
+  /* The numbers on the first page. rows: with a row for the other results that change them most, in every figure or only in the minimum. lean: without the sentence that says once more what a required minimum is. */
+  function inShort(blank, { rows: all, lean }) {
     const on = v.live.filter(x => !x.row.none),
-      t = several ? (counted ? v.totals : null) : on.length ? on[0].solo : null;
-    if (!t) return;
+      t = several ? (counted ? v.totals : null) : on.length ? on[0].solo : null,
+      /* What nobody may rely on yet comes before every number, and stands even where there is no number. */
+      stops = [...new Set(v.notes.map(n => n.client).filter(Boolean))],
+      stop = () => stops.forEach(s => text(s, { style: 'bold', size: 11, lead: 1.33, after: 4 }));
+    if (!t)
+      return (
+        stops.length &&
+        keep(() => {
+          h2('The numbers in short');
+          stop();
+        })
+      );
     const say = plain.first,
       many = several && t.counted.length > 1,
       rows = byKey(t),
-      open = openFacts(c, v),
-      cell = (r, side) => (r ? r.both || r[side] || '' : ''),
-      none = s => (/^None/.test(s) ? 'None found' : tell(s)),
-      highest = key =>
-        altsOf(t, key)
-          .filter(a => length(a.both || a.together) > length(cell(rows[key], 'together')))
-          .sort((a, b) => length(b.both || b.together) - length(a.both || a.together))[0],
-      least = cell(rows.minimum, 'together'),
+      keys = ['maximum', 'minimum', ...(blank ? [] : ['range']), 'fine'],
+      facts = openFacts(c, v),
+      { sure, open: loose } = setsOf(t, rows),
+      dui = raisedDui(),
+      /* Where only the minimum keeps its other rows, the one for a DUI after a diversion program gives way to the sentence below, which has the same year in it. */
+      open = key =>
+        all === true
+          ? loose(key)
+          : all === key
+          ? loose(key).filter(a => !dui.length || a.parts.some(p => p.family !== 'dui'))
+          : [],
+      other = key => altsOf(t, key).length > 0,
+      notSure = other('maximum') || other('minimum') || facts.keys.length > 0 || stops.length > 0,
+      least = (rows.minimum.both || rows.minimum.together) + '',
+      /* Whether the guidelines print a number at all. A summary offense has none. */
+      given = key => !blank && !!rows[key] && /\d/.test(rows[key].both || rows[key].together || ''),
       X = [M, M + 214, M + 362],
       W = [204, many ? 140 : R - M - 214, 142],
       put1 = (cells, { head = false, soft = false } = {}) => {
@@ -2183,48 +2902,129 @@ export async function buildReport(kind, c, v, tight = false) {
         );
         y = top + tall + 1.5;
       },
-      line = (label, key, words = s => tell(s)) => {
-        const a = words(cell(rows[key], 'together') || '–'),
-          b = words(cell(rows[key], 'apart') || cell(rows[key], 'together') || '–'),
-          more = ['maximum', 'minimum'].includes(key) && highest(key);
+      line = (label, key, words = s => tell(s), left = null) => {
+        /* A range that turns on a gravity score nobody has settled has no number on this page [A04]. Of a prior record score the lowest end stands here, with the condition that brings it [A05]. */
+        const said = t => (eitherOf(t) ? say.unsettled : words(t)),
+          put = (name, k, style) => {
+            const r = k.either === 'prs' ? k.low : k;
+            put1([name, said(r.both || r.together), ...(many ? [said(r.both || r.apart || r.together)] : [])], style);
+          },
+          soft = { soft: true },
+          entered = sure(key),
+          when = a => say.if[a.family] || say.if.fact;
         keep(() => {
-          put1([label, a, ...(many ? [b] : [])]);
-          if (more)
-            put1(
-              [
-                say.if[more.family] || say.if.fact,
-                words(more.both || more.together),
-                ...(many ? [words(more.both || more.apart)] : []),
-              ],
-              { soft: true },
-            );
+          put(label, entered || rows[key]);
+          if (entered) put(say.ordinary, rows[key], soft);
+          /* A result that a conflict holds back stands under the figure it could change, without a figure of its own. */
+          altsOf(t, key)
+            .filter(k => k.held)
+            .forEach(k => put1([when(k), tell(k.both), ...(many ? [tell(k.both)] : [])], soft));
+          open(key).forEach(k => put(k.parts.length > 1 ? say.too.replace('{0}', when(k)) : when(k), k, soft));
+          if (left) put1([left[0], left[1], ...(many ? [left[1]] : [])], soft);
           rule(3.5);
         });
-      };
+      },
+      /* What the first numbers count, and which charges a term of 25 years stands for. */
+      kinds = [...new Set(keys.flatMap(key => (sure(key) ? sure(key).parts.map(p => p.family) : [])))],
+      /* What the columns count. It stands again, with what nobody may rely on yet, wherever the table runs on to another page. */
+      heads = () => {
+        if (scope) text(scope, { style: 'bold', size: 10.2, lead: 1.33, after: 4 });
+        put1(
+          [
+            '',
+            ...(many
+              ? ['Sentences at the same time', 'One after another']
+              : [several && scope ? cap(chargesOf(t.counted)) + ' only' : 'This charge']),
+          ],
+          { head: true },
+        );
+        rule(4.5);
+      },
+      paired = [sure('maximum'), ...open('maximum')]
+        .filter(a => a && a.also)
+        .flatMap(a => a.parts.filter(p => p.also && say.higher[p.family]).map(p => ({ p, once: a.once })))
+        .filter(({ p }, i, l) => l.findIndex(q => q.p.id === p.id) === i);
     keep(() => {
       h2('The numbers in short');
-      put1(['', ...(many ? ['Sentences at the same time', 'One after another'] : ['This charge'])], { head: true });
-      rule(4.5);
-      line('Longest sentence the law allows', 'maximum');
-    });
-    line('Shortest sentence the law requires', 'minimum', none);
-    if (rows.range && !blank) line('Guideline range for the minimum', 'range', s => inYears(tell(s))[0]);
-    line(altsOf(t, 'fine').length ? 'Ordinary fine' : 'Fine', 'fine');
-    keep(() => {
-      if (/\d/.test(least)) text(say.least.replace('{0}', cap(tell(least))), { size: 10.2, lead: 1.33, after: 2 });
-      if (open.keys.length)
-        text(say.open.replace('{0}', and0([...new Set(open.keys.map(k => say.facts[k] || say.facts.fact))])), {
+      /* A notice that says so itself is enough. */
+      if (notSure && !stops.some(s => s.startsWith(say.checked)))
+        text(`${say.checked} ${say.check}`, { style: 'bold', size: 11, lead: 1.33, after: 4 });
+      stop();
+      text(assumed(blank, given('range') || given('probation')), { size: 10.2, lead: 1.33, after: 4 });
+      if (kinds.length)
+        text(say.counts.replace('{0}', and0(kinds.map(k => say.facts[k] || say.facts.fact))), {
           size: 10.2,
           lead: 1.33,
           after: 4,
         });
+      heads();
+      columns = () => {
+        text(`The numbers in short, continued${notSure ? `. ${say.checked} ${say.check}` : ''}`, {
+          style: 'bold',
+          size: 10.2,
+          lead: 1.33,
+          after: 4,
+        });
+        heads();
+      };
+      /* A maximum that goes with a mandatory minimum is no limit, and this page does not let it pass for one. */
+      line(sure('maximum') && sure('maximum').also ? say.longestSo : say.longest, 'maximum');
     });
+    /* A minimum that the judge has to work out for one charge is no part of the number that another charge brings, and the row says so. */
+    const judged = many && /^\d/.test(least) ? on.filter(x => x.counted && x.info.minimum.note).map(x => x.id) : [];
+    line(
+      'Shortest sentence the law requires',
+      'minimum',
+      s => (/^None/.test(s) ? 'None found' : tell(s)),
+      judged.length ? [say.judged.replace('{0}', chargesOf(judged)), tell('Depends on the court’s assessment')] : null,
+    );
+    if (rows.range && !blank)
+      line(
+        other('range') && !sure('range')
+          ? 'Ordinary guideline range for the minimum'
+          : 'Guideline range for the minimum',
+        'range',
+        s => inYears(tell(s))[0],
+      );
+    if (given('probation')) line(CLIENT.probation, 'probation', s => inYears(tell(s))[0]);
+    line(other('fine') && !sure('fine') ? 'Ordinary fine' : 'Fine', 'fine');
+    columns = null;
+    const entered = sure('minimum'),
+      small = { size: 10.2, lead: 1.33 },
+      words = [
+        entered
+          ? say.leastIf.replace('{0}', tell(entered.both || entered.together))
+          : !lean &&
+            /^\d/.test(least) &&
+            (other('minimum') ? say.leastOrdinary : say.least).replace('{0}', tell(least)),
+        ...paired.map(({ p, once }) =>
+          say.higher[p.family].replace(
+            '{0}',
+            !several ? 'this charge' : once && p.ids.length > 1 ? 'one charge' : chargesOf(p.ids),
+          ),
+        ),
+      ].filter(Boolean);
+    if (words.length) keep(() => text(cap(words.join(' ')), { ...small, after: 2 }));
+    /* What could change them: earlier convictions first, then a DUI after a diversion program, then what a fine is, then what is still open. On a page without room two of them share a paragraph. */
+    const below = [
+      strikesOpen(),
+      dui.length ? [...new Set(dui), say.dui.after] : [],
+      rows.fine && /\d/.test(rows.fine.both || rows.fine.together || '') ? [say.fines] : [],
+      facts.keys.length
+        ? [say.open.replace('{0}', and0([...new Set(facts.keys.map(k => say.facts[k] || say.facts.fact))]))]
+        : [],
+    ];
+    (lean ? [below.slice(0, 2).flat(), below.slice(2).flat()] : below)
+      .filter(l => l.length)
+      .forEach((l, i, all) =>
+        keep(() => text(l.join(' '), { ...small, after: i < all.length - 1 ? 2 : snug ? 1 : 4 })),
+      );
   }
+  /* The rows of the later page, each as a part of its own (block). */
   function clientTotals(blank) {
-    ORDER.map(k => v.totals.rows.find(r => r.key === k))
-      .filter(Boolean)
-      .forEach(r => {
-        if (r.key === 'range' && blank) return;
+    return ORDER.map(k => v.totals.rows.find(r => r.key === k))
+      .filter(r => r && !(r.key === 'range' && blank))
+      .map(r => () => {
         const say = t => (t === '—' ? '' : r.key === 'range' ? rangeWords(t, /^(At least )?\d/.test(t)) : tell(t)),
           a = r.both || r.together,
           same = r.both || r.together === r.apart || /^The same/.test(r.apart);

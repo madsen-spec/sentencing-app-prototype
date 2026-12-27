@@ -80,7 +80,7 @@ export const fieldsOf = {
   ],
   when: [
     ...['area', 'subject', 'board', 'status', 'match', 'except', 'inchoate', 'metBy', 'turnsOn', 'outlasts'],
-    ...['partly', 'explains', 'stacks', 'yieldsTo', 'beside', 'insteadOf', 'total', 'afterwards'],
+    ...['partly', 'explains', 'stacks', 'yieldsTo', 'beside', 'insteadOf', 'total', 'afterwards', 'unconvicted'],
   ],
 };
 /* What one file of rules/ holds that can be approved by itself: its rules, and the notices of rules/duties.json. */

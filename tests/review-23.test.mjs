@@ -166,8 +166,11 @@ test('(a) the matrix screen shows every cell as printed, says it in words and sa
         `${c.level} ${print}`,
         at,
       );
+      /* Corrected by hand on December 27, 2026: the cell keeps what the Code prints. For second-degree murder, score H5, its spoken name also says that Commonwealth v. Lee ended the automatic term. */
+      const lee =
+        r.ogs === 'H5' ? ' as printed, not automatic for second-degree murder, individual review required' : '';
       assert.ok(
-        s.said.some(l => l.startsWith(`OGS ${r.ogs}, PRS ${p}: ${inWords(c.text)}, level ${c.level}`)),
+        s.said.some(l => l.startsWith(`OGS ${r.ogs}, PRS ${p}: ${inWords(c.text)}${lee}, level ${c.level}`)),
         at,
       );
     });
@@ -1004,8 +1007,9 @@ test('(e) after a change to a client sentence the list names the client report a
     [['lic-dui-18', ['client sentence']]],
   );
   assert.deepEqual(d.lines, []);
+  /* Corrected by hand on December 27, 2026: the page that opens before the client report says how many pages it has, and one more sentence can add a page. Neither page is the lawyer's. */
   assert.deepEqual(
-    d.reports.map(x => x.name),
+    d.reports.map(x => x.name).filter(n => n !== 'Before the client report'),
     ['Client report'],
   );
 });

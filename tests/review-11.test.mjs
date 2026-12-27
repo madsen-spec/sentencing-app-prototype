@@ -924,11 +924,13 @@ test('no surface gives a release date, and each one says what the figures leave 
       /will be released|(?<!promised |[Nn]o )release date is (?!not)|is released (?:on|after)|gets? out (?:on|after)|(?<!no )(?<!not )guaranteed (?:parole|release)/i,
       'a promised release',
     );
-    for (const k of ['totals', 'short', 'full']) {
-      assert.match(said[k], /No release date is calculated/, k);
-      assert.match(said[k], /credit[^.]*detainer|detainer[^.]*credit/i, k);
-    }
-    assert.match(said.client, /do(?:es)? not (?:say|tell you) when you (?:would|could) get out/, 'client');
+    /* Since December 27, 2026 all four say it in the accepted words of A06. Before that the lawyer read “No release date is calculated. Credit for time in custody, another sentence, backtime or a detainer can change it.” */
+    for (const k of ['totals', 'short', 'full', 'client'])
+      assert.match(
+        said[k],
+        /The judge’s sentence, custody credit, other holds and parole decisions can affect release\. This page does not give a release date\./,
+        k,
+      );
   }
 });
 test('the note on release stands wherever custody is in question, and not beside probation alone', () => {
@@ -938,7 +940,8 @@ test('the note on release stands wherever custody is in question, and not beside
         ids.map(id => charge(id)),
         { prs, dates },
       ),
-    ).notes.some(n => /^No release date/.test(n.text));
+      /* The note is known by its accepted words, A06, since December 27, 2026. */
+    ).notes.some(n => /This page does not give a release date/.test(n.text));
   /* § 5503(a)(1), a misdemeanor of the third degree, has a range of 12 months of probation at a score of 0. */
   assert.equal(has([982], '0'), false, 'probation alone');
   assert.equal(has([982, 1927], '0'), false, 'two counts of probation');

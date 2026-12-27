@@ -233,6 +233,7 @@ export async function reader(server) {
     'Score',
     'Currency',
     'DoFirst',
+    'Private',
     'Export',
   ])
     if (fs.existsSync(path.join(server.config.root, `src/app/screens/${n}.jsx`)))
@@ -255,7 +256,7 @@ export async function reader(server) {
       render(h(screens[name], props), root);
       for (let n = 0; n < 5; n++) {
         const shut = [root, body].flatMap(r =>
-          all(r, x => x.attrs?.['aria-expanded'] === 'false' && /\bfold\b/.test(x.attrs.class || '')),
+          all(r, x => x.attrs?.['aria-expanded'] === 'false' && /\b(?:fold|more-due)\b/.test(x.attrs.class || '')),
         );
         if (!shut.length) break;
         shut.forEach(press);
@@ -336,6 +337,12 @@ export async function reader(server) {
           'first-case': screens.opens ? screens.opens(d) : d.rule,
         });
       }
+      /* The private talk before a plea. */
+      if (screens.PrivateSheet)
+        addSheet(out, name('Case: Private review before a plea'), 'Case', c, {
+          'first-case': 'private',
+          'private-rules': true,
+        });
       if (c.charges.length + (c.offer || []).length > 1)
         addSheet(out, name('Case: another score'), 'ScoreChange', c, {
           'score-ask': { to: c.prs === '3' ? '4' : '3' },

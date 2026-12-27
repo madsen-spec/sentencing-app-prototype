@@ -463,9 +463,12 @@ test('the figures of a table stand in two straight columns and nothing is cut of
       const parts = drawn.filter(t => /5 years 11 months|^53 to 71 months/.test(t.s));
       if (kind !== 'client') assert.ok(parts.length > 1, kind + ': the long range is not there');
     }
+  /* With this many urgent steps the whole table stands on the next page, never cut in two [P01, P02]. The page that has it is read. */
   const { drawn } = await print('short', tested('charged')),
-    one = drawn.filter(t => t.page === 1);
-  /* Each figure of the first page stands under the name of its own column. */
+    head0 = drawn.find(t => /^Guideline range for$/.test(t.s));
+  assert.ok(head0 && head0.page <= 2, 'the figures do not stand on one of the first two pages');
+  const one = drawn.filter(t => t.page === head0.page);
+  /* Each figure of that table stands under the name of its own column. */
   for (const [column, figures] of [
     [/^Guideline range for$/, /^(?:48 to 60|53 to 71) months$/],
     [/^Maximum$/, /^(?:20|32) years$/],

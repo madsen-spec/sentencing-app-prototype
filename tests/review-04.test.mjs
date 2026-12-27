@@ -22,6 +22,9 @@ const change = (s, u, p) => {
   [...t.charges, ...t.offer].find(c => c.uid === u).own = p;
   return t;
 };
+/* One earlier misdemeanor DUI and nothing else, entered as the convictions behind the score: group 1, one conviction, score 1, and 0 without it. Only convictions that were entered say that the score counts a DUI. A lower score on one count says nothing about the record (D10 in review-30). */
+const ONE_DUI = { pog4: 0, pog3: 0, pog2: 0, pog1: 1, dui3: 0, dui2: 0, dui1: 1 },
+  worked = o => M.withScore(weapon({ prs: null, ...o }), { to: '1', duiTo: '0', counts: ONE_DUI, basis: 'worked' });
 
 test('the weapon fixture at a shared score of 1', () => {
   const s = weapon();
@@ -49,10 +52,11 @@ test('a shared change is listed before it is made: every count of both sides, be
   const s = weapon(),
     d = M.scoreChange(s, { to: '0' }),
     say = x => `${x.side} ${x.id}: ${flat(x.from)} > ${flat(x.to)}`;
+  /* The assault bars restrictive conditions on the side as filed, 42 Pa.C.S. § 9802, so none are offered there (D11 in review-30). */
   assert.deepEqual(d.rows.map(say), [
     'charged 1: 66–78 > 54–66',
-    'charged 2: 4–7 RC > 3–6 RC',
-    'charged 3: 1–4 RC > 24 P',
+    'charged 2: 4–7 > 3–6',
+    'charged 3: 1–4 > 24 P',
     'offer 1: 4–7 RC > 3–6 RC',
     'offer 2: 2–5 RC > 1–4 RC',
   ]);
@@ -89,7 +93,7 @@ test('the convictions entered: an earlier DUI is left out on the DUI count and s
   assert.equal(M.prsWithout({ ...n, dui1: 0 }), '1');
 });
 test('whether the DUI that raised one count is left out on the others too stays open, and both results are shown', async () => {
-  const s = change(change(weapon(), 'b1', '0'), 'a2', '0');
+  const s = worked();
   for (const [side, at, ordinary, other] of [
     ['charged', 0, '66 to 78 months', '54 to 66 months'],
     ['charged', 2, '1 to 4 months', '24 months'],
@@ -112,7 +116,7 @@ test('whether the DUI that raised one count is left out on the others too stays 
 });
 test('the settled control: a first DUI and one ignition-interlock conviction, which raises nothing, leaves no open result on the other counts', () => {
   /* 75 Pa.C.S. § 3808 is a DUI for the score, 204 Pa. Code § 303a.1(d), and is not a prior offense for grading, 75 Pa.C.S. § 3806(a). OGS 7 is 1–4 at 1 and 24 months of probation at 0. */
-  const s = change(weapon({ offer: [uid(charge(FIRST), 'b1'), uid(charge(THEFT), 'b2')] }), 'b1', '0'),
+  const s = worked({ offer: [uid(charge(FIRST), 'b1'), uid(charge(THEFT), 'b2')] }),
     v = M.caseView(s, 'offer');
   assert.equal(v.views[0].range.printed, '24 P');
   assert.match(flat(v.views[0].range.words), /72 hours/);
@@ -124,7 +128,7 @@ test('the settled control: a first DUI and one ignition-interlock conviction, wh
 });
 test('a second DUI with a passenger under 18 stays conditional, because the earlier DUI adds jail of its own', () => {
   /* 75 Pa.C.S. § 3804(c.1)(2)(ii): one to six months more on a second offense. Whether that raises the maximum penalty is open. */
-  const s = change(weapon({ offer: [uid(charge(MINOR), 'b1'), uid(charge(THEFT), 'b2')] }), 'b1', '0'),
+  const s = worked({ offer: [uid(charge(MINOR), 'b1'), uid(charge(THEFT), 'b2')] }),
     v = M.caseView(s, 'offer');
   assert.deepEqual(months(v), ['3 to 6 months', '2 to 5 months']);
   assert.deepEqual(
@@ -155,15 +159,22 @@ test('a charge that is not a DUI does not leave an earlier DUI out', () => {
   assert.equal(M.scoreNote(v), null);
 });
 test('a count that an earlier conviction raised, and a gun charge that rests on one, show the range without it', () => {
-  const at = id => M.caseView(caseOf([charge(id)])).views[0],
-    g = at(1102), // § 6105(a)(1), listed felony, loaded, F-2
+  const at = (id, prs = '1') => M.caseView(caseOf([charge(id)], { prs })).views[0],
+    /* § 6105(a)(1), listed felony, loaded, F-2. At a score of 1, which is misdemeanors alone, that felony is not in the score (review-48, A05). So the charge is read at 2, and both scores that can be left stand there. */
+    g = at(1102, '2'),
     again = at(1103), // the same after an earlier § 6105 conviction, F-1
     r = at(596), // § 3929(a)(1), second offense, under $150, M-2
     other = at(1117); // § 6105(a)(1), drug misdemeanor, M-1: the ban raised no grade
-  assert.equal(g.ranges[0].prs, '0');
+  assert.deepEqual([g.ranges[0].prs, g.ranges[0].prsElse], ['0', '1']);
+  assert.equal(at(1102).ranges.length, 0);
   assert.equal(again.info.branches.find(b => b.id === 'outRaiser').prs, '0');
-  assert.match(M.scoreNote(again).text, /first-degree felony is left out of this score/);
+  /* The words now name the paragraph that raises the grade [A05]. */
+  assert.match(
+    M.scoreNote(again).text,
+    /to a first-degree felony, § 6105\(a\.1\)\(1\.1\)\(i\)\(A\), so it is left out of this score/,
+  );
   assert.equal(other.ranges.length, 0);
+  assert.match(M.scoreNote(other).text, /only establishes the ban/);
   assert.match(M.scoreNote(g).text, /Myers/);
   assert.match(M.scoreNote(g).text, /No decision was found/);
   assert.equal(r.info.branches.find(b => b.id === 'outRaiser').prs, '0');

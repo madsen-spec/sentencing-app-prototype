@@ -81,13 +81,15 @@ test('old rule: each inquiry of the rule and its Comment stands on its own line'
 });
 test('old rule: what came with the new rule is not laid to the old one', () => {
   const p = page('2026-12-31'),
-    rule = p.groups.filter(g => !/case law|Not in the rule/.test(g.title)),
+    /* Since December 27, 2026 the group that the old rule does not name says so in the accepted words, A10. Before that its title was “Not in the rule until January 1, 2027”. */
+    rule = p.groups.filter(g => !/case law|review existing duties/.test(g.title)),
     text = flat(strings(rule).join(' | '));
   assert.ok(
     !/Identity|Satisfaction with counsel|deportation|certif|unanimous|cross-examine|ARD/i.test(text),
     text.slice(0, 200),
   );
-  const aside = p.groups.find(g => /Not in the rule until January 1, 2027/.test(g.title));
+  const aside = p.groups.find(g => flat(g.title) === 'Earlier hearing • review existing duties');
+  assert.match(flat(aside.note), /Rule 590 names these only from January 1, 2027/);
   assert.match(
     flat(strings(aside).join(' ')),
     /deportation, exclusion from admission to the United States, or denial of naturalization/,
@@ -364,5 +366,6 @@ test('the lists still have the words that go with their wording version', () => 
       g.items.map(i => [i.id, i.label, i.cite]),
     ]);
   const now = [H.WORDING, Checks.print([same('2026-12-31'), same('2027-01-01')])];
-  assert.deepEqual(now, ['2026-12-25', '2abj5vcn20v']);
+  /* Changed by hand on December 27, 2026 [A10]. In the list for an earlier hearing the group that Rule 590 names only from January 1, 2027 has the accepted title and says that existing duties do not wait. Before: '2026-12-25', '2abj5vcn20v'. No other title, label, note or citation of either list changed. */
+  assert.deepEqual(now, ['2026-12-27', '1tt1rsjcbeg']);
 });

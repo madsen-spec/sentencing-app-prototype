@@ -155,7 +155,9 @@ export function EventAsk({ asks, onEach }) {
       aria-label={`Did ${chargesOf(a.ids)} come from one ${a.word}?`}
       key={a.ids.join()}
     >
-      <p>{nb(`Did ${chargesOf(a.ids)} come from one ${a.word}? The totals show both until you say.`)}</p>
+      <p>
+        {nb(`Did ${chargesOf(a.ids)} come from one ${a.word}? Until you say, the totals count a sentence on each.`)}
+      </p>
       <div class="pair">
         <button type="button" class="btn quiet" onClick={() => answer(a, true)}>
           One {a.word}

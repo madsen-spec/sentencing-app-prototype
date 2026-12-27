@@ -13,6 +13,7 @@ export const DAY_OF = {
   release: 'the day of release',
   filing: 'the day of the filing',
   program: 'the day of acceptance into the program',
+  suspicion: 'the day of the suspicion',
   now: 'the day on which it is applied',
 };
 const HELD = {

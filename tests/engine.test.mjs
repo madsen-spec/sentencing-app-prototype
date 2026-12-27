@@ -128,10 +128,10 @@ test('every rule catches at least one line, but for those that speak only beside
     idle,
     rules.filter(r => r.insteadOf).map(r => r.id),
   );
-  /* tests/review-12.test.mjs gives the answers that bring these. */
+  /* tests/review-12.test.mjs gives the answers that bring the first three, and tests/review-41.test.mjs the sentence that brings the last two. */
   assert.deepEqual(
     rules.filter(r => r.insteadOf && !r.beside).map(r => r.id),
-    ['interlock-first-required', 'cdl-dui-life', 'ard-dui-open'],
+    ['interlock-first-required', 'cdl-dui-life', 'ard-dui-open', 'rc-drug-over', 'rc-drug-ungraded-over'],
   );
 });
 test('an attempt that keeps the crime’s own mandatory minimum says so, wherever the app offers one', () => {
@@ -732,7 +732,8 @@ test('a section the list names only inside other lines, or a subsection it does 
   assert.deepEqual(find('18 Pa.C.S. § 2702(z)', {}).under, { asked: '2702(z)', shown: '2702' });
   /* A subsection that is listed, and a section that is not, are answered as before. */
   assert.equal(find('2702(a)(1)', {}).under, undefined);
-  assert.ok(find('75 3714(a)', {}).topics.includes('vehicle'));
+  /* § 3714(a), careless driving, stood here until it got a line of its own (M03). § 3310(a), following too closely, has none. */
+  assert.ok(find('75 3310(a)', {}).topics.includes('vehicle'));
   assert.ok(find('18 9999(a)', {}).citeNoMatch);
 });
 test('a long list is narrowed by what the case turns on', async () => {
@@ -1026,6 +1027,14 @@ const beside = (a, b, o) => {
   const put = l => l.map((c, i) => (typeof c === 'number' ? { ...mk(c), uid: 'c' + i } : { ...c, uid: 'c' + i }));
   return M.compareView({ ...sheet([], o), charges: put(a), offer: put(b) });
 };
+/* December 27, 2026: with several charges, a rule that ends beside one that stays under the same section also says which charge and which section bring it (review-51.test.mjs). The tests that compare a title with the title of a rule read it without that. */
+const titles = m =>
+  m && {
+    ...m,
+    ...Object.fromEntries(
+      ['gone', 'added', 'still', 'may'].map(k => [k, m[k].map(t => t.replace(/ \(charges? \d.*\)$/, ''))]),
+    ),
+  };
 const quietOf = x => [...x.moved, ...x.same, ...x.stays, ...x.limits];
 test('a charge chosen by grade or score never lets the comparison say that a consequence ends or is new', () => {
   let x = beside([600], [omni(3), 986]); // § 5506 is always M-3. The grade of 982 is open under § 5503(b), so it would list the rules for a summary offense too
@@ -1103,7 +1112,7 @@ test('each kind of rule that outlasts a plea has its entry, and only where the c
   for (const [k, t] of Object.entries(M.STAYS)) assert.ok(t.title && /^[A-Z][^]*\.$/.test(t.text), k);
 });
 test('what the offer brings in other words is not listed as ended or new', () => {
-  const at = (a, b, area, o) => beside([].concat(a), [].concat(b), o).moved.find(m => m.id === area),
+  const at = (a, b, area, o) => titles(beside([].concat(a), [].concat(b), o).moved.find(m => m.id === area)),
     none = (l, re) => assert.ok(!l.some(t => re.test(t)), l.join('; '));
   /* The same title on both sides says nothing. Another title on the same question is named, never listed as ended or new. */
   for (const a of [1527, 1378]) {
@@ -1154,7 +1163,7 @@ test('what the offer brings in other words is not listed as ended or new', () =>
 });
 test('an offer names the lighter answer that stays, and calls nothing new that the charge as filed already brought', () => {
   const at = (a, b, area, profile = {}) =>
-      beside([].concat(a), [].concat(b), { profile }).moved.find(m => m.id === area),
+      titles(beside([].concat(a), [].concat(b), { profile }).moved.find(m => m.id === area)),
     kinds = (a, b) => beside([a], [b]).kinds,
     only = (m, l) => assert.deepEqual([m.gone, m.added, m.still, m.may], l);
   only(at(431, 2368, 'immigration', { noncitizen: true }), [
@@ -1322,7 +1331,7 @@ test('suspensions that come once for each conviction are counted, on the Case pa
 });
 test('headings that answer one question are not listed as ended or new', () => {
   const at = (a, b, area, profile = {}) =>
-      beside([].concat(a), [].concat(b), { profile }).moved.find(m => m.id === area),
+      titles(beside([].concat(a), [].concat(b), { profile }).moved.find(m => m.id === area)),
     title = id => rules.find(r => r.id === id).title;
   assert.equal(at([272, 295], 272, 'registration'), undefined);
   {
@@ -1568,7 +1577,8 @@ test('a change on another board is not laid to the client’s own', () => {
         assert.doesNotMatch(s, /geologists, /, s);
 });
 test('every area shown as changed says what changed, on random pairs', () => {
-  let seed = 41;
+  let seed = 41,
+    named = 0;
   const rnd = n => {
       seed = (seed + 0x6d2b79f5) | 0;
       let z = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -1587,6 +1597,8 @@ test('every area shown as changed says what changed, on random pairs', () => {
       assert.deepEqual(quietOf(x), [], what);
       continue;
     }
+    const written = x.moved;
+    x.moved = written.map(titles);
     x.moved.forEach(m =>
       assert.ok(
         m.a.status !== m.b.status ||
@@ -1618,6 +1630,7 @@ test('every area shown as changed says what changed, on random pairs', () => {
             status: m.status,
             lasts: !!(m.rule.outlasts || m.rule.explains || m.rule.turnsOn),
             board: m.rule.subject.startsWith('lic:'),
+            ids: m.ids,
             ...M.topicOf(m.rule),
           })),
       L = rows(x.a),
@@ -1634,6 +1647,24 @@ test('every area shown as changed says what changed, on random pairs', () => {
             ),
       titled = (l, r) => l.filter(q => q.title === r.title && !q.board),
       stays = q => titled(R, q).some(z => RANK[z.status] >= RANK[q.status]);
+    /* A charge named behind a title brings the rule of that title, on its own side. */
+    written.forEach((m, i) => {
+      for (const [k, side] of [
+        ['gone', L],
+        ['still', R],
+        ['may', R],
+      ])
+        m[k].forEach((t, j) => {
+          const said = / \(charges? (\d+(?:(?:, | and )\d+)*), /.exec(t);
+          if (!said) return assert.equal(t, x.moved[i][k][j], what);
+          named++;
+          for (const n of said[1].match(/\d+/g))
+            assert.ok(
+              side.some(r => r.title === x.moved[i][k][j] && r.ids.includes(+n)),
+              what + 'not brought by charge ' + n + ': ' + t,
+            );
+        });
+    });
     for (const m of x.moved) {
       for (const t of m.gone) {
         const mine = L.filter(r => r.title === t && !r.board);
@@ -1689,6 +1720,7 @@ test('every area shown as changed says what changed, on random pairs', () => {
             what + 'ended and unsaid: ' + r.title,
           );
   }
+  assert.ok(named > 20, 'charges named: ' + named);
 });
 /* ---- two counts in one case ---- */
 const together = (...ids) => {
@@ -1997,12 +2029,12 @@ test('two DUI counts name the authority for their own two subsections, on both s
       for (const t of [twin(a, b), twin(b, a)]) {
         assert.match(t.cite + ' ' + t.more, re);
         assert.equal(t.open, open);
-        /* An open pair says that it is open and prints both totals. A settled one gives the rule. Neither guesses at the drive. */
+        /* An open pair says that it is open. A settled one gives the rule. Both print both totals, and neither guesses at the drive. Changed December 27, 2026, finding D14: until somebody enters one drive, each count keeps its sentence. */
         assert.match(
           t.text,
           open
-            ? /^Whether charges \d and \d came from one drive was not entered, and whether two such counts merge is not settled\. The totals count one sentence and also show one on each\.$/
-            : /^One drive normally brings one sentence for driving under the influence, so only charge \d is counted\. Whether it was one drive was not entered, so the totals also show a sentence on each\.$/,
+            ? /^Whether charges \d and \d came from one drive was not entered, so the totals count a sentence on each and also show one sentence for both\. Even then, whether two such counts merge is not settled\.$/
+            : /^Whether charges \d and \d came from one drive was not entered, so the totals count a sentence on each and also show one sentence for both\. One drive normally brings one sentence for driving under the influence\.$/,
         );
         assert.equal(!!t.brief, open);
         if (open) assert.match(t.cite + ' ' + t.more, /42 Pa\.C\.S\. § 9765/, 'the elements test is named');
@@ -2030,8 +2062,14 @@ test('two DUI counts name the authority for their own two subsections, on both s
   say(at('(c)'), at('(c)'), /^see Commonwealth v\. Hill, .* \(two counts under.*single criminal act.*Given/, false);
   say(general, at('(h)(1)', /./), /requires a violation of another subsection.*both could be sentenced/, true);
   /* The count and the other reasons stay as they are. */
-  const both = M.caseView(sheet([general, at('(d)(2)')]));
-  assert.equal(both.views.filter(v => v.counted).length, 1);
+  const drive = (...ids) => {
+    const s = sheet(ids);
+    s.charges.forEach(c => (c.facts.event = 'A'));
+    return M.caseView(s).views.filter(v => v.counted).length;
+  };
+  assert.equal(M.caseView(sheet([general, general])).views.filter(v => v.counted).length, 2);
+  assert.equal(drive(general, general), 1);
+  assert.equal(drive(general, at('(d)(2)')), 2);
   const crash = M.caseView(sheet([general, byCite('75 Pa.C.S. § 3735(a)')]))
     .views.map(v => v.twin)
     .find(Boolean);
@@ -2165,11 +2203,16 @@ test('a charge gives an educator one answer on the conviction and one on the con
       const n = (...ids) => l.filter(m => ids.includes(m.rule.id)).length;
       assert.ok(n('educator-revocation', 'educator-moral-turpitude') < 2, String(e.id));
       assert.equal(n('educator-other-discipline'), 1, String(e.id));
-      assert.equal(
-        l.filter(m => ['health-any-offense', 'health-patient-abuse'].includes(m.rule.id)).length,
-        1,
-        String(e.id),
-      );
+      /* Harassment under § 2709(a)(1) to (3) is a summary offense unless the person had violated an order before. The misdemeanor has the one answer and the summary offense the other, each with its condition (M01). */
+      const care = l.filter(m => ['health-any-offense', 'health-patient-abuse'].includes(m.rule.id)),
+        either = /^18 Pa\.C\.S\. § 2709\(a\)\([123]\)$/.test(e.cite) && !f.inchoate;
+      assert.equal(care.length, either ? 2 : 1, String(e.id));
+      if (either)
+        assert.deepEqual(
+          care.map(m => /is a third-degree misdemeanor|has not previously violated/.exec(M.needsOf(m))?.[0]).sort(),
+          ['has not previously violated', 'is a third-degree misdemeanor'],
+          String(e.id),
+        );
     }
   const of = (...ids) => only(together(...ids), /^health-(any-offense|patient-abuse)$/);
   assert.deepEqual(of(985), [['health-any-offense']]);
@@ -2216,7 +2259,7 @@ test('crimes that a list reaches by its words are on it', () => {
   );
 });
 test('the offers read by hand keep their answers in the lawyer’s table', () => {
-  const at = (a, b, area) => beside([].concat(a), [].concat(b)).moved.find(m => m.id === area),
+  const at = (a, b, area) => titles(beside([].concat(a), [].concat(b)).moved.find(m => m.id === area)),
     has = (l, ...t) => t.forEach(t => assert.ok(l.includes(t), t + ' not in ' + l.join(' | ')));
   let m = at(244, 286, 'registration');
   has(m.gone, 'Sex offender registration for life (Tier III)');
@@ -2228,9 +2271,10 @@ test('the offers read by hand keep their answers in the lawyer’s table', () =>
   );
   m = at(244, 286, 'firearms');
   has(m.gone, 'Pennsylvania firearm ban (listed offense)', 'Federal firearm and ammunition ban');
+  /* The title used to say “if the victim was family.” 18 Pa.C.S. § 6105(c)(9) reaches only the ties of 18 U.S.C. § 921(a)(33)(A)(ii), and a parent, a brother or a sister of the person charged is not among them. */
   has(
     m.may,
-    'Possible Pennsylvania firearm ban if the victim was family',
+    'Possible Pennsylvania firearm ban, depending on who the victim was',
     'Possible federal domestic violence firearm ban',
   );
   m = at(85, 102, 'firearms');

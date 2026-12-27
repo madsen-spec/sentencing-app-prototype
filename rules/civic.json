@@ -164,6 +164,28 @@
      "cite": [
       "23:6114"
      ]
+    },
+    {
+     "cite": [
+      "35:780-113(a)(12)",
+      "35:780-113(a)(13)",
+      "35:780-113(a)(14)",
+      "35:780-113(a)(15)",
+      "35:780-113(a)(16)",
+      "35:780-113(a)(19)",
+      "35:780-113(a)(25)",
+      "35:780-113(a)(26)",
+      "35:780-113(a)(30)",
+      "35:780-113(a)(31)",
+      "35:780-113(a)(36)",
+      "35:780-113(a)(37)",
+      "35:780-113(a)(38)"
+     ]
+    },
+    {
+     "cite": [
+      "35:780-113.4"
+     ]
     }
    ],
    "inchoate": "depends",
@@ -226,8 +248,8 @@
     }
    ],
    "inchoate": "yes",
-   "title": "Custody court review may apply to this drug conviction",
-   "text": "The custody statute requires review of certain drug convictions. It cites section 13(a)(1) of the Controlled Substance Act, which covers adulterated or misbranded drugs, but describes the manufacture, sale, delivery or possession of any controlled substance. The state custody form asks each party to disclose any such conviction. Whether the required review reaches this subsection is unsettled.",
+   "title": "Custody court review of this drug conviction is not settled",
+   "text": "The statewide custody form asks about this kind of drug conduct, and it has its own service and filing dates. That does not decide whether the judge must review this conviction. Section 5329(a) cites section 13(a)(1) of the Drug Act, on adulterated or misbranded drugs, but describes the manufacture, sale, delivery or possession of any controlled substance. Whether it reaches this subsection is not settled.",
    "authority": [
     {
      "cite": "23 Pa.C.S. § 5329(a)",
@@ -243,7 +265,8 @@
     }
    ],
    "confidence": "medium",
-   "note": "Open legal question, not a factual one, so it is marked review. No precedential decision on the point was found. Gregro v. Gonzalez, 2026 PA Super 86, does not decide it either."
+   "note": "Open legal question, not a factual one, so it is marked review. No precedential decision on the point was found. Gregro v. Gonzalez, 2026 PA Super 86, does not decide it either.",
+   "needs": "the person, or someone in the person’s household, asks for any form of custody. If the review applies, the court must consider the conduct, find that the party does not pose a threat of harm to the child, and weigh all the circumstances"
   },
   {
    "id": "civ-custody-murder",
@@ -374,6 +397,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "Child abuse report becomes founded and counts in custody",
    "text": "A guilty or no contest plea, a finding of guilt, or ARD makes a child abuse report founded when it rests on the abuse described in the report. In any custody case, the court must determine whether a party or household member was named as the perpetrator in a founded report, and must give that substantial weight. For five years after the abuse, it also bars covered work and volunteering with children.",
    "needs": "a child abuse report covers the same facts and the person is a perpetrator under 23 Pa.C.S. § 6303, such as a parent, relative, household member or caregiver",
@@ -435,9 +459,10 @@
     }
    ],
    "inchoate": "no",
+   "unconvicted": true,
    "title": "Ground to terminate the father’s parental rights",
    "text": "Parental rights may be terminated involuntarily when the parent is the father of a child conceived as a result of rape or incest. If the other parent files on this ground and all other legal requirements are met, the rights must be terminated. No planned adoption is required.",
-   "needs": "the convicted person is the father of a child conceived as a result of the offense",
+   "needs": "the person is the father of a child conceived as a result of the offense",
    "authority": [
     {
      "cite": "23 Pa.C.S. § 2511(a)(7)",
@@ -1717,6 +1742,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "May be denied or lose federally assisted housing",
    "text": "A housing agency or owner may deny admission for drug-related criminal activity by any household member within a reasonable time before the application. A tenancy or voucher may be ended for the same reason. An eviction from federally assisted housing for drug-related activity bars readmission for three years unless the statute’s exceptions apply.",
    "needs": "a household member lives in or applies for federally assisted housing and the agency or owner acts on the drug activity",
@@ -1799,6 +1825,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "May be denied or lose federally assisted housing",
    "text": "A housing agency or owner may deny admission for violent criminal activity by any household member within a reasonable time before the application. The same is true of other crimes that threaten the health, safety or peaceful enjoyment of residents. A voucher may be ended for the same conduct.",
    "needs": "a household member lives in or applies for federally assisted housing and the agency or owner treats the conduct as violent or threatening",
@@ -2718,7 +2745,7 @@
    "inchoate": "depends",
    "title": "No service weapon or enlistment waiver after domestic violence",
    "text": "Federal law lets most people barred from firearms still use weapons issued by the government. That exemption does not cover a misdemeanor crime of domestic violence. A service member or officer with such a conviction may not possess a firearm or ammunition, even on duty. Defense Department rules also bar enlistment after such a conviction, with no waiver.",
-   "needs": "the victim was a current or former spouse, co-parent, child or ward, live-in partner, or a current or recent former dating partner",
+   "needs": "the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or was in a serious, continuing dating relationship with the person, now or recently",
    "authority": [
     {
      "cite": "18 U.S.C. § 925(a)(1)",
@@ -2771,8 +2798,8 @@
     }
    ],
    "inchoate": "yes",
-   "title": "Possible military limits if the victim was family or a partner",
-   "text": "If the victim was family, a live-in partner or a dating partner, this conviction may be a misdemeanor crime of domestic violence. If so, the person may not possess even a government-issued weapon and may not enlist, with no waiver. The offense must have force, or the threatened use of a deadly weapon, as an element. Whether this offense does is not settled.",
+   "title": "Possible military limits if the victim was a spouse, partner or child",
+   "text": "If the victim was a spouse, co-parent, child, live-in partner or serious dating partner, this conviction may be a misdemeanor crime of domestic violence. If so, the person may not possess even a government-issued weapon and may not enlist, with no waiver. The offense must have force, or the threatened use of a deadly weapon, as an element. Whether this offense does is not settled.",
    "authority": [
     {
      "cite": "18 U.S.C. § 925(a)(1)",
@@ -2864,7 +2891,9 @@
     },
     {
      "cite": [
+      "18:2709(a)(1)",
       "18:3929",
+      "75:3714",
       "75:3736"
      ],
      "summary": true
@@ -2896,7 +2925,7 @@
     }
    ],
    "confidence": "high",
-   "note": "Section 1106 covers crimes under Title 18. For Title 75 and Title 30 lines the authority is 42 § 9721(c). Section 910(c) requires restitution under § 1106 or 42 § 9721(c) for that offense. The other lines are those where injury or loss is typical. Restitution can follow any crime that meets the test. For § 1106 a crime is any offense punishable under Title 18 or by a magisterial district judge, § 1106(h), so it takes in summary retail theft and reckless driving.",
+   "note": "Section 1106 covers crimes under Title 18. For Title 75 and Title 30 lines the authority is 42 § 9721(c). Section 910(c) requires restitution under § 1106 or 42 § 9721(c) for that offense. The other lines are those where injury or loss is typical. Restitution can follow any crime that meets the test. For § 1106 a crime is any offense punishable under Title 18 or by a magisterial district judge, § 1106(h), so it takes in summary retail theft, harassment by contact, and careless and reckless driving.",
    "outlasts": "harm"
   },
   {
@@ -4244,6 +4273,36 @@
    ],
    "confidence": "high",
    "turnsOn": "property"
+  },
+  {
+   "id": "towing-impound",
+   "area": "civic",
+   "subject": "forfeiture",
+   "status": "depends",
+   "match": [
+    {
+     "cite": [
+      "18:7332(b)",
+      "18:7332(c)"
+     ],
+     "desc": "second or later"
+    }
+   ],
+   "inchoate": "no",
+   "title": "Tow truck can be impounded on a third violation",
+   "text": "For a third or later violation of § 7332(b) or (c), a law enforcement officer may impound a tow truck that the operator owns, on top of the fine. It stays impounded until the penalties are paid and the operator shows compliance in the way a court decides.",
+   "needs": "this is a third or later violation of § 7332(b) or (c)",
+   "duration": "Until the penalties are paid and compliance is shown",
+   "authority": [
+    {
+     "cite": "18 Pa.C.S. § 7332(d)(5)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.073.032.000..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Read on December 27, 2026. The section does not say how earlier violations are counted or how far back. It took effect on December 17, 2026."
   },
   {
    "id": "civ-slayer",

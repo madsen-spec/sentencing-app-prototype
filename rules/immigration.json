@@ -14,9 +14,15 @@
     {
      "all": true,
      "summary": true
+    },
+    {
+     "cite": [
+      "18:7332"
+     ]
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "A noncitizen needs individual immigration advice before any plea",
    "text": "Any conviction can carry immigration consequences for a noncitizen, including a lawful permanent resident. Counsel must tell the client whether a plea risks deportation. Status, date of admission, prior record, plea wording and sentence all matter. An aggravated felony supports deportation. For pleas after September 17, 2026, the Board also treats it as a bar to immigrant admission. No plea is cleared as safe here.",
    "authority": [
@@ -53,6 +59,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "Travel abroad before the case ends is a risk of its own",
    "text": "Leaving the country while a charge is pending is a separate risk for a lawful permanent resident. On return, the government may treat the person as asking to be admitted if he or she has committed an offense listed in 8 U.S.C. § 1182(a)(2), such as a crime involving moral turpitude. In 2026 the Supreme Court held that the border officer does not need clear and convincing evidence (Blanche v. Lau, 609 U.S. 1).",
    "needs": "the person is not a U.S. citizen and leaves the country before the case is over",
@@ -96,6 +103,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "Immigration law uses its own definition of conviction",
    "text": "A formal judgment of guilt is a conviction, even with no further penalty. So is a case with adjudication withheld if there was a finding of guilt, a guilty or no contest plea, or an admission of facts sufficient for guilt, and the judge ordered any punishment, penalty or restraint on liberty. A state label or a later dismissal does not control by itself.",
    "relief": "A conviction vacated for a legal or procedural defect does not count. One vacated to avoid immigration consequences still does. The Third Circuit treats a judgment as not final while a direct appeal as of right is pending. A later collateral attack does not have that effect.",
@@ -145,6 +153,7 @@
     }
    ],
    "inchoate": "yes",
+   "unconvicted": true,
    "title": "ARD is ordinarily not a conviction, but admissions can change that",
    "text": "The ARD rules call for no plea, admission or finding of guilt, so ARD ordinarily falls outside the federal definition of conviction. Admitting facts sufficient for guilt can change that. An admission alone can also make a person inadmissible, and some custody rules start at arrest or charge. The ARD rules limit use of a statement only in criminal cases. No published Third Circuit or Board ruling on ARD was found.",
    "authority": [
@@ -1930,6 +1939,12 @@
       "18:2709",
       "18:2713.1(a)(1)"
      ]
+    },
+    {
+     "cite": [
+      "18:2709"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "depends",
@@ -2559,6 +2574,12 @@
       "18:6105"
      ],
      "desc": "active PFA|relinquish w/PFA"
+    },
+    {
+     "cite": [
+      "18:2709"
+     ],
+     "summary": true
     }
    ],
    "inchoate": "depends",
@@ -3447,6 +3468,7 @@
     }
    ],
    "inchoate": "depends",
+   "unconvicted": true,
    "title": "Probation without verdict counts as a conviction",
    "text": "The Third Circuit held that probation without verdict under 35 P.S. § 780-117, entered on a no contest plea, is a conviction for immigration purposes. The later discharge and dismissal did not change that, and state law does not control. The statute also requires proof that the person is drug dependent. Being a drug abuser or addict is a separate deportation ground that needs no conviction.",
    "authority": [
@@ -3687,25 +3709,13 @@
    "match": [
     {
      "cite": [
-      "75:3802",
-      "75:1543(b)(1.1)",
-      "30:5502"
-     ]
-    }
-   ],
-   "except": [
-    {
-     "cite": [
-      "30:5502.1",
-      "30:5502.2",
-      "30:5502.3",
-      "30:5502.4"
+      "75:3802"
      ]
     }
    ],
    "inchoate": "depends",
    "title": "DUI alone is not a named deportation ground, but risks remain",
-   "text": "Leocal held that a DUI offense requiring no more than negligence is not a crime of violence. A single DUI is not named as a ground of deportation. But the Board treats driving under the influence while knowingly barred from driving as a crime of moral turpitude. DUI convictions also affect bond, discretion and good moral character. Two or more in the relevant period raise a presumption against good moral character.",
+   "text": "Under Leocal a DUI offense that needs only negligence is not a crime of violence. A single DUI is not a named ground of deportation. But the Board treats driving under the influence while knowingly barred from driving as a crime of moral turpitude. A DUI arrest or conviction also affects bond and discretion. Two or more convictions in the relevant period raise a rebuttable presumption against good moral character.",
    "authority": [
     {
      "cite": "Leocal v. Ashcroft, 543 U.S. 1 (2004)",
@@ -3745,7 +3755,75 @@
     }
    ],
    "confidence": "medium",
-   "note": "Vucetic concerned a New York offense and follows Matter of Lopez-Meza, 22 I&N Dec. 1188 (BIA 1999). Matter of Torres-Varela, 23 I&N Dec. 78 (BIA 2001), held that an Arizona DUI with two or more priors is not a crime involving moral turpitude. It did not involve a suspended license. Section 1543(b)(1.1) uses a .02 level or a test refusal and does not state a knowledge element, so its match with the Board cases is not settled. Castillo-Perez sets the presumption, and Roman Sanchez applied it to Pennsylvania and New Jersey DUIs. H.R. 875 (119th Cong.), which would add a DUI ground, passed the House in June 2025. No enactment was found as of December 23, 2026."
+   "note": "Vucetic concerned a New York offense and follows Matter of Lopez-Meza, 22 I&N Dec. 1188 (BIA 1999). Matter of Torres-Varela, 23 I&N Dec. 78 (BIA 2001), held that an Arizona DUI with two or more priors is not a crime involving moral turpitude. It did not involve a suspended license. Section 1543(b)(1.1) and boats have a rule of their own, imm-boat-suspended. Castillo-Perez sets the presumption, and Roman Sanchez applied it to Pennsylvania and New Jersey DUIs. H.R. 875 (119th Cong.), which would add a DUI ground, passed the House in June 2025. No enactment was found as of December 23, 2026."
+  },
+  {
+   "id": "imm-boat-suspended",
+   "area": "immigration",
+   "subject": "immigration",
+   "status": "review",
+   "match": [
+    {
+     "cite": [
+      "30:5502",
+      "75:1543(b)(1.1)"
+     ]
+    },
+    {
+     "cite": [
+      "75:1543(b)(1.1)"
+     ],
+     "summary": true
+    }
+   ],
+   "except": [
+    {
+     "cite": [
+      "30:5502.1",
+      "30:5502.2",
+      "30:5502.3",
+      "30:5502.4"
+     ]
+    }
+   ],
+   "inchoate": "depends",
+   "title": "Boats and driving while suspended: not counted as a DUI by itself",
+   "text": "The good character presumption speaks of impaired driving of a motor vehicle. A boat offense, or driving while suspended with alcohol or drugs, does not automatically count as a DUI. Read the elements and the record: notice of the suspension, the .02 alcohol level, a listed drug or its metabolite, or a refused test. Whether it is a crime of moral turpitude or a controlled substance offense is open.",
+   "relief": "Get advice on this exact offense before a plea, a payment of a summary fine or a program. Bond and discretion can turn on the conduct, whatever the offense is called.",
+   "authority": [
+    {
+     "cite": "Matter of Castillo-Perez, 27 I&N Dec. 664, 665 n.1 (A.G. 2019)",
+     "url": "https://www.justice.gov/eoir/page/file/1213196/dl",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "Matter of Vucetic, 28 I&N Dec. 276 (BIA 2021)",
+     "url": "https://www.justice.gov/eoir/file/1381766/dl?inline",
+     "weight": "agency",
+     "read": true
+    },
+    {
+     "cite": "75 Pa.C.S. § 1543(b)(1.1)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.015.043.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "30 Pa.C.S. § 5502",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/30/00.055.002.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1227(a)(2)(A), (B)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1227",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "confidence": "medium",
+   "note": "Castillo-Perez, at 665 n.1, uses “DUI” for offenses that make it unlawful to operate a motor vehicle while impaired. Vucetic concerned a New York offense with a knowledge element. Section 1543(b) has no word such as “knowingly”; for an earlier version the Supreme Court of Pennsylvania required proof of actual notice of the suspension, Commonwealth v. Zimmick, 653 A.2d 1217 (Pa. 1995) (not read at an official source). Section 1543(b)(1.1) can rest on any amount of a listed drug or its metabolite, on .02 alcohol or on a refused breath test. No decision on how it or § 5502 is read in immigration law was found. The first offense is a summary offense and is covered too."
   },
   {
    "id": "imm-dui-drug",
@@ -4732,14 +4810,21 @@
     }
    ],
    "inchoate": "depends",
+   "unconvicted": true,
    "title": "Mandatory immigration custody can start at arrest or charge",
    "text": "Custody without bond is mandatory for a person who is inadmissible on certain entry or document grounds and is arrested for, charged with, convicted of, or admits burglary, theft, larceny, shoplifting, assault of a law enforcement officer, or a crime resulting in death or serious bodily injury. A conviction is not required. The terms take their meaning from the place where the acts occurred.",
    "needs": "the person is inadmissible for being here without admission or parole, for immigration fraud or a false claim to citizenship, or for lacking valid entry documents. Ask this privately the same day. Not knowing is not a no",
-   "relief": "The law was signed on January 29, 2025. In 2026 a federal judge in Philadelphia held that it does not reach an arrest in 2006. That does not bind other judges, so ask for the date of the arrest or charge. Outside this rule, the Third Circuit held in August 2026 that people arrested inside the country years after entering without inspection are entitled to a bond hearing. The Supreme Court is reviewing that question in another case.",
+   "relief": "A person outside this rule can still be held without bond on another ground, § 1226(c)(1)(A) to (D). For two people arrested inside the country years after entering without inspection, the Third Circuit held in August 2026 that § 1226(a) governs, which allows a bond hearing. It noted that § 1226(c) did not apply to them. A hearing is not a release. The Supreme Court is reviewing that question in another case, so confirm the current law. Custody need not follow a release at once (Nielsen v. Preap). The arrest or charge law was signed on January 29, 2025. In 2026 a federal judge in Philadelphia held that it does not reach an arrest in 2006. That does not bind other judges, so ask for the date of the arrest or charge.",
    "inchoateNote": "The text does not name attempt, conspiracy or solicitation.",
    "authority": [
     {
      "cite": "8 U.S.C. § 1226(c)(1)(E), (c)(2)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1226",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "8 U.S.C. § 1226(a), (c)(1)(A) to (D)",
      "url": "https://www.law.cornell.edu/uscode/text/8/1226",
      "weight": "binding",
      "read": true
@@ -4751,6 +4836,12 @@
      "read": true
     },
     {
+     "cite": "Nielsen v. Preap, 586 U.S. 392 (2019)",
+     "url": "https://www.supremecourt.gov/opinions/18pdf/16-1363_a86c.pdf",
+     "weight": "binding",
+     "read": true
+    },
+    {
      "cite": "Cibrian Matute v. Jamison, No. 2:25-cv-07093 (E.D. Pa. Feb. 18, 2026)",
      "url": "https://storage.courtlistener.com/recap/gov.uscourts.paed.647438/gov.uscourts.paed.647438.17.0.pdf",
      "weight": "persuasive",
@@ -4758,7 +4849,7 @@
     }
    ],
    "confidence": "medium",
-   "note": "Added by the Laken Riley Act, Pub. L. 119-1 (2025). The inadmissibility grounds are § 1182(a)(6)(A), (6)(C) and (7). Supreme Court review is in Sukmanowski v. Barbosa da Cunha, No. 26-104 (cert. granted Oct. 1, 2026). The question there is § 1225(b)(2)(A), not § 1226(c). Sections 4120 and 7613 are listed because Pennsylvania calls them identity theft and computer theft. Whether that is theft here was not found decided. Cibrian Matute concerned a 2006 shoplifting arrest. The government conceded that the law has no retroactive effect, though an immigration judge had applied it.",
+   "note": "Added by the Laken Riley Act, Pub. L. 119-1 (2025). The inadmissibility grounds are § 1182(a)(6)(A), (6)(C) and (7). Supreme Court review is in Sukmanowski v. Barbosa da Cunha, No. 26-104 (cert. granted Oct. 1, 2026). The question there is § 1225(b)(2)(A), not § 1226(c). Sections 4120 and 7613 are listed because Pennsylvania calls them identity theft and computer theft. Whether that is theft here was not found decided. Cibrian Matute concerned a 2006 shoplifting arrest. The government conceded that the law has no retroactive effect, though an immigration judge had applied it. Buele Morocho decided two consolidated cases, of people who entered in 2001 and in 2014, and said that § 1226(c) was not applicable there (slip op. at 6 n.3).",
    "except": [
     {
      "cite": [
@@ -5306,6 +5397,7 @@
     }
    ],
    "inchoate": "depends",
+   "unconvicted": true,
    "title": "Detention at arrest is not settled for this kind of charge",
    "text": "The 2025 law on custody at arrest names burglary, theft, larceny and shoplifting, and does not name forgery, access device fraud or counterfeiting. No decision was found on whether they can count as theft or larceny. A theft charge filed beside this one is enough if the person also has one of the entry or document problems that the law lists. Ask about entry, status and documents privately the same day.",
    "inchoateNote": "The text does not name attempt, conspiracy or solicitation.",

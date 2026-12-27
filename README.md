@@ -2,7 +2,7 @@
 
 A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. For a charge it gives the sentencing guideline range, the statutory maximum, any mandatory minimum and the fine. Then it lists what a conviction does beyond the sentence: firearms, driving, registration, immigration, professional licenses, work, family and civic life, programs, and record clearing. There is no account and no tracking, and the pages do not send what you type. New work stays in its window until someone chooses Keep. GitHub, which hosts the pages, records the internet address of each visitor. After the app has been opened once, it works with no connection. This test runs in a web browser. There is no iPhone or Android app to install yet.
 
-This branch, `v2`, holds the second test version, 0.2.0. The first one, 0.1.1, stands unchanged on `main`. [What changed](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-the-first-test-version)
+This branch, `v2`, holds the second test version, 0.2.1. [What changed since 0.2.0](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-0-2-0), which stood here before. The first test version, 0.1.1, stands unchanged on `main`. [What changed since then](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-the-first-test-version)
 
 **This is a draft.** An AI tool drafted the rules, the wording and the code. No attorney has approved the rules or the wording. Use made-up facts. Nothing here is legal advice, and nothing here should be used in a real case. “Colloquy” is a working name.
 
@@ -41,7 +41,7 @@ This branch, `v2`, holds the second test version, 0.2.0. The first one, 0.1.1, s
   "match": [ { "cite": ["18:2702"], "grade": ["f-1"], "desc": "regex", "maxOver": 12 } ], "except": [ ... ],
   "inchoate": "yes" | "no" | "depends",
   "title", "text", "needs", "bars": [ [ "label", "text" ] ], "duration", "relief", "inchoateNote",
-  "metBy": "a question in answers.mjs", "turnsOn", "outlasts", "partly", "explains",
+  "metBy": "a question in answers.mjs", "turnsOn", "outlasts", "partly", "explains", "unconvicted": true,
   "yieldsTo": ["rule id"], "beside": { "match", "except", "rules": ["rule id"] }, "insteadOf": ["rule id"], "total": 95, "stacks": true,
   "authority": [ { "cite", "url", "weight": "binding" | "agency" | "persuasive", "read": true } ] }
 ```
@@ -56,6 +56,8 @@ Four marks keep the offer comparison honest, and a rule carries at most one:
 - `outlasts`: a plea to another charge on the same facts can bring it too.
 - `partly`: the rule ends with the charge, but part of the subject rests on what was done.
 - `explains`: the rule states a limit on another one, and nothing else.
+
+`unconvicted: true` marks a card that needs no conviction on the charge, such as custody at an arrest or a program in place of a conviction. Where nobody knows how the charge ended, such a card does not wait for a conviction.
 
 Other keys say how the counts of one case work on each other:
 

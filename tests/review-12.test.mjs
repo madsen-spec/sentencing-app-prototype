@@ -29,7 +29,13 @@ const matter = (what, more = {}) => ({ id: 'd' + ++n, kind: 'dui', what, state: 
   status = (v, id) =>
     (of(v, id) || {}).status || (v.views[0].leftOut.some(x => x.rule.id === id) ? 'left out' : 'silent'),
   needs = (v, id) => of(v, id).needs || of(v, id).rule.needs || '',
-  why = (v, id) => (v.views[0].leftOut.find(x => x.rule.id === id) || {}).why || '';
+  why = (v, id) => (v.views[0].leftOut.find(x => x.rule.id === id) || {}).why || '',
+  /* A first-offense line beside a conviction that counts is a contradiction, and what follows then waits for the lawyer (review-26.test.mjs). What the statute does with a prior offense is still tested here, on the line as it stands. */
+  asPrinted = (id, facts, history) => {
+    const s = caseOf([charge(id, facts)], { dates, history }),
+      x = M.charge(s.charges[0], s.prs, 1, { ...M.aboutOf(s), reading: true });
+    return { views: [x], consequences: x.consequences };
+  };
 
 /* ---- assessment ---- */
 const CLEAR = { evaluation: 'no' };
@@ -253,7 +259,8 @@ test('the interlock year: every vehicle, vendor, same-incident credit, hardship 
     assert.match(t, re);
   const said = await everywhere(caseOf([charge(SECOND_HIGHEST)], { dates }));
   assert.match(said.full, /DL-3805/);
-  assert.match(said.client, /may not own, register or drive a vehicle without one/);
+  /* The sentence before it now speaks of a license, so “without one” became “without the device.” */
+  assert.match(said.client, /may not own, register or drive a vehicle without the device/);
   assert.match(said.client, /vehicle your employer owns/);
   for (const [id, line] of [
     ['interlock-first-graded', GRADED],
@@ -261,8 +268,8 @@ test('the interlock year: every vehicle, vendor, same-incident credit, hardship 
   ])
     assert.match(text(view(line), id), /own, register or drive/, id);
 });
-const exception = (day, history, id = FIRST) => {
-  const v = view(id, day ? { restoration: day } : {}, history);
+const exception = (day, history, id = FIRST, read = view) => {
+  const v = read(id, day ? { restoration: day } : {}, history);
   return [
     status(v, id === LOW ? 'interlock-first-bac' : 'interlock-first-general'),
     status(v, 'interlock-first-required'),
@@ -287,7 +294,8 @@ test('the first-offense exception: all conditions through November 19, 2027', ()
     assert.equal(exception(LAST, finished, id), LOST, 'completed ARD, last day of the old text');
     assert.equal(exception(LAST, begun, id), FITS, 'ARD entered and not completed');
     assert.equal(exception(LAST, NONE, id), FITS);
-    assert.equal(exception(LAST, convicted, id), FAILS);
+    assert.equal(exception(LAST, convicted, id, asPrinted), FAILS);
+    assert.equal(exception(LAST, convicted, id), ASKED, 'the line and the conviction contradict each other');
     assert.equal(exception(LAST, {}, id), ASKED);
   }
 });
@@ -298,16 +306,19 @@ test('from November 20, 2027 any one condition is enough, and an offense from be
     assert.equal(exception(NEW, begun, id), FITS, 'both texts agree');
     assert.equal(exception(NEW, NONE, id), FITS, 'both texts agree');
     /* The device is required under both texts. The later one makes the term one year or 18 months, § 3805(a)(1), and does not say who gets which, so the one year is not stated as settled. */
-    assert.equal(exception(NEW, bothOfThem, id), 'left out review', 'neither text helps');
+    assert.equal(exception(NEW, bothOfThem, id, asPrinted), 'left out review', 'neither text helps');
     /* Here the two texts part. */
     assert.equal(exception(NEW, finished, id), ASKED, 'completed ARD, first day of the new text');
     assert.equal(exception(NEW, convicted, id), ASKED);
     for (const history of [finished, convicted]) {
-      const t = needs(view(id, { restoration: NEW }, history), name);
+      const t = needs(asPrinted(id, { restoration: NEW }, history), name);
       assert.match(t, /the text in force from November 20, 2027 governs this case/);
       assert.match(t, /does not say whether that text reaches an offense from before that day/);
     }
-    assert.match(needs(view(id, { restoration: NEW }, convicted), name), /§ 3805\(a\.1\)\(3\).*no decision reads them/);
+    assert.match(
+      needs(asPrinted(id, { restoration: NEW }, convicted), name),
+      /§ 3805\(a\.1\)\(3\).*no decision reads them/,
+    );
   }
 });
 test('an offense on or after November 20, 2027 has the later text alone', () => {
@@ -444,7 +455,8 @@ test('two separate incidents as a commercial driver mean life, whatever ended th
 });
 test('an unknown at one event leaves the lifetime question open, and never answers it with no', () => {
   assert.equal(cdl({ commercial: 'yes' }, earlier('dui', '')), 'yes depends');
-  assert.equal(cdl({}, earlier('dui', 'yes')), 'depends silent');
+  /* This line expected “depends silent” until December 26, 2026. After an earlier incident that counts, § 1611(c) brings the lifetime loss or nothing, so a year may not stand here as the result (finding K1-1). */
+  assert.equal(cdl({}, earlier('dui', 'yes')), 'silent depends');
   assert.equal(cdl({}, {}), 'depends silent');
   assert.equal(cdl({ commercial: 'yes' }, {}), 'yes silent');
   /* § 1603 defines “conviction” and does not name a juvenile adjudication. */
@@ -506,8 +518,8 @@ test('two drives in one case: a commercial driver at both loses it for life, at 
   );
 });
 test('an earlier matter and two drives name the lifetime loss once, and only an open one is called open', () => {
-  /* The year for the second drive stays open, because nobody has answered for it. */
-  assert.equal(three(drives('yes', '', earlier('dui', 'yes'))), 'depends yes silent');
+  /* Nobody has answered for the second drive. After the earlier incident it can bring only the same lifetime loss, so the year, which stood here as open until December 26, 2026, is gone (finding K1-1). */
+  assert.equal(three(drives('yes', '', earlier('dui', 'yes'))), 'silent yes silent');
   assert.equal(three(drives('yes', 'yes', earlier('dui', ''))), 'silent silent yes');
   assert.equal(three(drives('yes', 'no', earlier('dui', 'no'))), 'yes silent silent');
   assert.equal(three(drives('yes', '', earlier('dui', ''))), 'yes depends depends');
@@ -519,16 +531,27 @@ test('an earlier matter and two drives name the lifetime loss once, and only an 
 test('the line for driving names what a commercial driver surely loses', async () => {
   const line = v => flat(M.byArea(v.consequences, {}).find(a => a.id === 'driving').headline),
     LIFE = /Lifetime loss of commercial and school-vehicle driving$/,
-    at = (commercial, history) => view(SECOND_HIGHEST, { commercial }, history);
-  assert.match(line(at('yes', earlier('dui', 'yes'))), LIFE);
-  assert.match(line(at('yes', earlier('dui', 'yes'))), /^18-month license suspension\. /);
+    at = (commercial, history) => view(SECOND_HIGHEST, { commercial }, history),
+    /* Within ten years, so that it is the earlier offense that a second-offense line asks for. */
+    recent = commercial =>
+      earlier('dui', commercial, { offense: '2020-06-01', convicted: '2020-09-01', sentenced: '2020-09-01' });
+  assert.match(line(at('yes', recent('yes'))), LIFE);
+  assert.match(line(at('yes', recent('yes'))), /^18-month license suspension\. /);
   assert.match(line(drives('yes', 'yes')), LIFE);
-  assert.match(line(at('yes', NONE)), /^18-month license suspension\. 1-year loss of commercial driving privileges/);
+  /* A second-offense line without an earlier matter is a contradiction, so the length of the suspension waits for the number. The commercial year does not. */
+  assert.match(
+    line(at('yes', NONE)),
+    /18-month license suspension, if this is a second offense\. 1-year loss of commercial driving privileges/,
+  );
+  assert.match(
+    line(view(HIGHEST, { commercial: 'yes' }, NONE)),
+    /^12-month license suspension\. 1-year loss of commercial driving privileges/,
+  );
   /* The lifetime loss is still open here, so the line keeps to the sure year. */
-  assert.doesNotMatch(line(at('yes', earlier('dui', ''))), /Lifetime/);
-  for (const said of ['', 'no']) assert.doesNotMatch(line(at(said, earlier('dui', 'yes'))), /commercial/i, said);
+  assert.doesNotMatch(line(at('yes', recent(''))), /Lifetime/);
+  for (const said of ['', 'no']) assert.doesNotMatch(line(at(said, recent('yes'))), /commercial/i, said);
   const short = (
-    await everywhere(caseOf([charge(SECOND_HIGHEST, { commercial: 'yes' })], { dates, history: earlier('dui', 'yes') }))
+    await everywhere(caseOf([charge(SECOND_HIGHEST, { commercial: 'yes' })], { dates, history: recent('yes') }))
   ).short;
   assert.match(short, /18-month license suspension\. Lifetime loss of commercial and school-vehicle driving/);
 });

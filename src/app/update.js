@@ -2,7 +2,7 @@
    An answer tells which copy is published. It never tells that the law has not changed, and a look that failed is never taken for “no change.” */
 import { useEffect, useState } from 'preact/hooks';
 import { checked } from './data.js';
-import { shortDay, todayOf } from './currency.js';
+import { COPY_OPEN, shortDay, todayOf } from './currency.js';
 import { release } from './versions.js';
 import { device } from './platform.js';
 import { dayWords, isDay } from '../engine/calendar.mjs';
@@ -108,7 +108,7 @@ export function updateNotice(u = now) {
       after: 'Updates could not be checked.',
       text: `${failed(dayWords(checked))} ${WHY[u.state]}${
         u.last ? ` The last look that worked was on ${dayWords(u.last)}.` : ''
-      }`,
+      } ${COPY_OPEN}`,
     };
   return u.state === 'newer'
     ? { id: 'newer', tone: 'stop', short: newer, after: 'A newer copy is out.', text: newer }

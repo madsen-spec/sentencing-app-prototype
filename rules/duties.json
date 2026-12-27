@@ -18,6 +18,7 @@
    ],
    "title": "Child-care and volunteer notice: 72 hours",
    "to": "the administrator or designee of each employer and program",
+   "writing": true,
    "how": "In writing. Keep proof of delivery.",
    "when": {
     "sure": [
@@ -82,6 +83,7 @@
    ],
    "title": "School employee notice: 72 hours",
    "to": "the school’s administrator or designee",
+   "writing": true,
    "how": "In writing, on Form PDE-6004. Keep proof of delivery.",
    "when": {
     "sure": [
@@ -104,7 +106,7 @@
    },
    "text": "A current or prospective school employee with direct contact with children must give written notice on Form PDE-6004 not later than 72 hours after an arrest for, and after a conviction of, an offense in § 1-111(e) or (f.1) of the Public School Code. That covers every first-, second- and third-degree felony, every first-degree misdemeanor, a repeat DUI graded as one, and the listed offenses whatever their grade.",
    "penalty": "A willful failure is a ground for discipline up to termination or denial of employment, and it can be prosecuted under 18 Pa.C.S. § 4904. § 1-111(j)(6).",
-   "after": "Educators have the same 72 hours from a criminal complaint. § 2070.9a(c). Use the earliest event. The school must then require current clearances at its own cost, § 1-111(j)(5), and must report an educator’s misdemeanor or felony arrest to the state within 15 days of discovery. § 2070.9a(a)(2).",
+   "after": "An educator has a report of its own, and a criminal complaint can start it. § 2070.9a(c). The school must then require current clearances at its own cost, § 1-111(j)(5), and must report an educator’s misdemeanor or felony arrest to the state within 15 days of discovery. § 2070.9a(a)(2).",
    "short": "Written notice on Form PDE-6004 within 72 hours of an arrest, and again of a conviction. A willful failure is a ground for termination and can be prosecuted.",
    "cite": "24 P.S. § 1-111(j)(4), (6)",
    "authority": [
@@ -132,6 +134,65 @@
    "note": "Unlike § 6344.3, this rule reaches a person who has only applied. The third-degree misdemeanor of § 6344.3(h) does not belong to it. Open for the attorney: whether § 6344.3 adds the listing notice for a school employee."
   },
   {
+   "id": "educator-notice",
+   "area": "children",
+   "roles": [
+    "school"
+   ],
+   "hours": 72,
+   "events": [
+    "complaint",
+    "information",
+    "indictment",
+    "conviction",
+    "sentence"
+   ],
+   "title": "Educator’s report to the school: 72 hours",
+   "to": "the school entity where the educator works now",
+   "how": "The section names no form and does not say that it must be in writing. Put it in writing and keep proof of delivery.",
+   "when": {
+    "sure": [
+     "school-lifetime",
+     "school-drug-felony",
+     "school-ten-year",
+     "school-five-year",
+     "school-dui-three-year"
+    ],
+    "open": [
+     [
+      "school-grade-unclear",
+      "The grade decides whether this offense is covered. Give the notice as if it is."
+     ],
+     [
+      "school-promoting-prostitution-new",
+      "Whether the School Code list reaches § 3027 is not settled. Give the notice as if it does."
+     ]
+    ]
+   },
+   "text": "An educator who is arrested or indicted for, or convicted of, an offense in § 1-111(e) or (f.1) of the Public School Code must report it to the school entity where the educator works now, within 72 hours of the indictment or conviction. “Indictment” includes a police criminal complaint, a criminal information and any similar paper, so the time can run without an arrest.",
+   "penalty": "A failure to report is a ground for discipline by the Professional Standards and Practices Commission. § 2070.9c(a)(10).",
+   "after": "An educator holds a certificate, or works for a charter school or a contracted provider in a post that would need one. The arrest itself is reported under § 1-111(j)(4), within 72 hours of the arrest. A withdrawn charge does not cancel a report that was already due.",
+   "short": "An educator reports a police complaint, an information or an indictment, and a conviction, to the present school within 72 hours of each, even without an arrest.",
+   "cite": "24 P.S. § 2070.9a(c)",
+   "authority": [
+    {
+     "cite": "24 P.S. §§ 2070.1b, 2070.9a(c), 2070.9c(a)(10)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1973/0/0141..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "24 P.S. § 1-111(e), (f.1), (j)(4)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1949/0/0014..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "The Educator Discipline Act as the official site showed it on December 25, 2026",
+   "note": "Open for the attorney: who is an educator at a charter school or with a contractor, whether each later charging paper starts a new time, and what delivery is proved by. The section does not say when the time for an arrest alone runs; § 1-111(j)(4) does."
+  },
+  {
    "id": "home-notice",
    "area": "children",
    "roles": [
@@ -148,6 +209,7 @@
    ],
    "title": "Foster, adoptive or host home notice: 72 hours",
    "to": "the agency that approved or placed the home",
+   "writing": true,
    "how": "In writing. Keep proof of delivery.",
    "when": {
     "sure": [
@@ -189,6 +251,92 @@
    "from": "2014-12-31",
    "version": "Act 153 of 2014, eff. Dec. 31, 2014; present wording and § 6344(d.3) from Act 15 of 2015, eff. July 1, 2015",
    "note": "This notice has no 30-day test for the resident. The approval rules in § 6344(o) and (p) do. Open for the attorney: whether “over 18” reaches a person who is exactly 18."
+  },
+  {
+   "id": "childcare-entry",
+   "area": "entry",
+   "title": "Child-care centers: entry while the case is open",
+   "starts": "The charge, once the operator knows of it. A conviction has the same effect.",
+   "last": "The rule names no end.",
+   "who": "Anyone who goes into a child-care center, a group child-care home or a family child-care home, for work, as a volunteer or to pick up a child.",
+   "to": "nobody: this is a bar at the door, not a notice",
+   "how": "Ask in private whether the person goes into one, and plan who brings and picks up a child. Write down when this was advised.",
+   "when": {
+    "sure": [
+     "childcare-permanent-list",
+     "childcare-aggravated-assault",
+     "childcare-daycare-violence",
+     "childcare-daycare-registry"
+    ],
+    "open": [
+     [
+      "childcare-promoting-prostitution-new",
+      "moral"
+     ],
+     [
+      "health-patient-abuse",
+      "violence"
+     ]
+    ]
+   },
+   "text": "The operator of a child-care center, a group child-care home or a family child-care home may not let a person in if the operator knows that the person was convicted, or is awaiting trial, on charges involving a crime of child abuse, child neglect, physical violence or moral corruptness. The rule is about every person, and so about a parent who picks up a child.",
+   "after": "The rule has no list of offenses. A bail condition or a protection order can bar more.",
+   "short": "The operator of a child-care center or home may not let in a person who the operator knows is awaiting trial on, or was convicted of, a crime of child abuse, neglect, physical violence or moral corruptness, even a parent.",
+   "cite": "55 Pa. Code §§ 3270.32(c), 3280.32(c), 3290.32(c)",
+   "authority": [
+    {
+     "cite": "55 Pa. Code § 3270.32(c)",
+     "url": "https://www.law.cornell.edu/regulations/pennsylvania/55-Pa-Code-SS-3270-32",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "55 Pa. Code § 3290.32(c)",
+     "url": "https://regulations.justia.com/states/pennsylvania/title-55/part-v/subpart-d/article-i/chapter-3290/facility-persons/section-3290-32",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "55 Pa. Code § 3280.32(c)",
+     "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/055/chapter3280/s3280.32.html",
+     "weight": "binding",
+     "read": false
+    }
+   ],
+   "from": "2020-12-19",
+   "version": "§ 3270.32 as amended by 50 Pa.B. 7133, eff. December 19, 2020",
+   "note": "§§ 3270.32 and 3290.32 were read in unofficial copies, because the official site does not allow automated reading. § 3280.32 was not read. Open for the attorney: which offenses involve physical violence or moral corruptness."
+  },
+  {
+   "id": "care-abuse",
+   "area": "care",
+   "title": "Abuse of a person in care: settle today",
+   "starts": "Reasonable cause to suspect that a person in the care of a covered facility is a victim of abuse, or an allegation against an employee.",
+   "last": "The oral report is due at once, and the written one within 48 hours of it.",
+   "who": "An employee or administrator of a covered facility. The facility and the agency that licenses it have steps of their own.",
+   "to": "the local protective services agency and then the administrator; for sexual abuse, a serious injury or a suspicious death the police as well",
+   "how": "Counsel settles the role, the report and the privilege against self-incrimination before the person reports or says anything.",
+   "when": {
+    "sure": [
+     "health-patient-abuse"
+    ]
+   },
+   "text": "An employee or administrator of a covered facility who has reasonable cause to suspect abuse of a recipient must report it orally at once and in writing within 48 hours. § 701(a). When an employee is accused, the facility must at once put a plan of supervision or a suspension in place. § 704(a). Once charges are filed, the licensing agency orders the facility to keep that employee from its recipients. § 704(b).",
+   "penalty": "A person who had to report and willfully did not commits a summary offense, and a third-degree misdemeanor for a later violation. § 706(c).",
+   "after": "The Act covers nursing homes, personal care homes, domiciliary care homes, home health agencies and older adult daily living centers. § 103. A director, operator, administrator or supervisor who is charged faces the limits that the licensing agency sets.",
+   "short": "Suspected abuse of a recipient at a covered facility is reported at once, and in writing within 48 hours. The facility supervises or suspends an accused employee, and after charges the licensing agency bars access to recipients.",
+   "cite": "35 P.S. §§ 10225.701, 10225.704, 10225.706(c)",
+   "authority": [
+    {
+     "cite": "35 P.S. §§ 10225.103, 10225.701, 10225.704, 10225.706(c)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1987/0/0079..HTM",
+     "weight": "binding",
+     "read": true
+    }
+   ],
+   "from": "",
+   "version": "Chapter 7 of the Older Adults Protective Services Act as the official site showed it on December 26, 2026",
+   "note": "The hiring ban of chapter 5 was struck down (Peake). Chapter 7 is separate. Open for the attorney: whether the facility is covered, whether the event must be reported, whose duty it is, and how the privilege against self-incrimination bears on it."
   },
   {
    "id": "gun-pending",
@@ -324,7 +472,7 @@
    "last": "24 hours after the conviction, or the shorter time the court sets.",
    "who": "The person convicted",
    "to": "the municipal police (the State Police where there is none) or a licensed dealer, and licenses to the sheriff",
-   "how": "With counsel, on the terms of the court’s order. Keep the receipt or the dealer’s affidavit and file the proof that the order asks for.",
+   "how": "With counsel, who tells the court how the guns will be given up. The person does not handle a gun to do it. A dealer gives an affidavit on the State Police form, and it goes to the police, the sheriff or both in the same time. A gun that is not on it goes to the police. Keep every receipt.",
    "when": {
     "open": [
      [
@@ -347,10 +495,10 @@
      ]
     ]
    },
-   "text": "A misdemeanor crime of domestic violence bars guns under 18 U.S.C. § 922(g)(9) and 18 Pa.C.S. § 6105(c)(9). The court must order every gun given to the police or a licensed dealer within 24 hours of conviction, or in a shorter time that it sets. Only a named gun that cannot be reached in that time gets a later date. Any license to carry goes to the sheriff in the same time. The 60-day period does not apply.",
-   "penalty": "Failing to give up a gun, another weapon or ammunition is a second-degree misdemeanor. 18 Pa.C.S. § 6105.2(h).",
+   "text": "A misdemeanor crime of domestic violence bars guns under 18 U.S.C. § 922(g)(9) and 18 Pa.C.S. § 6105(c)(9). The court must order every gun given to the police or a licensed dealer within 24 hours of conviction, or in a shorter time that it sets. Only a named gun out of reach because of where it is gets a later date. Any license to carry goes to the sheriff in the same time. The 60-day period does not apply.",
+   "penalty": "Intentionally or knowingly failing to give up a gun, another weapon or ammunition is a second-degree misdemeanor. 18 Pa.C.S. § 6105.2(h).",
    "after": "Relief from the state ban is under 18 Pa.C.S. § 6105(d). Relief from the federal ban is separate, 18 U.S.C. § 921(a)(33).",
-   "short": "If the victim was a spouse, a co-parent or someone who lived with the person, every gun goes to the police or a licensed dealer within 24 hours of conviction, and any license to the sheriff.",
+   "short": "If the victim was a spouse, a live-in partner, a co-parent or the person’s child or ward, every gun goes to the police or a licensed dealer within 24 hours of conviction, and any license to the sheriff.",
    "cite": "18 Pa.C.S. § 6105.2",
    "authority": [
     {
@@ -374,7 +522,7 @@
    ],
    "from": "",
    "version": "Read as in force January 1, 2026",
-   "note": "The app shows the date only when the charge says that the victim is family or a partner, and asks first when it does not. Whether a dating partner counts under § 6105(c)(9) is not settled."
+   "note": "The app shows the date only when the answer about the victim names a tie that counts. The score asks about a wider group, 23 Pa.C.S. § 6102, so its answer raises the question and never starts the hours. Whether a dating partner counts under § 6105(c)(9) is not settled."
   },
   {
    "id": "gun-transfer",
@@ -625,15 +773,15 @@
    "id": "contempt-case",
    "area": "orders",
    "title": "Contempt of a protection order",
-   "starts": "The filing of the complaint, the charge or the petition.",
+   "starts": "The filing of the complaint or the charge.",
    "last": "The hearing is to be scheduled within ten days of filing.",
    "who": "The person accused, with a lawyer",
    "to": "the court that hears it",
-   "how": "Get the order, the proof of service, the docket and the paper that says what was done. Ask for the hearing date today.",
+   "how": "Get the order, the proof of service, the docket and the paper that says what was done. Find out who filed it and in which court. Ask for the hearing date today.",
    "when": {},
-   "text": "Contempt of a protection order is a case of its own, 23 Pa.C.S. § 6114. The sentence is a fine of $300 to $1,000 with up to six months in jail, or the same fine with up to six months of supervised probation. There is no jury, and there is a right to a lawyer. The hearing is to be scheduled within ten days of filing, § 6113(f). No guideline range applies. Dropping a charge here does not end it.",
-   "after": "After a conviction the court must extend the order if the plaintiff asks, § 6114(b)(4). Both the county of the order and the county of the violation can hear the case, § 6114(a.1).",
-   "short": "A fine of $300 to $1,000 with up to six months in jail or on supervised probation. The hearing is to be scheduled within ten days of filing. Dropping another charge does not end it.",
+   "text": "Indirect criminal contempt of a protection order is a case of its own, 23 Pa.C.S. § 6114. The sentence is a fine of $300 to $1,000 with up to six months in jail or of supervised probation. There is no jury, and there is a right to a lawyer. The hearing is to be scheduled within ten days of filing, § 6113(f). No guideline range applies. Dropping a charge here does not end it.",
+   "after": "After a conviction the court must extend the order if the plaintiff asks, § 6114(b)(4). Both the county of the order and the county of the violation can hear the case, § 6114(a.1). A civil petition is another kind of case, for the court that issued the order, § 6114.1.",
+   "short": "Indirect criminal contempt: a fine of $300 to $1,000 with up to six months in jail or on supervised probation. The hearing is to be scheduled within ten days of filing. Dropping another charge does not end it.",
    "cite": "23 Pa.C.S. §§ 6113(f), 6114",
    "authority": [
     {
@@ -669,7 +817,35 @@
    ],
    "from": "",
    "version": "Read as in force January 1, 2026",
-   "note": "Open for the attorney: whether the ten days are the time to schedule the hearing or to hold it, and whether the $300 can be left out, because § 6114(b) says that the sentence “may include” the fine."
+   "note": "Open for the attorney: whether the ten days are the time to schedule the hearing or to hold it, and whether the $300 can be left out, because § 6114(b) says that the sentence “may include” the fine.",
+   "civil": {
+    "title": "Civil contempt of a protection order",
+    "starts": "The filing of a petition with the court that issued the order, or that court’s own motion.",
+    "last": "No statute sets a day. The court that issued the order sets the hearing.",
+    "who": "The person named in the petition, with a lawyer",
+    "to": "the court that issued the order",
+    "how": "Get the petition, the order, the proof of service and the docket. Ask the court that issued the order for its procedure and the hearing date today.",
+    "text": "A petition for civil contempt goes to the court that issued the order, and that court can also act on its own, 23 Pa.C.S. § 6114.1. Jail can last until the person complies or shows the intent to comply, and never more than six months. There is no jury, and there is a right to a lawyer. The ten days, the fine and the prosecutor’s review of criminal contempt do not apply. Dropping a charge here does not end it.",
+    "after": "A separate criminal complaint about the same event keeps its own dates from its filing. A private one also needs its own review by the District Attorney.",
+    "short": "The petition belongs to the court that issued the order. Jail can last until the person complies or shows the intent to comply, never more than six months. No criminal fine and no statewide hearing date follow from it.",
+    "cite": "23 Pa.C.S. § 6114.1",
+    "authority": [
+     {
+      "cite": "23 Pa.C.S. § 6114.1",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.014.001..HTM",
+      "weight": "binding",
+      "read": true
+     },
+     {
+      "cite": "23 Pa.C.S. § 6113(f)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.013.000..HTM",
+      "weight": "binding",
+      "read": true
+     }
+    ],
+    "version": "Read December 27, 2026",
+    "note": "The county of the violation is no place to file a civil petition. § 6114(a.1), which names both counties, speaks of indirect criminal contempt. Open for the attorney: each county’s own procedure, and what shows an intent to comply."
+   }
   },
   {
    "id": "contempt-approval",
@@ -707,15 +883,15 @@
    "id": "contempt-local",
    "area": "orders",
    "title": "Northampton County: where a contempt case starts",
-   "starts": "A private complaint of contempt for a noneconomic violation, or a civil contempt petition, filed on or after December 14, 2026.",
-   "last": "The hearing is to be scheduled within ten days of approval.",
+   "starts": "A private complaint of contempt for a noneconomic violation, or a civil contempt petition about an order of that county, filed on or after December 14, 2026.",
+   "last": "The ten days of 23 Pa.C.S. § 6113(f) run from the filing. An approval starts no new ten days.",
    "who": "The PFA Office, the District Attorney and the Motions Judge",
    "to": "the PFA Office of Northampton County",
-   "how": "Check the date of filing, the approval and the service on the docket. Keep a copy of the local order.",
+   "how": "Confirm the current filing instructions with the court. Check the date of filing, the approval and the service on the docket. Keep a copy of the local order.",
    "when": {},
-   "text": "Northampton County only (Administrative Order 2026-13, 56 Pa.B. 8203). A private complaint of contempt for a noneconomic violation, or a civil petition for any violation, starts at the PFA Office. The District Attorney approves or disapproves a criminal complaint. If approved, the Motions Judge schedules a hearing within ten days and may approve a warrant, and the sheriff serves it. Police charges are not covered.",
-   "after": "The District Attorney prosecutes an approved complaint. A civil petition goes to the Motions Judge, who issues a rule to show cause, with no review by the District Attorney.",
-   "short": "Northampton County only, Administrative Order 2026-13: the PFA Office, then the District Attorney, then a hearing within ten days of approval. No other county’s local rule is in the app.",
+   "text": "Northampton County only (Administrative Order 2026-13, 56 Pa.B. 8203). A private complaint of contempt for a noneconomic violation starts at the PFA Office. The District Attorney approves or disapproves it. If approved, the Motions Judge schedules the hearing and may approve a warrant, and the sheriff serves the papers. The ten days of 23 Pa.C.S. § 6113(f) still run from the filing. Police charges are not covered.",
+   "after": "The District Attorney prosecutes an approved complaint. A civil petition about an order of this county has a route of its own, with no review by the District Attorney.",
+   "short": "Northampton County only, Administrative Order 2026-13: the PFA Office, then the District Attorney, then the Motions Judge. The ten days still run from the filing. No other county’s local rule is in the app.",
    "cite": "Northampton Cnty. Admin. Order 2026-13, 56 Pa.B. 8203",
    "authority": [
     {
@@ -739,7 +915,41 @@
    ],
    "from": "2026-12-14",
    "version": "Dated December 14, 2026, published December 26, 2026",
-   "note": "The order says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication, to January 25, 2027. Rule 103(d)(8) says that no paper may be refused because of a local rule. It covers temporary and final orders, not emergency ones. No local rule of another county is in the app."
+   "note": "The order says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication, to January 25, 2027. The later day does not prove that the order can be enforced, so the court confirms it on both sides of that day. Rule 103(d)(8) says that no paper may be refused because of a local rule. It covers temporary and final orders, not emergency ones. No local rule of another county is in the app.",
+   "civil": {
+    "title": "Northampton County: a civil contempt petition",
+    "starts": "A civil contempt petition about an order of that county, filed on or after December 14, 2026.",
+    "last": "The local order calls for a hearing within ten days. Ask the PFA Office for the day.",
+    "who": "The PFA Office, the Motions Judge and the sheriff",
+    "to": "the PFA Office of Northampton County",
+    "how": "Confirm the current filing instructions with the court. Check the date of filing, the rule to show cause and the service on the docket. Keep a copy of the local order.",
+    "text": "Northampton County only (Administrative Order 2026-13, 56 Pa.B. 8203), for an order that this county’s court issued. A civil petition for any violation starts at the PFA Office. The Motions Judge issues a rule to show cause and schedules a hearing within ten days, and the sheriff serves the papers. There is no review by the District Attorney.",
+    "after": "A separate criminal complaint about the same event follows its own steps from its own filing.",
+    "short": "Northampton County only, Administrative Order 2026-13, for an order issued there: the PFA Office, then the Motions Judge, a rule to show cause and a hearing within ten days. No other county’s local rule is in the app.",
+    "cite": "Northampton Cnty. Admin. Order 2026-13, 56 Pa.B. 8203",
+    "authority": [
+     {
+      "cite": "Northampton County Administrative Order 2026-13, 56 Pa.B. 8203 (Dec. 26, 2026)",
+      "url": "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-52/1902.html",
+      "weight": "binding",
+      "read": true
+     },
+     {
+      "cite": "23 Pa.C.S. § 6114.1",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/00.061.014.001..HTM",
+      "weight": "binding",
+      "read": true
+     },
+     {
+      "cite": "Pa.R.J.A. 103(d)(5)(iii), (8)",
+      "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/201/chapter1/s103.html",
+      "weight": "binding",
+      "read": true
+     }
+    ],
+    "version": "Dated December 14, 2026, published December 26, 2026",
+    "note": "The petition belongs to the court that issued the order, 23 Pa.C.S. § 6114.1(a), so this local order does not reach a petition about an order of another county, wherever the violation happened."
+   }
   },
   {
    "id": "custody-first-serve",
@@ -757,7 +967,7 @@
     "open": [
      [
       "civ-custody-drug",
-      "Whether the custody list reaches this drug offense is not settled. Report it as if it does."
+      "The form asks about making, selling, delivering, holding, offering or possessing any controlled substance, so report it. Whether § 5329 makes the judge review this subsection is not settled."
      ]
     ]
    },
@@ -805,7 +1015,7 @@
     "open": [
      [
       "civ-custody-drug",
-      "Whether the custody list reaches this drug offense is not settled. Report it as if it does."
+      "The form asks about making, selling, delivering, holding, offering or possessing any controlled substance, so report it. Whether § 5329 makes the judge review this subsection is not settled."
      ]
     ]
    },
@@ -847,7 +1057,7 @@
     "open": [
      [
       "civ-custody-drug",
-      "Whether the custody list reaches this drug offense is not settled. Report it as if it does."
+      "The form asks about making, selling, delivering, holding, offering or possessing any controlled substance, so report it. Whether § 5329 makes the judge review this subsection is not settled."
      ]
     ]
    },
@@ -901,7 +1111,7 @@
     "open": [
      [
       "civ-custody-drug",
-      "Whether the custody list reaches this drug offense is not settled. Report it as if it does."
+      "The form asks about making, selling, delivering, holding, offering or possessing any controlled substance, so report it. Whether § 5329 makes the judge review this subsection is not settled."
      ]
     ]
    },

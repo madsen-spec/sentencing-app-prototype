@@ -1,4 +1,4 @@
-/* The questions that a rule about work, a license, a health care program, a drug charge or immigration waits for, and for whom they matter. questions.js takes the questions in, and model.js puts them on the charge. The answers are read in src/engine/work.mjs, src/engine/diversion.mjs and src/engine/removal.mjs. */
+/* The questions that a rule about work, a license, a health care program, a drug charge or immigration waits for, and for whom they matter. questions.js takes the questions in, and model.js puts them on the charge. The answers are read in src/engine/work.mjs, src/engine/diversion.mjs, src/engine/removal.mjs and src/engine/qualifying.mjs. */
 import { HEALTH } from './areas.js';
 import { subjectOf } from '../engine/consequences.mjs';
 import { VERDICT_ASKS, conductAsked } from '../engine/diversion.mjs';
@@ -51,8 +51,8 @@ export const WORK_COUNT = {
     kind: 'choice',
     options: [['none', 'None'], ['one', 'One earlier occasion'], ['more', 'Two or more earlier occasions'], UNKNOWN],
     label: 'Earlier convictions for a mandatory-exclusion offense',
-    why: 'They set the length of an exclusion from Medicare and Medicaid. Count occasions, not counts. The charges in this case are not earlier ones.',
-    cite: '42 U.S.C. § 1320a-7(c)(3)(B), (G)',
+    why: 'They set the length of an exclusion from Medicare and Medicaid. Count occasions, not counts, on any mandatory ground: a program-related crime, patient abuse or neglect, a felony of health care fraud or a felony of making, prescribing or distributing drugs. The charges in this case are not earlier ones.',
+    cite: '42 U.S.C. § 1320a-7(a), (c)(3)(B), (G)',
   },
 };
 const WITHOUT = '35 P.S. § 780-117';
@@ -73,6 +73,19 @@ export const DRUG_COUNT = {
     label: 'What does the conviction rest on?',
     why: 'The federal limits on grants, contracts, loans and licenses differ for a transfer and for possession. The line in the listing does not show which it is. Read the charge, the plea and the record.',
     cite: '21 U.S.C. § 862(a), (b)',
+  },
+  /* Both limits of § 9102 have to hold, so each term is asked by itself. Neither one is the statute's maximum or a guideline figure. */
+  drugMin: {
+    kind: 'months',
+    label: 'Minimum sentence on this count, in months',
+    why: 'Enter a sentence that is agreed or ordered, never a guideline figure. A minimum of 30 months or more takes the conviction out of sealing after 10 years. Enter 0 if no confinement is ordered. After a revocation it is not settled which sentence counts, so leave this blank.',
+    cite: '18 Pa.C.S. § 9102 (“qualifying offense”)',
+  },
+  drugMax: {
+    kind: 'months',
+    label: 'Maximum sentence on this count, in months',
+    why: 'Enter a sentence that is agreed or ordered, never the most the law allows. A maximum of 60 months or more takes the conviction out of sealing after 10 years, however short the minimum is. Enter 0 if no confinement is ordered.',
+    cite: '18 Pa.C.S. § 9102 (“qualifying offense”)',
   },
   pwv: {
     kind: 'choice',
@@ -189,7 +202,9 @@ export const REMOVAL_COUNT = {
   },
 };
 /* The answers each rule waits for (metBy), and the person it matters to. asks may turn on the charge. */
-const named = key => p => !!p.licensed && (p.boards || []).includes(key),
+const /* A count that carries less than 5 years can never reach either limit, so there the terms are not a question. */
+  termsAsked = v => (subjectOf(v.row, v.info).maxMost >= 60 ? ['drugMin', 'drugMax'] : []),
+  named = key => p => !!p.licensed && (p.boards || []).includes(key),
   care = p => !!p.elder || (!!p.licensed && (p.boards || []).some(x => HEALTH.has(x))),
   abroad = p => !!p.noncitizen,
   WAITS = {
@@ -200,6 +215,8 @@ const named = key => p => !!p.licensed && (p.boards || []).includes(key),
     exclusion: { of: care, asks: ['earlierExclusions'] },
     'without-verdict': { asks: v => ['pwv', ...((v.charge.facts || {}).pwv === 'yes' ? VERDICT_ASKS : [])] },
     'drug-act': { asks: v => (conductAsked(v.row.entry) ? ['drugAct'] : []), tried: ['attempted'] },
+    'drug-sentence': { asks: termsAsked },
+    'drug-sentence-over': { asks: termsAsked },
     /* Where the law itself requires more than a year, the term is not a question. */
     'one-year': {
       of: abroad,

@@ -1,22 +1,23 @@
 /* Counts that came from one event: a drive, a trip on the water or a crash.
  *
- * The calculator takes two DUI lines for the same offense number as one drive. That is a guess, so here it is only the first of the results shown. Which counts came from one event is a fact that the
- * lawyer enters (facts.event: the same letter is the same event). Whether two counts from one event bring one sentence is a question of law for each pair, and notes.mjs says what was found on it (DUI_PAIRS).
+ * The calculator takes two DUI lines for the same offense number as one drive and gives them one sentence. Both are guesses, and neither is made here. Which counts came from one event is a fact that the lawyer
+ * enters (facts.event: the same letter is the same event). Whether two counts from one event bring one sentence is a question of law for each pair, and notes.mjs says what was found on it (DUI_PAIRS).
+ * 42 Pa.C.S. § 9765 keeps a sentence on each count unless both came from a single criminal act and every element of one is in the other, so one sentence has to be supported before it comes first.
  *
- *  - One event, and a decision settles the pair: one sentence, on the graver count. 42 Pa.C.S. § 9765, second sentence.
- *  - One event, and nothing settles the pair: one sentence, with the result for a sentence on each beside it.
- *  - Nobody entered which event it was: the same, because the counts may have come from separate events.
- *  - Separate events: a sentence on each. Only crimes that arise from a single criminal act merge. 42 Pa.C.S. § 9765, first sentence.
+ *  - One event, and a decision or the elements settle the pair: one sentence, on the graver count.
+ *  - One event, and a decision for that pair gives one sentence without settling it (one): that sentence, with the result for a sentence on each beside it.
+ *  - One event, and no such decision: a sentence on each, with the result for one sentence beside it.
+ *  - Nobody entered which event it was: a sentence on each, and beside it what one event would bring. The question is asked before any figure is relied on.
+ *  - Separate events: a sentence on each.
  *  - DUIs from separate drives sentenced on one day: whether the one sentenced first is an earlier offense for the next is open, so that result stands beside the ordinary one.
  *  - Lines for different offense numbers cannot have come from one drive, because two counts from one drive have the same earlier offenses. They are taken as separate drives, and the case says so.
  *
  * Read December 25, 2026: 42 Pa.C.S. § 9765; 75 Pa.C.S. §§ 3803, 3804, 3806; Commonwealth v. Hill, 238 A.3d 399 (Pa. 2020); Commonwealth v. Edwards, 256 A.3d 1130 (Pa. 2021); Vellon v. PennDOT, 292 A.3d 882
- * (Pa. 2023), with its concurrence. No citator was run. Which reading is right is for the attorney (review/repairs-2026-12-25/item-06.json).
+ * (Pa. 2023), with its concurrence. No citator was run. Which reading is right is for the attorney (review/repairs-2026-12-25/item-06.json). Which result comes first was decided on December 26, 2026 (B04, finding D14).
  */
 import { Limits, Totals } from './index.mjs';
 import { duiPair } from './notes.mjs';
-import { finish } from './sums.mjs';
-import { KEYS, figuresOf, sameFigures } from './scenarios.mjs';
+import { KEYS, established, sameFigures } from './scenarios.mjs';
 import { KIND, NTH, clash, eventOf, kindOf, relation, words } from './same-event.mjs';
 export { eventWord, relation } from './same-event.mjs';
 
@@ -114,21 +115,24 @@ export function pairOf(a, b) {
         more: 'No decision was found on two counts of boating under the influence. Sentences merge only when every element of one offense is in the other, so both could be sentenced.',
       };
 }
+/* What the event is called: a crash where one of the counts is a crime of the crash itself and another is the driving. */
+const eventWord = (kind, l) =>
+  l.some(z => z.k.whole) && l.some(z => !z.k.whole)
+    ? { word: KIND[kind].crash, many: kind === 'boat' ? 'accidents' : 'crashes' }
+    : { word: KIND[kind].one, many: KIND[kind].many };
 const own = z => z.x.outcome === 'own',
-  /* The counts of one event that carry a sentence if it brings only one: every crash crime that holds the driving, or else the gravest count. One entered with a sentence of its own is always among them. */
-  lead = l => {
-    const whole = l.filter(z => z.k.whole);
-    return [...new Set([...(whole.length ? whole : [...l].sort(heaviest).slice(0, 1)), ...l.filter(own)])];
-  },
-  one = g => lead(g.all),
-  /* A sentence on every count that no decision merges into another one. */
-  each = g =>
-    [...g.all]
-      .sort(heaviest)
-      .reduce((kept, z) => (own(z) || kept.every(q => pairOf(q, z).open) ? [...kept, z] : kept), []),
-  /* Every count without a letter came from an event of its own. as: the count to use in its place. */
+  /* The counts that carry a sentence, the gravest first, where merges(q, z) says which pairs bring one. A count entered with a sentence of its own is always among them. */
+  left = merges => l =>
+    [...l].sort(heaviest).reduce((kept, z) => (own(z) || !kept.some(q => merges(q, z)) ? [...kept, z] : kept), []),
+  settled = (q, z) => !pairOf(q, z).open,
+  /* What one event brings on the decisions found, what it brings if only the settled pairs merge, and what it brings if every pair does. Two crimes against two people never merge. */
+  usual = left((q, z) => settled(q, z) || !!pairOf(q, z).one),
+  most = left(settled),
+  least = left((q, z) => !(q.k.whole && z.k.whole)),
+  /* Every count without a letter came from an event of its own, until somebody says otherwise. as: the count to use in its place. */
   named = g => g.all.filter(z => !g.loose.includes(z)),
-  split = (g, as = z => z) => [...(named(g).length ? lead(named(g).map(as)) : []), ...g.loose.map(as)],
+  first = (g, as = z => z) => [...usual(named(g).map(as)), ...g.loose.map(as)],
+  together = how => g => how(g.all),
   idsIn = l => l.map(z => z.x.id);
 
 /* The line for the same offense after more earlier ones, such as the third-offense line for a second. The last line of a series stands for every later one, and then nothing changes. */
@@ -146,34 +150,49 @@ export function laterLine(list, e, steps) {
   return hit ? hit.line : null;
 }
 
-/* What is said beside a count that shares its event with another one. */
+/* What is said beside a count that shares its event with another one, or could. counted: it carries a sentence in the first result all the same. */
+export const SAME_INCIDENT =
+  'A shared incident alone does not decide merger. Confirm the surviving counts and how the sentences must run.';
 function twinsOf(plan) {
   const out = new Map();
   for (const p of plan)
     for (const g of p.groups) {
       const K = KIND[p.kind],
-        kept = lead(g.all);
+        kept = first(g),
+        lead = [...g.all].sort(heaviest)[0];
       for (const z of g.all) {
-        const counted = kept.includes(z);
-        if (z === kept[0] || (counted && !own(z))) continue;
-        const w = (!counted && kept.find(q => !pairOf(q, z).open)) || kept[0],
-          pair = pairOf(w, z),
-          part = !!w.k.whole && !z.k.whole,
+        if (z === lead) continue;
+        const counted = kept.includes(z),
+          /* The count it merges with, or else the gravest one. */
+          w = (!counted && kept.find(q => settled(q, z) || pairOf(q, z).one)) || lead,
+          pair = pairOf(w, z);
+        /* Two people hurt in one crash are two crimes, and nobody asks whether they merge. */
+        if (w.k.whole && z.k.whole) continue;
+        const part = !!w.k.whole && !z.k.whole,
           sure = relation(z.x.row, w.x.row) === 'same',
-          event = part ? K.crash : K.one,
+          { word: event, many } = eventWord(p.kind, [w, z]),
           both = names([z.x.id, w.x.id]),
           law = part
             ? `${cap(K.act)} is part of charge ${w.x.id}, so from the same ${event} it brings no separate sentence.`
             : p.kind === 'scene'
             ? `One crash brings one sentence for leaving the scene, however many people were hurt, so only charge ${w.x.id} is counted.`
-            : `One ${event} normally brings one sentence for ${K.act}, so only charge ${w.x.id} is counted.`;
+            : `One ${event} normally brings one sentence for ${K.act}, so only charge ${w.x.id} is counted.`,
+          /* What one event would bring, for two counts that nobody has tied to one. */
+          then = pair.open
+            ? 'Even then, whether two such counts merge is not settled.'
+            : part
+            ? `${cap(K.act)} is part of charge ${w.x.id} if both did, and it then brings no separate sentence.`
+            : p.kind === 'scene'
+            ? 'One crash brings one sentence for leaving the scene, however many people were hurt.'
+            : `One ${event} normally brings one sentence for ${K.act}.`;
         out.set(z.x.id, {
           with: w.x.id,
           event,
-          many: part ? (p.kind === 'boat' ? 'accidents' : 'crashes') : K.many,
+          many,
           act: K.act,
           part,
           counted,
+          own: own(z),
           open: pair.open,
           known: sure,
           cite: pair.cite,
@@ -181,33 +200,36 @@ function twinsOf(plan) {
           more: pair.more || '',
           brief: (pair.open && pair.brief) || '',
           /* The same in a few words, under the name of the charge on the screen. */
-          line: counted
+          line: own(z)
             ? 'A sentence of its own, as entered.'
-            : sure
-            ? `Same ${event} as charge ${w.x.id}${
+            : !sure
+            ? `Counted with a sentence of its own until you say whether both came from one ${event}.`
+            : counted
+            ? `Same ${event} as charge ${w.x.id}. That alone does not decide merger, so both are counted.`
+            : `Same ${event} as charge ${w.x.id}${
                 pair.open
                   ? '. Whether the two merge is not settled.'
                   : part
                   ? ', and part of it.'
                   : ', so one sentence.'
-              }`
-            : part
-            ? `Counted as part of charge ${w.x.id} until you say whether both came from one ${event}.`
-            : `Counted as one ${event} with charge ${w.x.id} until you say.`,
-          text: counted
+              }`,
+          text: own(z)
             ? `${cap(both)} each carry a sentence of their own, as entered. From one ${event}, ${
                 pair.open
                   ? 'whether they merge is not settled.'
                   : `they would normally bring one sentence for ${K.act}.`
               }`
-            : !pair.open
-            ? law +
-              (sure ? '' : ` Whether it was one ${event} was not entered, so the totals also show a sentence on each.`)
-            : sure
+            : !sure
+            ? `Whether ${both} came from one ${event} was not entered, so the totals count a sentence on each and also show one sentence for both. ${then}`
+            : counted
             ? `${cap(
                 both,
-              )} came from one ${event}. Whether they merge is not settled. The totals count one sentence and also show one on each.`
-            : `Whether ${both} came from one ${event} was not entered, and whether two such counts merge is not settled. The totals count one sentence and also show one on each.`,
+              )} came from one ${event}. ${SAME_INCIDENT} The totals count a sentence on each and also show one sentence for both.`
+            : !pair.open
+            ? law
+            : `${cap(
+                both,
+              )} came from one ${event}. Whether they merge is not settled. The totals count one sentence and also show one on each.`,
         });
       }
     }
@@ -234,7 +256,7 @@ function numberNotes(plan) {
             cite: p.kind === 'dui' ? '75 Pa.C.S. § 3806' : '30 Pa.C.S. § 5503',
             url: p.kind === 'dui' ? Limits.link('75', '3806') : Limits.link('30', '5503'),
           });
-        else if (p.kind === 'dui')
+        else if (p.kind === 'dui' && a.x.can && b.x.can)
           out.push({
             text: `The lines for ${both} have different offense numbers, so they are taken as separate drives. If the line for charge ${later.x.id} counts charge ${first.x.id} as an earlier offense, that is not settled when both are sentenced on one day. Vellon holds that two DUIs sentenced together are not each an earlier offense of the other, and leaves open whether the one sentenced first counts for the other.`,
             ...VELLON,
@@ -245,7 +267,7 @@ function numberNotes(plan) {
   return out;
 }
 
-/* items: [{ id, row, info, outcome, can }], can: this count may carry a sentence. base: the counts that carry one in the first result. results(raise): the others.
+/* items: [{ id, row, info, outcome, can, held }], can: this count may carry a sentence. held: it has no figures until its line and the entered history agree, and it is still one of the counts of its drive. base: the counts that carry one in the first result. results(raise): the others.
    raise(x, steps): the count as it would stand with that many more earlier offenses, or null. */
 export function arrange(items) {
   const on = items.filter(x => x.can),
@@ -253,16 +275,16 @@ export function arrange(items) {
     free = on.filter(x => !kindOf(x.row)).map(x => x.id),
     /* how: the way the groups of one kind are counted. Every other kind stays as in the first result. */
     count = (how, only) =>
-      new Set([...free, ...plan.flatMap(p => p.groups.flatMap(g => idsIn((only === p ? how : one)(g))))]);
+      new Set([...free, ...plan.flatMap(p => p.groups.flatMap(g => idsIn((only === p ? how : first)(g))))]);
   return {
-    base: count(one),
+    base: count(first),
     twins: twinsOf(plan),
-    notes: numberNotes(plan),
+    notes: numberNotes(items.some(x => x.held) ? planOf(items.filter(x => x.can || x.held)) : plan),
     /* The groups whose event nobody has entered yet, for the question on the screen. */
     asks: plan.flatMap(p =>
       p.groups
         .filter(g => g.all.length > 1 && g.loose.length)
-        .map(g => ({ word: KIND[p.kind].one, many: KIND[p.kind].many, ids: sorted(idsIn(g.all)) })),
+        .map(g => ({ ...eventWord(p.kind, g.all), ids: sorted(idsIn(g.all)) })),
     ),
     results: raise => resultsOf({ items, on, plan, count, raise }),
   };
@@ -271,10 +293,9 @@ const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
 
 function resultsOf({ items, on, plan, count, raise }) {
   const out = [],
-    run = (set, swap = new Map()) => {
-      const l = items.map(x => ({ ...(swap.get(x.id) || x), choice: set.has(x.id) }));
-      return figuresOf(finish(Totals.total(l), l));
-    },
+    /* What the answers or a ruling establish on a count stays with it, however the counts are arranged. */
+    run = (set, swap = new Map()) => established(items.map(x => ({ ...(swap.get(x.id) || x), choice: set.has(x.id) }))),
+    ordinary = run(count(first)),
     add = ({ set, figures, ...o }) =>
       out.push({
         status: 'open',
@@ -290,52 +311,81 @@ function resultsOf({ items, on, plan, count, raise }) {
         still: '',
         ...o,
         ...(figures || run(set)),
+        /* It changes how the counts are arranged, so it is read against the first arrangement. */
+        over: ordinary.with.length ? ordinary : null,
+        settled: false,
       });
   for (const p of plan) {
     const K = KIND[p.kind],
-      base = count(one),
-      apart = count(split, p),
-      pairs = count(each, p),
+      base = count(first, p),
       /* The groups that a way of counting changes. */
-      moved = how => p.groups.filter(g => !sameSet(new Set(idsIn(how(g))), new Set(idsIn(one(g))))),
-      all = l => l.flatMap(g => idsIn(g.all)),
-      sentenced = (l, how) => l.flatMap(g => idsIn(how(g))),
-      a = moved(g => split(g)),
-      b = moved(each),
-      together = !sameSet(apart, base) && sameSet(apart, pairs),
-      says = [...new Set([...a, ...b])]
+      moved = how => p.groups.filter(g => !sameSet(new Set(idsIn(how(g))), new Set(idsIn(first(g))))),
+      word = l => eventWord(p.kind, l).word,
+      all = g => names(idsIn(g.all)),
+      /* What the first figure takes for granted. */
+      says = p.groups
+        .filter(
+          g => g.all.length > 1 && (g.loose.length || [most, least].some(how => moved(together(how)).includes(g))),
+        )
         .map(g =>
           g.loose.length
-            ? `Counts ${names(idsIn(g.all))} as one ${K.one} and one sentence.`
-            : `Counts one sentence for ${names(idsIn(g.all))}, from one ${K.one}. Whether they merge is not settled.`,
+            ? `Counts a separate sentence on each of ${all(
+                g,
+              )}, because nobody has entered whether they came from one ${word(g.all)}.`
+            : `${
+                first(g).length > 1
+                  ? 'Counts a separate sentence on each of ' + names(idsIn(first(g)))
+                  : 'Counts one sentence for ' + all(g)
+              }, from one ${word(g.all)}. Whether they merge is not settled.`,
         )
-        .join(' ');
-    if (a.length)
-      add({
-        id: p.kind + '-apart',
-        family: 'event',
-        ids: sorted(sentenced(a, split)),
-        named: `With separate sentences on ${names(sentenced(a, split))}`,
-        if:
-          `${names(all(a))} came from separate ${K.many}` +
-          (together ? `, or came from one ${K.one} and do not merge` : ''),
-        set: apart,
-        base: says,
-        ...MERGER,
-      });
-    if (b.length && !together)
-      add({
-        id: p.kind + '-each',
-        family: 'event',
-        ids: sorted(sentenced(b, each)),
-        named: `With separate sentences on ${names(sentenced(b, each))}`,
-        if: `${names(sentenced(b, each))} ${
-          b.some(g => g.loose.length) ? `came from one ${K.one} and ` : ''
-        }do not merge`,
-        set: pairs,
-        base: says,
-        ...MERGER,
-      });
+        .join(' '),
+      tried = [base],
+      /* One more way to count, unless another one already comes to the same. */
+      way = (id, how, tell) => {
+        const set = count(together(how), p),
+          l = moved(together(how));
+        if (!l.length || tried.some(x => sameSet(x, set))) return;
+        tried.push(set);
+        add({
+          id: `${p.kind}-${id}`,
+          family: 'event',
+          ids: sorted(l.flatMap(g => idsIn(g.all))),
+          set,
+          base: says,
+          ...MERGER,
+          ...tell(l),
+        });
+      },
+      /* For the counts that would share one sentence: which they are, and what has to be so. */
+      shared = how => l => {
+        const parts = l.map(g => {
+            const kept = how(g.all),
+              gone = g.all.filter(z => !kept.includes(z)),
+              into = z =>
+                kept.find(q => !(q.k.whole && z.k.whole) && (settled(q, z) || !!pairOf(q, z).one || how === least)),
+              on = [...new Set(gone.flatMap(z => [z, into(z)]))].filter(Boolean);
+            return { g, on, open: gone.some(z => pairOf(into(z), z).open) };
+          }),
+          who = parts.map(x => names(idsIn(x.on)));
+        return {
+          named: `With one sentence for ${who.join(' and one for ')}`,
+          if: parts
+            .map(
+              (x, i) =>
+                who[i] + (x.g.loose.length ? ` came from one ${word(x.on)}${x.open ? ' and merge' : ''}` : ' merge'),
+            )
+            .join(', and '),
+        };
+      };
+    way('one', usual, shared(usual));
+    way('least', least, shared(least));
+    way('each', most, l => {
+      const on = l.map(g => names(idsIn(most(g.all)))).join(' and ');
+      return {
+        named: `With separate sentences on ${on}`,
+        if: `${on} ${l.some(g => g.loose.length) ? `came from one ${K.one} and ` : ''}do not merge`,
+      };
+    });
     if (p.kind === 'dui' && raise) sameDay({ p, count, raise, run, add, says });
   }
   /* A count whose outcome nobody entered may end without a conviction. */
@@ -389,7 +439,7 @@ function sameDay({ p, count, raise, run, add, says }) {
               order: order.map(d => idsIn(d.l)),
               raised: [...swap.values()].map(x => ({ id: x.id, row: x.row })),
               figures: run(
-                count(g => split(g, as), p),
+                count(g => first(g, as), p),
                 swap,
               ),
             }

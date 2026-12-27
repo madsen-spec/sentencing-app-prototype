@@ -3,6 +3,7 @@
  * supervision.mjs answers whether the 12 months can apply. This file gives it the figures of the case. */
 import { Limits, tier } from './index.mjs';
 import { reentry } from './supervision.mjs';
+import { SAYS } from './accepted.mjs';
 
 export const REENTRY = {
     text: 'If the total minimum in state prison is four years or more, the court must add 12 months of reentry supervision after the whole sentence. Any parole the Parole Board grants during the same incarceration satisfies it. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with probation under § 9718.5. It is not in the totals.',
@@ -10,7 +11,7 @@ export const REENTRY = {
     url: Limits.link('61', '6137.2'),
   },
   RELEASE = {
-    text: 'No release date is calculated. Credit for time in custody, another sentence, backtime or a detainer can change it. Where parole is possible, the Parole Board or the judge decides it.',
+    text: SAYS.A06 + ' Where parole is possible, the Parole Board or the judge decides it.',
     cite: '42 Pa.C.S. § 9760; 61 Pa.C.S. §§ 6132, 6138',
     url: Limits.link('42', '9760'),
   },

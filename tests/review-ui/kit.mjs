@@ -50,9 +50,9 @@ export async function seed(p, c) {
   await p.reload();
   await p.waitForSelector('.tabs');
 }
-/* How the charge on one line ended: the button at the end of the line, one answer, Save. */
+/* How the charge on one line ended: its button, one answer, Save. As charged the button is the mark at the end of the line. Since December 27 a charge of the offer has the words "Change outcome" under it instead [C06]. */
 export async function ends(p, n, how) {
-  await p.locator('.line .state').nth(n).click();
+  await p.locator('.line [data-outcome]').nth(n).click();
   await p.locator('.sheet').getByRole('radio', { name: how }).check();
   await p.locator('.sheet .btn', { hasText: 'Save' }).click();
   await p.locator('.sheet').waitFor({ state: 'detached' });

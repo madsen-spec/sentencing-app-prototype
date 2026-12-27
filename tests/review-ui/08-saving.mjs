@@ -626,8 +626,9 @@ export default ({ test, open, tab, row, court, url, assert, close, keepIt, pdf, 
     await p.locator('.sheet input[type=date]').first().fill('2026-12-28');
     await p.locator('.sheet').getByRole('button', { name: 'Save' }).click();
     await W.sheetGone(p);
-    await court();
-    await toPlea(p);
+    /* December 27, 2026: the plea page is there again by itself (52-court.mjs). It was opened a second time here. */
+    await p.waitForSelector('.court');
+    await rest(400);
     assert.match(
       await words(p, '.court .page:not([inert])'),
       /Not calculated: Retail theft[^.]*\. This list does not cover it\. Add its nature and possible sentence by hand\.[\s\S]*The nature of the charge/i,

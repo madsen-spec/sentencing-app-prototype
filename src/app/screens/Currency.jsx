@@ -8,6 +8,7 @@ import { ageLine, caseLines, lagLine } from '../paper.js';
 import { LOOKS, look, updateNotice, updateWords, useUpdate } from '../update.js';
 import { dayWords } from '../../engine/calendar.mjs';
 import { Cite, Fold, Sheet } from '../ui.jsx';
+import { ReviewHistory } from './Answers.jsx';
 import { useMinute } from './DoFirst.jsx';
 
 /* The line that stands at the top of every screen: how old this copy is, or the gravest thing wrong with that. On a narrow screen two of its parts stand only under Details (styles.css): that this copy never looks for a newer one, and the number of days where the day itself is named. On the smallest phone in double type, under the line of the test version, the day of the check goes there too (spare). */
@@ -43,7 +44,7 @@ export const openFigures = v =>
 export const Shut = ({ v }) =>
   [...v.notes.filter(n => n.closed), ...openFigures(v).filter(n => n.stop)].map(n => (
     <p class="notice stop">
-      {nb(n.text)} <Cite cite={n.cite} url={n.url} />
+      {nb(n.text)} <Cite cite={n.cite} url={n.url} /> <ReviewHistory n={n} />
     </p>
   ));
 

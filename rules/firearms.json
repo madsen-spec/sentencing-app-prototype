@@ -440,10 +440,10 @@
         }
       ],
       "inchoate": "depends",
-      "title": "Pennsylvania firearm ban if the victim was family or a partner",
-      "text": "A misdemeanor crime of domestic violence under federal law also triggers § 6105(c)(9). The relationship need not be an element. The court must order all guns given to police or a licensed dealer within 24 hours of conviction; only a gun that cannot be retrieved in time gets a later date. Any license to carry goes to the sheriff (§ 6105.2). Whether a dating partner counts under this state clause is not settled.",
+      "title": "Pennsylvania firearm ban if the victim was a spouse, partner or child",
+      "text": "A misdemeanor crime of domestic violence under federal law also triggers § 6105(c)(9). The relationship need not be an element. The court must order every gun given to police or a licensed dealer within 24 hours of conviction. Only a specific gun out of reach because of where it is gets a later date. Any license to carry goes to the sheriff (§ 6105.2). Whether a dating partner counts here is not settled.",
       "duration": "No end date; lasts until relief is granted",
-      "needs": "the victim was a current or former spouse, a co-parent, a child or ward, or someone who lived with the defendant as a spouse, parent or guardian (or similarly situated)",
+      "needs": "the victim was a current or former spouse, a co-parent, a child or ward, or someone with whom the person lived as a spouse, parent or guardian (or similarly situated). A sibling, another relative or a housemate alone does not count",
       "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
       "authority": [
         {
@@ -490,7 +490,7 @@
         }
       ],
       "confidence": "high",
-      "note": "LaMarche (unreported) treated a § 2701(a)(1) plea against a then-spouse as qualifying under both the federal and the state clause, using the complaint and docket. Getkin (2021 PA Super 64; listed as a published opinion on the official April 12, 2021 list, but the text was read on an unofficial copy) held that parties who were at most acquaintances do not qualify; it contrasted cohabitants and a romantic couple but did not decide dating partners. Madden: a person cannot violate § 6105(c)(9) without violating § 922(g)(9). The state list of relationships omits the federal dating-partner category, so whether § 6105(c)(9) reaches it is open; 1 Pa.C.S. § 1937(a) generally reads a reference to a statute to include later amendments. Victims under § 2701(a)(4) are officers or institution staff, so a family relationship is rare. Misdemeanor strangulation will rarely have a qualifying relationship because § 2718(d)(2) makes it a felony against a family or household member. Failure to relinquish is an M-2."
+      "note": "LaMarche (unreported) treated a § 2701(a)(1) plea against a then-spouse as qualifying under both the federal and the state clause, using the complaint and docket. Getkin (2021 PA Super 64; listed as a published opinion on the official April 12, 2021 list, but the text was read on an unofficial copy) held that parties who were at most acquaintances do not qualify; it contrasted cohabitants and a romantic couple but did not decide dating partners. Madden: a person cannot violate § 6105(c)(9) without violating § 922(g)(9). The state list of relationships omits the federal dating-partner category, so whether § 6105(c)(9) reaches it is open; 1 Pa.C.S. § 1937(a) generally reads a reference to a statute to include later amendments. Victims under § 2701(a)(4) are officers or institution staff, so a family relationship is rare. Misdemeanor strangulation will rarely have a qualifying relationship because § 2718(d)(2) makes it a felony against a family or household member. An intentional or knowing failure to relinquish is an M-2, § 6105.2(h)."
     },
     {
       "id": "fa-pa-dv-review",
@@ -518,7 +518,7 @@
         }
       ],
       "inchoate": "yes",
-      "title": "Possible Pennsylvania firearm ban if the victim was family",
+      "title": "Possible Pennsylvania firearm ban, depending on who the victim was",
       "text": "If the victim was a spouse, partner, co-parent or child, this conviction may be a misdemeanor crime of domestic violence, which triggers § 6105(c)(9). The offense must have as an element the use or attempted use of physical force, or the threatened use of a deadly weapon. Courts may look to the charging document and plea record. The Commonwealth Court has found that two disorderly conduct pleas qualified.",
       "relief": "Common pleas relief under § 6105(d): conviction vacated, full pardon, or federal relief plus ten years not counting time in custody. The court may waive the federal-relief step if Congress has not funded it. State relief does not lift a federal bar (Paulshock).",
       "authority": [
@@ -1106,8 +1106,8 @@
       ],
       "inchoate": "yes",
       "title": "Federal firearm ban unless the business-offense exclusion applies",
-      "text": "The maximum exceeds two years, so a conviction would normally trigger 18 U.S.C. § 922(g)(1), which bars possession. While an indictment or information is pending, § 922(n) would bar shipping, transporting and receiving guns, not possession. Neither applies if § 921(a)(20)(A) excludes the offense. Courts ask if an effect on competition or consumers is an element. No decision on it was found. Treat the risk as real.",
-      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. For an offense of this kind denial is presumed for five years after the sentence is served and paid (28 C.F.R. § 107.50(b)(3)).",
+      "text": "The maximum exceeds two years, so a conviction would normally bar having a gun or ammunition, § 922(g)(1). A pending information or indictment, not a complaint alone, would bar shipping or transporting either in interstate or foreign commerce, and receiving any that moved in it, § 922(n). Neither applies if § 921(a)(20)(A) excludes the offense. A business setting alone does not settle that. Treat the risk as real.",
+      "relief": "Section 922(n) does not name possession. Bail terms or a court order can bar it now, so check them today. After a conviction: pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(20)). Or a § 925(c) application. An application by itself restores nothing. The Justice Department takes 500 more applications from January 4, 2027. For an offense of this kind denial is presumed for five years after the sentence is served and paid (28 C.F.R. § 107.50(b)(3)).",
       "authority": [
         {
           "cite": "18 U.S.C. § 922(g)(1)",
@@ -1153,7 +1153,7 @@
         }
       ],
       "confidence": "medium",
-      "note": "Covers §§ 4107, 4119 and 7309. Section 7309 (a lender requiring insurance through a particular agent) is a trade-practice offense graded M-1. Boniella (counterfeiting currency) asks whether the primary purpose of the statute is to protect consumers and competition from economic harm, and whether an effect on them is an element. Pitsilides (§ 5514 bookmaking) applied the same elements test and followed United States v. Schultz, 586 F.3d 526 (7th Cir. 2009). Pitsilides is marked persuasive because Williams, slip op. at 14 n.16, says in discussing the constitutional test that it “does not provide precedential value moving forward”; neither en banc opinion discusses its statutory holding. Applying the elements test, other fraud, gambling and labeling offenses were kept in the main federal rule. Section 4119 was rewritten in 2010 after Commonwealth v. Omar, 981 A.2d 179 (Pa. 2009), struck down the earlier version."
+      "note": "Courts ask whether an effect on competition or consumers is an element of the offense, and some also ask for the main purpose of the statute. No decision on these sections was found. Covers §§ 4107, 4119 and 7309. Section 7309 (a lender requiring insurance through a particular agent) is a trade-practice offense graded M-1. Boniella (counterfeiting currency) asks whether the primary purpose of the statute is to protect consumers and competition from economic harm, and whether an effect on them is an element. Pitsilides (§ 5514 bookmaking) applied the same elements test and followed United States v. Schultz, 586 F.3d 526 (7th Cir. 2009). Pitsilides is marked persuasive because Williams, slip op. at 14 n.16, says in discussing the constitutional test that it “does not provide precedential value moving forward”; neither en banc opinion discusses its statutory holding. Applying the elements test, other fraud, gambling and labeling offenses were kept in the main federal rule. Section 4119 was rewritten in 2010 after Commonwealth v. Omar, 981 A.2d 179 (Pa. 2009), struck down the earlier version."
     },
     {
       "id": "fa-fed-g1-unknown",
@@ -1274,11 +1274,11 @@
         }
       ],
       "inchoate": "depends",
-      "title": "Federal firearm ban if the victim was family or a partner",
-      "text": "If the relationship fits, this is a misdemeanor crime of domestic violence. Under 18 U.S.C. § 922(g)(9) the person may not possess a firearm or ammunition. The grade and sentence do not matter. The person must have had or waived counsel, and had or waived a jury trial if entitled to one. If the only qualifying relationship is dating, a single conviction may stop counting after five years.",
-      "duration": "No end date, except a single dating-partner conviction (five years)",
-      "needs": "the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or a current or recent former dating partner",
-      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.",
+      "title": "Federal firearm ban if the victim was a spouse, partner or child",
+      "text": "If the relationship fits, this is a misdemeanor crime of domestic violence. Under 18 U.S.C. § 922(g)(9) the person may not possess a firearm or ammunition. The grade and sentence do not matter. The person must have had or waived counsel, and had or waived a jury trial if entitled to one. There is no five-year end for a spouse, co-parent, child or live-in partner. Only a lone dating conviction can have one.",
+      "duration": "No end date. Only a lone conviction over a dating relationship can stop counting, after five years",
+      "needs": "the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or was in a serious, continuing dating relationship with the person, now or recently",
+      "relief": "For dating alone, the five years run from the later of the judgment and the end of custody and supervision. They help only with one such conviction, no later one that counts and no other bar. § 921(a)(33)(C), (37). Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. An application by itself restores nothing. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.",
       "authority": [
         {
           "cite": "18 U.S.C. § 922(g)(9)",
@@ -1369,8 +1369,8 @@
       ],
       "inchoate": "yes",
       "title": "Possible federal domestic violence firearm ban",
-      "text": "If the victim was family, a live-in partner or a dating partner, this conviction may be a misdemeanor crime of domestic violence under 18 U.S.C. § 922(g)(9). The offense must have as an element the use or attempted use of physical force, or the threatened use of a deadly weapon. Courts may look to the charging document and plea record. The Commonwealth Court has found that two disorderly conduct pleas qualified.",
-      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.",
+      "text": "If the victim was a spouse, co-parent, child, live-in partner or serious dating partner, this conviction may be a misdemeanor crime of domestic violence under 18 U.S.C. § 922(g)(9). The offense must have as an element the use or attempted use of physical force, or the threatened use of a deadly weapon. Courts may look to the charging document and plea record. Two Pennsylvania disorderly conduct pleas have qualified.",
+      "relief": "Pardon, expungement or set-aside, unless it bars firearms (§ 921(a)(33)). Or a § 925(c) application. An application by itself restores nothing. The Justice Department takes 500 more applications from January 4, 2027. Denial is presumed until ten years after the sentence is served and paid, and a new arrest or gun bar can restart them (28 C.F.R. § 107.50(b)(2)). An M-1 counts there as a felony: if it involved domestic violence, assault, stalking or a sex offense, the presumption has no end date.",
       "authority": [
         {
           "cite": "18 U.S.C. § 922(g)(9)",
@@ -1429,6 +1429,59 @@
       ],
       "confidence": "medium",
       "note": "The ten years start again after a new federal firearm disability, or after an arrest for a felony, for a misdemeanor crime of domestic violence or for an offense said to involve violence, a threat of violence, a firearm brandished or discharged or an explosive, unless the applicant shows that a court found no misconduct or dismissed the charges on the merits (28 C.F.R. § 107.50(b)(2)(ii), (iii)). The class with no end date is § 107.50(a)(1)."
+    },
+    {
+      "id": "fa-fed-g9-summary",
+      "area": "firearms",
+      "subject": "fed-firearms",
+      "status": "review",
+      "match": [
+        {
+          "cite": [
+            "18:2709(a)(1)",
+            "18:5503(a)(1)"
+          ],
+          "summary": true
+        }
+      ],
+      "inchoate": "yes",
+      "title": "Federal gun ban after a summary offense is not settled",
+      "text": "The federal domestic violence ban needs a misdemeanor that has force, or the threatened use of a deadly weapon, as an element, and a victim who was a spouse, co-parent, child, live-in partner or serious dating partner. Pennsylvania grades this as a summary offense and not as a misdemeanor. No decision was found on whether that keeps it out. The state ban in § 6105(c)(9) follows the federal one.",
+      "relief": "Check the relationship, the charging paper and any plea record before a plea. The ban would also need that the person had or waived counsel, and had or waived a jury if entitled to one.",
+      "authority": [
+        {
+          "cite": "18 U.S.C. § 922(g)(9)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/922",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 U.S.C. § 921(a)(33)",
+          "url": "https://www.law.cornell.edu/uscode/text/18/921",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 106(a), (c)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.001.006.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 2709(c)(1)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.027.009.000..HTM",
+          "weight": "binding",
+          "read": true
+        },
+        {
+          "cite": "18 Pa.C.S. § 6105(c)(9)",
+          "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.061.005.000..HTM",
+          "weight": "binding",
+          "read": true
+        }
+      ],
+      "confidence": "low",
+      "note": "Searched on December 27, 2026. 18 U.S.C. § 921(a)(33)(A)(i) asks for “a misdemeanor under Federal, State, Tribal, or local law.” The definition in 27 C.F.R. § 478.11 also speaks of States that do not classify offenses as misdemeanors. Pennsylvania does. The third-degree misdemeanor has its own entry."
     },
     {
       "id": "fa-fed-922n",
@@ -1893,10 +1946,10 @@
         }
       ],
       "inchoate": "depends",
-      "title": "No license to carry if the victim was family or a partner",
+      "title": "No license to carry if the victim was a spouse, partner or child",
       "text": "A person barred from firearms by federal law cannot hold a Pennsylvania license to carry. If this is a misdemeanor crime of domestic violence, the federal bar applies. The person must then surrender any license to the sheriff.",
       "duration": "As long as the federal or state firearm ban lasts",
-      "needs": "the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or a current or recent former dating partner",
+      "needs": "the victim was a current or former spouse or live-in partner, a co-parent, a child or ward, or was in a serious, continuing dating relationship with the person, now or recently",
       "relief": "A full pardon, an overturned conviction or federal relief under § 925 removes the corresponding bar (§ 6123). A § 6105 ban is separate and needs relief under § 6105(d).",
       "authority": [
         {
@@ -1946,7 +1999,7 @@
         }
       ],
       "inchoate": "yes",
-      "title": "License to carry at risk if the victim was family or a partner",
+      "title": "License to carry at risk if the victim was a spouse, partner or child",
       "text": "If this conviction is a misdemeanor crime of domestic violence, the federal bar also blocks a license to carry. Whether this offense has the required element of force, or threat with a deadly weapon, can turn on the charging document and plea record. The Commonwealth Court has upheld two license denials that rested on disorderly conduct pleas.",
       "authority": [
         {
@@ -2197,6 +2250,7 @@
         }
       ],
       "inchoate": "yes",
+      "unconvicted": true,
       "title": "License to carry may be denied on character and reputation",
       "text": "A sheriff may not issue a license to a person whose character and reputation make the person likely to act in a manner dangerous to public safety. The conviction does not decide that question, but the sheriff may consider it. A license may also be revoked for good cause.",
       "authority": [

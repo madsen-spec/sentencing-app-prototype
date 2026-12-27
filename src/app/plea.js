@@ -1,13 +1,14 @@
 /* The plea colloquy, item by item, for the rule in force on the day of the hearing.
  *
- * Pa.R.Crim.P. 590 was amended by Order No. 564 of August 3, 2026, 56 Pa.B. 5398, effective January 1, 2027. The day of the plea hearing decides which version applies, never the day the page is opened. Without that day there is no list.
+ * Pa.R.Crim.P. 590 was amended by Order No. 564 of August 3, 2026, 56 Pa.B. 5398, effective January 1, 2027. The day of the plea hearing decides which version applies, never the day the page is opened. Without that day both lists stand there to read, and neither can be worked through [A10].
  * Read on December 25, 2026: the old rule and Comment in the Bulletin, which prints them with the changes; the new rule in the Pennsylvania Code.
  * An item is a reminder. The app never marks one, and a full list does not show that a plea is valid.
  */
-import { minimums, chargesOf, floorsBeside, fullName, linesOf, altsOf } from './model.js';
+import { altName, altsOf, chargesOf, filedText, floorsBeside, fullName, linesOf, minimums } from './model.js';
 
 export { WORDING, VERSIONS, isDay, versionOf, NO_DATE, NOT_HERE, blankSide, blankPlea, pleaOf } from './hearing.js';
-import { VERSIONS, versionOf, NO_DATE, NOT_HERE, PMC } from './hearing.js';
+import { SAYS } from '../engine/accepted.mjs';
+import { VERSIONS, versionOf, HOLD, NO_DATE, NOT_HERE, PMC } from './hearing.js';
 import { notInTotals } from './ended.js';
 import { isClosed } from './currency.js';
 
@@ -17,6 +18,8 @@ const low = t => t.charAt(0).toLowerCase() + t.slice(1),
 const most = t =>
   /^Life/.test(t)
     ? t.replace(/^Life( imprisonment)?/, 'life in prison')
+    : / or more$/.test(t)
+    ? 'a maximum of ' + t
     : /^\d/.test(t)
     ? 'up to ' + t
     : /^Depends/.test(t)
@@ -32,6 +35,9 @@ const guide = x =>
     : ` Guidelines: ${x.range.min ? 'minimum ' : ''}${low(x.range.words)}${
         x.range.rc && !x.noRc ? ', or probation with restrictive conditions, if eligible' : ''
       }.`;
+
+/* Another result, with what it turns on. One that a conflict holds back has a name and no figure, so it is not read out as a sentence that could follow. */
+const result = (a, words) => (a.held ? `${altName(a)}: ${low(a.both)}. ${a.cite}.` : `${words} if ${a.if}. ${a.cite}.`);
 
 const NO_CRIME = 'On the facts entered this is no crime, so there is no range to name. A plea needs a factual basis.';
 /* The figures of the case, in the words both lists use. */
@@ -60,8 +66,10 @@ function figures(v) {
       `${cap(most(x.maxFull))}${altsOf(x.solo, 'maximum').length ? ', the ordinary maximum' : ''}. Fine: ${low(
         x.fine,
       )}${altsOf(x.solo, 'fine').length ? ', the ordinary limit' : ''}.${guide(x)}`,
-      ...altsOf(x.solo, 'maximum').map(a => `${cap(most(a.both || a.together))} if ${a.if}. ${a.cite}.`),
-      ...x.ranges.map(r => `Guidelines: ${low(r.range.words)} if ${r.if}. ${r.cite}.`),
+      ...altsOf(x.solo, 'maximum').flatMap(a =>
+        [result(a, cap(most(a.both || a.together))), a.also && `${a.also.text} ${a.also.cite}.`].filter(Boolean),
+      ),
+      ...x.ranges.map(r => `Guidelines: ${low(r.range.words)} if ${r.if}. ${r.cite}.${r.unsure ? ' ' + r.unsure : ''}`),
       ...altsOf(x.solo, 'fine').map(a => `Fine: ${low(a.both || a.together)} if ${a.if}. ${a.cite}.`),
       ...(x.gap ? [x.gap.text] : []),
     ],
@@ -75,7 +83,7 @@ function figures(v) {
         value: value(x),
         cite,
       })),
-    name: x => [fullName(x)],
+    name: x => [fullName(x), filedText(x)].filter(Boolean),
     range: x => (isClosed(x) ? [`${x.row.none.text} ${x.row.none.cite}.`] : x.row.none ? [NO_CRIME] : range(x)),
     aggregate: max
       ? [
@@ -87,9 +95,7 @@ function figures(v) {
               ]
             : []),
           ...linesOf(max).flatMap(a => [
-            a.alt
-              ? `${a.both || a.apart} if ${a.if}. ${a.cite}.`
-              : (a.both || a.apart) + (a.ordinary ? ', the ordinary maximum' : ''),
+            a.alt ? result(a, a.both || a.apart) : (a.both || a.apart) + (a.ordinary ? ', the ordinary maximum' : ''),
             ...a.gaps,
           ]),
           ...v.notes.filter(n => !n.lawyer).map(n => [n.text, n.cite && n.cite + '.'].filter(Boolean).join(' ')),
@@ -202,9 +208,9 @@ function oldList(v, F) {
       ],
     },
     {
-      title: 'Not in the rule until January 1, 2027',
+      title: 'Earlier hearing • review existing duties',
       cite: '',
-      note: 'Worth covering at an earlier hearing too.',
+      note: 'Rule 590 names these only from January 1, 2027. Duties that exist already do not wait for that day, such as counsel’s advice on immigration. Padilla v. Kentucky, 559 U.S. 356, 369, 374 (2010).',
       items: [
         { id: 'identity', label: 'Identity, and the capacity to understand and take part', cite: '' },
         ...(p.counsel === 'no' ? [] : [{ id: 'counsel', label: 'Satisfaction with counsel', cite: '' }]),
@@ -362,13 +368,18 @@ function newList(v, F) {
     },
   ];
 }
-/* v is the case view, with the day of the hearing and what is known about the plea. ask: why there is no list. */
+/* What a check beside an item means [A10]. */
+export const CHECKED = SAYS.A10;
+/* v is the case view, with the day of the hearing and what is known about the plea. ask: why there is no list to work through. both: the two lists to read while the day is not known, and hold: why neither can be checked off. */
 export function plea(v) {
   const id = versionOf(v.hearing),
-    ask = NOT_HERE[v.plea.forum] || (id ? '' : NO_DATE);
-  if (ask) return { ask, enter: !NOT_HERE[v.plea.forum], groups: [] };
-  return {
-    version: { ...VERSIONS[id], note: [VERSIONS[id].note, v.plea.forum === 'pmc' && PMC].filter(Boolean).join(' ') },
-    groups: (id === 'old' ? oldList : newList)(v, figures(v)).filter(g => g.items.length || g.note),
-  };
+    ask = NOT_HERE[v.plea.forum] || (id ? '' : NO_DATE),
+    F = figures(v),
+    list = k => ({
+      version: { ...VERSIONS[k], note: [VERSIONS[k].note, v.plea.forum === 'pmc' && PMC].filter(Boolean).join(' ') },
+      groups: (k === 'old' ? oldList : newList)(v, F).filter(g => g.items.length || g.note),
+    });
+  if (NOT_HERE[v.plea.forum]) return { ask, enter: false, groups: [] };
+  if (ask) return { ask, enter: true, groups: [], both: [list('old'), list('new')], hold: HOLD };
+  return list(id);
 }

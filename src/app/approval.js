@@ -1,7 +1,7 @@
 /* What each rule and each client sentence may say about its own approval. The state comes from its print (versions.js), never from a date for the whole file.
    Nothing is approved now. An approval names one rule, one client sentence, the tests and the engine exactly. If one of them changes, the draft notice comes back for that rule and says what changed.
    A record is honored only with a named attorney and a real day. */
-import { DRAFT } from './data.js';
+import { DRAFT, checked } from './data.js';
 import { approvalOf, printOf, release, releaseOf } from './versions.js';
 import { PART_NAMES, print as printed } from '../engine/versions.mjs';
 import { dayWords, isDay } from '../engine/calendar.mjs';
@@ -57,6 +57,16 @@ export function releaseStatus(record) {
 }
 /* What a page says about the rules on it. Only a release that was approved as a whole takes the draft notice off a page. An approved rule says so beside itself. */
 export const notice = () => releaseStatus().text;
+/* What stands inside every answer on the screen. A picture or a copy of one figure then still says what it is, how old it is and which rules it came from. */
+export const stamp = () =>
+  [
+    'Unofficial AI test. Fictional facts only.',
+    releaseStatus().state !== 'current' && 'No attorney approval.',
+    'Do not rely on this in a case.',
+    `Sources checked ${dayWords(checked)}, version ${version}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
 /* A statement for the client is made from one or more rules. It is a draft unless every one of them is approved. */
 export const clientDraft = ids => !ids.length || ids.some(id => statusOf(id).state !== 'current');
 /* The statements on one sheet, each as the list of its rules. notice: what the sheet says about all of them. mark(rules): “ (Draft)” for one that is not approved, where another on the sheet is. */

@@ -1,6 +1,8 @@
 /* The worked examples. Each made-up case runs through the app's own code, and this writes down what the app says. */
 import { link, safe } from '../markdown.mjs';
-import { COUNT } from '../../src/app/questions.js';
+import { COUNT, DUI_ASKED, DUI_WHAT } from '../../src/app/questions.js';
+import { spell } from '../../src/engine/dui-priors.mjs';
+import { blankHistory } from '../../src/engine/history.mjs';
 import { ACT36 } from '../../web/site/cases.mjs';
 
 const dot = s => String(s).replace(/(?<![.”])$/, '.'),
@@ -38,6 +40,9 @@ const inTable = t =>
     .join(' ');
 export let SHORT = inTable('RC RS');
 
+/* An example with a score above zero and no list of earlier convictions states the score as a fact of the example. */
+const GIVEN = 'given for this example, not worked out from a record',
+  scoreGiven = c => +c.prs > 0 && !((c.history || {}).list || []).length;
 export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
   const { AREAS, FLAGS, JOBS, STATUS } = A;
   const rule = r => link(r.title, ruleUrl(r.id));
@@ -53,11 +58,14 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
     facts: M.blankFactsOf(c.facts),
     own: null,
   });
+  const filed = c => c.charges.map(charge).map(q => (c.oneEvent ? { ...q, facts: { ...q.facts, event: 'A' } } : q));
   const stateOf = c => ({
     label: c.title,
     prs: c.prs,
     profile: { ...(c.profile || {}) },
-    charges: c.charges.map(charge),
+    history: { ...blankHistory(), ...(c.history || {}) },
+    dates: { ...(c.dates || {}) },
+    charges: filed(c),
     offer: c.offer ? c.offer.map((q, i) => charge(q, 'o' + i)) : null,
   });
   const about = p => {
@@ -81,6 +89,26 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
       name = f && (f.question || f.label);
     if (!words) throw new Error(`Worked example: the app does not offer “${q}” for “${k}” on “${c.find}”.`);
     return name + (/\?$/.test(name) ? ' ' : ': ') + words;
+  };
+  /* What to enter about earlier cases: a plain No, or each earlier DUI matter with the app's own questions and choices. */
+  const earlier = c => {
+    if (c.history.dui !== 'some') return 'answer No to every question about earlier convictions';
+    const one = x => {
+      const said = (label, l, q) => {
+          const words = l ? (l.find(o => o[0] === q) || [])[1] : q && spell(q);
+          if (!words) throw new Error(`Worked example ${c.id}: the app does not offer “${q}” for “${label}”.`);
+          return `“${label}${/\?$/.test(label) ? '' : ':'} ${words}”`;
+        },
+        asked = DUI_ASKED.filter(a => a.of.includes(x.what) && x[a.id]);
+      return [said('What was it?', DUI_WHAT, x.what), ...asked.map(a => said(a.label, a.options, x[a.id]))].join(', ');
+    };
+    return `answer Yes to the question about earlier DUI matters and enter ${c.history.list.map(one).join('; then ')}`;
+  };
+  /* The question under the charges, before anyone has answered it. */
+  const oneTap = c => {
+    const [a] = M.caseView({ ...stateOf({ ...c, oneEvent: false }) }, 'charged').events;
+    if (!a) throw new Error(`Worked example: the app does not ask whether the charges of ${c.id} came from one event.`);
+    return `under the charges, choose “One ${a.word}”`;
   };
   const steps = (l, first) =>
     l.map(
@@ -173,7 +201,8 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
   }
 
   /* One charge: every figure and every note that the app's full report prints. */
-  function oneCharge(x, name, extra = []) {
+  /* given: the score came with the example and was not worked out from a record, so no page may read as if it had been. */
+  function oneCharge(x, name, extra = [], given = false) {
     const { row, range: r } = x,
       seen = new Set(),
       once = l =>
@@ -210,7 +239,7 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
             : `${safe(row.ogs)} (${before} before the facts below)`,
         ],
         ['Prior offense group', safe(row.entry.pog ? M.pogText(row.entry.pog) : 'None printed')],
-        ['Prior record score used', x.prs ?? 'Not chosen'],
+        ['Prior record score used', x.prs === null ? 'Not chosen' : x.prs + (given ? ', ' + GIVEN : '')],
         x.applied.length && ['Facts that change the score', safe(x.applied.join('; '))],
         [
           r && r.min ? 'Standard range for the minimum sentence' : 'Standard range',
@@ -293,8 +322,8 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
   const full = (m, several) => {
     const r = m.rule,
       more = [
-        M.needsOf(m) && 'Applies if: ' + dot(safe(M.needsOf(m).replace(/^applies if\s+/i, ''))),
-        ...(m.status === 'depends' ? r.bars.map(([k, t]) => `${safe(k)}: ${dot(safe(t))}`) : []),
+        M.needsOf(m) && `${M.needsLead(m)}: ${dot(safe(M.needsOf(m).replace(/^applies if\s+/i, '')))}`,
+        ...(M.needsOf(m) ? r.bars.map(([k, t]) => `${safe(k)}: ${dot(safe(t))}`) : []),
         m.byMax && safe(M.maxNote(m)),
         m.inchoate &&
           'For an attempt, solicitation or conspiracy: ' + safe(r.inchoateNote || 'confirm that this rule reaches it.'),
@@ -442,12 +471,17 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
       offered = w && w.live.length > 1,
       charged = w ? 'as charged' : '',
       answer = [
-        ...v.live.flatMap(x => oneCharge(x, several ? `Charge ${x.id}: ` : '', several ? [] : v.notes)),
+        ...v.live.flatMap(x => oneCharge(x, several ? `Charge ${x.id}: ` : '', several ? [] : v.notes, scoreGiven(c))),
         ...totals(v),
         ...(w
           ? [
               ...w.live.flatMap(x =>
-                oneCharge(x, offered ? `The offer, charge ${x.id}: ` : 'The offer: ', offered ? [] : w.notes),
+                oneCharge(
+                  x,
+                  offered ? `The offer, charge ${x.id}: ` : 'The offer: ',
+                  offered ? [] : w.notes,
+                  scoreGiven(c),
+                ),
               ),
               ...offer(state),
             ]
@@ -460,13 +494,22 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
         'A worked example with made-up facts. Everything after the first list is the app’s own answer, printed as the app gives it. Check it; do not take it as right.',
         '',
         `- **Facts:** ${safe(c.facts)}`,
-        `- **Prior record score:** ${c.prs}`,
+        `- **Prior record score:** ${c.prs}${
+          scoreGiven(c)
+            ? `, ${GIVEN}. The earlier convictions, their dates and groups, what is left out and any lapse are not listed. Check a real score before using it.`
+            : ''
+        }`,
         `- **About the defendant:** ${safe(about(state.profile))}`,
         `- **To see it in the app:** ${[
           ...steps(c.charges, 'on Charges, '),
           `add ${several ? 'each charge' : 'it'} to the case`,
           `in Case, set the prior record score to ${c.prs}`,
           Object.keys(state.profile).length && 'enter the details under About the defendant',
+          c.history &&
+            `under Dates and earlier convictions, ${
+              c.dates ? `enter ${spell(c.dates.offense)} as the day of the offense and ` : ''
+            }${earlier(c)}`,
+          c.oneEvent && oneTap(c),
           c.offer && `choose Compare with an offer and make the offer one charge: ${steps(c.offer, '')[0]}`,
         ]
           .filter(Boolean)

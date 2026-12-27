@@ -2,95 +2,216 @@
  *
  * A score belongs to a count, § 303a.2(b)(1), and what is left out of it differs from count to count:
  *   (4)(ii)  every earlier DUI conviction, on a count of DUI
- *   (4)(i)   an earlier offense that raised the grade or the maximum of a later conviction. Whether that reaches only the count it raised, or every count, is not settled.
- * The app is given a number, not the convictions behind it, so it cannot take one out. Until the answer is known it shows the lowest range the rule can bring, the one at score 0, beside the ordinary one.
+ *   (4)(i)   an earlier offense that contributed to a higher grade or maximum of a later conviction. Whether that reaches only the count it raised, or every count, is not settled.
+ * The app is given a number, and only sometimes the convictions behind it. So it shows both ends of what can be left, the lowest score and the highest lower one, each with what has to remain for it, and adopts neither [A05]. With the convictions entered it takes them out itself.
  *
- * Read in the Pennsylvania Code on December 25, 2026. DUI convictions are those under 75 Pa.C.S. ch. 38 and former § 3731. Homicide by vehicle while DUI, § 3735, is not one of them.
+ * Read in the Pennsylvania Code on December 25, 2026, and (b)(1) and (b)(4) again on December 27, 2026. DUI convictions are those under 75 Pa.C.S. ch. 38 and former § 3731. Homicide by vehicle while DUI, § 3735, is not one of them.
  */
 import { priorsRaise } from './raised.mjs';
 
-const RULE = 'https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s303a.4.html',
-  AGAIN = 'If only some of them are, work the score out again for this charge.';
+const S = globalThis.self,
+  RULE = 'https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/s303a.4.html',
+  AGAIN = 'If only some of them are, work the score out again for this charge.',
+  WHICH = 'Confirm which prior changed the grade or maximum.';
 export const isDuiCount = p => p.title === '75' && p.section === '3802';
-/* The three questions, by the id they have in questions.js. */
+/* The three questions, by the id they have in questions.js.
+   groups: the prior offense groups such a conviction can be in. A DUI is in the first three, § 303a.10. A listed felony or a drug felony is in the second or above.
+   if, say: where 0 is all that can be left. any: the condition where more than one score can be. */
 export const OUT = {
   outDui: {
+    groups: [1, 2, 3],
     cite: '204 Pa. Code § 303a.4(b)(4)(ii)',
     short: 'earlier DUIs left out',
     if: 'every conviction behind this score is an earlier DUI',
+    any: 'this score counts an earlier DUI conviction',
     needs: 'whether this score counts an earlier DUI conviction',
     yes: 'You answered that this score already leaves out every earlier DUI conviction.',
-    say: `An earlier DUI conviction is not scored on a DUI charge. If every conviction behind this score is a DUI, the score is 0 here. ${AGAIN}`,
+    rule: 'An earlier DUI conviction is not scored on a DUI charge.',
+    say: `If every conviction behind this score is a DUI, the score is 0 here. ${AGAIN}`,
+    same: 'A score of 4 comes from crimes of violence alone, and no DUI is one. Leaving out an earlier DUI does not change it.',
+    without: 'the earlier DUI convictions',
   },
   outRaiser: {
+    groups: [1, 2, 3],
     cite: '204 Pa. Code § 303a.4(b)(4)(i)',
     short: 'the raising conviction left out',
     if: 'the conviction that raised this charge is the only one behind this score',
+    any: 'this score counts the conviction that raised this charge',
     needs: 'whether this score counts the conviction that raised this charge',
     yes: 'You answered that this score already leaves out the conviction that raised this charge.',
-    say: `An earlier offense that raised the grade or maximum of this charge is not scored on it. If it is the only conviction behind this score, the score is 0 here. If there are others, work the score out again for this charge.`,
+    rule: `${WHICH} An earlier offense that raised the grade or maximum of this charge is not scored on it.`,
+    say: 'If it is the only conviction behind this score, the score is 0 here. If there are others, work the score out again for this charge.',
+    same: 'A score of 4 comes from crimes of violence alone. If the conviction that raised this charge is not one, leaving it out does not change the score.',
+    without: 'the conviction that raised this charge',
   },
   outBan: {
+    groups: [2, 3, 4],
     cite: '204 Pa. Code § 303a.4(b)(4)(i)',
     short: 'the disqualifying conviction left out',
     if: 'the conviction that creates the ban has to be left out and is the only one behind this score',
+    any: 'the conviction that creates the ban has to be left out',
     needs: 'whether the conviction that creates the ban can be counted in this score',
     yes: 'You answered that this score already leaves out the conviction that creates the ban.',
-    say: 'Whether the conviction that creates the firearm ban can be counted in the score for this charge is an open question. If it has to be left out and is the only one behind this score, the score is 0 here.',
+    rule: `${WHICH} Whether the conviction that creates the firearm ban can be counted in the score for this charge is an open question.`,
+    say: 'If it has to be left out and is the only one behind this score, the score is 0 here.',
+    same: 'A score of 1 comes from misdemeanors alone, so the felony that creates the ban is not in it.',
+    without: 'the conviction that creates the ban',
   },
 };
-/* Which of the three this count raises. */
-export function leavesOut(p, row) {
-  if (!row.entry || !(+row.prs > 0)) return null;
+/* A crime of violence can raise a charge of stalking, 18 Pa.C.S. § 2709.1(c)(2), and an earlier conviction can raise one of weapons of mass destruction, § 2716. Both can be in the fourth group. */
+const groupsOf = (q, e) =>
+  q === 'outRaiser' && e && (/crime of violence/i.test(e.desc) || /^18 Pa\.C\.S\. § 2716/.test(e.cite))
+    ? [1, 2, 3, 4]
+    : OUT[q].groups;
+/* Which of the three belongs to this count, whatever its score. */
+export function outOf(p, row) {
+  if (!row.entry) return null;
   if (isDuiCount(p)) return 'outDui';
   /* 18 Pa.C.S. § 6105(a.1)(1.1)(i)(A): an earlier § 6105 conviction makes the charge F-1, so (b)(4)(i) names it in terms. A ban that rests on a listed felony or a drug felony makes it F-2 instead of the M-1 of § 6119, and whether that is a raised grade is open. Any other ban leaves it M-1. */
   if (p.title === '18' && /^6105\(a\)\(1\)/.test(p.key))
     return /previous conviction/i.test(row.entry.desc) ? 'outRaiser' : /^F/.test(row.entry.cls) ? 'outBan' : null;
   return priorsRaise(row.entry) ? 'outRaiser' : null;
 }
+/* At a score of 0 there is nothing to leave out. */
+export const leavesOut = (p, row) => (+row.prs > 0 ? outOf(p, row) : null);
+
+/* ---- what is left of a score ---- */
+/* Only the most serious group that remains is counted, § 303a.13(b), so the same exclusion can leave different scores. mix: the convictions in the groups 1 to 4. */
+const scoreOf = mix => S.SGLogic.prsFromCounts({ pog1: mix[0], pog2: mix[1], pog3: mix[2], pog4: mix[3] }).prs,
+  upTo = n => Array.from({ length: n + 1 }, (_, i) => i),
+  mixes = most => most.map(upTo).reduce((l, k) => l.flatMap(x => k.map(n => [...x, n])), [[]]),
+  /* Three convictions stand for three or more. With a fourth, taking some out leaves nothing that three do not. */
+  ANY = mixes([3, 3, 3, 3]),
+  /* Every way to take at least one conviction out of the groups. */
+  without = (mix, groups) =>
+    mixes(mix.map((n, i) => (groups.includes(i + 1) ? n : 0)))
+      .filter(out => out.some(Boolean))
+      .map(out => mix.map((n, i) => n - out[i])),
+  mixOf = n => [1, 2, 3, 4].map(g => n['pog' + g] || 0),
+  known = new Map(),
+  sorted = l => [...new Set(l)].sort((a, b) => a - b);
+/* The scores that can be left on a count at prs. behind: the convictions entered on the score sheet, if they are what this score rests on. Then a score that comes out higher counts too, because three felonies of the second group weigh more than one of the third. */
+export function leftOf(q, prs, behind = null, groups = OUT[q].groups) {
+  if (behind) return sorted(without(mixOf(behind), groups).map(scoreOf)).filter(n => n !== +prs);
+  const key = groups.join() + '|' + prs;
+  if (!known.has(key))
+    known.set(
+      key,
+      sorted(
+        ANY.filter(mix => scoreOf(mix) === +prs)
+          .flatMap(mix => without(mix, groups))
+          .map(scoreOf),
+      ).filter(n => n < +prs),
+    );
+  return known.get(key);
+}
+/* Said of a result whose name already gives the score, so the block of that result leaves it out (figures.jsx). */
+export const ZERO = 'This charge then has PRS 0.';
+/* What has to remain for each score. */
+const REMAINS = [
+  'no other conviction counts',
+  'one or two misdemeanors do',
+  'one serious crime, one or two other felonies, or three or more misdemeanors do',
+  'one crime of violence, two or more serious crimes, or three or more other felonies do',
+];
+const endsText = l => l.map(n => `PRS ${n} if ${REMAINS[n]}.`).join(' ');
 const COUNTED = {
   outDui: 'an earlier DUI conviction',
   outRaiser: 'the conviction that raised this charge',
 };
+/* The convictions of the score sheet, as far as they are behind the score of this count. taken: the earlier DUI convictions are already out of it. */
+const duisIn = n => (n.dui1 || 0) + (n.dui2 || 0) + (n.dui3 || 0);
+function leftOn(q, row) {
+  const n = row.behind;
+  if (!n) return { l: leftOf(q, row.prs, null, groupsOf(q, row.entry)), same: OUT[q].same };
+  if (q === 'outDui')
+    return {
+      l: [],
+      same: n.taken
+        ? 'The earlier DUI convictions entered for the case are already left out of this score.'
+        : duisIn(n)
+        ? `Without the earlier DUI convictions entered, this score stays at ${row.prs}.`
+        : 'No DUI is among the convictions entered for this score.',
+    };
+  const groups = groupsOf(q, row.entry),
+    has = mixOf(n).some((k, i) => k && groups.includes(i + 1));
+  return {
+    l: leftOf(q, row.prs, n, groups),
+    same: has
+      ? `With the convictions entered, this score stays at ${row.prs} without ${OUT[q].without}.`
+      : q === 'outBan'
+      ? 'None of the convictions entered for this score is a felony, so the one that creates the ban is not in it.'
+      : `None of the convictions entered for this score can be ${OUT[q].without}.`,
+  };
+}
 export function scoreResults(a, row, info, { p, f, add, rule }) {
   const q = leavesOut(p, row),
     b = row.beside;
   if (q) {
-    const o = OUT[q];
-    if (f[q] === 'yes') rule({ family: 'prior', why: o.yes, cite: o.cite });
-    else
-      add({
-        id: q,
+    const o = OUT[q],
+      { l, same } = leftOn(q, row);
+    if (f[q] === 'yes') return rule({ family: 'prior', why: o.yes, cite: o.cite });
+    if (q === 'outDui' && row.history?.dui === 'none')
+      return rule({
         family: 'prior',
-        section: '§ 303a.4(b)(4)',
-        status: f[q] === 'no' && q !== 'outBan' ? 'fits' : 'open',
-        if: o.if,
-        short: o.short,
-        prs: '0',
-        moves: ['range', 'probation'],
-        say:
-          f[q] === 'no' && COUNTED[q]
-            ? `You answered that this score counts ${COUNTED[q]}. On this charge it has to be left out, so work the score out again. If no other conviction counts, the score is 0 here.`
-            : o.say,
-        needs: [o.needs],
-        asks: [q],
-        still: 'It holds only if no other conviction counts.',
+        why: 'You answered that there is no earlier DUI matter, so this score has none to leave out.',
         cite: o.cite,
-        url: RULE,
       });
+    if (!l.length) return rule({ family: 'prior', why: same, cite: o.cite });
+    const [low, high] = [l[0], l[l.length - 1]],
+      /* Nothing but 0 can be left, and nobody has entered what is behind the score. */
+      bare = !row.behind && high === 0,
+      stays = row.behind && without(mixOf(row.behind), groupsOf(q, row.entry)).some(mix => scoreOf(mix) === +row.prs),
+      ends = bare
+        ? ''
+        : row.behind
+        ? `With the convictions entered, the score without it is ${l.join(' or ')}${
+            stays ? `, or stays at ${row.prs}` : ''
+          }${stays || l.length > 1 ? ', depending on which conviction it is' : ''}.`
+        : endsText(l);
+    add({
+      id: q,
+      family: 'prior',
+      section: '§ 303a.4(b)(4)',
+      status: f[q] === 'no' && q !== 'outBan' ? 'fits' : 'open',
+      if: bare ? o.if : o.any,
+      /* What the client reads: one condition with one range. */
+      ...(!bare && low === 0 && { ifLow: o.if }),
+      short: o.short,
+      prs: String(low),
+      ...(high !== low && { prsElse: String(high), between: high - low > 1 }),
+      unsure: ends || ZERO,
+      moves: ['range', 'probation'],
+      say:
+        f[q] === 'no' && COUNTED[q]
+          ? `You answered that this score counts ${
+              COUNTED[q]
+            }. On this charge it has to be left out, so work the score out again. ${
+              ends || 'If no other conviction counts, the score is 0 here.'
+            }`
+          : `${o.rule} ${bare ? o.say : `Work the score out again for this charge. ${ends}`}`,
+      needs: [o.needs],
+      asks: [q],
+      still: bare ? 'It holds only if no other conviction counts.' : '',
+      cite: o.cite,
+      url: RULE,
+    });
   } else if (b && row.entry && +row.prs > 0 && +b.prs < +row.prs)
-    /* Another count of the case was raised by a DUI conviction that this score still counts. */
+    /* An earlier DUI raised another count of the case, and a DUI is among the convictions entered for this score. */
     add({
       id: 'raiser-' + b.prs,
       family: 'prior',
       section: '§ 303a.4(b)(4)(i)',
       status: 'open',
-      if: `the earlier DUI that raised ${b.name} has to be left out here too`,
+      if: `the earlier DUI in this score raised ${b.name} and has to be left out here too`,
       short: 'the earlier DUI left out here too',
       prs: b.prs,
+      unsure: `Without it this charge has PRS ${b.prs}.`,
       moves: ['range', 'probation'],
-      say: `An earlier DUI conviction raised the grade or maximum of ${b.name}. Whether such a conviction is left out of the score only there, or on every charge, is an open question. Without it the score here is ${b.prs}.`,
-      needs: ['whether a conviction that raised one charge is also left out of the score of the others'],
+      say: `The convictions entered for this score include an earlier DUI. If it is the one that raised the grade or maximum of ${b.name}, whether it is left out of the score only there, or on every charge, is an open question. Without it the score here is ${b.prs}.`,
+      needs: [
+        `whether the earlier DUI in this score raised ${b.name}, and whether a conviction that raised one charge is also left out of the score of the others`,
+      ],
       asks: [],
       still: '',
       cite: '204 Pa. Code §§ 303a.2(b)(1), 303a.4(b)(4)(i), (ii)',

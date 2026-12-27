@@ -1,4 +1,4 @@
-/* Item 6 [D03, D08, B07]. How each count ended, which drive it came from, and the number it was filed under. */
+/* Item 6 [D03, D08, B07]. How each count ended, which drive it came from, and the number it was filed under. The words beside two DUI counts changed on December 27, 2026 with finding D14: a sentence on each comes first until one drive is entered and something supports one sentence. */
 import { charge, demo, ends, kept, seed, AGG, DUI, RETAIL, THEFT } from './kit.mjs';
 const DRUG = 2053, // 75 Pa.C.S. § 3802(d)(1)(i), second offense, M-1, OGS 9
   GENERAL = 1930, // § 3802(a)(1), second offense, ungraded misdemeanor, six months at most
@@ -39,15 +39,18 @@ export default ({ test, open, tab, add, assert, close, court }) => {
     await both('nothing entered');
     assert.match(
       await say(p, '.event-ask'),
-      /Did charges 1 and 2 come from one drive\? The totals show both until you say\./,
+      /Did charges 1 and 2 come from one drive\? Until you say, the totals count a sentence on each\./,
     );
-    assert.match(await say(p, '.case .line >> nth=1'), /Counted as one drive with charge 1 until you say\./);
+    assert.match(
+      await say(p, '.case .line >> nth=1'),
+      /Counted with a sentence of its own until you say whether both came from one drive\./,
+    );
     await p.getByRole('button', { name: 'One drive', exact: true }).click();
     await both('one drive, and whether these two merge is not settled');
     assert.equal(await p.locator('.event-ask').count(), 0);
     assert.match(
       await say(p, '.case .line >> nth=1'),
-      /Same drive as charge 1\. Whether the two merge is not settled\./,
+      /Same drive as charge 1\. That alone does not decide merger, so both are counted\./,
     );
     let c = await saved(p);
     assert.equal(c.charges[0].facts.event, c.charges[1].facts.event);

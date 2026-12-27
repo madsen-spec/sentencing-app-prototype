@@ -29,7 +29,7 @@ export const longest = t =>
 /* Draws the screen again when the window gets another width or the type another size. A keyboard changes only the height. */
 export function useRoom() {
   const now = () => {
-      ties.loose = innerWidth / rem() <= 11.5;
+      ties.loose = innerWidth / rem() <= 12.5;
       return innerWidth + '|' + rem();
     },
     [is, set] = useState(now);
@@ -49,6 +49,24 @@ export function useRoom() {
     };
   }, []);
   return is;
+}
+
+/* Tells the styles how tall something is that stays in view, so that whatever scrolls under it keeps clear of it. name: the custom property (styles.css). */
+export function useTall(name) {
+  const box = useRef(),
+    root = document.documentElement.style,
+    fit = () => box.current && root.setProperty(name, box.current.offsetHeight + 'px');
+  /* With other words in it the height is told at once: what is scrolled into view right after them would else keep clear of the old height, and end up below the headers. */
+  useLayoutEffect(fit);
+  useLayoutEffect(() => {
+    const o = new ResizeObserver(() => requestAnimationFrame(fit));
+    o.observe(box.current);
+    return () => {
+      o.disconnect();
+      root.setProperty(name, '');
+    };
+  }, []);
+  return box;
 }
 
 /* Two columns of the Case screen: while the longer one scrolls, the first stays in view if the window holds it, or else its list of charges, if the window holds that. What is longer than the window does not stay, because the keyboard could not reach its upper end. The rule itself is in styles.css (data-pin). */

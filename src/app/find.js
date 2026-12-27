@@ -1,5 +1,6 @@
 /* Search as it is said in a courtroom. The matching itself is in the calculator's modules; this reads courthouse shorthand, puts the likelier lines first, adds the app's own lines and narrows a long DUI list. */
 import { Logic, getIndex, offered, ownHits, repeats } from './model.js';
+import { isRetail, retailLeft, retailWords } from './retail.js';
 
 const NAMES =
     'cocaine|crack|heroin|fentanyl|meth\\w*|amphetamine\\w*|marijuana|weed|cannabis|pcp|lsd|mdma|ecstasy|molly|xylazine|oxy\\w*|percocet|xanax|suboxone|psilocybin|mushrooms',
@@ -303,31 +304,48 @@ const plainFirst = res => {
     rank = r => order.indexOf(r.e.cite) * 2 + late(r);
   return { ...res, results: [...res.results].sort((a, b) => rank(a) - rank(b)) };
 };
-/* The app's own lines (unlisted.mjs) come after the listed ones. They come first where the search names a subsection or an offense that the Commission does not list, and alone where the list has only a near match. */
+/* The app's own lines (unlisted.mjs) come after the listed ones. They come first where the search names a subsection or an offense that the Commission does not list, and alone where the list has only a near match. An own line that is the ordinary grade of its paragraph stands before the listed line of that paragraph, which holds only on a fact that raises it. */
 let mine;
 function withOwn(res, said) {
   const cite = res.cite && { title: res.cite.title, key: res.under ? res.under.asked : res.cite.key },
-    { list, first, whole } = ownHits(
+    {
+      list: found,
+      first,
+      whole,
+    } = ownHits(
       [...new Set(said.filter(Boolean).map(s => s.toLowerCase()))],
       cite,
       res.grade,
       (mine ||= offered(getIndex().list)),
-    );
+    ),
+    /* Another paragraph that the list has: its ordinary grades say nothing of the one that was typed. */
+    list = whole && res.results.length && !res.under ? found.filter(e => !e.ordinary) : found;
   /* These two notes speak of an own line, so they go when none is shown. */
   if (!list.length) return { ...res, topics: res.topics.filter(t => t !== 'retail' && t !== 'dus') };
   const listed = res.close ? { results: [], groups: [] } : res,
     top = first && (!cite || !!res.under || !!res.citeNoMatch),
-    hits = list.map(e => ({ e, score: 0, all: true })),
-    groups = [...new Set(list.map(e => e.cite))].map(c => ({
+    leads = list.filter(e => e.ordinary && listed.groups.some(g => g.cite === e.cite)),
+    apart = list.filter(e => !leads.includes(e)),
+    hit = e => ({ e, score: 0, all: true }),
+    groups = [...new Set(apart.map(e => e.cite))].map(c => ({
       key: 'own|' + c,
       cite: c,
-      items: list.filter(e => e.cite === c),
+      items: apart.filter(e => e.cite === c),
     })),
-    join = (a, b) => (top ? [...b, ...a] : [...a, ...b]);
+    join = (a, b) => (top ? [...b, ...a] : [...a, ...b]),
+    led = listed.results.flatMap((r, i) => [
+      ...(listed.results.findIndex(x => x.e.cite === r.e.cite) === i
+        ? leads.filter(e => e.cite === r.e.cite).map(hit)
+        : []),
+      r,
+    ]);
   return {
     ...res,
-    results: join(listed.results, hits),
-    groups: join(listed.groups, groups),
+    results: join(led, apart.map(hit)),
+    groups: join(
+      listed.groups.map(g => ({ ...g, items: [...leads.filter(e => e.cite === g.cite), ...g.items] })),
+      groups,
+    ),
     topics: res.topics.filter(
       t =>
         !['vehicle', 'amount'].includes(t) &&
@@ -344,17 +362,152 @@ function withOwn(res, said) {
         : res.under,
   };
 }
+/* One number in two titles, such as 18 and 75 Pa.C.S. § 6308. A bare number names neither, so both are shown, the lower title first, and the screen says to check the title. */
+function titled(res) {
+  if (!res.cite || res.cite.title || res.close) return res;
+  const titles = [...new Set(res.results.map(r => r.e.title))].sort((a, b) => a - b);
+  if (titles.length < 2) return res;
+  /* With a paragraph typed, its own lines already stand first. */
+  if (res.cite.key.includes('(')) return { ...res, titles };
+  const at = e => titles.indexOf(e.title);
+  return {
+    ...res,
+    titles,
+    results: [...res.results].sort((a, b) => at(a.e) - at(b.e)),
+    groups: [...res.groups].sort((a, b) => at(a.items[0]) - at(b.items[0])),
+  };
+}
+/* “A.1” on a docket sheet can be (a.1) or (a)(1), and in some sections these are two offenses: 18 Pa.C.S. §§ 2709 and 3124.2, 30 Pa.C.S. § 5502. Marks in parentheses are exact. Where a point stands between bare marks, every way to read them is given here, and none is taken as the right one.
+   typed: the marks as they were typed. reads: each way to write them out. put(read): the search with one of them in their place. */
+const SECTION = /(?:^|[\s§-])((?:780-)?\d{3,4}(?:\.\d+)?)(?!\d)/,
+  EXACT = /^[\s§]*\(([a-z0-9.]{1,6})\)/i,
+  BARE = /^[\s§]*([a-z0-9.]+)(?=[\s(*]|$)/i,
+  NO_MARK = /^[\s§]*(?:[fm]\s*-?\s*[123]\b|\d+(?:st|nd|rd|th)\b)/i,
+  MARK = /^(?:[a-z]|[ivx]+|\d{1,3})$/i;
+export function pointed(asked) {
+  const m = SECTION.exec(asked);
+  if (!m) return null;
+  const from = m.index + m[0].length,
+    rest = asked.slice(from),
+    marks = [];
+  let at = 0,
+    start = null,
+    point = false;
+  for (;;) {
+    const left = rest.slice(at),
+      exact = EXACT.exec(left),
+      bare = !exact && !NO_MARK.test(left) && BARE.exec(left),
+      pieces = exact ? [exact[1]] : bare ? bare[1].match(/\.|[a-z]+|\d+/gi) : [];
+    if (!pieces.length || (bare && !pieces.every(x => x === '.' || MARK.test(x)))) break;
+    for (const x of pieces)
+      if (x === '.' && bare) point = true;
+      else {
+        marks.push({ x: x.toLowerCase(), exact: !!exact, point });
+        point = false;
+      }
+    start ??= at + left.search(/[^\s§]/);
+    at += (exact || bare)[0].length;
+  }
+  /* A letter or a number, a point and a number can be one mark: (a.1), (1.1). */
+  const joins = (a, b) => b && b.point && !a.exact && !b.exact && /^(?:[a-z]|\d+)$/.test(a.x) && /^\d+$/.test(b.x),
+    ways = i =>
+      i >= marks.length
+        ? ['']
+        : [
+            ...(joins(marks[i], marks[i + 1]) ? ways(i + 2).map(w => `(${marks[i].x}.${marks[i + 1].x})${w}`) : []),
+            ...ways(i + 1).map(w => `(${marks[i].x})${w}`),
+          ],
+    reads = ways(0);
+  return reads.length < 2
+    ? null
+    : {
+        base: m[1],
+        typed: rest.slice(start, at).trim(),
+        reads,
+        put: read => `${asked.slice(0, from)}${read} ${rest.slice(at)}`.trim(),
+      };
+}
+/* The lines under one reading, listed or the app's own, for each title that has them. */
+const under = asked => {
+  const { title, key } = Logic.parseCitation(spoken(asked)),
+    by = new Map();
+  for (const e of [...getIndex().list, ...(mine ||= offered(getIndex().list))])
+    if (
+      !e.removed &&
+      !repeats().has(e.id) &&
+      (!title || e.title === title) &&
+      (Logic.keyMatches(e.key, key) || (e.title === '35' && Logic.keyMatches(e.key, '780-' + key)))
+    )
+      by.set(e.title, [...(by.get(e.title) || []), e]);
+  return [...by.values()];
+};
+/* opts.read: the reading that someone chose for a subsection typed with a point. Without one, the readings that have a line are named and no line is shown. */
 export function find(asked, opts) {
+  const p = pointed(asked);
+  if (!p) return search(asked, opts);
+  if (p.reads.includes(opts?.read))
+    return { ...search(p.put(opts.read), opts), chose: { typed: p.typed, read: opts.read } };
+  const listed = p.reads.flatMap(read =>
+    under(p.put(read)).map(lines => ({ read, cite: lines[0].cite.replace(/§.*$/, '§ ') + p.base + read, lines })),
+  );
+  if (listed.length) {
+    const none = p.reads.filter(r => !listed.some(x => x.read === r));
+    return {
+      results: [],
+      groups: [],
+      topics: [],
+      close: false,
+      cite: null,
+      grade: null,
+      correction: null,
+      amount: false,
+      which: { typed: p.typed, base: p.base, reads: p.reads, listed, none },
+    };
+  }
+  /* No reading has a line. The nearer family may belong to the wrong one, so the whole section is shown. */
+  const whole = search(p.put(''), opts);
+  return whole.cite && whole.results.length && !whole.close
+    ? { ...whole, under: { asked: `${p.base} ${p.typed}`, shown: p.base } }
+    : search(asked, opts);
+}
+function search(asked, opts) {
   const meant = opts?.noCorrection ? asked : asked.replace(/\bth(?:ie|ei)f\b/gi, 'theft'),
-    q = told(meant),
-    amount = /\$\s*\d/.test(q),
+    q = told(meant);
+  return withRetail(lookUp(asked, meant, q, opts), q, opts);
+}
+/* Retail theft: every line that the words of the search do not rule out, in the order of its steps (retail.js). The words that name a fact are left out of the matching, or a firearm at $500 would match nothing. */
+function withRetail(res, q, opts) {
+  const typed = retailWords(q, res.correction?.corrected);
+  if (!typed) return res;
+  const wide = typed.rest === q ? res : lookUp(typed.rest, typed.rest, typed.rest, opts),
+    hits = new Map(wide.results.map(r => [r.e, r])),
+    lines = [...hits.keys()].filter(isRetail),
+    listed = lines.filter(e => !e.own);
+  if (wide.close || lines.length <= hits.size * 0.6) return res;
+  if (listed.length && listed.every(e => /disaster/.test(e.desc))) return res;
+  const retail = { typed, lines },
+    others = res.close ? [] : res.results.filter(r => !isRetail(r.e)),
+    results = [...retailLeft(retail).left.map(e => hits.get(e) || { e, score: 0, all: true }), ...others],
+    cites = [...new Set(results.map(r => r.e.cite))];
+  return {
+    ...res,
+    close: false,
+    results,
+    groups: cites.map(cite => ({ key: cite, cite, items: results.map(r => r.e).filter(e => e.cite === cite) })),
+    /* What these two notes say, the page now asks. */
+    topics: res.topics.filter(t => t !== 'retail' && t !== 'amount'),
+    retail,
+  };
+}
+function lookUp(asked, meant, q, opts) {
+  const amount = /\$\s*\d/.test(q),
     late = after(amount);
   let res = look(q, opts);
   if (meant !== asked || res.correction)
     res = { ...res, correction: { typed: asked, corrected: res.correction ? res.correction.corrected : meant } };
   if (res.cite && !/minor|child|school|juvenile|780-11[45]/i.test(asked)) res = plainFirst(res);
   if (res.results.some(r => late(r.e))) res = inOrder(res, late);
-  return { ...withOwn(res, [asked, q, spoken(q), res.correction && res.correction.corrected]), amount };
+  return { ...titled(withOwn(res, [asked, q, spoken(q), res.correction && res.correction.corrected])), amount };
 }
 function look(asked, opts) {
   const q = spoken(asked),

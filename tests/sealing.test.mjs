@@ -131,6 +131,14 @@ const SAYS = {
   'other-drug-automatic': ['unsettled', 'open, 15 years'],
   'other-drug-same-case': ['unsettled', 'open'],
 };
+/* A listed misdemeanor can also be a summary offense, 18 Pa.C.S. §§ 2709(c)(1) and 5503(b), and then the app shows the answer for each grade with its condition. The second grade is read here too, since the line for ordinary harassment came (M01). A summary record seals after five years, § 9122.2(a)(3). Another conviction in the same case for an offense punishable by five years or more, or for one that § 9122.3(a) lists, ends that, § 9122.3(b), and beside a Drug Act offense of five years or more it is not settled. */
+const SUMMARY = {
+    'summary-offense': 'open',
+    'other-summary': 'none',
+    'other-drug-twenty': 'unsettled',
+    'other-beside-drug': 'unsettled',
+  },
+  summary = others => (others.some(ends) ? 'none' : others.some(five) ? 'unsettled' : 'open');
 /* One kind of count is as likely as another, so rare combinations turn up often. */
 const kinds = new Map();
 for (const x of counts) {
@@ -148,6 +156,7 @@ const rnd = k => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff), (seed >> 8)
   };
 test('what a case says about sealing each record agrees with a second reading of the statutes', () => {
   const seen = new Set();
+  const lows = new Set();
   let read = 0,
     opened = 0;
   for (let i = 0; i < 4000; i++) {
@@ -171,12 +180,24 @@ test('what a case says about sealing each record agrees with a second reading of
         opened++;
         assert.ok(m.by.length && m.by.every(q => ends(cs[q - 1])), at + ': the 10-year entry names another count');
       }
-      const want = law(
-        r,
-        cs.filter((_, j) => j !== k),
-      );
+      const others = cs.filter((_, j) => j !== k),
+        want = law(r, others),
+        low = r.alone.includes('rc-summary-offense');
+      if (low) {
+        const l = said[k].map(m => m.rule.id.slice(3)).filter(id => SUMMARY[id]);
+        lows.add(r.name);
+        assert.deepEqual(
+          l.map(id => SUMMARY[id]),
+          l.length ? [summary(others)] : [],
+          `${at}: as a summary offense`,
+        );
+        assert.ok(l.length, at + ' has no answer for the summary offense');
+      }
       if (!want) return;
-      const l = said[k].filter(m => SAYS[m.rule.id.slice(3)]);
+      /* A card for the summary offense alone is not one for the grade on the line. */
+      const l = said[k].filter(
+        m => SAYS[m.rule.id.slice(3)] && !(low && !r.alone.includes('rc-automatic') && SUMMARY[m.rule.id.slice(3)]),
+      );
       read++;
       assert.ok(l.length, at + ' has no answer');
       for (const m of l) {
@@ -205,6 +226,7 @@ test('what a case says about sealing each record agrees with a second reading of
   }
   assert.ok(read > 5000, 'only ' + read + ' records read');
   assert.ok(opened > 500, 'only ' + opened + ' records with an open 10-year path');
+  assert.ok(lows.size > 4, 'only ' + [...lows].join(', ') + ' read as a summary offense');
   assert.deepEqual(
     Object.keys(SAYS).filter(id => !seen.has(id)),
     [],

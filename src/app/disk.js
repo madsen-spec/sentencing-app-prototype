@@ -397,18 +397,28 @@ export function openDisk({ store, lock, me, fits, norm = x => x }) {
       }).catch(() => ({ left: [...DATA], told: false })),
     /* A moment later: what stands there again, because another window had not heard of the erase. */
     async back() {
-      const raw = {};
-      for (const k of ALL) raw[k] = (await store.get(k)) ?? null;
+      const raw = {},
+        /* An entry that cannot be read counts as one that is still there, and the others are judged on their own. Without the number of the erase none of them can be. */
+        unseen = [];
+      for (const k of ALL)
+        try {
+          raw[k] = (await store.get(k)) ?? null;
+        } catch (e) {
+          if (k === 'gone') throw e;
+          raw[k] = null;
+          unseen.push(k);
+        }
       const held = read(raw);
       return DATA.filter(
         k =>
-          raw[k] !== null &&
-          !(k === 'current' || k === 'cases'
-            ? !held.old &&
-              !held.damaged &&
-              !held.other.length &&
-              [...held.entries.values()].every(x => x.era === held.n)
-            : k === 'place' && !held.stale),
+          unseen.includes(k) ||
+          (raw[k] !== null &&
+            !(k === 'current' || k === 'cases'
+              ? !held.old &&
+                !held.damaged &&
+                !held.other.length &&
+                [...held.entries.values()].every(x => x.era === held.n)
+              : k === 'place' && !held.stale)),
       );
     },
   };

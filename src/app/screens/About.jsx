@@ -7,9 +7,11 @@ import { rolesOf } from '../../engine/duties.mjs';
 import { risksOf } from '../../engine/risks.mjs';
 import { DraftSheet, Segmented } from '../ui.jsx';
 import { tap } from '../platform.js';
+import { YESNO } from '../questions.js';
 import { Question } from './Answers.jsx';
 import { useStill } from './Facts.jsx';
 import { RiskFacts } from './RiskFacts.jsx';
+import { useSaved } from './Saved.jsx';
 
 /* Yes, no, or not asked. The third is where every question starts, and it is never read as a no. */
 const TRI = [
@@ -44,13 +46,14 @@ function Ask({ f, value, onChange }) {
     </div>
   );
 }
-/* The private questions about the person. Nothing changes until Save. at: the question to open at. */
-export function About({ onClose, at }) {
+/* The private questions about the person. Nothing changes until Save. at: the question to open at. from: the place it was opened from, which then says what was saved. */
+export function About({ onClose, at, from }) {
   const c = live.current,
     [p, change] = useDraft('about-draft', c.profile || {}),
     [r, changeRisks] = useDraft('about-risks', risksOf(c)),
     roles = rolesOf(p),
-    n = ASK.filter(id => p[id] !== undefined).length;
+    n = ASK.filter(id => p[id] !== undefined).length,
+    saved = useSaved(from);
   useEffect(() => {
     if (at) document.querySelector(`.sheet [data-id=ask-${at}]`)?.scrollIntoView({ block: 'start' });
   }, []);
@@ -72,10 +75,12 @@ export function About({ onClose, at }) {
         onClose();
       }}
       onSave={() =>
-        edit(x => {
-          x.profile = p;
-          x.risks = r;
-        })
+        saved(n, () =>
+          edit(x => {
+            x.profile = p;
+            x.risks = r;
+          }),
+        )
       }
     >
       <div class="group pad">
@@ -112,6 +117,24 @@ export function About({ onClose, at }) {
                       </button>
                     ))}
                   </div>
+                  {roles.includes('school') && (
+                    <Question
+                      q={{
+                        kind: 'choice',
+                        options: YESNO,
+                        label: 'Is the person an educator?',
+                        why: 'An educator holds a certificate, or works for a charter school or a contracted provider in a post that would need one. A criminal complaint can then start 72 hours without an arrest.',
+                        cite: '24 P.S. §§ 2070.1b, 2070.9a(c)',
+                      }}
+                      value={p.educator || ''}
+                      onChange={t =>
+                        change(x => {
+                          if (t) x.educator = t;
+                          else delete x.educator;
+                        })
+                      }
+                    />
+                  )}
                   {roles.includes('resident') && !roles.includes('foster') && (
                     <>
                       <Question

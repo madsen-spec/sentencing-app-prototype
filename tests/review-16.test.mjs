@@ -353,8 +353,10 @@ test('withheld judgment counts, expungement does not undo it, and reinstatement 
     assert.match(said[where], /withholds judgment counts as a conviction/, where);
     assert.match(said[where], /expungement does not undo it/, where);
   }
-  assert.match(said.full, /does not end by itself/);
-  assert.match(said.full, /must apply after the period/);
+  /* The request follows the date in the notice, and OIG takes it from 90 days before that date, so “after the period” is no longer said (review-40). */
+  /* “Never automatic” could be read beside a record that seals by itself, so the card says that it is a step of its own (review-41). */
+  assert.match(said.full, /Reinstatement is a separate step and does not happen by itself/);
+  assert.match(said.full, /must ask the Inspector General in writing after the date in the notice/);
   nowhere(said, /10 with one prior|permanent with two\b(?! or more)/i, 'the old shorthand');
   assert.match(said.client, /at least 5 years\..*at least 10 years\..*for life/i);
   assert.match(said.client, /You must apply to be let back in/);
@@ -366,8 +368,12 @@ test('conduct review is open for every charge, whatever its grade or its end', (
     const m = rule(view([charge(id)], TEACHER), 'educator-other-discipline');
     assert.ok(m, 'line ' + id);
     assert.equal(m.status, 'review', 'line ' + id);
-    assert.match(words(m), /grade does not matter/i);
-    assert.match(words(m), /acquittal, diversion, withdrawal or dismissal does not prevent it/i);
+    /* Discipline can follow, but the Commission has to find a listed ground first, so the card no longer says that it must (review-40). */
+    assert.match(
+      words(m),
+      /Conduct alone can support discipline, whatever the grade, if the Commission finds a listed ground/,
+    );
+    assert.match(words(m), /even after acquittal, diversion, dismissal or withdrawal/);
     assert.doesNotMatch(words(m), /not on the mandatory revocation list/i, 'the two paths are separate');
   }
 });

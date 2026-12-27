@@ -12,7 +12,7 @@ import { Victims } from './RiskFacts.jsx';
 import { When } from './When.jsx';
 
 /* Which private question holds the facts behind a row. */
-export const FACTS = { guns: 'gun', orders: 'order', custody: 'family' };
+export const FACTS = { guns: 'gun', orders: 'order', custody: 'family', care: 'elder', entry: 'children' };
 
 /* One row of what comes first: where it stands, the day it was done, what is still open, and the rule. Nothing changes until Save. onFacts opens the private questions behind it. */
 export function RiskSheet({ id, tone, onClose, onFacts }) {

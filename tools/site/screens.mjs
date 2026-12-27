@@ -98,6 +98,14 @@ function matrixText(cells, notes) {
   ].join('\n');
 }
 
+/* The first lines of a long list, and how many follow. */
+const start = (text, few) => {
+  const l = text.split('\n');
+  return few && l.length > few
+    ? [...l.slice(0, few), `… and ${l.length - few} more lines of the same kind`].join('\n')
+    : text;
+};
+
 export async function makeScreens(app, out) {
   const site = await serve(app),
     browser = await webkit.launch(),
@@ -189,7 +197,7 @@ export async function makeScreens(app, out) {
                 ];
               }),
             )
-          : tidy(await p.locator(words).first().ariaSnapshot()),
+          : start(tidy(await p.locator(words).first().ariaSnapshot()), s.few),
       });
     }
     await context.close();
@@ -211,9 +219,14 @@ export async function makeSamples(app, out) {
   fs.mkdirSync(out, { recursive: true });
   p.setDefaultTimeout(15000);
   await p.goto(site.url);
-  for (const q of ['2702(a)(1)', 'dui 2nd offense highest', 'retail theft']) {
+  /* A search for retail theft leads with the summary offense, as a question. The sample is about merchandise worth more than $1,000, so its line is named. */
+  for (const [q, line] of [
+    ['2702(a)(1)', ''],
+    ['dui 2nd offense highest', ''],
+    ['retail theft', '$1,000, or a firearm'],
+  ]) {
     await p.fill('input[type=search]', q);
-    await p.locator('.results .add').first().click();
+    await p.locator('.results .line', { hasText: line }).first().locator('.add').click();
   }
   await p.locator('.tabs button', { hasText: 'Case' }).click();
   /* With more than one charge, a sheet first says what a new score would change. */

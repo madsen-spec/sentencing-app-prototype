@@ -280,8 +280,10 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     await save(p);
     /* What is done stands behind what is not. */
     assert.equal(await row(p, 'order-surrender').count(), 0);
-    await p.locator('[data-id=more-due]').click();
+    /* In a row of its own since the repair of December 27, apart from what is in force or for later [C04]. */
+    await p.locator('[data-id=done-due]').click();
     assert.match(flat(await row(p, 'order-surrender').innerText()), /Done Turned in at/);
+    await p.locator('[data-id=more-due]').click();
     await p.waitForTimeout(400);
     const c = await kept(p);
     assert.deepEqual(c.risks.done, { 'order-surrender:o1': at });
@@ -304,11 +306,15 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
       }),
     );
     await tab(p, 'Case');
-    assert.match(flat(await row(p, 'gun-domestic').innerText()), /Ask now Ask today who the victim was/);
+    assert.match(flat(await row(p, 'gun-domestic').innerText()), /Ask now Ask today exactly who the victim was/);
     await row(p, 'gun-domestic').click();
-    await p.locator('.sheet select').selectOption({ label: 'None of these' });
-    assert.match(await said(p, '.sheet .stand'), /no longer applies/);
-    await p.locator('.sheet select').selectOption({ label: 'Family, or lived with the person' });
+    /* Finding K3-1: “Family, or lived with the person” took in ties that do not count, so each tie is an answer of its own. */
+    for (const label of ['None of these', 'Another relative, or a housemate']) {
+      await p.locator('.sheet select').selectOption({ label });
+      assert.match(await said(p, '.sheet .stand'), /no longer applies/);
+    }
+    assert.equal(await p.locator('.sheet select option', { hasText: 'tie not entered' }).count(), 0);
+    await p.locator('.sheet select').selectOption({ label: 'Spouse or former spouse' });
     assert.match(
       await said(p, '.sheet .stand'),
       /Due by .*24 hours after the plea or verdict\. The ban on having a gun has already begun/,
@@ -318,7 +324,7 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     assert.match(t, /Due by/);
     assert.ok(t.includes(long(day(hours(22).slice(0, 10) === day(0) ? 0 : 1))), t);
     await p.waitForTimeout(400);
-    assert.deepEqual((await kept(p)).risks.victim, { a1: 'family' });
+    assert.deepEqual((await kept(p)).risks.victim, { a1: 'spouse' });
     /* The state's 60 days have no place beside it. */
     assert.equal(await row(p, 'gun-transfer').count(), 0);
     await close(p);
@@ -446,7 +452,8 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     await tab(p, 'Case');
     await court(p);
     const t = await said(p, '.court > header');
-    assert.match(t, /See Do first on Case/);
+    /* The line now holds a link of its own to that list, since the repair of December 27 [C07]. */
+    assert.match(t, /Urgent tasks/);
     assert.doesNotMatch(t, /gun|firearm|licen|custody|protection|contempt|order|PFA|victim/i);
     await close(p);
   });

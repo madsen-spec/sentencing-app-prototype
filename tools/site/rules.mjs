@@ -20,14 +20,18 @@ const MET = {
   'bank-program':
     'for a person who works at a bank, the app asks about written consent from the FDIC. With consent it leaves the rule out.',
   auction:
-    'for an auctioneer, the app asks if the conviction comes during the license term, if a certified record is filed and, for an attempt, a solicitation or a conspiracy, which one it is. An answer that takes the case out of § 26(a) leaves the rule out, and the app says why.',
-  care: 'for a person who works in health or elder care, the app asks if the offense involved neglect or abuse of a patient in the delivery of health care, and about earlier convictions of this kind. Without that link it leaves the rule out.',
+    'for an auctioneer, the app asks if the conviction comes during the license term, if a certified record is filed and, for an attempt, a solicitation or a conspiracy, which one it is. An answer that takes the case out of § 26(a) leaves the rule out, and the app says why. For an offense that § 26(a) does not name, the card stays a review card and says what the filing answer leaves open.',
+  care: 'for a person who works in health or elder care, the app asks if the offense involved neglect or abuse of a patient in the delivery of health care, and on how many earlier occasions there was a conviction on any mandatory ground. Without that link it leaves the rule out. With it, the charge keeps its own line, whatever another charge brings.',
   exclusion:
-    'for a person who works in health or elder care, the app asks about earlier convictions of this kind. The answer sets the least time of the exclusion.',
+    'for a person who works in health or elder care, the app asks on how many earlier occasions there was a conviction on any mandatory ground. The answer sets the least time of the exclusion.',
   'without-verdict':
     'the app asks if probation without verdict is being considered. Then it asks about the plea, the proof of drug dependency, earlier convictions, earlier ARD, separate episodes, juvenile adjudications, a pending charge under clause (14), (30) or (37), and earlier use. An answer that closes the route makes the rule say so, with the reason. With every answer in favor it says that the court may consider it, and never that the person will get it.',
   'drug-act':
     'where an offense covers several kinds of conduct, the app asks what the conviction rests on and, for an attempt, a solicitation or a conspiracy, which one it is. The answer decides which of the rules on federal benefits is shown.',
+  'drug-sentence':
+    'where the law allows 5 years or more on the count, the app asks for the minimum and the maximum sentence that is agreed or ordered on it, in months. With both under the limits the condition names them, and every other condition stays. With one at or over a limit another entry takes this one’s place. A blank settles nothing.',
+  'drug-sentence-over':
+    'shown only after the user enters a minimum of 30 months or more, or a maximum of 60 months or more, for the count.',
   'one-year':
     'for a person who is not a citizen, the app asks for the longest term the judge orders on the count, in months. Twelve or more keeps the rule as Depends, because the elements stay a question. Less than 12 leaves the rule out, and the app says why. The most the law allows and the guideline range are never taken for that term.',
   loss: 'for a person who is not a citizen, the app asks for the loss of all victims on the count. More than $10,000 keeps the rule as Depends, because the elements and the proof stay questions. $10,000 or less leaves it out with the reason, unless the fraud counts of the case could pass $10,000 together.',
@@ -138,7 +142,10 @@ export function makeRules({ M, A, rules, ruleFiles, boards, longDate }) {
                 oneReach ? 'sources differ' : oneRest ? 'reach differs' : 'sources and their reach differ'
               }.`
             : `- **The same rule for ${l.length} boards:** ${safe(l.map(boardOf).join('; '))}.`),
-        r.needs && `- **Applies if:** ${dot(safe(r.needs.replace(/^applies if\s+/i, '')))}`,
+        r.needs &&
+          `- **${r.status === 'review' ? 'Also needed' : 'Applies if'}:** ${dot(
+            safe(r.needs.replace(/^applies if\s+/i, '')),
+          )}`,
         MET[r.metBy] && `- **What the app already asks:** ${MET[r.metBy]}`,
         ...r.bars.map(([k, t]) => `- **${safe(k)}:** ${dot(safe(t))}`),
         r.duration && `- **How long:** ${dot(safe(r.duration))}`,

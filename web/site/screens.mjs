@@ -1,5 +1,5 @@
 /* The screens a reviewer should see, in the order a lawyer would meet them. tools/site.mjs walks through each list in one window, takes the pictures and writes down what a screen reader is given.
-   how: the way there. look: what to judge. sel: the part of the page that is pictured and described. words: a smaller part to describe. parts: how many pictures, each one screenful further down. */
+   how: the way there. look: what to judge. sel: the part of the page that is pictured and described. words: a smaller part to describe. parts: how many pictures, each one screenful further down. few: how many lines of a long list are written down. */
 const search = (p, q) => p.fill('input[type=search]', q),
   tab = (p, t) => p.locator('.tabs button', { hasText: t }).click(),
   sheet = p => p.waitForSelector('.sheet'),
@@ -76,6 +76,7 @@ export const phone = [
     how: 'Type “aggravated assault.”',
     look: 'Whether the lines can be told apart quickly. The number on the right is the offense gravity score.',
     sel: '.screen',
+    few: 40,
     go: async p => {
       await search(p, 'aggravated assault');
       await p.waitForSelector('.hit');
@@ -165,7 +166,7 @@ export const phone = [
   {
     id: 'court-plea',
     title: 'Court view: plea colloquy',
-    how: 'Go one page further. Choose “Enter the hearing date,” enter December 28, 2026 and save. Then open Court view again and go to its last page.',
+    how: 'Go one page further. Choose “Enter the hearing date,” enter December 28, 2026 and save. The app comes back to this page.',
     look: 'Whether this list matches what a Pennsylvania court must put on the record on that day before it accepts a plea.',
     sel: '.court',
     words: '.court .page:not([inert])',
@@ -174,7 +175,6 @@ export const phone = [
       await p.getByRole('button', { name: 'Enter the hearing date' }).click();
       await p.locator('.sheet input[type=date]').first().fill('2026-12-28');
       await save(p);
-      await p.locator('.act', { hasText: 'Court view' }).click();
       await p.waitForSelector('.court');
       await forward(p, 'Plea colloquy');
     },

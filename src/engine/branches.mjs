@@ -13,7 +13,7 @@
  *   when:  the sentence for the list of minimums that turn on a fact. A result that stands beside the ordinary one with figures of its own leaves it out.
  *   floor: { y, m, d, h } | null, life: true | false
  *   ceiling: months | null      null leaves the ordinary maximum as it is. A ceiling never lowers it: the minimum is “at least” that long, so a longer ordinary maximum stays within reach.
- *   also:  { text, cite, url }  a further sentence that is the court's own choice
+ *   also:  { text, cite, url }  what the ceiling leaves open: a greater sentence, or one that is the court's own choice. A ceiling with such a note is only the pair of the minimum, so every total that holds it reads “or more” (scenarios.mjs)
  *   once:  true where one criminal episode can bring this result only once, however many of its counts would qualify
  *   grade, ogs, prs, maximum (months), fine (words), stack { with, cite, url }: what this result sets for itself where a fact changes the grade, the gravity score, the prior record score, the fine or the order
  *           in which the sentences run. Each is optional, and what is left out stays as it is in the ordinary result. A new grade or score takes its range from its own cell of the matrix.
@@ -32,7 +32,8 @@
  *
  * Read in the statutes as they stood on December 25, 2026: 42 Pa.C.S. §§ 9714, 9715, 9717, 9718, 9718.2, 9756(b).
  */
-import { priors } from './history.mjs';
+import { SAYS } from './accepted.mjs';
+import { admissionNotes, priors } from './history.mjs';
 import { MAKERS } from './makers.mjs';
 import { limitFor, mostWords } from './unlisted.mjs';
 
@@ -90,12 +91,38 @@ const AGE_PROOF =
   SEPARATE =
     'Whether two convictions came from separate criminal transactions is a different question from whether they exist. A judge has decided it until now. After Erlinger v. United States (U.S. 2024) it is unsettled whether a jury must.';
 
+/* A saved ruling and the answers that leave less possible than it counts (history.mjs). Either can be wrong, so no result that turns on earlier convictions is worked out, and the ordinary figures say that they are only that.
+ * text: the whole notice, short: what stands in place of the minimum. */
+const COUNTED = { one: 'one qualifying conviction', two: 'two or more qualifying convictions' };
+const conflictOf = (h, section, limit) => ({
+  section,
+  ruled: h.ruled,
+  most: h.most,
+  text: `Conflicting history. ${SAYS.B01} The case has a saved court finding of ${
+    COUNTED[h.ruled]
+  } under ${section}, but ${
+    h.said === 'none'
+      ? 'you answered that there were none'
+      : h.most
+      ? 'the convictions entered allow only one'
+      : 'no conviction entered can count for this charge'
+  }. Check the dates and which charge the ruling covers. No repeat-offender figure or total for this charge is available until you resolve the conflict. If the ruling stands, the figures shown here are too low. ${
+    h.most
+      ? 'If a conviction is missing, add it.'
+      : `If no earlier conviction counts, this charge has its ordinary maximum${
+          limit.life ? ' of life' : limit.unknown || !limit.months ? '' : ' of ' + limit.plain
+        } and no ${section} minimum.`
+  }`,
+  short: `Held back. A saved court ruling conflicts with the earlier convictions entered, so no ${section} minimum is shown.`,
+});
+
 /* a: Limits, the engine's own limits. row and info: one charge. */
 export function branchesOf(a, row, info, cov, tier) {
   const p = a.identify(row),
     f = row.facts || {},
     out = [],
     ruled = [],
+    held = [],
     link = ([t, s]) => a.link(t, s),
     started =
       !!(row.adjustments && row.adjustments.inchoate) ||
@@ -125,6 +152,13 @@ export function branchesOf(a, row, info, cov, tier) {
         ...h.missing,
         ...(h.ruled ? [] : notice('violent')),
       ];
+    if (h.conflict)
+      held.push({
+        family: 'violent',
+        ...conflictOf(h, '§ 9714', info.limit),
+        cite: '42 Pa.C.S. § 9714',
+        url: link(P9714.at),
+      });
     if (h.can.length === 1 && !h.can[0])
       ruled.push({
         family: 'violent',
@@ -144,7 +178,8 @@ export function branchesOf(a, row, info, cov, tier) {
         one: `At least 10 years if ${first}the person had already been convicted of a crime of violence.`,
         two: `At least 25 years if ${first}the person had already been convicted of two or more crimes of violence from separate criminal transactions, ${ORDER}.`,
       },
-      law = { cite: under ? '42 Pa.C.S. § 9714(a), (g)' : P9714.cite, url: link(P9714.at) };
+      law = { cite: under ? '42 Pa.C.S. § 9714(a), (g)' : P9714.cite, url: link(P9714.at) },
+      admitted = admissionNotes(row.history, 'violent', f.offenseDate);
     if (one)
       add({
         id: 'violent-one',
@@ -160,6 +195,7 @@ export function branchesOf(a, row, info, cov, tier) {
         ceiling: 240,
         needs,
         proof: NOTICE_AFTER,
+        admitted,
         ...law,
         cite: '42 Pa.C.S. § 9714(a)(1), (a.1), (d)',
         shown: law.cite,
@@ -182,13 +218,15 @@ export function branchesOf(a, row, info, cov, tier) {
         when: one ? words.both : words.two,
         floor: { y: 25 },
         ceiling: 600,
+        /* 50 years goes with a minimum of 25, § 9714(a.1). It is no ceiling, § 9714(e). */
         also: {
-          text: 'The court may instead choose life imprisonment without parole, if it finds that 25 years is not enough to protect the public safety.',
-          cite: '42 Pa.C.S. § 9714(a)(2)',
+          text: 'With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety.',
+          cite: '42 Pa.C.S. § 9714(a)(2), (a.1), (e)',
           url: law.url,
         },
         needs,
         proof: NOTICE_AFTER + ' ' + SEPARATE,
+        admitted,
         ...law,
         cite: '42 Pa.C.S. § 9714(a)(2), (a.1), (d)',
         shown: law.cite,
@@ -209,6 +247,7 @@ export function branchesOf(a, row, info, cov, tier) {
       one = h.can.includes(1),
       two = h.can.includes(2),
       url = link(['42', '9718.2']),
+      admitted = admissionNotes(row.history, 'sexual', f.offenseDate),
       LISTED = 'an offense listed in 42 Pa.C.S. § 9799.14, or an equivalent crime',
       words = {
         both: `${lead} least 25 years if the person had already been convicted of ${LISTED}. Life with two or more from separate criminal transactions, ${ORDER}.`,
@@ -217,6 +256,8 @@ export function branchesOf(a, row, info, cov, tier) {
           tier.answer === 'need' ? `If ${tier.needs}: life` : 'Life'
         } if the person had already been convicted of two or more offenses listed in 42 Pa.C.S. § 9799.14, or equivalent crimes, from separate criminal transactions, ${ORDER}.`,
       };
+    if (h.conflict)
+      held.push({ family: 'sexual', ...conflictOf(h, '§ 9718.2', info.limit), cite: '42 Pa.C.S. § 9718.2', url });
     if (h.can.length === 1 && !h.can[0])
       ruled.push({
         family: 'sexual',
@@ -242,8 +283,14 @@ export function branchesOf(a, row, info, cov, tier) {
         when: two ? words.both : words.one,
         floor: { y: 25 },
         ceiling: 600,
+        also: {
+          text: 'With one qualifying prior, 25 to 50 years illustrates one term. A longer sentence may be possible. Section 9718.2(d) does not rule one out.',
+          cite: '42 Pa.C.S. § 9718.2(b), (d)',
+          url,
+        },
         needs,
         proof: NOTICE_AFTER,
+        admitted,
         cite: '42 Pa.C.S. § 9718.2(a)(1), (b), (c)',
         shown: '42 Pa.C.S. § 9718.2(a)',
         url,
@@ -268,6 +315,7 @@ export function branchesOf(a, row, info, cov, tier) {
         life: true,
         needs,
         proof: NOTICE_AFTER + ' ' + SEPARATE,
+        admitted,
         cite: '42 Pa.C.S. § 9718.2(a)(2), (c)',
         shown: '42 Pa.C.S. § 9718.2(a)',
         url,
@@ -389,7 +437,7 @@ export function branchesOf(a, row, info, cov, tier) {
     }
   }
   MAKERS.forEach(make => make(a, row, info, { p, f, started, add, rule: x => ruled.push(x) }));
-  return { list: out, ruled };
+  return { list: out, ruled, held };
 }
 
 /* A maximum of so many months, in the words of limits.js. */

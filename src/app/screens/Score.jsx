@@ -1,11 +1,25 @@
+import { useMemo, useState } from 'preact/hooks';
 import { ArrowRight } from 'lucide-preact';
 import { useStore, dropDraft, addCharge, set, toast, useOwnScore, useScore } from '../store.js';
-import { nb, scoreChange } from '../model.js';
-import { Dots, Sheet } from '../ui.jsx';
+import { cap, chargesOf, nb, scoreChange } from '../model.js';
+import { Cite, Dots, Fold, Sheet } from '../ui.jsx';
 import { thud } from '../platform.js';
 
 const charges = n => `${n} ${n === 1 ? 'charge' : 'charges'}`;
-/* One charge with its range before and after, for the eye in signs and for the ear in whole words. */
+/* A figure before and after, for the eye in signs and for the ear in whole words. */
+const FromTo = ({ from, to, say }) => (
+  <>
+    <span class="from-to" aria-hidden="true">
+      <span>{nb(from)}</span>
+      <ArrowRight size={16} />
+      <b>{nb(to)}</b>
+    </span>
+    <span class="sr">
+      Now {say[0]}. Then {say[1]}.
+    </span>
+  </>
+);
+/* One charge with its range before and after. */
 const Change = ({ r, to = r.to, say = r.say[1], prs }) => (
   <li>
     <span class="num">{r.id}</span>
@@ -20,25 +34,57 @@ const Change = ({ r, to = r.to, say = r.say[1], prs }) => (
         ]}
       />
     </span>
-    <span class="from-to" aria-hidden="true">
-      <span>{nb(r.from)}</span>
-      <ArrowRight size={16} />
-      <b>{nb(to)}</b>
-    </span>
-    <span class="sr">
-      Now {r.say[0]}. Then {say}.
-    </span>
+    <FromTo from={r.from} to={to} say={[r.say[0], say]} />
   </li>
 );
+/* What moves with the ranges: the totals, and behind a heading that counts them the results that turn on a question still open. */
+function Moves({ list, label, level: H }) {
+  const [open, setOpen] = useState(false),
+    [sure, unsure] = [list.filter(x => !x.alt), list.filter(x => x.alt)],
+    lines = l => (
+      <ul class="group score-list">
+        {l.map(x => (
+          <li>
+            <span class="rt">{nb(x.name)}</span>
+            <FromTo {...x} />
+          </li>
+        ))}
+      </ul>
+    );
+  return (
+    <>
+      {sure.length > 0 && (
+        <>
+          <H class="side">{label}</H>
+          {lines(sure)}
+        </>
+      )}
+      {unsure.length > 0 && (
+        <div class="changes moves">
+          <Fold
+            level={H}
+            label="Results that depend on an open question"
+            right={<span class="tally">{unsure.length}</span>}
+            open={open}
+            onFlip={() => setOpen(!open)}
+          >
+            {lines(unsure)}
+          </Fold>
+        </div>
+      )}
+    </>
+  );
+}
 /* The case score reaches every charge that has none of its own, on both sides. What would change is listed first, and nothing is written until one of the two buttons is pressed. */
 export function ScoreChange() {
   const s = useStore(),
-    ask = s.held['score-ask'];
-  if (!ask) return null;
-  const c = s.current,
-    d = scoreChange(c, ask),
-    one = d.one && !d.one.kept ? d.one : null,
+    ask = s.held['score-ask'],
+    c = s.current,
+    d = useMemo(() => ask && scoreChange(c, ask), [c, ask]);
+  if (!d) return null;
+  const one = d.one && !d.one.kept ? d.one : null,
     n = d.hit.length,
+    two = d.sides.length > 1,
     done = fn => () => {
       thud();
       fn();
@@ -61,12 +107,21 @@ export function ScoreChange() {
           <ul class="group score-list">
             <Change r={{ ...one, leaves: false }} to={one.alone.to} say={one.alone.say} prs={one.alone.prs} />
           </ul>
-          <button type="button" class="btn full" onClick={done(() => useOwnScore(one.uid, one.alone.prs))}>
+          <Moves
+            list={one.alone.follows}
+            label={!two ? 'Totals' : one.side === 'offer' ? 'Totals of the offer' : 'Totals as charged'}
+            level="h3"
+          />
+          <button
+            type="button"
+            class="btn full"
+            onClick={done(() => useOwnScore(one.uid, one.alone.prs, one.alone.why))}
+          >
             Change only this charge
           </button>
           <p class="foot out">
             The other charges keep their scores.
-            {d.sides.length > 1 && ` The same charge on the other side keeps its score too.`}
+            {two && ` The same charge on the other side keeps its score too.`}
           </p>
         </section>
       )}
@@ -74,7 +129,7 @@ export function ScoreChange() {
         <h2>{one ? 'Every charge at the case score' : 'What changes'}</h2>
         {d.sides.map(x => (
           <>
-            {d.sides.length > 1 && <h3 class="side">{x.label}</h3>}
+            {two && <h3 class="side">{x.label}</h3>}
             <ul class="group score-list">
               {x.rows.map(r =>
                 r.kept || r.outside ? (
@@ -96,11 +151,23 @@ export function ScoreChange() {
                 ),
               )}
             </ul>
+            <Moves list={x.follows} label="Totals" level={two ? 'h4' : 'h3'} />
+            {x.rows.some(r => r.again) && (
+              <p class="foot out">
+                {cap(chargesOf(x.rows.filter(r => r.again).map(r => r.id)))}: your answer about what the old score
+                leaves out is asked again for the new one.
+              </p>
+            )}
+            {x.rc && (
+              <p class="foot out">
+                {nb(x.rc.text)} <Cite cite={x.rc.cite} />
+              </p>
+            )}
           </>
         ))}
         <button type="button" class={'btn full' + (one ? ' quiet' : '')} onClick={done(() => useScore(ask))}>
           {n === 1 ? 'Change this charge' : `Change ${charges(n)}`}
-          {d.sides.length > 1 && ' on both sides'}
+          {two && ' on both sides'}
         </button>
       </section>
       <button type="button" class="btn quiet full" onClick={() => window.__closeSheet()}>
@@ -109,8 +176,8 @@ export function ScoreChange() {
     </Sheet>
   );
 }
-/* A charge is added after it was looked at with a score, and the case has none yet. That score was only tried, so the app asks what it is for. */
-export function AddScore({ spec, facts, prs, onClose }) {
+/* A charge is added after it was looked at with a score, and the case has none yet. That score was only tried, so the app asks what it is for. name, to: which charge every choice adds, and to which side, because the page behind the sheet can stand beside the list of another search. */
+export function AddScore({ spec, facts, prs, name, to, q, onClose }) {
   const s = useStore(),
     offer = s.current.side === 'offer' && s.current.offer,
     add = (then, words) => () => {
@@ -119,13 +186,15 @@ export function AddScore({ spec, facts, prs, onClose }) {
       then(uid);
       s.tried = undefined;
       window.__closeSheet();
-      set({ open: { uid, added: true } });
+      set({ open: { uid, added: true, q } });
       toast(words);
     };
   return (
     <Sheet
       title={`Is ${prs} the prior record score?`}
-      sub={`You looked at this charge with a score of ${prs}. The case has no score yet.`}
+      sub={nb(
+        `Each choice adds ${name}, to ${to}. You looked at it with a score of ${prs}. The case has no score yet.`,
+      )}
       onClose={onClose}
     >
       <button
