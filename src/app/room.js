@@ -69,8 +69,8 @@ export function useTall(name) {
   return box;
 }
 
-/* Two columns of the Case screen: while the longer one scrolls, the first stays in view if the window holds it, or else its list of charges, if the window holds that. What is longer than the window does not stay, because the keyboard could not reach its upper end. The rule itself is in styles.css (data-pin). */
-export function usePin() {
+/* Two columns of the Case screen: while the longer one scrolls, the first stays in view if the window holds it, or else its list of charges with what stands under it, if the window holds that. What is longer than the window does not stay, because the keyboard could not reach its upper end. The rule itself is in styles.css (data-pin). two: the columns are drawn anew when their number changes, so the new ones are then watched and the old ones no longer. */
+export function usePin(two) {
   const ref = useRef(),
     fit = () => {
       const all = ref.current,
@@ -80,7 +80,7 @@ export function usePin() {
         high = pane ? pane.clientHeight - 8 : innerHeight - (document.querySelector('.tabs')?.offsetHeight || 0) - 8;
       for (const [name, e] of [
         ['column', col],
-        ['list', all.querySelector('.pinned')],
+        ['list', all.querySelector('.stay')],
       ]) {
         all.dataset.pin = name;
         if (e && e.offsetHeight + parseFloat(getComputedStyle(e).top) <= high) return;
@@ -91,12 +91,12 @@ export function usePin() {
   useLayoutEffect(() => {
     /* A frame later, because staying in view can change the height of the column that is being reported. */
     const o = new ResizeObserver(() => requestAnimationFrame(fit));
-    ref.current?.querySelectorAll('.col, .pinned').forEach(e => o.observe(e));
+    ref.current?.querySelectorAll('.col, .stay').forEach(e => o.observe(e));
     addEventListener('resize', fit);
     return () => {
       o.disconnect();
       removeEventListener('resize', fit);
     };
-  }, []);
+  }, [two]);
   return ref;
 }

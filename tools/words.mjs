@@ -250,7 +250,7 @@ export async function reader(server) {
       root = new Node(1, 'div'),
       body = page.body;
     body.childNodes = [];
-    Object.assign(s, { ready: true, open: null, held: {}, court: name === 'Court', toast: null, ...patch });
+    Object.assign(s, { ready: true, open: null, held: {}, opened: {}, court: name === 'Court', toast: null, ...patch });
     if (state) s.current = whole(state);
     try {
       render(h(screens[name], props), root);
@@ -326,7 +326,7 @@ export async function reader(server) {
       const c = whole({ ...state, side }),
         name = n => (state.offer ? `${n}, ${SIDES[side].toLowerCase()}` : n),
         v = M.caseView(c);
-      out[name('Case')] = screen('Case', c, { tab: 'case', held: { changes: true } });
+      out[name('Case')] = screen('Case', c, { tab: 'case' });
       for (const [id, label] of Object.entries(OF_CASE))
         addSheet(out, name('Case: ' + label), 'Case', c, { case: id, changes: false });
       /* What comes first in this case, each row on the sheet that it opens, and what another case score would change. Two orders bring two rows of one rule. An older version opens a notice by its rule. */

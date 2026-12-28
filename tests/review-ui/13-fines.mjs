@@ -1,5 +1,5 @@
 /* Item 13 [D05, B02, F2.11, F4.12]. A fine that a gain can raise: the ordinary limit first, the other one with its condition, and nothing read from the value of the property. */
-import { charge, demo, seed, kept, AGG, DUI, THEFT } from './kit.mjs';
+import { charge, demo, seed, kept, unfold, unfoldTotals, AGG, DUI, THEFT } from './kit.mjs';
 const plain = t =>
     t
       .replace(/[\u200b\u2060]/g, '')
@@ -21,7 +21,8 @@ export default ({ test, open, tab, court, assert, close }) => {
   test('B02 the gain is asked for, and only a gain over half the limit moves the fine', async () => {
     const p = await open();
     await detail(p, charge('a1', THEFT));
-    /* Under the range a short row has the fine too, since the repair of December 27 [C07]. The whole of it stands further down. */
+    /* Under the range a short row has the fine too, since the repair of December 27 [C07]. The whole of it stands further down, behind “Calculation and authorities” since December 28, 2026. */
+    await unfold(p, 'law', 'sources');
     const fine = p.locator('.detail dl:not(.figures) > div', { hasText: /fine/i }).first(),
       short = p.locator('.detail .figures > div', { hasText: /^Fine/ }),
       ask = p.locator('.detail select[aria-label="Did the person gain anything from the offense?"]'),
@@ -70,6 +71,7 @@ export default ({ test, open, tab, court, assert, close }) => {
       }),
     );
     await tab(p, 'Case');
+    await unfoldTotals(p);
     const t = await said(p, '.totals');
     assert.match(
       t,

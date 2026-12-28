@@ -1,5 +1,5 @@
 /* Item 24 [C09]. Exact years beside months, days that stay days, straight columns, and nothing cut off on a phone 320 pixels wide. */
-import { demo, charge, seed, toPlea, AGG, DUI, RETAIL } from './kit.mjs';
+import { demo, charge, seed, toPlea, AGG, DUI, RETAIL, unfold, unfoldSheet, unfoldTotals } from './kit.mjs';
 const INTERLOCK = 1783, // 75 Pa.C.S. § 3808(a)(1), maximum 90 days
   MARIJUANA = 1716, // 35 P.S. § 780-113(a)(31)(i), maximum 30 days
   BOATING = 1807; // 30 Pa.C.S. § 5502(a)(1), mandatory minimum of 1 month plus 30 days
@@ -64,6 +64,7 @@ export default ({ test, open, tab, court, text, assert, close }) => {
       const p = await open('small', { big });
       await seed(p, three());
       await tab(p, 'Case');
+      await unfoldTotals(p); // other results of one figure, behind their row since December 28, 2026
       const said = plain(await text(p, '.total-card'));
       assert.match(said, /Concurrent 48 to 60 months 4 to 5 years/);
       assert.match(said, /Consecutive 53 to 71 months 4 years 5 months to 5 years 11 months/);
@@ -76,6 +77,8 @@ export default ({ test, open, tab, court, text, assert, close }) => {
       assert.deepEqual(await p.evaluate(wrong), [], 'Case');
       await p.locator('button.row', { hasText: 'What the offer changes' }).click();
       await p.waitForSelector('.cmp');
+      assert.deepEqual(await p.evaluate(wrong), [], 'what the offer changes');
+      await unfoldSheet(p); // the two sides beside each other, behind their row since December 28, 2026
       const both = plain(await text(p, '.sheet'));
       assert.match(both, /53 to 71 months 4 years 5 months to 5 years 11 months, consecutive/);
       assert.match(both, /52 to 67 months 4 years 4 months to 5 years 7 months, consecutive/);
@@ -96,6 +99,7 @@ export default ({ test, open, tab, court, text, assert, close }) => {
         await p.locator('.line-main').nth(i).click();
         await p.waitForSelector('.detail');
         /* The scale waits behind its name since the repair of December 27 [C02]. */
+        await unfold(p, 'scores');
         await p.locator('.detail .scale-fold .fold').click();
         assert.match(plain(await text(p, '.detail .scale')), new RegExp(`${half} highest minimum ${most} maximum`));
         assert.deepEqual(await p.evaluate(wrong), [], 'charge ' + (i + 1));
@@ -150,6 +154,7 @@ export default ({ test, open, tab, court, text, assert, close }) => {
       ]) {
         await p.locator('.line-main').nth(i).click();
         await p.waitForSelector('.detail');
+        await unfold(p, 'scores');
         await p.locator('.detail .scale-fold .fold').click();
         const said = plain(await text(p, '.detail'));
         /* A label and its figure since item 22 [C08], no longer a sentence with a full stop. */
@@ -165,7 +170,9 @@ export default ({ test, open, tab, court, text, assert, close }) => {
           'the bar is read out as: ' + read.join(' / '),
         );
         assert.ok(!read.some(t => /\b\d+(?:\.\d+)? (?:mo|d|h|y)\b/.test(t)), 'a unit is read out as a letter');
-        const strip = await p.locator('.detail .prs button').evaluateAll(l => l.map(e => e.getAttribute('aria-label')));
+        const strip = await p
+          .locator('.detail [data-part=scores] .prs button')
+          .evaluateAll(l => l.map(e => e.getAttribute('aria-label')));
         assert.equal(strip.length, 5);
         assert.match(
           strip[4],

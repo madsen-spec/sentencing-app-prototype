@@ -1,0 +1,479 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 2,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.195758,
+     0.930588,
+     0.358788
+    ],
+    "excerpt": "1 | 2701 | (a)(1) | 18 | 2 | M2 | Simple Assault",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "2"
+      ],
+      "box": [
+       0.585882,
+       0.275758,
+       0.632157,
+       0.290606
+      ],
+      "raw": "2",
+      "readings": {
+       "digits": [
+        "2"
+       ],
+       "field": [
+        "2"
+       ],
+       "line": [
+        "2"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Simple Assault"
+      ],
+      "box": [
+       0.0,
+       0.321818,
+       0.92902,
+       0.358788
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nSimple Assault"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "M2"
+      ],
+      "box": [
+       0.636078,
+       0.275758,
+       0.682745,
+       0.290606
+      ],
+      "raw": "M2",
+      "readings": {
+       "field": [
+        "M2"
+       ],
+       "latin": [
+        "M2"
+       ],
+       "line": [
+        "M2"
+       ],
+       "print": [
+        "M2"
+       ],
+       "tesseract": [
+        "M2"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.12,
+       0.275758,
+       0.189412,
+       0.290606
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2701"
+      ],
+      "box": [
+       0.193333,
+       0.275758,
+       0.320392,
+       0.290606
+      ],
+      "raw": "2701",
+      "readings": {
+       "digits": [
+        "2701"
+       ],
+       "field": [
+        "2701"
+       ],
+       "line": [
+        "2701"
+       ],
+       "tesseract": [
+        "2701"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 3,
+      "alternatives": [
+       "(a)(1)"
+      ],
+      "box": [
+       0.324314,
+       0.275758,
+       0.451765,
+       0.290606
+      ],
+      "raw": "(a)(1)",
+      "readings": {
+       "field": [
+        "(a)(1)"
+       ],
+       "line": [
+        "(a)(1)"
+       ],
+       "tesseract": [
+        "(a)(1)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.455686,
+       0.275758,
+       0.581961,
+       0.290606
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr",
+    "check_lead"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2701",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Harassment",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.504545,
+     0.930588,
+     0.667576
+    ],
+    "excerpt": "2 | 2709 | (a)(1) | 18 | 1 | S | Harassment",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.585882,
+       0.584545,
+       0.632157,
+       0.599394
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Harassment"
+      ],
+      "box": [
+       0.0,
+       0.630606,
+       0.92902,
+       0.667576
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nHarassment"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "S"
+      ],
+      "box": [
+       0.636078,
+       0.584545,
+       0.682745,
+       0.599394
+      ],
+      "raw": "S",
+      "readings": {
+       "field": [
+        "S"
+       ],
+       "line": [
+        "S"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "2"
+      ],
+      "box": [
+       0.12,
+       0.584545,
+       0.189412,
+       0.599394
+      ],
+      "raw": "2",
+      "readings": {
+       "digits": [
+        "2"
+       ],
+       "field": [
+        "2"
+       ],
+       "line": [
+        "2"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2709"
+      ],
+      "box": [
+       0.193333,
+       0.584545,
+       0.320392,
+       0.599394
+      ],
+      "raw": "2709",
+      "readings": {
+       "digits": [
+        "2709"
+       ],
+       "field": [
+        "2709"
+       ],
+       "line": [
+        "2709"
+       ],
+       "tesseract": [
+        "2709"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 3,
+      "alternatives": [
+       "(a)(1)"
+      ],
+      "box": [
+       0.324314,
+       0.584545,
+       0.451765,
+       0.599394
+      ],
+      "raw": "(a)(1)",
+      "readings": {
+       "field": [
+        "(a)(1)"
+       ],
+       "line": [
+        "(a)(1)"
+       ],
+       "tesseract": [
+        "(a)(1)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.455686,
+       0.584545,
+       0.581961,
+       0.599394
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr",
+    "check_lead"
+   ],
+   "grade": "S",
+   "group": "complaint:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "2",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2709",
+   "subsection": "(a)(1)",
+   "title": "18"
+  }
+ ],
+ "flags": [
+  "possible_missing_pages",
+  "check_handwriting_and_continuations"
+ ],
+ "groups": [
+  {
+   "flags": [],
+   "group": "complaint:1",
+   "known_quantity_subtotal": 3,
+   "printed_quantity_sum": 3,
+   "provisional_row_count": 0,
+   "references": {},
+   "represented_quantity": 3,
+   "row_count": 2,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 1,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "form_ocr",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 2,
+   "reference_evidence": {
+    "pagination": {
+     "box": [
+      0.820784,
+      0.907273,
+      0.905882,
+      0.937879
+     ],
+     "method": "form_footer",
+     "number": 1,
+     "total": 2
+    }
+   },
+   "references": {},
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2"
+   ]
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 2,
+ "schema": "pa-charge-reader/1",
+ "source_format": "jpg",
+ "source_sha256": "1ba4ac43c33ac922826448e24c80d36e80845bb067511f70501a93569ebebff5",
+ "status": "review_required",
+ "version": "1.8.1"
+}

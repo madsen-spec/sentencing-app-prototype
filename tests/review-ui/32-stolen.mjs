@@ -1,5 +1,5 @@
 /* A stolen firearm on the screen, 204 Pa. Code § 303a.3(b)(5)(i)(C)(VIII): no weapon points for “theft when property stolen is a firearm”. The answer about the weapon is kept, and only its points come and go with what was taken. */
-import { demo, seed, kept, charge, AGG, RETAIL } from './kit.mjs';
+import { demo, seed, kept, charge, AGG, RETAIL, showAll, unfold } from './kit.mjs';
 export default ({ test, open, tab, find, court, close, assert }) => {
   const flat = t =>
       t
@@ -8,11 +8,14 @@ export default ({ test, open, tab, find, court, close, assert }) => {
         .trim(),
     said = async (p, s) => flat(await p.locator(s).first().innerText()),
     range = p => said(p, '.detail .big strong'),
+    /* The facts that change the score stand behind their row since December 28, 2026. */
     pick = async (p, name) => {
+      await unfold(p, 'facts');
       await p.locator('.detail').getByRole('radio', { name }).click();
       await p.waitForTimeout(150);
     },
     taken = async (p, what) => {
+      await unfold(p, 'law');
       await p.locator('.detail').getByLabel('What was taken?').selectOption({ label: what });
       await p.waitForTimeout(150);
     },
@@ -97,7 +100,8 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     const p = await open();
     await tab(p, 'Charges');
     await find(p, 'retail theft');
-    await p.waitForSelector('.results .line-main');
+    await p.waitForSelector('.results .fold, .results .line-main');
+    await showAll(p);
     await p
       .locator('.results .line-main', { hasText: /1,000, or a firearm/ })
       .first()

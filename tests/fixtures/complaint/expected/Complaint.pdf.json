@@ -1,0 +1,189 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 2,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075484,
+     0.183201,
+     0.353082,
+     0.390005
+    ],
+    "excerpt": "Offense #1\nTitle: 18\nSection: 2701\nSubsection: (a)(1)\nCounts: 2\nGrade: M2\nDescription: Simple Assault",
+    "fields": {
+     "line_4": {
+      "box": [
+       0.076242,
+       0.183201,
+       0.196119,
+       0.197311
+      ],
+      "optical": "Offense #1",
+      "possible_mark": false,
+      "raw": "Offense #1"
+     },
+     "line_8": {
+      "box": [
+       0.07617,
+       0.310205,
+       0.171951,
+       0.323551
+      ],
+      "optical": "Counts: 2",
+      "possible_mark": false,
+      "raw": "Counts: 2"
+     }
+    },
+    "line_end": 10,
+    "line_start": 4,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2701",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Recklessly Endangering Another Person",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075484,
+     0.482443,
+     0.611464,
+     0.657912
+    ],
+    "excerpt": "Offense #2\nTitle: 18\nSection: 2705\nCounts: 1\nGrade: M2\nDescription: Recklessly Endangering Another Person",
+    "fields": {
+     "line_11": {
+      "box": [
+       0.076242,
+       0.482443,
+       0.199379,
+       0.496553
+      ],
+      "optical": "Offense #2",
+      "possible_mark": false,
+      "raw": "Offense #2"
+     },
+     "line_14": {
+      "box": [
+       0.07617,
+       0.577881,
+       0.168565,
+       0.591227
+      ],
+      "optical": "Counts: 1",
+      "possible_mark": false,
+      "raw": "Counts: 1"
+     }
+    },
+    "line_end": 16,
+    "line_start": 11,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "2",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2705",
+   "subsection": null,
+   "title": "18"
+  }
+ ],
+ "flags": [
+  "check_handwriting_and_continuations"
+ ],
+ "groups": [
+  {
+   "flags": [],
+   "group": "complaint:1",
+   "known_quantity_subtotal": 3,
+   "printed_quantity_sum": 3,
+   "provisional_row_count": 0,
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "represented_quantity": 3,
+   "row_count": 2,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 2,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [
+    "image_text_layer"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "pdf_text",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "",
+   "kind": "non_charging",
+   "method": "pdf_text",
+   "page": 2,
+   "printed_page": 2,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 2,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "307aaed99d0705c98e1626ffbe5f69fe7c5c77d93ee45aa4d1487b24aa2b9b55",
+ "status": "review_required",
+ "version": "1.8.1"
+}

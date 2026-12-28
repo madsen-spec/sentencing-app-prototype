@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import { aloud, factsFor, nb, questionsOf, unansweredText, weaponRanges } from '../model.js';
-import { Segmented, Switch, tight } from '../ui.jsx';
+import { Fold, Segmented, Switch, someOf, tight } from '../ui.jsx';
 import { Signs } from '../figures.jsx';
 
 /* An answer can change what stands above it: the row of scores turns, a note comes or goes. What was tapped stays where it is on the screen. Chrome does a part of that itself, and the second look counts it in.
@@ -212,8 +212,8 @@ export function FactsShown({ v, change }) {
     </section>
   );
 }
-/* The findings that move the gravity score. */
-export function Facts({ v, onChange }) {
+/* The findings that move the gravity score, behind one row. While the row is closed it names what was entered. What nobody has answered stands beside the range at the top of the page. */
+export function Facts({ v, onChange, open, onFlip }) {
   const title = 'Facts that change the score',
     row = v.row,
     facts = factsFor(row),
@@ -225,63 +225,63 @@ export function Facts({ v, onChange }) {
       Score {row.ogs}: <b>{nb(v.range.words.replace(/ \(.*\)$/, ''))}</b>
     </span>
   );
+  const named = [...asked, ...facts].map(f => f.label).filter(Boolean),
+    sub = v.applied.length ? `Entered: ${v.applied.join('. ')}.` : someOf(named, 3, '; ');
   return (
-    <section class="score-facts">
-      <div class="head">
-        <h2>{title}</h2>
-        {now}
-      </div>
-      <div class="group pad">
-        {/* The findings that this offense alone can bring come first: while one is open, two results stand on every page. */}
-        {asked.map(q => (
-          <Answer f={q} onChange={(x, k = q.id) => onChange({ [k]: x })} />
-        ))}
-        {facts.map(f =>
-          f.id === 'dw' ? (
-            <Weapon v={v} onChange={onChange} />
-          ) : f.kind === 'answer' ? (
-            <Answer f={f} onChange={x => onChange({ [f.id]: x || false })} />
-          ) : f.kind === 'switch' ? (
-            <Switch
-              label={f.label}
-              why={f.why}
-              cite={f.cite}
-              checked={!!row.adjustments[f.id]}
-              disabled={f.disabled}
-              onChange={(x, el) => {
-                still(el);
-                onChange({ [f.id]: x, ...(f.id === 'gangConfirmed' && !x ? { gang: false } : {}) });
-              }}
-            />
-          ) : (
-            <label class="switch-row">
-              <span>
-                <b>{f.label}</b>
-                <small>
-                  {nb(f.why)} <cite>{nb(f.cite)}</cite>
-                </small>
-              </span>
-              <select
-                value={row.adjustments.underlying}
-                onChange={x => {
-                  still(x.currentTarget);
-                  onChange({ underlying: x.currentTarget.value });
+    <section class="subject score-facts" data-part="facts">
+      <Fold level="h2" label={title} sub={nb(sub)} open={open} onFlip={onFlip}>
+        <div class="group pad">
+          {now}
+          {/* The findings that this offense alone can bring come first: while one is open, two results stand on every page. */}
+          {asked.map(q => (
+            <Answer f={q} onChange={(x, k = q.id) => onChange({ [k]: x })} />
+          ))}
+          {facts.map(f =>
+            f.id === 'dw' ? (
+              <Weapon v={v} onChange={onChange} />
+            ) : f.kind === 'answer' ? (
+              <Answer f={f} onChange={x => onChange({ [f.id]: x || false })} />
+            ) : f.kind === 'switch' ? (
+              <Switch
+                label={f.label}
+                why={f.why}
+                cite={f.cite}
+                checked={!!row.adjustments[f.id]}
+                disabled={f.disabled}
+                onChange={(x, el) => {
+                  still(el);
+                  onChange({ [f.id]: x, ...(f.id === 'gangConfirmed' && !x ? { gang: false } : {}) });
                 }}
-              >
-                <option value="">Choose</option>
-                {Array.from({ length: 30 }, (_, i) => (
-                  <option>{i + 1}</option>
-                ))}
-              </select>
-            </label>
-          ),
-        )}
-        <Unanswered v={v} />
-        <p class="foot">
-          The court decides these at sentencing, by a preponderance of the evidence. A factor already in the offense or
-          the line is not added again. <cite>{nb('204 Pa. Code § 303a.3(b)')}</cite>
-        </p>
-      </div>
+              />
+            ) : (
+              <label class="switch-row">
+                <span>
+                  <b>{f.label}</b>
+                  <small>
+                    {nb(f.why)} <cite>{nb(f.cite)}</cite>
+                  </small>
+                </span>
+                <select
+                  value={row.adjustments.underlying}
+                  onChange={x => {
+                    still(x.currentTarget);
+                    onChange({ underlying: x.currentTarget.value });
+                  }}
+                >
+                  <option value="">Choose</option>
+                  {Array.from({ length: 30 }, (_, i) => (
+                    <option>{i + 1}</option>
+                  ))}
+                </select>
+              </label>
+            ),
+          )}
+          <p class="foot">
+            The court decides these at sentencing, by a preponderance of the evidence. A factor already in the offense
+            or the line is not added again. <cite>{nb('204 Pa. Code § 303a.3(b)')}</cite>
+          </p>
+        </div>
+      </Fold>
     </section>
   );
 }

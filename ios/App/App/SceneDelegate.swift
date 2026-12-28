@@ -3,8 +3,8 @@ import UIKit
 // SwiftUI owns the window, and a scene delegate that implements
 // scene(_:openURLContexts:) would take URL delivery away from App.swift's .onOpenURL. So it does only what follows.
 //
-// A case can be on the screen when the person leaves the app, and iOS keeps a picture of that screen for the app switcher.
-// A plain window covers everything from the moment the app is no longer in front.
+// A page of a complaint or a case can be on the screen when the person leaves the app, and iOS keeps a picture of that screen for the app switcher.
+// A plain window covers everything, the page scanner too, from the moment the app is no longer in front.
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var cover: UIWindow?
 

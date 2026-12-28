@@ -66,7 +66,8 @@ const ownFigures = v => {
   return [
     ['Mandatory minimum', floor(v, skip), v.min.tone],
     ['Maximum', first(maxLine(v, skip)).replace(/\.$/, '')],
-    conditions,
+    /* Whether restrictive conditions are open turns on the range, so without one there is nothing to say. */
+    v.range && conditions,
     v.fine && [
       'Fine',
       /* Twice a proven gain has no range of its own, so it stands beside the ordinary limit, as another maximum does. */

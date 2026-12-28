@@ -22,7 +22,7 @@ import { admissionNotes } from '../../engine/history.mjs';
 import { dayWords, noDay } from '../../engine/calendar.mjs';
 import { idsOf } from '../counts.js';
 import { lacksLaw } from '../currency.js';
-import { Cite, DraftSheet, Segmented, Switch } from '../ui.jsx';
+import { Cite, DraftSheet, Fold, Segmented, Switch, someOf } from '../ui.jsx';
 import { useStill } from './Facts.jsx';
 import { LaterDays, OwnDays, ownDays, putOwnDays } from './Days.jsx';
 
@@ -110,7 +110,7 @@ export function Question({ q, value, onChange }) {
   );
 }
 /* On a charge: the facts that decide which rule reaches it. The answers belong to this charge alone. Earlier convictions and dates belong to the case, so they open a sheet that says so. */
-export function LawFacts({ v, onChange, mine }) {
+export function LawFacts({ v, onChange, mine, open, onFlip }) {
   const s = useStore(),
     asks = asksOf(v),
     [, setOpen] = useHeld('history', false),
@@ -118,32 +118,34 @@ export function LawFacts({ v, onChange, mine }) {
     own = asks.filter(a => COUNT[a] && !scored.includes(a)),
     earlier = asks.filter(a => EARLIER[a]);
   if (!own.length && !earlier.length) return null;
+  const names = [...own.map(a => COUNT[a].label), ...earlier.map(k => EARLIER[k].row || EARLIER[k].label)];
   return (
-    <section class="law-facts">
-      <h2>Facts that decide the law</h2>
-      <div class="group pad">
-        {own.map(a => (
-          <Question q={COUNT[a]} value={(v.charge.facts || {})[a] || ''} onChange={x => onChange({ [a]: x })} />
-        ))}
-        {earlier.map(k => (
-          <button type="button" class="switch-row ask-row to" onClick={() => setOpen(true)}>
-            <span>
-              <b>{EARLIER[k].row || 'Earlier convictions: ' + EARLIER[k].label.toLowerCase()}</b>
-              <small>{nb(earlierText(s.current, k))}</small>
-            </span>
-            <ChevronRight class="chev" size={18} aria-hidden="true" />
-          </button>
-        ))}
-        <p class="foot">
-          {own.length > 0 &&
-            (!mine
-              ? 'These answers are for this view only. '
-              : own.some(a => COUNT[a].person)
-              ? 'What you answer about the person counts for every drug charge in the case. The other answers are for this charge only. '
-              : 'These answers are for this charge only. ')}
-          {!lacksLaw(v) && 'A blank is not a no. Until a fact is known, every result it could bring is shown.'}
-        </p>
-      </div>
+    <section class="subject law-facts" data-part="law">
+      <Fold level="h2" label="Facts that decide the law" sub={nb(someOf(names, 2, '; '))} open={open} onFlip={onFlip}>
+        <div class="group pad">
+          {own.map(a => (
+            <Question q={COUNT[a]} value={(v.charge.facts || {})[a] || ''} onChange={x => onChange({ [a]: x })} />
+          ))}
+          {earlier.map(k => (
+            <button type="button" class="switch-row ask-row to" onClick={() => setOpen(true)}>
+              <span>
+                <b>{EARLIER[k].row || 'Earlier convictions: ' + EARLIER[k].label.toLowerCase()}</b>
+                <small>{nb(earlierText(s.current, k))}</small>
+              </span>
+              <ChevronRight class="chev" size={18} aria-hidden="true" />
+            </button>
+          ))}
+          <p class="foot">
+            {own.length > 0 &&
+              (!mine
+                ? 'These answers are for this view only. '
+                : own.some(a => COUNT[a].person)
+                ? 'What you answer about the person counts for every drug charge in the case. The other answers are for this charge only. '
+                : 'These answers are for this charge only. ')}
+            {!lacksLaw(v) && 'A blank is not a no. Until a fact is known, every result it could bring is shown.'}
+          </p>
+        </div>
+      </Fold>
     </section>
   );
 }

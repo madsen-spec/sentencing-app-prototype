@@ -1,5 +1,5 @@
 /* Items 7 and 12 [D04, K1.4]. An earlier DUI matter is entered once for the case, with its own dates, and the alcohol level on the charge. Nothing is kept before Save, and a blank stays a blank. */
-import { demo, charge, seed, kept, DUI, THEFT } from './kit.mjs';
+import { demo, charge, seed, kept, unfold, DUI, THEFT } from './kit.mjs';
 export default ({ test, open, tab, assert, close }) => {
   const flat = t => t.replace(/[\u200b\u2060]/g, '').replace(/[\u00a0\s]+/g, ' ');
   const start = async o => {
@@ -68,6 +68,7 @@ export default ({ test, open, tab, assert, close }) => {
     const p = await start();
     await p.locator('.line-main').first().click();
     await p.waitForSelector('.detail');
+    await unfold(p, 'law');
     const facts = p.locator('.law-facts');
     await facts.getByLabel('Alcohol level').fill('.159');
     await facts

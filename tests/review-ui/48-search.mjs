@@ -1,6 +1,6 @@
 /* The search page asks and never decides [C01, and the search table of the UX brief], an open charge that belongs to another search says so [UX brief, “An old result stays actionable during a new search”], and Court view keeps the focus [UX brief, “Court focus and interruptions”].
    The steps of retail theft that are expected here come from 18 Pa.C.S. § 3929(b)(1); tests/review-43.test.mjs works them out one by one. */
-import { charge, demo, kept, seed } from './kit.mjs';
+import { charge, demo, kept, seed, showAll, unfold } from './kit.mjs';
 const flat = t =>
   t
     .replace(/[\u200b\u2060]/g, '')
@@ -8,7 +8,11 @@ const flat = t =>
     .trim();
 export default ({ test, open, tab, find, court, close, assert, S }) => {
   const ask = (p, label) => p.locator('.asks .ask-row', { hasText: label }).locator('select'),
-    heads = async p => (await p.locator('.results .part > h2').allInnerTexts()).map(flat),
+    /* A closed part has its count beside its name since December 28, 2026. The name alone is compared. */
+    heads = async p =>
+      (
+        await p.locator('.results .part > h2').evaluateAll(l => l.map(e => (e.querySelector('.rt b') || e).innerText))
+      ).map(flat),
     first = p => p.locator('.results .line').first(),
     strip = async p => flat(await p.locator('.line .added').first().innerText()),
     /* Whole and not covered. */
@@ -48,6 +52,7 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
       'If a firearm was taken',
       'Other merchandise: first offense, under $150?',
     ]);
+    await showAll(p);
     await p.locator('[data-id="oown:retail-theft-summary"]').locator('xpath=..').locator('.add').click();
     assert.equal(await strip(p), 'Added for comparison as charge 1 · a fact is needed Undo');
     const [c] = await charges(p);
@@ -62,6 +67,7 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
     assert.deepEqual((await heads(p)).slice(0, 2), ['A firearm was taken', 'Third or later offense, at any price']);
     await first(p).locator('.line-main').click();
     await p.waitForSelector('.detail');
+    await unfold(p, 'facts', 'law');
     assert.equal(
       await p.locator('.law-facts .ask-row', { hasText: 'What was taken?' }).locator('select').inputValue(),
       'firearm',
@@ -101,6 +107,7 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
       flat(await p.locator('.results .notice.lead').innerText()),
       'Select a candidate. Confirm the prior and passenger facts before using a sentence.',
     );
+    await showAll(p); // a long list asks first since December 28, 2026
     await first(p).locator('.add').click();
     assert.equal(await strip(p), 'Added for comparison as charge 1 · history needed Undo');
     /* A line that turns on nothing open is simply added. */
@@ -189,6 +196,7 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
     const p = await open('desk');
     await dui(p, null);
     /* An answer that was tried stays with the charge. */
+    await unfold(p, 'law');
     const passenger = p.locator('.law-facts .ask-row', { hasText: 'young passenger' }).locator('select');
     await passenger.selectOption('none');
     await p.locator('input[type=search]').fill('2702a4');

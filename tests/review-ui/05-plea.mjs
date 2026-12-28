@@ -1,6 +1,6 @@
 /* Item 5 [P05, D09, E11, U04]. A check belongs to one side, one set of counts and terms, one hearing date and one version of the rule. */
 /* December 27, 2026: an item of a list in Court view is a checkbox with a short name (52-court.mjs), so these tests look for aria-checked where they looked for aria-pressed. */
-import { weapon, demo, ends, seed, kept, toPlea } from './kit.mjs';
+import { weapon, demo, ends, seed, kept, toPlea, unfold } from './kit.mjs';
 const LINES = [/factual basis/i, /terms of (?:any|the) agreement/i, /voluntarily accepts/i];
 export default ({ test, open, tab, court, assert, close }) => {
   const box = (p, re) => p.locator('.court .page:not([inert]) button[aria-checked]', { hasText: re }).first();
@@ -103,6 +103,7 @@ export default ({ test, open, tab, court, assert, close }) => {
         'a fact',
         async () => {
           await p.locator('.line-main').first().click();
+          await unfold(p, 'law');
           await p.locator('.law-facts input[type=text]').first().fill('12');
           await p.keyboard.press('Tab');
           await p.locator('.back').click();

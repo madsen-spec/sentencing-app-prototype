@@ -58,30 +58,38 @@ function answers(c) {
     (plea.terms || '').trim() && 'the terms of the agreement',
   ].filter(Boolean);
 }
-/* What to look at before the PDF leaves the app. */
+/* What to look at before the PDF leaves the app, each point with whether it stands open at once: what is urgent and what the score rests on. The rest opens under the number of points, with what it is about in its name (screens/Export.jsx). */
 function risks(c, v, turns) {
   const first = v.duties.filter(d => d.now),
     own = v.live.filter(x => x.charge.own !== null && x.charge.own !== undefined),
     more = v.notes.filter(n => !n.closed).length,
     law = lawPoints(c, v);
+  const pressing = t => t && [t, true],
+    other = t => t && [t, false];
   return [
-    ...v.notes.filter(n => n.closed).map(n => n.text),
-    ...law.first,
-    ...first.map(d => `${d.title}. ${d.paper}`),
-    v.unasked.length && `Not asked yet: ${list(v.unasked.map(f => f.ask))}.`,
-    c.prs === null &&
-      v.live.some(x => !outside(x) && (x.charge.own === null || x.charge.own === undefined)) &&
-      'No prior record score is chosen, so the ranges that need one are missing.',
-    c.prs !== null && !c.prsBasis && 'The prior record score is assumed. Nobody has checked it.',
-    own.length &&
-      `${cap(chargesOf(own.map(x => x.id)))} ${own.length === 1 ? 'has a score of its' : 'have scores of their'} own.`,
-    turns.length && `A fact can bring other figures, which are in the PDF: ${turns.join('; ')}.`,
-    ...v.conditions.map(f => `${cap(chargesOf(f.ids))}: ${floorText(f)}`),
-    more && `${more} ${more === 1 ? 'point' : 'points'} under “What can change the totals” on Case.`,
-    bareNote(v),
-    c.before && 'An earlier version saved this case without figures, so no old result was compared.',
-    ...law.rest,
-    notice(),
+    ...v.notes.filter(n => n.closed).map(n => pressing(n.text)),
+    ...law.first.map(pressing),
+    ...first.map(d => pressing(`${d.title}. ${d.paper}`)),
+    other(v.unasked.length && `Not asked yet: ${list(v.unasked.map(f => f.ask))}.`),
+    pressing(
+      c.prs === null &&
+        v.live.some(x => !outside(x) && (x.charge.own === null || x.charge.own === undefined)) &&
+        'No prior record score is chosen, so the ranges that need one are missing.',
+    ),
+    pressing(c.prs !== null && !c.prsBasis && 'The prior record score is assumed. Nobody has checked it.'),
+    pressing(
+      own.length &&
+        `${cap(chargesOf(own.map(x => x.id)))} ${
+          own.length === 1 ? 'has a score of its' : 'have scores of their'
+        } own.`,
+    ),
+    other(turns.length && `A fact can bring other figures, which are in the PDF: ${turns.join('; ')}.`),
+    ...v.conditions.map(f => other(`${cap(chargesOf(f.ids))}: ${floorText(f)}`)),
+    other(more && `${more} ${more === 1 ? 'point' : 'points'} under “What can change the totals” on Case.`),
+    pressing(bareNote(v)),
+    other(c.before && 'An earlier version saved this case without figures, so no old result was compared.'),
+    ...law.rest.map(other),
+    pressing(notice()),
   ].filter(Boolean);
 }
 /* → everything the preview says. at: the moment the preview opened, which names the file. */
@@ -101,6 +109,7 @@ export function outputOf(kind, c, v, at = new Date()) {
       const x = left.find(l => l.id === id);
       return x && x.why ? ` (${x.why})` : '';
     };
+  const points = risks(c, v, turns);
   return {
     kind,
     ...REPORTS[kind],
@@ -133,7 +142,19 @@ export function outputOf(kind, c, v, at = new Date()) {
         name: r.name,
         value: r.both || (r.together === r.apart ? r.together : `${r.together} concurrent, ${r.apart} consecutive`),
       })),
-    risks: risks(c, v, turns),
+    risks: points.map(([t]) => t),
+    pressing: points.filter(([, now]) => now).map(([t]) => t),
+    /* What the points that open further down are about. */
+    about: cap(
+      list(
+        [
+          v.unasked.length && 'questions not asked',
+          v.conditions.length && 'mandatory minimums that a fact can bring',
+          (turns.length || v.notes.some(n => !n.closed)) && 'facts that can change a figure',
+          'the law',
+        ].filter(Boolean),
+      ),
+    ),
     answers: answers(c),
     shownLabel: c.label.trim(),
   };

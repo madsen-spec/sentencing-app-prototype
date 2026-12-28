@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
+import { nb } from '../model.js';
 import { goTo } from '../platform.js';
 import { namesIt, parts, placesOf } from '../reading.js';
 
@@ -14,7 +15,7 @@ function Node({ n, with: { links, places, first } }) {
       <>
         {parts(n.text || '', links).map(p =>
           typeof p === 'string' ? (
-            p
+            nb(p)
           ) : (
             <a class="to" href={p.url} target="_blank" rel="noopener noreferrer">
               {p.text}
@@ -60,8 +61,8 @@ function Node({ n, with: { links, places, first } }) {
     </Tag>
   );
 }
-/* nodes: doc.reading of a report. */
-export function Reading({ nodes }) {
+/* nodes: doc.reading of a report. inside: it stands in a page that has more than this, so it takes neither the focus nor the place. */
+export function Reading({ nodes, inside }) {
   const box = useRef(),
     places = placesOf(nodes),
     first = new Map();
@@ -72,11 +73,12 @@ export function Reading({ nodes }) {
     });
   walk(nodes);
   useLayoutEffect(() => {
+    if (inside) return;
     box.current.closest('.sheet-body').scrollTop = 0;
     box.current.focus({ preventScroll: true });
   }, []);
   return (
-    <article class="reading" ref={box} aria-label={nodes.title} tabIndex={-1}>
+    <article class="reading" ref={box} aria-label={inside ? undefined : nodes.title} tabIndex={inside ? undefined : -1}>
       {nodes.map(n => (
         <Node n={n} with={{ links: nodes.links, places, first }} />
       ))}

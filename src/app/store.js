@@ -1,5 +1,6 @@
 import { useState, useLayoutEffect } from 'preact/hooks';
 import { ONLY_HERE, native } from './platform.js';
+import { specOf } from '../engine/index.mjs';
 import {
   addedWords,
   newCharge,
@@ -21,6 +22,7 @@ import { apart, mergeCase, settle } from './merge.js';
 import { LAW, accept, answer, differences, dropAside, pack, unpack } from './saved.js';
 import { openKeeping } from './keeping.js';
 import { dropReports } from './issue/kept.js';
+import { dropInterview, dropInterviews, dropLost, interviewOf, keepInterview } from './form/record.js';
 
 const blank = () => ({
   id: newUid(),
@@ -53,6 +55,8 @@ export const state = {
   tab: 'charges',
   open: null,
   held: {},
+  /* The rows that stand open on a page (useOpened). */
+  opened: {},
   court: false,
   query: '',
   view: {},
@@ -93,8 +97,16 @@ export function useStore() {
 /* What is open, whatever facts are being tried on it. */
 export const whatIs = o => (o ? o.uid || JSON.stringify(o.spec) : '');
 export function set(patch) {
-  if (('tab' in patch && patch.tab !== state.tab) || ('open' in patch && whatIs(patch.open) !== whatIs(state.open)))
-    state.held = {};
+  const elsewhere = 'tab' in patch && patch.tab !== state.tab;
+  if (elsewhere || ('open' in patch && whatIs(patch.open) !== whatIs(state.open))) state.held = {};
+  /* A charge starts with every row closed each time it is opened from its list. One that goes from the search into the case is still the same page. */
+  if ('open' in patch && !elsewhere && whatIs(patch.open) !== whatIs(state.open)) {
+    const now = state.opened[state.tab];
+    state.opened = {
+      ...state.opened,
+      [state.tab]: patch.open?.added && now ? { ...now, of: whatIs(patch.open) } : null,
+    };
+  }
   if ('court' in patch && patch.court !== state.court) {
     covered();
     clearTimeout(toastTimer);
@@ -112,6 +124,20 @@ export function useHeld(key, first) {
     key in s.held ? s.held[key] : first,
     v => {
       state.held = { ...state.held, [key]: v };
+      paint();
+    },
+  ];
+}
+/* The rows that someone opened on a page. They are still open after a look at another screen, so that the page is found again as it was left. page: a name, and for a charge the name of the tab it is open in. of: what the page is about. Another case starts with every row closed. */
+export function useOpened(page, of = '') {
+  const s = useStore(),
+    now = s.opened[page],
+    rows = now && now.of === of ? now.rows : {};
+  return [
+    rows,
+    more => {
+      const p = state.opened[page];
+      state.opened = { ...state.opened, [page]: { of, rows: { ...(p && p.of === of ? p.rows : {}), ...more } } };
       paint();
     },
   ];
@@ -146,7 +172,7 @@ export function saveDraft(key, fn) {
   }
 }
 /* The filter and length of a result list belong to its search, so Back returns to the same list. */
-const VIEW = { grade: null, more: 40, plain: false, read: '' };
+const VIEW = { grade: null, more: 40, plain: false, read: '', all: false, parts: {} };
 export const viewOf = q => (state.view.q === q ? state.view : { q, ...VIEW });
 export const setView = (q, patch) => {
   state.view = { ...viewOf(q), ...patch };
@@ -176,8 +202,14 @@ const SAY = {
       } the last change. ${ONLY_HERE}`,
     ),
   moved: () => toast('Another window has just changed that case, so it was not deleted.'),
-  gone: erased => toast(GONE[!!erased]),
-  orphan: erased => toast(GONE[!!erased] + ' Your last change is in this window only.'),
+  gone(erased) {
+    dropLost(id => !!keeping.find(id));
+    toast(GONE[!!erased]);
+  },
+  orphan(erased) {
+    dropLost(id => !!keeping.find(id));
+    toast(GONE[!!erased] + ' Your last change is in this window only.');
+  },
 };
 const keeping = openKeeping({ state, blank, paint, say: (what, x) => SAY[what](x) }),
   { persist } = keeping;
@@ -315,6 +347,103 @@ const put = (c, side, l) => {
   if (side === 'offer' && c.offer) c.offer = l;
   else c.charges = l;
 };
+/* ---- charges read from a complaint (intake/) ----
+ * They go into the open case only while it is empty and in this window alone. Otherwise they go into a new case, and the open one is set aside unchanged. Either way they arrive as one change, with one Undo. */
+const isFree = c =>
+  isEmpty(c) && !isKept(c.id) && !isStored(c.id) && c.side === 'charged' && !c.offer && c.charges.length === 0;
+/* Where the charges will go. The window over the app shows it before the reading begins, and addReviewed holds to it. */
+export const intakeTarget = () => ({
+  id: state.current.id,
+  fresh: isFree(state.current),
+  name: isEmpty(state.current) ? '' : caseName(state.current),
+});
+/* The case that already has charges from the same file or from one of the same photos, if this window knows one. */
+export function readBefore(marks) {
+  const c = [state.current, ...state.cases, ...state.loose].find(x =>
+    everyCharge(x).some(k => marks.includes(k.source181?.sha256) || marks.includes(k.source181?.original)),
+  );
+  return c ? caseName(c) : '';
+}
+/* The number that the complaint prints beside the charge. A range such as 3-5 gives each of its counts one number. */
+const printedNumber = ({ number, unit }) => {
+  const [, first, last] = /^(\d+)(?:[-–](\d+))?$/.exec(number) || [],
+    n = String(last ? +first + unit - 1 : first || '');
+  return n.length > 4 ? '' : n;
+};
+const stillThere = target => {
+  if (!state.ready || state.erasing || state.waiting || ground || state.current.id !== target.id)
+    throw new Error('The open case changed in the meantime. Nothing was added. Close this and start again.');
+  if (target.fresh && !isFree(state.current))
+    throw new Error('The open case is no longer empty. Nothing was added. Close this and start again.');
+};
+/* Another window can delete or fill the open case while a paper is being read. What was read and checked is still good, so the way on is the place of now, which a person sees and confirms again. → that place, or nothing while the first one still holds. */
+export const movedTarget = target => {
+  const now = intakeTarget();
+  return now.id === target.id && now.fresh === target.fresh ? null : now;
+};
+/* fill(draft) puts what was read into the target, as one change with one Undo. → the case as it arrived. */
+function arrive(target, fill, words) {
+  const before = state.current;
+  if (!target.fresh) turnTo(blank());
+  edit(fill);
+  const added = state.current;
+  set({ tab: 'case', open: null, court: false, query: '' });
+  toast(words, () => {
+    /* Only the case as it arrived is taken back. Once somebody worked on it, its charges are removed one by one. */
+    if (state.current !== added || isKept(added.id))
+      return toast('The case has changed since then, so it was left as it is.');
+    dropInterview(added.id);
+    if (target.fresh) return edit(draft => become(draft, structuredClone(before)));
+    const back = keeping.find(before.id);
+    if (back) turnTo(back);
+    else turnTo(blank());
+    deleteCase(added.id);
+  });
+  return added;
+}
+/* out: how many rows of the complaint the person left out. */
+export function addReviewed(target, batch, out = 0) {
+  if (!batch.length || batch.length > 40) throw new Error('More than 40 counts cannot be added at once.');
+  stillThere(target);
+  const rows = batch.map(({ id, date, source }) => ({
+    ...newCharge(specOf(id), { offenseDate: date }),
+    count: printedNumber(source),
+    source181: { ...source },
+  }));
+  const left = out ? `. ${out} ${out === 1 ? 'row was' : 'rows were'} left out` : '';
+  arrive(
+    target,
+    draft => {
+      draft.charges.push(...rows);
+    },
+    `${rows.length} ${rows.length === 1 ? 'charge' : 'charges'} added from the complaint${left}`,
+  );
+  return rows.map(r => r.uid);
+}
+/* A case from the intake form (form/). x: what a person confirmed there (form/charges.mjs, caseOf). answers: the interview, which stays beside the case in memory (form/record.js). */
+export function openInterview(target, x, answers) {
+  if (x.charges.length > 40) throw new Error('More than 40 counts cannot be added at once.');
+  stillThere(target);
+  const rows = x.charges.map(c => ({ ...newCharge(specOf(c.offense), c.facts), count: c.count })),
+    added = arrive(
+      target,
+      draft => {
+        draft.label = 'Intake interview';
+        draft.prs = x.prs;
+        Object.assign(draft.dates, x.dates);
+        Object.assign(draft.profile, x.profile);
+        Object.assign(draft.risks, x.risks);
+        Object.assign(draft.history, x.history);
+        if (x.arrest) draft.events.push({ id: newUid(), kind: 'arrest', at: x.arrest });
+        draft.charges.push(...rows);
+      },
+      rows.length
+        ? `Case opened with ${rows.length} ${rows.length === 1 ? 'charge' : 'charges'} from the intake form`
+        : 'Case opened from the intake form, without a charge',
+    );
+  keepInterview(added.id, answers);
+  paint();
+}
 /* say(words, undo) shows what was done. A row that shows it itself gives its own; everything else has the message at the edge of the screen. */
 export function addCharge(spec, facts, { quiet, say = toast } = {}) {
   const c = newCharge(spec, facts),
@@ -486,6 +615,8 @@ export function deleteCase(id) {
     gone = keeping.find(id),
     open = state.current.id === id;
   if (!gone) return null;
+  const interview = interviewOf(id);
+  dropInterview(id);
   keeping.drop(gone);
   if (open) {
     state.current = blank();
@@ -494,6 +625,7 @@ export function deleteCase(id) {
   paint();
   const undo = () => {
     keeping.again(id);
+    if (interview) keepInterview(id, interview);
     if (kept) keeping.restore(gone, Math.max(0, at));
     if (open && isEmpty(state.current)) state.current = gone;
     else if (!kept && !state.loose.some(c => c.id === id))
@@ -531,13 +663,15 @@ export async function keepCase(id = state.current.id) {
 }
 /* Both return what is still there (keeping.js). The second takes out only what the first left behind. */
 /* The reports of issues go with the cases. reports: true when one could not be removed. */
-const withReports = async (erase, again) => {
+const withReports = async (erase, again, rest) => {
+  /* What is left of an earlier erase goes alone. A case that was begun since then stays, and its interview with it. */
+  if (!rest) dropInterviews();
   const gone = await dropReports(again),
     r = await erase;
   return { ...r, reports: !gone };
 };
 export const eraseAll = again => withReports(keeping.erase(), again),
-  eraseRest = () => withReports(keeping.erase({ rest: true }), true);
+  eraseRest = () => withReports(keeping.erase({ rest: true }), true, true);
 
 /* ---- what waits for a person ---- */
 /* The sheet for it (screens/Settle.jsx): 'conflict', 'review', or 'earlier' for the results that were looked at before. */

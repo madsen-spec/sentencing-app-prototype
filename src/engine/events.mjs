@@ -13,7 +13,7 @@
  *  - Lines for different offense numbers cannot have come from one drive, because two counts from one drive have the same earlier offenses. They are taken as separate drives, and the case says so.
  *
  * Read December 25, 2026: 42 Pa.C.S. § 9765; 75 Pa.C.S. §§ 3803, 3804, 3806; Commonwealth v. Hill, 238 A.3d 399 (Pa. 2020); Commonwealth v. Edwards, 256 A.3d 1130 (Pa. 2021); Vellon v. PennDOT, 292 A.3d 882
- * (Pa. 2023), with its concurrence. No citator was run. Which reading is right is for the attorney (review/repairs-2026-12-25/item-06.json). Which result comes first was decided on December 26, 2026 (B04, finding D14).
+ * (Pa. 2023), with its concurrence. No citator was run. Which reading is right is for the attorney.
  */
 import { Limits, Totals } from './index.mjs';
 import { duiPair } from './notes.mjs';

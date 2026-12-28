@@ -1,0 +1,232 @@
+/* The intake form (form/). The window, its head and its foot are those of intake/intake.css. */
+.fm-one {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.fm-one > .fm-side {
+  width: 100%;
+  max-width: 712px;
+  margin-inline: auto;
+}
+/* On a phone each entry has its own piece of the page, and the whole page comes when somebody asks for it. */
+.ci-split.fm-split {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.fm-split > .pv {
+  display: none;
+}
+.fm-page .pv {
+  height: min(420px, 70cqh);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+@media (min-width: 760px) and (min-height: 481px) {
+  .ci-split.fm-split {
+    grid-template: minmax(0, 1fr) / minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .fm-split > .pv {
+    display: block;
+  }
+  .ci-dialog .fm-split :is(.fm-whole, .fm-page) {
+    display: none;
+  }
+}
+.ci-dialog h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+.ci-dialog .fm-title {
+  font-size: 1.375rem;
+}
+.fm-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+.fm-fields > * {
+  grid-column: span 6;
+}
+.fm-fields > :is(.fm-n, .fm-grade, .fm-event) {
+  grid-column: span 2;
+}
+.fm-fields > .fm-date {
+  grid-column: span 6;
+}
+.fm-fields > :is(.fm-n, .fm-grade, .fm-event):has(.fm-look) {
+  grid-column: span 6;
+}
+.ci-dialog .fm-side section {
+  margin: 0;
+}
+.fm-row {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.fm-row .fm-fields :is(input, textarea) {
+  background: var(--bg);
+}
+/* The count, the grade and the event stand in one line. */
+.fm-row .fm-n {
+  order: 1;
+}
+.fm-row .fm-grade {
+  order: 2;
+}
+.fm-row .fm-event {
+  order: 3;
+}
+.fm-row .fm-cite {
+  order: 4;
+}
+.fm-row .fm-desc {
+  order: 5;
+}
+.fm-row .fm-date {
+  order: 6;
+}
+.fm-row:not(:has(.fm-n)) .fm-date {
+  order: 2;
+}
+.fm-clip {
+  display: block;
+  width: 100%;
+  margin-bottom: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: #fff;
+  background-repeat: no-repeat;
+}
+.fm-look {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--dep-bg);
+  font-size: 0.9375rem;
+}
+.fm-look p {
+  margin: 0;
+}
+.fm-look .chip {
+  margin: 2px 4px 2px 0;
+}
+.ci-dialog .fm-look .link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  text-align: left;
+}
+.fm-side .ci-field.lacks :is(input, textarea) {
+  border-color: var(--dep);
+  background: var(--bg);
+}
+.fm-asks {
+  display: grid;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.fm-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 12px;
+}
+.fm-asks .fm-ask + .fm-ask {
+  border-top: 1px solid var(--line);
+}
+.fm-fields .fm-ask {
+  border-radius: 16px;
+  background: var(--surface);
+}
+.fm-q {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.fm-q .fm-clip {
+  margin: 5px 0 0;
+}
+.fm-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  outline: none;
+}
+.fm-marks button {
+  min-width: 46px;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-weight: 600;
+  text-align: center;
+}
+.fm-marks button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.fm-ask .fm-look {
+  flex: 1 0 100%;
+  margin: 0;
+}
+.fm-empty {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.fm-empty li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 12px;
+}
+.fm-empty li + li {
+  border-top: 1px solid var(--line);
+}
+.fm-empty li > span {
+  flex: 1;
+  min-width: 0;
+}
+.ci-dialog .fm-empty .link {
+  flex: none;
+  min-height: 44px;
+}
+.fm-more {
+  display: grid;
+  gap: 12px;
+}
+.ci-dialog .ci-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, 1rem);
+}
+.fm-more .ci-field select {
+  background: var(--surface);
+}
+.ci-dialog .ci-foot .foot .link {
+  min-height: 44px;
+}
+@container ci (max-height: 30rem) and (max-width: 40rem) {
+  .fm-one {
+    display: block;
+  }
+}

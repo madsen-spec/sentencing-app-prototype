@@ -1,0 +1,1503 @@
+{
+ "schema": "colloquy.pa.intake/1",
+ "version": "PA-01",
+ "page": [
+  612,
+  792
+ ],
+ "markers": [
+  [
+   30,
+   29
+  ],
+  [
+   582,
+   29
+  ],
+  [
+   582,
+   763
+  ],
+  [
+   30,
+   763
+  ]
+ ],
+ "codes": [
+  [
+   493,
+   24,
+   "110100101101001"
+  ],
+  [
+   50,
+   758,
+   "101110010001011"
+  ]
+ ],
+ "groups": {
+  "01": "Client and case",
+  "02": "Charges as filed",
+  "03": "Earlier matters",
+  "04": "Private screening",
+  "05": "Case details and follow-up"
+ },
+ "fields": [
+  {
+   "key": "client",
+   "label": "Client name or alias",
+   "section": "01",
+   "kind": "text",
+   "box": [
+    29,
+    94,
+    210,
+    20.5
+   ],
+   "max": 36,
+   "size": 10.3
+  },
+  {
+   "key": "dob",
+   "label": "Date of birth",
+   "section": "01",
+   "kind": "date",
+   "box": [
+    243,
+    94,
+    88,
+    20.5
+   ],
+   "max": 10,
+   "size": 10.3
+  },
+  {
+   "key": "phone",
+   "label": "Safe phone",
+   "section": "01",
+   "kind": "phone",
+   "box": [
+    335,
+    94,
+    128,
+    20.5
+   ],
+   "max": 18,
+   "size": 10.3
+  },
+  {
+   "key": "ref",
+   "label": "Office reference",
+   "section": "01",
+   "kind": "id",
+   "box": [
+    467,
+    94,
+    116,
+    20.5
+   ],
+   "max": 18,
+   "size": 10.3
+  },
+  {
+   "key": "contact",
+   "label": "Safe email or contact instructions",
+   "section": "01",
+   "kind": "text",
+   "box": [
+    29,
+    127,
+    205,
+    20.5
+   ],
+   "max": 37,
+   "size": 9.2
+  },
+  {
+   "key": "language",
+   "label": "Language / interpreter",
+   "section": "01",
+   "kind": "text",
+   "box": [
+    238,
+    127,
+    104,
+    20.5
+   ],
+   "max": 17,
+   "size": 10.3
+  },
+  {
+   "key": "job",
+   "label": "Work role, employer and professional licenses",
+   "section": "01",
+   "kind": "text",
+   "box": [
+    346,
+    127,
+    237,
+    20.5
+   ],
+   "max": 40,
+   "size": 10.3
+  },
+  {
+   "key": "county",
+   "label": "County and court",
+   "section": "01",
+   "kind": "text",
+   "box": [
+    29,
+    160,
+    99,
+    20.5
+   ],
+   "max": 16,
+   "size": 9.5
+  },
+  {
+   "key": "docket",
+   "label": "Docket number",
+   "section": "01",
+   "kind": "id",
+   "box": [
+    132,
+    160,
+    161,
+    20.5
+   ],
+   "max": 26,
+   "size": 9.6
+  },
+  {
+   "key": "otn",
+   "label": "OTN",
+   "section": "01",
+   "kind": "id",
+   "box": [
+    297,
+    160,
+    81,
+    20.5
+   ],
+   "max": 13,
+   "size": 9.6
+  },
+  {
+   "key": "filing",
+   "label": "Complaint, information or other filing and date",
+   "section": "01",
+   "kind": "text",
+   "box": [
+    382,
+    160,
+    117,
+    20.5
+   ],
+   "max": 21,
+   "size": 9.3
+  },
+  {
+   "key": "taken",
+   "label": "Intake date",
+   "section": "01",
+   "kind": "date",
+   "box": [
+    503,
+    160,
+    80,
+    20.5
+   ],
+   "max": 10,
+   "size": 10.3
+  },
+  {
+   "key": "arrest",
+   "label": "Arrest date and time (ET)",
+   "section": "01",
+   "kind": "datetime",
+   "box": [
+    29,
+    193,
+    122,
+    20.5
+   ],
+   "max": 18,
+   "size": 9.7
+  },
+  {
+   "key": "bail",
+   "label": "Bail, holds and custody start",
+   "section": "01",
+   "kind": "text",
+   "box": [
+    155,
+    193,
+    145,
+    20.5
+   ],
+   "max": 24,
+   "size": 10.3
+  },
+  {
+   "key": "next",
+   "label": "Next event and date",
+   "section": "01",
+   "kind": "text",
+   "box": [
+    304,
+    193,
+    111,
+    20.5
+   ],
+   "max": 18,
+   "size": 10.3
+  },
+  {
+   "key": "hearing",
+   "label": "Plea hearing",
+   "section": "01",
+   "kind": "date",
+   "box": [
+    419,
+    193,
+    80,
+    20.5
+   ],
+   "max": 10,
+   "size": 10.3
+  },
+  {
+   "key": "sentence",
+   "label": "Sentencing",
+   "section": "01",
+   "kind": "date",
+   "box": [
+    503,
+    193,
+    80,
+    20.5
+   ],
+   "max": 10,
+   "size": 10.3
+  },
+  {
+   "key": "total",
+   "label": "Total number of filed counts, including any extra rows",
+   "section": "02",
+   "kind": "integer",
+   "box": [
+    553.5,
+    220.5,
+    30,
+    17
+   ],
+   "max": 3,
+   "size": 10.3
+  },
+  {
+   "key": "c1_n",
+   "label": "Charge 1 | Filed count number",
+   "section": "02",
+   "kind": "integer",
+   "box": [
+    28.7,
+    256.5,
+    28.6,
+    19
+   ],
+   "max": 3,
+   "size": 10.4
+  },
+  {
+   "key": "c1_date",
+   "label": "Charge 1 | Offense date",
+   "section": "02",
+   "kind": "date",
+   "box": [
+    60.7,
+    256.5,
+    82.6,
+    19
+   ],
+   "max": 10,
+   "size": 10.1
+  },
+  {
+   "key": "c1_cite",
+   "label": "Charge 1 | Full citation including subsection",
+   "section": "02",
+   "kind": "cite",
+   "box": [
+    146.7,
+    256.5,
+    133.6,
+    19
+   ],
+   "max": 22,
+   "size": 9.7
+  },
+  {
+   "key": "c1_grade",
+   "label": "Charge 1 | Grade as printed",
+   "section": "02",
+   "kind": "grade",
+   "box": [
+    283.7,
+    256.5,
+    38.6,
+    19
+   ],
+   "max": 5,
+   "size": 10
+  },
+  {
+   "key": "c1_event",
+   "label": "Charge 1 | Incident letter A to E",
+   "section": "02",
+   "kind": "event",
+   "box": [
+    325.7,
+    256.5,
+    30.6,
+    19
+   ],
+   "max": 1,
+   "size": 10
+  },
+  {
+   "key": "c1_desc",
+   "label": "Charge 1 | Name and key facts, including inchoate status",
+   "section": "02",
+   "kind": "text",
+   "box": [
+    359.7,
+    256.5,
+    223.6,
+    19
+   ],
+   "max": 39,
+   "size": 9.7
+  },
+  {
+   "key": "c2_n",
+   "label": "Charge 2 | Filed count number",
+   "section": "02",
+   "kind": "integer",
+   "box": [
+    28.7,
+    278.5,
+    28.6,
+    19
+   ],
+   "max": 3,
+   "size": 10.4
+  },
+  {
+   "key": "c2_date",
+   "label": "Charge 2 | Offense date",
+   "section": "02",
+   "kind": "date",
+   "box": [
+    60.7,
+    278.5,
+    82.6,
+    19
+   ],
+   "max": 10,
+   "size": 10.1
+  },
+  {
+   "key": "c2_cite",
+   "label": "Charge 2 | Full citation including subsection",
+   "section": "02",
+   "kind": "cite",
+   "box": [
+    146.7,
+    278.5,
+    133.6,
+    19
+   ],
+   "max": 22,
+   "size": 9.7
+  },
+  {
+   "key": "c2_grade",
+   "label": "Charge 2 | Grade as printed",
+   "section": "02",
+   "kind": "grade",
+   "box": [
+    283.7,
+    278.5,
+    38.6,
+    19
+   ],
+   "max": 5,
+   "size": 10
+  },
+  {
+   "key": "c2_event",
+   "label": "Charge 2 | Incident letter A to E",
+   "section": "02",
+   "kind": "event",
+   "box": [
+    325.7,
+    278.5,
+    30.6,
+    19
+   ],
+   "max": 1,
+   "size": 10
+  },
+  {
+   "key": "c2_desc",
+   "label": "Charge 2 | Name and key facts, including inchoate status",
+   "section": "02",
+   "kind": "text",
+   "box": [
+    359.7,
+    278.5,
+    223.6,
+    19
+   ],
+   "max": 39,
+   "size": 9.7
+  },
+  {
+   "key": "c3_n",
+   "label": "Charge 3 | Filed count number",
+   "section": "02",
+   "kind": "integer",
+   "box": [
+    28.7,
+    300.5,
+    28.6,
+    19
+   ],
+   "max": 3,
+   "size": 10.4
+  },
+  {
+   "key": "c3_date",
+   "label": "Charge 3 | Offense date",
+   "section": "02",
+   "kind": "date",
+   "box": [
+    60.7,
+    300.5,
+    82.6,
+    19
+   ],
+   "max": 10,
+   "size": 10.1
+  },
+  {
+   "key": "c3_cite",
+   "label": "Charge 3 | Full citation including subsection",
+   "section": "02",
+   "kind": "cite",
+   "box": [
+    146.7,
+    300.5,
+    133.6,
+    19
+   ],
+   "max": 22,
+   "size": 9.7
+  },
+  {
+   "key": "c3_grade",
+   "label": "Charge 3 | Grade as printed",
+   "section": "02",
+   "kind": "grade",
+   "box": [
+    283.7,
+    300.5,
+    38.6,
+    19
+   ],
+   "max": 5,
+   "size": 10
+  },
+  {
+   "key": "c3_event",
+   "label": "Charge 3 | Incident letter A to E",
+   "section": "02",
+   "kind": "event",
+   "box": [
+    325.7,
+    300.5,
+    30.6,
+    19
+   ],
+   "max": 1,
+   "size": 10
+  },
+  {
+   "key": "c3_desc",
+   "label": "Charge 3 | Name and key facts, including inchoate status",
+   "section": "02",
+   "kind": "text",
+   "box": [
+    359.7,
+    300.5,
+    223.6,
+    19
+   ],
+   "max": 39,
+   "size": 9.7
+  },
+  {
+   "key": "c4_n",
+   "label": "Charge 4 | Filed count number",
+   "section": "02",
+   "kind": "integer",
+   "box": [
+    28.7,
+    322.5,
+    28.6,
+    19
+   ],
+   "max": 3,
+   "size": 10.4
+  },
+  {
+   "key": "c4_date",
+   "label": "Charge 4 | Offense date",
+   "section": "02",
+   "kind": "date",
+   "box": [
+    60.7,
+    322.5,
+    82.6,
+    19
+   ],
+   "max": 10,
+   "size": 10.1
+  },
+  {
+   "key": "c4_cite",
+   "label": "Charge 4 | Full citation including subsection",
+   "section": "02",
+   "kind": "cite",
+   "box": [
+    146.7,
+    322.5,
+    133.6,
+    19
+   ],
+   "max": 22,
+   "size": 9.7
+  },
+  {
+   "key": "c4_grade",
+   "label": "Charge 4 | Grade as printed",
+   "section": "02",
+   "kind": "grade",
+   "box": [
+    283.7,
+    322.5,
+    38.6,
+    19
+   ],
+   "max": 5,
+   "size": 10
+  },
+  {
+   "key": "c4_event",
+   "label": "Charge 4 | Incident letter A to E",
+   "section": "02",
+   "kind": "event",
+   "box": [
+    325.7,
+    322.5,
+    30.6,
+    19
+   ],
+   "max": 1,
+   "size": 10
+  },
+  {
+   "key": "c4_desc",
+   "label": "Charge 4 | Name and key facts, including inchoate status",
+   "section": "02",
+   "kind": "text",
+   "box": [
+    359.7,
+    322.5,
+    223.6,
+    19
+   ],
+   "max": 39,
+   "size": 9.7
+  },
+  {
+   "key": "c5_n",
+   "label": "Charge 5 | Filed count number",
+   "section": "02",
+   "kind": "integer",
+   "box": [
+    28.7,
+    344.5,
+    28.6,
+    19
+   ],
+   "max": 3,
+   "size": 10.4
+  },
+  {
+   "key": "c5_date",
+   "label": "Charge 5 | Offense date",
+   "section": "02",
+   "kind": "date",
+   "box": [
+    60.7,
+    344.5,
+    82.6,
+    19
+   ],
+   "max": 10,
+   "size": 10.1
+  },
+  {
+   "key": "c5_cite",
+   "label": "Charge 5 | Full citation including subsection",
+   "section": "02",
+   "kind": "cite",
+   "box": [
+    146.7,
+    344.5,
+    133.6,
+    19
+   ],
+   "max": 22,
+   "size": 9.7
+  },
+  {
+   "key": "c5_grade",
+   "label": "Charge 5 | Grade as printed",
+   "section": "02",
+   "kind": "grade",
+   "box": [
+    283.7,
+    344.5,
+    38.6,
+    19
+   ],
+   "max": 5,
+   "size": 10
+  },
+  {
+   "key": "c5_event",
+   "label": "Charge 5 | Incident letter A to E",
+   "section": "02",
+   "kind": "event",
+   "box": [
+    325.7,
+    344.5,
+    30.6,
+    19
+   ],
+   "max": 1,
+   "size": 10
+  },
+  {
+   "key": "c5_desc",
+   "label": "Charge 5 | Name and key facts, including inchoate status",
+   "section": "02",
+   "kind": "text",
+   "box": [
+    359.7,
+    344.5,
+    223.6,
+    19
+   ],
+   "max": 39,
+   "size": 9.7
+  },
+  {
+   "key": "prs",
+   "section": "03",
+   "label": "Prior record score, if known",
+   "kind": "radio",
+   "boxes": {
+    "0": [
+     290.25,
+     374.25,
+     11.5,
+     11.5
+    ],
+    "1": [
+     317.25,
+     374.25,
+     11.5,
+     11.5
+    ],
+    "2": [
+     344.25,
+     374.25,
+     11.5,
+     11.5
+    ],
+    "3": [
+     371.25,
+     374.25,
+     11.5,
+     11.5
+    ],
+    "4": [
+     398.25,
+     374.25,
+     11.5,
+     11.5
+    ],
+    "unknown": [
+     425.25,
+     374.25,
+     11.5,
+     11.5
+    ]
+   },
+   "options": {
+    "0": "0",
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "unknown": "?"
+   }
+  },
+  {
+   "key": "basis",
+   "label": "Source for the prior record score",
+   "section": "03",
+   "kind": "text",
+   "box": [
+    497,
+    371,
+    87,
+    17
+   ],
+   "max": 14,
+   "size": 9.7
+  },
+  {
+   "key": "p1_charge",
+   "label": "Prior 1 | Jurisdiction, charge and grade",
+   "section": "03",
+   "kind": "text",
+   "box": [
+    28.7,
+    407.5,
+    160.6,
+    19
+   ],
+   "max": 28,
+   "size": 9.6
+  },
+  {
+   "key": "p1_date",
+   "label": "Prior 1 | Prior offense date",
+   "section": "03",
+   "kind": "date",
+   "box": [
+    192.7,
+    407.5,
+    82.6,
+    19
+   ],
+   "max": 10,
+   "size": 10.1
+  },
+  {
+   "key": "p1_outcome",
+   "label": "Prior 1 | Outcome, ARD or other diversion and date",
+   "section": "03",
+   "kind": "text",
+   "box": [
+    278.7,
+    407.5,
+    152.6,
+    19
+   ],
+   "max": 25,
+   "size": 9.6
+  },
+  {
+   "key": "p1_release",
+   "label": "Prior 1 | Sentence and release date",
+   "section": "03",
+   "kind": "text",
+   "box": [
+    434.7,
+    407.5,
+    148.6,
+    19
+   ],
+   "max": 25,
+   "size": 9.6
+  },
+  {
+   "key": "p2_charge",
+   "label": "Prior 2 | Jurisdiction, charge and grade",
+   "section": "03",
+   "kind": "text",
+   "box": [
+    28.7,
+    429.5,
+    160.6,
+    19
+   ],
+   "max": 28,
+   "size": 9.6
+  },
+  {
+   "key": "p2_date",
+   "label": "Prior 2 | Prior offense date",
+   "section": "03",
+   "kind": "date",
+   "box": [
+    192.7,
+    429.5,
+    82.6,
+    19
+   ],
+   "max": 10,
+   "size": 10.1
+  },
+  {
+   "key": "p2_outcome",
+   "label": "Prior 2 | Outcome, ARD or other diversion and date",
+   "section": "03",
+   "kind": "text",
+   "box": [
+    278.7,
+    429.5,
+    152.6,
+    19
+   ],
+   "max": 25,
+   "size": 9.6
+  },
+  {
+   "key": "p2_release",
+   "label": "Prior 2 | Sentence and release date",
+   "section": "03",
+   "kind": "text",
+   "box": [
+    434.7,
+    429.5,
+    148.6,
+    19
+   ],
+   "max": 25,
+   "size": 9.6
+  },
+  {
+   "key": "citizen",
+   "section": "04",
+   "label": "U.S. citizen",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     151.35,
+     492.5,
+     11.3,
+     11.3
+    ],
+    "no": [
+     171.35,
+     492.5,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     191.35,
+     492.5,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "firearm",
+   "section": "04",
+   "label": "Owns or keeps guns",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     151.35,
+     510.8,
+     11.3,
+     11.3
+    ],
+    "no": [
+     171.35,
+     510.8,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     191.35,
+     510.8,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "permit",
+   "section": "04",
+   "label": "License to carry",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     151.35,
+     529.1,
+     11.3,
+     11.3
+    ],
+    "no": [
+     171.35,
+     529.1,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     191.35,
+     529.1,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "cdl",
+   "section": "04",
+   "label": "Commercial driver / CDL",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     151.35,
+     547.4,
+     11.3,
+     11.3
+    ],
+    "no": [
+     171.35,
+     547.4,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     191.35,
+     547.4,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "order",
+   "section": "04",
+   "label": "PFA or alleged breach",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     151.35,
+     565.7,
+     11.3,
+     11.3
+    ],
+    "no": [
+     171.35,
+     565.7,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     191.35,
+     565.7,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "children",
+   "section": "04",
+   "label": "Child work, volunteer, foster",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     339.35,
+     492.5,
+     11.3,
+     11.3
+    ],
+    "no": [
+     359.35,
+     492.5,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     379.35,
+     492.5,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "family",
+   "section": "04",
+   "label": "Custody case or order",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     339.35,
+     510.8,
+     11.3,
+     11.3
+    ],
+    "no": [
+     359.35,
+     510.8,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     379.35,
+     510.8,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "licensed",
+   "section": "04",
+   "label": "Licensed or regulated job",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     339.35,
+     529.1,
+     11.3,
+     11.3
+    ],
+    "no": [
+     359.35,
+     529.1,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     379.35,
+     529.1,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "elder",
+   "section": "04",
+   "label": "Health or elder care job",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     339.35,
+     547.4,
+     11.3,
+     11.3
+    ],
+    "no": [
+     359.35,
+     547.4,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     379.35,
+     547.4,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "publicjob",
+   "section": "04",
+   "label": "Public employee",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     339.35,
+     565.7,
+     11.3,
+     11.3
+    ],
+    "no": [
+     359.35,
+     565.7,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     379.35,
+     565.7,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "military",
+   "section": "04",
+   "label": "Military, Guard or Reserve",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     527.35,
+     492.5,
+     11.3,
+     11.3
+    ],
+    "no": [
+     547.35,
+     492.5,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     567.35,
+     492.5,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "housing",
+   "section": "04",
+   "label": "Public housing / benefits",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     527.35,
+     510.8,
+     11.3,
+     11.3
+    ],
+    "no": [
+     547.35,
+     510.8,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     567.35,
+     510.8,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "dui",
+   "section": "04",
+   "label": "Prior DUI or DUI diversion",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     527.35,
+     529.1,
+     11.3,
+     11.3
+    ],
+    "no": [
+     547.35,
+     529.1,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     567.35,
+     529.1,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "violent",
+   "section": "04",
+   "label": "Prior violent conviction",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     527.35,
+     547.4,
+     11.3,
+     11.3
+    ],
+    "no": [
+     547.35,
+     547.4,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     567.35,
+     547.4,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "sexual",
+   "section": "04",
+   "label": "Prior sex conviction",
+   "kind": "radio",
+   "boxes": {
+    "yes": [
+     527.35,
+     565.7,
+     11.3,
+     11.3
+    ],
+    "no": [
+     547.35,
+     565.7,
+     11.3,
+     11.3
+    ],
+    "unknown": [
+     567.35,
+     565.7,
+     11.3,
+     11.3
+    ]
+   },
+   "options": {
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "key": "bac",
+   "label": "BAC exactly as shown, including the decimal",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    29,
+    617,
+    72,
+    21.5
+   ],
+   "max": 10,
+   "size": 11.4
+  },
+  {
+   "key": "duifacts",
+   "label": "Test or refusal, time, count",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    105,
+    617,
+    126,
+    21.5
+   ],
+   "max": 21,
+   "size": 9.6
+  },
+  {
+   "key": "drive",
+   "label": "Crash, injury, minors or CDL",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    235,
+    617,
+    144,
+    21.5
+   ],
+   "max": 24,
+   "size": 10.3
+  },
+  {
+   "key": "victim",
+   "label": "Victim age, relationship, weapon or other facts",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    383,
+    617,
+    200,
+    21.5
+   ],
+   "max": 34,
+   "size": 10.3
+  },
+  {
+   "key": "grounds",
+   "label": "Substance, weight, value, loss or other grading facts",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    29,
+    651,
+    279,
+    21.5
+   ],
+   "max": 48,
+   "size": 10.3
+  },
+  {
+   "key": "supervision",
+   "label": "Pending cases, prior history, probation or parole",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    312,
+    651,
+    271,
+    21.5
+   ],
+   "max": 46,
+   "size": 10.3
+  },
+  {
+   "key": "urgent",
+   "label": "Orders, notices, service times, deadlines and proof",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    29,
+    685,
+    287,
+    21.5
+   ],
+   "max": 49,
+   "size": 10.3
+  },
+  {
+   "key": "follow",
+   "label": "Screening details, volunteer roles or missing records",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    320,
+    685,
+    263,
+    21.5
+   ],
+   "max": 45,
+   "size": 10.3
+  },
+  {
+   "key": "offer",
+   "label": "Plea offer, changes by count and proposed terms",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    29,
+    719,
+    319,
+    21.5
+   ],
+   "max": 55,
+   "size": 10.3
+  },
+  {
+   "key": "goals",
+   "label": "Client priorities or questions for counsel",
+   "section": "05",
+   "kind": "text",
+   "box": [
+    352,
+    719,
+    231,
+    21.5
+   ],
+   "max": 39,
+   "size": 10.3
+  }
+ ],
+ "pdf": "1070eb7073013bb951b47deba5f31f8c0bb77502ea2d081810c9e55dc1ea68fd"
+}

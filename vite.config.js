@@ -3,6 +3,8 @@ import crypto from 'node:crypto';
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { releasePrint, versionsPlugin } from './tools/prints.mjs';
+import { readerPlugin } from './tools/reader-plugin.mjs';
+const READER = JSON.parse(fs.readFileSync('reader/lock.json', 'utf8')).id;
 const { version } = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 /* The calculator's modules were written for a page and for Node. In a bundle they must take their browser branch and attach to `self`. */
 const engine = {
@@ -46,6 +48,7 @@ const webTest = {
         .readdirSync('dist-web', { recursive: true, withFileTypes: true })
         .filter(f => f.isFile() && !/\.woff$|^(sw\.js|version\.json)$/.test(f.name))
         .map(f => (f.parentPath + '/' + f.name).replace(/\\/g, '/').replace(/^dist-web\//, ''))
+        .filter(f => !f.startsWith('reader/')) // 119 MB, which come over when a reader is first used (src/reader/files.mjs)
         .sort(),
       page = fs.readFileSync('dist-web/index.html', 'utf8'),
       worker = fs.readFileSync('web/sw.js', 'utf8'),
@@ -54,6 +57,7 @@ const webTest = {
     fs.writeFileSync(
       'dist-web/sw.js',
       worker
+        .replace("'READER'", `'colloquy2-${'reader-' + READER}'`)
         .replace("'KEY'", `'colloquy2-${hash.digest('hex').slice(0, 12)}'`)
         .replace("['FILES']", JSON.stringify(['./', ...files.filter(f => f !== 'index.html')]))
         .replace("['MAIN']", JSON.stringify(files.filter(f => f.startsWith('assets/') && page.includes(f)))),
@@ -72,6 +76,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     engine,
     versionsPlugin(import.meta.dirname),
+    readerPlugin(mode, import.meta.dirname),
     preact(),
     ...(mode === 'web' ? [webTest] : []),
   ],

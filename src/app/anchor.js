@@ -73,12 +73,27 @@ const due = new Map();
 let timer = 0,
   frame = 0,
   hand = null;
+/* The controls of the page that have the same name as this one. */
+const alike = el => {
+  const name = e => e.getAttribute('aria-label') || e.textContent.trim().slice(0, 90),
+    is = name(el);
+  return is ? [...document.querySelectorAll('main ' + el.localName)].filter(e => name(e) === is) : [];
+};
 /* The control that was used last. */
 export const used = () => hand && hand.el;
 export const touch = el => {
-  hand = { el, seen: inView(el), room: room() };
+  hand = { el, seen: inView(el), room: room(), nth: alike(el).indexOf(el) };
   clearTimeout(timer);
   timer = setTimeout(settle, 120);
+};
+/* Where two columns become one, or one becomes two, the parts of the page are drawn anew. The control is then found again by its id, or else by its name, and the focus goes back to it. */
+const again = () => {
+  if (!hand || hand.el.isConnected) return;
+  const { id } = hand.el.dataset,
+    el = id ? document.querySelector(`main [data-id="${CSS.escape(id)}"]`) : hand.nth >= 0 && alike(hand.el)[hand.nth];
+  if (!el) return;
+  hand.el = el;
+  if (document.activeElement === document.body) el.focus({ preventScroll: true });
 };
 /* It is gone with the part of the page that a turn took away, and the focus with it. */
 export const lost = () => (hand && !hand.el.isConnected && document.activeElement === document.body ? hand.el : null);
@@ -140,6 +155,7 @@ export function refit(all) {
     frame = left && requestAnimationFrame(() => run(left - 1));
   };
   cancelAnimationFrame(frame);
+  again();
   run(3);
   if (hand) hand.room = room();
 }

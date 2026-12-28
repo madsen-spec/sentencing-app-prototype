@@ -1,12 +1,16 @@
 /* Item 8 [D07, D16]. Two windows of one browser write to one store, and a later version of the app opens an old case. Every barrier is one that the test controls (windows.mjs). */
-import { charge, demo, seed, kept, toPlea, AGG, THEFT, RETAIL } from './kit.mjs';
+import { charge, demo, openScore, seed, kept, toPlea, unfold, unfoldSheet, AGG, THEFT, RETAIL } from './kit.mjs';
 import * as W from './windows.mjs';
 const { LABEL, two, rest, stored, words, until, hold, go, free } = W;
 
-const shows = async p => ({
-  label: await p.locator(LABEL).inputValue(),
-  prs: (await p.locator('.case .prs button[aria-checked=true]').innerText()).trim(),
-});
+/* The five scores of a case that has one stand behind the score itself since December 28, 2026. */
+const shows = async p => {
+  await openScore(p);
+  return {
+    label: await p.locator(LABEL).inputValue(),
+    prs: (await p.locator('.case .prs button[aria-checked=true]').innerText()).trim(),
+  };
+};
 const both = { label: 'DEMO ONLY', prs: '1' },
   says = x => ({ label: x.label, prs: x.prs });
 
@@ -26,7 +30,10 @@ export default ({ test, open, tab, row, court, url, assert, close, keepIt, pdf, 
     await tab(b, 'Case');
     return [a, b];
   };
-  const setScore = (p, n) => p.locator('.case .prs button').nth(n).click();
+  const setScore = async (p, n) => {
+    await openScore(p);
+    await p.locator('.case .prs button').nth(n).click();
+  };
   const setLabel = (p, t = 'DEMO ONLY') => p.locator(LABEL).fill(t);
   const settled = async (a, b, why, want = both) => {
     assert.deepEqual(says(await stored(a)), want, why + ': stored');
@@ -64,8 +71,9 @@ export default ({ test, open, tab, row, court, url, assert, close, keepIt, pdf, 
       const gaps = [];
       let near = 0;
       for (let i = 0; i < 12 && near < 3; i++) {
-        const [a, b] = await pair(),
-          t = Date.now() + 250,
+        const [a, b] = await pair();
+        await openScore(a);
+        const t = Date.now() + 250,
           later = t + [10, 60, 110][near],
           [x, y] = await Promise.all([
             edit(a, 'score', order === 'score first' ? t : later),
@@ -403,6 +411,7 @@ export default ({ test, open, tab, row, court, url, assert, close, keepIt, pdf, 
       .getByRole('button', { name: /Remove/ })
       .first()
       .click();
+    await unfold(b, 'facts');
     await b.getByRole('switch', { name: /Attempt/ }).check();
     await go(a);
     await rest(300);
@@ -613,6 +622,8 @@ export default ({ test, open, tab, row, court, url, assert, close, keepIt, pdf, 
     assert.match(await words(p, '.case .totals'), /Not calculated, so not in these totals: Retail theft/);
     await row(p, 'Client summary').click();
     await p.locator('.sheet .btn', { hasText: /^Save test PDF$/ }).waitFor();
+    assert.match(await words(p, '.sheet'), /Charges\s+1 in the PDF, 1 not calculated \(Retail theft/);
+    await unfoldSheet(p);
     assert.match(
       await words(p, '.sheet'),
       /In the PDF: 1[\s\S]*Aggravated assault[\s\S]*Not calculated: 1[\s\S]*Retail theft/,

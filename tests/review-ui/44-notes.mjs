@@ -29,7 +29,7 @@ export default ({ test, open, tab, find, court, close, assert }) => {
       if (await p.locator('.detail .back').count()) await p.locator('.detail .back').click();
       await p.locator(`.line-main[data-id=${uid}]`).click();
       await p.waitForSelector('.detail');
-      /* The dots between the parts are drawn, not written. */
+      /* The dots between the parts are drawn, not written. Since December 28, 2026 the line has the grade and the gravity score too, which stood in a table of their own. */
       const seen = (await p.locator('.detail .where > span').allInnerTexts()).map(flat).join(' · '),
         name = flat(await p.locator('.detail h1').getAttribute('aria-label'));
       await p.locator('.detail .back').click();
@@ -41,7 +41,10 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     await seed(p, copied());
     await tab(p, 'Case');
     let h = await heading(p, 'b2');
-    assert.equal(h.seen, '75 Pa.C.S. § 3802(c) · Offer, charge 2 as filed · 2 of 3 in the offer');
+    assert.equal(
+      h.seen,
+      '75 Pa.C.S. § 3802(c) · M-1 · Gravity score 9 · Offer, charge 2 as filed · 2 of 3 in the offer',
+    );
     assert.equal(
       h.name,
       'Offer, charge 2 as filed, 2 of 3 in the offer, DUI, Highest rate of alcohol: BAC at least .16 (2nd offense)',
@@ -49,10 +52,17 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     /* Charge 1 leaves the offer. The two that stay keep the numbers they were filed under. */
     await p.locator('[data-id=out-b1]').click(); // on the row itself since the repair of December 27 [C06]
     h = await heading(p, 'b2');
-    assert.equal(h.seen, '75 Pa.C.S. § 3802(c) · Offer, charge 2 as filed · 1 of 2 in the offer');
+    assert.equal(
+      h.seen,
+      '75 Pa.C.S. § 3802(c) · M-1 · Gravity score 9 · Offer, charge 2 as filed · 1 of 2 in the offer',
+    );
     assert.match(h.name, /^Offer, charge 2 as filed, 1 of 2 in the offer, DUI, /);
     h = await heading(p, 'b3');
-    assert.equal(h.seen, '18 Pa.C.S. § 3929(a)(1) · Offer, charge 3 as filed · 2 of 2 in the offer');
+    /* Since December 28, 2026 every charge names its grade and gravity score at the top, not only one that has no choice of a grade further down. */
+    assert.equal(
+      h.seen,
+      '18 Pa.C.S. § 3929(a)(1) · F-3 · Gravity score 7 · Offer, charge 3 as filed · 2 of 2 in the offer',
+    );
     assert.match(h.name, /^Offer, charge 3 as filed, 2 of 2 in the offer, Retail theft, /);
     /* The same after a reload, and Undo gives the place back. */
     await p.waitForTimeout(400);
@@ -63,7 +73,7 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     /* The other side has its own words. */
     await p.locator('.segmented').getByText('As charged').click();
     h = await heading(p, 'a2');
-    assert.equal(h.seen, '75 Pa.C.S. § 3802(c) · As charged, charge 2 · 2 of 3');
+    assert.equal(h.seen, '75 Pa.C.S. § 3802(c) · M-1 · Gravity score 9 · As charged, charge 2 · 2 of 3');
     assert.match(h.name, /^As charged, charge 2, 2 of 3, DUI, /);
     await close(p);
   });
@@ -78,10 +88,16 @@ export default ({ test, open, tab, find, court, close, assert }) => {
       }),
     );
     let h = await heading(p, 'b1');
-    assert.equal(h.seen, '75 Pa.C.S. § 3802(c) · Offer, charge 2 as filed · Count 7 · 1 of 2 in the offer');
+    assert.equal(
+      h.seen,
+      '75 Pa.C.S. § 3802(c) · M-1 · Gravity score 9 · Offer, charge 2 as filed · Count 7 · 1 of 2 in the offer',
+    );
     assert.match(h.name, /^Offer, original count 7, 1 of 2 in the offer, DUI, /);
     h = await heading(p, 'b2');
-    assert.equal(h.seen, '18 Pa.C.S. § 3921(a) · Offer, charge 4, not on the charges as filed · 2 of 2 in the offer');
+    assert.equal(
+      h.seen,
+      '18 Pa.C.S. § 3921(a) · F-3 · Gravity score 8 · Offer, charge 4, not on the charges as filed · 2 of 2 in the offer',
+    );
     assert.match(
       h.name,
       /^Offer, charge 4, not on the charges as filed, 2 of 2 in the offer, Theft by unlawful taking/,
@@ -93,7 +109,7 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     const p = await open();
     await seed(p, demo({ charges: [charge('a1', DUI)] }));
     const h = await heading(p, 'a1');
-    assert.equal(h.seen, '75 Pa.C.S. § 3802(c) · Charge 1');
+    assert.equal(h.seen, '75 Pa.C.S. § 3802(c) · M-1 · Gravity score 9 · Charge 1');
     assert.match(h.name, /^Charge 1, DUI, /);
     await close(p);
   });
@@ -115,13 +131,13 @@ export default ({ test, open, tab, find, court, close, assert }) => {
       return t;
     });
     assert.match(flat(copy), /4–7 months.*Unofficial AI test\. .*Do not rely on this in a case\./);
-    /* It stands before the controls, so a picture of the answer has it. */
+    /* It stands inside the box of the answer and before every control under it, so a picture of the answer has it. Since December 28, 2026 the numbers of the score stand above the answer, and the five ranges to compare come after it. */
     const at = s =>
       p
         .locator(s)
         .first()
         .evaluate(e => e.getBoundingClientRect().top);
-    assert.ok((await at('.detail .hero .stamp')) < (await at('.detail .hero .prs')));
+    assert.ok((await at('.detail .hero .stamp')) < (await at('.detail [data-part=scores]')));
     await p.locator('.detail .back').click();
     await p.getByRole('button', { name: /^What the offer changes/ }).click();
     await p.waitForSelector('.sheet');
@@ -237,7 +253,7 @@ export default ({ test, open, tab, find, court, close, assert }) => {
       /Review the selected details before saving or exporting\. Previously downloaded copies remain separate\./,
     );
     /* It stands ahead of the list, not at the end. */
-    assert.ok(t.indexOf('Review the selected details') < t.indexOf('Contents'));
+    assert.ok(t.indexOf('Review the selected details') < t.indexOf('What is in it'));
     assert.ok(await kept(p));
     await close(p);
   });

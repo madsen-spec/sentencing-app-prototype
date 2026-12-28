@@ -1,0 +1,155 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 1,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.06701,
+     0.358119,
+     0.751078,
+     0.370025
+    ],
+    "excerpt": "1         18 § 2701 §§ A1                    M2               Simple Assault                           01/02/2020",
+    "fields": {},
+    "line_end": 7,
+    "line_start": 7,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "1",
+   "offense_date": "01/02/2020",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065784,
+     0.393472,
+     0.751078,
+     0.405379
+    ],
+    "excerpt": "2        18 § 2701 §§ A1                    M2               Simple Assault                           01/02/2020",
+    "fields": {},
+    "line_end": 8,
+    "line_start": 8,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "2",
+   "offense_date": "01/02/2020",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Harassment",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065915,
+     0.428826,
+     0.751078,
+     0.44053
+    ],
+    "excerpt": "3        18 § 2709 §§ A1                    S                 Harassment                               01/02/2020",
+    "fields": {},
+    "line_end": 9,
+    "line_start": 9,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "S",
+   "group": "mdj_docket:1",
+   "id": "p1-r3",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "3",
+   "offense_date": "01/02/2020",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2709",
+   "subsection": "A1",
+   "title": "18"
+  }
+ ],
+ "flags": [],
+ "groups": [
+  {
+   "flags": [],
+   "group": "mdj_docket:1",
+   "known_quantity_subtotal": 3,
+   "printed_quantity_sum": null,
+   "provisional_row_count": 0,
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "represented_quantity": 3,
+   "row_count": 3,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 1,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "pdf_text",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 1,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2",
+    "p1-r3"
+   ]
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 3,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "3c19a526ae7f3b664b694db79a5e86456b4e628a100664dd77dbeae6f6a75edb",
+ "status": "extracted",
+ "version": "1.8.1"
+}

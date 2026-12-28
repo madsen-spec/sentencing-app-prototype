@@ -1,0 +1,129 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 2,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.07953,
+     0.176574,
+     0.356001,
+     0.387666
+    ],
+    "excerpt": "Offense #1\nTitle: 18\nSection: 2701\nSubsection: (a)(1)\nCounts: 2\nGrade: M2\nDescription: Simple Assault",
+    "fields": {},
+    "line_end": 16,
+    "line_start": 6,
+    "method": "ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2701",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Recklessly Endangering Another Person",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.072771,
+     0.475787,
+     0.606982,
+     0.659002
+    ],
+    "excerpt": "Offense #2\nTitle: 18\nSection: 2705\nCounts: 1\nGrade: M2\nDescription: Recklessly Endangering Another Person",
+    "fields": {},
+    "line_end": 24,
+    "line_start": 18,
+    "method": "ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "2",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2705",
+   "subsection": null,
+   "title": "18"
+  }
+ ],
+ "flags": [
+  "check_handwriting_and_continuations"
+ ],
+ "groups": [
+  {
+   "flags": [],
+   "group": "complaint:1",
+   "known_quantity_subtotal": 3,
+   "printed_quantity_sum": 3,
+   "provisional_row_count": 0,
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "represented_quantity": 3,
+   "row_count": 2,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 1,
+ "pages": [
+  {
+   "deskew": 1.1189,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "ocr",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 1,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2"
+   ]
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 2,
+ "schema": "pa-charge-reader/1",
+ "source_format": "jpg",
+ "source_sha256": "8b8e0540f5ff1aaeec585a4a6edec795eb312531a4c1734a30bc3dee7096c2af",
+ "status": "review_required",
+ "version": "1.8.1"
+}

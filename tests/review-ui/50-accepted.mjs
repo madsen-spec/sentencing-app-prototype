@@ -1,6 +1,6 @@
 /* The rest of the accepted wording on the screens [A06, A10, B01, B05, B07, B08, B09, C01]. The sentences are typed here from the record of the decisions of December 26, 2026, and never read from the app. */
 /* December 27, 2026: an item of a list in Court view is a checkbox with a short name (52-court.mjs), so these tests look for aria-checked where they looked for aria-pressed. */
-import { demo, seed, kept, toPlea, charge, AGG, DUI, RETAIL, THEFT } from './kit.mjs';
+import { demo, seed, kept, toPlea, charge, AGG, DUI, RETAIL, THEFT, openAreas, unfold } from './kit.mjs';
 const flat = t =>
   t
     .replace(/[\u200b\u2060]/g, '')
@@ -154,6 +154,7 @@ export default ({ test, open, tab, court, close, assert }) => {
     }
     /* A fact of one charge changes. */
     await detail(p, 2);
+    await unfold(p, 'facts');
     await p.locator('.detail .weapon').getByRole('radio', { name: /^Used/ }).click();
     await p.waitForTimeout(400);
     await p.locator('.changed button', { hasText: 'Undo' }).waitFor();
@@ -170,6 +171,7 @@ export default ({ test, open, tab, court, close, assert }) => {
       on = p.getByRole('switch', { name: /Facts checked against the record/ });
     await on.click();
     await detail(p, 2);
+    await unfold(p, 'facts');
     await p.locator('.detail .weapon').getByRole('radio', { name: /^Used/ }).click();
     await p.locator('.changed button', { hasText: 'Undo' }).click();
     await p.locator('.detail .back, .bar .back').first().click();
@@ -183,6 +185,7 @@ export default ({ test, open, tab, court, close, assert }) => {
 
   test('B08 the registration part begins with the accepted words, and an area without a rule has none', async () => {
     const p = await start(demo({ charges: [charge('a1', INDECENT)] }));
+    await openAreas(p);
     await p.locator('button.row.told', { hasText: 'Sex-offense registration' }).click();
     const sheet = p.locator('.sheet');
     await sheet.waitFor();
@@ -221,8 +224,10 @@ export default ({ test, open, tab, court, close, assert }) => {
   test('B07 second-degree murder: the special rule stands under the answer and before the historical entry', async () => {
     const p = await start(demo({ charges: [charge('a1', MURDER)] }));
     await detail(p, 0);
+    await unfold(p); // the historical entry stands under “Calculation and authorities” since December 28, 2026
     const t = await said(p.locator('.detail'));
     assert.equal(times(t, SPECIAL), 1);
+    assert.match(t, /historical matrix entry/i);
     assert.ok(t.indexOf(SPECIAL) < t.search(/historical matrix entry/i), 'the rule before the printed entry');
     assert.match(await said(p.locator('.detail .checks')), /^Second-degree murder by an adult\. A special rule/);
     await close(p);

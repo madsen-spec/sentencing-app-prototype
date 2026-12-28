@@ -3,6 +3,8 @@ dist
 dist-web
 dist-site
 dist-upload
+# the packaged reader (tools/reader-files.mjs, reader/lock.json)
+reader-files
 ios/App/build
 ios/App/App/public
 android/.gradle

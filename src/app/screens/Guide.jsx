@@ -1,5 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
-import { Minus, Plus, Calculator, CalendarClock, Flag, ShieldCheck, Info, SunMoon } from 'lucide-preact';
+import { Minus, Plus, Calculator, CalendarClock, Flag, ShieldCheck, Info, Package, SunMoon } from 'lucide-preact';
 import { useStore, useHeld, useDraft, dropDraft, askScore, settings } from '../store.js';
 import { guide, checked, longDate, maker, makerSite, privacyPolicy, ruleFiles, rules } from '../data.js';
 import { releaseStatus } from '../approval.js';
@@ -15,6 +15,7 @@ import { tell } from '../voice.jsx';
 import { Currency } from './Currency.jsx';
 import { openIssue } from '../issue/Issue.jsx';
 import { ADDRESS } from '../issue/address.js';
+import { Parts, canScan } from '../scan.jsx';
 
 export function Guide() {
   const [open, setOpen] = useHeld('guide', null),
@@ -74,6 +75,14 @@ export function Guide() {
             id="issue"
             onClick={() => openIssue()}
           />
+          {canScan && (
+            <Row
+              icon={<Package size={20} strokeWidth={1.75} />}
+              label="Software by others"
+              detail="The parts of this app that others wrote, with their licenses"
+              onClick={() => setOpen('parts')}
+            />
+          )}
         </div>
       </section>
       {open === 'prs' ? (
@@ -86,6 +95,8 @@ export function Guide() {
         <About onClose={close} />
       ) : open === 'law' ? (
         <Currency onClose={close} />
+      ) : open === 'parts' ? (
+        <Parts onClose={close} />
       ) : article ? (
         <Article g={article} onClose={close} />
       ) : null}
@@ -320,6 +331,31 @@ function Data({ onClose }) {
               </>
             )}
           </li>
+          {canScan && (
+            <li>
+              <b>Photos and PDFs of a complaint</b> are read on this device. They are let go when the scan closes. The
+              case keeps the charges, where each one stood, what was first read where you corrected it, and a
+              fingerprint of the file, by which the app knows the same document again. A photo you chose stays where it
+              was.
+            </li>
+          )}
+          {canScan && (
+            <li>
+              <b>An intake form</b> is read on this device too. The charges, the days, the score and each yes or no
+              about the person go into the case. They are kept the way the case is and can show in a report. The name,
+              contacts, earlier matters and notes do not. They stay in {native ? 'the app' : 'this window'} under
+              “Interview answers” beside the case, and are gone when {native ? 'the app' : 'the window'} closes
+              {native ? '' : ' or reloads'}.
+            </li>
+          )}
+          {canScan && __WEB_TEST__ && (
+            <li>
+              <b>The two readers</b> are files that come from the address of this page when you first use one: about 119
+              MB for a complaint, 23 MB for the intake form. They hold nothing about a case. This browser keeps them, so
+              the next time works without a connection. Clearing the data of this site in the browser takes them out,
+              and with them every case that you kept here.
+            </li>
+          )}
         </ul>
         <h3>What is outside the app</h3>
         <p>{OUTSIDE}</p>

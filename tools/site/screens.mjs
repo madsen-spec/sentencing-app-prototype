@@ -9,6 +9,9 @@ import * as lists from '../../web/site/screens.mjs';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.wasm': 'application/wasm',
+  '.json': 'application/json',
   '.css': 'text/css',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
@@ -226,6 +229,9 @@ export async function makeSamples(app, out) {
     ['retail theft', '$1,000, or a firearm'],
   ]) {
     await p.fill('input[type=search]', q);
+    /* A long list asks a question first. */
+    const all = p.locator('[data-id=show-all]');
+    if (await all.count()) await all.click();
     await p.locator('.results .line', { hasText: line }).first().locator('.add').click();
   }
   await p.locator('.tabs button', { hasText: 'Case' }).click();

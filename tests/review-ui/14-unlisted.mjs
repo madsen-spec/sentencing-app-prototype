@@ -1,5 +1,5 @@
 /* Item 14 [A02, A03, A06]. Offenses the Commission does not list, and summary offenses, are entries like any other: found, answered, kept, and shown in court without an empty score. */
-import { charge, demo, seed, kept, THEFT } from './kit.mjs';
+import { charge, demo, seed, kept, unfold, THEFT } from './kit.mjs';
 const own = (uid, key, f = {}) => ({ ...charge(uid, 0, f), spec: { own: key } }),
   plain = t => t.replace(/[\u200b\u2060]/g, '').replace(/[\u00a0\s]+/g, ' ');
 export default ({ test, open, tab, find, court, assert, close }) => {
@@ -75,6 +75,7 @@ export default ({ test, open, tab, find, court, assert, close }) => {
       plain(await p.locator('.detail .hero').innerText()),
       /These figures apply only if the failure was willful and no written notice was given within 72 hours/,
     );
+    await unfold(p, 'law', 'sources');
     const ask = p.locator('.detail [role=radiogroup]', { hasText: 'Not known' }).first();
     await ask.getByRole('radio', { name: 'No', exact: true }).click();
     await p.waitForTimeout(400);

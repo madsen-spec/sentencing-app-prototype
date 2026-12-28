@@ -1,0 +1,353 @@
+{
+ "candidates": [
+  {
+   "evidence": {
+    "box": [
+     0.07581,
+     0.962585,
+     0.140869,
+     0.991366
+    ],
+    "excerpt": "Counts: 1\nGrade: F3",
+    "fields": {},
+    "line_end": 42,
+    "line_start": 41,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "reason": "count_without_readable_statute"
+  }
+ ],
+ "charges": [
+  {
+   "counts": 2,
+   "description": null,
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075369,
+     0.164718,
+     0.191031,
+     0.274194
+    ],
+    "excerpt": "Offense #1\nTitle: 18\nSection: 2701\nSubsection: (a)(1)\nCounts: 2\nGrade:",
+    "fields": {
+     "line_4": {
+      "box": [
+       0.07581,
+       0.164718,
+       0.147737,
+       0.173184
+      ],
+      "optical": "Offense #1",
+      "possible_mark": false,
+      "raw": "Offense #1"
+     },
+     "line_8": {
+      "box": [
+       0.07581,
+       0.245413,
+       0.137384,
+       0.253992
+      ],
+      "optical": "Counts: 2",
+      "possible_mark": false,
+      "raw": "Counts: 2"
+     }
+    },
+    "line_end": 9,
+    "line_start": 4,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [
+    "missing_description",
+    "missing_grade"
+   ],
+   "grade": null,
+   "group": "complaint:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2701",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": null,
+   "description": null,
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075369,
+     0.344011,
+     0.164472,
+     0.453487
+    ],
+    "excerpt": "Offense #2\nTitle: 18\nSection: 2705\nSubsection:\nCounts:\nGrade: M2",
+    "fields": {
+     "line_12": {
+      "box": [
+       0.07581,
+       0.344011,
+       0.149693,
+       0.352477
+      ],
+      "optical": "Offense #2",
+      "possible_mark": false,
+      "raw": "Offense #2"
+     }
+    },
+    "line_end": 17,
+    "line_start": 12,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [
+    "missing_description",
+    "missing_counts"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "2",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": null,
+   "section": "2705",
+   "subsection": null,
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": null,
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075369,
+     0.523304,
+     0.191031,
+     0.63278
+    ],
+    "excerpt": "Offense #3\nTitle: 18\nSection: 2709\nSubsection: (a)(1)\nCounts: 1\nGrade: S",
+    "fields": {
+     "line_20": {
+      "box": [
+       0.07581,
+       0.523304,
+       0.149766,
+       0.53177
+      ],
+      "optical": "Offense #3",
+      "possible_mark": false,
+      "raw": "Offense #3"
+     },
+     "line_24": {
+      "box": [
+       0.07581,
+       0.603999,
+       0.135208,
+       0.612578
+      ],
+      "optical": "Counts: 1",
+      "possible_mark": false,
+      "raw": "Counts: 1"
+     }
+    },
+    "line_end": 25,
+    "line_start": 20,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [
+    "missing_description"
+   ],
+   "grade": "S",
+   "group": "complaint:1",
+   "id": "p1-r3",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "3",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2709",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": null,
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075369,
+     0.702597,
+     0.172237,
+     0.812073
+    ],
+    "excerpt": "Offense #4\nTitle: 18\nSection: 9998\nSubsection: (z)\nCounts: 1\nGrade: M1",
+    "fields": {
+     "line_28": {
+      "box": [
+       0.07581,
+       0.702597,
+       0.149913,
+       0.711063
+      ],
+      "optical": "Offense #4",
+      "possible_mark": false,
+      "raw": "Offense #4"
+     },
+     "line_32": {
+      "box": [
+       0.07581,
+       0.783292,
+       0.135208,
+       0.791871
+      ],
+      "optical": "Counts: 1",
+      "possible_mark": false,
+      "raw": "Counts: 1"
+     }
+    },
+    "line_end": 33,
+    "line_start": 28,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [
+    "missing_description"
+   ],
+   "grade": "M1",
+   "group": "complaint:1",
+   "id": "p1-r4",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "4",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "9998",
+   "subsection": "(z)",
+   "title": "18"
+  },
+  {
+   "counts": null,
+   "description": null,
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075369,
+     0.88189,
+     0.164472,
+     0.93076
+    ],
+    "excerpt": "Offense #5\nTitle: 18\nSection: 3929",
+    "fields": {
+     "line_36": {
+      "box": [
+       0.07581,
+       0.88189,
+       0.149766,
+       0.890356
+      ],
+      "optical": "Offense #5",
+      "possible_mark": false,
+      "raw": "Offense #5"
+     }
+    },
+    "line_end": 38,
+    "line_start": 36,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [
+    "missing_description",
+    "missing_grade",
+    "missing_counts"
+   ],
+   "grade": null,
+   "group": "complaint:1",
+   "id": "p1-r5",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "5",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": null,
+   "section": "3929",
+   "subsection": null,
+   "title": "18"
+  }
+ ],
+ "flags": [
+  "unresolved_source_text",
+  "check_handwriting_and_continuations"
+ ],
+ "groups": [
+  {
+   "flags": [],
+   "group": "complaint:1",
+   "known_quantity_subtotal": 4,
+   "printed_quantity_sum": null,
+   "provisional_row_count": 0,
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "represented_quantity": null,
+   "row_count": 5,
+   "unknown_quantity_rows": 2
+  }
+ ],
+ "human_verified": false,
+ "page_count": 1,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [
+    "image_text_layer"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "pdf_text",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 1,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2",
+    "p1-r3",
+    "p1-r4",
+    "p1-r5"
+   ]
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 5,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "95a095cba1347126ee6a4de85f54dc37da87b24d0b456eaedfd456a4832dda5b",
+ "status": "review_required",
+ "version": "1.8.1"
+}

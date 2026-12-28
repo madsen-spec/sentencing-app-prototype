@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { Plus, Check, ChevronDown, Search, Trash2 } from 'lucide-preact';
+import { useEffect, useMemo, useRef } from 'preact/hooks';
+import { flushSync } from 'preact/compat';
+import { Plus, Check, Search, Trash2 } from 'lucide-preact';
 import {
   useStore,
   useHeld,
+  useOpened,
   set,
   addCharge,
   askScore,
@@ -23,6 +25,7 @@ import {
   forClient,
   notesOnPage,
   siblings,
+  unansweredText,
   sourceText,
   nameOf,
   gradeText,
@@ -30,9 +33,6 @@ import {
   tidyDesc,
   blankFactsOf,
   datedText,
-  factsFor,
-  questionsOf,
-  asksOf,
   listOf,
   scoreNote,
   bareNote,
@@ -51,6 +51,7 @@ import {
   specOf,
   wordsOf,
   basisOf,
+  factsFor,
   outAsked,
   whyOwn,
   nb,
@@ -70,7 +71,9 @@ import {
   OtherRanges,
   KeyNotes,
   Cite,
+  Fold,
   LeftOut,
+  Listed,
   Stamp,
 } from '../ui.jsx';
 import { Aloud, Figures, within } from '../figures.jsx';
@@ -81,12 +84,12 @@ import { tell, useResult } from '../voice.jsx';
 import { figureSources } from '../../engine/notes.mjs';
 import { idOf } from '../../engine/unlisted.mjs';
 import { notice } from '../approval.js';
-import { isClosed, lacksLaw } from '../currency.js';
+import { isClosed, isOdd, lacksLaw } from '../currency.js';
 import { readAs } from '../misfit.js';
 import { holds } from '../narrow.js';
 import { idsOf } from '../counts.js';
 import { NOT_ADDED } from '../ended.js';
-import { COUNT, EARLIER, OWN_WHY } from '../questions.js';
+import { OWN_WHY } from '../questions.js';
 import { Facts, useStill } from './Facts.jsx';
 import { HistorySheet, LawFacts, ReviewHistory } from './Answers.jsx';
 import { DoFirst, useMinute } from './DoFirst.jsx';
@@ -96,25 +99,9 @@ import { PrsHelper } from './Guide.jsx';
 import { AddScore } from './Score.jsx';
 import { takeOut } from './Rows.jsx';
 import { bring, goTo, thud } from '../platform.js';
+import { placeAgain } from '../toast.jsx';
 import { longest, tight, useTall } from '../room.js';
 
-/* The parts of a long page, one tap below the answer. Each is named by what a reader looks for, and stands here only if the page has it. */
-const PARTS = [
-  ['Change facts', '.score-facts h2, .law-facts h2'],
-  ['Consequences', '[data-part=person] h2, [data-part=convicted] h2'],
-  ['Sources', '[data-part=sources] h2'],
-];
-function Jumps({ has }) {
-  return (
-    <nav class="jumps" aria-label="On this page">
-      {PARTS.filter((_, i) => has[i]).map(([name, at]) => (
-        <button type="button" class="chip" onClick={e => goTo(e.currentTarget.closest('.detail').querySelector(at))}>
-          {name}
-        </button>
-      ))}
-    </nav>
-  );
-}
 /* Why this charge has a score of its own. Leaving a conviction out of a score needs a reason [A05]. The list holds the question about this score that belongs to the charge (prior.mjs), and picking it answers that question. */
 function OwnWhy({ v }) {
   const c = v.charge,
@@ -138,6 +125,7 @@ function OwnWhy({ v }) {
     </label>
   );
 }
+const low = t => t.replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase());
 /* What the last edit changed, kept in view beside the page it was made on: the answer that was given, the old figure and the new one. */
 function Changed({ text, list, onUndo }) {
   /* What takes the focus is brought into view below this line too (scroll-padding in styles.css). */
@@ -194,12 +182,13 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
   const s = useStore(),
     o = s.open,
     [area, setArea] = useHeld('area', null),
-    [min, setMin] = useHeld('floors', false),
     [history, setHistory] = useHeld('history', false),
     [scale, setScale] = useHeld('scale', false),
+    /* The parts below the answer. Each waits behind a row that says what is in it. */
+    [parts, setParts] = useOpened(s.tab, whatIs(o)),
+    part = k => ({ open: isOpen(k), onFlip: () => setParts({ [k]: !isOpen(k) }) }),
     [last, setLast] = useHeld('changed', null),
     pressed = useRef(),
-    floors = useRef(),
     asked = s.query.trim(),
     /* The charge was opened from another search, and the list that stands here now does not have it. */
     astray = useMemo(() => {
@@ -208,12 +197,23 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
       return !!spec && !holds(asked, viewOf(asked), idOf(spec));
     }, [o, s.tab, asked, s.current]),
     answer = useRef(),
+    lead = useRef(),
+    picked = useRef(false),
     still = useStill(answer),
     result = useResult('.detail');
-  /* The notes open below the figures, so bring them into view when they would be under the tabs. */
+  /* A new score changes the answer right below the control. Where the whole of it is not in view, the page moves just far enough to show the range with its name. The name was once left behind the bar. */
+  const scoredAt = useRef();
   useEffect(() => {
-    if (min) bring(floors.current);
-  }, [min]);
+    const now = lead.current && lead.current.innerText,
+      was = scoredAt.current;
+    scoredAt.current = now;
+    if (now && was !== now && picked.current) {
+      bring(lead.current, 'nearest', undefined, picked.current);
+      placeAgain();
+    }
+    /* A case with several charges asks first. The answer then changes once that sheet is gone. */
+    if (was !== now || !document.querySelector('.scrim')) picked.current = false;
+  });
   if (!o) return null;
   const cur = s.current,
     list = listOf(cur),
@@ -239,16 +239,27 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     shut = isClosed(v),
     bare = lacksLaw(v),
     Hero = shut ? Nothing : 'section',
-    Rules = bare ? Nothing : 'section',
     e = row.entry,
     own = !!mine && mine.own !== null,
     longer = altsOf(v.solo, 'maximum');
+  /* A part that has to be dealt with stands open at first: a score that waits for the score of another offense, an answer that a rule leaves out, and a day that is not on the calendar. */
+  const waits = {
+      facts: (e && !v.strip) || factsFor(row).some(f => f.kind === 'none' && f.kept),
+      law: isOdd(v),
+    },
+    isOpen = k => parts[k] ?? !!waits[k];
   const setFacts = f => {
+    /* The part that an answer is given in stays open, also where that answer settles what it stood open for. */
+    setParts({ ...(isOpen('facts') && { facts: true }), ...(isOpen('law') && { law: true }) });
     pressed.current = document.activeElement;
     let undo = () => set({ open: { ...live.open, facts: o.facts } });
     if (mine) undo = answerFacts(mine.uid, f);
     else set({ open: { ...o, facts: { ...o.facts, ...f } } });
     setLast({ text: entered(v, f), was: answerOf(v), ground: groundOf(live), undo });
+  };
+  const toFacts = () => {
+    flushSync(() => setParts({ facts: true }));
+    goTo(document.querySelector('.detail .score-facts h2'));
   };
   const undoLast = () => {
     /* The line above goes, and the answer it spoke of stays where it stands. */
@@ -287,6 +298,49 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     from = shut ? [] : figureSources(row, v.info),
     /* They stand under the ordinary figures, because it is those that they speak of, and before what another fact would bring. */
     checks = chargeChecks(cur, v, !!mine);
+  /* “Not answered: deadly weapon. The figures here are without it.” It stands right under the range, with the way to the questions. */
+  const asking = !shut && !bare && unansweredText(v),
+    missing = asking && (
+      <p class="open-line">
+        {nb(asking)}{' '}
+        <button type="button" class="link" data-id="open-facts" onClick={toFacts}>
+          Answer
+        </button>
+      </p>
+    );
+  /* What the score is and what goes with it stand below the range. Between the score and the range stands nothing, so on the smallest phone too both are in view after a tap. A score of its own, one carried over and one with a rule against it come first. That the score is shared comes after the figures. */
+  const ofScore = (
+      <>
+        {own ? (
+          <>
+            <p class="foot">
+              This changes the score for this charge only. The other charges keep their scores, and the totals follow.{' '}
+              <button type="button" class="link" onClick={() => useOwnScore(mine.uid, null)}>
+                Use the case score
+              </button>
+            </p>
+            {cur.prs !== null && mine.own !== cur.prs && <OwnWhy v={v} />}
+          </>
+        ) : carried ? (
+          <p class="foot warn">Score {s.tried} is from the last charge you looked up. Check it for this one.</p>
+        ) : null}
+        {note && (
+          <p class="foot warn">
+            {nb(note.text)} <Cite cite={note.cite} url={note.url} />
+          </p>
+        )}
+      </>
+    ),
+    shared = own ? null : mine && every > 1 ? (
+      <p class="foot">
+        The case score, shared by {every} charges{cur.offer ? ' on both sides' : ''}.{' '}
+        <button type="button" class="link" onClick={() => useOwnScore(mine.uid, cur.prs || '0')}>
+          Score separately
+        </button>
+      </p>
+    ) : !mine && others && cur.prs !== null && v.prs !== cur.prs ? (
+      <p class="foot">This view only. The case score stays at {cur.prs}.</p>
+    ) : null;
   const swap = id => {
     if (mine)
       patchCharge(mine.uid, x => {
@@ -361,7 +415,21 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
         )}
       </Bar>
       <header class="charge-head">
-        <Dots as="p" class="where" list={[nb(nameOf(row)), ...(head ? head.seen.map(t => t && nb(t)) : [])]} />
+        <Dots
+          as="p"
+          class="where"
+          list={[
+            nb(nameOf(row)),
+            gradeText(row.grade),
+            row.ogs && row.ogs.length < 4 && (
+              <>
+                {nb('Gravity score ' + row.ogs)}
+                {provisional(v) && ' (provisional)'}
+              </>
+            ),
+            ...(head ? head.seen.map(t => t && nb(t)) : []),
+          ]}
+        />
         <h1 tabIndex={-1} style={longest(t)} aria-label={head ? head.said : undefined}>
           {t}
         </h1>
@@ -381,30 +449,63 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
       ))}
 
       <Readings v={v} onUse={useLine} onFix={() => setHistory(true)} />
-      <Hero class={'hero' + (scale ? ' scaled' : '')} aria-label="Sentence">
-        {/* The answer first. Under it stand what it was worked out from, the five scores to compare, and then what explains it. */}
+      <Hero class="hero" aria-label="Sentence">
+        {/* The score stands above the answer, so nothing that a new score changes can move the control or its result out of view. */}
+        {scored && (
+          <div class="scored">
+            <div class="hero-prs">
+              <h2>
+                <span>Prior record score</span>{' '}
+                {mine && v.prs !== null && <small>{own ? 'for this charge only' : basisOf(cur)}</small>}
+              </h2>
+              <button type="button" class="link" onClick={() => setArea({ score: true })}>
+                Work it out
+              </button>
+            </div>
+            <PrsStrip
+              bare
+              strip={v.strip}
+              value={v.prs}
+              onChange={(p, el) => {
+                picked.current = el;
+                still(el);
+                pickPrs({ to: p });
+              }}
+            />
+          </div>
+        )}
+        {/* The answer: the range with its name, what qualifies it, and the other figures of the sentence, each once. */}
         {range ? (
           <div class="range" ref={answer}>
-            <RangeCap v={v} />
-            <p class="big">
-              <strong class={range.small || range.big.length > 7 ? 'small' : ''} aria-hidden="true">
-                {range.big}
-              </strong>{' '}
-              <span aria-hidden="true">{range.unit}</span>
-              <Aloud range={range} />
-            </p>
-            {range.sub && (
-              <p class="sub" aria-hidden={within(range) ? 'true' : undefined}>
-                {nb(range.sub)}
+            <div class="lead" ref={lead}>
+              <RangeCap v={v} />
+              <p class="big">
+                <strong class={range.small || range.big.length > 7 ? 'small' : ''} aria-hidden="true">
+                  {range.big}
+                </strong>{' '}
+                <span aria-hidden="true">{range.unit}</span>
+                <Aloud range={range} />
               </p>
-            )}
-            <Stamp />
+              {range.sub && (
+                <p class="sub" aria-hidden={within(range) ? 'true' : undefined}>
+                  {nb(range.sub)}
+                </p>
+              )}
+            </div>
+            {ofScore}
+            {missing}
             <Figures v={v} />
             <Checks list={checks} />
+            {shared}
             <OtherRanges v={v} />
+            <RangeNotes v={v} first />
           </div>
         ) : scored ? (
-          <p class="ask">Choose a prior record score to see the guideline range.</p>
+          <>
+            <p class="ask">Choose a prior record score to see the guideline range.</p>
+            {ofScore}
+            {shared}
+          </>
         ) : needs ? (
           <p class="ask">
             {outside(v) || row.none
@@ -414,204 +515,204 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
               : 'This score depends on another offense. Choose that offense’s score below.'}
           </p>
         ) : null}
-        {!range && <Stamp />}
-        {!range && !shut && <Checks list={checks} />}
-        <Jumps
-          has={[
-            (!bare && factsFor(row).length + questionsOf(row).length > 0) ||
-              asksOf(v).some(a => COUNT[a] || EARLIER[a]),
-            e && mineRows.length + (bare ? 0 : areas.length) > 0,
-            from.length > 0,
-          ]}
-        />
-        <dl class="facts">
-          <div>
-            <dt>Grade</dt>
-            <dd>{gradeText(row.grade) || '–'}</dd>
+        {!range && !shut && (
+          <div class="range">
+            <Figures v={v} />
+            <Checks list={checks} />
           </div>
-          <div>
-            <dt>Gravity score</dt>
-            <dd>
-              {row.ogs.length > 3 ? '–' : row.ogs || '–'}
-              {provisional(v) && <small> (provisional)</small>}
-              {e && !row.none && row.ogs !== e.ogs && e.ogs.length < 4 && <small> (was {e.ogs})</small>}
-            </dd>
-          </div>
-          {scored && (
-            <div>
-              <dt>Prior record score</dt>
-              <dd>
-                {v.prs ?? 'Not chosen'}
-                {mine && v.prs !== null && (own ? ', for this charge only' : `, ${basisOf(cur)}`)}
-              </dd>
-            </div>
-          )}
-          {e && e.pog && !row.none && (
-            <div>
-              <dt>Prior offense group</dt>
-              <dd>{pogText(e.pog)}</dd>
-            </div>
-          )}
-        </dl>
-        {scored && (
-          <>
-            <div class="hero-prs">
-              <h2>Prior record score</h2>
-              <button type="button" class="link" onClick={() => setArea({ score: true })}>
-                Work it out
-              </button>
-            </div>
-            <PrsStrip
-              strip={v.strip}
-              value={v.prs}
-              onChange={(p, el) => {
-                still(el);
-                pickPrs({ to: p });
-              }}
-            />
-            {own ? (
-              <>
-                <p class="foot">
-                  This changes the score for this charge only. The other charges keep their scores, and the totals
-                  follow.{' '}
-                  <button type="button" class="link" onClick={() => useOwnScore(mine.uid, null)}>
-                    Use the case score
-                  </button>
-                </p>
-                {cur.prs !== null && mine.own !== cur.prs && <OwnWhy v={v} />}
-              </>
-            ) : mine && every > 1 ? (
-              <p class="foot">
-                The case score, shared by {every} charges{cur.offer ? ' on both sides' : ''}.{' '}
-                <button type="button" class="link" onClick={() => useOwnScore(mine.uid, cur.prs || '0')}>
-                  Score separately
-                </button>
-              </p>
-            ) : !mine && others && cur.prs !== null && v.prs !== cur.prs ? (
-              <p class="foot">This view only. The case score stays at {cur.prs}.</p>
-            ) : carried ? (
-              <p class="foot warn">Score {s.tried} is from the last charge you looked up. Check it for this one.</p>
-            ) : null}
-            {note && (
-              <p class="foot warn">
-                {nb(note.text)} <Cite cite={note.cite} url={note.url} />
-              </p>
-            )}
-          </>
         )}
-        <RangeNotes v={v} />
         <KeyNotes list={keys} />
-        <AggMit v={v} />
-        <Scale v={v} open={scale} onFlip={() => setScale(!scale)} />
-        <dl class="stats">
-          <div>
-            <dt>{longer.length ? 'Ordinary maximum' : 'Maximum'}</dt>
-            <dd>
-              {v.maxFull}
-              {longer.map(a => (
-                <small>{nb(`${altName(a)}: ${altText(a)}`)}</small>
-              ))}
-            </dd>
-          </div>
-          <div>
-            <dt>{altsOf(v.solo, 'fine').length ? 'Ordinary fine' : 'Fine'}</dt>
-            <dd>
-              {v.fine}
-              {altsOf(v.solo, 'fine').map(a => (
-                <small>{nb(`${altName(a)}: ${altText(a)}`)}</small>
-              ))}
-            </dd>
-          </div>
-          <div class={v.min.tone}>
-            <dt>Mandatory minimum</dt>
-            <dd>
-              {v.min.notes.length ? (
-                <button type="button" class="more" aria-expanded={min} onClick={() => setMin(!min)}>
-                  {nb(v.min.text)}
-                  <ChevronDown size={16} aria-hidden="true" />
-                </button>
-              ) : (
-                nb(v.min.text)
-              )}
-              {floorsBeside(v.solo).map(a => (
-                <small>{nb(`${altName(a)}: ${altText(a)}`)}</small>
-              ))}
-              {v.min.caution && <small>{nb(v.min.caution)}</small>}
-            </dd>
-          </div>
-        </dl>
-        {min && v.min.notes.length > 0 && (
-          <div class="floors" ref={floors}>
-            <Notes list={v.min.notes} />
-          </div>
-        )}
-        {v.gap && (
-          <p class="foot">
-            {nb(v.gap.text)} <Cite cite={v.gap.cite} url={v.gap.url} />
-          </p>
-        )}
+        <Stamp />
       </Hero>
 
       {/* On a tablet the case beside this page already shows it. */}
       {e && !(split && s.tab === 'case') && <DoFirst id="first-charge" v={urgentFor(cur, c, found)} brief />}
-      {!bare && <Facts v={v} onChange={setFacts} />}
-      <LawFacts v={v} onChange={setFacts} mine={!!mine} />
-
-      {e ? (
-        <>
-          {mineRows.length > 0 && (
-            <section data-part="person">
-              <h2>For this defendant</h2>
-              <div class="group">
-                {mineRows.map(a => (
-                  <ConsequenceRow a={a} onOpen={() => setArea(a)} />
-                ))}
-              </div>
-            </section>
-          )}
-          <Rules data-part="convicted">
-            <h2>If convicted</h2>
-            <div class="group">
-              {areas.map(a => (
-                <ConsequenceRow a={a} onOpen={() => setArea(a)} />
-              ))}
-            </div>
-            <p class="foot out">{notice()} No list of consequences is complete.</p>
-          </Rules>
-        </>
-      ) : (
-        <p class="notice">{bareNote({ bare: [1], views: [v] })}</p>
-      )}
-      <LeftOut list={leftOutOf([v])} />
-
-      {notes.length > 0 && (
-        <section>
-          <h2>Notes on this line</h2>
-          <div class="group pad">
-            <Notes list={notes} />
-          </div>
-        </section>
-      )}
-      {sibs.length > 1 && <Lines list={sibs} now={e.id} onPick={swap} cite={nb(e.cite)} />}
-      {from.length > 0 && (
-        <section data-part="sources">
-          <h2>Statutes behind the figures</h2>
-          <div class="group pad cites">
-            {from.map(k => (
-              <Cite cite={k.cite} url={k.url} />
+      {mineRows.length > 0 && e && (
+        <section data-part="person">
+          <h2>For this defendant</h2>
+          <div class="group">
+            {mineRows.map(a => (
+              <ConsequenceRow a={a} onOpen={() => setArea(a)} />
             ))}
           </div>
         </section>
       )}
-      {e && (
-        <p class="source">
-          {sourceText(e)}.{!e.own && ` Printed there as “${e.desc}.”`}
-        </p>
-      )}
+      {!e && <p class="notice">{bareNote({ bare: [1], views: [v] })}</p>}
+      {/* Everything else, each part behind a row that names it. */}
+      <div class="folds pieces">
+        {!bare && <Facts v={v} onChange={setFacts} {...part('facts')} />}
+        <LawFacts v={v} onChange={setFacts} mine={!!mine} {...part('law')} />
+        {scored && !shut && (
+          <section class={'subject compare' + (scale ? ' scaled' : '')} data-part="scores">
+            <Fold
+              level="h2"
+              label="Compare all five scores"
+              sub={nb(
+                range && (v.mit || v.agg)
+                  ? `With this score, mitigated ${low(v.mit || 'none')}, aggravated ${low(v.agg || 'none')}`
+                  : 'The range at each prior record score',
+              )}
+              {...part('scores')}
+            >
+              <div class="group pad">
+                <PrsStrip
+                  strip={v.strip}
+                  value={v.prs}
+                  label="Range at each prior record score"
+                  onChange={(p, el) => {
+                    still(el);
+                    pickPrs({ to: p });
+                  }}
+                />
+                {/* The answer can be out of view from here, so its short form stands beside the control, with the way back to all of it. */}
+                {range && (
+                  <p class="foot now-at">
+                    Score {v.prs}: <b>{nb(range.words.replace(/ \(.*\)$/, ''))}</b>{' '}
+                    <button
+                      type="button"
+                      class="link"
+                      onClick={x => goTo(x.currentTarget.closest('.detail').querySelector('.hero-prs h2'))}
+                    >
+                      See the full result
+                    </button>
+                  </p>
+                )}
+                <AggMit v={v} />
+                {range && <Scale v={v} open={scale} onFlip={() => setScale(!scale)} />}
+              </div>
+            </Fold>
+          </section>
+        )}
+        {e && !bare && (
+          <section class="subject" data-part="convicted">
+            <Listed label="If convicted" areas={areas} onOpen={setArea} {...part('convicted')} />
+          </section>
+        )}
+        <section class="subject" data-part="sources">
+          <Fold
+            level="h2"
+            label="Calculation and authorities"
+            sub="How the figures were reached, notes on this line and the statutes"
+            {...part('sources')}
+          >
+            <div class="group pad">
+              <dl class="facts">
+                <div>
+                  <dt>Grade</dt>
+                  <dd>{gradeText(row.grade) || '–'}</dd>
+                </div>
+                <div>
+                  <dt>Gravity score</dt>
+                  <dd>
+                    {row.ogs.length > 3 ? '–' : row.ogs || '–'}
+                    {provisional(v) && <small> (provisional)</small>}
+                    {e && !row.none && row.ogs !== e.ogs && e.ogs.length < 4 && <small> (was {e.ogs})</small>}
+                  </dd>
+                </div>
+                {scored && (
+                  <div>
+                    <dt>Prior record score</dt>
+                    <dd>
+                      {v.prs ?? 'Not chosen'}
+                      {mine && v.prs !== null && (own ? ', for this charge only' : `, ${basisOf(cur)}`)}
+                    </dd>
+                  </div>
+                )}
+                {e && e.pog && !row.none && (
+                  <div>
+                    <dt>Prior offense group</dt>
+                    <dd>{pogText(e.pog)}</dd>
+                  </div>
+                )}
+              </dl>
+              {!shut && <RangeNotes v={v} more />}
+              {!shut && !range && <Scale v={v} open={scale} onFlip={() => setScale(!scale)} />}
+              {!shut && (
+                <dl class="stats">
+                  <div>
+                    <dt>{longer.length ? 'Ordinary maximum' : 'Maximum'}</dt>
+                    <dd>
+                      {v.maxFull}
+                      {longer.map(a => (
+                        <small>{nb(`${altName(a)}: ${altText(a)}`)}</small>
+                      ))}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{altsOf(v.solo, 'fine').length ? 'Ordinary fine' : 'Fine'}</dt>
+                    <dd>
+                      {v.fine}
+                      {altsOf(v.solo, 'fine').map(a => (
+                        <small>{nb(`${altName(a)}: ${altText(a)}`)}</small>
+                      ))}
+                    </dd>
+                  </div>
+                  <div class={v.min.tone}>
+                    <dt>Mandatory minimum</dt>
+                    <dd>
+                      {nb(v.min.text)}
+                      {floorsBeside(v.solo).map(a => (
+                        <small>{nb(`${altName(a)}: ${altText(a)}`)}</small>
+                      ))}
+                      {v.min.caution && <small>{nb(v.min.caution)}</small>}
+                    </dd>
+                  </div>
+                </dl>
+              )}
+              {!shut && v.min.notes.length > 0 && (
+                <div class="floors">
+                  <Notes list={v.min.notes} />
+                </div>
+              )}
+              {!shut && v.gap && (
+                <p class="foot">
+                  {nb(v.gap.text)} <Cite cite={v.gap.cite} url={v.gap.url} />
+                </p>
+              )}
+              {notes.length > 0 && (
+                <>
+                  <h3>Notes on this line</h3>
+                  <Notes list={notes} />
+                </>
+              )}
+              {from.length > 0 && (
+                <>
+                  <h3>Statutes behind the figures</h3>
+                  <p class="cites">
+                    {from.map(k => (
+                      <Cite cite={k.cite} url={k.url} />
+                    ))}
+                  </p>
+                </>
+              )}
+              {e && (
+                <p class="source">
+                  {sourceText(e)}.{!e.own && ` Printed there as “${e.desc}.”`}
+                </p>
+              )}
+            </div>
+          </Fold>
+        </section>
+        {sibs.length > 1 && (
+          <section class="subject" data-part="lines">
+            <Fold
+              level="h2"
+              label={<>Other lines for {nb(e.cite)}</>}
+              right={<span class="tally">{sibs.length - 1}</span>}
+              {...part('lines')}
+            >
+              <Lines list={sibs} now={e.id} onPick={swap} />
+            </Fold>
+          </section>
+        )}
+      </div>
+      {e && !bare && <p class="foot out">{notice()} No list of consequences is complete.</p>}
+      <LeftOut list={leftOutOf([v])} />
       {mine && (
         <section>
           <h2>{offer ? 'In the offer' : 'In this case'}</h2>
           <div class="group pad">
+            {mine.source181 && <p class="foot from-paper">{fromPaper(mine.source181)}</p>}
             <label class="switch-row">
               <span>
                 <b>Count number</b>
@@ -671,43 +772,63 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     </article>
   );
 }
-function Lines({ list, now, onPick, cite }) {
-  const [open, setOpen] = useState(false);
+/* Where a charge came from that Scan or Import Charges added. Only for the lawyer: no report and no court page has it. */
+const FIELD = {
+  number: 'number',
+  counts: 'quantity',
+  grade: 'grade',
+  title: 'title',
+  section: 'section',
+  subsection: 'subsection',
+  offense_date: 'date',
+  original_number: 'original number',
+  inchoate: 'attempt, solicitation or conspiracy',
+};
+const listed = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
+export const fromPaper = x => {
+  const was = Object.entries(x.edited || {}).map(([f, v]) =>
+    FIELD[f] ? `the ${FIELD[f]} (first read as ${v ?? 'nothing'})` : `the ${f}`,
+  );
+  return [
+    `Added from page ${x.page} of a scanned complaint, printed offense ${x.number}`,
+    x.quantity > 1 && `, count ${x.unit} of ${x.quantity}`,
+    '. ',
+    x.byHand && 'A person entered it by hand from the page. ',
+    x.given && 'It was read from the page, and a person gave the quantity. ',
+    was.length > 0 && `A person corrected ${listed(was)}. `,
+    'A person compared it with the page then. A change made here since is not compared with it.',
+  ]
+    .filter(Boolean)
+    .join('');
+};
+function Lines({ list, now, onPick }) {
   return (
-    <section>
-      <h2>Other lines for {cite}</h2>
-      <div class="group">
-        {(open ? list : list.filter(x => x.id !== now).slice(0, 3)).map(x => (
-          <Row
-            label={tidyDesc(wordsOf(x))}
-            detail={[gradeText(x.cls), datedText(x)].filter(Boolean).join(' · ')}
-            right={
-              x.id === now ? (
-                <Check size={18} aria-label="Chosen" />
-              ) : (
-                <span class="ogs">
-                  <b>{x.ogs.length > 3 ? '–' : x.ogs || '–'}</b>
-                  <small>OGS</small>
-                </span>
-              )
-            }
-            onClick={
-              x.id === now
-                ? null
-                : () => {
-                    onPick(x.id);
-                    toTop();
-                  }
-            }
-            chevron={false}
-          />
-        ))}
-        {!open && list.length > 4 && (
-          <button type="button" class="row showall" onClick={() => setOpen(true)}>
-            Show all {list.length}
-          </button>
-        )}
-      </div>
-    </section>
+    <div class="group">
+      {list.map(x => (
+        <Row
+          label={tidyDesc(wordsOf(x))}
+          detail={[gradeText(x.cls), datedText(x)].filter(Boolean).join(' · ')}
+          right={
+            x.id === now ? (
+              <Check size={18} aria-label="Chosen" />
+            ) : (
+              <span class="ogs">
+                <b>{x.ogs.length > 3 ? '–' : x.ogs || '–'}</b>
+                <small>OGS</small>
+              </span>
+            )
+          }
+          onClick={
+            x.id === now
+              ? null
+              : () => {
+                  onPick(x.id);
+                  toTop();
+                }
+          }
+          chevron={false}
+        />
+      ))}
+    </div>
   );
 }

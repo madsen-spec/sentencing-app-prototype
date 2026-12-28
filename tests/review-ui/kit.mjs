@@ -69,3 +69,40 @@ export async function toPlea(p) {
   }
   throw new Error('no plea page');
 }
+/* ---- the simpler screens of December 28, 2026 ----
+ * The facts, the five scores side by side, the consequences and the authorities of a charge stand behind rows that name them. So do the five scores of a case that has one. A long list of results asks first, or stands closed under its headings.
+ * These three open them as a person does, with one tap on the row that names the part. A part that is open already stays open, and a part that this charge does not have is passed over. */
+const PARTS = ['facts', 'law', 'scores', 'convicted', 'sources', 'lines'];
+export async function unfold(p, ...parts) {
+  await p.waitForSelector('.detail .pieces');
+  for (const k of parts.length ? parts : PARTS) {
+    const row = p.locator(`.detail [data-part=${k}] > .fold-h > .fold[aria-expanded=false]`);
+    if (await row.count()) await row.first().click();
+  }
+}
+/* Every closed row of an open sheet, from the last to the first, so that no row moves the next one. */
+export async function unfoldSheet(p) {
+  for (const b of (await p.locator('.sheet .fold[aria-expanded=false]').all()).reverse()) await b.click();
+}
+/* The other results of a figure of the case, two or more of which wait behind one row under it. */
+export async function unfoldTotals(p) {
+  for (const b of (await p.locator('.totals .fold.others[aria-expanded=false]').all()).reverse()) await b.click();
+}
+/* Every closed row of the Case page. */
+export async function unfoldCase(p) {
+  await p.waitForSelector('.case');
+  for (const b of (await p.locator('.case .fold[aria-expanded=false]').all()).reverse()) await b.click();
+}
+/* The areas of consequences under “If convicted” on the Case page. */
+export async function openAreas(p) {
+  const row = p.locator('.case .listed .fold[aria-expanded=false]');
+  if (await row.count()) await row.first().click();
+}
+export async function openScore(p) {
+  const row = p.locator('.case [data-id=case-score][aria-expanded=false]');
+  if (await row.count()) await row.click();
+}
+export async function showAll(p) {
+  const all = p.locator('.results [data-id=show-all]');
+  if (await all.count()) await all.click();
+}

@@ -1,5 +1,5 @@
 /* Item 4 [P04, B04, B08, D09, F4.05]. A score is changed in one place, for one count or for all, after the app has said which. */
-import { weapon, seed, kept, charge, AGG, DUI, THEFT, RETAIL } from './kit.mjs';
+import { weapon, seed, kept, charge, openScore, AGG, DUI, THEFT, RETAIL } from './kit.mjs';
 /* The app glues a range together with a sign that prints nothing. */
 const plain = t => t.replace(/\u2060/g, '');
 const bigs = async (p, side) => {
@@ -31,6 +31,7 @@ export default ({ test, open, tab, look, court, assert, close }) => {
     const p = await open();
     await seed(p, weapon({ side: 'offer' }));
     await tab(p, 'Case');
+    await openScore(p);
     await p.locator('.prs button').nth(0).click();
     await p.waitForTimeout(500);
     assert.equal((await kept(p)).prs, '1', 'the score of both sides changed at one tap');
@@ -91,6 +92,7 @@ export default ({ test, open, tab, look, court, assert, close }) => {
     c.offer[0].own = '0';
     await seed(p, c);
     await tab(p, 'Case');
+    await openScore(p);
     await p.locator('.prs button').nth(2).click();
     await p.waitForSelector('.sheet');
     assert.match(plain(await p.locator('.sheet').innerText()), /keeps its own score of 0/);
@@ -145,7 +147,7 @@ export default ({ test, open, tab, look, court, assert, close }) => {
     await seed(p, weapon({ prs: null }));
     await tab(p, 'Case');
     const work = async () => {
-      await p.locator('.case .head .link', { hasText: 'Work it out' }).click();
+      await p.locator('.case .rests .link', { hasText: 'Work it out' }).click();
       await p.waitForSelector('.sheet');
       await p.getByRole('button', { name: 'One more, Group 1' }).click();
       await p.getByRole('button', { name: 'One more, DUI convictions in group 1' }).click();

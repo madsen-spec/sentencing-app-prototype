@@ -1,0 +1,39 @@
+{
+ "candidates": [],
+ "charges": [],
+ "flags": [
+  "no_charge_rows_extracted"
+ ],
+ "groups": [],
+ "human_verified": false,
+ "page_count": 1,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [
+    "image_text_layer"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "pdf_text",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 1,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 0,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "4d31afa2dc0acb4cf5b48cc5afd8149fbe1ad5d91143ba956bbe13277f38c6c8",
+ "status": "review_required",
+ "version": "1.8.1"
+}

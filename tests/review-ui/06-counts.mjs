@@ -1,5 +1,5 @@
 /* Item 6 [D03, D08, B07]. How each count ended, which drive it came from, and the number it was filed under. The words beside two DUI counts changed on December 27, 2026 with finding D14: a sentence on each comes first until one drive is entered and something supports one sentence. */
-import { charge, demo, ends, kept, seed, AGG, DUI, RETAIL, THEFT } from './kit.mjs';
+import { charge, demo, ends, kept, openAreas, seed, unfoldTotals, AGG, DUI, RETAIL, THEFT } from './kit.mjs';
 const DRUG = 2053, // 75 Pa.C.S. § 3802(d)(1)(i), second offense, M-1, OGS 9
   GENERAL = 1930, // § 3802(a)(1), second offense, ungraded misdemeanor, six months at most
   FIRST = 1927; // § 3802(a)(1), first offense, ungraded misdemeanor, six months at most
@@ -15,7 +15,9 @@ const saved = async p => {
   return kept(p);
 };
 /* The figures under one heading of the totals, as they stand on the screen. Beside another result a heading reads “Ordinary maximum” in place of “Maximum.” */
+/* Since December 28, 2026 the range stands first and the maximum after it, as on the page of a charge. The names below are in the order of the screen. Two or more other results of one figure wait behind a row under it, which the test opens. */
 const block = async (p, name, next) => {
+  await unfoldTotals(p);
   const t = await say(p, '.totals'),
     at = x => t.search(new RegExp('(?:Ordinary )?' + x, 'i'));
   if (at(name) < 0 || (next && at(next) <= at(name))) throw new Error(name + ' before ' + next + ': ' + t);
@@ -29,7 +31,7 @@ export default ({ test, open, tab, add, assert, close, court }) => {
     await tab(p, 'Case');
     /* One sentence: 5 years, 90 days. Two, one after the other: 5 + 5 = 10 years, 90 + 90 = 180 days. */
     const both = async why => {
-      const most = await block(p, 'Maximum', 'Guideline range'),
+      const most = await block(p, 'Maximum', 'Mandatory minimum'),
         least = await block(p, 'Mandatory minimum', 'Fines');
       assert.match(most, /5 years/, why);
       assert.match(most, /10 years/, why);
@@ -67,7 +69,7 @@ export default ({ test, open, tab, add, assert, close, court }) => {
     await p.reload();
     await p.waitForSelector('.tabs');
     await tab(p, 'Case');
-    const most = await block(p, 'Maximum', 'Guideline range');
+    const most = await block(p, 'Maximum', 'Mandatory minimum');
     assert.match(most, /5 years.*10 years/, 'separate drives: 5 years together, 10 one after the other');
     assert.equal(await p.locator('.event-ask').count(), 0);
     await close(p);
@@ -76,9 +78,9 @@ export default ({ test, open, tab, add, assert, close, court }) => {
     const p = await open();
     await seed(p, demo({ charges: [charge('c1', GENERAL), charge('c2', GENERAL)] }));
     await tab(p, 'Case');
-    assert.match(await block(p, 'Maximum', 'Guideline range'), /6 months.*12 months/);
+    assert.match(await block(p, 'Maximum', 'Mandatory minimum'), /6 months.*12 months/);
     await p.getByRole('button', { name: 'One drive', exact: true }).click();
-    const t = await block(p, 'Maximum', 'Guideline range');
+    const t = await block(p, 'Maximum', 'Mandatory minimum');
     assert.match(t, /6 months/);
     assert.doesNotMatch(t, /12 months|1 year/);
     await close(p);
@@ -119,8 +121,12 @@ export default ({ test, open, tab, add, assert, close, court }) => {
     const p = await open();
     await seed(p, demo({ charges: [charge('c1', FIRST), charge('c2', THEFT)] }));
     await tab(p, 'Case');
-    const most = () => block(p, 'Maximum', 'Guideline range'),
-      guns = () => say(p, '.listed .row >> nth=0');
+    const most = () => block(p, 'Maximum', 'Mandatory minimum'),
+      guns = async () => {
+        /* The rows stand behind one since December 28, 2026. It stays open once it was opened. */
+        await openAreas(p);
+        return say(p, '.listed .row >> nth=0');
+      };
     /* By hand: six months for a first DUI under § 3802(a)(1), 7 years for the F-3 theft, 7 years and 6 months one after the other. Only the theft, a felony, bars guns under 18 U.S.C. § 922(g)(1). */
     assert.match(await most(), /7 years.*7 years and 6 months/);
     assert.match(await guns(), /Firearms.*Applies.*Federal ban/);
@@ -133,12 +139,12 @@ export default ({ test, open, tab, add, assert, close, court }) => {
       /Merged for sentencing\. In the consequences, not in the totals\./,
     );
     assert.match(await guns(), /Firearms.*Applies.*Federal ban/, 'a merged felony is still a felony conviction');
-    assert.equal(await say(p, '.listed h2'), 'If convicted on every charge');
+    assert.equal((await say(p, '.listed h2')).trim(), 'If convicted on every charge');
     for (const how of ['Withdrawn or dismissed', 'Acquitted']) {
       await ends(p, 1, how);
       assert.match(await most(), /6 months/);
       assert.doesNotMatch(await most(), /7 years/);
-      assert.equal(await say(p, '.listed h2'), 'If convicted on charge 1');
+      assert.equal((await say(p, '.listed h2')).trim(), 'If convicted on charge 1');
       assert.doesNotMatch(await guns(), /Applies|Federal ban/, how);
       assert.equal(await p.locator('h2', { hasText: 'Charge 2, even without a conviction' }).count(), 1);
     }

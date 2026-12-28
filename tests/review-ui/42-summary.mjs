@@ -1,5 +1,5 @@
 /* Repair item 9 on the screen: the summary offenses that the search did not know [M01, M02, M03, M04, U05], a section number that stands in two titles, no gravity score for a summary offense, and the day of a suspicion [U06, U07]. */
-import { demo, seed, kept, charge } from './kit.mjs';
+import { demo, seed, kept, charge, unfold } from './kit.mjs';
 const DUI = 2034, // 75 Pa.C.S. § 3802(c), second offense
   HARASSMENT = 129; // 18 Pa.C.S. § 2709(a)(1), M-3 after a violation of an order under 23 Pa.C.S. § 6108
 const flat = t =>
@@ -35,6 +35,7 @@ export default ({ test, open, tab, find, close, assert }) => {
     assert.match(l[1], /prev|order/i);
     await p.locator('.results .line-main').first().click();
     await p.waitForSelector('.detail');
+    await unfold(p, 'facts', 'law'); // the questions stand behind their rows since December 28, 2026
     const t = await said(p, '.detail');
     assert.match(t, /Summary/);
     assert.match(t, /90 days/);

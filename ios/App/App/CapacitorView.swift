@@ -13,6 +13,7 @@ public struct CapacitorView: UIViewControllerRepresentable {
 /// The page paints its own light and dark colors. This sets what shows around the page.
 final class PageViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(PageScannerPlugin())
         webView?.backgroundColor = .shade(light: 0xF1F4F4, dark: 0x0B0F10)
         // With no color of its own, the area behind a list pulled past its end takes the page's color,
         // so it also follows a choice of light or dark made inside the app.

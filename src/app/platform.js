@@ -201,7 +201,27 @@ export const tap = quiet(async () => {
   await Haptics.selectionChanged();
 });
 export const thud = quiet(() => native && Haptics.impact({ style: ImpactStyle.Light }));
-export const keepAwake = quiet(on => (native ? (on ? KeepAwake.keepAwake() : KeepAwake.allowSleep()) : null));
+/* In a browser the lock ends each time the page is out of sight, so it is asked for again when the page comes back. */
+let awake = false,
+  light = null;
+const holdOn = async () => {
+  if (!awake || document.hidden || (light && !light.released)) return;
+  const mine = await navigator.wakeLock?.request('screen').catch(() => null);
+  if (awake) light = mine;
+  else await mine?.release();
+};
+export const keepAwake = quiet(on => {
+  if (native) return on ? KeepAwake.keepAwake() : KeepAwake.allowSleep();
+  awake = on;
+  document.removeEventListener('visibilitychange', holdOn);
+  if (on) {
+    document.addEventListener('visibilitychange', holdOn);
+    return holdOn();
+  }
+  const old = light;
+  light = null;
+  return old?.release();
+});
 /* Capacitor's own bars, because they put the style back after the phone turns. Android web views before 140 keep the page out from behind the bars, so there the icons follow the phone's setting, as the strips under them do. */
 const strips = platform === 'android' && +(/Chrome\/(\d+)/.exec(navigator.userAgent) || [])[1] < 140;
 export const statusBar = quiet(
@@ -220,8 +240,8 @@ export function goTo(h, behavior) {
 }
 /* The person has asked for less movement. */
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Brings a part of the page into view by moving the app's own scrollers, the inner one first. scrollIntoView would also move a page that shows the app in a frame. */
-export function bring(el, block = 'nearest', behavior = calm() ? 'instant' : 'smooth') {
+/* Brings a part of the page into view by moving the app's own scrollers, the inner one first. scrollIntoView would also move a page that shows the app in a frame. keep: a part above it that may not leave the view for that. */
+export function bring(el, block = 'nearest', behavior = calm() ? 'instant' : 'smooth', keep) {
   if (!el) return;
   const page = document.scrollingElement,
     last = el.closest('.pane') || page,
@@ -235,9 +255,10 @@ export function bring(el, block = 'nearest', behavior = calm() ? 'instant' : 'sm
       own = getComputedStyle(el),
       seen = box === page ? { top: 0, left: 0, right: innerWidth, bottom: innerHeight } : box.getBoundingClientRect(),
       up = r.top - n(own.scrollMarginTop) - n(s.scrollPaddingTop) - seen.top,
-      down = r.bottom + n(own.scrollMarginBottom) + n(s.scrollPaddingBottom) - seen.bottom;
+      down = r.bottom + n(own.scrollMarginBottom) + n(s.scrollPaddingBottom) - seen.bottom,
+      room = keep ? Math.max(0, keep.getBoundingClientRect().top - n(s.scrollPaddingTop) - seen.top) : Infinity;
     box.scrollBy({
-      top: block === 'start' ? up : block === 'end' ? down : near(up, down),
+      top: Math.min(room, block === 'start' ? up : block === 'end' ? down : near(up, down)),
       left: near(r.left - n(s.scrollPaddingLeft) - seen.left, r.right + n(s.scrollPaddingRight) - seen.right),
       behavior: box === last ? behavior : 'instant',
     });

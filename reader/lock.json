@@ -1,0 +1,116 @@
+{
+  "id": "5928791afc7a3498",
+  "engine": "1.8.1",
+  "files": [
+    {
+      "name": "engines/onnx.mjs",
+      "size": 24737,
+      "sha256": "79b26546fb95b153122f69b668fdc7632cafb83ed398aa054601786bca251fcb"
+    },
+    {
+      "name": "engines/onnx.wasm",
+      "size": 14848852,
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    },
+    {
+      "name": "engines/pdf.mjs",
+      "size": 164146,
+      "sha256": "3b95212836e04b7bfb271d550b087800662f0c0f827bd1329f71c6e6276dfd97"
+    },
+    {
+      "name": "engines/pdf.wasm",
+      "size": 5267245,
+      "sha256": "e90c32a939a6323159184f77c92931c0646fad6eaac32642035c73d447abc984"
+    },
+    {
+      "name": "engines/text.mjs",
+      "size": 15553,
+      "sha256": "e9f7fe92e2e7d91a177eca012cdaa187555e460d8e381830b845f32e11cc8ff2"
+    },
+    {
+      "name": "engines/text.wasm",
+      "size": 2364618,
+      "sha256": "b1c27b906482095adb994304d548b3cef617cd2735c04e3748aab7a60d06c49c"
+    },
+    {
+      "name": "pa_charge_reader/court.onnx",
+      "size": 21234383,
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884"
+    },
+    {
+      "name": "pa_charge_reader/digits.onnx",
+      "size": 346416,
+      "sha256": "a8eda677e00f3279e8ac0349dff2a7662edeb638675674a2df8bb721dfdab836"
+    },
+    {
+      "name": "pa_charge_reader/english.onnx",
+      "size": 7872351,
+      "sha256": "c3461add59bb4323ecba96a492ab75e06dda42467c9e3d0c18db5d1d21924be8"
+    },
+    {
+      "name": "pa_charge_reader/fields.onnx",
+      "size": 1560023,
+      "sha256": "eecd2b87819b77638712ce0198d44408a90114b55e3c4b0c15f7bf16591dce5e"
+    },
+    {
+      "name": "pa_charge_reader/latin.onnx",
+      "size": 7904513,
+      "sha256": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+    },
+    {
+      "name": "pa_charge_reader/marks.onnx",
+      "size": 1560023,
+      "sha256": "8cad0cc2536456582cba7ddab3e79b1ed737741ad6d3533095647a261c95ffc6"
+    },
+    {
+      "name": "pa_charge_reader/print.onnx",
+      "size": 2890655,
+      "sha256": "eca6a89334fa6828ca62afcddee54948bc211097956a2c36f1bc2cdc105a20d3"
+    },
+    {
+      "name": "pa_charge_reader/rules.onnx",
+      "size": 3261920,
+      "sha256": "d86d7fd4ceeb2e18fcdbec653da7b86869c8ce95f206b8319f711f1a3251ef10"
+    },
+    {
+      "name": "pa_charge_reader/tessdata/eng.traineddata",
+      "size": 15400601,
+      "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+    },
+    {
+      "name": "pa_charge_reader/tessdata/english-words.txt",
+      "size": 1371783,
+      "sha256": "488023cce821ba2c2325473dd678acb3404d8e6d74235902c0d25cd4f4ca79b6"
+    },
+    {
+      "name": "pyodide/pyodide-lock.json",
+      "size": 119077,
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+    },
+    {
+      "name": "pyodide/pyodide.asm.mjs",
+      "size": 1250259,
+      "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+    },
+    {
+      "name": "pyodide/pyodide.asm.wasm",
+      "size": 9597892,
+      "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+    },
+    {
+      "name": "pyodide/pyodide.mjs",
+      "size": 17758,
+      "sha256": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70"
+    },
+    {
+      "name": "pyodide/python_stdlib.zip",
+      "size": 2545550,
+      "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+    },
+    {
+      "name": "python.zip",
+      "size": 19372649,
+      "sha256": "193f7bc1e1630dadb012d729361851e92d0c7664b38d1b2b2ef6bc211cab2ea6"
+    }
+  ]
+}

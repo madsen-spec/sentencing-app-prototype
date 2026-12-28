@@ -421,10 +421,17 @@ test('the app writes to the log in one place, sends nothing of a case, never tou
   const log = uses(/\bconsole\s*\./);
   assert.equal(log.length, 1, log.join('\n'));
   assert.match(log[0], /^platform\.js: export const log = \(where, e\)/);
-  /* One request, only in the public web version (review-19): which version is published at its own address. It carries nothing. */
+  /* Two requests, and neither carries anything. One, only in the public web version (review-19): which version is published at its own address. The other, since December 28, 2026: the empty intake form, a file of the app itself, on the way to a person's downloads. */
   assert.deepEqual(
-    uses(/\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource|navigator\.clipboard|execCommand/),
-    ["update.js: const r = await fetch('./version.json', { cache: 'no-store', signal: stop.signal });"],
+    uses(/\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource|navigator\.clipboard|execCommand/).sort(),
+    [
+      'form/Form.jsx: const r = await fetch(blank);',
+      "update.js: const r = await fetch('./version.json', { cache: 'no-store', signal: stop.signal });",
+    ],
+  );
+  assert.match(
+    fs.readFileSync('src/app/form/Form.jsx', 'utf8'),
+    /^import blank from '\.\/Colloquy-Intake-PA01\.pdf\?url';$/m,
   );
   assert.match(fs.readFileSync('src/app/update.js', 'utf8'), /export function look\(\) \{\n  if \(!LOOKS\) return/);
   /* Each call of it passes fixed words. */

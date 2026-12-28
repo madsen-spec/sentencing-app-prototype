@@ -8,7 +8,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { ends } from './review-ui/kit.mjs';
+import { ends, openScore, showAll, unfold, unfoldSheet } from './review-ui/kit.mjs';
 const eng = process.argv[2],
   only = new RegExp(process.argv[3] || '.');
 if (!eng) {
@@ -106,11 +106,13 @@ const find = (p, q) => p.fill('input[type=search]', q);
 async function add(p, q, n = 0) {
   await tab(p, 'Charges');
   await find(p, q);
+  await showAll(p);
   await p.locator('.results .add').nth(n).click();
 }
 async function look(p, q, n = 0) {
   await tab(p, 'Charges');
   await find(p, q);
+  await showAll(p);
   await p.locator('.results .line-main').nth(n).click();
   await p.waitForSelector('.detail');
 }
@@ -165,6 +167,7 @@ const pdf = async (p, label) => {
 };
 /* The case score of a case with more than one charge: the sheet names the charges it reaches, then takes a yes. */
 const score = async (p, n) => {
+  await openScore(p);
   await p.locator('.prs button').nth(n).click();
   await p.locator('.sheet .btn', { hasText: /^Change \d+ charges/ }).click();
   await p.waitForSelector('.sheet', { state: 'detached' });
@@ -182,14 +185,14 @@ test('look up a charge and read its range', async () => {
   assert.match(await text(p, '.charge-head h1'), /Aggravated assault/);
   await p.locator('.prs button').nth(2).click();
   assert.equal(await text(p, '.big strong'), '60–72');
+  await unfold(p, 'facts', 'sources');
   await p.getByRole('switch', { name: /Attempt/ }).check();
   assert.match(await text(p, '.facts'), /17/);
   await p.getByRole('switch', { name: /Attempt/ }).uncheck();
   await p.getByRole('radio', { name: 'Used' }).click();
   assert.match(await text(p, '.facts'), /21/);
   await p.locator('.weapon').getByRole('radio', { name: /^No\b/ }).click();
-  await p.locator('.stats .more').click();
-  assert.match(await text(p, '.hero .notes'), /9714/);
+  assert.match(await text(p, '.detail [data-part=sources]'), /9714/);
   await close(p);
 });
 test('two windows of one browser keep the same case', async () => {
@@ -273,8 +276,9 @@ test('nicknames, numbers and typing mistakes find the charge', async () => {
     ['ewoc', /4304/],
   ]) {
     await find(p, q);
-    await p.waitForSelector('.hit');
-    assert.match(await text(p, '.hit h2'), want, q);
+    /* Since December 28, 2026 a long list stands closed under its section numbers. The first of them is the first result. */
+    await p.waitForSelector('.hit h2, .by-cite h2');
+    assert.match(await text(p, '.hit h2, .by-cite h2'), want, q);
   }
   await find(p, 'zzzzqq');
   assert.match(await text(p, '.count'), /No lines/);
@@ -302,13 +306,18 @@ test('“Search for” shows every line again, whatever the list was narrowed to
   await p.locator('.hint .link').click();
   await p.waitForSelector('.hint', { state: 'detached' });
   assert.equal(await p.locator('.chip[aria-pressed=true]').count(), 0);
-  assert.match(await text(p, '.count'), /\d+ lines/);
+  /* The number of lines stands on “Not known” since December 28, 2026, not above the question too. */
+  assert.match(await text(p, '[data-id=show-all]'), /\d+ lines/);
+  /* A list this long asks which drug before it shows a line. “Not known” shows them all. */
+  assert.equal(await p.locator('.line').count(), 0);
+  await p.locator('[data-id=show-all]').click();
   assert.ok((await p.locator('.line').count()) > 30);
   await close(p);
 });
 test('the chips of a list add up to its lines, and each shows as many as it says', async () => {
   const p = await open(),
-    lines = async () => parseInt((await text(p, '.count')).replace(/^\D+/, ''));
+    /* While a long list asks its question, the number of lines stands on “Not known”, since December 28, 2026. */
+    lines = async () => parseInt((await text(p, '.count, [data-id=show-all]')).replace(/^\D+/, ''));
   for (const q of ['780-113', 'theft', 'dui']) {
     await find(p, q);
     await p.waitForSelector('.chip');
@@ -327,6 +336,7 @@ test('the chips of a list add up to its lines, and each shows as many as it says
 test('older and newer listings carry their dates', async () => {
   const p = await open();
   await find(p, 'promoting prostitution');
+  await showAll(p);
   await p.waitForSelector('.dated');
   const t = (await p.locator('.dated').allInnerTexts()).join('|');
   assert.match(t, /Through Sept\. 17, 2026/);
@@ -609,6 +619,7 @@ test('the keyboard scrolls a sheet, reaches the first result and closes a charge
   );
   await p.keyboard.press('Enter');
   await p.waitForSelector('.detail');
+  await unfold(p, 'convicted');
   await p.locator('button.row.told', { hasText: 'Immigration' }).click();
   await p.waitForSelector('.sheet');
   await p.keyboard.press('PageDown');
@@ -623,17 +634,20 @@ test('the keyboard scrolls a sheet, reaches the first result and closes a charge
 test('what a figure rests on is on the charge page, and the offer sheet names what turns', async () => {
   const p = await open();
   await look(p, '2702(a)(1)');
-  assert.match(await text(p, 'section:has(> h2:text-is("Statutes behind the figures"))'), /1103/);
+  await unfold(p, 'sources');
+  assert.match(await text(p, '.detail [data-part=sources]'), /Statutes behind the figures[\s\S]*1103/);
   await p.locator('.act', { hasText: 'Add to case' }).click();
   await tab(p, 'Case');
   await p.locator('.prs button').nth(0).click();
   await row(p, 'Compare with an offer').click();
   await p.locator('.line-main').first().click();
   await p.waitForSelector('.detail');
+  await unfold(p, 'facts');
   await p.getByRole('switch', { name: /Attempt/ }).check();
   await p.locator('.bar .back').click();
   await row(p, 'What the offer changes').click();
   await p.waitForSelector('.sheet');
+  await unfoldSheet(p);
   assert.match(await text(p, '.sheet'), /Label changes: .*\(Applies to /);
   await close(p);
 });
@@ -699,7 +713,7 @@ test('the app reopens where it was, for half an hour', async () => {
     return q;
   };
   let q = await another();
-  assert.match(await text(q, '.large h1'), /Charges/);
+  assert.match(await text(q, '.large h1'), /Find a charge/);
   await tab(q, 'Case');
   assert.equal(await q.locator('.line').count(), 0);
   await q.close();
@@ -719,7 +733,7 @@ test('the app reopens where it was, for half an hour', async () => {
   });
   q = await another();
   assert.equal(await q.locator('.court, .detail').count(), 0);
-  assert.match(await text(q, '.large h1'), /Charges/);
+  assert.match(await text(q, '.large h1'), /Find a charge/);
   await tab(q, 'Case');
   assert.equal(await q.locator('.line').count(), 2);
   await q.close();
@@ -728,6 +742,7 @@ test('the app reopens where it was, for half an hour', async () => {
 test('each tab keeps its place, a second tap returns to its start, and Back returns to the same row', async () => {
   const p = await open();
   await find(p, 'theft');
+  await showAll(p);
   await p.waitForSelector('.hit');
   await p.evaluate(() => scrollTo(0, 900));
   await p.waitForTimeout(80);
@@ -849,11 +864,14 @@ test('two counts that each suspend the license are counted, and the offer says w
   await add(p, '3735.1');
   await add(p, '3742.1');
   await tab(p, 'Case');
+  /* The consequences stand behind one row since December 28, 2026. */
+  await p.locator('.listed .fold').click();
   assert.match(await text(p, '.screen'), /1-year license suspension, for each of 2 convictions/);
   await row(p, 'Compare with an offer').click();
   await ends(p, 1, 'Withdrawn or dismissed');
   await row(p, 'What the offer changes').click();
   await p.waitForSelector('.sheet');
+  await unfoldSheet(p);
   assert.match(
     await text(p, '.sheet'),
     /Number changes: 1-year license suspension \(2 as charged, 1 with the offer\)\./,
@@ -871,6 +889,7 @@ test('compare an offer, remove it, undo', async () => {
   await ends(p, 0, 'Withdrawn or dismissed');
   await row(p, 'What the offer changes').click();
   await p.waitForSelector('.sheet');
+  await unfoldSheet(p);
   const t = await text(p, '.sheet');
   for (const w of [
     /As charged/,
@@ -935,6 +954,7 @@ test('a score tried on a charge that is only looked up does not reach the case',
   await p.locator('.detail .prs button').nth(3).click();
   assert.match(await text(p, '.detail .hero'), /This view only\. The case score stays at 1\./);
   await tab(p, 'Case');
+  await openScore(p);
   assert.equal(await chosen('main').first().innerText(), '1');
   await close(p);
 });
@@ -957,6 +977,7 @@ test('matrix, prior record helper, unlisted offense and score', async () => {
   await p.locator('.btn.full').click();
   await p.waitForSelector('.sheet', { state: 'detached' });
   await tab(p, 'Case');
+  await openScore(p);
   assert.equal(await p.locator('.prs [aria-checked=true] .n').innerText(), n);
   await tab(p, 'Charges');
   for (const x of ['Unlisted offense', 'I know the gravity score']) {
@@ -1092,6 +1113,7 @@ if (eng === 'chromium')
     await p.emulateMedia({ forcedColors: 'active' });
     await look(p, 'burglary');
     await p.locator('.prs button').nth(2).click();
+    await unfold(p, 'scores', 'facts');
     await p.locator('.detail .scale-fold .fold').click(); // the scale waits behind its name since the repair of December 27 [C02]
     for (const s of ['.prs', '.segmented'])
       assert.notEqual(await color(s + ' [aria-checked=true]'), await color(s + ' [aria-checked=false]'), s);
@@ -1225,6 +1247,7 @@ if (WEB) {
     const p = await open('phone', { worker: 'block' });
     await enter(p);
     await look(p, 'burglary');
+    await unfold(p, 'convicted');
     await p.locator('button.row.told', { hasText: 'Immigration' }).click();
     await p.waitForSelector('.sheet');
     await goBack(p);
@@ -1344,11 +1367,33 @@ test('keyboard only: search, open, add', async () => {
 /* ---- every screen, checked the same way ---- */
 const WALK = [
   ['home', async p => {}],
+  /* Since December 28, 2026 much of a screen waits behind a row that names it. Each such screen is checked closed, as it opens, and with all of it open. */
+  [
+    'home, every subject open',
+    async p => {
+      for (const b of await p.locator('.common .fold').all()) await b.click();
+    },
+  ],
+  [
+    'results that ask first',
+    async p => {
+      await find(p, 'dui');
+      await p.waitForSelector('.narrow-by.ask');
+    },
+  ],
+  [
+    'results under their headings',
+    async p => {
+      await find(p, 'theft');
+      await p.locator('.by-cite .fold').nth(1).click();
+      await p.waitForSelector('.hit');
+    },
+  ],
   [
     'results',
     async p => {
-      await find(p, 'theft');
-      await p.waitForSelector('.hit');
+      await showAll(p);
+      await p.waitForSelector('.hit h2');
     },
   ],
   [
@@ -1356,20 +1401,21 @@ const WALK = [
     async p => {
       await look(p, '2702(a)(1)');
       await p.locator('.prs button').nth(2).click();
-      await p.locator('.stats .more').click();
     },
   ],
+  ['charge, every part open', p => unfold(p)],
   [
     'the widest range',
     async p => {
       await look(p, '2502(c)');
       await p.locator('.prs button').nth(3).click();
+      await unfold(p, 'scores', 'convicted');
     },
   ],
   [
     'consequence sheet',
     async p => {
-      await p.locator('section:has(> h2:text-is("If convicted")) button.row').first().click();
+      await p.locator('.detail [data-part=convicted] button.row').first().click();
       await p.waitForSelector('.sheet');
     },
     async p => {
@@ -1388,6 +1434,7 @@ const WALK = [
       await about(p, ['Licensed', 'Not a U.S.']);
     },
   ],
+  ['case, the score open', openScore],
   [
     'about sheet',
     async p => {
@@ -1416,7 +1463,8 @@ const WALK = [
   [
     'score sheet',
     async p => {
-      await p.locator('.case .head .link', { hasText: 'Work it out' }).click();
+      await openScore(p);
+      await p.locator('.case .rests .link', { hasText: 'Work it out' }).click();
       await p.waitForSelector('.sheet');
     },
     shut,
@@ -1424,8 +1472,8 @@ const WALK = [
   [
     'what changes the totals',
     async p => {
-      const f = p.locator('.changes .fold');
-      if ((await f.getAttribute('aria-expanded')) === 'false') await f.click();
+      for (const f of await p.locator('.changes .fold').all())
+        if ((await f.getAttribute('aria-expanded')) === 'false') await f.click();
     },
   ],
   [
@@ -1487,6 +1535,16 @@ const WALK = [
     async p => {
       await row(p, 'What the offer changes').click();
       await p.waitForSelector('.sheet');
+    },
+  ],
+  [
+    'compare sheet, every part open',
+    async p => {
+      for (const f of await p
+        .locator('.sheet .fold[aria-expanded=false]')
+        .all()
+        .then(l => l.reverse()))
+        await f.click();
     },
     shut,
   ],
@@ -1575,9 +1633,7 @@ function audit(big) {
   for (const [e, r] of words) {
     if (slides(e)) continue;
     if (r.right > innerWidth + 1 || r.left < -1) out.push('text off the screen: ' + id(e));
-    const box = e.closest(
-      'button, .pill, .rule, .group, .hero, .cg, .total-card, .notice, .empty, .toast, .sheet, .def',
-    );
+    const box = e.closest('button, .pill, .rule, .group, .hero, .total-card, .notice, .empty, .toast, .sheet, .def');
     if (box) {
       const q = box.getBoundingClientRect();
       if (r.right > q.right + 1 || r.left < q.left - 1) out.push('text outside its box: ' + id(e));
@@ -1775,11 +1831,11 @@ test('screens: the checks themselves catch planted faults', async () => {
     run = () => p.evaluate(`(${audit})(100)`);
   assert.deepEqual(await run(), []);
   for (const [css, want] of [
-    ['.cg h3 { white-space: nowrap; letter-spacing: 3em; }', /text (off the screen|outside its box)/],
-    ['.cg h3 { color: #bbb; }', /contrast/],
-    ['.cg h3 { font-size: 9px; }', /type 9px/],
-    ['.cg li button { min-height: 20px; padding: 0; }', /small target/],
-    ['.cg h3 { margin-bottom: -30px; }', /text over text/],
+    ['.quick h2 { white-space: nowrap; letter-spacing: 3em; }', /text (off the screen|outside its box)/],
+    ['.quick h2 { color: #bbb; }', /contrast/],
+    ['.quick h2 { font-size: 9px; }', /type 9px/],
+    ['.quick li button { min-height: 20px; padding: 0; }', /small target/],
+    ['.quick h2 { margin-bottom: -40px; }', /text over text/],
     ['.screen { width: 130vw; }', /sideways/],
   ]) {
     const h = await p.addStyleTag({ content: css });
@@ -1845,7 +1901,10 @@ test('screens: five long ranges fit every phone, at the usual size and with Larg
       await p.waitForTimeout(120);
     },
     stands = async (down, what) => {
-      if ((await p.evaluate(() => document.querySelector('.prs').classList.contains('down'))) !== down)
+      /* The ranges of all five scores stand behind “Compare all five scores” since December 28, 2026. The row above the answer has the scores alone. */
+      if (
+        (await p.evaluate(() => document.querySelector('[data-part=scores] .prs').classList.contains('down'))) !== down
+      )
         bad.push(what + (down ? ' should stand one below the other' : ' should stand side by side'));
     },
     /* Back to the list first, where a charge is still open. */
@@ -1853,6 +1912,7 @@ test('screens: five long ranges fit every phone, at the usual size and with Larg
       await tab(p, 'Charges');
       if (await p.locator('.detail').count()) await p.locator('.bar .back').click();
       await look(p, q);
+      await unfold(p, 'scores');
     };
   await add(p, 'murder third degree victim under 13');
   for (const big of [100, 118]) {
@@ -1863,7 +1923,7 @@ test('screens: five long ranges fit every phone, at the usual size and with Larg
       await shut(p);
     }
     await from('murder third degree victim under 13');
-    assert.equal((await p.locator('.prs .t').allInnerTexts()).join(' ').replace(/\u2060/g, ''), WIDEST);
+    assert.equal((await p.locator('.detail .prs .t').allInnerTexts()).join(' ').replace(/\u2060/g, ''), WIDEST);
     await stands(big > 100, `long ranges at ${big}%`);
     await at('charge', big);
     await tab(p, 'Case');
@@ -1879,8 +1939,9 @@ test('screens: five long ranges fit every phone, at the usual size and with Larg
   if (bad.length) throw new Error(bad.length + ' problems\n   ' + [...new Set(bad)].slice(0, 22).join('\n   '));
   await close(p);
 });
-/* The row of scores: how it stands, how it should stand, and where the page is. */
-const strip = (p, within) =>
+/* The row of scores with their ranges: how it stands, how it should stand, and where the page is. */
+const FIVE = '.detail [data-part=scores]',
+  strip = (p, within) =>
     p.evaluate(s => {
       const r = document.querySelector(s + ' .prs'),
         x = r.cloneNode(true),
@@ -1919,7 +1980,10 @@ test('an answer that turns the row of scores stays where it was tapped', async (
       await add(p, q);
       await tab(p, 'Case');
       await court(p);
-    } else await look(p, q);
+    } else {
+      await look(p, q);
+      await unfold(p, 'facts', 'scores');
+    }
     await p.waitForSelector(where + ' .weapon');
     const answer = t =>
         p
@@ -1938,12 +2002,12 @@ test('an answer that turns the row of scores stays where it was tapped', async (
     for (const share of [0.55, 0.75]) {
       await put(share);
       for (const t of [words, 'No']) {
-        const one = await strip(p, where),
+        const one = await strip(p, FIVE),
           y = await top(t),
           b = await answer(t).boundingBox();
         await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
         await p.waitForTimeout(120);
-        const two = await strip(p, where);
+        const two = await strip(p, FIVE);
         assert.notEqual(two.down, one.down, name + ': the row did not turn, so this shows nothing');
         assert.equal(await answer(t).getAttribute('aria-checked'), 'true', name);
         assert.ok(Math.abs((await top(t)) - y) < 1.5, `${name}: “${t}” went from ${y} to ${await top(t)}`);
@@ -1967,19 +2031,20 @@ test('the row of scores: the place on the page, a new width and another line', a
   const q = 'murder third degree victim under 13';
   /* Near the end of a charge, the same place is there again after another screen. */
   await look(p, q);
-  assert.equal((await strip(p, '.detail')).down, true);
+  await unfold(p, 'scores');
+  assert.equal((await strip(p, FIVE)).down, true);
   for (const up of [0, 100]) {
     await p.evaluate(up => {
       const s = document.scrollingElement;
       s.scrollTop = s.scrollHeight - s.clientHeight - up;
     }, up);
     await p.waitForTimeout(80);
-    const { at } = await strip(p, '.detail');
+    const { at } = await strip(p, FIVE);
     await tab(p, 'Matrix');
     await tab(p, 'Charges');
     await p.waitForSelector('.detail');
     await p.waitForTimeout(150);
-    assert.ok(Math.abs((await strip(p, '.detail')).at - at) < 1.5, up + ' above the end');
+    assert.ok(Math.abs((await strip(p, FIVE)).at - at) < 1.5, up + ' above the end');
   }
   /* Another line of a charge in the case opens at its beginning. */
   await p.locator('.bar .back').click();
@@ -1988,16 +2053,20 @@ test('the row of scores: the place on the page, a new width and another line', a
   const others = p.locator('.detail section', { hasText: /^Other lines/ }),
     turned = new Set();
   await others.waitFor();
-  if (await others.locator('.showall').count()) await others.locator('.showall').click();
+  /* Both parts are closed again on each line that is opened. The row that opens the other lines shows them all. */
+  await unfold(p, 'scores', 'lines');
   const lines = await others.locator('button.row').count();
   for (let n = 0; n < Math.min(lines, 8); n++) {
-    const one = await strip(p, '.detail');
+    const one = await strip(p, FIVE);
     await others.locator('button.row').nth(n).click();
     await p.waitForTimeout(150);
-    const two = await strip(p, '.detail');
-    assert.equal(two.at, 0, 'line ' + n + ' opens at ' + two.at);
+    const at = await p.evaluate(
+      () => (document.querySelector('.detail').closest('.pane') || document.scrollingElement).scrollTop,
+    );
+    assert.equal(at, 0, 'line ' + n + ' opens at ' + at);
+    await unfold(p, 'scores', 'lines');
+    const two = await strip(p, FIVE);
     turned.add(one.down !== two.down);
-    if (await others.locator('.showall').count()) await others.locator('.showall').click();
   }
   assert.ok(turned.has(true), 'no line turned the row, so this shows nothing');
   /* A jump from one width to another, with nothing in between. */
@@ -2011,10 +2080,11 @@ test('the row of scores: the place on the page, a new width and another line', a
     await tab(p, 'Charges');
     if (await p.locator('.detail').count()) await p.locator('.bar .back').click();
     await look(p, q);
+    await unfold(p, 'scores');
     for (const width of [two, one, two]) {
       await p.setViewportSize({ width, height: 800 });
       await p.waitForTimeout(250);
-      const { down, tight } = await strip(p, '.detail');
+      const { down, tight } = await strip(p, FIVE);
       assert.equal(down, tight, `${q}, ${width} wide`);
       if (q === 'simple assault') assert.equal(down, false, 'short ranges stand side by side, ' + width + ' wide');
     }

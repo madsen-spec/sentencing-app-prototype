@@ -4,7 +4,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { AGG, DUI, THEFT, charge, demo, kept, seed } from './kit.mjs';
+import { AGG, DUI, THEFT, charge, demo, kept, openAreas, seed } from './kit.mjs';
 import { pdfText } from '../review/pdftext.mjs';
 
 const CHILD = 1189, // § 6301(a)(1)(ii), a course of conduct of a sexual nature
@@ -61,6 +61,7 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
     },
     /* The card on work at a bank, opened from the Case page. */
     bank = async p => {
+      await openAreas(p);
       await p.locator('button.row', { hasText: /^Work and public office/ }).click();
       await p.waitForSelector('.sheet');
       await fold(p, 'Banking');
@@ -257,6 +258,7 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
         demo({ dates: { offense: '2026-08-12', sentencing }, charges: [charge('a1', DUI, { restoration: step })] }),
       );
       await tab(p, 'Case');
+      await openAreas(p);
       await p.locator('button.row', { hasText: /^Driving/ }).click();
       await p.waitForSelector('.sheet');
       const rule = p.locator('.sheet .rule', { hasText: '1 year of ignition interlock before full license' }).first(),

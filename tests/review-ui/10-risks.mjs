@@ -131,7 +131,11 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     const p = await open();
     await seed(p, demo({ charges: [charge('a1', AGG)] }));
     await tab(p, 'Case');
-    assert.match(await said(p, '.first [data-id=asks]'), /Firearms.*custody.*protection order/i);
+    /* The row names three subjects and counts the others since December 28, 2026. The sheet behind it has them all. */
+    assert.match(
+      (await said(p, '.first [data-id=asks]')).trim(),
+      /^Ask in private Firearms, citizenship, custody and \d+ more$/,
+    );
     await about(p);
     for (const [id, part] of [
       ['gun', 'gun'],
@@ -467,11 +471,18 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     assert.equal(await more.getAttribute('aria-expanded'), 'false');
     const head = flat(await more.innerText());
     assert.match(head, /In force, and for later/);
-    assert.match(head, /Guns while the case is open/);
-    assert.match(head, /A protection order is its own case/);
     assert.match(head, /Gun bans at the plea or verdict/);
+    assert.match(head, /Northampton County/);
+    /* What is in force today stands above the figures with what is due, since December 28, 2026. Before, it was behind this row. */
+    for (const t of [/Guns while the case is open/, /A protection order is its own case/]) {
+      assert.doesNotMatch(head, t);
+      assert.ok(
+        before.some(r => t.test(r) && /In force/.test(r)),
+        String(t),
+      );
+    }
     /* Nothing that is due, overdue or unasked is behind it. */
-    for (const t of before) assert.match(t, /Due|Check today|Ask now|Counsel decides/);
+    for (const t of before) assert.match(t, /Due|Check today|Ask now|Counsel decides|In force/);
     await more.click();
     const after = await rows(p);
     assert.equal(await more.getAttribute('aria-expanded'), 'true');

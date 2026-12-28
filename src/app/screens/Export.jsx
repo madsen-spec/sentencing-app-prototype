@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { fresh, openWaiting, sameWork, state, toast, useStore, waitsFor } from '../store.js';
+import { fresh, openWaiting, sameWork, state, toast, useOpened, useStore, waitsFor } from '../store.js';
 import { caseView, nb } from '../model.js';
 import { buildReport } from '../report.js';
 import { LOOK, NOT_FOR_CLIENTS, OUTSIDE, outputOf } from '../output.js';
-import { Dots, Sheet } from '../ui.jsx';
+import { firstPage } from '../reading.js';
+import { Dots, Fold, Sheet } from '../ui.jsx';
 import { bring, log, native, sharePdf, sheetHere } from '../platform.js';
 import { Reading } from './Reading.jsx';
 
@@ -52,58 +53,122 @@ const Shown = ({ kind }) =>
       <p>{NOT_FOR_CLIENTS}</p>
     </div>
   );
-/* What the preview says. x: from outputOf(). pages: 0 until the PDF is made. read: opens the words of the PDF as a page. */
-export const Preview = ({ x, pages, read }) => (
-  <>
-    <Shown kind={x.kind} />
-    <p class="foot top">{LOOK}</p>
-    <Sum
-      rows={[
-        ['File', <span class="file">{parted(x.file)}</span>],
-        ['Written for', x.reader],
-        ['Side', x.side],
-        ['Contents', x.holds],
-        ['Review', <Dots as="span" list={x.review} />],
-        ['Length', pages ? `${pages} ${pages === 1 ? 'page' : 'pages'}` : '…'],
-        x.shownLabel && ['Label', `“${x.shownLabel}” is printed in it`],
-      ]}
-    />
-    {read && (
-      <button type="button" class="btn quiet full" data-id="read" disabled={!pages} onClick={read}>
-        Read it here as a page
-      </button>
-    )}
-    <section>
-      <h2>Charges</h2>
-      <Counts name="In the PDF" list={x.counts.in} />
-      <Counts name="Left out of the figures" list={x.counts.out} />
-      <Counts name="Not calculated" list={x.counts.aside} />
-      {x.omitted && <p class="foot out">{x.omitted}</p>}
-    </section>
-    <section>
-      <h2>Figures</h2>
-      {x.scope && <p class="notice stop">{nb(x.scope)}</p>}
-      <Sum rows={[['Prior record score', x.score], ...x.figures.map(f => [f.name, f.value])]} />
-    </section>
-    <section>
-      <h2>Still open</h2>
-      <ul class="group pad open-points">
-        {x.risks.map(t => (
-          <li>{nb(t)}</li>
-        ))}
-      </ul>
-    </section>
-    {x.answers.length > 0 && (
-      <section>
-        <h2>Private answers</h2>
-        <p class="foot top">
-          Someone who reads the PDF can learn or guess these: {nb(x.answers.join(', '))}. Check who will receive it.
-        </p>
-      </section>
-    )}
-    <p class="foot top">{OUTSIDE}</p>
-  </>
+const Points = ({ list }) => (
+  <ul class="group pad open-points">
+    {list.map(t => (
+      <li>{nb(t)}</li>
+    ))}
+  </ul>
 );
+const named = l => nb(l.map(k => k.title).join('; '));
+/* What the preview says, in the order it is needed: for whom and which side, what is still open, who may see an answer in it, and how its first page reads. The lists of charges and figures and the details of the file stand closed under their names.
+   x: from outputOf(). pages: 0 until the PDF is made. nodes: its words. read: opens all of them as a page. */
+export function Preview({ x, pages, nodes, read }) {
+  const [open, setOpen] = useOpened('preview', x.kind),
+    part = k => ({ open: !!open[k], onFlip: () => setOpen({ [k]: !open[k] }) }),
+    later = x.risks.filter(t => !x.pressing.includes(t)),
+    { counts } = x,
+    page = nodes && firstPage(nodes),
+    held = [
+      `${counts.in.length} in the PDF`,
+      /* What the figures do not hold is named at once. The whole list is further down. */
+      counts.out.length > 0 && `${counts.out.length} left out of the figures (${named(counts.out)})`,
+      counts.aside.length > 0 && `${counts.aside.length} not calculated (${named(counts.aside)})`,
+    ].filter(Boolean);
+  return (
+    <>
+      <Shown kind={x.kind} />
+      <p class="foot top">{LOOK}</p>
+      <Sum
+        rows={[
+          ['Written for', x.reader],
+          ['Side', x.side],
+          ['Charges', held.join(', ')],
+          ['Prior record score', x.score],
+          ['Review', <Dots as="span" list={x.review} />],
+        ]}
+      />
+      {x.scope && <p class="notice stop">{nb(x.scope)}</p>}
+      {x.omitted && <p class="foot out">{x.omitted}</p>}
+      <section>
+        <h2>Still open</h2>
+        <Points list={x.pressing} />
+        {later.length > 0 && (
+          <div class="folds pieces">
+            <Fold
+              label={`${later.length} more open ${later.length === 1 ? 'point' : 'points'}`}
+              sub={x.about}
+              id="more-open"
+              {...part('open')}
+            >
+              <Points list={later} />
+            </Fold>
+          </div>
+        )}
+      </section>
+      {x.answers.length > 0 && (
+        <section>
+          <h2>Private answers</h2>
+          <p class="foot top">
+            Someone who reads the PDF can learn or guess these: {nb(x.answers.join(', '))}. Check who will receive it.
+          </p>
+        </section>
+      )}
+      {read && (
+        <section>
+          <h2>{pages ? `Page 1 of ${pages}` : 'Page 1'}</h2>
+          <div class="page-one" aria-busy={!pages}>
+            {page ? <Reading nodes={page.opening} inside /> : <p class="foot">Making the PDF…</p>}
+          </div>
+          {page?.rest.length > 0 && (
+            <div class="folds pieces">
+              <Fold label="The rest of page 1" sub={nb(page.heads.join('; '))} id="rest-of-page" {...part('page')}>
+                <div class="page-one">
+                  <Reading nodes={page.rest} inside />
+                </div>
+              </Fold>
+            </div>
+          )}
+          <button type="button" class="btn quiet full" data-id="read" disabled={!pages} onClick={read}>
+            {pages > 1 ? `Read all ${pages} pages here` : 'Read it here as a page'}
+          </button>
+        </section>
+      )}
+      <section>
+        <h2>What is in it</h2>
+        <div class="folds pieces">
+          <div class="subject">
+            <Fold label="Charges" sub={nb(counts.in.map(k => k.title).join('; '))} id="in-charges" {...part('charges')}>
+              <div class="in">
+                <Counts name="In the PDF" list={counts.in} />
+                <Counts name="Left out of the figures" list={counts.out} />
+                <Counts name="Not calculated" list={counts.aside} />
+              </div>
+            </Fold>
+          </div>
+          <div class="subject">
+            <Fold label="Figures" sub="As the PDF prints them" id="in-figures" {...part('figures')}>
+              <Sum rows={x.figures.map(f => [f.name, f.value])} />
+            </Fold>
+          </div>
+          <div class="subject">
+            <Fold label="File details" sub="Name, contents and length" id="in-file" {...part('file')}>
+              <Sum
+                rows={[
+                  ['File', <span class="file">{parted(x.file)}</span>],
+                  ['Contents', x.holds],
+                  ['Length', pages ? `${pages} ${pages === 1 ? 'page' : 'pages'}` : '…'],
+                  x.shownLabel && ['Label', `“${x.shownLabel}” is printed in it`],
+                ]}
+              />
+            </Fold>
+          </div>
+        </div>
+      </section>
+      <p class="foot top">{OUTSIDE}</p>
+    </>
+  );
+}
 /* The last look before a PDF leaves the app. It shows what is in the PDF, what is not, and what is still open. Only the button at the end makes a file, from the case exactly as it is shown here. Back, the cross, Escape and a tap beside the sheet make none. */
 export function Export({ kind, onClose }) {
   const s = useStore(),
@@ -234,7 +299,7 @@ export function Export({ kind, onClose }) {
           )}
         </div>
       )}
-      {x && <Preview x={x} pages={pages} read={() => setReading(true)} />}
+      {x && <Preview x={x} pages={pages} nodes={job.doc?.reading} read={() => setReading(true)} />}
     </Sheet>
   );
 }

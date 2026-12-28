@@ -1,7 +1,11 @@
-import { APART_HEAD, STAYS_HEAD, compareView, nb } from '../model.js';
-import { AreaIcon, Pill, Sheet, Stamp, Years } from '../ui.jsx';
+import { ArrowRight } from 'lucide-preact';
+import { APART_HEAD, STAYS_HEAD, cap, chargesOf, compareView, nb } from '../model.js';
+import { STATUS } from '../areas.js';
+import { isOut, outcomeOf, stateOf } from '../counts.js';
+import { AreaIcon, Fold, Pill, Sheet, Stamp, Years } from '../ui.jsx';
 import { leftAside } from '../settle.js';
-import { dropOffer } from '../store.js';
+import { dropOffer, useOpened } from '../store.js';
+import { ORDER } from '../spoken.js';
 import { bring } from '../platform.js';
 import { notice } from '../approval.js';
 
@@ -46,6 +50,27 @@ const Area = ({ name, v }) => (
     {v.status !== 'none' && <p>{nb(v.headline)}</p>}
   </div>
 );
+/* What an area says under its two results. The rules that still apply, or can, are all named. */
+const MORE = [
+  ['gone', 'Not listed with the offer'],
+  ['still', 'Still applies with the offer', true],
+  ['may', 'Can still apply with the offer', true],
+  ['added', 'Listed only with the offer'],
+  ['turned', 'Label changes'],
+  ['counted', 'Number changes', true],
+];
+/* The closed row: both labels, and whether something of the area stays. */
+const briefly = m =>
+  nb(
+    [
+      m.a.status === m.b.status
+        ? `${STATUS[m.a.status]} on both sides, with other rules`
+        : `${STATUS[m.a.status]} as charged, ${STATUS[m.b.status].toLowerCase()} with the offer`,
+      m.still.length > 0 ? 'some rules still apply' : m.may.length > 0 && 'some rules can still apply',
+    ]
+      .filter(Boolean)
+      .join('; '),
+  );
 const list = l => l.slice(0, 4).join('; ') + (l.length > 4 ? `; and ${l.length - 4} more` : '');
 const Lines = ({ head, list }) =>
   list.length > 0 && (
@@ -69,28 +94,151 @@ const Lines = ({ head, list }) =>
       </ul>
     </section>
   );
+/* What happened to the charges themselves, by the numbers they were filed under. */
+export function changedCharges({ a, b }, c) {
+  const filed = c.charges || [],
+    offer = c.offer || [],
+    of = (v, id) => v.views.find(x => x.id === id),
+    named = (v, id) => `${chargesOf([id])}, ${of(v, id).title[0]}`,
+    ids = v => v.views.map(x => x.id),
+    raw = (v, list, id) => list.find(x => x.uid === of(v, id).uid) || {},
+    both = ids(a).filter(id => of(b, id)),
+    list = l => (l.length > 1 ? l.slice(0, -1).join('; ') + '; and ' + l.at(-1) : l[0]),
+    out = ids(a).filter(id => !of(b, id)),
+    added = ids(b).filter(id => !of(a, id)),
+    ended = both.filter(id => outcomeOf(raw(a, filed, id)) !== outcomeOf(raw(b, offer, id))),
+    facts = both.filter(
+      id =>
+        !ended.includes(id) &&
+        ['spec', 'facts', 'own'].some(
+          k => JSON.stringify(raw(a, filed, id)[k] || null) !== JSON.stringify(raw(b, offer, id)[k] || null),
+        ),
+    );
+  return [
+    out.length && `The offer leaves out ${list(out.map(id => named(a, id)))}.`,
+    added.length && `The offer adds ${list(added.map(id => named(b, id)))}.`,
+    ...ended.map(id => {
+      const o = raw(b, offer, id);
+      return `${cap(named(b, id))}: ${stateOf(outcomeOf(o)) || 'a conviction or still open'} in the offer${
+        isOut(o) ? ', so it brings no sentence there' : ''
+      }.`;
+    }),
+    facts.length && `${cap(chargesOf(facts))} ${facts.length > 1 ? 'have' : 'has'} other answers in the offer.`,
+  ].filter(Boolean);
+}
+const HOW = ['concurrent', 'consecutive'];
+/* Each figure of the two sides, one line for each way of serving the sentences. A side with one result has it both ways. */
+export function changedFigures(figures) {
+  const lines = figures.flatMap(({ key, label, a, b }) => {
+    const once = a.one !== undefined && b.one !== undefined,
+      at = (v, k) => (v.one !== undefined ? v.one : v[k]),
+      other = [...(a.gaps || []), ...(b.gaps || [])].some(
+        g => !(a.gaps || []).includes(g) || !(b.gaps || []).includes(g),
+      );
+    return (once ? ['one'] : HOW).map((k, i) => ({
+      key,
+      label,
+      how: once ? '' : k,
+      a: at(a, k),
+      b: at(b, k),
+      /* What stands beside the figure on one side only. */
+      other: !i && other,
+    }));
+  });
+  return { changed: lines.filter(l => l.a !== l.b), same: lines.filter(l => l.a === l.b), lines };
+}
+const small = t => t.charAt(0).toLowerCase() + t.slice(1);
+/* “maximum (2 years concurrent)”, with both ways of one figure in one pair of brackets */
+const sayFigures = lines =>
+  [...new Set(lines.map(l => l.label))].map(
+    label =>
+      `${small(label)} (${lines
+        .filter(l => l.label === label)
+        .map(l => [small(l.a), l.how].filter(Boolean).join(' '))
+        .join(', ')})`,
+  );
+/* The first thing the page says: what moves, from what to what, and what does not. No difference is worked out, because a lower maximum is not a shorter sentence. */
+function Lead({ x, c }) {
+  const charges = changedCharges(x, c),
+    { changed, same, lines } = changedFigures(x.figures),
+    beside = [...new Set(lines.filter(l => l.other).map(l => l.label))],
+    name = l => l.label + (l.how ? `, ${l.how}` : '');
+  return (
+    <section class="cmp-lead">
+      <div class="cmp">
+        <p class="who">{nb(charges.join(' ') || 'The offer has the same charges, with the same answers.')}</p>
+        {changed.length > 0 && (
+          <dl>
+            {changed.map(l => (
+              <div>
+                <dt>{name(l)}</dt>
+                <dd>
+                  <span>
+                    <span class="sr">As charged </span>
+                    <Years t={l.a} />
+                  </span>
+                  <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" />
+                  <b>
+                    <span class="sr">, with the offer </span>
+                    <Years t={l.b} />
+                  </b>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {same.length > 0 && (
+          <p class="same">
+            <b>{changed.length ? 'Does not change:' : 'No main figure changes:'}</b> {nb(sayFigures(same).join('; '))}.
+          </p>
+        )}
+        {beside.length > 0 && (
+          <p class="same">
+            <b>Conditions or alternatives also differ:</b> {beside.map(small).join('; ')}.
+          </p>
+        )}
+        <Stamp />
+      </div>
+    </section>
+  );
+}
 export function Compare({ c, onClose }) {
-  const x = compareView(c),
+  const view = compareView(c),
+    /* In the order of the totals on the page behind this sheet. */
+    x = { ...view, figures: ORDER.flatMap(k => view.figures.filter(f => f.key === k)) },
     lacks = leftAside(c, 'charged'),
-    foot = t => t && <p class="foot">{nb(t)}</p>;
+    foot = t => t && <p class="foot">{nb(t)}</p>,
+    [open, setOpen] = useOpened('compare', c.id),
+    part = k => ({ open: !!open[k], onFlip: () => setOpen({ [k]: !open[k] }) });
   return (
     <Sheet title="What the offer changes" sub={c.label.trim() || 'As charged, beside the offer'} onClose={onClose} wide>
       {foot(x.empty)}
       {lacks && <p class="notice stop">{nb(lacks)}</p>}
       {x.figures.length > 0 && (
-        <section class="cmp">
-          {x.figures.map(f => (
-            <div class={'cmp-row ' + f.key}>
-              <h3>{f.label}</h3>
-              <div class="two-up">
-                <Side name="As charged" v={f.a} />
-                <Side name="Offer" v={f.b} />
+        <>
+          <Lead x={x} c={c} />
+          <section class="folds">
+            <Fold
+              label="All figures side by side"
+              sub="With every condition and alternative result"
+              id="side-by-side"
+              {...part('figures')}
+            >
+              <div class="cmp">
+                {x.figures.map(f => (
+                  <div class={'cmp-row ' + f.key}>
+                    <h4>{f.label}</h4>
+                    <div class="two-up">
+                      <Side name="As charged" v={f.a} />
+                      <Side name="Offer" v={f.b} />
+                    </div>
+                    <Notes a={f.a} b={f.b} />
+                  </div>
+                ))}
               </div>
-              <Notes a={f.a} b={f.b} />
-            </div>
-          ))}
-          <Stamp />
-        </section>
+            </Fold>
+          </section>
+        </>
       )}
       <Lines head={APART_HEAD} list={x.apart} />
       {foot(x.blind)}
@@ -101,48 +249,35 @@ export function Compare({ c, onClose }) {
           {x.limits.map(t => (
             <p class="foot top">{nb(t)}</p>
           ))}
-          {x.moved.map(m => (
-            <article class="moved">
-              <h4>
-                <AreaIcon name={m.icon} />
-                {m.label}
-              </h4>
-              <div class="two-up">
-                <Area name={x.heads[0]} v={m.a} />
-                <Area name={x.heads[1]} v={m.b} />
-              </div>
-              {m.gone.length > 0 && (
-                <p class="gone">
-                  <b>Not listed with the offer:</b> {nb(list(m.gone))}.
-                </p>
-              )}
-              {m.still.length > 0 && (
-                <p class="gone">
-                  <b>Still applies with the offer:</b> {nb(m.still.join('; '))}.
-                </p>
-              )}
-              {m.may.length > 0 && (
-                <p class="gone">
-                  <b>Can still apply with the offer:</b> {nb(m.may.join('; '))}.
-                </p>
-              )}
-              {m.added.length > 0 && (
-                <p class="gone">
-                  <b>Listed only with the offer:</b> {nb(list(m.added))}.
-                </p>
-              )}
-              {m.turned.length > 0 && (
-                <p class="gone">
-                  <b>Label changes:</b> {nb(list(m.turned))}.
-                </p>
-              )}
-              {m.counted.length > 0 && (
-                <p class="gone">
-                  <b>Number changes:</b> {nb(m.counted.join('; '))}.
-                </p>
-              )}
-            </article>
-          ))}
+          <div class="folds areas">
+            {x.moved.map(m => (
+              <article class="moved subject">
+                <Fold
+                  level="h4"
+                  id={'moved-' + m.label}
+                  label={m.label}
+                  icon={<AreaIcon name={m.icon} />}
+                  sub={briefly(m)}
+                  {...part(m.label)}
+                >
+                  <div class="in">
+                    <div class="two-up">
+                      <Area name={x.heads[0]} v={m.a} />
+                      <Area name={x.heads[1]} v={m.b} />
+                    </div>
+                    {MORE.map(
+                      ([k, words, whole]) =>
+                        m[k].length > 0 && (
+                          <p class="gone">
+                            <b>{words}:</b> {nb(whole ? m[k].join('; ') : list(m[k]))}.
+                          </p>
+                        ),
+                    )}
+                  </div>
+                </Fold>
+              </article>
+            ))}
+          </div>
         </section>
       )}
       <Lines head={STAYS_HEAD} list={x.stays} />

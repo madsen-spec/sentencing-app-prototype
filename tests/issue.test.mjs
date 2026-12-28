@@ -1,4 +1,4 @@
-/* Report an issue, without a screen: what a report holds, how it reads, and where it stays. The window itself is checked in tests/ui.mjs. */
+/* Report an issue, without a screen: what a report holds, how it reads, and where it stays. The window itself is checked in tests/reader/ui.mjs and tests/ui.mjs. */
 import { test, assert, fs, server, done } from './setup.mjs';
 import * as I from '../src/app/issue/issue.mjs';
 test.after(done);

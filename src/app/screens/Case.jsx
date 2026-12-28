@@ -13,13 +13,12 @@ import {
   FilePlus,
   Trash2,
   ChevronRight,
+  ClipboardList,
 } from 'lucide-preact';
 import {
   useStore,
   set,
   edit,
-  askScore,
-  setBasis,
   setPage,
   newCase,
   openCase,
@@ -33,6 +32,7 @@ import {
   setSide,
   toast,
   useHeld,
+  useOpened,
 } from '../store.js';
 import {
   caseView,
@@ -46,43 +46,23 @@ import {
   rangeLine,
   maxLine,
   minLine,
-  linesOf,
-  isDui,
-  isRaised,
   chargesOf,
   bareNote,
   cap,
   pleaPage,
   filedAs,
-  BASIS,
 } from '../model.js';
 import { ASK } from '../areas.js';
 import { notice } from '../approval.js';
 import { isClosed, lacksLaw } from '../currency.js';
-import { firstChecks } from '../paper.js';
-import {
-  Checks,
-  Dots,
-  PrsStrip,
-  ConsequenceRow,
-  Fold,
-  LeftOut,
-  Notes,
-  Segmented,
-  Sheet,
-  Stamp,
-  Switch,
-  Row,
-  Whole,
-  Years,
-} from '../ui.jsx';
+import { Dots, ConsequenceRow, Fold, LeftOut, Listed, Notes, Segmented, Sheet, Switch, Row, Whole } from '../ui.jsx';
 import { AreaSheet } from './AreaSheet.jsx';
 import { Compare } from './Compare.jsx';
 import { PrsHelper } from './Guide.jsx';
 import { About } from './About.jsx';
 import { HistorySheet, historyLine } from './Answers.jsx';
-import { DoFirst, useMinute } from './DoFirst.jsx';
-import { Shut, openFigures } from './Currency.jsx';
+import { DoFirst, DutySheets, pressingOf, useMinute } from './DoFirst.jsx';
+import { openFigures } from './Currency.jsx';
 import { isPrivate, lastTaken } from '../checks.js';
 import { checkFacts, factsState, factsWhy, reviewParts, uncheckFacts } from '../review.js';
 import { PleaSheet, pleaLine } from './PleaSheet.jsx';
@@ -90,16 +70,19 @@ import { EventAsk, OutcomeSheet, StateButton, stateLine } from './Outcome.jsx';
 import { Export } from './Export.jsx';
 import { KeptLine, StoreNotes } from './Kept.jsx';
 import { Asides, EarlierRow, WaitingNote, blocked } from './Settle.jsx';
-import { idsOf } from '../counts.js';
-import { notInTotals, scopeLine, twinLine } from '../ended.js';
+import { twinLine } from '../ended.js';
 import { asides } from '../settle.js';
-import { backup, bring, native, tap } from '../platform.js';
+import { backup, bring, goTo, native, tap } from '../platform.js';
 import { newSearch as findCharge } from '../place.js';
 import { longest, usePin, useTall } from '../room.js';
 import { ChargeRows, Copied, EditRows, OfferActs } from './Rows.jsx';
 import { SavedLine } from './Saved.jsx';
-import { sayRow, sayTo, sayTotals } from '../spoken.js';
+import { ORDER, sayRow, sayTo, sayTotals } from '../spoken.js';
 import { useResult } from '../voice.jsx';
+import { FormRow, ScanButton, ScanRow, canScan } from '../scan.jsx';
+import { interviewOf } from '../form/record.js';
+import { Interview } from './Interview.jsx';
+import { FEW, Rests, Summary, openOn } from './Summary.jsx';
 
 const many = n => (n ? `${n} ${n > 1 ? 'charges' : 'charge'}` : 'no charges');
 /* “3 private answers saved”. The page can be seen by someone else, so the closed row never says which. */
@@ -116,13 +99,15 @@ export function Case({ wide }) {
     c = s.current,
     v = caseView(c),
     [sheet, setSheet] = useHeld('case', null),
-    [more, setMore] = useHeld('changes', !!wide),
+    [rows, setRows] = useOpened('totals', c.id),
+    more = !!rows.changes,
+    all = !!rows.listed,
     aside = asides(c, v.side),
     has = v.views.length > 0,
     taken = lastTaken(c, v.side),
     /* How many checks on the plea list went because something they rested on changed. Those on the page of a charge are not counted here. */
     off = taken && !taken.why.includes('cleared') ? taken.marks.filter(m => /^Plea: /.test(m)).length : 0,
-    pin = usePin(),
+    pin = usePin(wide),
     offer = v.side === 'offer',
     close = () => setSheet(null),
     /* The hearing and the agreement can be opened from Court view. Then they close to the page they were opened from. */
@@ -133,13 +118,47 @@ export function Case({ wide }) {
     };
   /* No file is made here. The preview comes first (Export.jsx). */
   const report = kind => blocked(c) || setSheet({ report: kind });
-  useResult('.case')('case|' + c.id, sayTotals(v));
-  const raised = v.views.some(isRaised),
-    dui = v.views.some(isDui),
-    mine = v.live.some(x => x.row.entry) ? forClient(v.consequences, c.profile) : [];
-  const top = (
+  useResult('.case')('case|' + c.id, sayTotals(v, ORDER));
+  /* What a person told in the interview this case was opened from, while this window is open. */
+  const told = interviewOf(c.id);
+  const mine = v.live.some(x => x.row.entry) ? forClient(v.consequences, c.profile) : [];
+  /* What the figures rest on stands with them. Before there is a charge it has a place of its own. */
+  const rests = <Rests v={v} c={c} onScore={() => setSheet('score')} onDay={() => setSheet('history')} />;
+  const person = (
     <>
-      <section class="group pad">
+      <section class="group">
+        <Row
+          icon={<UserRound size={20} strokeWidth={1.75} />}
+          label="About the defendant"
+          detail={about(c.profile)}
+          id="about"
+          onClick={() => setSheet('about')}
+        />
+        <Row
+          icon={<CalendarDays size={20} strokeWidth={1.75} />}
+          label="Dates and earlier convictions"
+          detail={nb(historyLine(c))}
+          id="history"
+          onClick={() => setSheet('history')}
+        />
+        {told && (
+          <Row
+            icon={<ClipboardList size={20} strokeWidth={1.75} />}
+            label="Interview answers"
+            detail="As confirmed. In this window only"
+            id="interview"
+            onClick={() => setSheet('interview')}
+          />
+        )}
+      </section>
+      <SavedLine from="about" v={v} />
+    </>
+  );
+  /* The label and where the case is kept. The line under the title says the second in two words and leads here. */
+  const setup = (
+    <section class="setup">
+      <h2>Case setup</h2>
+      <div class="group pad">
         <label class="field">
           <span>Test label</span>
           <input
@@ -165,55 +184,8 @@ export function Case({ wide }) {
           </small>
         </label>
         <KeptLine />
-        <div class="field">
-          <div class="head">
-            <span>Prior record score</span>
-            <button type="button" class="link" onClick={() => setSheet('score')}>
-              Work it out
-            </button>
-          </div>
-          <PrsStrip value={c.prs} onChange={p => askScore({ to: p })} />
-        </div>
-        {c.prs !== null && (
-          <label class="basis">
-            <span>How it is known</span>
-            <select value={c.prsBasis || ''} onChange={e => setBasis(e.currentTarget.value)}>
-              {[...BASIS, ...(c.prsBasis === 'worked' ? [['worked', 'From the convictions entered']] : [])].map(
-                ([k, words]) => (
-                  <option value={k}>{words}</option>
-                ),
-              )}
-            </select>
-          </label>
-        )}
-        {+c.prs > 0 && (dui || raised) && (
-          <p class="foot warn">
-            {dui &&
-              'On a DUI charge, leave out every prior DUI conviction. Open that charge and set its score there. A prior DUI that has not lapsed can still count on the other charges. '}
-            A prior that raised the grade or maximum of a charge is left out of that charge’s score. Whether it also
-            drops out of the other charges is an open question for the attorney.{' '}
-            <cite>{nb('204 Pa. Code § 303a.4(b)(4)')}</cite>
-          </p>
-        )}
-      </section>
-      <section class="group">
-        <Row
-          icon={<UserRound size={20} strokeWidth={1.75} />}
-          label="About the defendant"
-          detail={about(c.profile)}
-          id="about"
-          onClick={() => setSheet('about')}
-        />
-        <Row
-          icon={<CalendarDays size={20} strokeWidth={1.75} />}
-          label="Dates and earlier convictions"
-          detail={nb(historyLine(c))}
-          id="history"
-          onClick={() => setSheet('history')}
-        />
-      </section>
-      <SavedLine from="about" v={v} />
-    </>
+      </div>
+    </section>
   );
   /* In two columns both show the same side, so the switch for it stands over both and stays in view [C08]. */
   const sides = c.offer && (
@@ -231,7 +203,7 @@ export function Case({ wide }) {
   const charges = (
     <section class="pinned">
       <div class="head">
-        <h2>Charges</h2>
+        <h2>{offer ? 'Charges in the offer' : 'Charges'}</h2>
         {has && (
           <span class="head-acts">
             <button type="button" class="link" aria-label={'Add a charge to ' + sayTo(c)} onClick={findCharge}>
@@ -261,7 +233,7 @@ export function Case({ wide }) {
           </button>
         </div>
       )}
-      {!over && sides}
+      {!wide && !has && sides}
       <Copied c={c} />
       <ChargeRows
         v={v}
@@ -293,11 +265,17 @@ export function Case({ wide }) {
           <button type="button" class="btn" onClick={findCharge}>
             <Plus size={18} aria-hidden="true" /> Find a charge
           </button>
+          {!offer && <ScanButton />}
         </div>
       )}
       <Asides list={aside} />
+    </section>
+  );
+  /* What comes after the charges: the offer beside them, and the plea. */
+  const acts = (c.offer || has) && (
+    <section class="acts">
       {(c.offer || has) && (
-        <div class="group after">
+        <div class="group">
           <Row
             icon={<ArrowLeftRight size={20} strokeWidth={1.75} />}
             label={c.offer ? 'What the offer changes' : 'Compare with an offer'}
@@ -308,8 +286,10 @@ export function Case({ wide }) {
                 tap();
                 setSide('offer');
                 setTimeout(() => {
-                  bring(document.querySelector('.case .segmented'));
-                  bring(document.querySelector('.rows .line-acts'));
+                  /* The first thing to do with a copy is to change it, so its charges come into view. The switch between the sides stands at the top. */
+                  goTo(document.querySelector('.pinned h2'), 'instant');
+                  /* In the largest type on the smallest phone the heading and the first row do not fit together, and the row has the next step. */
+                  bring(document.querySelector('.rows .line-acts'), 'nearest', 'instant');
                 });
               }
             }}
@@ -355,11 +335,44 @@ export function Case({ wide }) {
       )}
     </section>
   );
-  /* An order and a contempt case stand here with no charge left. */
-  const first = (has || v.duties.length > 0) && <DoFirst id="first-case" v={v} />;
-  const totals = has && <Totals v={v} c={c} aside={aside} />;
+  /* An order and a contempt case stand here with no charge left. What is due today stands above the figures, and what can wait for them below. */
+  const presses = pressingOf(v).length > 0;
+  /* The questions marked “Ask now” stand below the figures. So the first heading of the page counts them and leads there. */
+  const toAsk = v.duties.filter(d => d.status === 'ask').length,
+    ask = toAsk > 0 && (
+      <span class="head-acts">
+        <button
+          type="button"
+          class="link to-ask"
+          data-id="to-ask"
+          onClick={() => goTo(document.querySelector('.first.next h2'))}
+        >
+          {toAsk} <span>{toAsk === 1 ? 'question' : 'questions'} </span>
+          {nb('to ask now')}
+        </button>
+      </span>
+    );
+  const press = presses && <DoFirst id="first-case" v={v} part="now" link={ask} />;
+  const next = (has || v.duties.length > 0) && (
+    <>
+      <DoFirst id="first-case" v={v} part="next" />
+      <DutySheets v={v} id="first-case" />
+    </>
+  );
+  const totals = has && (
+    <Summary
+      v={v}
+      c={c}
+      aside={aside}
+      wide={wide}
+      link={!presses && ask}
+      onScore={() => setSheet('score')}
+      onDay={() => setSheet('history')}
+    />
+  );
   /* The counts that the lists speak for. */
-  const read = v.live.filter(x => !lacksLaw(x));
+  const read = v.live.filter(x => !lacksLaw(x)),
+    areas = byArea(v.consequences, c.profile);
   const results = (
     <>
       {mine.length > 0 && (
@@ -373,26 +386,27 @@ export function Case({ wide }) {
         </section>
       )}
       {v.consequences.length > 0 && (
-        <section class="listed">
-          <h2>
-            {v.views.length < 2 && v.live.length
-              ? 'If convicted'
-              : !v.live.length
-              ? 'Without a conviction'
-              : read.length < v.views.length
-              ? `If convicted on ${chargesOf(read.map(x => x.id))}`
-              : aside.length
-              ? 'If convicted on every calculated charge'
-              : 'If convicted on every charge'}
-          </h2>
-          <div class="group">
-            {byArea(v.consequences, c.profile).map(a => (
-              <ConsequenceRow a={a} onOpen={() => setSheet(a)} />
-            ))}
-          </div>
-          <p class="foot out">{notice()} No list of consequences is complete.</p>
+        <section class="changes listed">
+          <Listed
+            label={
+              v.views.length < 2 && v.live.length
+                ? 'If convicted'
+                : !v.live.length
+                ? 'Without a conviction'
+                : read.length < v.views.length
+                ? `If convicted on ${chargesOf(read.map(x => x.id))}`
+                : aside.length
+                ? 'If convicted on every calculated charge'
+                : 'If convicted on every charge'
+            }
+            areas={areas}
+            open={all}
+            onFlip={() => setRows({ listed: !all })}
+            onOpen={setSheet}
+          />
         </section>
       )}
+      {v.consequences.length > 0 && <p class="foot out">{notice()} No list of consequences is complete.</p>}
       {v.ended
         .filter(e => e.stays.length)
         .map(e => (
@@ -407,13 +421,17 @@ export function Case({ wide }) {
       {v.bare.length > 0 && <p class="notice">{bareNote(v)}</p>}
     </>
   );
-  /* These qualify the totals, so they stay with them: folded on a phone, open on a tablet. */
-  const points = [
-    ...v.live.filter(x => x.twin).map(x => ({ ...x.twin, text: [twinLine(x), x.twin.more].filter(Boolean).join(' ') })),
-    ...v.conditions.map(f => ({ ...f, text: `${cap(chargesOf(f.ids))}: ${floorText(f)}` })),
-    ...openFigures(v).filter(n => !n.stop),
-    ...v.notes.filter(n => !n.closed),
-  ];
+  /* These qualify the totals, so they stay with them, behind one row that counts them. What controls the figures stands in the card itself. */
+  const open = has && v.totals && v.totals.counted.length > 0 ? openOn(v, c) : [],
+    points = [
+      ...(open.length > FEW ? [{ text: `Still open: ${open.join('; ')}. Each can change a figure.` }] : []),
+      ...v.live
+        .filter(x => x.twin)
+        .map(x => ({ ...x.twin, text: [twinLine(x), x.twin.more].filter(Boolean).join(' ') })),
+      ...v.conditions.map(f => ({ ...f, text: `${cap(chargesOf(f.ids))}: ${floorText(f)}` })),
+      ...openFigures(v).filter(n => !n.stop),
+      ...v.notes.filter(n => !n.closed),
+    ];
   const changes = has && points.length > 0 && (
     <section class="changes">
       <Fold
@@ -421,7 +439,7 @@ export function Case({ wide }) {
         label="What can change the totals"
         right={<span class="tally">{points.length}</span>}
         open={more}
-        onFlip={() => setMore(!more)}
+        onFlip={() => setRows({ changes: !more })}
       >
         <div class="group pad">
           <Notes list={points} />
@@ -473,11 +491,19 @@ export function Case({ wide }) {
       <p class="foot out">Counsel decides contested facts, the law and the client’s words.</p>
     </section>
   );
+  const scan = !offer && canScan && (
+    <>
+      {has && <ScanRow detail="Opens a new case" />}
+      <div class="group">
+        <FormRow detail={isEmpty(c) ? undefined : 'Opens a new case'} />
+      </div>
+    </>
+  );
   /* Court view opens at the page it was left on. The plea has a row of its own, so the main button always goes to the charges. */
   return (
     <div class={'screen case' + (wide ? ' two' : '')}>
       <header class="large">
-        <h1 tabIndex={-1} style={longest(c.label)}>
+        <h1 tabIndex={-1} class={c.label.trim().length > 32 ? 'lengthy' : undefined} style={longest(c.label)}>
           {c.label.trim() || 'Case'}
         </h1>
         <div class="large-acts">
@@ -503,23 +529,72 @@ export function Case({ wide }) {
           </button>
         </div>
       </header>
+      <Dots
+        as="p"
+        class="case-status"
+        list={[
+          !isEmpty(c) || isStored(c.id) ? (
+            <button type="button" class="link" onClick={() => goTo(document.querySelector('.setup h2'))}>
+              {isStored(c.id) ? 'Kept on this device' : 'Temporary, not kept'}
+            </button>
+          ) : (
+            'Temporary workspace'
+          ),
+          !c.offer && nb('As charged'),
+          nb('8th Edition'),
+        ]}
+      />
       <StoreNotes />
       <WaitingNote />
-      {/* On a phone everything runs in the order it is asked about. Where two columns can be read, the answers fill the second one, and the charges stay in view beside them. */}
+      {told?.orders && (
+        <p class="notice stop" data-id="interview-orders">
+          The interview names orders or deadlines. None is scheduled.{' '}
+          <button type="button" class="link" onClick={() => setSheet('interview')}>
+            Read them
+          </button>
+        </p>
+      )}
+      {/* What is due today, the figures with what they rest on, what to do next, and then everything that can be changed or read. Where two columns can be read, what is due today and the charges stand beside the figures. */}
       {over && <SidePin>{over}</SidePin>}
+      {!wide && has && sides}
+      {!wide && press}
       <div class="cols" ref={pin}>
-        <div class="col">
-          {first}
-          {top}
-          {(has || !wide) && charges}
-        </div>
-        <div class="col">
-          {!has && wide && charges}
-          {totals}
-          {changes}
-          {results}
-          {take || outputs}
-        </div>
+        {wide ? (
+          <>
+            <div class="col">
+              {press}
+              <div class="stay">
+                {charges}
+                {acts}
+              </div>
+            </div>
+            <div class="col">
+              {has ? totals : <section class="group pad">{rests}</section>}
+              {changes}
+              {next}
+              {take || outputs}
+              {results}
+              {person}
+              {setup}
+              {scan}
+            </div>
+          </>
+        ) : (
+          <div class="col">
+            {totals}
+            {changes}
+            {has && next}
+            {charges}
+            {acts}
+            {!has && next}
+            {!has && <section class="group pad">{rests}</section>}
+            {take || outputs}
+            {results}
+            {person}
+            {setup}
+            {scan}
+          </div>
+        )}
       </div>
       {sheet === 'score' ? (
         <PrsHelper onClose={close} />
@@ -529,6 +604,8 @@ export function Case({ wide }) {
         <About onClose={close} from="about" />
       ) : sheet === 'history' ? (
         <HistorySheet onClose={close} />
+      ) : sheet === 'interview' && told ? (
+        <Interview x={told} onClose={close} />
       ) : sheet === 'plea' ? (
         <PleaSheet onClose={closePlea} />
       ) : sheet === 'compare' && c.offer ? (
@@ -614,89 +691,6 @@ function ChargeLine({ c, v, on, tail, acts }) {
       {tail}
       {acts}
     </div>
-  );
-}
-/* Whose sentence the totals are, once there are two sides to take for each other [C06, C08]. */
-const sentenceOf = (v, c) => {
-  const filed = idsOf(c.charges),
-    ids = v.totals.counted,
-    was = ids.filter(n => filed.includes(n)),
-    own = ids.filter(n => !filed.includes(n));
-  return v.side !== 'offer'
-    ? `Sentence as charged: ${chargesOf(ids)}.`
-    : `Offer sentence: ${[
-        was.length && `${chargesOf(was)} as filed`,
-        own.length && `${chargesOf(own)}, added by the offer`,
-      ]
-        .filter(Boolean)
-        .join(', and ')}.`;
-};
-function Totals({ v, c, aside }) {
-  const t = v.totals;
-  if (!t || !t.rows.length || !t.counted.length)
-    return v.notes.some(n => n.closed) ? (
-      <Shut v={v} />
-    ) : (
-      <p class="notice">No charge here could bring a sentence, so there are no totals.</p>
-    );
-  const one = t.counted.length === 1,
-    get = k => t.rows.find(r => r.key === k),
-    order = ['maximum', 'range', 'probation', 'minimum', 'fine'];
-  /* The other results that a fact would bring stand right under the figure they would replace. */
-  const rows = order.map(get).filter(Boolean).flatMap(linesOf),
-    same = rows.every(r => r.both || r.together === r.apart);
-  return (
-    <section class="totals">
-      <h2>
-        {one ? 'Exposure' : 'Total exposure'}
-        {v.side === 'offer' && ' with the offer'}
-      </h2>
-      <Shut v={v} />
-      {scopeLine(v) ? (
-        <p class="notice stop">{nb(scopeLine(v))}</p>
-      ) : (
-        c.offer && <p class="scope">{nb(sentenceOf(v, c))}</p>
-      )}
-      <Checks list={firstChecks(c, v)} />
-      <div class="total-card">
-        {!same && (
-          <div class="tr th" aria-hidden="true">
-            <span />
-            <span>Concurrent</span>
-            <span>Consecutive</span>
-          </div>
-        )}
-        {rows.map(r => (
-          <div class={'tr ' + (r.alt ? 'alt' : r.key)}>
-            <span class="k">{nb(r.name.replace(', added together', ''))}</span>
-            {r.both || r.together === r.apart ? (
-              <span class="v both">
-                <Years t={r.both || r.together} />
-              </span>
-            ) : (
-              <>
-                <span class="v">
-                  <i>Concurrent</i>
-                  <Years t={r.together} />
-                </span>
-                <span class="v">
-                  <i>Consecutive</i>
-                  <Years t={r.apart} />
-                </span>
-              </>
-            )}
-            {r.gaps.map(g => (
-              <small class="gap">{nb(g)}</small>
-            ))}
-          </div>
-        ))}
-        <Stamp />
-      </div>
-      {t.left.length > 0 && <p class="foot out">{nb(notInTotals(v))}</p>}
-      {aside.length > 0 && (
-        <p class="foot out">{nb(`Not calculated, so not in these totals: ${aside.map(x => x.title).join('; ')}.`)}</p>
-      )}
-    </section>
   );
 }
 /* The lists are taken once. A deleted case keeps its row, with its own Undo, so nothing moves under the finger. */

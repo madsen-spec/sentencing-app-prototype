@@ -4,7 +4,7 @@ import { Trash2 } from 'lucide-preact';
 import { removeCharge, set, state, useHeld, useStore } from '../store.js';
 import { caseView, listOf, nb } from '../model.js';
 import { idsOf } from '../counts.js';
-import { sayTotals } from '../spoken.js';
+import { ORDER, sayTotals } from '../spoken.js';
 import { tell, tellResult } from '../voice.jsx';
 import { tap, thud } from '../platform.js';
 
@@ -44,7 +44,7 @@ export function takeOut(uid) {
   });
   tell(`${nameOf(v)}: removed from ${side}${more && '. ' + more}`);
   /* Case may only come to the screen now, so it has no earlier result to compare with. */
-  tellResult('.case', sayTotals(caseView(state.current)) || 'No charge is left');
+  tellResult('.case', sayTotals(caseView(state.current), ORDER) || 'No charge is left');
 }
 /* Takes a charge out, and leaves the focus on its Undo. */
 const remove = uid => {

@@ -1,0 +1,199 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 2,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075369,
+     0.164718,
+     0.253825,
+     0.296533
+    ],
+    "excerpt": "Offense #1\nTitle: 18\nSection: 2701\nSubsection: (a)(1)\nCounts: 2\nGrade: M2\nDescription: Simple Assault",
+    "fields": {
+     "line_4": {
+      "box": [
+       0.07581,
+       0.164718,
+       0.147737,
+       0.173184
+      ],
+      "optical": "Offense #1",
+      "possible_mark": false,
+      "raw": "Offense #1"
+     },
+     "line_8": {
+      "box": [
+       0.07581,
+       0.245413,
+       0.137384,
+       0.253992
+      ],
+      "optical": "Counts: 2",
+      "possible_mark": false,
+      "raw": "Counts: 2"
+     }
+    },
+    "line_end": 10,
+    "line_start": 4,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [
+    "check_sequence_number"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2701",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 2,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.075369,
+     0.164718,
+     0.253825,
+     0.296533
+    ],
+    "excerpt": "Offense #1\nTitle: 18\nSection: 2701\nSubsection: (a)(1)\nCounts: 2\nGrade: M2\nDescription: Simple Assault",
+    "fields": {
+     "line_4": {
+      "box": [
+       0.07581,
+       0.164718,
+       0.147737,
+       0.173184
+      ],
+      "optical": "Offense #1",
+      "possible_mark": false,
+      "raw": "Offense #1"
+     },
+     "line_8": {
+      "box": [
+       0.07581,
+       0.245413,
+       0.137384,
+       0.253992
+      ],
+      "optical": "Counts: 2",
+      "possible_mark": false,
+      "raw": "Counts: 2"
+     }
+    },
+    "line_end": 10,
+    "line_start": 4,
+    "method": "pdf_text",
+    "page": 2
+   },
+   "flags": [
+    "check_sequence_number"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p2-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2701",
+   "subsection": "(a)(1)",
+   "title": "18"
+  }
+ ],
+ "flags": [
+  "check_handwriting_and_continuations",
+  "repeated_sequence"
+ ],
+ "groups": [
+  {
+   "flags": [
+    "repeated_sequence"
+   ],
+   "group": "complaint:1",
+   "known_quantity_subtotal": 4,
+   "printed_quantity_sum": 4,
+   "provisional_row_count": 0,
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "represented_quantity": 4,
+   "row_count": 2,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 2,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [
+    "image_text_layer"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "pdf_text",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [
+    "image_text_layer"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "pdf_text",
+   "page": 2,
+   "printed_page": 2,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p2-r1"
+   ]
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 2,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "aafe205b2ef6afbc08d2097b91a74a8a6d5b26cbf9a1cf02442216fde70ed5ed",
+ "status": "review_required",
+ "version": "1.8.1"
+}

@@ -3,6 +3,7 @@
 export const KINDS = [
   ['figure', 'A figure or a rule looks wrong'],
   ['broken', 'Something does not work'],
+  ['scan', 'A complaint was read wrong'],
   ['hard', 'Hard to read, find or use'],
   ['idea', 'An idea or a wish'],
 ];

@@ -127,6 +127,10 @@ const tab = (p, t) => p.locator('.tabs button', { hasText: t }).click(),
   search = async (p, q) => {
     await tab(p, 'Charges');
     await p.fill('input[type=search]', q);
+    await p.waitForSelector('.results :is(.line-main, [data-id=show-all])');
+    /* A long list asks a question first, since December 28, 2026. */
+    const all = p.locator('.results [data-id=show-all]');
+    if (await all.count()) await all.click();
     await p.waitForSelector('.results .line-main');
   },
   add = async (p, q) => {
@@ -889,7 +893,9 @@ test('tasks: all of them, one after another', async () => {
   await step('after', async () => {
     assert.match(await said(p, '.detail'), /If convicted/);
     for (const name of ['Firearms', 'Professional licenses']) {
-      await p.locator('section:has(> h2:text-is("If convicted")) button.row', { hasText: name }).click();
+      const list = p.locator('.detail [data-part=convicted]');
+      if (await list.locator('.fold[aria-expanded=false]').count()) await list.locator('.fold').click();
+      await list.locator('button.row', { hasText: name }).click();
       assert.match(await said(p, '.sheet'), new RegExp(name));
       await shut();
     }
@@ -899,7 +905,7 @@ test('tasks: all of them, one after another', async () => {
     await p.locator('.results .line-main').first().click();
     await p.waitForSelector('.detail');
     const before = await said(p, '.detail .big');
-    assert.match(await said(p, '.detail'), /Facts that change the score/);
+    await p.locator('.detail .fold', { hasText: 'Facts that change the score' }).click();
     await p.getByRole('radio', { name: 'Used' }).click();
     assert.notEqual(await said(p, '.detail .big'), before);
   });
@@ -938,6 +944,63 @@ test('tasks: all of them, one after another', async () => {
   await step('report', async () => {
     const b = await saved(p, 'Client summary');
     assert.ok(b.length > 20000);
+  });
+  /* The two readers, new on December 28, 2026, each with the paper that the page hands out. */
+  const paper = async text => {
+      const at = /href="\.\/(samples\/[^"]+)"/.exec(text)[1],
+        r = await p.request.get(url + at);
+      assert.ok(r.ok(), at);
+      return { name: at.split('/').pop(), mimeType: 'application/pdf', buffer: await r.body() };
+    },
+    next = '.ci-foot .btn:not([disabled])',
+    /* The last page of both: a line for each charge, the day where none was printed, and the last confirmation. */
+    lines = async n => {
+      await p.locator('.ci-match').first().waitFor();
+      for (const x of await p.locator('.ci-match').all()) {
+        await x.locator('input[type=radio]').first().check();
+        const day = x.locator('input[type=date]'),
+          how = x.locator('select');
+        if ((await day.count()) && (await day.isEnabled())) await day.fill('2026-07-15');
+        if ((await how.count()) && !(await how.first().inputValue())) await how.first().selectOption('listed');
+        for (const c of await x.locator('input[type=checkbox]').all()) await c.check();
+      }
+      for (const c of await p.locator('.ci-final input[type=checkbox]').all()) await c.check();
+      await p.locator(next).click();
+      await p.locator('dialog.ci-dialog').waitFor({ state: 'detached' });
+      await p.locator('.line').first().waitFor();
+      assert.equal(await p.locator('.line').count(), n);
+    };
+  await step('scan', async text => {
+    await tab(p, 'Charges');
+    await p.fill('input[type=search]', '');
+    await p.locator('button', { hasText: 'Scan or Import Charges' }).first().click();
+    await p.locator('.ci-dialog', { hasText: 'Choose a PDF' }).waitFor();
+    assert.match(await said(p, '.ci-comes'), /about 119 MB/);
+    await p.locator('.ci-dialog input[accept*=pdf]').setInputFiles(await paper(text));
+    const button = words => p.locator('.ci-dialog').getByRole('button', { name: words }).first();
+    await button('Read the charges').click({ timeout: 60000 });
+    await p.locator('.ci-split').waitFor({ timeout: 180000 });
+    /* Everything is taken as it was read: the page is made up, and the check itself has its own test (tests/reader/ui.mjs). */
+    for (let i = 0; i < 40 && !(await button('Go on to the charges').isVisible()); i++)
+      for (const words of ['I looked at it', 'Matches the page', /^Go to page/, /^I checked all of page/])
+        if (await button(words).isVisible()) {
+          await button(words).click();
+          break;
+        }
+    await button('Go on to the charges').click();
+    await lines(3);
+  });
+  await step('form', async text => {
+    await tab(p, 'Charges');
+    await p.locator('button', { hasText: 'Start from an intake form' }).first().click();
+    await p.locator('.ci-dialog', { hasText: 'Choose the form' }).waitFor();
+    await p.locator('.ci-dialog input[type=file]').setInputFiles(await paper(text));
+    await p.locator('.fm-title').waitFor({ timeout: 60000 });
+    for (let i = 0; i < 5; i++) await p.locator(next).click();
+    await lines(5);
+    await p.locator('button', { hasText: 'Interview answers' }).first().click();
+    assert.match(await said(p, '.sheet'), /JORDAN SAMPLE/);
+    await shut();
   });
   assert.deepEqual(
     did,

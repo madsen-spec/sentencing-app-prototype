@@ -1,6 +1,6 @@
 /* What was left of three accepted decisions of December 26, 2026, on the screens: the records to ask for beside the earlier DUI matters [A03], the private questions on detention and removal [A07],
    and who received a notice, in what form and with what proof [A09]. The words themselves are read in tests/review-52.test.mjs. */
-import { THEFT, DUI, charge, demo, kept, seed } from './kit.mjs';
+import { THEFT, DUI, charge, demo, kept, seed, unfold } from './kit.mjs';
 const INDECENT = 286; // § 3126(a)(1), M-2
 export default ({ test, open, tab, court, close, assert }) => {
   const flat = t => t.replace(/[\u200b\u2060]/g, '').replace(/[\u00a0\s]+/g, ' '),
@@ -72,6 +72,7 @@ export default ({ test, open, tab, court, close, assert }) => {
     const p = await start(demo({ charges: [charge('a1', DUI)] }));
     await p.locator('.case .line').first().click();
     await p.waitForSelector('.detail');
+    await unfold(p, 'law');
     await p
       .locator('.detail')
       .getByRole('button', { name: /Earlier DUI matters/ })

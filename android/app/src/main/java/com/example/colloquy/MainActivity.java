@@ -14,7 +14,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(TextScalePlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        // A case can be on the screen. The list of recent apps shows no picture of it.
+        // A page of a complaint or a case can be on the screen. The list of recent apps shows no picture of it.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             setRecentsScreenshotEnabled(false);
         }

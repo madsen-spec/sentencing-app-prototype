@@ -118,3 +118,16 @@ ${wholeOf(nodes)}</main>
 </body>
 </html>
 `;
+/* What stands on the first page of a report, for the preview: its opening with the first part, and the parts after that. A list or a table that runs on is cut where the page ends. */
+const pageOf = n => Math.min(...(n.marks || []).map(m => m[0]), ...(n.kids || []).map(pageOf), Infinity);
+export function firstPage(nodes) {
+  const cut = l =>
+      l
+        .filter(n => pageOf(n) === 1)
+        .map(n => (n.tag === 'ul' || n.tag === 'table' ? { ...n, kids: cut(n.kids || []) } : n)),
+    page = cut(nodes),
+    heads = page.flatMap((n, i) => (n.tag === 'h2' ? [i] : [])),
+    at = heads[1] || page.length,
+    part = l => Object.assign(l, { links: nodes.links, title: nodes.title });
+  return { opening: part(page.slice(0, at)), rest: part(page.slice(at)), heads: heads.slice(1).map(i => page[i].text) };
+}

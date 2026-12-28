@@ -1,5 +1,5 @@
 /* Item 4 of the repair list of December 26, 2026 [D10, D11]. The sheet that comes before a change of score names every figure that will move, a change for one count of the offer moves nothing else, and a side with a conviction that bars restrictive conditions is offered none. */
-import { weapon, seed, kept, charge, ends, AGG, DUI, THEFT } from './kit.mjs';
+import { weapon, seed, kept, charge, ends, openScore, AGG, DUI, THEFT } from './kit.mjs';
 export default ({ test, open, tab, court, close, assert }) => {
   const flat = t => t.replace(/[\u200b\u2060]/g, '').replace(/[\u00a0\s]+/g, ' '),
     said = async (p, s) => flat(await p.locator(s).first().innerText()),
@@ -138,6 +138,7 @@ export default ({ test, open, tab, court, close, assert }) => {
   });
   test('D11 beside the assault no count is offered restrictive conditions: on the sheet, on the charge and in court view', async () => {
     const p = await start(made({ side: 'charged' }));
+    await openScore(p);
     await p.locator('.prs button').nth(0).click();
     await p.waitForSelector('.sheet');
     assert.deepEqual(await listed(p, 'As charged'), [
@@ -180,6 +181,7 @@ export default ({ test, open, tab, court, close, assert }) => {
   test('D11 with the assault withdrawn the conditions come back on the other counts', async () => {
     const p = await start(made({ side: 'charged' }));
     await ends(p, 0, 'Withdrawn');
+    await openScore(p);
     await p.locator('.prs button').nth(0).click();
     await p.waitForSelector('.sheet');
     const l = await listed(p, 'As charged');

@@ -1,5 +1,10 @@
 /* The screens a reviewer should see, in the order a lawyer would meet them. tools/site.mjs walks through each list in one window, takes the pictures and writes down what a screen reader is given.
    how: the way there. look: what to judge. sel: the part of the page that is pictured and described. words: a smaller part to describe. parts: how many pictures, each one screenful further down. few: how many lines of a long list are written down. */
+/* Two made-up papers. The start page hands them out, so nobody needs a real one (tools/site.mjs). */
+export const PAPERS = {
+  complaint: 'tests/fixtures/complaint/Form.pdf',
+  form: 'tests/fixtures/form/five.pdf',
+};
 const search = (p, q) => p.fill('input[type=search]', q),
   tab = (p, t) => p.locator('.tabs button', { hasText: t }).click(),
   sheet = p => p.waitForSelector('.sheet'),
@@ -18,6 +23,12 @@ const search = (p, q) => p.fill('input[type=search]', q),
     const yes = p.locator('.sheet .btn', { hasText: /^Change / }).last();
     await yes.click();
     await p.waitForSelector('.sheet', { state: 'detached' });
+  },
+  /* Out of the window of a reader, with a yes to its question. */
+  leave = async p => {
+    await p.locator('.ci-top [aria-label=Close]').click();
+    await p.locator('.ci-sure .btn', { hasText: 'Close' }).click();
+    await p.waitForSelector('.ci-dialog', { state: 'detached' });
   },
   THREE = ['2702(a)(1)', 'persons not to possess within reach', 'dui 2nd offense highest'];
 /* On through the pages of Court view, until the one with this name stands there. */
@@ -51,20 +62,23 @@ export const yesTo = (p, words) =>
 const area = (id, name, look, parts) => ({
   id,
   title: name + ' for one charge',
-  how: `On the charge page, open ${name} under “If convicted.”`,
+  how: `On the charge page, open “If convicted,” then ${name}.`,
   look,
   sel: '.sheet',
   parts,
   go: async p => {
     if (await p.locator('.sheet').count()) await shut(p);
-    await p.locator('section:has(> h2:text-is("If convicted")) button.row', { hasText: name }).click();
+    /* The list opens under its own name. */
+    const list = p.locator('[data-part=convicted]');
+    if (await list.locator('.fold[aria-expanded=false]').count()) await list.locator('.fold').click();
+    await list.locator('button.row', { hasText: name }).click();
     await sheet(p);
   },
 });
 export const phone = [
   {
     id: 'home',
-    title: 'Charges',
+    title: 'Find a charge',
     how: 'The app opens here. The bar at the bottom moves between Charges, Case, Matrix and Guide.',
     look: 'Whether a lawyer who has never seen the app knows what to do. The yellow parts are only in this test version.',
     sel: '.screen',
@@ -73,12 +87,13 @@ export const phone = [
   {
     id: 'search',
     title: 'Search results',
-    how: 'Type “aggravated assault.”',
+    how: 'Type “aggravated assault.” The lines stand under the subsection a complaint names. Press “Not known. Show all” for every line.',
     look: 'Whether the lines can be told apart quickly. The number on the right is the offense gravity score.',
     sel: '.screen',
     few: 40,
     go: async p => {
       await search(p, 'aggravated assault');
+      await p.locator('[data-id=show-all]').click();
       await p.waitForSelector('.hit');
     },
   },
@@ -200,7 +215,7 @@ export const phone = [
   {
     id: 'preview',
     title: 'Before a PDF is made',
-    how: 'Close the sheet. At the bottom of Case, choose Client summary.',
+    how: 'Close the sheet. In Case, under Reports, choose Client summary.',
     look: 'Whether the right side, the charges, the open points and the person it is written for can be checked at a glance. No file is made before “Save test PDF.”',
     sel: '.sheet',
     parts: 2,
@@ -265,6 +280,60 @@ export const phone = [
       await shut(p);
       await row(p, 'Sources and limits');
       await sheet(p);
+    },
+  },
+  {
+    id: 'scan',
+    title: 'Scan or Import Charges',
+    how: 'Close the sheet. On Charges, clear the search and choose “Scan or Import Charges.”',
+    look: 'Whether it is plain which pages are needed, where the charges will go and what stays on the device.',
+    sel: '.ci-dialog',
+    go: async p => {
+      await shut(p);
+      await tab(p, 'Charges');
+      await search(p, '');
+      await p.locator('[data-id=scan]').first().click();
+      await p.waitForSelector('.ci-dialog .ci-ways');
+    },
+  },
+  {
+    id: 'scan-check',
+    title: 'A complaint, checked against its page',
+    how: 'Choose the PDF of the made-up complaint, which the start page hands out, and then “Read the charges.”',
+    look: 'Whether each row can be compared with the page quickly, and whether an entry in doubt stands out.',
+    sel: '.ci-dialog',
+    go: async p => {
+      await p.locator('.ci-dialog input[accept*=pdf]').setInputFiles(PAPERS.complaint);
+      const read = p.locator('.ci-foot .btn:not([disabled])');
+      /* The reader comes over first, all 119 MB of it. */
+      await read.waitFor({ timeout: 90000 });
+      await read.click();
+      await p.waitForSelector('.ci-dialog .ci-row', { timeout: 240000 });
+      await p.waitForFunction(() => [...document.querySelectorAll('.pv img')].some(i => i.naturalWidth));
+    },
+  },
+  {
+    id: 'form',
+    title: 'Intake form',
+    how: 'Close the scan. On Charges, under “Other ways to start,” choose “Start from an intake form.”',
+    look: 'Whether it is clear what the form is, where to get an empty one and how a filled one comes in.',
+    sel: '.ci-dialog',
+    go: async p => {
+      await leave(p);
+      await p.locator('[data-id=form]').first().click();
+      await p.waitForSelector('[data-id=form-type]');
+    },
+  },
+  {
+    id: 'form-answers',
+    title: 'Intake form: the answers, section by section',
+    how: 'Choose the made-up form that the start page hands out.',
+    look: 'Whether the answers can be compared with the page, and whether it is clear which of them go into the case.',
+    sel: '.ci-dialog',
+    parts: 2,
+    go: async p => {
+      await p.locator('.ci-dialog input[type=file]').setInputFiles(PAPERS.form);
+      await p.waitForSelector('.fm-title', { timeout: 60000 });
     },
   },
 ];

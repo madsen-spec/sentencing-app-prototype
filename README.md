@@ -1,10 +1,10 @@
 # Colloquy, test version
 
-A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. For a charge it gives the sentencing guideline range, the statutory maximum, any mandatory minimum and the fine. Then it lists what a conviction does beyond the sentence: firearms, driving, registration, immigration, professional licenses, work, family and civic life, programs, and record clearing. There is no account and no tracking, and the pages do not send what you type. “Report an issue,” on every screen, opens an email that you send yourself. New work stays in its window until someone chooses Keep. GitHub, which hosts the pages, records the internet address of each visitor. After the app has been opened once, it works with no connection. This test runs in a web browser. There is no iPhone or Android app to install yet.
+A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. For a charge it gives the sentencing guideline range, the statutory maximum, any mandatory minimum and the fine. Then it lists what a conviction does beyond the sentence: firearms, driving, registration, immigration, professional licenses, work, family and civic life, programs, and record clearing. It can also read the charges from photos or a PDF of a complaint, or start from a one-page intake form. Both readers work inside the browser. There is no account and no tracking, and the pages do not send what you type. “Report an issue,” on every screen, opens an email that you send yourself. New work stays in its window until someone chooses Keep. GitHub, which hosts the pages, records the internet address of each visitor. After the app has been opened once, it works with no connection. Each of the two readers needs a connection the first time it is used: its files, about 119 MB for a complaint and 23 MB for the form, come over then and stay in the browser. This test runs in a web browser. There is no iPhone or Android app to install yet.
 
-This branch, `v2`, holds the second test version, 0.3.0. [What changed since 0.2.1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-0-2-1), which stood here before. The first test version, 0.1.1, stands unchanged on `main`. [What changed since then](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-the-first-test-version)
+This branch, `v2`, holds the second test version, 0.4.0. [What changed since 0.3.0](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-0-3-0), which stood here before. The first test version, 0.1.1, stands unchanged on `main`. [What changed since then](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-the-first-test-version)
 
-**This is a draft.** An AI tool drafted the rules, the wording and the code. No attorney has approved the rules or the wording. Use made-up facts. Nothing here is legal advice, and nothing here should be used in a real case. “Colloquy” is a working name.
+**This is a draft.** An AI tool drafted the rules, the wording and the code. No attorney has approved the rules or the wording. Use made-up facts and made-up papers. Nothing here is legal advice, and nothing here should be used in a real case. “Colloquy” is a working name.
 
 | | |
 | --- | --- |
@@ -22,6 +22,7 @@ This branch, `v2`, holds the second test version, 0.3.0. [What changed since 0.2
 - `src/engine/branches.mjs` and `src/engine/scenarios.mjs`: the other results that an open fact leaves, for a charge and for the totals
 - `src/engine/consequences.mjs` and `src/engine/answers.mjs`: how a conviction is matched to the rules, and what an answer does to a rule that waits for it
 - `src/app/screens/Case.jsx` and `src/app/report.js`: the largest screen and the PDF reports
+- `src/app/intake/decisions.mjs` and `src/app/form/charges.mjs`: what a person has to confirm before something that was read becomes a charge
 
 ## Where the answers come from
 
@@ -74,15 +75,20 @@ It was built with Node 24.
 
 ```
 npm ci
+node tools/reader-files.mjs fetch https://madsen-spec.github.io/sentencing-app-prototype/v2/app/reader/   # the files of the readers, about 119 MB, each compared with reader/lock.json
 npm run dev              # the app in a browser, at http://localhost:4178
 npm run check            # rule format and unit tests
 npm run test:ui          # the main flows, then the main screens, in WebKit and Chromium
+node tests/reader/form.mjs    # the intake form with its real reader, after a build
+node tests/reader/ui.mjs      # the scan of a complaint, the same way
 npm run test:native      # the built app behind the phone plugins' own bridge scripts
 npm run build:web        # the web version, into dist-web/
 npm run test:site        # the web version, the test site around it (dist-site/), and its tests
 npm run build && npx cap sync   # copies the app into ios/ and android/
 node tools/rules.mjs lines 18:2702   # charge lines under a citation
 ```
+
+Without the files of the readers the app builds all the same, and shows no way into them. `reader/README.md` says what they are.
 
 The browser tests need Playwright’s browsers once: `npx playwright install webkit chromium`.
 
@@ -92,12 +98,13 @@ The browser tests need Playwright’s browsers once: `npx playwright install web
 | --- | --- |
 | `src/app/` | Screens, store, reports, search |
 | `src/engine/` | The calculator modules (`.js`), and the app’s own beside them (`.mjs`) |
+| `src/reader/`, `reader/` | The two readers, and the list of their files |
 | `rules/`, `content/` | The rules, the client sentences, the guide |
 | `src/data/` | The listing and the matrix |
 | `tests/` | Unit tests, interface tests, phone bridge tests |
 | `tools/` | Checks and builders |
 | `web/` | The web version and the test site around it |
-| `ios/`, `android/` | The Xcode and Android Studio projects. The app has not yet been built or run on a phone |
+| `ios/`, `android/` | The Xcode and Android Studio projects. No phone was part of the tests |
 
 ## License
 

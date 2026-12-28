@@ -102,14 +102,16 @@ export const placeOf = (id, at, all) => (id === at ? `Charge ${id} of ${all}` : 
 /* One row of the case. more: what else the row shows. */
 export const sayRow = (v, c, more = []) =>
   end([sayWhich(v, c), sayScore(v, listOf(c).length > 1), sayAnswer(v), ...more.filter(Boolean).map(words)]);
+/* The totals on the Case page: the range first, then what limits it. Court view and the reports keep the order of the engine. */
+export const ORDER = ['range', 'maximum', 'minimum', 'probation', 'fine'];
 /* The totals of one side of the case, in the order of the screen: “Maximum 7 years concurrent, 12 years consecutive”. */
-export const sayTotals = v => {
+export const sayTotals = (v, order = ['maximum', 'range', 'probation', 'minimum', 'fine']) => {
   const t = v.totals;
   if (!t || !t.rows.length || !t.counted.length) return v.views.length ? 'There are no totals now' : '';
   return end([
     (t.counted.length > 1 ? 'Total exposure' : 'Exposure') + (v.side === 'offer' ? ' with the offer' : ''),
     scopeLine(v),
-    ...['maximum', 'range', 'probation', 'minimum', 'fine'].flatMap(k => {
+    ...order.flatMap(k => {
       const r = t.rows.find(x => x.key === k);
       if (!r) return [];
       const lines = linesOf(r),

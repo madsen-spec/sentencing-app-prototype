@@ -1,8 +1,9 @@
-/* “Report an issue”, which every screen has: in the line at the top, in the head of every sheet and on the pages that open when something went wrong.
+/* “Report an issue”, which every screen has: in the line at the top, in the head of every sheet, over the scan of a complaint and on the pages that open when something went wrong.
    It is a window of its own, so it opens over whatever is there and leaves it as it was. Nothing is sent from here. The person keeps the report on this device, and emails it from their own mail app or shares it by hand. */
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Flag, Mail, Share2, Trash2, X } from 'lucide-preact';
+import { openIntake } from 'virtual:intake';
 import { state } from '../store.js';
 import { entry, gradeText, listOf } from '../model.js';
 import { idOf } from '../../engine/unlisted.mjs';
@@ -45,7 +46,8 @@ const factsOf = (where, more) => [
   )}%`,
   ...more,
 ];
-const kinds = KINDS;
+/* A build without the reader never speaks of reading a complaint. */
+const kinds = KINDS.filter(([k]) => k !== 'scan' || openIntake);
 /* charge: the line that was ticked, not a yes, so the tick never passes to another charge that is opened later. */
 const EMPTY = { kind: '', text: '', expected: '', charge: '' };
 const LOST = 'This device did not keep the report. Share it now, or it is gone when the app closes.';

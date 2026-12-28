@@ -1,0 +1,39 @@
+{
+ "candidates": [],
+ "charges": [],
+ "flags": [
+  "no_charge_rows_extracted"
+ ],
+ "groups": [],
+ "human_verified": false,
+ "page_count": 1,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "",
+   "kind": "non_charging",
+   "method": "ocr",
+   "page": 1,
+   "printed_page": 2,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 000000-0"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 0,
+ "schema": "pa-charge-reader/1",
+ "source_format": "jpg",
+ "source_sha256": "d91d46f8f31e74a83bc320c480d96240922937a5b48013f3d124734fa327140c",
+ "status": "review_required",
+ "version": "1.8.1"
+}

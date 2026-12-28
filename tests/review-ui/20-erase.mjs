@@ -1,6 +1,6 @@
 /* Item 20 [D14, D11, D12, B09]. What the app keeps and where, what an erase leaves behind, and what a PDF shows before it is made. The profile of each test is a new one of the browser, so nothing of a real person is ever near. */
 import fs from 'node:fs';
-import { demo, weapon, seed, kept, charge, AGG, DUI, RETAIL } from './kit.mjs';
+import { demo, weapon, seed, kept, charge, openScore, unfoldSheet, AGG, DUI, RETAIL } from './kit.mjs';
 import {
   all,
   cut,
@@ -202,6 +202,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     await seed(p, two({ label: 'DEMO ONLY' }));
     await tab(p, 'Case');
     await refuse(p, 'setItem', '^colloquy2\\.(cases|current)$');
+    await openScore(p);
     await p.locator('.case .prs button').nth(1).click();
     await p.waitForSelector('.case .notice.stop');
     assert.match(await words(p, '.case .notice.stop'), /no room for the last change\. It is in this window only\./);
@@ -213,6 +214,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     await until(p, () => JSON.parse(localStorage['colloquy2.current']).prs === '1');
     assert.equal((await stored(p)).prs, '1');
     await refuse(p, 'setItem', '^colloquy2\\.(cases|current)$');
+    await openScore(p);
     await p.locator('.case .prs button').nth(3).click();
     await p.waitForSelector('.case .notice.stop');
     await lift(p);
@@ -358,6 +360,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     await tab(b, 'Case');
     /* A change that waits in window B while A erases. */
     await hold(b);
+    await openScore(b);
     await b.locator('.case .prs button').nth(3).click();
     await erase(a);
     await done(a);
@@ -396,6 +399,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     await done(a);
     /* A is held too, so that the old case can be seen in the store before anybody takes it out. */
     await a.evaluate(() => void window.__stale());
+    await openScore(b);
     await b.locator('.case .prs button').nth(3).click();
     const back = await until(b, () => /DEMO ONLY/.test(localStorage['colloquy2.cases'] || ''));
     assert.equal(back, true, 'the barrier did not make an old window write');
@@ -530,6 +534,12 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     await tab(p, 'Case');
     await row(p, 'Client summary').click();
     await p.locator('.sheet .btn', { hasText: /^Save test PDF$/ }).waitFor();
+    /* What is left out is named without a tap. The lists and the file stand behind rows of their own since December 28, 2026. */
+    assert.match(
+      await words(p, '.sheet'),
+      /Charges\s+2 in the PDF, 1 left out of the figures \(1\. Aggravated assault[^)]*\)[\s\S]*Charge 3 as filed is not in the offer\.[\s\S]*The prior record score is assumed\. Nobody has checked it\./,
+    );
+    await unfoldSheet(p);
     const t = await words(p, '.sheet');
     assert.match(t, /TEST_Colloquy_Offer_Client-summary_v\d{8}-\d{6}\.pdf/);
     assert.match(t, /Written for\s+The client/);

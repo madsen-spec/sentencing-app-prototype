@@ -19,7 +19,15 @@ export default ({ test, tab, row, assert, browser, url, WEB }) => {
           'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
       }),
       p = await c.newPage(),
-      sheet = async () => plain(await p.locator('.sheet').innerText()),
+      /* What the app itself says. The first page of the PDF stands in the preview since December 28, 2026, and a client’s page has such words of its own in every version. */
+      sheet = async () =>
+        plain(
+          await p.locator('.sheet').evaluate(e => {
+            const x = e.cloneNode(true);
+            x.querySelectorAll('.page-one').forEach(y => y.remove());
+            return x.textContent;
+          }),
+        ),
       ready = words => p.locator('.sheet .btn:not([disabled])', { hasText: words }).waitFor();
     p.setDefaultTimeout(9000);
     p.trouble = [];

@@ -62,8 +62,13 @@ const PLUGINS = {
   SplashScreen: ['hide'],
   KeepAwake: ['keepAwake', 'allowSleep'],
   SystemBars: ['setStyle'],
-  ...(ios ? {} : { TextScale: ['get'] }),
+  ...(ios ? { PageScanner: ['scan', 'page', 'done', 'clean'] } : { TextScale: ['get'] }),
 };
+/* The fictional complaint, for the page scanner and the camera. Without the reader in the build there is nothing to scan with. */
+const SCANS = fs.existsSync('dist/reader'),
+  PAGES = SCANS
+    ? ['Page-1.jpg', 'Page-2.jpg'].map(f => fs.readFileSync('tests/fixtures/complaint/' + f).toString('base64'))
+    : [];
 /* width, height, and the room the system bars take */
 const SIZE = {
   phone: ios ? [402, 874, 62, 34] : [412, 915, 30, 24],
@@ -185,6 +190,27 @@ const phone = ({ ios, plugins, store, bars, scale, fails, files }) => {
       N.home++;
     },
     'TextScale.get': async () => ({ value: scale || 1 }),
+    /* The scanner of iPhone and iPad: N.scan is what the person does in it. */
+    'PageScanner.scan': async () => {
+      await wait(10);
+      if (typeof N.scan === 'string') throw new Error(N.scan);
+      N.taken = N.scan;
+      return { count: N.taken.length };
+    },
+    'PageScanner.page': async o => {
+      if (N.slow) await wait(N.slow);
+      /* N.lost: the pages that do not come over, and how often each one fails. */
+      if (N.lost?.[o.index] > 0) {
+        N.lost[o.index]--;
+        throw new Error('The page could not be written.');
+      }
+      if (!N.taken?.[o.index]) throw new Error('There is no such page.');
+      return { data: N.taken[o.index] };
+    },
+    'PageScanner.done': async () => {
+      N.taken = null;
+    },
+    'PageScanner.clean': async () => ({ left: 0 }),
   };
   const answer = r =>
     ios ? window.Capacitor.fromNative(r) : window.androidBridge.onmessage({ data: JSON.stringify(r) });
@@ -798,6 +824,9 @@ test('the phone may close the app: a kept case and the open charge are there aga
   await q.waitForSelector('.detail');
   assert.equal(await q.locator('.detail h1').innerText(), name);
   await tab(q, 'Case');
+  /* Changed by hand on December 28, 2026: a case with a score names it on the card with the figures, and a tap opens the row of scores. */
+  assert.match(await q.locator('[data-id=case-score]').innerText(), /\b2, assumed/);
+  await q.locator('[data-id=case-score]').click();
   assert.equal(
     await q
       .locator('.prs [aria-pressed=true], .prs [aria-checked=true]')
@@ -824,6 +853,142 @@ test('a message stays clear of the system bar on a tablet', async () => {
   await close(p);
 });
 
+if (SCANS) {
+  const scan = async p => {
+      await p
+        .getByRole('button', { name: /Scan or Import Charges/ })
+        .first()
+        .click();
+      await p.locator('dialog.ci-dialog').waitFor();
+    },
+    btn = (p, name) => p.locator('dialog.ci-dialog').getByRole('button', { name }),
+    shut = async p => {
+      await btn(p, 'Close').first().click();
+      if (await p.locator('.ci-sure').count()) await btn(p, 'Close').last().click();
+      await p.locator('dialog.ci-dialog').waitFor({ state: 'detached' });
+    };
+  test(
+    'iPhone page scanner: its pages come over one at a time, are given up, and are read into the case',
+    async () => {
+      const p = await open();
+      await p.evaluate(l => (window.__phone.scan = l), PAGES);
+      await scan(p);
+      assert.deepEqual(await asked(p, 'PageScanner'), [], 'nothing opens before a tap');
+      await btn(p, 'Take photos').click();
+      await p.locator('.tile').nth(1).waitFor();
+      await until(p, () => window.__phone.taken === null);
+      assert.deepEqual(await asked(p, 'PageScanner'), [
+        'PageScanner.scan',
+        'PageScanner.page',
+        'PageScanner.page',
+        'PageScanner.done',
+      ]);
+      await p.waitForFunction(() => document.querySelectorAll('.tile img').length === 2, null, { timeout: 60000 });
+      await btn(p, 'Read the charges').click();
+      await p.locator('.ci-row').nth(1).waitFor({ timeout: 90000 });
+      assert.equal(await p.evaluate(() => window.__phone.awake), false, 'the phone may sleep again after the read');
+      assert.deepEqual(await phoneHas(p), { files: [], folders: [] }, 'no page is written on the phone');
+      /* While pages are held, one note says that a scan is open, and nothing about it. */
+      assert.deepEqual(await p.evaluate(() => window.__phone.store), { scan: '1' });
+      await shut(p);
+      await until(p, () => !Object.keys(window.__phone.store).length);
+      assert.equal((await asked(p, 'PageScanner')).at(-1), 'PageScanner.clean', 'copies of chosen files are removed');
+      await close(p);
+    },
+    'ios',
+  );
+  test(
+    'iPhone page scanner: while pages come over nothing else can begin, one that fails is asked for again, and what is missing is named',
+    async () => {
+      const p = await open(),
+        /* The same page with a letter after its end is another file with the same picture. */
+        more = (n, t) => Buffer.concat([Buffer.from(PAGES[n], 'base64'), Buffer.from(t)]).toString('base64'),
+        four = [PAGES[0], PAGES[1], more(0, 'a'), more(1, 'a')];
+      await scan(p);
+      await p.locator('dialog input[type=file]').first().setInputFiles('tests/fixtures/complaint/Form-page-1.jpg');
+      await p.waitForFunction(() => document.querySelectorAll('.tile img').length === 1, null, { timeout: 60000 });
+      await p.evaluate(l => Object.assign(window.__phone, { scan: l, slow: 250, lost: { 1: 1, 2: 2 } }), four);
+      await btn(p, 'Take photos').click();
+      await p.getByText(/Getting page \d of 4…/).waitFor();
+      /* The read cannot start without the pages that are on their way, and a second scan cannot take their place. */
+      assert.equal(await p.locator('.ci-in[inert]').count(), 1);
+      await p.locator('.ci-busy').waitFor({ state: 'detached' });
+      assert.equal(await p.locator('.tile').count(), 4, 'the first photo and three pages of the scan');
+      assert.match(
+        await p.locator('.ci-error').innerText(),
+        /^Page 3 of this scan could not be taken over\. Take it again\.$/,
+      );
+      assert.deepEqual((await asked(p, 'PageScanner')).filter(c => c === 'PageScanner.scan').length, 1);
+      /* Two pages for one that is taken again: the first takes its place, the other follows it. */
+      await p.evaluate(
+        l => Object.assign(window.__phone, { scan: l, slow: 0, lost: {} }),
+        [more(0, 'b'), more(1, 'b')],
+      );
+      await btn(p, 'Take page 1 again').click();
+      await p.locator('.tile').nth(4).waitFor();
+      assert.equal(await p.locator('.tile').count(), 5);
+      assert.equal(await p.locator('.ci-error').count(), 0);
+      await shut(p);
+      await close(p, 'Colloquy: a page of the scanner did not come over (Error)');
+    },
+    'ios',
+  );
+  test(
+    'iPhone page scanner: closed without a page nothing happens, one that cannot start gives way to the camera in the app',
+    async () => {
+      const p = await open();
+      await scan(p);
+      await p.evaluate(() => (window.__phone.scan = []));
+      await btn(p, 'Take photos').click();
+      /* A scan can be lost while Apple's window is open, so the note stands from there on. It goes when nothing came of it. */
+      await until(p, () => window.__phone.calls.includes('PageScanner.done'));
+      assert.ok((await p.evaluate(() => window.__phone.calls)).some(c => c === 'Preferences.set'));
+      await until(p, () => !('scan' in window.__phone.store));
+      assert.equal(await p.locator('.tile, .cam').count(), 0);
+      await p.evaluate(() => {
+        window.__phone.scan = 'The camera is not allowed.';
+        Object.defineProperty(MediaDevices.prototype, 'getUserMedia', {
+          value: async () => {
+            throw new DOMException('', 'NotAllowedError');
+          },
+        });
+      });
+      await btn(p, 'Take photos').click();
+      await p.getByText(/may not use the camera\. Allow it in the settings/).waitFor();
+      await p.locator('.cam').getByRole('button', { name: 'Close' }).click();
+      await shut(p);
+      await close(p, 'Colloquy: the page scanner did not start (Error)');
+    },
+    'ios',
+  );
+  test('the phone ended the app during a scan: the next start says so once, and the note is gone', async () => {
+    const p = await open({ store: { scan: '1' } });
+    await p
+      .getByText('The phone closed the app during a scan. Nothing was added. Take the pages again.')
+      .first()
+      .waitFor();
+    await until(p, () => !('scan' in window.__phone.store));
+    await close(p);
+  });
+  test('the phone’s own Back closes the window for issues first, then asks before the scan is given up', async () => {
+    const p = await open();
+    await scan(p);
+    await p.locator('dialog input[type=file]').first().setInputFiles('tests/fixtures/complaint/Page-1.jpg');
+    await p.locator('.tile').waitFor();
+    await btn(p, 'Report an issue').click();
+    await p.locator('dialog.issue').waitFor();
+    if (ios) await p.keyboard.press('Escape');
+    else await p.evaluate(() => window.__phone.tell('backButton'));
+    await p.locator('dialog.issue').waitFor({ state: 'detached' });
+    if (ios) await p.keyboard.press('Escape');
+    else await p.evaluate(() => window.__phone.tell('backButton'));
+    await p.locator('.ci-sure').waitFor();
+    assert.equal(await p.locator('.tile').count(), 1);
+    await shut(p);
+    assert.equal(await p.evaluate(() => window.__phone.home), 0);
+    await close(p);
+  });
+}
 test('a report of an issue goes to the share sheet as text, and stays when that is closed', async () => {
   const p = await open(),
     box = p.locator('dialog.issue');

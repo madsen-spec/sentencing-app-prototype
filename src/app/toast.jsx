@@ -19,6 +19,22 @@ function near() {
 }
 const over = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
+/* The app has moved the page after the message came up, so the message looks for its place once more when the page rests. Nothing does this when a finger moves the page. */
+let look = null;
+export function placeAgain() {
+  const box = () => document.querySelector('.pane.main') || document.scrollingElement;
+  let y = box().scrollTop,
+    still = 0,
+    left = 90;
+  const wait = () => {
+    const now = box().scrollTop;
+    still = now === y ? still + 1 : 0;
+    y = now;
+    if (still < 3 && left--) requestAnimationFrame(wait);
+    else look?.();
+  };
+  requestAnimationFrame(wait);
+}
 /* side: there is room for the message in the column of the tabs, where it covers nothing. */
 export function Toast({ toast, side }) {
   const box = useRef(),
@@ -63,10 +79,12 @@ export function Toast({ toast, side }) {
       };
     root.setProperty('--dock', el.offsetHeight + 12 + 'px');
     fit();
+    look = again;
     addEventListener('mousedown', press, true);
     addEventListener('focusin', moved);
     return () => {
       on = false;
+      look = null;
       removeEventListener('mousedown', press, true);
       removeEventListener('focusin', moved);
       root.removeProperty('--dock');
