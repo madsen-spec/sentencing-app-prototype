@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 {
  "about": "One permanent ID for each line of the Commission’s lists, with the words, grade, score, group and dates it had when it was last reviewed. IDs are never changed or used again. Kept by tools/registry.mjs, read by src/engine/registry.mjs. An entry here says what the list prints. It approves nothing.",
  "next": 2763,

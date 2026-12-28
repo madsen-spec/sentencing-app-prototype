@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 20 [D14, D11, D12, B09]. What an erase leaves in the store, what an old window can write back, and what a PDF is called and said to hold before it is made. The storage tests use a store in memory whose keys can be made to refuse a write or a removal. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -422,10 +422,17 @@ test('the app writes to the log in one place, sends nothing of a case, never tou
   const log = uses(/\bconsole\s*\./);
   assert.equal(log.length, 1, log.join('\n'));
   assert.match(log[0], /^platform\.js: export const log = \(where, e\)/);
-  /* One request, only in the public web version (review-19): which version is published at its own address. It carries nothing. */
+  /* Two requests, and neither carries anything. One, only in the public web version (review-19): which version is published at its own address. The other, since December 28, 2026: the empty intake form, a file of the app itself, on the way to a person's downloads. */
   assert.deepEqual(
-    uses(/\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource|navigator\.clipboard|execCommand/),
-    ["update.js: const r = await fetch('./version.json', { cache: 'no-store', signal: stop.signal });"],
+    uses(/\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource|navigator\.clipboard|execCommand/).sort(),
+    [
+      'form/Form.jsx: const r = await fetch(blank);',
+      "update.js: const r = await fetch('./version.json', { cache: 'no-store', signal: stop.signal });",
+    ],
+  );
+  assert.match(
+    fs.readFileSync('src/app/form/Form.jsx', 'utf8'),
+    /^import blank from '\.\/Colloquy-Intake-PA01\.pdf\?url';$/m,
   );
   assert.match(fs.readFileSync('src/app/update.js', 'utf8'), /export function look\(\) \{\n  if \(!LOOKS\) return/);
   /* Each call of it passes fixed words. */

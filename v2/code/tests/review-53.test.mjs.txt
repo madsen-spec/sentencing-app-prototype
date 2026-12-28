@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 11 of the repair list of December 26, 2026 [Z04]. A reviewer put two wrong statements into the rules, a felony conviction as a condition for discipline of a teacher and limits of 40 and 80 months for a drug record, and every test still passed. These read each sentence that the app, the Full report and the client’s sheet print on the two subjects, and compare it with the statute.
    The expected values stand here as they were worked out from the text of the act, never from the app. tools/mistakes.mjs puts each wrong statement into a copy of the project and shows that a test fails for it. */
 import fs from 'node:fs';

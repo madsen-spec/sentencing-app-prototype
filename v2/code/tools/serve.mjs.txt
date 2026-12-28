@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Loads the app's own modules in Node, through Vite. tools/server.mjs keeps one such copy for the tests.
    root    another copy of the app, such as an older commit
    edits   [{ file, from, to }] changes a source file in memory only. A test can try what a change would do, and the file on the disk is never touched. */

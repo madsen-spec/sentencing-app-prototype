@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Clock arithmetic for deadlines. The expected values were worked out on a calendar by hand, and then compared with the time zone data of Node, which the app does not use. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

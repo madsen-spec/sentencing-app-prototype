@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Walks through the built app as a person would, takes the pictures and writes down what a screen reader is given. */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -10,6 +10,9 @@ import * as lists from '../../web/site/screens.mjs';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.wasm': 'application/wasm',
+  '.json': 'application/json',
   '.css': 'text/css',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
@@ -227,6 +230,9 @@ export async function makeSamples(app, out) {
     ['retail theft', '$1,000, or a firearm'],
   ]) {
     await p.fill('input[type=search]', q);
+    /* A long list asks a question first. */
+    const all = p.locator('[data-id=show-all]');
+    if (await all.count()) await all.click();
     await p.locator('.results .line', { hasText: line }).first().locator('.add').click();
   }
   await p.locator('.tabs button', { hasText: 'Case' }).click();

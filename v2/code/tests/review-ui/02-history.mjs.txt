@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Items 1 and 2 [P01, P02, D05]. The dates and earlier convictions of a case are entered on one sheet. Nothing is kept before Save. */
 import { demo, seed, kept } from './kit.mjs';
 export default ({ test, open, tab, assert, close }) => {

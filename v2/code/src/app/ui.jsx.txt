@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
 import {
@@ -215,8 +215,9 @@ export function PrsTable({ strip, value }) {
     </ul>
   );
 }
-export function PrsStrip({ strip, value, onChange, label = 'Prior record score' }) {
-  const box = useFit(strip);
+/* bare: only the five numbers, for the place right above the answer. Their ranges are then in the spoken names, and stand in the comparison further down the page. */
+export function PrsStrip({ strip, value, onChange, label = 'Prior record score', bare }) {
+  const box = useFit(bare ? null : strip);
   const move = ev => {
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
     if (!d) return;
@@ -227,7 +228,7 @@ export function PrsStrip({ strip, value, onChange, label = 'Prior record score' 
     to.focus();
   };
   return (
-    <div class={'prs' + isLong(strip)} role="radiogroup" aria-label={label} ref={box} onKeyDown={move}>
+    <div class={'prs' + (bare ? '' : isLong(strip))} role="radiogroup" aria-label={label} ref={box} onKeyDown={move}>
       {[0, 1, 2, 3, 4].map(p => {
         const c = strip && strip[p],
           on = value === String(p);
@@ -246,7 +247,7 @@ export function PrsStrip({ strip, value, onChange, label = 'Prior record score' 
             }}
           >
             <span class="n">{p}</span>
-            {c && <span class="t">{tight(c.text)}</span>}
+            {c && !bare && <span class="t">{tight(c.text)}</span>}
           </button>
         );
       })}
@@ -440,12 +441,23 @@ export const KeyNotes = ({ list }) =>
       ))}
     </div>
   );
-/* A heading that opens what is under it. */
-export const Fold = ({ label, right, open, onFlip, level: H = 'h3', children }) => (
+/* A long list on a closed row: the first of it by name, and how many more there are. All of it stands behind the row. */
+export const someOf = (l, keep = 3, between = ', ') =>
+  l.length > keep + 1 ? `${l.slice(0, keep).join(between)} and ${l.length - keep} more` : l.join(between);
+/* A heading that opens what is under it. sub: what stands behind it in a few words, shown while it is closed. */
+export const Fold = ({ label, sub, icon, right, open, onFlip, level: H = 'h3', id, children }) => (
   <>
     <H class="fold-h">
-      <button type="button" class="fold" aria-expanded={open} onClick={onFlip}>
-        <b>{label}</b>
+      <button type="button" class="fold" data-id={id} aria-expanded={open} onClick={onFlip}>
+        {icon && <span class="ri">{icon}</span>}
+        {sub && !open ? (
+          <span class="rt">
+            <b>{label}</b>
+            <small>{sub}</small>
+          </span>
+        ) : (
+          <b>{label}</b>
+        )}
         {right}
         <ChevronDown size={18} aria-hidden="true" />
       </button>
@@ -476,10 +488,21 @@ export function LeftOut({ list, several }) {
     </section>
   );
 }
-/* What has to be read with the number: why it is not the printed cell, why RC is closed, what was added, and which guidelines these are. */
-export function RangeNotes({ v }) {
+/* What has to be read with the number: why it is not the printed cell, why RC is closed, what was added, and which guidelines these are. first: only the part that qualifies the number, for the place right under it. more: only the rest. */
+export function RangeNotes({ v, first, more }) {
   const r = v.range;
   if (!r) return null;
+  if (more)
+    return (
+      <div class="under">
+        {r.hours && (
+          <p>
+            {nb(r.hours)} <Cite cite={HOURS} />
+          </p>
+        )}
+        <p class="edition">Matrix level {r.level}.</p>
+      </div>
+    );
   return (
     <div class="under">
       {r.why && (
@@ -492,15 +515,13 @@ export function RangeNotes({ v }) {
           {nb(rcNote(v).text)} <Cite cite={rcNote(v).cite} url={rcNote(v).url} />
         </p>
       )}
-      {r.hours && (
+      {r.hours && !first && (
         <p>
           {nb(r.hours)} <Cite cite={HOURS} />
         </p>
       )}
       {v.applied.length > 0 && <p class="applied">{v.applied.join('. ')}.</p>}
-      <p class="edition">
-        Level {r.level}. {EDITION}.
-      </p>
+      <p class="edition">{first ? `${EDITION}.` : `Level ${r.level}. ${EDITION}.`}</p>
     </div>
   );
 }
@@ -541,6 +562,37 @@ export const ConsequenceRow = ({ a, onOpen }) => (
     status={a.status}
     onClick={a.list.length ? onOpen : null}
   />
+);
+
+/* What the closed list of consequences says about itself: the areas that a rule surely reaches by name, and how many turn on a fact or wait for a review. */
+const inShort = areas => {
+  const at = k => areas.filter(a => a.status === k),
+    n = (l, one, more) => l.length > 0 && `${l.length} ${l.length > 1 ? more : one}`;
+  return [
+    at('yes').length > 0 &&
+      `${STATUS.yes}: ${at('yes')
+        .map(a => a.label)
+        .join('; ')}`,
+    [
+      n(at('depends'), 'area depends on the facts', 'areas depend on the facts'),
+      n(at('review'), 'needs a review', 'need a review'),
+    ]
+      .filter(Boolean)
+      .join(', '),
+  ]
+    .filter(Boolean)
+    .map(t => t + '.')
+    .join(' ');
+};
+/* Every area that a conviction touches, behind one row. */
+export const Listed = ({ label, areas, open, onFlip, onOpen }) => (
+  <Fold level="h2" label={label} sub={nb(inShort(areas))} open={open} onFlip={onFlip}>
+    <div class="group">
+      {areas.map(a => (
+        <ConsequenceRow a={a} onOpen={() => onOpen(a)} />
+      ))}
+    </div>
+  </Fold>
 );
 
 /* level: the heading of the rule, one below the heading it stands under. */

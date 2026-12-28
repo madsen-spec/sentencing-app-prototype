@@ -1,9 +1,9 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 22, the screens [C04, C05, C07, C08], and the held answer (review of December 25, R1). Sizes, type, turning, both schemes and reduced motion in a browser: a stand-in for a device, never a device. */
 import fs from 'node:fs';
-import { charge, demo, seed, weapon } from './kit.mjs';
+import { charge, demo, openAreas, openScore, seed, showAll, unfold, unfoldCase, unfoldSheet, weapon } from './kit.mjs';
 import { heard, tree } from './tree.mjs';
-export default ({ test, look, find, tab, close, open, court, assert, eng, audit, WALK }) => {
+export default ({ test, look, find, tab, close, open, court, assert, eng, audit, WALK, WEB }) => {
   /* WebKit moves through buttons with Alt-Tab. */
   const TAB = eng === 'webkit' ? 'Alt+Tab' : 'Tab';
   const larger = async p => {
@@ -113,11 +113,11 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     /* The fine belongs to the same result, so it stands with it and not in a second list further down, since the repair of December 27 [C07]. 75 Pa.C.S. § 3804(c)(2)(ii); 18 Pa.C.S. § 1101(4). */
     ['Fine', /^\$1,500 to \$10,000/],
   ];
-  /* The labels and the figures beside them, from the top of the answer down to the row of scores. */
+  /* The labels and the figures beside them, from the top of the answer down to the row of scores with their ranges. Since December 28, 2026 the score is chosen from a short row above the answer, which has no ranges, so the answer stays where it is when it changes. The five scores to compare stand after the answer on both pages, as before. */
   const answer = (p, box) =>
     p.evaluate(box => {
       const root = document.querySelector(box),
-        scores = root.querySelector('.prs'),
+        scores = root.closest('.detail')?.querySelector('[data-part=scores]') || root.querySelector('.prs'),
         /* What the eye reads, so without the words that only a screen reader gets. */
         flat = e => {
           const ear = [...e.querySelectorAll('.sr')];
@@ -131,20 +131,22 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         },
         before = e => !scores || !!(e.compareDocumentPosition(scores) & Node.DOCUMENT_POSITION_FOLLOWING),
         cap = [...root.querySelectorAll('.cap')].find(e => /range/.test(e.textContent)),
-        big = cap.parentElement.querySelector('strong').parentElement;
+        /* On the charge page the name of the range and its figure stand in one block of their own inside the answer, since December 28, 2026. */
+        all = cap.closest('.detail .range') || cap.parentElement,
+        big = all.querySelector('strong').parentElement;
       return {
         first: before(big),
         rows: [
           [flat(cap), flat(big)],
-          ...[...cap.parentElement.querySelectorAll('.figures > div')]
+          ...[...all.querySelectorAll('.figures > div')]
             .filter(before)
             .map(d => [flat(d.querySelector('dt')), flat(d.querySelector('dd'))]),
         ],
-        lined: [...cap.parentElement.querySelectorAll('.figures > div')].map(d => [
+        lined: [...all.querySelectorAll('.figures > div')].map(d => [
           Math.round(d.querySelector('dt').getBoundingClientRect().left),
           Math.round(d.querySelector('dd').getBoundingClientRect().left),
         ]),
-        tabular: [...cap.parentElement.querySelectorAll('.figures dd, strong')].every(e =>
+        tabular: [...all.querySelectorAll('.figures dd, strong')].every(e =>
           /tabular-nums/.test(getComputedStyle(e).fontVariantNumeric),
         ),
       };
@@ -178,8 +180,13 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
           assert.equal(new Set(a.lined.map(x => x[k])).size, 1, told + ': ' + JSON.stringify(a.lined));
         /* In the usual type, and on a tablet in either type, nothing has to be scrolled for the number. On a phone in twice the type it stands no further than on the next screen. */
         const s = await seen(p, number);
+        /* The web version has a line at the top that says it is a test, at least 45 points high on the smallest phone and in large type. The app has no such line. Since December 28, 2026 the score stands above the range, so there the range begins in view and ends that much lower. */
+        const line = WEB && where === 'charge' && (big || h === 568) ? 45 : 0;
         if (!big || w > 500)
-          assert.ok(s.free, `${told}: the range is not in the first view, it stands at ${s.top} to ${s.bottom}`);
+          assert.ok(
+            s.free || (line && s.bottom - line < h - 64),
+            `${told}: the range is not in the first view, it stands at ${s.top} to ${s.bottom}`,
+          );
         else assert.ok(s.bottom < 2 * h, `${told}: the range stands at ${s.top}`);
       }
       await close(p);
@@ -197,10 +204,11 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await seed(p, OFFER());
       await tab(p, 'Case');
       await p.locator('button.row', { hasText: 'What the offer changes' }).click();
-      await p.waitForSelector('.cmp');
+      await p.waitForSelector('.sheet [data-id=side-by-side]');
+      await unfoldSheet(p);
       const rows = await p.evaluate(() =>
         [...document.querySelectorAll('.cmp-row')].map(r => ({
-          label: r.querySelector('h3').innerText,
+          label: r.querySelector('h4').innerText,
           sides: [...r.querySelectorAll('.two-up > div')].map(d => d.innerText.replace(/\s+/g, ' ').trim()),
           small: r.querySelectorAll('.two-up small').length,
           wide: r.clientWidth,
@@ -260,6 +268,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         }
       };
       await tab(p, 'Case');
+      await openScore(p);
       await row('Case', '.case');
       await p.locator('.line-main').first().click();
       await p.waitForSelector('.detail .prs');
@@ -282,7 +291,25 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         await p.mouse.click((was.left + was.right) / 2, (was.top + was.bottom) / 2);
         await p.waitForTimeout(160);
         const now = await box(n);
-        assert.ok(Math.abs(now.top - was.top) < 1.5, `${name}: score ${n} went from ${was.top} to ${now.top}`);
+        /* Since December 28, 2026 the page moves where the new range would stand outside the view, and only as far as it takes to show the range with its name. The name was once left behind the bar. */
+        const lead = await p.evaluate(() => {
+          const r = document.querySelector('.detail .range .lead').getBoundingClientRect(),
+            bar = document.querySelector('.detail .bar').getBoundingClientRect().bottom,
+            tabs = document.querySelector('.tabs').getBoundingClientRect(),
+            low = tabs.width > tabs.height ? tabs.top : innerHeight;
+          return { above: r.top - bar, below: low - r.bottom, high: r.height, room: low - bar, bar };
+        });
+        assert.ok(
+          /* In the largest type on the smallest phone the score and all of the range do not fit together. Then the score that was pressed stands right under the bar, and the name and the number of the range under it. */
+          lead.above > -1.5 && (lead.below > -1.5 || lead.high > lead.room || (big && now.top - lead.bar < 24)),
+          `${name}: the range is out of view after score ${n}, ${JSON.stringify(lead)}`,
+        );
+        assert.ok(now.free, `${name}: score ${n} is no longer in view`);
+        const moved = was.top - now.top;
+        assert.ok(
+          Math.abs(moved) < 1.5 || (moved > 0 && lead.below < 32),
+          `${name}: score ${n} went from ${was.top} to ${now.top}, ${JSON.stringify(lead)}`,
+        );
       }
       await close(p);
     }
@@ -565,8 +592,17 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       assert.equal(all.length, two ? 2 : 0, `${name}, Case: ${JSON.stringify(all.map(x => x.rem))}`);
       if (two) {
         /* The charges with their numbers and the score are on the left, the totals and what can change them on the right. */
-        assert.match(all[0].words, /Prior record score.*Charges.*Count 2.*Count 3/, name);
-        assert.match(all[1].words, /^Total exposure.*What can change the totals.*Reports/, name);
+        /* The score went to the totals that rest on it on December 28, 2026. Under the charges stand the offer and the plea. */
+        assert.match(
+          all[0].words,
+          /^Charges in the offer.*Count 2.*Count 3.*What the offer changes.*Plea colloquy/,
+          name,
+        );
+        assert.match(
+          all[1].words,
+          /^Total exposure.*Prior record score.*What can change the totals.*What to do next.*Reports/,
+          name,
+        );
       }
       await p.locator('.line-main').nth(1).click();
       await p.waitForSelector('.detail');
@@ -663,10 +699,11 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await p.waitForSelector('.detail');
       const said = () => p.locator('.detail h1').innerText(),
         title = await said();
+      await unfold(p);
       const row = p.locator('.detail button.row', { hasText: 'Immigration' }).first();
       await turned(p, name, row, a, b, 130, async () => {
         assert.equal(await said(), title, name);
-        assert.equal(plain(await p.locator('.detail .prs [aria-checked=true] .n').innerText()), '1', name);
+        assert.equal(plain(await p.locator('.detail .hero .prs [aria-checked=true] .n').innerText()), '1', name);
       });
       await close(p);
     }
@@ -676,10 +713,13 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       const p = await at(...a, big);
       await seed(p, LONG());
       await tab(p, 'Case');
+      await openAreas(p);
       await turned(p, name + ', Case', p.locator('.case button.row', { hasText: 'Immigration' }).first(), a, b, 130);
       await tab(p, 'Charges');
       const field = p.locator('input[type=search]');
       await field.fill('theft');
+      await showAll(p);
+      await field.focus();
       await turned(p, name + ', results', p.locator('.results .line-main').nth(6), a, b, 160, async () => {
         assert.equal(await field.inputValue(), 'theft', name);
         assert.equal(
@@ -783,9 +823,11 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         };
       /* Under the lines at the top. The web version has one more of them. */
       const below = 120 + (await p.evaluate(() => document.querySelector('.strip')?.offsetHeight || 0));
+      await openAreas(p);
       await grow('Case', p.locator('.case button.row', { hasText: 'Immigration' }).first(), below);
       await p.locator('.line-main').nth(2).click();
       await p.waitForSelector('.detail');
+      await unfold(p);
       await grow('a charge', p.locator('.detail button.row', { hasText: 'Immigration' }).first(), below);
       await close(p);
     }
@@ -1001,6 +1043,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     await p.locator('.results .line-main').first().click();
     await p.waitForSelector('.detail');
     const pick = n => () => p.locator('.detail .prs button').nth(n).click();
+    await unfold(p, 'facts');
     await pick(1)();
     /* Gravity score 9 at 2, then 9 and 3 more for a weapon that was used, at 2. */
     once(
@@ -1021,13 +1064,14 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     const p = await open();
     await seed(p, OFFER());
     await tab(p, 'Case');
-    /* 5 to 8 and 3 to 6 months at a score of 2. Together the higher one, one after the other 8 to 14. Maximum 7 years, or 5 and 7. */
+    await openScore(p);
+    /* 5 to 8 and 3 to 6 months at a score of 2. Together the higher one, one after the other 8 to 14. Maximum 7 years, or 5 and 7. Since December 28, 2026 the range is said first and the maximum after it, in the order of the screen. */
     once(
       await heard(p, async () => {
         await p.locator('.case .prs button').nth(2).click();
         await p.locator('.sheet .btn', { hasText: /^Change 5 charges/ }).click();
       }),
-      ['Score 2', 'offer', '7 years', '12 years', '5 to 8 months', '8 to 14 months', '90 days'],
+      ['Score 2', 'offer', '5 to 8 months', '8 to 14 months', '7 years', '12 years', '90 days'],
       'the case score',
     );
     await again(p, OFFER());
@@ -1036,17 +1080,17 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     const gone = await heard(p, () =>
       p.getByRole('button', { name: /^Remove from offer, charge \d, Theft by unlawful/ }).click(),
     );
-    once(gone, ['Theft', 'removed from the offer', '5 years', '4 to 7 months', '90 days'], 'one charge out');
+    once(gone, ['Theft', 'removed from the offer', '4 to 7 months', '5 years', '90 days'], 'one charge out');
     assert.doesNotMatch(gone[0], /12 years|7 years/);
     once(
       await heard(p, () => p.locator('.taken-out .undo').click()),
-      ['Theft', 'back in the offer', '7 years', '12 years', '4 to 7 months', '6 to 12 months'],
+      ['Theft', 'back in the offer', '4 to 7 months', '6 to 12 months', '7 years', '12 years'],
       'and back',
     );
     /* The other side: 66 to 78 months, or 71 to 89 with the other two after it; 20 years, or 32. */
     once(
       await heard(p, () => p.locator('.case .segmented').getByRole('radio', { name: 'As charged' }).click()),
-      ['total exposure', '20 years', '32 years', '66 to 78 months', '71 to 89 months', '90 days'],
+      ['total exposure', '66 to 78 months', '71 to 89 months', '20 years', '32 years', '90 days'],
       'the other side',
     );
     await close(p);
@@ -1072,6 +1116,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     const p = await open();
     await seed(p, OFFER());
     await tab(p, 'Case');
+    await openScore(p);
     await p.locator('.case .link', { hasText: 'Work it out' }).click();
     await p.waitForSelector('.sheet');
     const more = () => p.getByRole('button', { name: 'One more, Group 1' }).click();
@@ -1136,6 +1181,8 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     await tab(p, 'Case');
     await p.locator('.line-main').first().click();
     await p.waitForSelector('.pane.main .detail');
+    await openScore(p);
+    await unfold(p, 'facts');
     const inCase = await heard(p, async () => {
       await p.locator('.case .prs button').nth(2).click();
       await p.locator('.sheet .btn', { hasText: /^Change 5 charges/ }).click();
@@ -1155,12 +1202,14 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     const said = await heard(p, async () => {
       await p.locator('.line-main').first().click();
       await p.waitForSelector('.detail');
+      await unfold(p, 'facts');
       await p.locator('.weapon').getByRole('radio', { name: /^Used/ }).click();
       await p.locator('.detail .back').click();
       await p.locator('.line-main').nth(1).click();
       await p.waitForSelector('.detail');
     });
     assert.deepEqual(said, []);
+    await unfold(p, 'facts');
     once(
       await heard(p, () => p.locator('.weapon').getByRole('radio', { name: /^Used/ }).click()),
       ['Prior record score 1', '8 to 11 months', '7 years'],
@@ -1411,6 +1460,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await all('Case', async () => {
         await tab(p, 'Charges');
         await tab(p, 'Case');
+        await unfoldCase(p);
       });
       await all('Guide', async () => {
         await tab(p, 'Case');
@@ -1420,6 +1470,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await all('Charge', async () => {
         await tab(p, 'Charges');
         if (!(await p.locator('.detail').count())) await look(p, '2702(a)(1)');
+        await unfold(p);
       });
       assert.ok(been.length > 40, 'opened only ' + been.length + ': ' + been.join(' / '));
       if (process.env.SAY) console.log(been.join('\n'));
@@ -1572,13 +1623,22 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await seed(p, OFFER());
       await tab(p, 'Charges');
       await note('Charges');
+      for (const b of await p.locator('.common .fold').all()) await b.click();
+      await note('Charges, every subject open');
       await find(p, 'theft');
+      await p.waitForSelector('.results .fold');
+      await note('results under their headings');
+      await showAll(p);
       await p.waitForSelector('.results .add');
       await note('results');
       await look(p, '2702(a)(1)');
       await note('a charge');
+      await unfold(p);
+      await note('a charge, every part open');
       await tab(p, 'Case');
       await note('Case');
+      await unfoldCase(p);
+      await note('Case, every part open');
       await p.locator('[data-id=about]').click();
       await p.waitForSelector('.sheet');
       await note('About the defendant');
@@ -1610,6 +1670,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await p.waitForTimeout(150);
       await look(p, 'drug delivery resulting in death');
       await p.locator('.prs button').nth(3).click();
+      await unfold(p, 'facts');
       await p.locator('.weapon').waitFor();
       /* By keyboard only, from the row of scores down to the question. */
       for (let i = 0; i < 40; i++) {

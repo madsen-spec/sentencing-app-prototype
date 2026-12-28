@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the device keeps, and how several windows of one browser share it. There is no screen here.
    Every change goes through one step: read what is stored now, put this window's changes into it (merge.js), write it, and read it again. Where the browser has navigator.locks, one window at a time takes that step. The step itself never waits in a browser, so without the lock no other code of this page runs in the middle of it either.
    Browsers do not promise that a second window sees a write at once. So a stored case says which writes of which windows are in it (“seen”). A window that finds a version without its own last write puts that write in again.

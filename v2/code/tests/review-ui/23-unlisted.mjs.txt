@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 23 [M01]. The scores for unlisted offenses on a phone 320 pixels wide: the words of § 303a.11, straight columns, and nothing cut off. The figures are those of tests/fixtures/omnibus-303a.11.txt. */
 import { wrong } from './24-numbers.mjs';
 const GENERAL = [

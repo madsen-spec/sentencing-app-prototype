@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Builds the public test site into dist-site/, and a set of files to hand to a reviewer who cannot open links into dist-upload/.
    Run `npm run build:web` first. usage: node tools/site.mjs
    Nothing about the law is written here. Every figure, note and rule on the pages is printed by the app's own code, and every screen is walked through in the built app.
@@ -14,6 +14,7 @@ import { makeRules } from './site/rules.mjs';
 import { makeScreens, makeSamples, contactSheet } from './site/screens.mjs';
 import caseList from '../web/site/cases.mjs';
 import tries from '../web/site/tries.mjs';
+import { PAPERS } from '../web/site/screens.mjs';
 import files, { skip } from '../web/site/files.mjs';
 
 const OUT = 'dist-site',
@@ -37,6 +38,8 @@ if (approval.date || approval.release || Object.keys(approval.rules || {}).lengt
     'content/approval.json holds an approval, but these pages say that no attorney has approved the rules. Change their words first.',
   );
 if (!fs.existsSync(APP + '/index.html')) throw new Error('Run npm run build:web first.');
+if (!fs.existsSync(APP + '/reader'))
+  throw new Error('This build has no readers, and the pages describe them. See reader/README.md.');
 const under = f => (fs.statSync(f).isDirectory() ? fs.readdirSync(f).flatMap(x => under(f + '/' + x)) : [f]),
   built = fs.statSync(APP + '/index.html').mtimeMs,
   later = ['index.html', 'vite.config.js', 'package.json', 'src', 'rules', 'content', 'web/app', 'web/sw.js']
@@ -48,7 +51,7 @@ const found = [];
 (function walk(d) {
   for (const f of fs.readdirSync(d, { withFileTypes: true })) {
     const at = d === '.' ? f.name : d + '/' + f.name;
-    if (/^(node_modules|\.git|dist(-\w+)?)$/.test(f.name)) continue;
+    if (/^(node_modules|\.git|reader-files|dist(-\w+)?)$/.test(f.name)) continue;
     if (f.isDirectory()) walk(at);
     else if (!skip.test(at)) found.push(at);
   }
@@ -211,10 +214,13 @@ const size = f => fs.statSync(f).size,
     ]),
     'The rules are easier to read on [their own pages](@/review/rules/) than in the JSON files.',
     '',
-    'Not shown here: the app icons and the typeface; the text, styles and script of these pages; the web version’s manifest; the page shown when the app cannot open; the list of exact package versions; the README; the settings files whose names begin with a dot; and the iPhone and Android project folders.',
+    'Not shown here: the app icons and the typeface; the files of the two readers, which stand beside the app and are named in reader/lock.json; the empty intake form; the made-up papers of the tests and what the reader finds in them; the text, styles and script of these pages; the web version’s manifest; the page shown when the app cannot open; the list of exact package versions; the README; the settings files whose names begin with a dot; and the iPhone and Android project folders.',
   ].join('\n');
 
-put('THIRD-PARTY-NOTICES.txt', noticesText);
+put('THIRD-PARTY-NOTICES.txt', noticesText + '\n\n' + read('reader/NOTICES.txt'));
+/* The two papers to try the readers with, so nobody needs a real one. */
+put('samples/made-up-complaint.pdf', fs.readFileSync(PAPERS.complaint));
+put('samples/made-up-intake-form.pdf', fs.readFileSync(PAPERS.form));
 
 /* ---- the pages ---- */
 const picture = (s, f, i) =>
@@ -240,7 +246,9 @@ const picture = (s, f, i) =>
       shots.tablet.length,
     )} iPad screens and ${word(shots.dark.length)} in the dark setting.`,
     '',
-    'The case is aggravated assault, a loaded firearm carried by a person barred from having one, and a second DUI, with a prior record score of 2. [The Three counts example](@/review/cases/three-counts/) adds a deadly weapon, so its figures are higher.',
+    `The case is aggravated assault, a loaded firearm carried by a person barred from having one, and a second DUI, with a prior record score of 2. [The Three counts example](@/review/cases/three-counts/) adds a deadly weapon, so its figures are higher. The last ${word(
+      shots.phone.filter(s => /^(scan|form)/.test(s.id)).length,
+    )} phone screens show the two readers with other made-up papers.`,
     '',
     `The pictures were taken from the running app, version ${version}, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.`,
     '',

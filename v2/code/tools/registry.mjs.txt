@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The permanent IDs of the Commission's lines, src/data/registry.json. src/engine/registry.mjs reads it.
    node tools/registry.mjs check            compares the registry with src/data/offenses.json. It fails while anything differs
    node tools/registry.mjs add              gives each new line the next ID. An ID is never used twice and never moved

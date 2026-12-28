@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A search for retail theft, 18 Pa.C.S. § 3929(a). The grade turns on three facts: the price, what was taken and how many earlier offenses count, subsection (b)(1). The words of a search can name all three and settle none of them: “firearm” may be another charge, and an amount may be the restitution. So the words only leave out what they rule out and put the likelier lines first, every line that is left stands under a heading that says when it fits, and only an answer given above the list goes along to a charge. */
 import { getIndex, offered } from './model.js';
 import { itemAsked } from '../engine/findings.mjs';

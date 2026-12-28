@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the answers about a bank job, an auctioneer's license and health care work do to the rules that wait for them. answers.mjs takes these entries in and says what an entry returns.
  * Nothing here reads today's date. A bar that ends by itself is given as the day on which it ends. */
 export const blankWork = () => ({

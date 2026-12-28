@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* node tools/rules.mjs lines 18:2702            every listing line under a citation, with grade, OGS, maximum
  * node tools/rules.mjs find "regex"            lines by description
  * node tools/rules.mjs check rules/firearms.json [ruleId]   schema errors, line count per rule, sample lines (all lines if a ruleId is given)

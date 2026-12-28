@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Where a case is kept: in this window alone, or on the device. New work stays in the window until someone presses Keep, and what is on the device stays there until someone erases it.
    store.js holds what is on the screen. This file moves it between the screen and the two stores (platform.js), and puts it together with what other windows of the same browser wrote (disk.js, merge.js). There is no screen here. */
 import { clearShared, device, lock, nameOfKey, native, session, windows } from './platform.js';

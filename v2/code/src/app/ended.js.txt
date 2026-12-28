@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* How the counts of a case ended, in words: under the title of every report, beside the totals, and on the client's sheet. The client's sentences are in content/plain.json under "counts". */
 import plain from '../../content/plain.json';
 import { cap, chargesOf, fullName } from './model.js';

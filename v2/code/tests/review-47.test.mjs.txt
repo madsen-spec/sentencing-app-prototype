@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a figure rests on, said beside the figure on every surface [accepted decisions A03 to A06, A10 and B01 to B09 of December 26, 2026].
    A04. After an earlier conviction under § 3802(h)(1) a later § 3802(c) DUI needs at least one year. The Commission has not listed that offense. The omnibus table gives 13 for a one-year minimum, and 14 with the point for a later offense. The matrix has 12-18 and 16-22 for them at prior record score 0, and 16-22 and 20-26 at 1.
    Worked out by hand at prior record score 1, with an assault of 48 to 60 months and a theft of 1 to 4: the raised DUI runs after the others, so 48 + 16 = 64 to 82 months with OGS 13 and 48 + 20 = 68 to 86 with OGS 14; with the theft in sequence too, 65 to 86 and 69 to 90. */

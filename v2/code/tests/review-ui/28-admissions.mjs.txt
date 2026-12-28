@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 of the repair list of December 26, 2026 [D06, D13]. An answer on an admission says at once what is left to prove, and Court view does not repeat what the person said. Second-degree murder opens with what the court has to decide. */
 import { charge, demo, seed, kept } from './kit.mjs';
 export default ({ test, open, tab, assert, close }) => {

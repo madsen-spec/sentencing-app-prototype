@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The figures that are read with the range. They stand right under it, with the same names on the charge page and in Court view. The rules behind them come further down the page. */
 import { aloud, altText, altsOf, floorsBeside, maxLine, nb, rangeAltName, rangeAltText, rcBarred } from './model.js';
 import { doubtOf, eitherOf } from '../engine/scenarios.mjs';
@@ -67,7 +67,8 @@ const ownFigures = v => {
   return [
     ['Mandatory minimum', floor(v, skip), v.min.tone],
     ['Maximum', first(maxLine(v, skip)).replace(/\.$/, '')],
-    conditions,
+    /* Whether restrictive conditions are open turns on the range, so without one there is nothing to say. */
+    v.range && conditions,
     v.fine && [
       'Fine',
       /* Twice a proven gain has no range of its own, so it stands beside the ordinary limit, as another maximum does. */

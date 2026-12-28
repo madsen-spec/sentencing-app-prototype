@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Findings K5-1, K5-2 and F5-10 of December 26, 2026. What a person has to do first after a conviction that brings registration, what a finding of “sexually violent predator” adds, and a worked example whose answers fit its facts.
    Read December 27, 2026 at the General Assembly’s pages: 42 Pa.C.S. §§ 9799.15(e), (g), (h), (i), 9799.19(l), (p), 9799.23(a), (b), 9799.24, 9799.25(a.1), (b), (d), 9799.27(b), (c)(1), 9799.36(a); 18 Pa.C.S. § 4915.1(a), (d). */
 import { test, assert, M, rules, charge, caseOf, everywhere, pages, flat, server, done } from './review/kit.mjs';

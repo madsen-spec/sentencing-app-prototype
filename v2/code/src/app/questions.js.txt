@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The questions whose answers decide which rule reaches a charge, or how far. The score has its own (factsFor in model.js).
  *
  * Every question starts with no answer. A blank is never read as “no”: the results that the answer would decide between stay side by side until it is given.

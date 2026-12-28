@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The rest of the wording that was accepted on December 26, 2026 [A06, A10, B01, B02, B03, B05, B07, B08, B09, C01], and headings that must not stand alone at the end of a page.
    Each sentence is typed here from the record of the decisions and never read from the app. It has to stand word for word, once on a page that needs it, and nowhere else.
    None of them moves a figure. A decision on wording settles no fact and no question of law. */

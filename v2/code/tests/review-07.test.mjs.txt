@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 7 [D04]. A new DUI after an earlier conviction for DUI after diversion, 75 Pa.C.S. § 3802(h)(1).
    75 Pa.C.S. § 3803(b)(4): a refusal, highest-rate or drug DUI with one prior offense is a first-degree misdemeanor. (b)(4.1)(i.1): a third-degree felony if that one is under § 3802(h)(1). (b)(4.1)(iii): a second-degree
    felony with two, one of them under (h)(1). The other levels: (a)(2), (a)(4), (b)(3). With a passenger under 18: (b)(5)(ii).

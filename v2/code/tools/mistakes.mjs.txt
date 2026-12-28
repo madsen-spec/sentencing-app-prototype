@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Do the tests notice a wrong statement? This puts one deliberate mistake at a time into a copy of the project, runs the tests that guard the place, and names the ones that failed. Then it puts the right text back and runs them again.
    Findings Z04 and E03 of December 26, 2026 asked for it: every test had passed with a felony conviction as a condition for discipline of a teacher, and with limits of 40 and 80 months for a drug record.
    Nothing in the project itself is changed. The copies stand in the system's folder for temporary files and are removed at the end.

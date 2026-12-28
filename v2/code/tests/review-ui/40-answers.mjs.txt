@@ -1,6 +1,6 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 7, last group, on the screen: the two grounds that make a first promotion charge a felony [Z03], an exclusion that another charge does not take back [Z01], and the auctioneer's filing answer [Z05]. The law is in tests/review-40.test.mjs. */
-import { demo, seed, kept, charge } from './kit.mjs';
+import { demo, seed, kept, charge, unfold } from './kit.mjs';
 const PROMOTE = 2732, // § 3027(a)(5), first offense, M-2, OGS 4
   FIGHT = 982, // § 5503(a)(1), M-3
   ASSAULT = 85, // § 2701(a)(1), M-2
@@ -20,6 +20,7 @@ export default ({ test, open, tab, assert, close }) => {
       await p.waitForSelector('.detail');
     },
     answer = async (p, question, name) => {
+      await unfold(p, 'facts', 'law', 'convicted'); // behind their rows since December 28, 2026
       await p.getByRole('radiogroup', { name: question }).getByRole('radio', { name, exact: true }).click();
       await p.waitForTimeout(200);
     },
@@ -43,13 +44,14 @@ export default ({ test, open, tab, assert, close }) => {
     t = await said(p, '.detail');
     assert.match(t, /4 to 7 months/);
     assert.match(t, /Maximum 7 years/);
-    assert.match(t, /Grade ?F-3 Gravity score ?9 \(provisional\)/);
+    assert.match(t, /F-3 Gravity score 9 \(provisional\)/); // in the head of the charge since December 28, 2026
     assert.match(t, /The answers rule out a second-degree misdemeanor/);
     /* Kept, and the same after a reload. */
     await p.waitForTimeout(400);
     assert.equal((await kept(p)).charges[0].facts.compelled, 'yes');
     await p.reload();
     await p.waitForSelector('.detail');
+    await unfold(p, 'facts', 'law');
     assert.equal(await checked(p, COMPEL), 'Yes');
     assert.match(await said(p, '.detail'), /Maximum 7 years/);
     /* One No leaves the other ground open. Two take the felony away. */
@@ -65,7 +67,7 @@ export default ({ test, open, tab, assert, close }) => {
     await answer(p, CARE, 'Yes');
     t = await said(p, '.detail');
     assert.match(t, /Maximum 7 years/);
-    assert.match(t, /Gravity score ?9 \(provisional\)/);
+    assert.match(t, /Gravity score 9 \(provisional\)/);
     await close(p);
   });
   test('Z01 the exclusion that one charge establishes stays on the case page, whatever the other charge says', async () => {

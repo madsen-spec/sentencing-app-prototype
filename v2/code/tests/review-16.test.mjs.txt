@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 16 [K2.1, R16, R19, R21, D06]. Work, licensing and program exclusions. Every expected value was worked out by hand from the authority named with it.
    Bank: 12 U.S.C. § 1829(a)(1), (c), (g); 12 C.F.R. §§ 303.222 to 303.227. No work at an insured bank after a conviction for an offense involving dishonesty, or after a covered diversion program, without prior written
      consent. The bar ends on the seventh anniversary of the offense, or on the fifth anniversary of release if the person was incarcerated for it, or, for a person aged 21 or younger at the offense, once MORE than

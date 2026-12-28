@@ -1,8 +1,8 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 {
   "name": "colloquy",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Pennsylvania sentencing exposure and collateral consequences, for iPhone, iPad and Android",
   "scripts": {
@@ -15,6 +15,8 @@
     "sync": "npm run check && npm run build && npx cap sync",
     "test:ui": "npm run build && node tests/ui.mjs",
     "test:native": "npm run build && node tests/native.mjs",
+    "test:reader": "node tests/reader/parity.mjs",
+    "test:scan": "npm run build && node tests/reader/ui.mjs",
     "test:site": "npm run build:web && node tools/site.mjs && node tests/site.mjs",
     "format": "prettier --write \"src/**/*.{js,jsx,mjs,css}\" \"tests/*.mjs\" \"tools/**/*.mjs\" \"web/**/*.{js,mjs,css}\" vite.config.js",
     "check": "node tools/rules.mjs all && npm test"

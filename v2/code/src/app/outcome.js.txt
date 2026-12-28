@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the app worked out for one charge, as data: each figure with its unit and its source, each result that waits for a fact, and a reason for every rule that fits the charge, whether it is in or out.
    There is no label in it and no sentence made for one reader, so a changed label cannot change a result. The tests and tools/impact.mjs compare this, and then check that every screen and report says the same.
    It states what the app says. It does not say that the law was checked, and nothing here approves a rule. */

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 18 [B02, B03, B05, B06, B07, B08, E12, E13, E14] and the reports of item 22 [E15]. Page one of every report holds the answer and what it rests on, every page says what it is, and the same words can be read as a page with headings and tables.
    The figures were worked out by hand from the printed matrix, 204 Pa. Code § 303a.14, and from 18 Pa.C.S. §§ 1101, 1103, 1104, 75 Pa.C.S. §§ 3803, 3804 and 42 Pa.C.S. § 9714:
    at score 1, OGS 21 (18 and 3 for a weapon used) is 66 to 78 months, OGS 9 is 4 to 7 and OGS 8 is 2 to 5. At score 0, OGS 9 is 3 to 6 and OGS 8 is 1 to 4. */

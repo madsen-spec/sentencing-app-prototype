@@ -1,9 +1,10 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useEffect, useMemo, useRef } from 'preact/hooks';
 import { Search, X, Plus, ChevronRight, Hash, ListPlus, Check } from 'lucide-preact';
 import {
   useStore,
   useHeld,
+  useOpened,
   set,
   setView,
   state,
@@ -33,13 +34,14 @@ import {
 import { idsOf } from '../counts.js';
 import { find, NO_GRADE } from '../find.js';
 import { goesAlong, narrow } from '../narrow.js';
-import { Cite, Dots, Sheet, Row } from '../ui.jsx';
+import { Cite, Dots, Fold, Sheet, Row } from '../ui.jsx';
 import { Question } from './Answers.jsx';
 import { UnlistedNotes, WhenUnlisted } from './Unlisted.jsx';
 import { NO_SCORE } from '../../engine/omnibus.mjs';
 import { sayAdd, sayFound, sayTo } from '../spoken.js';
 import { tell, tellResult } from '../voice.jsx';
 import { bring, tap, thud } from '../platform.js';
+import { FormRow, ScanRow } from '../scan.jsx';
 
 /* The titles whose section numbers the search can find, by the names on a charging document. */
 const CODES = {
@@ -118,6 +120,13 @@ const COMMON = [
     ],
   ],
 ];
+/* The few that stand open on the first screen. Each only fills the search, and the results ask what they still need. */
+const QUICK = [
+  ['Second DUI', 'dui 2nd offense'],
+  ['Simple assault', 'simple assault'],
+  ['PWID', 'pwid'],
+  ['Retail theft', 'retail theft'],
+];
 
 /* The charge that each row of the list added last, for the strip under it with its own Undo. The strip goes with the search. */
 const added = new Map();
@@ -153,15 +162,9 @@ export function Charges() {
   return (
     <div class="screen">
       <header class="large">
-        <h1 tabIndex={-1}>Charges</h1>
-        {!q && <p>{nb('Pennsylvania guidelines, 8th Edition. Offenses on or after January 1, 2024.')}</p>}
+        <h1 tabIndex={-1}>Find a charge</h1>
+        {!q && <p>{nb('8th Edition. Offenses on or after January 1, 2024.')}</p>}
       </header>
-      {__WEB_TEST__ && !q && (
-        <p class="notice stop test">
-          <b>Test version.</b> No attorney has approved these rules. Use made-up facts, and do not rely on it in a real
-          case.
-        </p>
-      )}
       <div class="searchbar">
         <form
           role="search"
@@ -169,7 +172,10 @@ export function Charges() {
             e.preventDefault();
             input.current.blur();
             if (!document.documentElement.classList.contains('kb'))
-              document.querySelector('.results .line-main, .results.which')?.focus();
+              (
+                document.querySelector('.results .line-main, .results.which') ||
+                document.querySelector('.results :is(.chip, .fold)')
+              )?.focus();
           }}
         >
           <Search size={20} aria-hidden="true" />
@@ -221,85 +227,112 @@ export function Charges() {
           onUnlisted={() => setPicker('omni')}
         />
       ) : (
-        <>
-          {s.recents.length > 0 && (
-            <section>
-              <div class="head">
-                <h2>Recent</h2>
-                <button type="button" class="link" onClick={forgetRecents}>
-                  Clear
-                </button>
-              </div>
-              <div class="group">
-                {s.recents
-                  .filter(id => entry(id) && !entry(id).lost)
-                  .slice(0, 4)
-                  .map(id => {
-                    const e = entry(id),
-                      [t, d] = splitDesc(wordsOf(e));
-                    return (
-                      <Row
-                        id={'r' + id}
-                        label={t}
-                        detail={[nb(e.cite), d].filter(Boolean).join('. ')}
-                        right={<Score e={e} />}
-                        onClick={() => openLine(id)}
-                        chevron={false}
-                      />
-                    );
-                  })}
-              </div>
-            </section>
-          )}
-          <section class="common">
-            <h2>Common charges</h2>
-            <div class="common-grid">
-              {COMMON.map(([name, list]) => (
-                <div class="cg">
-                  <h3>{name}</h3>
-                  <ul>
-                    {list.map(([words, query]) => (
-                      <li>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            type(query);
-                            (document.querySelector('.pane.list') || document.scrollingElement).scrollTo({
-                              top: 0,
-                              behavior: 'instant',
-                            });
-                          }}
-                        >
-                          {words}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-          <section>
-            <h2>Not in the list?</h2>
-            <div class="group">
-              <Row
-                icon={<ListPlus size={20} strokeWidth={1.75} />}
-                label="Unlisted offense"
-                detail="A felony or misdemeanor only. Uses the omnibus score for its grade"
-                onClick={() => setPicker('omni')}
-              />
-              <Row
-                icon={<Hash size={20} strokeWidth={1.75} />}
-                label="I know the gravity score"
-                detail="Goes straight to the guideline range"
-                onClick={() => setPicker('ogs')}
-              />
-            </div>
-          </section>
-        </>
+        <Start recents={s.recents} type={type} pick={setPicker} />
       )}
       {picker && <Picker kind={picker} onClose={() => setPicker(null)} />}
     </div>
+  );
+}
+/* The first screen, under the search. What is used most stands open. Every other shortcut is one tap further, under the name of its subject. */
+function Start({ recents, type, pick }) {
+  const [open, setOpen] = useOpened('common'),
+    last = recents.filter(id => entry(id) && !entry(id).lost).slice(0, 4),
+    words = list => (
+      <ul class="chips">
+        {list.map(([name, query]) => (
+          <li>
+            <button
+              type="button"
+              class="chip"
+              onClick={() => {
+                type(query);
+                (document.querySelector('.pane.list') || document.scrollingElement).scrollTo({
+                  top: 0,
+                  behavior: 'instant',
+                });
+              }}
+            >
+              {name}
+            </button>
+          </li>
+        ))}
+      </ul>
+    );
+  return (
+    <>
+      {__WEB_TEST__ && (
+        <p class="notice stop test">
+          <b>Test version.</b> No attorney has approved these rules. Use made-up facts, and do not rely on it in a real
+          case.
+        </p>
+      )}
+      <ScanRow />
+      <section class="quick">
+        <h2>Quick start</h2>
+        {words(QUICK)}
+      </section>
+      <section>
+        <h2>Other ways to start</h2>
+        <div class="group">
+          <Row
+            icon={<Hash size={20} strokeWidth={1.75} />}
+            label="I know the gravity score"
+            detail="Goes straight to the guideline range"
+            onClick={() => pick('ogs')}
+          />
+          <Row
+            icon={<ListPlus size={20} strokeWidth={1.75} />}
+            label="Unlisted offense"
+            detail="A felony or misdemeanor only. Uses the omnibus score for its grade"
+            onClick={() => pick('omni')}
+          />
+          <FormRow />
+        </div>
+      </section>
+      {last.length > 0 && (
+        <section>
+          <div class="head">
+            <h2>Recent</h2>
+            <button type="button" class="link" onClick={forgetRecents}>
+              Clear
+            </button>
+          </div>
+          <div class="group">
+            {last.map(id => {
+              const e = entry(id),
+                [t, d] = splitDesc(wordsOf(e));
+              return (
+                <Row
+                  id={'r' + id}
+                  label={t}
+                  detail={[nb(e.cite), d].filter(Boolean).join('. ')}
+                  right={<Score e={e} />}
+                  onClick={() => openLine(id)}
+                  chevron={false}
+                />
+              );
+            })}
+          </div>
+        </section>
+      )}
+      <section class="common">
+        <h2>Browse common charges</h2>
+        <div class="folds">
+          {COMMON.map(([name, list]) => (
+            <div class="subject">
+              <Fold
+                label={name}
+                right={<span class="tally">{list.length}</span>}
+                open={!!open[name]}
+                onFlip={() => setOpen({ [name]: !open[name] })}
+              >
+                {words(list)}
+              </Fold>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
 /* The listing prints POG1. The app says the words. */
@@ -338,8 +371,22 @@ function readingText(lines) {
     lines.length > 1 && lines.length + ' lines',
   ]
     .filter(Boolean)
+    .map(t => t.replace(/\.$/, '')) // “etc.” ends with a point of its own
     .join('. ');
 }
+/* “7 lines. M-2” */
+const briefOf = lines => {
+  const grades = [...new Set(lines.map(e => gradeText(e.cls)).filter(Boolean))];
+  return [lines.length + (lines.length === 1 ? ' line' : ' lines'), grades.length < 5 && grades.join(', ')]
+    .filter(Boolean)
+    .join('. ');
+};
+const noteOf = p =>
+  p.note && (
+    <p class="foot top">
+      {nb(p.note.text)} <Cite cite={p.note.cite} />
+    </p>
+  );
 /* A subsection typed with a point, such as “A.1” (find.js). Nothing is picked for anyone and nothing can be added from here. */
 function Which({ which, q, choose, retype }) {
   const { typed, base, reads, listed, none } = which,
@@ -379,18 +426,46 @@ function Which({ which, q, choose, retype }) {
     </div>
   );
 }
-/* view: the chip, the answers and the length of this list, kept with its search so that Back finds them (store.js). What each answer leaves is worked out in narrow.js. */
+/* A list longer than this asks first or stands closed under its headings, unless a section number was typed. Nothing is left out: the button under the count shows every line. */
+const LONG = 20;
+const ASK = { 'kind of DUI': 'Which kind of DUI?', drug: 'Which drug?', grade: 'Which grade is charged?' };
+const linesIn = p => p.groups.reduce((t, g) => t + g.items.length, 0);
+/* view: the chip, the answers, the length of this list and what stands open in it, kept with its search so that Back finds them (store.js). What each answer leaves is worked out in narrow.js. */
 function Results({ res, now, view, q, setView, onUnlisted }) {
   const { grade, more } = view,
     n = narrow(res, { ...view, kind: grade }),
     all = res.results,
-    shown = n.parts.reduce((t, p) => t + p.groups.reduce((s, g) => s + g.items.length, 0), 0),
+    shown = n.parts.reduce((t, p) => t + linesIn(p), 0),
+    asks = n.kinds.length > 1 && (n.head || all.length > 6),
+    long = shown > LONG && !view.all && !res.cite,
+    /* The tier of a DUI and the drug decide the line, so that choice comes before any of them. */
+    first = long && asks && !n.kind && n.by.name !== 'grade',
+    headed = n.parts.length > 1,
+    /* Many subsections of one search stand under their numbers, as a complaint names them. A heading over a single line would save nothing. */
+    closed = long && !first && (headed || (n.parts[0].groups.length > 2 && shown > 1.5 * n.parts[0].groups.length)),
+    /* The question stands in a card with its “Not known”. Where it is answered, or the headings ask it, “Show all” stands beside the count. */
+    ask = asks && !n.kind && (first || closed),
+    showAll = (
+      <button
+        type="button"
+        class={ask ? 'btn quiet full' : 'link'}
+        data-id="show-all"
+        onClick={() => setView({ all: true })}
+      >
+        {(ask ? 'Not known. ' : '') + `Show all ${shown} lines`}
+      </button>
+    ),
+    flip = k => setView({ parts: { ...view.parts, [k]: !view.parts[k] } }),
     count = shown
       ? `${res.close ? 'Close matches: ' : ''}${shown} ${shown === 1 ? 'line' : 'lines'}`
       : res.topics.includes('weapon')
       ? ''
       : 'No lines match.',
-    found = sayFound(n, count, res.topics.length + (n.lead ? 1 : 0));
+    found = sayFound(
+      n,
+      count + (first ? '. Choose one, or show all' : closed ? '. They stand closed under headings' : ''),
+      res.topics.length + (n.lead ? 1 : 0),
+    );
   /* Said once, when the typing has stopped. */
   useEffect(() => {
     if (told === q + '|' + found) return;
@@ -399,16 +474,17 @@ function Results({ res, now, view, q, setView, onUnlisted }) {
   }, [q, found]);
   /* A line under a broader section than the one that was typed is shown to compare. It is opened and read before it can be added. */
   const exact = e => !res.under || Logic.keyMatches(e.key, res.under.asked);
-  let left = more;
-  /* The lines of one part, as many as there is still room for. Under a heading of their own the statutes go down one level. */
+  /* A list that stands closed under its headings has no limit of its own: a heading that is opened shows every one of its lines. */
+  let left = closed ? Infinity : more;
+  /* The lines of one part, as many as there is still room for. Under a heading of their own the statutes go down one level. H: the level of the section number, or nothing where it is the heading that was opened. */
   const lines = (groups, H) =>
     groups.map(g => {
       const items = g.items.slice(0, Math.max(0, left)),
         Box = H === 'h2' ? 'section' : 'div';
       left -= items.length;
       return items.length ? (
-        <Box class="hit">
-          {g.cite && <H>{nb(g.cite)}</H>}
+        <Box class="hit" key={g.key}>
+          {H && g.cite && <H>{nb(g.cite)}</H>}
           <div class="group">
             {items.map(e => (
               <Line
@@ -425,6 +501,34 @@ function Results({ res, now, view, q, setView, onUnlisted }) {
         </Box>
       ) : null;
     });
+  /* “Not known. Show all” has the number of lines on it, so the count does not stand above the question a second time. */
+  const tally = (!ask || n.lost || res.close) && (
+    <p class="count">
+      <span>
+        {n.lost && nb(n.lost) + ' '}
+        {count}
+      </span>
+      {closed && !ask && showAll}
+    </p>
+  );
+  /* One row for each subsection. What stands closed is named by its number, its offense and its grades. */
+  const lineGroups = groups => (
+    <div class="folds by-cite">
+      {groups.map(g => (
+        <div class="subject">
+          <Fold
+            level="h2"
+            label={g.cite ? nb(g.cite) : 'Other lines'}
+            sub={nb(readingText(g.items))}
+            open={!!view.parts[g.key]}
+            onFlip={() => flip(g.key)}
+          >
+            {view.parts[g.key] && lines([g])}
+          </Fold>
+        </div>
+      ))}
+    </div>
+  );
   return (
     <div class="results">
       {res.correction && (
@@ -479,9 +583,14 @@ function Results({ res, now, view, q, setView, onUnlisted }) {
         </p>
       ))}
       {n.lead && <Lead text={n.lead} own={n.own} facts={n.facts} />}
-      {n.kinds.length > 1 && (n.head || all.length > 6) && (
-        <div class="narrow-by" role="group" aria-label={n.head || 'Filter by ' + n.by.name}>
-          {n.head && <p aria-hidden="true">{n.head}</p>}
+      {ask && tally}
+      {asks && (
+        <div
+          class={'narrow-by' + (ask ? ' ask' : '')}
+          role="group"
+          aria-label={n.head || (ask ? ASK[n.by.name] : 'Filter by ' + n.by.name)}
+        >
+          {(n.head || ask) && <p aria-hidden="true">{n.head || ASK[n.by.name]}</p>}
           <div class="chips">
             {n.kinds.map(g => (
               <button
@@ -503,6 +612,7 @@ function Results({ res, now, view, q, setView, onUnlisted }) {
               </button>
             ))}
           </div>
+          {ask && showAll}
         </div>
       )}
       {n.asks.length > 0 && (
@@ -512,10 +622,7 @@ function Results({ res, now, view, q, setView, onUnlisted }) {
           ))}
         </div>
       )}
-      <p class="count">
-        {n.lost && nb(n.lost) + ' '}
-        {count}
-      </p>
+      {!ask && tally}
       {!shown && !res.topics.length && (
         <div class="empty">
           <p>
@@ -531,22 +638,39 @@ function Results({ res, now, view, q, setView, onUnlisted }) {
           </button>
         </div>
       )}
-      {n.parts.map(p =>
-        !p.when ? (
-          lines(p.groups, 'h2')
-        ) : left > 0 ? (
-          <section class={'part' + (p.ask ? ' maybe' : '')}>
-            <h2>{nb(p.when)}</h2>
-            {p.note && (
-              <p class="foot top">
-                {nb(p.note.text)} <Cite cite={p.note.cite} />
-              </p>
-            )}
-            {lines(p.groups, 'h3')}
-          </section>
-        ) : null,
-      )}
-      {shown > more && (
+      {first
+        ? null
+        : closed && !headed
+        ? lineGroups(n.parts[0].groups)
+        : n.parts.map((p, i) =>
+            !p.when ? (
+              lines(p.groups, 'h2')
+            ) : closed && i > 0 ? (
+              <section class={'part shut' + (p.ask ? ' maybe' : '')}>
+                <Fold
+                  level="h2"
+                  label={nb(p.when)}
+                  sub={briefOf(p.groups.flatMap(g => g.items))}
+                  open={!!view.parts[p.when]}
+                  onFlip={() => flip(p.when)}
+                >
+                  {view.parts[p.when] && (
+                    <>
+                      {noteOf(p)}
+                      {lines(p.groups, 'h3')}
+                    </>
+                  )}
+                </Fold>
+              </section>
+            ) : left > 0 ? (
+              <section class={'part' + (p.ask ? ' maybe' : '')}>
+                <h2>{nb(p.when)}</h2>
+                {noteOf(p)}
+                {lines(p.groups, 'h3')}
+              </section>
+            ) : null,
+          )}
+      {shown > more && !first && !closed && (
         <button type="button" class="btn quiet full" onClick={() => setView({ more: more + 60 })}>
           Show {Math.min(60, shown - more)} more
         </button>

@@ -1,0 +1,1078 @@
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Scan or Import Charges: a window over the app. The colors, the type and the buttons are those of styles.css. */
+dialog.ci-dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  /* Its size is known to what is in it. In large type a tall phone is a small window too, and only a size in rem says so. */
+  container: ci / size;
+}
+.ci-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ci-dialog::backdrop {
+  background: rgb(6 20 22 / 0.5);
+}
+@media (min-width: 760px) and (min-height: 620px) {
+  dialog.ci-dialog {
+    width: min(1190px, calc(100% - 40px));
+    height: calc(100% - var(--t) - var(--b) - 24px);
+    margin: calc(var(--t) + 10px) auto 0;
+    border-radius: 20px;
+  }
+}
+.ci-dialog :is(h2, h3) {
+  margin: 0;
+  padding: 0;
+  outline: none;
+}
+.ci-dialog h2 {
+  font-size: min(1.3125rem, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+.ci-dialog h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.012em;
+}
+.ci-dialog small {
+  color: var(--ink-2);
+}
+.ci-dialog .foot {
+  margin: 0;
+}
+.ci-dialog .notice {
+  margin: 0;
+}
+.ci-dialog .btn svg {
+  flex: none;
+}
+
+/* ---- the frame ---- */
+.ci-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(10px + var(--clock)) calc(14px + var(--r)) 10px calc(18px + var(--l));
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 760px) and (min-height: 620px) {
+  .ci-top {
+    padding: 14px 16px 14px 22px;
+  }
+}
+.ci-top > div {
+  flex: 1;
+  min-width: 0;
+}
+.ci-steps {
+  display: flex;
+  gap: 6px;
+  margin: 3px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.ci-steps li + li::before {
+  content: '›';
+  margin-right: 6px;
+  color: var(--ink-2);
+}
+.ci-steps [aria-current] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.ci-sure,
+.ci-error {
+  flex: none;
+}
+/* Everything below the line at the top. While something is done the head stays in reach, with Report an issue and Close. */
+.ci-main,
+.ci-in {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ci-sure {
+  max-height: 60%;
+  overflow: auto;
+  padding: 14px calc(16px + var(--r)) 14px calc(16px + var(--l));
+  background: var(--dep-bg);
+}
+.ci-sure p {
+  margin: 0 0 10px;
+}
+.ci-dialog .ci-error {
+  margin: 10px 16px 0;
+}
+.ci-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ci-narrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 18px calc(16px + var(--r)) 32px calc(16px + var(--l));
+  overflow-wrap: anywhere;
+}
+.ci-lead {
+  margin: 0;
+}
+.ci-foot {
+  flex: none;
+  padding: 10px calc(16px + var(--r)) calc(10px + var(--b)) calc(16px + var(--l));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.ci-foot > * {
+  max-width: 648px;
+  margin-inline: auto;
+}
+.ci-dialog .ci-foot .foot {
+  margin: 0 auto 8px;
+  text-align: center;
+}
+.ci-foot .btn {
+  display: flex;
+}
+.ci-busy {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(6 20 22 / 0.45);
+}
+.ci-busy-box {
+  width: min(400px, 100%);
+  display: grid;
+  gap: 14px;
+  padding: 22px 20px;
+  border-radius: 20px;
+  background: var(--raised);
+}
+.ci-busy-box p {
+  margin: 0;
+}
+.ci-busy progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+/* What is known of a reader that is still coming over. */
+.ci-comes progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 8px;
+  accent-color: var(--accent);
+}
+
+/* ---- the pages ---- */
+.ci-ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ci-way {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+@container ci (max-width: 20rem) {
+  .ci-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ci-way {
+    min-height: 60px;
+  }
+}
+/* Before the first page: three rows, each with what it is for. */
+.ci-ways.start {
+  grid-template-columns: minmax(0, 1fr);
+}
+.start .ci-way {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 68px;
+  padding: 10px 16px;
+  text-align: left;
+}
+.start .ci-way b,
+.start .ci-way small {
+  display: block;
+}
+.start .ci-way b {
+  font-weight: 600;
+}
+.start .ci-way small {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.ci-where {
+  margin: 0;
+}
+.tiles {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tile {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.tile.warn {
+  box-shadow: inset 0 0 0 2px var(--dep);
+}
+.tile-pic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 112px;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--ink-2);
+  overflow: hidden;
+}
+.tile-pic img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.tile-text {
+  flex: 1;
+  min-width: 0;
+}
+.tile-text small {
+  display: block;
+  margin: 2px 0 6px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.tile.warn small {
+  color: var(--ink);
+}
+.tile-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tile-acts button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--accent);
+}
+.tile-acts .tile-word {
+  width: auto;
+  padding: 0 14px;
+  font-weight: 600;
+}
+.tile-acts button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---- the camera ---- */
+/* The words lie over the picture and never over the buttons. In very large type the whole camera scrolls. */
+.cam {
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(150px, 1fr) auto / minmax(0, 1fr);
+  overflow: auto;
+  container-type: size;
+  background: #000;
+  color: #fff;
+}
+.cam-room {
+  grid-area: 1 / 1;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.cam-room[hidden] {
+  display: none;
+}
+.cam-fit {
+  position: relative;
+  aspect-ratio: var(--shape);
+  width: min(100cqw, 100cqh * var(--shape));
+}
+.cam video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cam-frame {
+  position: absolute;
+  inset: 4%;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.cam-say {
+  grid-area: 1 / 1;
+  z-index: 1;
+  align-self: start;
+  justify-self: center;
+  box-sizing: border-box;
+  max-width: calc(100% - 60px);
+  max-height: calc(100% - 28px);
+  margin: 28px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.66);
+  font-weight: 600;
+  text-align: center;
+}
+.cam-say:empty {
+  display: none;
+}
+/* Without a picture the buttons stay below, where the thumb is, and the words stand in the middle and take the room they need. */
+.cam:has(.cam-room[hidden]) {
+  grid-template-rows: minmax(min-content, 1fr) auto;
+}
+.cam-room[hidden] ~ .cam-say {
+  align-self: center;
+  max-width: 34rem;
+  max-height: none;
+  margin: 24px;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+}
+.cam-room[hidden] ~ .cam-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cam-room[hidden] ~ .cam-acts > span {
+  display: none;
+}
+.cam-acts {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 16px calc(18px + var(--r)) calc(18px + var(--b)) calc(18px + var(--l));
+}
+.cam-side {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 600;
+}
+.cam-side:last-child {
+  justify-self: end;
+}
+button.cam-side {
+  background: rgb(255 255 255 / 0.16);
+}
+button.cam-side[aria-pressed='true'] {
+  background: #fff;
+  color: #000;
+}
+.cam-shot {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  background: rgb(255 255 255 / 0.35);
+  box-shadow: 0 0 0 3px rgb(0 0 0 / 0.4);
+}
+.cam-shot:is(:disabled, [aria-disabled='true']) {
+  opacity: 0.4;
+}
+.cam .btn {
+  background: #fff;
+  color: #000;
+}
+/* In very large type the words stand above the picture instead of on it. */
+@container ci (max-width: 15rem) {
+  .cam:not(:has(.cam-room[hidden])) {
+    grid-template-rows: auto minmax(180px, 1fr) auto;
+  }
+  .cam-room:not([hidden]) {
+    grid-row: 2;
+  }
+  .cam-room:not([hidden]) ~ .cam-say {
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 10px 16px;
+    overflow: visible;
+    background: none;
+  }
+  .cam-room:not([hidden]) ~ .cam-acts {
+    grid-row: 3;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+  .cam-room:not([hidden]) ~ .cam-acts > span {
+    display: none;
+  }
+}
+/* On its side the picture takes the height, and the words and the buttons stand beside it. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .cam {
+    grid-template: auto minmax(min-content, 1fr) / minmax(0, 1fr) calc(168px + var(--r));
+  }
+  .cam-room {
+    grid-area: 1 / 1 / 3 / 2;
+    /* The picture stays whole beside words that are taller than the window. */
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100cqh;
+  }
+  .cam-say {
+    grid-area: 1 / 2;
+    align-self: start;
+    justify-self: start;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 12px calc(12px + var(--r)) 0 12px;
+    overflow: visible;
+    background: none;
+    text-align: left;
+  }
+  .cam:has(.cam-room[hidden]) {
+    grid-template-rows: 1fr;
+  }
+  .cam-room[hidden] ~ .cam-say {
+    grid-area: 1 / 1;
+    margin: 12px 24px;
+    padding: 0;
+  }
+  .cam-room[hidden] ~ .cam-acts {
+    grid-row: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .cam-acts {
+    grid-area: 2 / 2;
+    grid-template: auto auto auto / 1fr;
+    align-content: space-evenly;
+    justify-items: center;
+    padding: 8px calc(8px + var(--r)) calc(8px + var(--b)) 8px;
+  }
+  .cam-acts > * {
+    justify-self: center;
+  }
+  .cam-shot {
+    order: -1;
+  }
+}
+
+/* ---- the edges of a photo ---- */
+.edges {
+  flex: 1;
+  margin: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  padding: 16px calc(16px + var(--r)) calc(14px + var(--b)) calc(16px + var(--l));
+}
+.edges-room {
+  flex: 1 0 auto;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.edges-box {
+  position: relative;
+  touch-action: none;
+}
+/* The whole photo is in view, whatever its shape, so all four corners can be reached. */
+.edges-box img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100cqw;
+  max-height: 100cqh;
+}
+.edges-box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.edges-box .out {
+  fill: rgb(0 0 0 / 0.45);
+}
+.edges-box .line {
+  fill: none;
+  stroke: #35d0b8;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.corner {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  touch-action: none;
+}
+.corner::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 3px solid #35d0b8;
+  background: rgb(255 255 255 / 0.7);
+}
+.edges .pair {
+  flex-wrap: wrap;
+}
+
+/* ---- a page beside what was read on it ---- */
+.ci-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 38%) minmax(0, 1fr) / minmax(0, 1fr);
+}
+.pv {
+  position: relative;
+  min-height: 0;
+  background: var(--fill);
+  border-bottom: 1px solid var(--line);
+}
+.pv-room {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  touch-action: pan-x pan-y;
+  outline-offset: -3px;
+}
+.pv-page {
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.2);
+}
+.pv-page img {
+  display: block;
+  width: 100%;
+}
+.pv-none {
+  margin: 30% 20px 0;
+  text-align: center;
+  color: var(--ink-2);
+}
+.pv-acts {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+.pv-acts button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--accent);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.25);
+}
+.pv-mark {
+  position: absolute;
+  border: 2px solid rgb(14 92 84 / 0.45);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.pv-mark.pv-area {
+  border: 2px dashed #a35c00;
+}
+.pv-mark.pv-excluded {
+  border-color: rgb(90 90 90 / 0.5);
+}
+.pv-mark.pv-main {
+  margin: -4px;
+  border: 3px solid #0b6b61;
+  background: rgb(20 160 140 / 0.16);
+  box-sizing: content-box;
+  padding: 1px;
+}
+.pv-mark.pv-spot {
+  border-color: #a35c00;
+  background: rgb(255 190 60 / 0.25);
+}
+.ci-side {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  padding: 14px calc(16px + var(--r)) 24px calc(16px + var(--l));
+  overflow-wrap: anywhere;
+}
+.ci-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ci-pages button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 600;
+}
+.ci-pages .done {
+  color: var(--accent);
+}
+.ci-pages [aria-current] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.ci-side h3 small {
+  margin-left: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.ci-flags {
+  margin: 0;
+  padding: 10px 12px 10px 30px;
+  border-radius: 12px;
+  background: var(--dep-bg);
+  font-size: 0.9375rem;
+}
+.ci-flags li + li {
+  margin-top: 5px;
+}
+.ci-rows,
+.ci-matches {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ci-row {
+  border-radius: 16px;
+  background: var(--surface);
+  scroll-margin: 12px;
+}
+.ci-row.open {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ci-row-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 12px;
+  text-align: left;
+}
+.ci-row-head svg {
+  flex: none;
+  color: var(--ink-2);
+}
+.ci-row.open .turn {
+  transform: rotate(180deg);
+}
+.ci-no {
+  flex: none;
+  min-width: 34px;
+  padding: 4px 7px;
+  border-radius: 9px;
+  background: var(--fill);
+  font-weight: 700;
+  text-align: center;
+}
+.ci-row-text {
+  flex: 1;
+  min-width: 0;
+}
+.ci-row-text b {
+  display: block;
+  line-height: 1.25;
+}
+.ci-row-text small {
+  display: block;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.ci-state {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--dep-bg);
+  color: var(--dep);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.ci-state.checked {
+  background: var(--soft);
+  color: var(--accent);
+}
+.ci-state.excluded {
+  background: var(--none-bg);
+  color: var(--none);
+}
+.ci-row-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 2px 12px 14px;
+}
+.ci-row-body p {
+  margin: 0;
+}
+.ci-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.ci-fields .ci-field {
+  grid-column: span 6;
+}
+.ci-fields .ci-field:is(.number, .counts, .grade, .title, .section, .subsection) {
+  grid-column: span 2;
+}
+/* In three columns a section of four digits was cut off beside its eye on a phone, so three stand side by side only where each one is seen whole. */
+@container ci (max-width: 30rem) {
+  .ci-fields .ci-field:is(.number, .counts, .grade, .title, .section, .subsection) {
+    grid-column: span 3;
+  }
+}
+@container ci (max-width: 14rem) {
+  .ci-fields .ci-field:is(.number, .counts, .grade, .title, .section, .subsection) {
+    grid-column: span 6;
+  }
+}
+.ci-field label,
+.ci-why label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.ci-input {
+  display: flex;
+  gap: 4px;
+}
+.ci-dialog :is(.ci-field input, .ci-field textarea, .ci-why input) {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, 1rem);
+  resize: vertical;
+}
+.ci-dialog :is(.ci-field input, .ci-field textarea, .ci-why input):focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.ci-field.lacks :is(input, textarea) {
+  border-color: var(--yes);
+  background: var(--yes-bg);
+}
+.ci-field small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8125rem;
+}
+.ci-eye {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 46px;
+  color: var(--accent);
+}
+.ci-why {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--fill);
+}
+.ci-area {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px dashed var(--dep);
+}
+.ci-area.done {
+  border-color: var(--line);
+}
+.ci-area p {
+  margin: 0;
+}
+.ci-area blockquote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  white-space: pre-line;
+}
+.ci-add {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.ci-note {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--dep-bg);
+  font-size: 0.9375rem;
+}
+.ci-places,
+.ci-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.ci-dialog :is(.ci-places, .ci-more, .ci-raw) .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+}
+.ci-dialog :is(.ci-narrow, .ci-side) > .link,
+.ci-match > .link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+}
+.ci-raw summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  font-weight: 600;
+}
+.ci-raw pre {
+  margin: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  white-space: pre-wrap;
+}
+@media (min-width: 760px) {
+  .ci-split {
+    grid-template: minmax(0, 1fr) / minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .pv {
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+}
+/* A phone held sideways has the page beside the fields too. */
+@media (min-width: 560px) and (max-height: 480px) {
+  .ci-split {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ci-top {
+    padding-block: 6px;
+  }
+}
+
+/* ---- the lines of the Commission's list ---- */
+.ci-dialog .ci-title {
+  font-size: 1.375rem;
+}
+.ci-match {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.ci-match.ok {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ci-match > p,
+.ci-final p,
+.ci-dialog .notice :is(p, ul) {
+  margin: 0;
+}
+.ci-dialog .notice ul {
+  padding-left: 20px;
+}
+.ci-dialog .notice p + :is(p, ul) {
+  margin-top: 6px;
+}
+/* The page beside the row that is being matched, when somebody asks for it. */
+.ci-match .pv {
+  height: min(340px, 62cqh);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ci-lines {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.ci-lines legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.ci-lines label,
+.ci-tick {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+.ci-lines label + label {
+  margin-top: 6px;
+}
+.ci-lines small {
+  display: block;
+}
+.ci-dialog :is(input[type='radio'], input[type='checkbox']) {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+.ci-final {
+  display: grid;
+  gap: 12px;
+  padding-top: 6px;
+}
+.ci-final .ci-tick {
+  background: var(--surface);
+}
+
+/* ---- a very small window ----
+   A small phone with large type. Page, rows and buttons are then one column that moves as a whole, because fixed parts would leave no room between them. */
+@container ci (max-height: 30rem) and (max-width: 40rem) {
+  .ci-steps li:not([aria-current]) {
+    display: none;
+  }
+  .ci-steps li::before {
+    display: none;
+  }
+  .ci-in {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .ci-in > :is(.cam, .edges) {
+    min-height: 100%;
+  }
+  .ci-in > .cam {
+    height: 100%;
+  }
+  .ci-body,
+  .ci-side {
+    overflow: visible;
+  }
+  .ci-split {
+    display: block;
+  }
+  .ci-split > .pv {
+    height: max(200px, 55cqh);
+  }
+  .ci-row-head {
+    flex-wrap: wrap;
+  }
+  .ci-row-text {
+    flex-basis: 55%;
+  }
+  .ci-state {
+    order: 3;
+  }
+}

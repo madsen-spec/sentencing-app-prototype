@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What can be due now, or already bars something, because of guns, a custody case, a protection order or a contempt case about one, in words for the screen, the reports and the client. The engine works out the rows and their dates (engine/risks.mjs). rules/duties.json and content/plain.json hold the sentences.
    Nothing here is a clearance. A fact that nobody knows is a question, and the state period of up to 60 days is never called permission to keep a gun. */
 import plain from '../../content/plain.json';

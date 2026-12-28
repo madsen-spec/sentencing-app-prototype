@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="./site.css">
 <script src="./home.js" defer></script>
 </head>
-<body class="home" data-version="0.3.0">
+<body class="home" data-version="0.4.0">
 <header class="wrap bar"><a class="brand" href="./"><img src="./app/favicon.svg" alt="" width="32" height="32">Colloquy</a><nav aria-label="Pages"><a href="./app/">Open the app</a><a href="./review/">Overview</a><a href="./review/screens/">Screens</a><a href="./review/cases/">Examples</a><a href="./review/rules/">Rules</a><a href="./code/">Code</a></nav></header>
 <main class="wrap">
   <div class="text">
@@ -33,6 +33,7 @@
       <a href="#home-screen">Put it on your phone</a>
     </div>
     <div class="more">
+      <p>It can also read the charges from a complaint, or start a case from an intake form.</p>
       <p>
         An AI tool drafted the rules, the wording and the code, and compared the rules with their sources on
         December 23, 2026. The app does not give legal advice, and it is not a government site or an official calculator.
@@ -42,18 +43,18 @@
       </p>
     </div>
     <p class="ask">
-      <a href="#try">Nine short things to try</a> are listed below. Please send your answers at the end.
+      <a href="#try">Eleven short things to try</a> are listed below. Please send your answers at the end.
     </p>
   </div>
   <a class="peek" href="./app/"><picture>
     <source media="(min-width: 1020px) and (prefers-color-scheme: dark)" srcset="./img/dark-charge.png" width="780" height="1688">
     <source media="(min-width: 1020px)" srcset="./img/charge.png" width="780" height="1688">
-    <source media="(prefers-color-scheme: dark)" srcset="./img/start-dark.png" width="780" height="1008">
-    <img src="./img/start-light.png" width="780" height="1008" alt="The app on a phone, showing one charge. Opens the app.">
+    <source media="(prefers-color-scheme: dark)" srcset="./img/start-dark.png" width="780" height="956">
+    <img src="./img/start-light.png" width="780" height="956" alt="The app on a phone, showing one charge. Opens the app.">
   </picture></a>
   <div class="phone" id="phone"></div>
   <div class="text">
-    <h2 id="try">Nine things to try</h2>
+    <h2 id="try">Eleven things to try</h2>
     <p>
       Do them in order, or skip any you like. <span class="js-only" id="kept" tabindex="-1">Your answers stay in this
       window until you close it.</span>
@@ -65,7 +66,7 @@
     <ol class="tries">
       <li data-id="find">
         <h3>Find a charge</h3>
-        <p>On <strong>Charges</strong>, search the way you would say it: a name, a statute number or a nickname. Try “dui second,” “pwid cocaine 12 grams” or “3929,” then one of your own.</p>
+        <p>On <strong>Charges</strong>, search the way you would say it: a name, a statute number or a nickname. Try “dui second,” “pwid cocaine 12 grams” or “3929,” then one of your own. A long list asks one question first. <strong>Not known. Show all</strong> skips it.</p>
         <p class="go"><a href="./app/">Open the app</a></p>
         <fieldset class="js-only"><legend>Did the right charge come up?</legend><div class="picks"><label><input type="radio" name="find" value="Yes"><span>Yes</span></label><label><input type="radio" name="find" value="Partly"><span>Partly</span></label><label><input type="radio" name="find" value="No"><span>No</span></label></div></fieldset>
         <label class="say js-only">Anything to add?<textarea data-note="find-note" rows="1" aria-label="Anything to add? Find a charge"></textarea></label>
@@ -79,14 +80,14 @@
       </li>
       <li data-id="after">
         <h3>See what a conviction does</h3>
-        <p>Under <strong>If convicted</strong>, open <strong>Firearms</strong> and then <strong>Professional licenses</strong>.</p>
+        <p>Open <strong>If convicted</strong>, choose <strong>Firearms</strong> and then <strong>Professional licenses</strong>.</p>
         <p class="go"><a href="./app/">Open the app</a></p>
         <fieldset class="js-only"><legend>Is it clear what applies, and why?</legend><div class="picks"><label><input type="radio" name="after" value="Yes"><span>Yes</span></label><label><input type="radio" name="after" value="Partly"><span>Partly</span></label><label><input type="radio" name="after" value="No"><span>No</span></label></div></fieldset>
         <label class="say js-only">Anything to add?<textarea data-note="after-note" rows="1" aria-label="Anything to add? See what a conviction does"></textarea></label>
       </li>
       <li data-id="facts">
         <h3>Change a fact</h3>
-        <p>Look up “2702(a)(1).” Under <strong>Facts that change the score</strong>, set the deadly weapon to <strong>Used</strong> and watch the range.</p>
+        <p>Look up “2702(a)(1).” Open <strong>Facts that change the score</strong>, set the deadly weapon to <strong>Used</strong> and watch the range.</p>
         <p class="go"><a href="./app/">Open the app</a></p>
         <fieldset class="js-only"><legend>Did it do what you expected?</legend><div class="picks"><label><input type="radio" name="facts" value="Yes"><span>Yes</span></label><label><input type="radio" name="facts" value="Partly"><span>Partly</span></label><label><input type="radio" name="facts" value="No"><span>No</span></label></div></fieldset>
         <label class="say js-only">Anything to add?<textarea data-note="facts-note" rows="1" aria-label="Anything to add? Change a fact"></textarea></label>
@@ -121,10 +122,24 @@
       </li>
       <li data-id="report">
         <h3>Save a report</h3>
-        <p>At the bottom of Case, choose <strong>Client summary</strong> and look through the preview. Then choose <strong>Save test PDF</strong> and open the file. It goes to your downloads. Do not give it to a client.</p>
+        <p>In Case, under <strong>Reports</strong>, choose <strong>Client summary</strong> and look through the preview. Then choose <strong>Save test PDF</strong> and open the file. It goes to your downloads. Do not give it to a client.</p>
         <p class="go"><a href="./app/">Open the app</a></p>
         <fieldset class="js-only"><legend>Did the preview show what you would check, and would a client understand the PDF?</legend><div class="picks"><label><input type="radio" name="report" value="Yes"><span>Yes</span></label><label><input type="radio" name="report" value="Partly"><span>Partly</span></label><label><input type="radio" name="report" value="No"><span>No</span></label></div></fieldset>
         <label class="say js-only">Anything to add?<textarea data-note="report-note" rows="1" aria-label="Anything to add? Save a report"></textarea></label>
+      </li>
+      <li data-id="scan">
+        <h3>Read a complaint</h3>
+        <p>Save the <a href="./samples/made-up-complaint.pdf" download>made-up complaint</a>. On Charges, clear the search and choose <strong>Scan or Import Charges</strong>, then <strong>Choose a PDF</strong>. The reader comes over the first time, about 119 MB, so use Wi-Fi. Go through the check and add the charges. The paper names no day, so enter any day since January 1, 2024.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Was it clear what was read, and what you had to check?</legend><div class="picks"><label><input type="radio" name="scan" value="Yes"><span>Yes</span></label><label><input type="radio" name="scan" value="Partly"><span>Partly</span></label><label><input type="radio" name="scan" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="scan-note" rows="1" aria-label="Anything to add? Read a complaint"></textarea></label>
+      </li>
+      <li data-id="form">
+        <h3>Start from an intake form</h3>
+        <p>Save the <a href="./samples/made-up-intake-form.pdf" download>filled form</a>, also made up. On Charges, choose <strong>Start from an intake form</strong>, then <strong>Choose the form</strong>. Its reader is about 23 MB. Check the five sections, pick a line for each charge and open the case. <strong>Interview answers</strong> has the rest.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Would this save you time after an interview?</legend><div class="picks"><label><input type="radio" name="form" value="Yes"><span>Yes</span></label><label><input type="radio" name="form" value="Partly"><span>Partly</span></label><label><input type="radio" name="form" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="form-note" rows="1" aria-label="Anything to add? Start from an intake form"></textarea></label>
       </li>
     </ol>
 
@@ -157,7 +172,8 @@
     <h2 id="home-screen">Put it on your phone</h2>
     <p>
       From the Home Screen it opens full screen, the way the finished app would. Open it there once while you have a
-      signal. After that it works without one.
+      signal. After that it works without one. The two readers do not come along: use each of them there once on Wi-Fi,
+      about 119 MB and 23 MB, also if you already used it in the browser.
     </p>
     <div class="steps">
       <div>
@@ -191,9 +207,10 @@
     <h2 id="limits">What to know before you judge it</h2>
     <ul>
       <li>
-        This is the second test version, 0.3.0. It took the place of 0.2.1 on December&nbsp;27, 2026.
-        <a href="./review/#what-changed-since-0-2-1">What changed since 0.2.1</a>. If you tried 0.2.0, which stood here
-        before that, do not rely on what it showed. Cases you kept in the first test version do not carry over.
+        This is the second test version, 0.4.0. It took the place of 0.3.0 on December&nbsp;28, 2026, with simpler
+        screens and two readers. <a href="./review/#what-changed-since-0-3-0">What changed since 0.3.0</a>. If you tried
+        0.2.0, which stood here until December&nbsp;27, do not rely on what it showed. Cases you kept in the first test
+        version do not carry over.
       </li>
       <li>
         It covers Pennsylvania felonies and misdemeanors committed on or after January&nbsp;1, 2024, and a few summary
@@ -203,7 +220,12 @@
       <li>“None found” means the app has no rule. It does not mean there is no consequence.</li>
       <li>
         It has been tested on a computer, in the browser software that iPhones, iPads and Android phones use. It has not
-        been tested on a real phone or tablet.
+        been tested on a real phone or tablet, with a phone’s camera or with real handwriting.
+      </li>
+      <li>
+        The two readers, for a complaint and for the intake form, work inside your browser. A page you give them is not
+        sent anywhere. Use only made-up papers, such as the two on this page. A reader can be wrong, so the app asks you
+        to compare what it read with the page before anything goes into a case.
       </li>
       <li>
         It has no account and no tracking, and these pages do not send what you type. The flag on every screen of the app
@@ -233,6 +255,11 @@
       <li><a href="./review/rules/">The rules and their sources</a></li>
       <li><a href="./code/">The code</a></li>
     </ul>
+    <p>Two made-up papers to try the readers with:</p>
+    <ul class="links">
+      <li><a href="./samples/made-up-complaint.pdf">Complaint</a></li>
+      <li><a href="./samples/made-up-intake-form.pdf">Filled intake form</a></li>
+    </ul>
     <p>Three sample reports, on one made-up case:</p>
     <ul class="links">
       <li><a href="./samples/short-report.pdf">Short report</a></li>
@@ -241,6 +268,6 @@
     </ul>
   </div>
 </main>
-<footer class="wrap"><p>Test version 0.3.0. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="./THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
+<footer class="wrap"><p>Test version 0.4.0. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="./THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
 </body>
 </html>

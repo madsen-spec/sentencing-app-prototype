@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 10 on the Matrix screen: the chosen cell stays named above the table, with whose it is and what a printed cell does not settle [C08], and row H5 says in every cell that its printed entry is not automatic [UX brief, matrix]. */
 import { demo, seed, charge, AGG, DUI, RETAIL } from './kit.mjs';
 const flat = t =>

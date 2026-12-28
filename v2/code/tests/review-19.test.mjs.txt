@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 19 [D13, D15, U01, U02, U04, U05]: stale law and false approvals.
    (a) the table of changes, (b) the day that decides, on each side of a change, (c) a change that this copy does not hold or has not checked, (d) the age of the copy, (e) approvals, (f) decisions and sources that are not settled or not opened, (g) a copy that does not fit together, and the look for a newer one, (h) the tools.
    The days, figures and words expected here come from the acts, the orders and the printed listings named beside them, never from the app. Every case is made up, and every approval in this file is mocked and kept in memory. */

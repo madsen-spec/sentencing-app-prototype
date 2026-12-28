@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 3 of the repair list of December 26, 2026 [D08, D16, D17, D18, Z06, Z07, K5-3]. The form of a notice: a delivery that cannot have happened closes nothing, one that is still to come is a plan, each event keeps its own time, and an educator is asked about the charge itself. */
 import { demo, charge, seed, kept } from './kit.mjs';
 import { refuse, lift, stored, until } from './windows.mjs';

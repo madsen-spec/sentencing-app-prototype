@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Earlier convictions that one count's prior record score has to leave out, 204 Pa. Code § 303a.4(b)(4).
  *
  * A score belongs to a count, § 303a.2(b)(1), and what is left out of it differs from count to count:

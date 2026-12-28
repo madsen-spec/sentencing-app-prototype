@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Sentencing grid — lookup logic (no DOM).
  * Every rule here is taken from 204 Pa. Code ch. 303a (8th Edition, errata through 6/12/2025).
  * The same file runs in the page and in the Node tests.

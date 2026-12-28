@@ -1,9 +1,11 @@
 /* Keeps the public test version on the device, so it opens with no signal.
    A page load goes to the network first, so a newer version is seen as soon as the browser's own copy is too old, within about ten minutes. With no answer in three seconds, or an error from the server, the kept page opens instead. Everything else has its content in its name or belongs to this version, so the kept copy is used. */
-const KEY = 'colloquy2-ba0f827185aa',
-  FILES = ["./","assets/PublicSans-400-Co_fady5.js","assets/PublicSans-600-BONniXSx.js","assets/PublicSans-700-9KXbVmgh.js","assets/empty-BVbAFEK2.js","assets/index-CCFZ1Ukm.css","assets/index-WVjyRqdI.js","assets/jspdf.es.min-tKgFETbt.js","assets/public-sans-latin-400-normal-8Rpg0ruU.woff2","assets/public-sans-latin-500-normal-NlrCPXnF.woff2","assets/public-sans-latin-600-normal-Fru-LXNs.woff2","assets/public-sans-latin-700-normal-BqJmxWdE.woff2","assets/web-BMlC_CSt.js","assets/web-BsAohP87.js","assets/web-BxjoVjQT.js","assets/web-DUHgWabw.js","assets/web-DxCKpqYv.js","assets/web-a3VKrpGA.js","assets/web-n4UzYw3X.js","favicon.svg","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest"],
+const KEY = 'colloquy2-30d1f17ff8da',
+  /* The readers and their models, which the app keeps by itself when one is first used (src/reader/files.mjs). They stay through a new version of the app as long as their set is the same. */
+  READER = 'colloquy2-reader-5928791afc7a3498',
+  FILES = ["./","assets/Colloquy-Intake-PA01-DZ-3ThI4.pdf","assets/Form-CB8CScPb.css","assets/Form-DXdyBtnS.js","assets/Intake-D0l6xzTF.js","assets/PublicSans-400-Co_fady5.js","assets/PublicSans-600-BONniXSx.js","assets/PublicSans-700-9KXbVmgh.js","assets/_virtual_parts-CYledYzh.js","assets/empty-BVbAFEK2.js","assets/index-B-ccqgUq.css","assets/index-CDeaueNr.js","assets/jspdf.es.min-CXoRyRvD.js","assets/public-sans-latin-400-normal-8Rpg0ruU.woff2","assets/public-sans-latin-500-normal-NlrCPXnF.woff2","assets/public-sans-latin-600-normal-Fru-LXNs.woff2","assets/public-sans-latin-700-normal-BqJmxWdE.woff2","assets/web-70deQuhW.js","assets/web-CTmiLHOC.js","assets/web-CdKhvcSY.js","assets/web-CfaQopVA.js","assets/web-D4wU_kTP.js","assets/web-DDo2sZ_g.js","assets/web-oh9r4pT5.js","assets/window-Bpr2M_sz.js","assets/window-CoJPNy9S.css","assets/worker-wfcJ5NWa.js","assets/worker-zbvWDh0K.js","favicon.svg","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest"],
   /* the files that this version's page asks for */
-  MAIN = ["assets/index-CCFZ1Ukm.css","assets/index-WVjyRqdI.js"];
+  MAIN = ["assets/index-B-ccqgUq.css","assets/index-CDeaueNr.js"];
 /* While a new version is being published, the server may still send the old page beside the new files. Such a set is not kept, and the browser tries again later. */
 const fill = async () => {
   const kept = await caches.open(KEY);
@@ -19,7 +21,9 @@ addEventListener('activate', e =>
   e.waitUntil(
     caches
       .keys()
-      .then(all => Promise.all(all.filter(k => k.startsWith('colloquy2-') && k !== KEY).map(k => caches.delete(k))))
+      .then(all =>
+        Promise.all(all.filter(k => k.startsWith('colloquy2-') && k !== KEY && k !== READER).map(k => caches.delete(k))),
+      )
       .then(() => clients.claim()),
   ),
 );
@@ -34,6 +38,8 @@ const page = async request => {
 };
 addEventListener('fetch', e => {
   const { request } = e;
+  /* Neither the app nor a thread of it asks another address for anything (src/reader/fence.mjs). */
+  if (new URL(request.url).origin !== location.origin) return e.respondWith(Response.error());
   if (request.method !== 'GET' || !request.url.startsWith(registration.scope)) return;
   /* The question whether a newer copy is out goes to the server itself. A kept answer would say nothing. */
   if (new URL(request.url).pathname === new URL('version.json', registration.scope).pathname) return;

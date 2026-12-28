@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The first page of the lawyer's Short and Full reports, read alone, and page two read alone [accepted decisions A02, A03, A04, A05, B04, B05 and A07 of December 26, 2026; findings P01 and P02; §§ 1 to 4 of the readers brief].
    Page one is a bench sheet: what cannot wait, what has to be checked before a figure is used, every charge with its figures, both ordinary totals, and what the open facts would change.
    The figures were worked out by hand. The reports' example, prior record score 1: assault 48 to 60 months, 20 years, up to $25,000; second DUI 4 to 7 months, 5 years, 90 days, $1,500 to $10,000; retail theft 1 to 4 months, 7 years, up to $15,000. Concurrent 48 to 60 months and 20 years, consecutive 53 to 71 months and 32 years, fines $1,500 to $50,000.

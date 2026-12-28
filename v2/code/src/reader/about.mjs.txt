@@ -1,0 +1,4 @@
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* The reader's own version, and the name of this way of running it. A count carries both, and with them the id of the set of files that read it (reader/lock.json), so it never claims to come from anything else. */
+export const ENGINE = '1.8.1',
+  RUNTIME = 'colloquy-wasm/1';

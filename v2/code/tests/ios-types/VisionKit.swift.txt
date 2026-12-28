@@ -1,0 +1,12 @@
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+@_exported import UIKit
+open class VNDocumentCameraScan: NSObject { public var pageCount: Int { 0 }; public func imageOfPage(at index: Int) -> UIImage { UIImage() } }
+public protocol VNDocumentCameraViewControllerDelegate: NSObjectProtocol {
+  func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan)
+  func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController)
+  func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: Error)
+}
+open class VNDocumentCameraViewController: UIViewController {
+  public class var isSupported: Bool { true }
+  public weak var delegate: VNDocumentCameraViewControllerDelegate?
+}

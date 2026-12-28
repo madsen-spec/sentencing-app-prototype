@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 7, last group [Z01, Z02, Z03, Z05, R18, R19, R20, R27]. What an answer on one count settles, and what no other count may take back.
    Exclusion from federal health care programs: 42 U.S.C. § 1320a-7(a)(2), (c)(3)(B), (G), (g), (i); 42 C.F.R. §§ 1001.101, 1001.102(a), (d), 1001.3001(a), 1001.3002, 1001.3005(a). Five years, ten after one earlier
      occasion, permanent after two. Occasions count, not counts, on any mandatory ground. OIG takes a request for reinstatement from 90 days before a set term ends.

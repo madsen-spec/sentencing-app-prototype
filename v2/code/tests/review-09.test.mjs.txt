@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 9 [D01, D02, U04]. A finding that changes the offense gravity score is a fact of the count, with an answer and a basis. It is no longer only a note.
    The rule: 204 Pa. Code § 303a.3(b)(1) (the court decides at sentencing, by a preponderance of the evidence), (b)(3) (not for an element, not for a factor already in the assignment, not twice; the cap is 30; nothing at Levels G and H),
    (b)(4) (one point for a new enhancement that the guidelines do not provide for), (b)(5) to (7) and § 303a.12 (the points).

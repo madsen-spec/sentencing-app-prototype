@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useEffect, useState } from 'preact/hooks';
 import { ChevronDown, ChevronRight, CircleCheck, Clock, MessageCircleQuestionMark } from 'lucide-preact';
 import { edit, state as live, useDraft, useHeld } from '../store.js';
@@ -9,7 +9,7 @@ import { dated } from '../risks.js';
 import { nowHere } from '../../engine/calendar.mjs';
 import { OPENING, PAPERS, RESULT, plansApart } from '../../engine/duties.mjs';
 import { isLater, isPressing, risksOf } from '../../engine/risks.mjs';
-import { Cite, DraftSheet } from '../ui.jsx';
+import { Cite, DraftSheet, someOf } from '../ui.jsx';
 import { ruleStatus } from '../approval.js';
 import { tap } from '../platform.js';
 import { useResult } from '../voice.jsx';
@@ -65,24 +65,59 @@ export const opens = d =>
 /* A long list keeps what is due, open or unasked in sight. The rest goes behind one row that names it. What is done or has ended always stands behind a row of its own, so a clock that still runs is never hidden with it and never lost under it. */
 const MANY = 6;
 const isDone = d => ['given', 'late', 'over'].includes(d.status) && !isClaim(d);
-/* What has a deadline, or has to be asked before one can be known. It stands before everything a conviction could bring. v: { duties, unasked } */
-export function DoFirst({ v, id, brief }) {
+/* A row that opens a sheet of its own shows the first sentence of a long question here. The sheet begins with all of it. A row with a deadline, and one that opens the private questions, keeps every word. */
+const brieflyOf = d =>
+  d.status === 'ask' && /^risk:/.test(opens(d)) ? d.when.replace(/^(.{40,}?[.?]) (?=[A-Z]).*$/, '$1') : d.when;
+/* Above the figures the first two tasks keep every word. From the third one on, a long text is cut to the one sentence that matters most, and its sheet begins with all of it, so that the figures stay near: the day with what it is counted from, what may not be done, or the first sentence. n: its place in the list. */
+const sentences = t => t.replace(/([^.]{12}\.) (?=[A-Z\d])/g, '$1\n').split('\n');
+export const inShort = (d, n) => {
+  if (n < 2 || d.when.length < 96) return d.when;
+  const all = sentences(d.when),
+    one = r => all.find(t => r.test(t));
+  return one(/\bby .*\d{4}\b/) || one(/ (?:may not|must) /) || all[0];
+};
+/* The parts of the list on the Case page. What is due today or holds now stands above the figures, and the rest right below them. Where nothing presses, all of it stands below. */
+export const pressingOf = v => v.duties.filter(d => !isDone(d) && (isPressing(d) || d.leads));
+/* The sheets behind the rows. On the Case page the rows stand in two places and share them. */
+export function DutySheets({ v, id }) {
   const [open, setOpen] = useHeld(id, null),
+    close = () => setOpen(null);
+  return open === 'private' ? (
+    <PrivateSheet v={v} onClose={close} />
+  ) : open && /^about/.test(open) ? (
+    <About onClose={close} at={open.slice(6)} from={id} />
+  ) : open && /^risk:/.test(open) ? (
+    <RiskSheet
+      key={open}
+      id={open.slice(5)}
+      tone={s => TAG[s][1]}
+      onClose={close}
+      onFacts={q => setOpen('about:' + q)}
+    />
+  ) : open ? (
+    <DutySheet key={open} rule={open} onClose={close} />
+  ) : null;
+}
+/* What has a deadline, or has to be asked before one can be known. v: { duties, unasked }. part: “now” shows only what presses, “next” the rest, and neither draws the sheets. Without it the whole list stands in one place. link: what stands at the end of the heading. */
+export function DoFirst({ v, id, brief, part, link }) {
+  const [, setOpen] = useHeld(id, null),
     [more, setMore] = useHeld(id + '-more', false),
     [past, setPast] = useHeld(id + '-done', false),
-    rows = brief ? v.duties.filter(d => d.now) : v.duties,
+    pressing = part ? pressingOf(v) : [],
+    all = brief ? v.duties.filter(d => d.now) : v.duties,
+    rows = !part ? all : part === 'now' ? pressing : all.filter(d => !pressing.includes(d)),
     done = rows.filter(isDone),
     still = rows.filter(d => !isDone(d)),
     later = still.filter(isLater),
-    rest = still.length > MANY && later.length > 1 ? later : [],
+    /* How long the list is goes by all of it, wherever its rows stand. */
+    rest = part !== 'now' && all.filter(d => !isDone(d)).length > MANY && later.length > 1 ? later : [],
     shown = still.filter(d => !rest.includes(d)),
     /* After the last of the pressing rows. A ban on having guns after a plea leads the list, and stays there. */
     at = shown.reduce((n, d, i) => (isPressing(d) ? i + 1 : n), 0),
-    review = !brief && v.live.length > 0,
-    asks = v.unasked,
-    close = () => setOpen(null);
+    review = !brief && part !== 'now' && v.live.length > 0,
+    asks = part === 'now' ? [] : v.unasked;
   if (!rows.length && !asks.length && !review) return null;
-  const row = d => (
+  const row = (d, n) => (
     <button
       type="button"
       class={'row due ' + toneOf(d)}
@@ -102,8 +137,11 @@ export function DoFirst({ v, id, brief }) {
           <b>{nb(d.title)}</b>
           <span class={'pill ' + toneOf(d)}>{tagOf(d)}</span>
         </span>
-        <em>{dated(d.when)}</em>
-        {!brief && d.because && <small>{nb(cap(d.because))}</small>}
+        <em>{dated(part === 'now' ? inShort(d, n) : brieflyOf(d))}</em>
+        {/* Above the figures what a task rests on is said only where its charge has left the list. */}
+        {!brief && d.because && (part !== 'now' || (d.counts || []).some(h => h.gone)) && (
+          <small>{nb(cap(d.because))}</small>
+        )}
       </span>
       <ChevronRight class="chev" size={18} aria-hidden="true" />
     </button>
@@ -130,8 +168,11 @@ export function DoFirst({ v, id, brief }) {
     );
   const filed = v.side === 'offer' && !brief ? startedBy(rows) : [];
   return (
-    <section class="first">
-      <h2 tabIndex={-1}>Do first</h2>
+    <section class={'first' + (part ? ' ' + part : '')}>
+      <div class="head">
+        <h2 tabIndex={-1}>{part === 'next' ? 'What to do next' : 'Do first'}</h2>
+        {link}
+      </div>
       {filed.length > 0 && <p class="scope">{nb(`Filed events still open: ${chargesOf(filed)}.`)}</p>}
       <div class="group">
         {shown.slice(0, at).map(row)}
@@ -160,29 +201,15 @@ export function DoFirst({ v, id, brief }) {
             </span>
             <span class="rt">
               <b>Ask in private</b>
-              <small>{cap(asks.map(f => f.ask).join(', '))}</small>
+              <small>{cap(someOf(asks.map(f => f.ask)))}</small>
             </span>
             <ChevronRight class="chev" size={18} aria-hidden="true" />
           </button>
         )}
         {behind(done, 'Done or ended', 'done-due', CircleCheck, past, () => setPast(!past))}
       </div>
-      {!brief && <SavedLine from={id} v={v} />}
-      {open === 'private' ? (
-        <PrivateSheet v={v} onClose={close} />
-      ) : open && /^about/.test(open) ? (
-        <About onClose={close} at={open.slice(6)} from={id} />
-      ) : open && /^risk:/.test(open) ? (
-        <RiskSheet
-          key={open}
-          id={open.slice(5)}
-          tone={s => TAG[s][1]}
-          onClose={close}
-          onFacts={q => setOpen('about:' + q)}
-        />
-      ) : open ? (
-        <DutySheet key={open} rule={open} onClose={close} />
-      ) : null}
+      {!brief && part !== 'now' && <SavedLine from={id} v={v} />}
+      {!part && <DutySheets v={v} id={id} />}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 22, screens: the words of the four figures and what a screen reader is given to say [C07, C08]. The names on the real page and the one live region are tested in two browsers, in review-ui/22-screens.mjs. Nobody has heard VoiceOver or TalkBack here.
    Expected values: the matrix of 204 Pa. Code § 303a.14 as typed from its picture (fixtures/matrix-303a.14.txt), and the statutes named beside each value. */
 import fs from 'node:fs';

@@ -1,6 +1,6 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The report as a page to read, from the preview that comes before every PDF [P03]. It has the words of exactly that PDF, in one column, with headings, tables and links that a keyboard and a screen reader can follow. */
-import { demo, seed, kept } from './kit.mjs';
+import { demo, seed, kept, openScore } from './kit.mjs';
 const flat = t =>
   t
     .replace(/[\u200b\u2060]/g, '')
@@ -88,11 +88,15 @@ export default ({ test, open, tab, row, close, assert }) => {
 
   test('P03 back to the check: the same preview, at the same place, and its button still makes the file', async () => {
     const p = await start(demo(), 'Short report'),
-      name = await p.locator('.sheet .file').innerText();
+      /* The name of the file stands under “File details” since December 28, 2026. */
+      details = p.locator('#in-file, [aria-controls=in-file], .sheet .fold', { hasText: 'File details' }).first();
+    await details.click();
+    const name = await p.locator('.sheet .file').innerText();
     await read(p);
     assert.equal(await p.locator('.sheet .btn', { hasText: /test PDF/ }).count(), 0, 'a file from the page');
     await p.locator('.sheet .btn', { hasText: /^Back to the check$/ }).click();
-    await p.waitForSelector('.reading', { state: 'detached' });
+    /* The page that opens is the one that takes the focus. The first page of the PDF stands in the check itself since December 28, 2026. */
+    await p.waitForSelector('.reading[tabindex]', { state: 'detached' });
     assert.equal(await p.evaluate(s => document.activeElement === document.querySelector(s), READ), true);
     const seen = await p.evaluate(s => {
       const r = document.querySelector(s).getBoundingClientRect();
@@ -113,13 +117,14 @@ export default ({ test, open, tab, row, close, assert }) => {
     await q.goto(p.url());
     await q.waitForSelector('.tabs');
     await q.locator('.tabs button', { hasText: 'Case' }).click();
+    await openScore(q);
     await q.locator('.prs button').nth(3).click();
     const sure = q.locator('.sheet .btn', { hasText: /^Change \d+ charges/ });
     await sure.click({ timeout: 2500 }).catch(() => {});
     await p.waitForFunction(() =>
       /has just changed in another window/.test(document.querySelector('.sheet').innerText),
     );
-    assert.equal(await p.locator('.reading').count(), 0, 'the old words are still there');
+    assert.equal(await p.locator('.reading[tabindex]').count(), 0, 'the old words are still there');
     assert.match(flat(await p.locator('.sheet').innerText()), /Prior record score 3, /);
     await close(p);
   });

@@ -1,6 +1,6 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 10 on the Case screen: private answers stay closed, what is new after them is one tap away, and finished tasks step back while a running clock never does [C04]. A charge leaves the offer from its own row, and what that does not end is said there [C06]. In two columns both show the same side and say which charges they speak of [C08]. */
-import { demo, seed, kept, charge, AGG, DUI, RETAIL } from './kit.mjs';
+import { demo, seed, kept, charge, AGG, DUI, RETAIL, unfoldSheet } from './kit.mjs';
 const flat = t =>
   t
     .replace(/[\u200b\u2060]/g, '')
@@ -250,6 +250,8 @@ export default ({ test, open, tab, court, close, assert }) => {
     assert.match(await said(p, '.first .scope'), /^Filed events still open: charge 1( and|, 2)?/);
     await p.locator('.taken-out').getByRole('button', { name: 'Compare totals' }).click();
     await p.waitForSelector('.cmp');
+    assert.match(await said(p, '.sheet'), /The offer leaves out charge 1, Aggravated assault\./);
+    await unfoldSheet(p); // the two sides beside each other stand behind their row since December 28, 2026
     assert.match(await said(p, '.sheet'), /As charged .*Offer/);
     await p.keyboard.press('Escape');
     await p.waitForSelector('.sheet', { state: 'detached' });

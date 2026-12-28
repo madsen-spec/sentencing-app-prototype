@@ -1,6 +1,6 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Two findings of the engineering review of December 26, 2026, on the screen. A saved case can hold February 30 as the day of an offense, although no date field lets anyone enter it. The field then looks empty, so the entry is shown beside it. And where a charge has no figure, the page says which charges the numbers cover before it shows one. */
-import { demo, seed, kept, charge, RETAIL, THEFT } from './kit.mjs';
+import { demo, seed, kept, charge, RETAIL, THEFT, unfoldSheet } from './kit.mjs';
 export default ({ test, open, tab, close, assert }) => {
   const flat = t =>
       t
@@ -34,7 +34,9 @@ export default ({ test, open, tab, close, assert }) => {
     await seed(p, demo({ prs: '0', charges: [charge('a1', THEFT, { offenseDate: '2024-02-30' })] }));
     await tab(p, 'Case');
     assert.match(await said(p, '.case'), /Charge 1 has an invalid offense date\. Check the original document\./);
-    assert.equal(await p.locator('.total-card').count(), 0, 'no totals');
+    /* The card says so since December 28, 2026. It holds the charge, the score and the day, and no figure. */
+    assert.match(await said(p, '.totals'), /^No totals\b/);
+    assert.equal(await p.locator('.totals .tr').count(), 0, 'no totals');
     assert.match(await said(p, '.line .mini'), /^Invalid offense date\b/);
     await p.locator('.line-main').first().click();
     await p.waitForSelector('.detail');
@@ -101,6 +103,7 @@ export default ({ test, open, tab, close, assert }) => {
       await p.locator('.court').waitFor({ state: 'detached' });
       await p.locator('.case button', { hasText: 'Client summary' }).first().click();
       await p.waitForSelector('.sheet .sums, .sheet dl');
+      await unfoldSheet(p); // the figures of the PDF, behind their row since December 28, 2026
       [words, figure] = await order(p, '.sheet', ONLY2, '7 years');
       assert.ok(words >= 0 && words < figure, `Preview: ${words}, ${figure}`);
       await close(p);
@@ -119,7 +122,7 @@ export default ({ test, open, tab, close, assert }) => {
       flat(await p.locator('.sheet').innerText()),
       /As charged, charge 1 is not calculated, because of the day of the offense\./,
     );
-    assert.equal(await p.locator('.sheet .cmp-row').count(), 0);
+    assert.equal(await p.locator('.sheet .cmp-row, .sheet .cmp-lead dl').count(), 0);
     await close(p);
   });
 };

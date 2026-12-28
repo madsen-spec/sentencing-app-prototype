@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What was left of three accepted decisions of December 26, 2026: the records to ask for before a filed DUI is relied on and the separate check of the license [A03], the private questions on detention and removal that follow from the charges [A07],
    and who received a notice, whether it was in writing and what shows it [A09]. The dates and hours were worked out by hand. 8 U.S.C. §§ 1101(a)(43), (48)(B), 1226(c)(1), 1227(a)(2). 23 Pa.C.S. § 6344.3(g), (h). */
 import {

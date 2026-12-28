@@ -1,5 +1,5 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
-/* Report an issue, without a screen: what a report holds, how it reads, and where it stays. The window itself is checked in tests/ui.mjs. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Report an issue, without a screen: what a report holds, how it reads, and where it stays. The window itself is checked in tests/reader/ui.mjs and tests/ui.mjs. */
 import { test, assert, fs, server, done } from './setup.mjs';
 import * as I from '../src/app/issue/issue.mjs';
 test.after(done);

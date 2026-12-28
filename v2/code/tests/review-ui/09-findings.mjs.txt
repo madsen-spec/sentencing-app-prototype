@@ -1,6 +1,6 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 9 [D01, D02, U04]. A finding that changes the gravity score is a question on the charge, near the figure it changes. Until it has an answer, both results are on every screen. */
-import { demo, charge, seed, kept } from './kit.mjs';
+import { demo, charge, seed, kept, unfold } from './kit.mjs';
 const BURGLARY = 397, // § 3502(a)(4), F-2, OGS 8
   THREAT = 2295, // § 2706(a)(1), M-1, OGS 7
   IMAGES = 1210, // § 6312(c), OGS 16
@@ -21,6 +21,8 @@ export default ({ test, open, tab, court, close, assert }) => {
       await tab(p, 'Case');
       await p.locator('.line-main').first().click();
       await p.waitForSelector('.detail');
+      /* The questions stand behind a row of their own since December 28, 2026. What is still open is named beside the range. */
+      await unfold(p, 'facts', 'law');
     },
     answer = (p, q, words) => p.locator('.score-facts').getByLabel(q, { exact: false }).selectOption({ label: words }),
     score = p => said(p, '.score-facts .live'),
@@ -34,7 +36,7 @@ export default ({ test, open, tab, court, close, assert }) => {
       assert.match(await said(p, '.big strong'), /^1–4$/, size);
       assert.deepEqual(await others(p), ['(OGS 9)'], size);
       assert.match(await said(p, '.detail .hero'), /With harm to a domestic animal \(OGS 9\) 3 to 6 months/);
-      const first = p.locator('.score-facts .group > *').first();
+      const first = p.locator('.score-facts .group > :not(.live)').first();
       assert.match(
         flat(await first.innerText()),
         /^Was a domestic animal harmed or killed in the course of the burglary\?/,
@@ -123,11 +125,11 @@ export default ({ test, open, tab, court, close, assert }) => {
     await detail(p, one(AGG));
     assert.equal(await weapon(/^Not answered/).getAttribute('aria-checked'), 'true');
     assert.match(
-      await said(p, '.unanswered'),
-      /^Not answered: deadly weapon, family or household member, criminal gang\. The figures here are without them\.$/,
+      await said(p, '.open-line'), // right under the range since December 28, 2026, with the way to the questions
+      /^Not answered: deadly weapon, family or household member, criminal gang\. The figures here are without them\. Answer$/,
     );
     await weapon(/^No\b/).click();
-    assert.doesNotMatch(await said(p, '.unanswered'), /deadly weapon/);
+    assert.doesNotMatch(await said(p, '.open-line'), /deadly weapon/);
     assert.match(await score(p), /Score 18:/);
     assert.equal(await p.locator('.how-known').count(), 0);
     /* the basis is asked once there is something to know it by */
@@ -136,7 +138,7 @@ export default ({ test, open, tab, court, close, assert }) => {
     const basis = p.locator('.how-known select');
     await basis.selectOption({ label: 'Only alleged' });
     assert.match(await score(p), /Score 18:/);
-    assert.match(await said(p, '.unanswered'), /Entered but not counted: deadly weapon \(only alleged\)\./);
+    assert.match(await said(p, '.open-line'), /Entered but not counted: deadly weapon \(only alleged\)\./);
     await basis.selectOption({ label: 'Found by the court' });
     assert.match(await score(p), /Score 21:/);
     const home = p.locator('.score-facts').getByLabel('Family or household member', { exact: false }),
@@ -147,8 +149,8 @@ export default ({ test, open, tab, court, close, assert }) => {
     await gang.selectOption({ label: 'No' });
     assert.match(await score(p), /Score 21:/);
     assert.match(
-      await said(p, '.unanswered'),
-      /^Not answered: family or household member\. The figures here are without it\.$/,
+      await said(p, '.open-line'),
+      /^Not answered: family or household member\. The figures here are without it\. Answer$/,
     );
     await p.waitForTimeout(400);
     const f = (await kept(p)).charges[0].facts;

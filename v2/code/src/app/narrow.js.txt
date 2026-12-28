@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What still has to be known before one line of a result list is the right one, and which lines each answer leaves. The screen asks. Nothing here opens, adds or chooses a line, and a blank is not a no: every line it could bring stays, under a heading that says when it fits. */
 import { getIndex, repeats } from './model.js';
 import { duiKind, filterOf, find } from './find.js';

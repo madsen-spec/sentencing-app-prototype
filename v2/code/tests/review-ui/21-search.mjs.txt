@@ -1,7 +1,7 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 21, search, selection and moving about under pressure [B01, D10, C01, C02, C03, C06]. The lines, grades and scores that are expected here come from the Commission's printed table and the statutes named beside them. Everything is a browser at the size of a phone, never a phone. */
 import fs from 'node:fs';
-import { charge, demo, kept, seed, weapon } from './kit.mjs';
+import { charge, demo, kept, openScore, seed, showAll, unfold, weapon } from './kit.mjs';
 export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, browser, url, S }) => {
   const plain = t =>
       t
@@ -58,7 +58,8 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       /* Changed by hand on December 27, 2026: one line now stands above the tiers and says that each line below is only a candidate [C01]. */
       assert.match(
         await text(p, '.results'),
-        /^Select a candidate\. Confirm the prior and passenger facts before using a sentence\.\s+Second DUI: choose the tier/,
+        /* And on December 28, 2026: “Not known” stands after the tiers, with the number of lines, and shows them all. */
+        /^Select a candidate\. Confirm the prior and passenger facts before using a sentence\.\s+Second DUI: choose the tier[\s\S]*Not known\. Show all \d+ lines\s*$/,
         name,
       );
       for (const c of await free(p, '.chip'))
@@ -122,6 +123,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
     await radio(p, PAST, 'Conviction').click();
     await p.locator('.results .line-main').first().click();
     await p.waitForSelector('.detail');
+    await unfold(p, 'law');
     assert.equal(
       await p
         .locator('.law-facts .ask-row', { hasText: /passenger/i })
@@ -161,6 +163,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       /* 18 Pa.C.S. § 3929(b)(1)(i): a first offense under $150 is a summary offense. The guidelines cover no summary offense. */
       assert.match(await text(p, '.detail'), /3929\(a\)\(1\)/);
       assert.match(await text(p, '.charge-head'), /first offense, under \$150/i);
+      await unfold(p, 'sources');
       assert.match(await text(p, '.detail .facts'), /Grade\s*Summary/);
       await close(p);
     }
@@ -169,7 +172,10 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
     const p = await open();
     await find(p, 'theft $8,000');
     await p.waitForSelector('.hit');
-    assert.deepEqual((await all(p, '.results h2')).slice(0, 2), ['Movable property?', 'Other theft offenses']);
+    /* The second part is long, so it stands closed since December 28, 2026, and its heading counts its lines. */
+    const heads = await all(p, '.results h2');
+    assert.equal(heads[0], 'Movable property?');
+    assert.match(heads[1], /^Other theft offenses \d+ lines$/);
     /* 18 Pa.C.S. §§ 3903(a.1), 3921(a): over $2,000 is a felony of the third degree. The Commission scores $2,000.01 to $25,000 at 8. */
     assert.match((await all(p, '.results .line-main'))[0], /movable property.*\$2,000.*\$25,000.*F-3.*8 OGS/i);
     assert.match(await text(p, '.maybe'), /If movable property was taken, this line fits\. Confirm that first\./);
@@ -260,6 +266,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
     await find(p, 'theft');
     await p.waitForSelector('.chip');
     await p.locator('.chip', { hasText: /^F-3$/ }).click();
+    await showAll(p);
     await p.getByRole('button', { name: /^Show \d+ more$/ }).click();
     const rows = p.locator('.results .line-main'),
       n = await rows.count(),
@@ -297,6 +304,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       const p = await open(size, big ? { big } : {}),
         at = size + ' ' + (big || 100) + '%';
       await find(p, 'theft');
+      await showAll(p);
       await p.waitForSelector('.hit');
       const adds = p.locator('.results .add'),
         put = await adds.first().elementHandle(),
@@ -434,6 +442,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       'a new case score': async p => {
         await seed(p, demo());
         await tab(p, 'Case');
+        await openScore(p);
         await p.locator('.prs button').nth(2).click();
         await p.locator('.sheet .btn', { hasText: 'Change 3 charges' }).click();
       },
@@ -527,10 +536,11 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       await keyboard(true);
       const one = await reach(p);
       assert.ok(one.open > one.high * 0.9, size + ': the search field is covered');
-      /* On the smallest phone the classes to choose from fill what is left; on a usual one the first line stands above the keyboard too. */
-      const first = (await free(p, size === 'small' ? '.chip' : '.results .line-main'))[0];
+      /* The classes to choose from stand above the keyboard. Since December 28, 2026 a long list begins with that question, so on a usual phone all of it is in reach, with the way to see every line. */
+      const first = (await free(p, size === 'small' ? '.chip' : '[data-id=show-all]'))[0];
       assert.ok(first.free && first.bottom <= high, `${size}: “${first.words}” ends at ${first.bottom} of ${high}`);
       await keyboard(false);
+      await p.locator('.by-cite .fold').first().click();
       await p.locator('.results .line-main').first().click();
       await p.locator('.act', { hasText: 'Add to case' }).click();
       const field = p.locator('.count-no');

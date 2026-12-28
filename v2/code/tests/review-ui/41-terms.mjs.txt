@@ -1,6 +1,6 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 8 on the screen: the two sentence questions on a drug felony [B14], what they do to the sealing card on that charge and on the one beside it [R29, R30], and the custody form for a drug charge [R23]. The law is in tests/review-41.test.mjs. */
-import { demo, seed, kept, charge } from './kit.mjs';
+import { demo, seed, kept, charge, openAreas, unfold } from './kit.mjs';
 const HEROIN = 1527, // § 780-113(a)(30), 15 years
   POSSESSION = 1503, // § 780-113(a)(16), 1 year
   THEFT = 543, // § 3924, M-1, 5 years
@@ -36,6 +36,7 @@ export default ({ test, open, tab, assert, close }) => {
   test('B14 the sentence questions on a drug felony: 29 to 59 keeps the ten-year path open, 30 to 59 and 29 to 60 close it, and a blank settles nothing', async () => {
     const p = await open();
     await openCharge(p, demo({ charges: [charge('a1', HEROIN)] }));
+    await unfold(p, 'law', 'convicted'); // both behind their rows since December 28, 2026
     const why = flat(await p.locator('.law-facts').innerText());
     assert.match(why, /never a guideline figure/);
     assert.match(why, /never the most the law allows/);
@@ -64,6 +65,7 @@ export default ({ test, open, tab, assert, close }) => {
     assert.deepEqual([drugMin, drugMax], ['29', '59']);
     await p.reload();
     await p.waitForSelector('.detail');
+    await unfold(p, 'law');
     assert.equal(await p.getByLabel(LOW).inputValue(), '29');
     assert.equal(await p.getByLabel(HIGH).inputValue(), '59');
     await close(p);
@@ -74,6 +76,7 @@ export default ({ test, open, tab, assert, close }) => {
       whole = async facts => {
         await seed(p, c(facts));
         await tab(p, 'Case');
+        await openAreas(p); // the areas stand behind their rows since December 28, 2026
         await p.locator('button.row', { hasText: 'Record clearing' }).first().click();
         await p.waitForSelector('.sheet');
         return flat(await p.locator('.sheet').first().innerText());

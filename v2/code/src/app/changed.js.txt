@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What one edit on the page of a charge did, for the line that stays in view there (screens/Detail.jsx). An answer can stand two screens below the figure that it moves, so the line names the answer and gives the old figure beside the new one. */
 import { factsFor, questionsOf } from './model.js';
 import { figuresOf } from './figures.jsx';

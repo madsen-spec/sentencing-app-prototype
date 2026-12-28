@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The stolen firearm. The deadly weapon points are never added to “theft when property stolen is a firearm”, 204 Pa. Code § 303a.3(b)(5)(i)(C)(VIII). Five lines of retail theft take in a firearm, a motor vehicle and any price over $1,000 at once, so what was taken decides, on every page alike.
    The cells were read in the printed matrix, 204 Pa. Code § 303a.14, at score 2: OGS 7 is 2–5 (RC), OGS 9 is 5–8 (RC) and OGS 10 is 7–10 (RC). Possessed adds 2 and used adds 3, § 303a.12.
    18 Pa.C.S. §§ 1103(3), 3929(b)(1)(v): a third-degree felony, up to 7 years, at any price for a firearm or a motor vehicle. */

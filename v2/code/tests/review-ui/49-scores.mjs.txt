@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A05 and A03 of the accepted decisions, on the screens. A score of its own asks for its reason right where it stands, the reason goes with it, and what has to be checked before a figure is used stands beside that figure.
    At a score of 2: the firearm charge is OGS 18, 60-72 months at 2, 36-48 at 0 and 48-60 at 1. */
 import { demo, seed, kept, charge, AGG, DUI, RETAIL } from './kit.mjs';
@@ -30,16 +30,29 @@ export default ({ test, open, tab, close, assert }) => {
       return (await kept(p)).charges[i];
     };
 
-  test('A05 the totals of the case say what the score rests on, before the first figure', async () => {
-    const p = await start(case2());
-    assert.ok((await said(p, '.totals .checks')).startsWith(ASSUMED));
-    assert.ok(
-      await p.evaluate(() => {
-        const a = document.querySelector('.totals .checks'),
-          b = document.querySelector('.totals .total-card');
-        return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-      }),
-    );
+  /* Since December 28, 2026 the score itself stands before the first figure with the word “assumed”, and what to confirm about it comes right after the figures, so that the figures are in the first view of a phone. A score of its own that nobody explained still comes before them. */
+  test('A05 the totals of the case say what the score rests on, before the first figure, and what to confirm right after', async () => {
+    const p = await start(case2()),
+      order = () =>
+        p.evaluate(() => {
+          const top = e => e && e.getBoundingClientRect().top;
+          return {
+            basis: top(document.querySelector('.totals [data-id=case-score]')),
+            figure: top(document.querySelector('.totals .tr.range')),
+            last: top([...document.querySelectorAll('.totals .tr')].pop()),
+            check: top(
+              [...document.querySelectorAll('.totals .checks')].find(e =>
+                /Prior record score assumed/.test(e.innerText),
+              ),
+            ),
+            open: top(document.querySelector('.totals .still-open')),
+          };
+        });
+    assert.match(await said(p, '.totals [data-id=case-score]'), /^Prior record score 2, assumed$/);
+    assert.ok((await said(p, '.totals .trs + .checks')).startsWith(ASSUMED));
+    const y = await order();
+    assert.ok(y.basis < y.figure && y.last < y.check, JSON.stringify(y));
+    if (y.open) assert.ok(y.check < y.open, JSON.stringify(y));
     /* A score that was checked against the record needs no such words. */
     await seed(
       p,
@@ -157,7 +170,7 @@ export default ({ test, open, tab, close, assert }) => {
       assert.ok(
         await p.evaluate(() => {
           const a = document.querySelector('.detail .checks'),
-            b = document.querySelector('.detail .facts');
+            b = document.querySelector('.detail [data-part=facts], .detail [data-part=law]');
           return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
         }),
       );

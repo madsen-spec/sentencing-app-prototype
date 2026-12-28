@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { render } from 'preact';
 import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Search, FolderClosed, Grid3x3, BookOpen } from 'lucide-preact';
@@ -18,6 +18,7 @@ import { ScoreChange } from './screens/Score.jsx';
 import { Waiting } from './screens/Settle.jsx';
 import { AgeLine, Currency } from './screens/Currency.jsx';
 import { IssueButton } from './issue/Issue.jsx';
+import { afterCut } from './scan.jsx';
 import { Unfit } from './screens/Unfit.jsx';
 import { fits } from './fit.js';
 import { watch } from './update.js';
@@ -401,26 +402,29 @@ function TestLine() {
     </aside>
   );
 }
-/* In the public test version the browser's own Back closes what is open before it leaves. A tap that opens something puts one entry into the history, and only another tap can put the next, so a second Back always leaves. A page that shows the app in a frame keeps its history to itself. */
+/* In the public test version the browser's own Back closes what is open before it leaves. A tap that opens something puts one entry into the history, and only another tap can put the next, so a second Back always leaves. Over the pages of a reader a camera or another window can open. That is one more entry, so Back closes it and the next Back still asks before the pages are given up. A page that shows the app in a frame keeps its history to itself. */
 let swiped = 0;
 function useBrowserBack() {
   useEffect(() => {
     if (!__WEB_TEST__ || top !== self) return;
-    let held = !!history.state?.open;
+    const entries = () => +history.state?.open || 0,
+      layers = () =>
+        document.querySelectorAll('dialog.ci-dialog, dialog.ci-dialog :is(.cam, .edges), dialog.ci-dialog ~ dialog')
+          .length || +!!(window.__closeSheet || state.court || live(state.open));
+    let held = entries();
     const hold = e => {
-        if (held || e.target.closest?.('a')) return;
+        if (e.target.closest?.('a')) return;
         setTimeout(() => {
-          if (held || !(window.__closeSheet || state.court || live(state.open))) return;
+          if (layers() <= held) return;
           history.scrollRestoration = 'manual';
-          history.pushState({ open: 1 }, '');
-          held = true;
+          history.pushState({ open: ++held }, '');
         });
       },
       pop = () => {
         const before = held;
-        held = !!history.state?.open;
+        held = entries();
         /* A swipe that the app has just answered is not answered twice. */
-        if (!before || held || Date.now() - swiped < 800) return;
+        if (held >= before || Date.now() - swiped < 800) return;
         /* With nothing left to close, this Back leaves at once. */
         if (!closeTop()) history.back();
       };
@@ -557,6 +561,7 @@ const start = () =>
         document.getElementById('app'),
       );
       clearShared();
+      afterCut();
       watch();
     })
     .catch(e => {

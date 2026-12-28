@@ -1,7 +1,9 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Keeps the public test version on the device, so it opens with no signal.
    A page load goes to the network first, so a newer version is seen as soon as the browser's own copy is too old, within about ten minutes. With no answer in three seconds, or an error from the server, the kept page opens instead. Everything else has its content in its name or belongs to this version, so the kept copy is used. */
 const KEY = 'KEY',
+  /* The readers and their models, which the app keeps by itself when one is first used (src/reader/files.mjs). They stay through a new version of the app as long as their set is the same. */
+  READER = 'READER',
   FILES = ['FILES'],
   /* the files that this version's page asks for */
   MAIN = ['MAIN'];
@@ -20,7 +22,9 @@ addEventListener('activate', e =>
   e.waitUntil(
     caches
       .keys()
-      .then(all => Promise.all(all.filter(k => k.startsWith('colloquy2-') && k !== KEY).map(k => caches.delete(k))))
+      .then(all =>
+        Promise.all(all.filter(k => k.startsWith('colloquy2-') && k !== KEY && k !== READER).map(k => caches.delete(k))),
+      )
       .then(() => clients.claim()),
   ),
 );
@@ -35,6 +39,8 @@ const page = async request => {
 };
 addEventListener('fetch', e => {
   const { request } = e;
+  /* Neither the app nor a thread of it asks another address for anything (src/reader/fence.mjs). */
+  if (new URL(request.url).origin !== location.origin) return e.respondWith(Response.error());
   if (request.method !== 'GET' || !request.url.startsWith(registration.scope)) return;
   /* The question whether a newer copy is out goes to the server itself. A kept answer would say nothing. */
   if (new URL(request.url).pathname === new URL('version.json', registration.scope).pathname) return;

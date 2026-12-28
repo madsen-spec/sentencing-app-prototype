@@ -1,4 +1,4 @@
-/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Colloquy. The one accent is the green glaze of the State Capitol dome; it marks the guideline range and what can be pressed.
    Red, amber and blue are kept for consequence status, always with a word beside them. */
 :root {
@@ -558,6 +558,11 @@ svg {
   letter-spacing: -0.022em;
   min-width: 0;
 }
+/* A long name of a case takes fewer lines, so what is due and the figures stay near. */
+.large h1.lengthy {
+  font-size: min(1.375rem, var(--fits));
+  line-height: 1.22;
+}
 .large p {
   flex-basis: 100%;
   color: var(--ink-2);
@@ -680,7 +685,8 @@ a.cite::after {
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.8em;
-  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0;
 }
 .dots > span {
   position: relative;
@@ -917,28 +923,18 @@ input::placeholder {
   align-items: center;
   justify-content: center;
 }
-.common-grid {
-  display: grid;
-  gap: 12px;
-}
-.cg {
-  background: var(--surface);
-  border-radius: 16px;
-  padding: 14px 16px 16px;
-  box-shadow: var(--shade);
-}
-.cg h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 9px;
-}
-.cg ul,
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.cg li button,
+.quick .chip {
+  background: var(--surface);
+  box-shadow: var(--shade);
+}
+.common .chips {
+  padding: 4px 16px 16px;
+}
 .chip {
   min-height: 44px;
   padding: 7px 13px;
@@ -948,7 +944,8 @@ input::placeholder {
   font-weight: 500;
   line-height: 1.25;
 }
-.cg li button:active {
+.quick .chip:active,
+.common .chip:active {
   background: var(--soft);
 }
 .chip[aria-pressed='true'],
@@ -1005,6 +1002,31 @@ input::placeholder {
 .narrow-by .chip:not([aria-pressed='true']) {
   background: var(--surface);
 }
+/* The one question that a long list asks before it shows its lines. */
+.narrow-by.ask {
+  padding: 15px 16px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shade);
+}
+.narrow-by.ask > p {
+  margin: 0 0 11px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.narrow-by.ask .chip:not([aria-pressed='true']) {
+  background: var(--fill);
+}
+.narrow-by.ask .chip {
+  min-height: 46px;
+}
+.narrow-by.ask .btn {
+  margin-top: 14px;
+  background: none;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
 .asks {
   margin-bottom: 14px;
 }
@@ -1014,8 +1036,36 @@ input::placeholder {
   font-size: 0.9375rem;
   margin: 0 4px 10px;
 }
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 14px;
+}
 .hit {
   margin-bottom: 18px;
+}
+/* What stands closed under its heading keeps its lines on the ground of the page. */
+.by-cite {
+  box-shadow: var(--shade);
+}
+.by-cite .group {
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  box-shadow: none;
+}
+.by-cite .hit {
+  margin: 0;
+}
+.results .part.shut {
+  margin: 0 0 10px;
+}
+.part.shut > h2 {
+  margin: 0;
+}
+.part.shut .hit:first-of-type {
+  margin-top: 10px;
 }
 .hit :is(h2, h3) {
   font-size: 1rem;
@@ -1181,6 +1231,17 @@ input::placeholder {
 /* The links take a touch up to 8 points below their words. What follows the heading begins after that. */
 .head:has(.head-acts) {
   margin-bottom: 3px;
+}
+/* And up to 8 points above them, so the switch between the sides keeps clear of that. */
+.segmented + section > .head:has(.to-ask),
+.segmented + .cols > .col:first-child > .totals:first-child > .head:has(.to-ask) {
+  padding-top: 10px;
+}
+/* On the narrowest phones the heading and the count share one line. */
+@media (max-width: 359px) {
+  .to-ask > span {
+    display: none;
+  }
 }
 .copied {
   margin: 10px 4px;
@@ -1423,10 +1484,15 @@ dt {
   font-weight: 600;
   margin: 0;
 }
+/* How the score is known goes to a line of its own where the name leaves it no room. */
 .hero-prs h2 {
+  min-width: 0;
+}
+.hero-prs h2 span {
   white-space: nowrap;
 }
 .hero-prs .link {
+  flex: none;
   padding: 0;
 }
 .prs {
@@ -2042,6 +2108,10 @@ input[role='switch']:checked::after {
 .figures > div {
   display: contents;
 }
+/* On the narrowest phone “None found” stays on one line. */
+.detail .figures {
+  grid-template-columns: fit-content(9.2rem) 1fr;
+}
 .figures dt,
 .figures dd {
   margin: 0;
@@ -2362,6 +2432,10 @@ label.ask-row > span {
   line-height: 1.38;
   margin-top: 3px;
 }
+/* Under the switch between the two sides on a phone. */
+.segmented + .first.now {
+  margin-top: 20px;
+}
 .stand {
   margin: 0 4px 10px;
   font-weight: 600;
@@ -2608,11 +2682,138 @@ input[type='time']:disabled {
   padding: 4px 16px;
   box-shadow: var(--shade);
 }
+/* The head of the card: which charges, on what score and on what day. */
+.whose,
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 2px 10px;
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+}
+.cell.fold {
+  padding: 7px 0;
+}
+.fold.others {
+  width: 100%;
+  min-height: 44px;
+  margin: -4px 0 6px;
+  padding: 4px 0;
+}
+.others b {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--accent);
+}
+.others svg {
+  color: var(--accent);
+}
+.others + .tr.alt {
+  padding-top: 4px;
+}
+.whose {
+  padding: 8px 0 7px;
+}
+.whose b {
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+.whose small {
+  margin-top: 2px;
+}
+.halves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.6rem, 100%), 1fr));
+  gap: 0 14px;
+  border-top: 1px solid var(--line);
+}
+.rests:first-child > .halves {
+  border-top: 0;
+}
+.cell {
+  justify-content: space-between;
+  padding: 7px 0;
+}
+.cell > span {
+  min-width: 0;
+}
+p.cell {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.cell small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.cell b {
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.cell svg {
+  flex: none;
+  color: var(--ink-2);
+}
+.score-set {
+  padding: 2px 0 12px;
+}
+.score-set .basis > label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.score-set .basis .link {
+  flex: none;
+}
+.score-set .basis select {
+  max-width: 100%;
+}
+.score-set .foot {
+  margin: 10px 0 0;
+}
+.trs {
+  border-top: 1px solid var(--line);
+}
+.total-card > .checks {
+  margin: 10px 0 12px;
+}
+.rests + .checks {
+  margin-top: 4px;
+}
+/* What nobody has answered, right under the figures that are without it. */
+.still-open {
+  margin: 0 0 12px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.still-open b {
+  color: var(--ink);
+}
+.case-status {
+  margin: 2px 4px 10px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.case-status .link {
+  min-height: 0;
+  padding: 0;
+  font-weight: 500;
+}
 .tr {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3px 14px;
-  padding: 13px 0;
+  padding: 11px 0;
   border-top: 1px solid var(--line);
 }
 .tr:first-child {
@@ -2644,11 +2845,36 @@ input[type='time']:disabled {
 .tr.th + .tr {
   border-top: 0;
 }
-.tr.maximum .v {
-  font-size: 1.5rem;
+/* The range is what the page is asked for first. Alone it is as large as on the page of its charge. */
+.tr.range .v {
+  font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
+}
+.one .tr.range .v {
+  font-size: min(2.25rem, 11cqi);
+  line-height: 1.1;
+}
+.tr.maximum .v {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+/* A figure that is the same either way stands on the line of its name where there is room, and otherwise under the name, where it begins. */
+.tr:has(> .both) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.tr:has(> .both) .k {
+  flex: 0 1 auto;
+}
+.tr:has(> .both) .gap,
+.tr.alt:has(> .both) .k {
+  flex: 1 1 100%;
 }
 /* Another result, on a fact that is open or was entered. It is smaller than the figure it would replace, and stands under it. */
 .tr.alt {
@@ -2695,6 +2921,14 @@ input[type='time']:disabled {
   border-radius: 16px;
   box-shadow: var(--shade);
   overflow: clip;
+}
+/* What is true of the list stands close under its row, and apart from what follows. */
+.listed:has(+ .foot.out) {
+  margin-bottom: 8px;
+}
+.listed + .foot.out {
+  margin-top: 0;
+  margin-bottom: 26px;
 }
 .changes h2 {
   margin: 0;
@@ -2847,6 +3081,79 @@ input[type='time']:disabled {
 .folds .subject {
   position: relative;
   margin: 0;
+}
+/* The parts below an answer, each behind its name. What a part holds belongs to the same card. */
+.pieces {
+  margin-bottom: 26px;
+  box-shadow: var(--shade);
+}
+.pieces:has(+ .foot.out) {
+  margin-bottom: 10px;
+}
+.pieces + .foot.out {
+  margin-bottom: 26px;
+}
+.pieces .fold-h {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.fold .rt b {
+  display: block;
+}
+.fold .rt small {
+  font-weight: 400;
+}
+.pieces .fold {
+  min-height: 56px;
+}
+.pieces .group {
+  border-radius: 0;
+  box-shadow: none;
+}
+.pieces .group.pad {
+  padding-top: 2px;
+}
+.pieces h3 {
+  margin: 16px 0 4px;
+  font-size: 1rem;
+}
+.pieces .live {
+  display: block;
+  padding: 2px 0 8px;
+}
+.scored {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-prs small {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+/* Right under the range: what nobody has answered, and the way to answer it. */
+.open-line {
+  margin: 10px 0 2px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.open-line .link,
+.still-open .link {
+  min-height: 0;
+  padding: 0 2px;
+}
+/* A link in a line of text is as high as the line. A finger has 44 points of room for it. */
+:is(.case-status, .open-line, .still-open) .link::after {
+  inset: -12px -5px;
+}
+/* Its first dot stays hidden at the start of a line, and the room for the finger goes on above and below. */
+.case-status {
+  overflow: visible;
+  clip-path: inset(-12px 0);
+}
+.case-status > :has(.link) {
+  z-index: 1;
 }
 .folds .subject + .subject::before {
   content: '';
@@ -3104,7 +3411,7 @@ input[type='time']:disabled {
 .cmp-row:first-child {
   border: 0;
 }
-.cmp h3 {
+.cmp h4 {
   font-size: 1rem;
   font-weight: 500;
   color: var(--ink-2);
@@ -3155,24 +3462,61 @@ input[type='time']:disabled {
 .over ~ .foot.top {
   margin: 0 4px 10px;
 }
-.moved {
-  background: var(--surface);
-  border-radius: 16px;
+/* What the offer changes, from what to what. */
+.cmp-lead .cmp {
   padding: 14px 16px;
 }
-.moved + .moved {
-  margin-top: 8px;
+.cmp-lead .who {
+  font-weight: 600;
+  line-height: 1.4;
 }
-.moved h4 {
+.cmp-lead dl {
+  margin: 10px 0 0;
+}
+.cmp-lead dl > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.cmp-lead dt {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.cmp-lead dd {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 1px 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
 }
-.moved h4 svg {
+.cmp-lead dd svg {
+  flex: none;
+  align-self: center;
+  color: var(--ink-2);
+}
+.cmp-lead dd b {
+  font-weight: 700;
+}
+.cmp-lead .same {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.42;
+}
+.cmp-lead .same b {
+  font-weight: 600;
+}
+.folds .cmp {
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+.moved .fold svg:not(:last-child) {
   color: var(--accent);
+}
+.moved .in {
+  padding: 4px 16px 16px;
 }
 .moved .two-up p {
   font-size: 0.9375rem;
@@ -4086,8 +4430,18 @@ i.lvH {
 .two .tr .v {
   font-size: 1rem;
 }
+.two .tr.range .v {
+  font-size: 1.3125rem;
+}
+.two .one .tr.range .v {
+  font-size: 2.25rem;
+}
 .two .tr.maximum .v {
-  font-size: 1.375rem;
+  font-size: 1.1875rem;
+}
+/* On a phone nothing stands over the Case page but the lines at the very top, so a part that is gone to can stand higher than under the bar of a charge. */
+.narrow .case :is(.pinned, .setup) h2 {
+  scroll-margin-top: -36px;
 }
 .two .cols {
   display: grid;
@@ -4095,8 +4449,11 @@ i.lvH {
   gap: 0 26px;
   align-items: start;
 }
+.two .stay > .acts {
+  margin-top: -12px;
+}
 .two .cols[data-pin='column'] > .col:first-child,
-.two .cols[data-pin='list'] .pinned {
+.two .cols[data-pin='list'] .stay {
   position: sticky;
   top: calc(var(--t) + var(--side, 0px) + 4px);
 }
@@ -4197,9 +4554,6 @@ i.lvH {
   .pane.solo > .screen {
     max-width: 65rem;
     margin: 0 auto;
-  }
-  .pane.list .common-grid {
-    grid-template-columns: 1fr;
   }
   .pane .searchbar,
   .pane .bar,
@@ -4327,6 +4681,41 @@ i.lvH {
   .court h1 {
     margin-bottom: 10px;
   }
+  /* The first question of a long list stands whole above the tabs, under the note that belongs to the search. */
+  .results > .notice {
+    padding-block: 9px;
+    margin-bottom: 10px;
+  }
+  .narrow-by.ask {
+    padding-top: 12px;
+  }
+  /* So does the range on the page of a charge, under its name and the row of scores. */
+  .charge-head {
+    padding: 2px 4px 11px;
+    line-height: 1.38;
+  }
+  .charge-head .where {
+    font-size: 0.875rem;
+  }
+  .hero {
+    padding-top: 10px;
+  }
+  .hero-prs {
+    margin-bottom: 5px;
+  }
+  .hero-prs .link::after {
+    bottom: -6px;
+  }
+  .scored {
+    padding-bottom: 9px;
+    margin-bottom: 8px;
+  }
+  .detail .scored .prs {
+    padding-block: 2px;
+  }
+  .detail .big strong:not(.small) {
+    font-size: min(2.6rem, 17cqi);
+  }
 }
 /* Larger text: once a column is narrow measured in its own type, rows stack instead of squeezing. */
 main,
@@ -4337,17 +4726,13 @@ main,
 }
 /* Where there is room, “Restrictive conditions (RC)” stands on one line. */
 @container (min-width: 24rem) {
-  .figures {
+  .figures,
+  .detail .figures {
     grid-template-columns: auto 1fr;
     column-gap: 22px;
   }
 }
-/* Two columns of nicknames, and of totals in Court view, only where each is wide enough to read. */
-@container (min-width: 26rem) {
-  .common-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
+/* Two columns of totals in Court view, only where each is wide enough to read. */
 @container (min-width: 36rem) {
   .court-totals {
     display: grid;
@@ -4390,8 +4775,23 @@ main,
   .basis select {
     max-width: none;
   }
+  /* “2 to 5 months” stays on one line in each of the two columns, and every other figure stands under its own column. */
+  .narrow .total-card .tr {
+    column-gap: 8px;
+  }
+  .narrow :not(.one) > .tr.range:not(.alt) .v {
+    font-size: 1.125rem;
+    letter-spacing: -0.03em;
+  }
 }
 @container (max-width: 17.4rem) {
+  /* The range of a charge stands no further down than on the next screen. */
+  .charge-head {
+    line-height: 1.3;
+  }
+  .range .cap {
+    line-height: 1.25;
+  }
   /* Keep and the bin stand under the words of a case that is not kept. */
   .line:has(.add.undo) {
     flex-wrap: wrap;
@@ -4430,7 +4830,8 @@ main,
   .from-to {
     flex-wrap: wrap;
   }
-  .figures {
+  .figures,
+  .detail .figures {
     grid-template-columns: 1fr;
     row-gap: 1px;
   }
@@ -4449,8 +4850,19 @@ main,
   .tr {
     grid-template-columns: 1fr;
   }
-  .hero-prs h2 {
+  .hero-prs h2 span {
     white-space: normal;
+  }
+  /* The longest word of a statute, “telecommunications”, stays whole: the words under a section number go on below its arrow. */
+  .by-cite .fold {
+    align-items: flex-start;
+  }
+  .by-cite .fold svg {
+    margin-top: 0.45rem;
+  }
+  .by-cite .fold small {
+    margin-right: -28px;
+    font-size: max(0.81rem, min(0.9375rem, 7.4cqi));
   }
   /* The number comes first, so what stands above it in Court view takes less room. */
   .court h1 {
@@ -4563,7 +4975,7 @@ main,
     align-items: baseline;
   }
   .rule header,
-  .fold,
+  .fold:not(.cell),
   .switch-row:not(.stack),
   .hero-prs {
     flex-wrap: wrap;
@@ -4800,7 +5212,6 @@ main,
   .group,
   .hero,
   .total-card,
-  .cg,
   .rule,
   .folds {
     border: 1px solid var(--line);
@@ -4939,7 +5350,7 @@ main,
 .sheet-body > section > h3.side {
   margin-left: 4px;
 }
-/* A report as a page to read (Reading.jsx). On a phone the cells of a row stand one below the other. */
+/* A report as a page to read (Reading.jsx). Where it is narrow, as on a phone, the cells of a row stand one below the other. */
 .reading {
   margin: 0 4px;
   outline: 0;
@@ -4947,14 +5358,14 @@ main,
 }
 .reading .title {
   margin: 14px 0 6px;
-  font-size: 1.375rem;
+  font-size: min(1.375rem, 11cqi);
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
 .reading h3 {
   margin: 30px 0 6px;
   padding-top: 4px;
-  font-size: 1.1875rem;
+  font-size: min(1.1875rem, 11cqi);
   line-height: 1.25;
   scroll-margin-top: 10px;
 }
@@ -5020,7 +5431,8 @@ main,
   min-width: 24px;
   padding: 3px 0;
 }
-@media (max-width: 599px) {
+/* Measured in its own type, so that larger text on a tablet stacks them too. */
+@container (max-width: 37rem) {
   .reading :is(table, tr, th, td) {
     display: block;
   }
@@ -5031,7 +5443,34 @@ main,
     padding: 1px 0;
   }
 }
-/* A name and its value on one line, or on two where they do not fit. */
+/* The first page of the PDF as it will read, before anyone saves it. */
+.page-one {
+  margin-bottom: 10px;
+  padding: 4px 14px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shade);
+}
+.pieces .page-one {
+  margin: 0;
+  box-shadow: none;
+}
+.page-one + .pieces,
+.page-one ~ .btn {
+  margin: 0 0 10px;
+}
+.page-one .reading > :first-child {
+  margin-top: 10px;
+}
+.pieces .in {
+  padding: 0 0 6px;
+}
+.pieces .in .side {
+  padding: 0 16px;
+}
+.open-points + .folds {
+  margin-top: 10px;
+}
 .sum,
 .sum dd {
   margin: 0;
@@ -5083,6 +5522,13 @@ main,
   margin-bottom: 6px;
 }
 
+/* the way into the scan of a complaint */
+.scan-row {
+  margin-bottom: 18px;
+}
+.scan-row .ri {
+  color: var(--accent);
+}
 .empty .btn + .btn {
   margin-left: 8px;
 }
@@ -5271,4 +5717,38 @@ li .is-to {
   overflow-wrap: anywhere;
   -webkit-user-select: text;
   user-select: text;
+}
+.parts {
+  margin: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* The answers of an interview beside its case (screens/Interview.jsx). */
+.answers h3 {
+  margin: 18px 0 6px;
+}
+.answers dl {
+  margin: 0;
+}
+.answers dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2px 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.answers dt {
+  color: var(--ink-2);
+}
+.answers dd {
+  margin: 0;
+}
+.answers dd small {
+  display: block;
+  color: var(--ink-2);
 }
