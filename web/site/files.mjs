@@ -37,6 +37,10 @@ export default [
         'The names a screen reader says: the side, the count, the range with its unit, the minimum.',
       ],
       ['src/app/voice.jsx', 'The one place that speaks on a screen, and says each result once.'],
+      ['src/app/issue/Issue.jsx', 'Report an issue: the flag, the window behind it and the list of reports.'],
+      ['src/app/issue/issue.mjs', 'What a report of an issue holds, and how it reads as text and as an email.'],
+      ['src/app/issue/address.js', 'Where “Keep and email” addresses a report.'],
+      ['src/app/issue/kept.js', 'Reports of issues stay on the device until a person deletes them.'],
       ['src/app/toast.jsx', 'A short message with its Undo, placed so that it covers no control in use.'],
       ['src/app/figures.jsx', 'The answer for one charge: range, restrictive conditions, mandatory minimum, maximum.'],
       ['src/app/report.js', 'Lays out the three PDF reports.'],
@@ -407,6 +411,10 @@ export default [
       ['tests/review-ui/tree.mjs', 'Reads the accessibility tree of both engines, and what a screen says.'],
       ['tests/native.mjs', 'The iPhone and Android parts, with the phone’s side played by a stand-in.'],
       [
+        'tests/issue.test.mjs',
+        'What a report of an issue holds, where it stays, how it reads as an email, and that nothing sends it by itself.',
+      ],
+      [
         'tests/review-10.test.mjs',
         'Guns, custody, protection orders and contempt, with every date counted by hand on a calendar.',
       ],
@@ -492,6 +500,7 @@ export default [
       ['tests/review-ui/51-reading.mjs', 'A report as a page, with the keyboard and with large type.'],
       ['tests/review-ui/52-court.mjs', 'Court view: the side, the totals and the list for the plea.'],
       ['tests/review-ui/53-asks.mjs', 'Records to ask for, private questions and proof of a notice, on the screens.'],
+      ['tests/review-ui/54-issue.mjs', 'Report an issue, from every screen.'],
     ],
   ],
   [

@@ -25,6 +25,7 @@ import { changesOf, cited } from './currency.js';
 import { calm, tap } from './platform.js';
 import { clearToast, dropDraft, saveDraft, state } from './store.js';
 import { Voice, tell } from './voice.jsx';
+import { IssueButton } from './issue/Issue.jsx';
 import { EDITION, HOURS, Limits, cap, chargesOf, maxNote, nb, needsLead, needsOf, rcNote } from './model.js';
 
 const ICONS = { Crosshair, Car, MapPin, Plane, Award, Briefcase, House, Route, FileCheck };
@@ -672,6 +673,8 @@ export function Sheet({ title, sub, onClose, children, wide, foot }) {
     if (app) app.inert = true; // the page behind is out of reach until the sheet closes
     body.current.focus({ preventScroll: true }); // so the arrows, Space and Page Down scroll what is in it
     const key = e => {
+      /* A window over the sheet, such as “Report an issue”, answers its own keys. */
+      if (document.querySelector('dialog[open]')) return;
       if (e.key === 'Escape') {
         e.stopPropagation();
         close();
@@ -732,9 +735,12 @@ export function Sheet({ title, sub, onClose, children, wide, foot }) {
         <header class="sheet-head" onTouchStart={start} onTouchMove={move} onTouchEnd={end}>
           <i class="grab" aria-hidden="true" />
           <h2>{title}</h2>
-          <button type="button" class="round" aria-label="Close" onClick={close}>
-            <X size={20} />
-          </button>
+          <span class="head-acts">
+            <IssueButton />
+            <button type="button" class="round" aria-label="Close" onClick={close}>
+              <X size={20} />
+            </button>
+          </span>
         </header>
         {/* The sentence under the title scrolls with the rest. In large type on a small phone it left no room for anything else. */}
         <div class={'sheet-body' + (foot ? ' footed' : '')} tabIndex={-1} ref={body}>

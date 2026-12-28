@@ -382,6 +382,85 @@ svg {
 .ages .link::after {
   inset: -3.25px -5px;
 }
+/* “Report an issue” ends the line at the top. It is as high as the line, and wide enough for a thumb. The line is so high that the place for the thumb ends where the first control of a page can stand, 10 px under it. */
+.ages {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 34px;
+}
+.ages p {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+}
+.ages .to-issue {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 24px;
+  margin: 0 -6px 0 0;
+  color: var(--accent);
+}
+/* On a tablet, or a phone held on its side, the line is low. The place for a thumb goes on under it, where the page has its margin. */
+.ages .to-issue::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: 50px;
+  height: max(100%, 44px);
+}
+/* In Court view “Next” begins 4 px under the line. There the line is as high as the thumb needs, and in a wide window the flag stands beside the cross. */
+:root:has(.court) .ages {
+  min-height: 40px;
+}
+:root:has(.court):not(:has(.sheet)) .ages .to-issue::after {
+  height: calc(100% + 4px);
+}
+@media (min-width: 740px) {
+  /* The same with a sheet over it, or the page would move under the sheet. */
+  :root:has(.court) .ages {
+    min-height: 0;
+  }
+  :root:has(.court):not(:has(.sheet)) .ages .to-issue {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: calc(68px + var(--l));
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--fill);
+  }
+  :root:has(.court):not(:has(.sheet)) .ages .to-issue::after {
+    content: none;
+  }
+  :root:has(.court):not(:has(.sheet)) .ages p {
+    padding-left: 0;
+  }
+  .court > header > :first-child {
+    margin-right: 52px;
+  }
+}
+@media (min-width: 740px) and (max-height: 499px) {
+  :root:has(.court):not(:has(.sheet)) .ages .to-issue {
+    top: calc(100% + 4px);
+  }
+  /* Beside the line of the test version it begins in the middle of the window. */
+  :root:has(.court):not(:has(.sheet)) .strip + .ages .to-issue {
+    left: calc(68px + var(--l) - 50vw);
+  }
+}
+/* The words stay in the middle of the window. */
+@container (min-width: 34rem) {
+  .ages p {
+    padding-left: 38px;
+  }
+}
 @media print {
   :root {
     --strip: 0px !important;
@@ -2718,6 +2797,10 @@ input[type='time']:disabled {
   overscroll-behavior: contain;
   padding: 4px 16px calc(26px + var(--b));
 }
+/* Brought to the top of the sheet, a box keeps its whole edge: a scroll stops at whole points. */
+.sheet-body .group.pad {
+  scroll-margin-top: 2px;
+}
 .subject {
   margin-bottom: 20px;
 }
@@ -4227,6 +4310,11 @@ i.lvH {
     padding-top: 13px;
     padding-bottom: 0;
   }
+  /* Beside two buttons a title often takes two lines. */
+  .sheet-head h2 {
+    padding: 3px 0;
+    align-self: center;
+  }
   .court > header {
     row-gap: 4px;
     padding-top: calc(var(--t) + 4px);
@@ -4992,4 +5080,194 @@ main,
   font-weight: 500;
   color: var(--ink-2);
   margin-bottom: 6px;
+}
+
+.empty .btn + .btn {
+  margin-left: 8px;
+}
+/* ---- a report of an issue: a window over everything else ---- */
+dialog.issue {
+  width: min(560px, 100%);
+  max-width: none;
+  max-height: calc(100dvh - var(--t) - 10px);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+dialog.issue[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.issue::backdrop {
+  background: rgb(6 20 22 / 0.5);
+}
+@media (min-width: 700px) {
+  dialog.issue {
+    margin: auto;
+    border-radius: 20px;
+  }
+}
+.is-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 16px 8px 20px;
+}
+.is-top h2 {
+  margin: 0;
+  padding: 0;
+  font-size: min(1.5rem, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  outline: none;
+}
+.is-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px calc(20px + var(--b));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.is-body > .foot,
+.is-body > .notice {
+  margin: 0 4px;
+}
+.is-body > .is-none {
+  margin: -16px 0 0;
+}
+.is-body fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.is-body legend,
+.is-text > span {
+  display: block;
+  padding: 0 4px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.is-body fieldset label,
+.is-tick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.is-body fieldset label:first-of-type {
+  border-radius: 14px 14px 0 0;
+}
+.is-body fieldset label:last-of-type {
+  border: 0;
+  border-radius: 0 0 14px 14px;
+}
+.is-tick {
+  border: 0;
+  border-radius: 14px;
+}
+.is-tick small {
+  display: block;
+  color: var(--ink-2);
+}
+.is-body :is(input[type='radio'], input[type='checkbox']) {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.is-text textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, 1rem);
+  resize: vertical;
+}
+.is-text textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.is-facts,
+.is-kept details {
+  padding: 0 4px;
+}
+.is-body summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.is-facts ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.is-body h3 {
+  margin: 4px 4px 8px;
+  font-size: 1.0625rem;
+}
+.is-kept {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.is-kept li {
+  padding: 8px 12px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.is-send > .btn {
+  width: 100%;
+}
+.is-send > .foot {
+  margin: 8px 4px 0;
+}
+.is-to {
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* So that the address keeps to one line of the list on the smallest phone. */
+li .is-to {
+  font-size: 0.94em;
+}
+/* As many beside each other as there is room for. */
+.is-acts {
+  flex-wrap: wrap;
+}
+.is-acts .btn {
+  flex: 1 1 auto;
+}
+.is-kept summary small {
+  display: block;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.is-kept pre {
+  margin: 0 0 12px;
+  font: inherit;
+  font-size: 0.9375rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
 }

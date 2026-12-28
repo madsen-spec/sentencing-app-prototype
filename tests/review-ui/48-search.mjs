@@ -300,7 +300,7 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
         back.push(w.words);
       }
       const names = back.join(' | ');
-      assert.match(names, /Close court view \| (?:About.*? \| )?Details/, size + ': ' + names);
+      assert.match(names, /Close court view \| Report an issue \| (?:About.*? \| )?Details/, size + ': ' + names);
       for (let i = 0; i < 40; i++) {
         const w = await go('Tab');
         assert.ok(w.inside, `${size}: Tab ${i + 1} left Court view for ${w.tag} “${w.words}”`);

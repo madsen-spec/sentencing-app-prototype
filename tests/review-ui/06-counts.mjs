@@ -92,7 +92,7 @@ export default ({ test, open, tab, add, assert, close, court }) => {
     assert.equal(await button.getAttribute('aria-label'), 'Charge 2: convicted or still open. Change');
     for (const leave of [
       () => p.locator('.sheet .btn', { hasText: 'Cancel' }).click(),
-      () => p.locator('.sheet .round, .sheet [aria-label=Close]').first().click(),
+      () => p.locator('.sheet [aria-label=Close]').first().click(),
       () => p.keyboard.press('Escape'),
     ]) {
       await button.click();

@@ -1,8 +1,8 @@
 # Colloquy, test version
 
-A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. For a charge it gives the sentencing guideline range, the statutory maximum, any mandatory minimum and the fine. Then it lists what a conviction does beyond the sentence: firearms, driving, registration, immigration, professional licenses, work, family and civic life, programs, and record clearing. There is no account and no tracking, and the pages do not send what you type. New work stays in its window until someone chooses Keep. GitHub, which hosts the pages, records the internet address of each visitor. After the app has been opened once, it works with no connection. This test runs in a web browser. There is no iPhone or Android app to install yet.
+A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. For a charge it gives the sentencing guideline range, the statutory maximum, any mandatory minimum and the fine. Then it lists what a conviction does beyond the sentence: firearms, driving, registration, immigration, professional licenses, work, family and civic life, programs, and record clearing. There is no account and no tracking, and the pages do not send what you type. “Report an issue,” on every screen, opens an email that you send yourself. New work stays in its window until someone chooses Keep. GitHub, which hosts the pages, records the internet address of each visitor. After the app has been opened once, it works with no connection. This test runs in a web browser. There is no iPhone or Android app to install yet.
 
-This branch, `v2`, holds the second test version, 0.2.1. [What changed since 0.2.0](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-0-2-0), which stood here before. The first test version, 0.1.1, stands unchanged on `main`. [What changed since then](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-the-first-test-version)
+This branch, `v2`, holds the second test version, 0.3.0. [What changed since 0.2.1](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-0-2-1), which stood here before. The first test version, 0.1.1, stands unchanged on `main`. [What changed since then](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/#what-changed-since-the-first-test-version)
 
 **This is a draft.** An AI tool drafted the rules, the wording and the code. No attorney has approved the rules or the wording. Use made-up facts. Nothing here is legal advice, and nothing here should be used in a real case. “Colloquy” is a working name.
 
@@ -103,4 +103,4 @@ The browser tests need Playwright’s browsers once: `npx playwright install web
 
 No license is given. The code is public so that it can be read and assessed. The parts written by others keep their own licenses: https://madsen-spec.github.io/sentencing-app-prototype/v2/THIRD-PARTY-NOTICES.txt
 
-Findings are welcome from anyone who was sent this link. Please send them to the person who sent it.
+Findings are welcome from anyone who was sent this link. Please use “Report an issue” in the app, or send them to the person who sent you the link.

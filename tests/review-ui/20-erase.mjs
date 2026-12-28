@@ -118,7 +118,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     const rows = () => b.locator('.sheet .line b').allInnerTexts();
     assert.deepEqual(await rows(), ['FIRST TEST']);
     await tab(a, 'Case');
-    await a.getByRole('button', { name: 'New case' }).click();
+    await a.getByRole('button', { name: 'New case', exact: true }).click();
     await add(a, '3921');
     await keepIt(a);
     await b.waitForFunction(() => document.querySelectorAll('.sheet .line').length === 2);

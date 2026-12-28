@@ -69,7 +69,12 @@ export default defineConfig(({ mode }) => ({
   base: './',
   publicDir: mode === 'web' ? 'web/app' : 'public',
   resolve: { alias: { html2canvas: '/src/app/empty.js', canvg: '/src/app/empty.js', dompurify: '/src/app/empty.js' } }, // jsPDF options this app does not use
-  plugins: [engine, versionsPlugin(import.meta.dirname), preact(), ...(mode === 'web' ? [webTest] : [])],
+  plugins: [
+    engine,
+    versionsPlugin(import.meta.dirname),
+    preact(),
+    ...(mode === 'web' ? [webTest] : []),
+  ],
   /* Only the web version has an address where it can ask for a newer copy (src/app/update.js). */
   define: {
     __WEB_TEST__: JSON.stringify(mode === 'web'),

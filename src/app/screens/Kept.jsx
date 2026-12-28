@@ -30,7 +30,13 @@ const UNSURE = `${
 } may still contain the earlier case. Erasure is not confirmed. Do not share the device.`;
 /* What an erase left on the device, in words. x: what eraseAll returned, or state.left. */
 export const leftWords = x =>
-  list([...(x.left || []).map(k => LEFT[k] || k), x.temporary && 'a temporary copy of a PDF'].filter(Boolean));
+  list(
+    [
+      ...(x.left || []).map(k => LEFT[k] || k),
+      x.temporary && 'a temporary copy of a PDF',
+      x.reports && 'a report of an issue',
+    ].filter(Boolean),
+  );
 
 /* The number that an erase leaves behind keeps old cases closed. Without it they can open again. A case that the window did not let go stays closed once its ID is written down. */
 const after = x =>
@@ -158,7 +164,11 @@ export function StoreNotes() {
             onClick={run(async () => {
               const r = await eraseRest();
               if (!r.left.length && !r.temporary && !r.here && r.told)
-                toast('Erased. Nothing old is left on this device');
+                toast(
+                  r.reports
+                    ? 'The cases are erased. A report of an issue is still on this device'
+                    : 'Erased. Nothing old is left on this device',
+                );
             })}
           >
             {busy ? 'Erasing…' : 'Try again'}
@@ -204,10 +214,10 @@ export function Erase() {
     [r, setR] = useState(null),
     box = useRef(null),
     was = useRef(''),
-    clean = r && !r.left.length && !r.temporary && !r.here && r.told;
-  const go = async () => {
+    clean = r && !r.left.length && !r.temporary && !r.here && !r.reports && r.told;
+  const go = async again => {
     setStep('busy');
-    const x = await eraseAll();
+    const x = await eraseAll(again);
     setR(x);
     setStep('done');
   };
@@ -253,7 +263,7 @@ export function Erase() {
           <LeftOver x={r} lead="Some saved data could not be removed." />{' '}
           {!r.told && 'Close other windows of the app, or they can write old cases back.'}
         </p>
-        <button type="button" class="btn red full" onClick={go}>
+        <button type="button" class="btn red full" onClick={() => go(true)}>
           Try again
         </button>
         <LastResort />
@@ -262,14 +272,14 @@ export function Erase() {
   return step === 'sure' ? (
     <div class="group pad" tabIndex={-1} ref={box}>
       <p>
-        Erase every saved case, every {native ? 'open case' : 'case in this window'} and the recent charges? This cannot
-        be undone.
+        Erase every saved case, every {native ? 'open case' : 'case in this window'}, the recent charges and the reports
+        of issues? This cannot be undone.
       </p>
       <div class="pair">
         <button type="button" class="btn quiet" onClick={() => setStep('')}>
           Leave them
         </button>
-        <button type="button" class="btn red" onClick={go}>
+        <button type="button" class="btn red" onClick={() => go(false)}>
           Erase
         </button>
       </div>

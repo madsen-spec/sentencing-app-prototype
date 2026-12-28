@@ -20,6 +20,7 @@ import { mark, renew, takeOff } from './checks.js';
 import { apart, mergeCase, settle } from './merge.js';
 import { LAW, accept, answer, differences, dropAside, pack, unpack } from './saved.js';
 import { openKeeping } from './keeping.js';
+import { dropReports } from './issue/kept.js';
 
 const blank = () => ({
   id: newUid(),
@@ -529,8 +530,14 @@ export async function keepCase(id = state.current.id) {
   return ok;
 }
 /* Both return what is still there (keeping.js). The second takes out only what the first left behind. */
-export const eraseAll = () => keeping.erase(),
-  eraseRest = () => keeping.erase({ rest: true });
+/* The reports of issues go with the cases. reports: true when one could not be removed. */
+const withReports = async (erase, again) => {
+  const gone = await dropReports(again),
+    r = await erase;
+  return { ...r, reports: !gone };
+};
+export const eraseAll = again => withReports(keeping.erase(), again),
+  eraseRest = () => withReports(keeping.erase({ rest: true }), true);
 
 /* ---- what waits for a person ---- */
 /* The sheet for it (screens/Settle.jsx): 'conflict', 'review', or 'earlier' for the results that were looked at before. */

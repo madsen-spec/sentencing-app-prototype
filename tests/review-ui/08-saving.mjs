@@ -463,7 +463,7 @@ export default ({ test, open, tab, row, court, url, assert, close, keepIt, pdf, 
     const t = await words(p, '.sheet');
     assert.match(
       t,
-      /This case was saved on [A-Z][a-z]+ \d+, \d{4} with version [\d.]+, and the list or the rules changed since\./,
+      /This case was saved on [A-Z][a-z]+ \d+, \d{4} with version [\d.]+(?:-dev)?, and the list or the rules changed since\./,
     );
     assert.match(t, /Retail theft[\s\S]*Offense gravity score\s+Before\s+7\s+Now\s+8/i);
     assert.match(t, /Standard range\s+Before\s+Minimum 1 to 4 months\s+Now\s+Minimum 2 to 5 months/i);

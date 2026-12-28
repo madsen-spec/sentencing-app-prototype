@@ -44,7 +44,7 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
       await p.waitForSelector('.tabs');
     },
     sheet = async p => {
-      await p.locator('.ages button').click();
+      await p.locator('.ages .link').click();
       await p.waitForSelector('.sheet');
       return words(p, '.sheet');
     },
@@ -322,11 +322,14 @@ export default ({ test, open, tab, assert, close, court, pdf, shut, audit, SIZES
       if (big)
         await p.evaluate(n => document.documentElement.style.setProperty('font-size', n + '%', 'important'), big);
       /* On a narrow screen the number of days stands only behind Details. The day of the check stays in the line. */
-      const narrow = await p.evaluate(
-        () =>
-          document.querySelector('.ages p').clientWidth <=
-          23 * parseFloat(getComputedStyle(document.documentElement).fontSize),
-      );
+      const narrow = await p.evaluate(() => {
+        const line = document.querySelector('.ages'),
+          s = getComputedStyle(line);
+        return (
+          line.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) <=
+          23 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+        );
+      });
       assert.match(
         await line(p),
         narrow

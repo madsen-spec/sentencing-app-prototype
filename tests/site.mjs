@@ -200,6 +200,24 @@ test('start page: on a wide screen the app runs beside the list, and only once',
   });
   await close(p);
 });
+test('start page: an email with a report opens from the app beside the list, and the app stays there', async () => {
+  const p = await visit('', 'desk'),
+    f = p.frameLocator('#phone iframe'),
+    mails = () => p.trouble.filter(t => t.startsWith('asked for mailto:'));
+  await appBeside(p);
+  await f.locator('[aria-label="Report an issue"]').first().click();
+  await f.getByLabel('What happened?').fill('Made up.');
+  await f.getByRole('button', { name: 'Keep and email' }).click();
+  await f.getByText('It is sent only when you press Send there.').waitFor();
+  for (let i = 0; i < 40 && !mails().length; i++) await p.waitForTimeout(50);
+  assert.equal(mails().length, 1);
+  assert.match(decodeURIComponent(mails()[0]), /What happened:\r\nMade up\./);
+  await p.waitForTimeout(300);
+  assert.equal(await f.locator('.tabs').count(), 1, 'the app is still beside the list');
+  assert.equal(await p.locator('.tries').count(), 1, 'and the start page around it');
+  p.trouble = p.trouble.filter(t => !t.startsWith('asked for mailto:'));
+  await close(p);
+});
 test('start page: a window that becomes wide gets the app then', async () => {
   const p = await visit('', 'phone', { watch: true });
   await proven(p, async () => {
@@ -1194,7 +1212,8 @@ test('every file answers, and every page and text says what it is', async () => 
     all = [...index.matchAll(/\]\((https?:[^)]+)\)/g)].map(m => m[1].replace(address, url)),
     texts = all.filter(u => u.endsWith('/index.txt'));
   assert.ok(texts.length > 30);
-  for (const u of texts) assert.match(await text(u), /^Test version [\d.]+\. Draft\. No attorney has approved/, u);
+  for (const u of texts)
+    assert.match(await text(u), /^Test version [\d.]+(?:-dev)?\. Draft\. No attorney has approved/, u);
   for (const f of ['src/app/model.js', 'rules/licensing.json'])
     assert.match(
       (await text(url + 'code/' + f + '.txt')).split('\n')[0],

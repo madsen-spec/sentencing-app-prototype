@@ -22,7 +22,7 @@ final class PageViewController: CAPBridgeViewController {
     }
 }
 
-private extension UIColor {
+extension UIColor {
     static func shade(light: Int, dark: Int) -> UIColor {
         UIColor { traits in
             let hex = traits.userInterfaceStyle == .dark ? dark : light

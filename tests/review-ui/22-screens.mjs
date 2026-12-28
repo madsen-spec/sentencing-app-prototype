@@ -1245,10 +1245,17 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
   /* Runs inside the page, beside the audit of the walk. Looks for a word that is split, a choice whose words are cut off, a sheet with no room for what is in it, and bars that take the page away. */
   function room() {
     const out = [],
-      top = document.querySelector('.sheet') || document.querySelector('.court') || document.body,
+      dialog = document.querySelector('dialog[open]'),
+      top = dialog || document.querySelector('.sheet') || document.querySelector('.court') || document.body,
       seen = e => {
         const r = e.getBoundingClientRect();
-        return r.width > 1.5 && r.height > 1.5 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert]');
+        return (
+          r.width > 1.5 &&
+          r.height > 1.5 &&
+          getComputedStyle(e).visibility !== 'hidden' &&
+          e.checkVisibility() &&
+          !e.closest('[inert], .parts')
+        );
       },
       all = [...top.querySelectorAll('*')].filter(seen),
       id = e =>
@@ -1303,7 +1310,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       under = innerHeight - (document.querySelector('.tops')?.getBoundingClientRect().bottom || 0);
     if (body && body.scrollHeight > body.clientHeight + 1 && body.clientHeight < under * 0.4)
       out.push(`a sheet leaves ${body.clientHeight} of ${Math.round(under)} for what is in it`);
-    if (!body) {
+    if (!body && !dialog) {
       /* What stands still while the page goes by. */
       const still = all.filter(
           e => /fixed|sticky/.test(getComputedStyle(e).position) && !e.closest('.sr') && !e.matches('.pane *'),
@@ -1374,7 +1381,12 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
           await p.waitForTimeout(140);
           const sheet = (await p.locator('.sheet').count()) > 0,
             where = name + ' > ' + words;
-          if (sheet) {
+          if (await p.locator('dialog[open]').count()) {
+            await check(where);
+            been.push(where);
+            await p.keyboard.press('Escape');
+            await p.waitForSelector('dialog[open]', { state: 'detached' });
+          } else if (sheet) {
             const folds = await p.locator('.sheet .fold[aria-expanded=false]').count();
             for (let k = 0; k < Math.min(folds, 12); k++)
               await p.locator('.sheet .fold[aria-expanded=false]').first().click();
@@ -1521,8 +1533,10 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
           own.scrollIntoView({ block: 'center', inline: 'nearest' });
           const r = own.getBoundingClientRect();
           if (r.width < 2 || r.height < 2 || getComputedStyle(own).visibility === 'hidden') continue;
-          const x = r.left + r.width / 2,
-            y = r.top + r.height / 2,
+          /* The flag in the line at the top: its place for the thumb goes on under the line, because above it is the clock. */
+          const place = e.matches('.to-issue') && getComputedStyle(e, '::after'),
+            x = r.left + r.width / 2,
+            y = r.top + Math.max(r.height, (place && place.content !== 'none' && parseFloat(place.height)) || 0) / 2,
             hits = (a, b) => {
               const h = document.elementFromPoint(a, b);
               return !!h && (own.contains(h) || h.closest('label') === own);

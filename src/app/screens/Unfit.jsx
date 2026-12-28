@@ -1,4 +1,5 @@
 import { native } from '../platform.js';
+import { IssueButton } from '../issue/Issue.jsx';
 /* What opens in place of the app when its rules and its calculator come from different versions (fit.js). It shows no figure, and it opens no case. */
 export const Unfit = ({ files }) => (
   <main class="screen crash">
@@ -22,6 +23,7 @@ export const Unfit = ({ files }) => (
         {files.length === 1 ? 'The file that does not fit: ' : 'The files that do not fit: '}
         {files.join(', ')}.
       </p>
+      <IssueButton words where="Nothing is calculated in this copy" more={files.map(f => 'Does not fit: ' + f)} />
     </div>
   </main>
 );

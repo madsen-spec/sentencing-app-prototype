@@ -744,7 +744,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       /* The row counts the answers and does not name them [C04]. */
       assert.match(plain(await row.innerText()), /2 private answers saved/, side);
     }
-    await p.getByRole('button', { name: 'New case' }).click();
+    await p.getByRole('button', { name: 'New case', exact: true }).click();
     await p.waitForTimeout(100);
     if (await p.locator('.sheet').count()) await p.locator('.sheet .btn').first().click();
     /* An empty case is not written anywhere, so the screen is read, and once more after a reload. */

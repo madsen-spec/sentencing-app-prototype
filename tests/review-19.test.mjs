@@ -833,7 +833,7 @@ test('every page of every report says how old the copy is and that it is a draft
       old = await pages(kind, caseOf([charge(98), charge(2034)], { now: '2027-02-22T10:00' }));
     assert.ok(fresh.length && old.length);
     fresh.forEach((t, i) => {
-      assert.match(t, /Colloquy \d+\.\d+\.\d+, version [0-9a-f]{8}/, `${kind}, page ${i + 1}`);
+      assert.match(t, /Colloquy \d+\.\d+\.\d+(?:-dev)?, version [0-9a-f]{8}/, `${kind}, page ${i + 1}`);
       assert.match(t, /Sources checked Dec\. 23, 2026/, `${kind}, page ${i + 1}`);
       assert.match(t, /not yet approved by an attorney/, `${kind}, page ${i + 1}`);
     });

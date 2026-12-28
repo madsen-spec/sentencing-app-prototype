@@ -16,6 +16,7 @@ import { Court } from './screens/Court.jsx';
 import { ScoreChange } from './screens/Score.jsx';
 import { Waiting } from './screens/Settle.jsx';
 import { AgeLine, Currency } from './screens/Currency.jsx';
+import { IssueButton } from './issue/Issue.jsx';
 import { Unfit } from './screens/Unfit.jsx';
 import { fits } from './fit.js';
 import { watch } from './update.js';
@@ -534,6 +535,7 @@ function Safe({ children }) {
           >
             Start a new case
           </button>
+          <IssueButton words more={['Error: ' + (bad?.name || 'unknown')]} />
         </div>
       </main>
     </>
@@ -558,12 +560,19 @@ const start = () =>
     })
     .catch(e => {
       log('the app did not start', e);
-      document.getElementById('app').innerHTML =
-        '<p style="margin:30vh 32px 0;font:17px/1.45 system-ui;text-align:center">' +
+      const box = document.getElementById('app');
+      box.innerHTML =
+        '<p style="margin:30vh 32px 24px;font:17px/1.45 system-ui;text-align:center">' +
         (native
           ? 'Colloquy could not start. Close it and open it again. If that does not help, reinstall the app.'
           : 'Colloquy could not start. Reload the page.') +
-        '</p>';
+        '</p><div style="display:grid;place-items:center"></div>';
+      /* Also from here an issue can be reported. */
+      try {
+        render(<IssueButton words where="The app did not start" />, box.lastElementChild);
+      } catch (e) {
+        log('no report button', e);
+      }
     })
     .finally(ready);
 /* The public test version keeps a copy of itself in the browser, so it opens with no signal. */

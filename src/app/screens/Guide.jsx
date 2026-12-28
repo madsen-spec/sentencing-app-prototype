@@ -1,5 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
-import { Minus, Plus, Calculator, CalendarClock, ShieldCheck, Info, SunMoon } from 'lucide-preact';
+import { Minus, Plus, Calculator, CalendarClock, Flag, ShieldCheck, Info, SunMoon } from 'lucide-preact';
 import { useStore, useHeld, useDraft, dropDraft, askScore, settings } from '../store.js';
 import { guide, checked, longDate, maker, makerSite, privacyPolicy, ruleFiles, rules } from '../data.js';
 import { releaseStatus } from '../approval.js';
@@ -10,9 +10,11 @@ import { GROUPS } from '../../data/text.js';
 import { Sheet, Row, Cite, Fold, Segmented, Switch } from '../ui.jsx';
 import { Erase } from './Kept.jsx';
 import { OUTSIDE } from '../output.js';
-import { backup, native, tap } from '../platform.js';
+import { backup, canMail, native, tap } from '../platform.js';
 import { tell } from '../voice.jsx';
 import { Currency } from './Currency.jsx';
+import { openIssue } from '../issue/Issue.jsx';
+import { ADDRESS } from '../issue/address.js';
 
 export function Guide() {
   const [open, setOpen] = useHeld('guide', null),
@@ -64,6 +66,13 @@ export function Guide() {
             icon={<CalendarClock size={20} strokeWidth={1.75} />}
             label="Dates and changes in the law"
             onClick={() => setOpen('law')}
+          />
+          <Row
+            icon={<Flag size={20} strokeWidth={1.75} />}
+            label="Report an issue"
+            detail={canMail ? 'Send it by email, or keep it on this device' : 'Kept on this device until you share it'}
+            id="issue"
+            onClick={() => openIssue()}
           />
         </div>
       </section>
@@ -274,8 +283,8 @@ function Data({ onClose }) {
       <div class="prose">
         <p>
           {native
-            ? 'Lookups run on this device. The app has no account, no analytics and no server, and it sends nothing you type or choose.'
-            : 'Lookups run in this browser. The app has no account and no analytics, and it sends nothing you type or choose.'}
+            ? 'Lookups run on this device. The app has no account, no analytics and no server, and on its own it sends nothing you type or choose.'
+            : 'Lookups run in this browser. The app has no account and no analytics, and on its own it sends nothing you type or choose.'}
         </p>
         <p>
           <b>Fictional cases only.</b> Use made-up facts: no real name, initials, docket number or other identifying
@@ -299,6 +308,17 @@ function Data({ onClose }) {
           </li>
           <li>
             <b>Also on this device:</b> how the app looks, and the screen you were on while a kept case was open.
+          </li>
+          <li>
+            <b>Reports of an issue</b> stay on this device until you delete them. Each holds what you wrote and the
+            facts about this copy that it shows. Nothing is sent by itself. {backup}
+            {canMail && (
+              <>
+                {' '}
+                An email with a report is sent from your own mail app to <span class="is-to">{ADDRESS}</span>. It shows
+                your email address, and deleting the report here does not take the email back.
+              </>
+            )}
           </li>
         </ul>
         <h3>What is outside the app</h3>

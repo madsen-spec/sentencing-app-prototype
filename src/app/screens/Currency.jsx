@@ -8,6 +8,7 @@ import { ageLine, caseLines, lagLine } from '../paper.js';
 import { LOOKS, look, updateNotice, updateWords, useUpdate } from '../update.js';
 import { dayWords } from '../../engine/calendar.mjs';
 import { Cite, Fold, Sheet } from '../ui.jsx';
+import { IssueButton } from '../issue/Issue.jsx';
 import { ReviewHistory } from './Answers.jsx';
 import { useMinute } from './DoFirst.jsx';
 
@@ -27,6 +28,7 @@ export function AgeLine({ onOpen }) {
           Details
         </button>
       </p>
+      <IssueButton class="to-issue" />
     </aside>
   );
 }
