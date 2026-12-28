@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The duties of rules/duties.json: the check that tools/rules.mjs runs on them, and the pages that tools/review-sheet.mjs prints for the attorney. */
 export const esc = s =>
   String(s ?? '')

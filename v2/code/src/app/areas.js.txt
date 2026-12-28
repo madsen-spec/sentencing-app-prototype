@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* How consequence rules are grouped on screen and on paper. No legal rule is stated here. */
 import { SAYS } from '../engine/accepted.mjs';
 export const AREAS = [

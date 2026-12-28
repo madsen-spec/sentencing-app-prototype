@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The calendar of sex offender registration, 42 Pa.C.S. §§ 9799.15 and 9799.25, kept apart from every sentence figure: registration years are never added to prison or probation.
  * Read in the official statute, and § 9799.25(a.1) on a mirror, December 2026. A blank is never read as "no". Nothing here ends a registration: the longest answer is that a person may ask a court.
  * tier: 1, 2 or 3. A day is 'YYYY-MM-DD'. A maximum is a number of months. */

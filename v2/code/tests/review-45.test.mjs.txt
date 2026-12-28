@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A repeat-offender term is an example and never a limit [accepted decision A02 of December 26, 2026; readers brief § 5; findings D04 and D05].
    42 Pa.C.S. § 9714(a)(2): at least 25 years after two or more earlier crimes of violence. (a.1): a maximum of twice the minimum, so 50 years at 25. (e): the court may impose more. Life without parole is the court's own choice, if 25 years is not enough to protect the public safety.
    42 Pa.C.S. § 9718.2(a)(1), (b): at least 25 years after one listed sexual offense, and twice that as the maximum. (d): a greater sentence is not ruled out. It has no such choice of life.

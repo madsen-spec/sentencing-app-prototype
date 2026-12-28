@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The built app behind Capacitor's own bridge scripts: WebKit as iPhone and iPad, Chromium as Android. A stand-in answers for the Swift and Java side,
    so this checks what the page asks of the phone and what it does with the answers. It is not a device: share sheets, haptics and keyboards are only recorded.
    Needs a fresh `npm run build`. usage: node tests/native.mjs [ios|android] [only-regex]   With no system, both run side by side. */
@@ -7,6 +7,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { ADDRESS } from '../src/app/issue/address.js';
 const sys = process.argv[2],
   only = new RegExp(process.argv[3] || '.'),
   ios = sys === 'ios';
@@ -19,7 +20,15 @@ if (!sys) {
   process.exit(codes.some(Boolean) ? 1 : 0);
 }
 const pw = await import('playwright'),
-  T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+  T = {
+    '.html': 'text/html',
+    '.js': 'text/javascript',
+    '.mjs': 'text/javascript',
+    '.css': 'text/css',
+    '.woff2': 'font/woff2',
+    '.wasm': 'application/wasm',
+    '.json': 'application/json',
+  };
 /* /host shows the app in a frame, so the room for the page can shrink while the screen keeps its size. That is what a keyboard does on a tablet. */
 const HOST =
   '<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0}iframe{border:0;display:block;width:100vw;height:100vh}</style><iframe src="/"></iframe>';
@@ -139,6 +148,7 @@ const phone = ({ ios, plugins, store, bars, scale, fails, files }) => {
     'Share.share': async o => {
       await wait(15);
       if (N.cancel) throw new Error('Share canceled');
+      if (!o.files) return void N.shared.push({ title: o.title, text: o.text });
       N.shared.push(
         ...o.files.map(u => {
           const k = u.replace('file:///data/', ''),
@@ -649,7 +659,7 @@ test('each system is told the truth about its backup, and a phone is not told of
     t,
     ios ? /A device backup may include them\./ : /They are not in its backup and do not move to a new device\./,
   );
-  assert.match(t, /no server, and it sends nothing you type or choose\./);
+  assert.match(t, /no server, and on its own it sends nothing you type or choose\./);
   assert.match(
     t,
     /stay in the app and end when the app closes\. The phone can close the app while you use another one\./,
@@ -812,6 +822,64 @@ test('a message stays clear of the system bar on a tablet', async () => {
       innerHeight,
     ]);
   assert.ok(low <= room - bar, `${low} of ${room}`);
+  await close(p);
+});
+
+test('a report of an issue goes to the share sheet as text, and stays when that is closed', async () => {
+  const p = await open(),
+    box = p.locator('dialog.issue');
+  await p.locator('.ages [aria-label="Report an issue"]').click();
+  await box.getByLabel('What happened?').fill('Something is off.');
+  await cancel(p, true);
+  await box.getByRole('button', { name: 'Keep and share' }).click();
+  await box.getByText('The report was not shared. It is still on this device.').waitFor();
+  assert.equal(await box.locator('.is-kept li').count(), 1);
+  assert.match(await p.evaluate(() => window.__phone.store.issues), /Something is off/);
+  await cancel(p, false);
+  await box.getByRole('button', { name: 'Share', exact: true }).click();
+  await box.getByText('The report was handed over. It is still on this device.').waitFor();
+  assert.deepEqual(await phoneHas(p), { files: [], folders: [] });
+  await close(p);
+});
+test('a report goes to the mail app as one link, and the phone has kept it before that', async () => {
+  const p = await open(),
+    box = p.locator('dialog.issue'),
+    long = 'Off by + 1 & more, 100% '.repeat(150).trim();
+  await p.evaluate(() => {
+    window.__mails = [];
+    addEventListener(
+      'click',
+      e => {
+        const a = e.target.closest?.('a[href^="mailto:"]');
+        if (a) window.__mails.push({ href: a.href, kept: window.__phone.store.issues || '' });
+      },
+      true,
+    );
+  });
+  await p.locator('.ages [aria-label="Report an issue"]').click();
+  await box.getByText('Something does not work').click();
+  await box.getByLabel('What happened?').fill(long);
+  await box.getByRole('button', { name: 'Keep and email' }).click();
+  await box
+    .getByText('Your mail app should open with the report. It is sent only when you press Send there.')
+    .waitFor();
+  await box.locator('.is-kept summary').click();
+  const [mail, ...more] = await p.evaluate(() => window.__mails),
+    shown = await box.locator('.is-kept pre').textContent(),
+    u = new URL(mail.href);
+  assert.equal(more.length, 0);
+  assert.ok(mail.kept.includes(long), 'kept before the mail app opens');
+  assert.equal(u.pathname, ADDRESS);
+  assert.equal(u.searchParams.get('subject'), 'Colloquy issue: Something does not work');
+  assert.equal(u.searchParams.get('body').replace(/\r\n/g, '\n'), shown);
+  /* The page stays where it was. */
+  assert.equal(await p.locator('.tabs').count(), 1);
+  assert.equal(await box.getByLabel('What happened?').inputValue(), '');
+  await box.getByRole('button', { name: 'Email', exact: true }).click();
+  await p.waitForFunction(() => window.__mails.length === 2);
+  /* Two presses, two links, and nothing else left the app. */
+  assert.deepEqual(p.away, [mail.href, mail.href]);
+  p.away = [];
   await close(p);
 });
 

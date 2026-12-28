@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the readers' review asked of Court view: which side it shows, one step to the totals and back to the same charge, a list whose boxes have short names, sources that open by themselves, and a way back from an edit. */
 import { demo, seed, toPlea, charge, AGG, DUI, RETAIL } from './kit.mjs';
 const flat = t =>

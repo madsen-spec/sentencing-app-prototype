@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { fresh, openWaiting, sameWork, state, toast, useStore, waitsFor } from '../store.js';
 import { caseView, nb } from '../model.js';

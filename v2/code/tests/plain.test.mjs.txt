@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The client summary's own sentences, kept in content/plain.json: one for every rule that can reach that sheet, and no figure the rule does not state. */
 import { test, assert, server, M, rules, list, mk, fs, done, RANK } from './setup.mjs';
 import { ownLines } from '../src/engine/unlisted.mjs';

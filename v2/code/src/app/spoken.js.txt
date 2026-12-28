@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a screen reader says where the eye takes a thing from its place on the page: which side of the case, which original count, which score, and every figure in whole words with its unit. */
 import { aloud, cellWords, chargesOf, gradeText, linesOf, listOf, needs, tidyDesc, wordsOf } from './model.js';
 import { scopeLine } from './ended.js';

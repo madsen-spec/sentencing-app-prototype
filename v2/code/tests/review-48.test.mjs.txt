@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A05 of the accepted decisions of December 26, 2026: prior scores by count.
    An earlier conviction is left out of a count's score only with a reason. The page says which earlier conviction raised a grade or a maximum and which one only established a status, and each count is scored again by itself. Where § 6105 leaves it open which one is left out, both scores stand.
    204 Pa. Code § 303a.13(b): only the most serious group that remains is counted. 4 is two or more crimes of violence. 3 is one crime of violence, two or more serious crimes, or three or more other felonies. 2 is one serious crime, one or two other felonies, or three or more misdemeanors. 1 is one or two misdemeanors.

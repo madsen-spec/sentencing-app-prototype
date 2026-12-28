@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 5 of the repair list of December 26, 2026 [D07, U05]. On the forms themselves: each private answer and each event that changes takes the checks off both sides, a form that is left without Save changes nothing, and court view never says what the private fact was. */
 /* December 27, 2026: an item of a list in Court view is a checkbox with a short name (52-court.mjs), so these tests look for aria-checked where they looked for aria-pressed. */
 import { weapon, seed, kept, toPlea } from './kit.mjs';

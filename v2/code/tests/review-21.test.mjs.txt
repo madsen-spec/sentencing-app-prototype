@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 21 [B01, D10, C01, C02, C03, C06]. A search says what it still has to know, and it never chooses a line by itself. The screens are followed in tests/review-ui/21-search.mjs.
    The figures below come from the statutes and the Commission's printed table, not from the app:
    75 Pa.C.S. § 3803(a)(1), (b)(1), (b)(4), (b)(5)(i): a second offense is an ungraded misdemeanor for general impairment and a first-degree misdemeanor for the highest rate, for drugs and for a refusal, and a passenger under 18 makes a first or second one a first-degree misdemeanor.

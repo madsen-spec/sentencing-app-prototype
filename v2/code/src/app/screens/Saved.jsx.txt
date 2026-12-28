@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What follows after the private answers were saved: how many, and the way to what they brought. */
 import { useEffect } from 'preact/hooks';
 import { state as live, useHeld } from '../store.js';

@@ -1,4 +1,4 @@
-# Colloquy, test version 0.2.1
+# Colloquy, test version 0.3.0
 
 > A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. It gives the sentencing guideline range, the maximum, any mandatory minimum and the fine for a charge, and what a conviction does to firearms, driving, licenses, immigration status, work and more. Draft: an AI tool drafted the rules, the wording and the code, and no attorney has approved the rules. Every case is made up. Not legal advice.
 

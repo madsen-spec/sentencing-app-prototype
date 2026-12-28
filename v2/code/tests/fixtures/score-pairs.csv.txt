@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 # The offense gravity score and prior offense group that the Commission prints for each line, copied from its four lists, in the order of the page.
 #
 # Read twice from the official files: by the reviewer (evidence file 05-score-pairs.csv, December 25, 2026) and again on December 25, 2026 by the position of each word on the page. All 2746 pairs agree.

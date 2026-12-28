@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a change in the law does to a case, in words for the screen, the reports and the client. engine/currency.mjs compares the days, rules/changes.json names the changes and their sources.
    Nothing here says that the law is current. What it can say is how old this copy is, which known changes it holds, and which day is missing. */
 import { checked, longDate } from './data.js';

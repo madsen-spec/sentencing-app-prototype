@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 15 [A08, K4.2]. Drug diversion and federal benefits. Every expected value was worked out by hand from the authority named with it.
    Probation without verdict, 35 P.S. § 780-117: a guilty or no contest plea to a nonviolent offense under the Drug Act, dependency proved by the testimony of a trained physician or psychologist, and none of the
      six bars in (1). Bar (vi) reaches a person who “is charged with violating clause (14), (30) or (37).” The probation cannot be longer than the maximum for the offense. It is available once, (3).

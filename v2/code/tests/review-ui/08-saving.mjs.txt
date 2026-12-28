@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 8 [D07, D16]. Two windows of one browser write to one store, and a later version of the app opens an old case. Every barrier is one that the test controls (windows.mjs). */
 import { charge, demo, seed, kept, toPlea, AGG, THEFT, RETAIL } from './kit.mjs';
 import * as W from './windows.mjs';
@@ -464,7 +464,7 @@ export default ({ test, open, tab, row, court, url, assert, close, keepIt, pdf, 
     const t = await words(p, '.sheet');
     assert.match(
       t,
-      /This case was saved on [A-Z][a-z]+ \d+, \d{4} with version [\d.]+, and the list or the rules changed since\./,
+      /This case was saved on [A-Z][a-z]+ \d+, \d{4} with version [\d.]+(?:-dev)?, and the list or the rules changed since\./,
     );
     assert.match(t, /Retail theft[\s\S]*Offense gravity score\s+Before\s+7\s+Now\s+8/i);
     assert.match(t, /Standard range\s+Before\s+Minimum 1 to 4 months\s+Now\s+Minimum 2 to 5 months/i);

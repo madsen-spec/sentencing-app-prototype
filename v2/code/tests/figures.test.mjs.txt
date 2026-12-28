@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Attempts, minimums that turn on a fact, notes on single lines, and totals that say what they leave out. */
 import { test, assert, fs, server, M, list, mk, byCite, done } from './setup.mjs';
 const N = await server.ssrLoadModule('/src/engine/notes.mjs'),

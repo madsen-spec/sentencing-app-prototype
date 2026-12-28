@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Builds the public test site into dist-site/, and a set of files to hand to a reviewer who cannot open links into dist-upload/.
    Run `npm run build:web` first. usage: node tools/site.mjs
    Nothing about the law is written here. Every figure, note and rule on the pages is printed by the app's own code, and every screen is walked through in the built app.

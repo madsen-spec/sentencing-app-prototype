@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 24 [C09]. Numbers read one way everywhere. 53 to 71 months is 4 years 5 months to 5 years 11 months, never 4.4 to 5.9 years. Ninety days stay ninety days.
    Every expected value was worked out by hand.
    The sample: 48 + 4 + 1 = 53 and 60 + 7 + 4 = 71 months. 53 = 4 × 12 + 5. 71 = 5 × 12 + 11.

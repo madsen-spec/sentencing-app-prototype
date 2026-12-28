@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The client summary, read one page at a time [accepted decisions A01, A02, A03, A07, A08, A09, B06 and B11 of December 26, 2026; findings P01 and P02; §§ 1 to 3 of the readers brief].
    A reader who stops at the bottom of page one, or who holds only page two, has to know what every number counts and what it assumes.
    The figures were worked out by hand. The reports' example, prior record score 1: aggravated assault, OGS 18, 48 to 60 months, 20 years, up to $25,000; second DUI at the highest rate, OGS 9, 4 to 7 months, 5 years, 90 days, $1,500 to $10,000; retail theft over $1,000, OGS 7, 1 to 4 months, 7 years, up to $15,000. At the same time that is 48 to 60 months and 20 years; one after another 53 to 71 months and 32 years; the fines are $1,500 to $50,000.

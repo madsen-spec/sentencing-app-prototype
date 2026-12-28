@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A count whose line and whose entered history do not fit each other (engine/dui-lines.mjs). It has no figure anywhere until the lawyer settles which one is wrong, and nothing is changed for them.
    What does not turn on the number of the offense stays: every rule that both readings bring, and the figures of the other charges.
    Unlike a count that the day of the offense closes (currency.js), it has its law in this app. So the rules, the questions and the duties of the charge as filed are still there. */

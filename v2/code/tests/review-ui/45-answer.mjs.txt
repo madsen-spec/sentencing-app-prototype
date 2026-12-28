@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 10 on the screen, the page of one charge and Court view: every result stands as one block with its own range, minimum, maximum and fine [C07], the scale waits behind its name [C02], the parts of a long page are one tap away and an edit says what it changed [C03]. */
 import { demo, seed, kept, charge, weapon, AGG, DUI, RETAIL, THEFT } from './kit.mjs';
 const flat = t =>

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 9 [D01, D02, U04]. A finding that changes the gravity score is a question on the charge, near the figure it changes. Until it has an answer, both results are on every screen. */
 import { demo, charge, seed, kept } from './kit.mjs';
 const BURGLARY = 397, // § 3502(a)(4), F-2, OGS 8

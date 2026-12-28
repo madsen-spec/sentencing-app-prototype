@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Does the law in this copy cover the day that decides?
  *
  * rules/changes.json names every known change in the law that touches the app: the first day of the later law, the event whose day decides, which text this copy holds, and the lines and rules it reaches.

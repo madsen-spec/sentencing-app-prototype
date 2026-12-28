@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 5 of the repair list of December 26, 2026 [D07, U05]. A check on the plea page rests on every fact that the advice rests on. An answer about the person, an arrest, a listing, a custody case, a gun or an order takes the checks off both sides, as a term or a count already did. The court view says that a fact changed and never which. */
 import { test, assert, server, M, Plea, charge, caseOf, strings, flat, done } from './review/kit.mjs';
 const at = f => server.ssrLoadModule('/src/app/' + f),

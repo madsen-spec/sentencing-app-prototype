@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The screens a reviewer should see, in the order a lawyer would meet them. tools/site.mjs walks through each list in one window, takes the pictures and writes down what a screen reader is given.
    how: the way there. look: what to judge. sel: the part of the page that is pictured and described. words: a smaller part to describe. parts: how many pictures, each one screenful further down. few: how many lines of a long list are written down. */
 const search = (p, q) => p.fill('input[type=search]', q),

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The tier that 42 Pa.C.S. § 9799.14 gives an offense, with each paragraph's own exceptions.
  * Section 9718.2 (repeat sexual offenders) and § 9718.5 (added probation) reach only “an offense set forth in section 9799.14,” so a whole section of Title 18 is never enough:
  * § 2904 leaves out a parent, guardian or other lawful custodian, and § 3124.2 is listed subsection by subsection, without (a.6).

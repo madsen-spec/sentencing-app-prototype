@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The app in real browser engines: WebKit (iPhone, iPad) and Chromium (Android). Needs a fresh `npm run build`.
    usage: node tests/ui.mjs [webkit|chromium] [only-regex]   With no engine, both run side by side. PAGES=2 opens fewer pages at a time, for a busy computer.
    DIST=dist-web runs it on the public test version (npm run build:web), with the tests of its line at the top and of the browser's Back.
@@ -980,7 +980,13 @@ test('every guide page opens, and links go only to official pages, each in a tab
   assert.ok(n > 15);
   for (let i = 0; i < n; i++) {
     await rows.nth(i).click();
-    await p.waitForSelector('.sheet');
+    await p.waitForSelector('.sheet, dialog.issue');
+    /* “Report an issue” is a window of its own (tests/review-ui/54-issue.mjs). */
+    if (await p.locator('dialog.issue').count()) {
+      await p.keyboard.press('Escape');
+      await p.waitForSelector('dialog.issue', { state: 'detached' });
+      continue;
+    }
     for (const [h, rel, target] of await p.$$eval('.sheet a', a => a.map(x => [x.href, x.rel, x.target]))) {
       hosts.add(new URL(h).host);
       assert.match(rel, /noopener/);
@@ -1394,7 +1400,7 @@ const WALK = [
   [
     'dates and changes in the law',
     async p => {
-      await p.locator('.ages button').click();
+      await p.locator('.ages .link').click();
       await p.waitForSelector('.sheet');
       await p.locator('.sheet .fold', { hasText: 'Changes still ahead' }).click();
     },
@@ -1527,11 +1533,18 @@ function audit(big) {
         r.width > 1.5 &&
         r.height > 1.5 &&
         s.visibility !== 'hidden' &&
+        /* What a closed fold holds has a place and no picture. The licenses of the parts by others are shown word for word. */
+        e.checkVisibility() &&
+        !e.closest('.parts') &&
         !e.closest('[inert]') &&
         !e.closest('[aria-hidden=true]')
       );
     };
-  const top = document.querySelector('.sheet') || document.querySelector('.court') || document.body,
+  const top =
+      document.querySelector('dialog[open]') ||
+      document.querySelector('.sheet') ||
+      document.querySelector('.court') ||
+      document.body,
     all = [...top.querySelectorAll('*')].filter(seen),
     id = e =>
       e.tagName.toLowerCase() +
@@ -1675,7 +1688,11 @@ function audit(big) {
           more.position === 'absolute' && more.content !== 'none' && parseFloat(more.top) < 0
             ? -2 * parseFloat(more.top)
             : 0,
-        h = q.height + grow,
+        /* A place for the thumb that goes on under the button counts only where a tap there does reach it. */
+        under =
+          more.position === 'absolute' && more.content !== 'none' && more.top === '0px' ? parseFloat(more.height) : 0,
+        there = under > q.height && document.elementFromPoint(q.x + q.width / 2, q.y + under - 1.5),
+        h = there && e.contains(there) ? under : q.height + grow,
         w = q.width + grow;
       if (e.matches('a.cite, .link, .more') && !e.matches('.cites a')) {
         if (h < 24) out.push('small target ' + Math.round(w) + 'x' + Math.round(h) + ': ' + id(e));

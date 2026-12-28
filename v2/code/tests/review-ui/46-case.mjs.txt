@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 10 on the Case screen: private answers stay closed, what is new after them is one tap away, and finished tasks step back while a running clock never does [C04]. A charge leaves the offer from its own row, and what that does not end is said there [C06]. In two columns both show the same side and say which charges they speak of [C08]. */
 import { demo, seed, kept, charge, AGG, DUI, RETAIL } from './kit.mjs';
 const flat = t =>

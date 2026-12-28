@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Runs a function on a copy of the app that is changed only in memory, or on another folder, in a thread of its own. The engine’s files keep what they know on the global object, so two versions of the app cannot share a thread.
      await apart({ edits: [{ file, from, to }] }, async (reader, id) => …, 595)
    run gets the reader of tools/words.mjs, then the arguments. It travels as text, so it sees nothing else from where it was written. An import() in it starts from this folder. */

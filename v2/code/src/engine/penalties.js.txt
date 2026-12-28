@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Per-charge statutory reference, independently maintained from the Commission's keyed data.
  * No sentence prediction, cross-charge totals, storage, or requests. */
 (function(root,factory){var api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SGPenalties=api;}(typeof globalThis!=='undefined'?globalThis:this,function(){

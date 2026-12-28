@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The questions that a rule about work, a license, a health care program, a drug charge or immigration waits for, and for whom they matter. questions.js takes the questions in, and model.js puts them on the charge. The answers are read in src/engine/work.mjs, src/engine/diversion.mjs, src/engine/removal.mjs and src/engine/qualifying.mjs. */
 import { HEALTH } from './areas.js';
 import { subjectOf } from '../engine/consequences.mjs';

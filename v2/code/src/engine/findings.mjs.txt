@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The findings that change an offense gravity score, each as a fact of the count.
  *
  * The listing gives every line a score. Some facts raise it: 204 Pa. Code § 303a.3(b). The court decides them at sentencing, by a preponderance of the evidence, § 303a.3(b)(1).

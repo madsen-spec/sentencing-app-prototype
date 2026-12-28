@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The “Immigration test” of item 10 [E07, R14]. Every expected value was worked out by hand from the authority named with it.
    An aggravated felony, 8 U.S.C. § 1101(a)(43):
      (G) a theft offense, including receiving, and (R) an offense relating to counterfeiting or forgery, need a term of imprisonment of at least one year. So do (F) and (S).

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What was left of three accepted decisions of December 26, 2026, on the screens: the records to ask for beside the earlier DUI matters [A03], the private questions on detention and removal [A07],
    and who received a notice, in what form and with what proof [A09]. The words themselves are read in tests/review-52.test.mjs. */
 import { THEFT, DUI, charge, demo, kept, seed } from './kit.mjs';

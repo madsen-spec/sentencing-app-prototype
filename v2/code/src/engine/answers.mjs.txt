@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What an answer in the app does to a rule that waits for it. A rule names its question in metBy, and the entry here reads the answer from the charge, the case or the person.
  *
  * Each entry returns { answer, why, cite, needs }:

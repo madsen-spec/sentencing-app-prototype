@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 3 of the repair list of December 26, 2026: duties that run before any conviction. The clock [D16, D17, D18], one notice for each event [D08], schools and educators [Z06], people in care [Z07], the door of a child-care center [K5-3] and the two dates of the custody form [K3-3].
    The dates and hours were worked out by hand. 23 Pa.C.S. § 6344.3(g), (h). 24 P.S. §§ 1-111(j)(4), 2070.1b, 2070.9a(c). 35 P.S. §§ 10225.701, .704, .706. 55 Pa. Code § 3270.32(c). Pa.R.Civ.P. 1915.3-2(a). */
 import { test, assert, M, server, charge, caseOf, everywhere, nowhere, pages, flat, done } from './review/kit.mjs';

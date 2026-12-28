@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 of the repair list of December 26, 2026 [D03, D04, D19]. Two results that are both established stand together on Case, in Court view and in what is read aloud, before each of them alone and before the ordinary figures.
    The figures are worked out by hand at the top of tests/review-27.test.mjs. */
 import { charge, demo, seed } from './kit.mjs';

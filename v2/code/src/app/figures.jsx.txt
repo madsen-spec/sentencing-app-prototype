@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The figures that are read with the range. They stand right under it, with the same names on the charge page and in Court view. The rules behind them come further down the page. */
 import { aloud, altText, altsOf, floorsBeside, maxLine, nb, rangeAltName, rangeAltText, rcBarred } from './model.js';
 import { doubtOf, eitherOf } from '../engine/scenarios.mjs';

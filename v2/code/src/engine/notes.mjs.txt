@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Notes on single lines of the listing.
  * key marks a note that changes a figure or a grade, so the short report prints it too. whole marks one that says nothing about an attempt. */
 import { Limits, Logic, analyze, entry, getIndex, makeRow, setBy } from './index.mjs';

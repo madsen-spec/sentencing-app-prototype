@@ -1,8 +1,8 @@
-﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.3.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Colloquy: overview for a reviewer
 
-This page describes a test version of an app and asks for a critical review of it. It is for a person who wants the facts before trying the app, and for an AI tool that reads pages more easily than it runs them. The figures, screens, examples and rules in these pages were printed by the app’s own code, version 0.2.1, so they match what the app shows.
+This page describes a test version of an app and asks for a critical review of it. It is for a person who wants the facts before trying the app, and for an AI tool that reads pages more easily than it runs them. The figures, screens, examples and rules in these pages were printed by the app’s own code, version 0.3.0, so they match what the app shows.
 
 **Status: draft.** An AI tool drafted the rules, the wording and the code. No attorney has approved the rules or the wording. “Colloquy” is a working name. Every case in these pages is made up. Nothing here is legal advice or an official calculator, and nothing here comes from a court or government office. Do not use it in a real case.
 
@@ -50,9 +50,16 @@ This web version runs the same code as the phone app. The iPhone and Android pro
 - Pennsylvania acts of 2026 were read through No. 119, dated November 23, 2026. A later act is not in the app. These pages do not list the acts that were read.
 - The sources cited for the rules were opened and read while the rules were drafted, nearly all of them on or before December 23, 2026. [The rules index](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/) states any exceptions, and says what each area leaves out. The app has the same list under Guide, Sources and limits.
 
+## What changed since 0.2.1
+
+0.2.1 stood at this address before, for some hours on December 27, 2026. No rule, figure or source changed since then. A case kept in 0.2.1 opens here as it was. If you used 0.2.1 in this browser, close every window of the app once. Until then the old version can come back when there is no connection, and it does not know the reports below, so it does not erase them.
+
+- **Report an issue.** A small flag stands on every screen, in every sheet and on the page after an error. It opens a form that names the screen, the version, the browser and system, and the size of the window and the text. It never names the case. “Keep and email” opens your own mail app with the report, and nothing is sent until you press Send there. The report can also stay on the device, or be shared by hand. The line of the open charge goes in only when you tick it. “Erase saved data” takes the reports out with the cases.
+- **Small phones.** On the smallest screens the head of a sheet is lower, so more of the text fits under it.
+
 ## What changed since 0.2.0
 
-0.2.0 stood at this address before. Reviews of it on December 26, 2026, made with AI tools, found wrong results. If you tried 0.2.0, do not rely on what it showed. A case kept in 0.2.0 opens here, and the app names each figure that changed. Tests and comments in the code carry the numbers of those reviews, such as “D01,” and of wording that was chosen that day, such as “A02.” Neither means that an attorney approved anything. The reviews themselves are not among these pages.
+0.2.0 stood at this address until December 27, 2026. Reviews of it on December 26, 2026, made with AI tools, found wrong results. If you tried 0.2.0, do not rely on what it showed. A case kept in 0.2.0 opens here, and the app names each figure that changed. Tests and comments in the code carry the numbers of those reviews, such as “D01,” and of wording that was chosen that day, such as “A02.” Neither means that an attorney approved anything. The reviews themselves are not among these pages.
 
 - **A court ruling and a later answer.** In 0.2.0 a saved ruling still brought life in prison after the answer was changed to No, on the screen and in all three reports. Now the app names the conflict and gives no repeat-offender figure until it is settled.
 - **A filed DUI and the history.** A line for a second or third offense that does not fit the earlier cases you entered shows no figure until the two agree.
@@ -80,6 +87,12 @@ The first test version, 0.1.1, is still at [its old address](https://madsen-spec
 - **Dates.** 60 dated changes in the law are in the app. Each goes by the event that counts, such as the offense, the plea or the sentence.
 - **Keeping and erasing.** New work stays in its window until someone chooses Keep. Two windows cannot overwrite each other in silence. The app checks an erasure before it reports one.
 - **The reports.** Page one holds the answer and what it rests on. Every page names the side and the version and says that it is a test. Before a PDF is made, the app shows what will be in it. The client summary can be saved here to look at, but not shared.
+
+Known to be wrong, and not repaired yet:
+
+- **Two counts with the same maximum.** Where a repeat-offender term of 25 years could go on either of two counts, the app puts it on the one that was entered first. So the order of entry can change the combined minimum. In one made-up case the consecutive minimum is 31 years or 26. Which count should carry the term is a question for an attorney.
+- **A notice that was given late.** Once the day of a 72-hour or childcare notice is entered, the client summary can leave the notice out, even if it was late or its proof is missing.
+- **The day of the offense.** A day in the future, or after the arrest, brings figures and no warning.
 
 Known to be unfinished:
 

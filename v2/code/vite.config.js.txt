@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { defineConfig } from 'vite';
@@ -70,7 +70,12 @@ export default defineConfig(({ mode }) => ({
   base: './',
   publicDir: mode === 'web' ? 'web/app' : 'public',
   resolve: { alias: { html2canvas: '/src/app/empty.js', canvg: '/src/app/empty.js', dompurify: '/src/app/empty.js' } }, // jsPDF options this app does not use
-  plugins: [engine, versionsPlugin(import.meta.dirname), preact(), ...(mode === 'web' ? [webTest] : [])],
+  plugins: [
+    engine,
+    versionsPlugin(import.meta.dirname),
+    preact(),
+    ...(mode === 'web' ? [webTest] : []),
+  ],
   /* Only the web version has an address where it can ask for a newer copy (src/app/update.js). */
   define: {
     __WEB_TEST__: JSON.stringify(mode === 'web'),

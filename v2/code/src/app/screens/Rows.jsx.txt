@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The charges on Case, row by row: taking one out, putting it back where it stood, and what comes after an offer was copied. */
 import { flushSync } from 'preact/compat';
 import { Trash2 } from 'lucide-preact';

@@ -1,4 +1,4 @@
-﻿Test version 0.2.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.3.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Every main screen
 
@@ -6,7 +6,7 @@ One made-up case on a phone, from the first search through the plea colloquy and
 
 The case is aggravated assault, a loaded firearm carried by a person barred from having one, and a second DUI, with a prior record score of 2. [The Three counts example](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/three-counts/) adds a deadly weapon, so its figures are higher.
 
-The pictures were taken from the running app, version 0.2.1, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.
+The pictures were taken from the running app, version 0.3.0, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.
 
 The text under each phone picture is what the app gives a screen reader, so it can stand in for the picture. It leaves out the bar at the bottom, which moves between Charges, Case, Matrix and Guide. The matrix is written out as a table. A word such as “button” or “heading” at the start of a line names the kind of element. The iPad pictures and the dark one have no text.
 
@@ -217,7 +217,7 @@ article
     paragraph: Standard range for the minimum
     paragraph: 60 to 72 months
     paragraph: 5 to 6 years
-    paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
+    paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 0e88df88.
     term: Mandatory minimum
     definition: Depends on the facts
     term: Maximum
@@ -351,6 +351,7 @@ What a screen reader is given:
 dialog "Firearms"
   banner
     heading "Firearms" [level=2]
+    button "Report an issue"
     button "Close"
   paragraph: "Aggravated assault: Cause serious bodily injury"
   heading "Pennsylvania firearm rights" [level=3]
@@ -504,6 +505,7 @@ What a screen reader is given:
 dialog "Immigration"
   banner
     heading "Immigration" [level=2]
+    button "Report an issue"
     button "Close"
   paragraph: "Aggravated assault: Cause serious bodily injury"
   heading "Immigration" [level=3]
@@ -729,7 +731,7 @@ emphasis: 10 years 3 months to 12 years 6 months, with PRS 0
 text: or 124 to 151 months
 emphasis: 10 years 4 months to 12 years 7 months, with PRS 1
 text: If this score counts an earlier DUI conviction. Mandatory minimum 90 days It could be higher on the facts of charge 1. With one earlier crime of violence (charge 1, § 9714) Concurrent 10 years Consecutive 10 years plus 90 days With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 25 years Consecutive 25 years plus 90 days With a victim under 13 (charge 1, § 9718) Concurrent 5 years Consecutive 5 years plus 90 days With a victim of 13 to 15 (charge 1, § 9718) Concurrent 2 years Consecutive 2 years plus 90 days With a victim over 60 (charge 1, § 9717) Concurrent 2 years Consecutive 2 years plus 90 days With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) 1 year Ordinary fines $1,500 to $60,000 With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
-paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
+paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 0e88df88.
 heading "What can change the totals 8" [level=2]
   button "What can change the totals 8"
 heading "If convicted on every charge" [level=2]
@@ -767,6 +769,7 @@ What a screen reader is given:
 dialog "About the defendant"
   banner
     heading "About the defendant" [level=2]
+    button "Report an issue"
     button "Close"
   paragraph: For this case only. Ask these in private. A question mark means not asked, never no.
   text: Works or volunteers with children Or has or lives in a foster, adoptive or host home. Written notice can be due within 72 hours of an arrest.
@@ -980,7 +983,7 @@ emphasis: 10 years 3 months to 12 years 6 months, with PRS 0
 text: or 124 to 151 months
 emphasis: 10 years 4 months to 12 years 7 months, with PRS 1
 text: If this score counts an earlier DUI conviction. Mandatory minimum 90 days It could be higher on the facts of charge 1. With one earlier crime of violence (charge 1, § 9714) Concurrent 10 years Consecutive 10 years plus 90 days With two or more earlier crimes of violence (charge 1, § 9714) Concurrent 25 years Consecutive 25 years plus 90 days With a victim under 13 (charge 1, § 9718) Concurrent 5 years Consecutive 5 years plus 90 days With a victim of 13 to 15 (charge 1, § 9718) Concurrent 2 years Consecutive 2 years plus 90 days With a victim over 60 (charge 1, § 9717) Concurrent 2 years Consecutive 2 years plus 90 days With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) 1 year Ordinary fines $1,500 to $60,000 With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
-paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
+paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 0e88df88.
 heading "What can change the totals 8" [level=2]
   button "What can change the totals 8"
 heading "For this defendant" [level=2]
@@ -1024,7 +1027,7 @@ group "Charge 1, Aggravated assault, Cause serious bodily injury"
   heading "Aggravated assault Cause serious bodily injury" [level=1]
   paragraph: Standard range for the minimum
   paragraph: 60 to 72 months 5 to 6 years
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 0e88df88.
   term: Mandatory minimum
   definition: Depends on the facts
   term: Maximum
@@ -1230,7 +1233,7 @@ group "Total exposure"
   heading "Ordinary fines, added together" [level=2]
   paragraph: $1,500 to $60,000
   paragraph: With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 0e88df88.
   paragraph: "Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. One known change in the law took effect since then: Police animals of the Office of Attorney General, December 26, 2026. The statements it touches are marked. Confirm every figure before you use it in court."
 ```
 
@@ -1353,6 +1356,7 @@ What a screen reader is given:
 dialog "What the offer changes"
   banner
     heading "What the offer changes" [level=2]
+    button "Report an issue"
     button "Close"
   paragraph: As charged, beside the offer
   heading "Maximum" [level=3]
@@ -1396,7 +1400,7 @@ dialog "What the offer changes"
   text: As charged $1,500 to $60,000 Offer $1,500 to $35,000
   paragraph: "As charged. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): $2,500 to $65,000."
   paragraph: "Offer. With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804): $2,500 to $40,000."
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 04c2a832.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 0e88df88.
   heading "Consequences that change" [level=3]
   article
     heading "Work and public office" [level=4]
@@ -1415,7 +1419,7 @@ dialog "What the offer changes"
     paragraph: "Not listed with the offer: Firearm or explosive device: deportation ground at any sentence; Prohibited possession may be an aggravated felony at any sentence."
   paragraph: "Draft rules, not yet approved by an attorney. No change: firearms; driving; sex-offense registration; professional licenses; record clearing. Same subjects, but not all the same rules: family, housing and civic life; programs and supervision. A rule that is not listed is not a promise that nothing follows."
   button "Remove the offer"
-  paragraph: "Firearms: persons not to possess: Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach): removed from the offer. Filed charge 2 is out of the offer’s sentence. Check any earlier deadlines. Total exposure with the offer. Ordinary maximum 20 years concurrent, 25 years consecutive, unless an open fact applies. Guideline range for the minimum 60 to 72 months concurrent, 65 to 80 months consecutive, unless an open fact applies. Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. Mandatory minimum 90 days, unless an open fact applies. It could be higher on the facts of charge 1. Ordinary fines $1,500 to $35,000, unless an open fact applies."
+  paragraph
 ```
 
 ## Before a PDF is made {#preview}
@@ -1432,12 +1436,13 @@ What a screen reader is given:
 dialog "Check the PDF first"
   banner
     heading "Check the PDF first" [level=2]
+    button "Report an issue"
     button "Close"
   paragraph: Client summary
   paragraph: Not for a real client. In this test version you can save the summary to look at it, but not share it.
   paragraph: Review the selected details before saving or exporting. Previously downloaded copies remain separate.
   term: File
-  definition: TEST_Colloquy_Offer_Client-summary_v20261227-162935.pdf
+  definition: TEST_Colloquy_Offer_Client-summary_v20261227-194033.pdf
   term: Written for
   definition: The client
   term: Side
@@ -1598,6 +1603,7 @@ button "Appearance"
 button "Privacy and saved data"
 button "Sources and limits"
 button "Dates and changes in the law"
+button "Report an issue Send it by email, or keep it on this device"
 ```
 
 ## Prior record score helper {#score}
@@ -1614,6 +1620,7 @@ What a screen reader is given:
 dialog "Prior record score"
   banner
     heading "Prior record score" [level=2]
+    button "Report an issue"
     button "Close"
   paragraph: Count convictions, and qualifying juvenile adjudications, decided before this offense.
   text: "Group 4: crimes of violence Offenses listed in 42 Pa.C.S. § 9714(g)"
@@ -1658,14 +1665,16 @@ What a screen reader is given:
 dialog "Privacy and saved data"
   banner
     heading "Privacy and saved data" [level=2]
+    button "Report an issue"
     button "Close"
-  paragraph: Lookups run in this browser. The app has no account and no analytics, and it sends nothing you type or choose.
+  paragraph: Lookups run in this browser. The app has no account and no analytics, and on its own it sends nothing you type or choose.
   paragraph: "Fictional cases only. Use made-up facts: no real name, initials, docket number or other identifying fact. This browser can restore a session. Anyone with access to this browser profile may see what is kept. Saving a PDF makes a separate copy that erasing here cannot remove."
   heading "What is kept, and where" [level=3]
   list
     listitem: New work, recent charges and the last search stay in this window. A reload keeps them, and closing the window ends them. A browser that opens its last windows again can bring them back.
     listitem: Cases you keep stay on this device until you erase them, without a password or encryption of their own. A device backup may include them.
     listitem: "Also on this device: how the app looks, and the screen you were on while a kept case was open."
+    listitem: Reports of an issue stay on this device until you delete them. Each holds what you wrote and the facts about this copy that it shows. Nothing is sent by itself. A device backup may include them. An email with a report is sent from your own mail app to madsen@myeastonattorney.com. It shows your email address, and deleting the report here does not take the email back.
   heading "What is outside the app" [level=3]
   paragraph: Saving makes a separate copy outside this app. Erasing cases here does not erase downloads, backups or copies you shared.
   paragraph: This test version is a web page, so GitHub, which hosts it, records the internet address of each visitor. It does not receive what you type or choose. The app asks there whether a newer copy is out, and it keeps the day of the last answer in this browser. A browser may clear kept cases after a week without a visit. What you typed on the start page is apart from the app. “Start over” there erases it.
@@ -1687,6 +1696,7 @@ What a screen reader is given:
 dialog "Sources and limits"
   banner
     heading "Sources and limits" [level=2]
+    button "Report an issue"
     button "Close"
   paragraph: Colloquy covers Pennsylvania misdemeanors and felonies scored under the 8th Edition Sentencing Guidelines, for offenses on or after January 1, 2024.
   paragraph: Ranges, maximums, mandatory minimums and fines come from the Pennsylvania Commission on Sentencing’s published lists and the statutes named with each charge. The Commission has corrected 58 lines that the Pennsylvania Code still prints the old way. The app follows the corrections, and each of those lines says so. It leaves out two lines for the retail sale of ephedrine products, which the corrections take off the list.
@@ -1709,7 +1719,7 @@ dialog "Sources and limits"
     listitem: Programs and supervision. Unlawful towing, 18 Pa.C.S. § 7332, in effect since December 17, 2026, is here with its fines and the impoundment of a tow truck. The section states no grade and no jail term, so no score, no maximum and no general consequence is shown for it. Does not cover county ARD policies, treatment courts, county fees, monthly supervision fees, the smaller surcharges on other Vehicle Code violations (75 Pa.C.S. § 6506(a)(1), (8), (9)), merger of specific offense pairs, sentences run together across cases, or effects of a particular prior record. On a summary offense the only cost it names is the emergency medical services cost. Probation without verdict is shown as conditions to check, and no result says that a person qualifies for it. Restitution, and judgments for fines and costs, are covered under Family, housing and civic life. Record clearing covers sealing and expungement after a conviction, under 18 Pa.C.S. §§ 9122 to 9122.3. It does not cover charges that ended without a conviction, ARD, juvenile records, convictions in federal court or other states, or how to apply for a pardon.
     listitem: Work and public office. State licensing boards are under Professional licenses. Does not cover state troopers, sheriffs’ deputies, constables, judges’ pensions, taxi and limousine drivers, federal employment or security clearances, military service, or local hiring ordinances. Federal and out-of-state convictions are not mapped.
   paragraph: General information about Pennsylvania law, not legal advice. Using the app does not create an attorney-client relationship. Colloquy is not affiliated with or endorsed by the Pennsylvania Commission on Sentencing or any other government body.
-  paragraph: Test version 0.2.1
+  paragraph: Test version 0.3.0
   paragraph
 ```
 

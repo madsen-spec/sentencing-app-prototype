@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the first readings of the app found on December 24, 2026. Each point stays fixed. */
 import { test, assert, server, M, rules, list, mk, byCite, done } from './setup.mjs';
 const { JOBS } = await server.ssrLoadModule('/src/app/areas.js');

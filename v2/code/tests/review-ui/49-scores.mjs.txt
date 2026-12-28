@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A05 and A03 of the accepted decisions, on the screens. A score of its own asks for its reason right where it stands, the reason goes with it, and what has to be checked before a figure is used stands beside that figure.
    At a score of 2: the firearm charge is OGS 18, 60-72 months at 2, 36-48 at 0 and 48-60 at 1. */
 import { demo, seed, kept, charge, AGG, DUI, RETAIL } from './kit.mjs';

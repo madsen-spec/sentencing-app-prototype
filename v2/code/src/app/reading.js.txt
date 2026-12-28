@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A report as a page that can be read on a screen or aloud: the same words as the PDF in the same order, with its headings, lists and tables, in one column. report.js keeps the tree while it draws (doc.reading), so the two cannot say different things.
    screens/Reading.jsx shows it in the app. page() makes a whole web page of it, for the example files and the tests. There is no screen here. */
 

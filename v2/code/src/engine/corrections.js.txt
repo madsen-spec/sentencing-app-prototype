@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Figures and dates that the listed grade alone does not give, each read in the current statute on December 22, 2026.
  * Pure: it adjusts the penalty engine's result for the lines named here and touches nothing else.
  *  short  – the words the card shows      either – two possible limits and the fact that decides between them

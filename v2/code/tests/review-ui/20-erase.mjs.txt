@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 20 [D14, D11, D12, B09]. What the app keeps and where, what an erase leaves behind, and what a PDF shows before it is made. The profile of each test is a new one of the browser, so nothing of a real person is ever near. */
 import fs from 'node:fs';
 import { demo, weapon, seed, kept, charge, AGG, DUI, RETAIL } from './kit.mjs';
@@ -119,7 +119,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     const rows = () => b.locator('.sheet .line b').allInnerTexts();
     assert.deepEqual(await rows(), ['FIRST TEST']);
     await tab(a, 'Case');
-    await a.getByRole('button', { name: 'New case' }).click();
+    await a.getByRole('button', { name: 'New case', exact: true }).click();
     await add(a, '3921');
     await keepIt(a);
     await b.waitForFunction(() => document.querySelectorAll('.sheet .line').length === 2);

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The words for what waits for a person: one thing that two windows entered in two ways (merge.js), and a saved count that this version cannot calculate (saved.js). Nothing is chosen or changed here, and there is no screen. */
 import { basisOf, boardName, cap, charge, factsFor, nameOf } from './model.js';
 import { FLAGS, ROLES } from './areas.js';

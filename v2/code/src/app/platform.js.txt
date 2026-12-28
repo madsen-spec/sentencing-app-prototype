@@ -1,4 +1,4 @@
-/* Colloquy test version 0.2.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.3.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Everything that differs between a phone build and a browser. */
 import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
@@ -281,6 +281,47 @@ export async function clearShared(folder = '') {
 const LATER = 60000;
 const apple = () =>
   /iP(?:hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+/* The browser puts it with its downloads. */
+function toDownloads(blob, name) {
+  const url = URL.createObjectURL(blob),
+    a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return { how: 'saved' };
+}
+/* Whether a plain text goes to a share sheet: on a phone, and in Safari there. Any other browser saves it as a text file. */
+export const textSheet = () => native || (apple() && !!navigator.share);
+/* Hands a plain text over, such as the report of an issue. → 'shared', 'closed', 'saved' or 'failed' */
+export async function shareText(text, name) {
+  try {
+    if (native) await Share.share({ title: name, text });
+    else if (!textSheet()) {
+      const blob = new Blob([text + '\n'], { type: 'text/plain' });
+      return toDownloads(blob, name).how;
+    } else await navigator.share({ title: name, text });
+    return 'shared';
+  } catch (e) {
+    return e?.name === 'AbortError' || /cancel/i.test(e?.message || '') ? 'closed' : 'failed';
+  }
+}
+/* Every build of this copy can hand a link to the person's mail app. */
+export const canMail = true;
+/* A browser on Windows hands a link of more than about 2,000 characters to no other program, and says nothing. For the phones no limit is known. */
+export const LINK_MOST = native ? Infinity : 2000;
+/* Opens the mail app with a message that waits there for Send. No page learns whether one opened, so nobody is told that it did.
+   The start page shows the app in a frame that may load nothing else, and there Chromium put an error in the place of the app. So the window itself opens the link. */
+export function openMail(link) {
+  const a = document.createElement('a');
+  a.href = link;
+  a.target = '_top';
+  document.body.append(a);
+  a.click();
+  a.remove();
+}
 const unique = () => [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
 /* Hands a finished PDF over. A phone shows its share sheet, and so does Safari on an iPhone or iPad. Any other browser saves it with its downloads. Nothing is ever copied to the clipboard, and a share sheet that fails does not turn into a download by itself.
    → 'saved' in the downloads, 'shared', 'closed' without sharing, 'failed', or 'unwritten' when the phone did not take the file. left: true when a temporary copy is still on the phone. */
@@ -323,15 +364,7 @@ export async function sharePdf(doc, name, { download = false } = {}) {
         return { how: e.name === 'AbortError' ? 'closed' : 'failed' };
       }
   }
-  const url = URL.createObjectURL(blob),
-    a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-  return { how: 'saved' };
+  return toDownloads(blob, name);
 }
 /* Whether this browser opens a share sheet for a PDF, so the button can say so. */
 export const sheetHere = () => native || (apple() && !!navigator.canShare);
