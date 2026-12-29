@@ -169,6 +169,10 @@ export default [
       ['src/app/intake/Check.jsx', 'Each row that was read beside its page, to be confirmed or corrected.'],
       ['src/app/intake/Match.jsx', 'The line of the listing for each row, picked by a person, and the one transfer.'],
       ['src/app/intake/decisions.mjs', 'What has to be settled before a row can become a charge.'],
+      [
+        'src/app/intake/papers.mjs',
+        'Which papers a PDF holds, and which charge of a later paper is one that an earlier paper already has.',
+      ],
       ['src/app/intake/review.mjs', 'What was read, what a person entered in its place, and what is still open.'],
       ['src/app/intake/lines.js', 'Looks up the lines that fit a citation and a grade.'],
       ['src/app/intake/job.js', 'One scan from the first picture to the case. It lets go of everything at the end.'],
@@ -484,6 +488,21 @@ export default [
       ['tests/intake.test.mjs', 'What a person has to confirm before a scanned row can become a charge.'],
       ['tests/intake-check.test.mjs', 'The check of a scan, step by step, and the one transfer into a case.'],
       [
+        'tests/papers.test.mjs',
+        'A complaint, a hearing notice and a docket sheet in one PDF: each charge once, separate counts and cases apart.',
+      ],
+      [
+        'tests/papers-review.test.mjs',
+        'The same with misread characters, conspiracies and 150 files put together at random.',
+      ],
+      ['tests/papers-cases.test.mjs', 'Papers of two cases in one PDF, and sheets that are out of order.'],
+      ['tests/papers-steps.test.mjs', 'Rarer papers of two cases, and corrections and skipped lines in every order.'],
+      ['tests/papers-kit.mjs', 'What these tests share: small made-up documents, and a scan that gives them back.'],
+      [
+        'tests/about.test.mjs',
+        'The question about citizenship, and the explanations under the questions on guns and custody.',
+      ],
+      [
         'tests/intake-lines.test.mjs',
         'Which lines of the listing fit a scanned row, and that none is picked by itself.',
       ],
@@ -497,6 +516,7 @@ export default [
       ['tests/reader/memory.mjs', 'A device that refuses more memory ends the read with a message.'],
       ['tests/reader/node.mjs', 'Runs the reader without a browser, for the tests.'],
       ['tests/fixtures/complaint/make.py', 'Draws the made-up complaints.'],
+      ['tests/fixtures/complaint/packets.py', 'Draws made-up PDFs that hold several papers of one case, or of two.'],
       ['tests/fixtures/complaint/reference.py', 'Writes down what the reader finds on a computer.'],
       [
         'tests/issue.test.mjs',
@@ -593,6 +613,7 @@ export default [
         'tests/review-ui/55-simple.mjs',
         'The answer first on every main screen, and everything else still one tap away.',
       ],
+      ['tests/review-ui/56-about.mjs', 'About the defendant: citizenship, and the explanations on guns and custody.'],
     ],
   ],
   [

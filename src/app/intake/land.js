@@ -7,6 +7,8 @@ const go = (places, then) =>
     if (el) then?.(el);
   });
 export const land = (...places) => go(places);
+/* The same for a place that a keyboard would otherwise leave outside of what is seen. What is in view stays where it is. */
+export const reveal = (...places) => go(places, el => el.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
 /* The same for a place that can lie outside what is seen: the whole entry comes into view with the focus. */
 export const show = (...places) =>
   go(places, el =>

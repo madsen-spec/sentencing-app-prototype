@@ -133,7 +133,7 @@ const FLAGS = ['cdl', 'order', 'children', 'family', 'licensed', 'elder', 'publi
 export function personOf(v) {
   const p = {};
   for (const k of FLAGS) if (told(v[k])) p[k] = yes(v[k]);
-  if (told(v.citizen)) p.noncitizen = v.citizen === 'no';
+  if (told(v.citizen)) p.noncitizen = v.citizen === 'no' && 'not a citizen'; // the answers of areas.js, CITIZEN
   /* The case has one question for guns and a license to carry. One yes answers it. No needs both. */
   if (yes(v.firearm) || yes(v.permit)) p.gun = true;
   else if (v.firearm === 'no' && v.permit === 'no') p.gun = false;

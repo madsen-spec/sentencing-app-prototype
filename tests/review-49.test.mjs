@@ -321,8 +321,14 @@ test('A06: placement, RRRI, restrictive conditions, reentry supervision and rele
 });
 
 /* ---- B09 ---- */
-test('B09: a custody case asks today about proceedings and the household, for the lawyer in the accepted words and for the client in the same words with “your lawyer”', async () => {
-  assert.equal(flat(Asks.RISK_LEAD.custody), B09);
+/* Changed by hand on December 28, 2026: the accepted sentence was too short to be understood by itself. For the lawyer an explanation stands in its place, which still makes each of its points: today, the proceedings, the household, and a deadline for serving that is not the one for filing. The client's sheet is unchanged. */
+test('B09: a custody case asks today about proceedings and the household, for the lawyer with an explanation of the form and for the client in the accepted words with “your lawyer”', async () => {
+  const lead = flat(Asks.RISK_LEAD.custody.join(' '));
+  assert.match(lead, /Criminal Record\/Abuse History form/);
+  assert.match(lead, /served, which means given to every other party, and filed, which means given to the court/);
+  assert.match(lead, /Each step can have its own deadline/);
+  assert.match(lead, /needs to know today about custody proceedings and household changes/);
+  assert.doesNotMatch(lead, /Tell counsel/);
   const s = of(AGG, {
       profile: { family: true },
       now: '2026-12-25T12:00',

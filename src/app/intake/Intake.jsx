@@ -8,7 +8,7 @@ import { TOO_OLD } from './old.js';
 import { COMPLAINT, ended, markScan } from './open.js';
 import { Pages, comes } from './Pages.jsx';
 import { Check } from './Check.jsx';
-import { catalog } from './lines.js';
+import { begins, catalog } from './lines.js';
 import { Match, stays } from './Match.jsx';
 import { Busy, Frame, MOVED, openWindow } from './window.jsx';
 
@@ -75,9 +75,10 @@ function Intake({ job, begun, close, listen }) {
         identity: job.s.sure.person,
         counsel: job.s.sure.counsel,
         catalog: catalog(),
+        begins,
         runtime: reading.runtime,
         manifest: reading.manifest,
-        origins: Object.fromEntries(Object.entries(job.s.instead).map(([read, made]) => [made, read])),
+        origins: Object.fromEntries(Object.entries(job.s.review.instead).map(([read, made]) => [made, read])),
       });
       addReviewed(target, batch, job.leftOut().length);
       close({ added: true });

@@ -171,7 +171,11 @@ export default ({ test, open, tab, court, close, look, assert, url }) => {
       await p.waitForSelector('.sheet');
       /* A question nobody asked is never shown as a no. */
       for (const id of ['children', 'gun', 'noncitizen', 'family']) {
-        assert.equal(await ask(p, id, 'Not known').getAttribute('aria-checked'), 'true', id);
+        /* Citizenship has Yes, No and Unsure since December 28, 2026, and starts with none of them chosen. */
+        if (id === 'noncitizen')
+          for (const x of ['Yes', 'Unsure'])
+            assert.equal(await ask(p, id, x).getAttribute('aria-checked'), 'false', id + ', ' + x);
+        else assert.equal(await ask(p, id, 'Not known').getAttribute('aria-checked'), 'true', id);
         assert.equal(await ask(p, id, 'No').getAttribute('aria-checked'), 'false', id);
       }
       await ask(p, 'gun', 'Yes').click();

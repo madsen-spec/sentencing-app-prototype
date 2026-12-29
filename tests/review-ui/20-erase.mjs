@@ -551,7 +551,11 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     assert.match(t, /Prior record score\s+1, assumed, not confirmed/);
     assert.match(t, /Mandatory minimum\s+90 days/);
     assert.match(t, /The prior record score is assumed\. Nobody has checked it\./);
-    assert.match(t, /Someone who reads the PDF can learn or guess these: not a U\.S\. citizen, owns firearms\./i);
+    /* An answer of an earlier version meant both, so since December 28, 2026 nobody is called a noncitizen for it. */
+    assert.match(
+      t,
+      /Someone who reads the PDF can learn or guess these: not a U\.S\. citizen, or not sure, owns firearms\./i,
+    );
     assert.match(t, /Check who will receive it\./);
     assert.match(t, /Erasing cases here does not erase downloads, backups or copies you shared\./);
     await close(p);

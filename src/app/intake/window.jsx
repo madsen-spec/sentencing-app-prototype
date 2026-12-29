@@ -18,10 +18,12 @@ export function Busy({ say, at, of, onStop }) {
     stop.current.focus({ preventScroll: true });
     return () =>
       setTimeout(() => {
-        if (document.activeElement !== document.body && !document.activeElement?.matches('dialog')) return;
+        const free = () => document.activeElement === document.body || !!document.activeElement?.matches('dialog');
+        if (!free()) return;
         if (from?.isConnected && !from.disabled && from.closest('dialog.ci-dialog'))
-          from.focus({ preventScroll: true });
-        else land('.ci-foot .btn:not(:disabled)', '#ci-title');
+          return from.focus({ preventScroll: true });
+        /* The step that opens meanwhile may have put the focus where it belongs. */
+        setTimeout(() => free() && land('.ci-foot .btn:not(:disabled)', '#ci-title'), 20);
       });
   }, []);
   return (

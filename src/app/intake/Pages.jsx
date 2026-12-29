@@ -56,7 +56,7 @@ function Tile({ x, i, n, job, onCut, onRetake }) {
           {x.state === 'bad'
             ? x.why
             : x.state === 'long'
-            ? `Up to ${MOST} pages can be read at once. Choose a PDF with only the complaint.`
+            ? `Up to ${MOST} pages can be read at once. Choose a PDF with only the pages that list the charges.`
             : x.state !== 'ready'
             ? job.s.files
               ? 'Waiting for the reader…'
@@ -218,8 +218,9 @@ export function Pages({ job, where, inner }) {
         <div class="ci-narrow">
           {/* What is needed and where it goes come before the first picture. */}
           <p class="ci-lead">
-            <b>One criminal complaint against one person.</b> Every page, in order, up to {MOST} pages. Include the
-            first and the last page, both margins and anything written by hand.
+            <b>The criminal complaint of one case.</b> A hearing notice or a docket sheet can come with it: a charge
+            that several papers print is listed once. A docket sheet can also be read by itself. Add every page, in
+            order, up to {MOST} pages, with both margins and anything written by hand.
           </p>
           <p class="notice ci-where">{where}</p>
           {files ? (
@@ -263,7 +264,7 @@ export function Pages({ job, where, inner }) {
             <Way
               icon={FileText}
               name="Choose a PDF"
-              detail="One file with only the complaint"
+              detail="One file with the papers of one case"
               brief={items.length > 0}
               disabled={items.length > 0}
               onClick={() => file.current.click()}

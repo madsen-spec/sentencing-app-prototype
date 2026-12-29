@@ -1,8 +1,8 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useRef } from 'preact/hooks';
 import { dropDraft, edit, state as live, useDraft } from '../store.js';
 import { boardName, boards, hitsOf, nb } from '../model.js';
 import { victimsOf } from '../duties.js';
-import { ASK, FLAGS, JOBS, ROLES, SUBJECTS } from '../areas.js';
+import { ASK, CITIZEN, EARLIER_CITIZEN, FLAGS, JOBS, ROLES, SUBJECTS } from '../areas.js';
 import { rolesOf } from '../../engine/duties.mjs';
 import { risksOf } from '../../engine/risks.mjs';
 import { DraftSheet, Segmented } from '../ui.jsx';
@@ -46,6 +46,54 @@ function Ask({ f, value, onChange }) {
     </div>
   );
 }
+/* Citizenship: Yes, No or Unsure. None of them is chosen before it is asked. Here a question mark beside Unsure would be two words for one thing, so an answer is taken back with a line of its own. */
+function AskCitizen({ f, value, onChange }) {
+  const still = useStill(),
+    box = useRef(),
+    now = CITIZEN.find(x => x[2] === value);
+  return (
+    <div class="switch-row tri three" data-id={'ask-' + f.id} ref={box}>
+      <span>
+        <b>{f.q}</b>
+        <small>{nb(f.why)}</small>
+        {value === 'unsure' && (
+          <small class="now">Until you know, Unsure is treated like No: the immigration rules are shown.</small>
+        )}
+        {value === true && (
+          <small class="now">
+            {nb(
+              `This case was answered in an earlier version with “${EARLIER_CITIZEN}”. That still counts. Choose No or Unsure to make it exact.`,
+            )}
+          </small>
+        )}
+      </span>
+      <div>
+        <Segmented
+          label={f.q}
+          value={now ? now[0] : ''}
+          options={CITIZEN.map(x => x.slice(0, 2))}
+          onChange={(x, el) => {
+            still(el);
+            onChange(CITIZEN.find(o => o[0] === x)[2]);
+          }}
+        />
+        {value !== undefined && (
+          <button
+            type="button"
+            class="link"
+            onClick={() => {
+              tap();
+              onChange(undefined);
+              box.current.querySelector('[role=radio]').focus();
+            }}
+          >
+            Clear answer
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 /* The private questions about the person. Nothing changes until Save. at: the question to open at. from: the place it was opened from, which then says what was saved. */
 export function About({ onClose, at, from }) {
   const c = live.current,
@@ -67,7 +115,7 @@ export function About({ onClose, at, from }) {
       title="About the defendant"
       sub={`For this case${
         c.offer ? ', as filed and in the offer' : ' only'
-      }. Ask these in private. A question mark means not asked, never no.`}
+      }. Ask these in private. A question mark, or no choice, means not asked, never no.`}
       save={n ? `Save ${n} ${n > 1 ? 'answers' : 'answer'}` : 'Save'}
       draft="about-draft"
       onClose={() => {
@@ -85,10 +133,11 @@ export function About({ onClose, at, from }) {
     >
       <div class="group pad">
         {ASK.map(id => {
-          const f = FLAGS.find(q => q.id === id);
+          const f = FLAGS.find(q => q.id === id),
+            One = id === 'noncitizen' ? AskCitizen : Ask;
           return (
             <>
-              <Ask
+              <One
                 f={f}
                 value={p[id]}
                 onChange={t =>

@@ -161,7 +161,9 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     );
     await pick(p, '[data-id=facts-gun]', 'Charging paper on file', 'Information');
     await radio(p, '[data-id=facts-gun]', 'A license to carry', 'Yes').click();
-    await dayIn(p, '[data-id=facts-gun]', 'Sheriff’s notice about the license received').fill(day(-2));
+    await dayIn(p, '[data-id=facts-gun]', 'Date the sheriff’s notice ending the license to carry was received').fill(
+      day(-2),
+    );
     await save(p);
     await p.waitForTimeout(400);
     const c = await kept(p);
@@ -366,22 +368,23 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     await about(p);
     await ask(p, 'family', 'Yes').click();
     const part = '[data-id=facts-family]',
-      met = 'The first in-person contact with the custody court has happened',
+      /* The questions were put into plain words on December 28, 2026, on request. */
+      met = 'Has the person already appeared in person in the custody case?',
       field = name => dayIn(p, part, name);
     await radio(p, part, met, 'No').click();
-    assert.equal(await field('Day of the change to report').count(), 0);
-    await field('Day the custody papers were served on the person').fill(day(-2));
-    await field('Day set for the first in-person contact').fill(day(60));
+    assert.equal(await field('Date of the earliest change that has not been reported yet').count(), 0);
+    await field('Date the person was served with the custody papers').fill(day(-2));
+    await field('Date of the first appearance, if it is scheduled').fill(day(60));
     await save(p);
     /* Thirty days from service comes first, for both steps, and each step has its own row. */
     for (const id of ['custody-first-serve', 'custody-first-file'])
       assert.ok(flat(await row(p, id).innerText()).includes(long(day(28))), id);
     await about(p);
     await radio(p, part, met, 'Yes').click();
-    assert.equal(await field('Day the custody papers were served on the person').count(), 0);
-    await field('Day of the change to report').fill(day(0));
-    await radio(p, part, 'A conference, a hearing or a trial is set', 'No').click();
-    assert.equal(await field('Day of the next one').count(), 0);
+    assert.equal(await field('Date the person was served with the custody papers').count(), 0);
+    await field('Date of the earliest change that has not been reported yet').fill(day(0));
+    await radio(p, part, 'Is another custody conference, hearing or trial scheduled?', 'No').click();
+    assert.equal(await field('Date of the next custody conference, hearing or trial').count(), 0);
     await save(p);
     assert.equal(await row(p, 'custody-first-serve').count(), 0);
     assert.ok(flat(await row(p, 'custody-serve').innerText()).includes(long(day(5)))); // the fifth day after the change
@@ -398,8 +401,13 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     assert.equal(await row(p, 'gun-license').count(), 0);
     await about(p);
     /* The bans that no charge brings are asked about here, in private. */
-    assert.match(await said(p, '.sheet [data-id=facts-gun]'), /Some bans come from the person.*juvenile.*in private/);
-    await dayIn(p, '[data-id=facts-gun]', 'Sheriff’s notice about the license received').fill(day(-1));
+    assert.match(
+      await said(p, '.sheet [data-id=facts-gun]'),
+      /Ask in private about each one:.*fugitive.*mental health.*lawful status.*juvenile.*treat guns as barred/,
+    );
+    await dayIn(p, '[data-id=facts-gun]', 'Date the sheriff’s notice ending the license to carry was received').fill(
+      day(-1),
+    );
     await save(p);
     assert.ok(
       (await said(p, '.first [data-id=duty-gun-license]')).includes(long(day(4))),

@@ -785,12 +785,27 @@ const FIELD = {
   inchoate: 'attempt, solicitation or conspiracy',
 };
 const listed = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
+/* The paper by the name of its list (intake/papers.mjs). An older case knows only complaints. */
+const PAPER = {
+  information: 'information',
+  cp_docket: 'docket sheet',
+  mdj_docket: 'docket sheet',
+  charge_list: 'list of charges',
+  charge_attachment: 'list of charges',
+  summons: 'summons',
+  warrant: 'warrant',
+  notice: 'hearing notice',
+  bail_bond: 'bail bond',
+  manual: 'paper',
+};
 export const fromPaper = x => {
   const was = Object.entries(x.edited || {}).map(([f, v]) =>
     FIELD[f] ? `the ${FIELD[f]} (first read as ${v ?? 'nothing'})` : `the ${f}`,
   );
   return [
-    `Added from page ${x.page} of a scanned complaint, printed offense ${x.number}`,
+    `Added from page ${x.page} of a scanned ${PAPER[String(x.group).split(':')[0]] || 'complaint'}`,
+    x.number && `, printed offense ${x.number}`,
+    x.form && `, as ${x.form === 'attempt' ? 'an attempt' : 'a ' + x.form}`,
     x.quantity > 1 && `, count ${x.unit} of ${x.quantity}`,
     '. ',
     x.byHand && 'A person entered it by hand from the page. ',

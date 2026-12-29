@@ -7,7 +7,7 @@ import { notesOf, othersOf, restOf } from '../src/reader/notes.mjs';
 import { openJob, wordsOf } from '../src/app/intake/job.js';
 import * as Q from '../src/app/intake/queue.js';
 import * as R from '../src/app/intake/review.mjs';
-import { dayNow, packetIssue, validDate } from '../src/app/intake/decisions.mjs';
+import { dayNow, keyOf, packetIssue, validDate } from '../src/app/intake/decisions.mjs';
 
 const DIR = 'tests/fixtures/complaint/',
   bytes = f => new Uint8Array(fs.readFileSync(DIR + f)),
@@ -144,17 +144,18 @@ test('any change opens the row and the page again, and the first reading stays b
   assert.equal(r.entries[0].values.counts, 2);
   assert.equal(JSON.stringify(x), before);
 });
-test('a row that was read is left out only with a reason, one that was added is simply taken away', () => {
+/* Until December 28, 2026, a row stayed out only with a reason. Now it is skipped with none. */
+test('a row that was read is skipped with no reason, one that was added is simply taken away', () => {
   const x = read('Complaint.pdf');
   let r = R.begin(x);
-  assert.equal(R.leaveOut(r, 'p1-r2', '  '), r);
-  r = R.leaveOut(r, 'p1-r2', 'Withdrawn by hand on the page');
+  r = R.skip(r, 'p1-r2');
   assert.equal(r.entries[1].status, 'excluded');
+  assert.ok(r.entries[1].note, 'the form of the reader itself asks for a note, so the app writes one');
   const [more, id] = R.add(r, x, 2);
   assert.equal(id, 'added-1');
   assert.equal(more.entries.at(-1).group, x.groups[0].group);
   assert.equal(R.add(more, x, 2)[1], 'added-2');
-  assert.equal(R.leaveOut(more, id, '').entries.length, 2);
+  assert.equal(R.skip(more, id).entries.length, 2);
 });
 test('remarks of the reader: words for a person, with places on the page', () => {
   for (const f of fs.readdirSync(DIR + 'expected'))
@@ -180,10 +181,11 @@ test('the day of an offense is a real one, from 2024 to today', () => {
   ])
     assert.equal(validDate(day, '2026-12-27'), good, day);
 });
-test('two lists in one document never pass, and the words say what to do', () => {
+/* Until December 28, 2026, two lists in one document never passed. Now they do, and one number twice on the same paper still does not. */
+test('one number twice on one paper does not pass, and the words say what to do', () => {
   const x = read('Complaint.pdf'),
-    p = { ...x, groups: [x.groups[0], { ...x.groups[0], group: 'complaint:2' }] };
-  assert.match(packetIssue(p, p), /If a page was taken twice, go back and remove one of the two/);
+    p = { ...x, charges: x.charges.map(r => ({ ...r, number: '1' })) };
+  assert.match(packetIssue(p, x), /Two charges on the complaint have the number 1\. Skip one of them/);
   assert.equal(packetIssue({ ...x, review: {} }, x), '');
 });
 
@@ -289,7 +291,7 @@ test('a correction takes back the line and the day that were chosen for the row,
   for (const change of [
     j => j.change('p1-r1', 'offense_date', '4/9/2025'),
     j => j.reset('p1-r1'),
-    j => j.leaveOut('p1-r1', 'Printed twice'),
+    j => j.skip('p1-r1'),
     j => j.rewrite('p1-r1', 'subsection', '(a)(2)'),
   ]) {
     fill();
@@ -324,40 +326,40 @@ test('a row that a person entered by hand never takes the trace of the reading w
   await f.job.read();
   const x = f.job.s.reading.extraction,
     entry = id => f.job.s.review.entries.find(e => e.id === id),
-    out = () => f.job.leftOut().map(e => [e.id, e.note]);
+    out = () => f.job.leftOut().map(e => e.id);
   /* What the reader saw stays beside the row that was entered in its place. */
   f.job.byHand('p1-r1');
   assert.equal(f.job.readOf('added-1'), R.rowOf(x, 'p1-r1'));
   assert.equal(f.job.originOf('added-1'), 'p1-r1');
   assert.deepEqual(out(), [], 'the charge is still in');
-  /* It does not go without a reason, and the reason passes to the row that was read. */
-  f.job.leaveOut('added-1');
-  assert.ok(entry('added-1'), 'no reason, nothing happens');
-  f.job.leaveOut('added-1', 'Crossed out on the page');
+  /* Skipped, it gives its place back to the row that was read, which is then the skipped one. */
+  f.job.skip('added-1');
   assert.equal(entry('added-1'), undefined);
-  assert.deepEqual(out(), [['p1-r1', 'Crossed out on the page']]);
-  /* The next row that is added gets the same number. It stands for nothing that was read. */
+  assert.deepEqual(out(), ['p1-r1']);
+  /* The next row that is added stands for nothing that was read. Until December 28, 2026, it got the number of the one that was gone, and what had pointed to that one pointed to it. */
   f.job.addRow();
-  assert.equal(f.job.s.review.entries.at(-1).id, 'added-1');
-  assert.equal(f.job.readOf('added-1'), null);
-  assert.deepEqual(out(), [['p1-r1', 'Crossed out on the page']]);
-  /* A row that holds nothing is only taken away. One that holds something leaves its reason. */
-  f.job.leaveOut('added-1');
-  assert.equal(entry('added-1'), undefined);
+  assert.equal(f.job.s.review.entries.at(-1).id, 'added-2');
+  assert.equal(f.job.readOf('added-2'), null);
+  assert.deepEqual(out(), ['p1-r1']);
+  /* A row that holds nothing is only taken away. One that holds something is still named at the end. It stays on its page and can come back, which it could not before. */
+  f.job.skip('added-2');
+  assert.equal(entry('added-2'), undefined);
   assert.equal(out().length, 1);
   f.job.addRow();
-  f.job.change('added-1', 'description', 'Harassment');
-  f.job.leaveOut('added-1');
-  assert.ok(entry('added-1'));
-  f.job.leaveOut('added-1', 'Belongs to another case');
-  assert.equal(entry('added-1'), undefined);
+  f.job.change('added-3', 'description', 'Harassment');
+  f.job.skip('added-3');
+  assert.equal(entry('added-3').status, 'excluded');
   assert.deepEqual(
-    f.job.leftOut().map(e => [e.page, e.text, e.note]),
+    f.job.leftOut().map(e => [e.page, e.text]),
     [
-      [1, entry('p1-r1').values.description, 'Crossed out on the page'],
-      [1, 'Harassment', 'Belongs to another case'],
+      [1, entry('p1-r1').values.description],
+      [1, 'Harassment'],
     ],
   );
+  f.job.reopen('added-3');
+  assert.deepEqual([entry('added-3').status, out().length], ['pending', 1], 'one that came back is no longer named');
+  f.job.change('added-3', 'description', '');
+  f.job.skip('added-3');
   /* Back to the reading: the row entered by hand goes, and the one that was read is open again. */
   f.job.reopen('p1-r1');
   f.job.byHand('p1-r1');
@@ -369,7 +371,7 @@ test('a row that a person entered by hand never takes the trace of the reading w
       ['p1-r2', 'pending'],
     ],
   );
-  assert.deepEqual([f.job.s.instead, f.job.s.row], [{}, 'p1-r1']);
+  assert.deepEqual([f.job.s.review.instead, f.job.s.row], [{}, 'p1-r1']);
 });
 test('back to the pages and on again: the check stays while the pages are the ones that were read', async () => {
   const f = start();

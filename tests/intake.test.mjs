@@ -6,6 +6,9 @@ import {
   sourceDate,
   validDate,
   keyOf,
+  clashes,
+  ended,
+  formOf,
   linesNear,
   optionsFor,
   packetIssue,
@@ -201,10 +204,17 @@ test('a row the reader does not vouch for says so, with the way out', () => {
   assert.equal(rowIssue({ ...a, counts: null, quantity_basis: null }), null, 'a missing quantity is asked for anyway');
   assert.equal(rowIssue({ ...a, provisional: true }).hand, true);
   for (const quantity_basis of ['numbered_count', 'one_listed_row', null])
-    assert.equal(rowIssue({ ...a, quantity_basis }).hand, true);
-  const word = rowIssue({ ...a, inchoate: 'Conspiracy' });
+    assert.deepEqual([true, true], (({ hand, one }) => [hand, one])(rowIssue({ ...a, quantity_basis })));
+  /* A docket sheet and an information print each count on a line of its own, so there one line is one count. */
+  for (const g of ['mdj_docket:1', 'cp_docket:1', 'information:1'])
+    assert.equal(rowIssue({ ...a, group: g, counts: 1, quantity_basis: 'one_listed_row' }), null, g);
+  assert.equal(rowIssue({ ...a, group: 'notice:1', counts: 1, quantity_basis: 'one_listed_row' }).one, true);
+  /* Until December 28, 2026, any attempt or conspiracy had to stay out. The list has figures for them, so only a word that is none of the three stops. */
+  assert.equal(rowIssue({ ...a, inchoate: 'Conspiracy' }), null);
+  const word = rowIssue({ ...a, inchoate: 'attempt or conspiracy' });
   assert.equal(word.hand, undefined);
-  assert.match(word.text, /Leave the row out with a reason/);
+  assert.match(word.text, /Write one word/);
+  assert.doesNotMatch(word.text, /reason/);
   const d = item();
   d.projection.charges[1].provisional = true;
   assert.match(packetIssue(d.projection, d.review.extraction), /^Page 1, offense 2: The reader is not sure/);
@@ -214,8 +224,9 @@ test('each kind of document that cannot go in has words of its own', () => {
     say = o => documentIssue({ ...x, ...o });
   assert.equal(say({}), '');
   assert.equal(say({ groups: [] }), '', 'it can be entered by hand');
-  assert.match(say({ groups: [{ group: 'mdj_docket:1' }] }), /not read as a criminal complaint/);
-  assert.match(say({ groups: [{ group }, { group: 'complaint:2' }] }), /more than one list/);
+  /* Both were refused until the opposite was asked for (December 28, 2026): a docket sheet alone, and several papers of one case in one PDF. */
+  assert.equal(say({ groups: [{ group: 'mdj_docket:1' }] }), '');
+  assert.equal(say({ groups: [{ group }, { group: 'notice:1' }, { group: 'mdj_docket:1' }] }), '');
   assert.match(say({ status: 'unreadable' }), /Nothing could be read/);
 });
 test('a document without a list can be entered by hand, page by page, and nothing else can pass that way', () => {
@@ -304,6 +315,64 @@ test('a row entered by hand in the place of one that was read keeps what the rea
   delete d.origins;
   assert.equal(buildBatch(d)[0].source.byHand, true, 'one that stands for nothing that was read');
 });
+test('an attempt goes in as one, when the list has figures for it', () => {
+  const d = item();
+  d.projection.charges[0].inchoate = 'Criminal attempt';
+  d.begins = e => e.id === 85;
+  const batch = buildBatch(d);
+  assert.deepEqual(
+    batch.map(x => [x.id, x.begun, x.source.form]),
+    [
+      [85, true, 'attempt'],
+      [85, true, 'attempt'],
+      [123, undefined, undefined],
+    ],
+  );
+  assert.deepEqual(
+    ['Attempt', 'SOLICITATION', 'conspiracy', 'both', ''].map(inchoate => formOf({ inchoate })),
+    ['attempt', 'solicitation', 'conspiracy', '', ''],
+  );
+});
+test('a charge that was held for court is still open, and one that ended is not', () => {
+  for (const s of [
+    'Held for Court',
+    'HELD FOR COURT',
+    'Waived for Court',
+    'Bound Over',
+    'Held for Court (Lower Court)',
+  ])
+    assert.equal(ended(s), false, s);
+  for (const s of [
+    'Withdrawn',
+    'Dismissed',
+    'Nolle Prossed',
+    'Guilty Plea',
+    'Held for Court / Withdrawn',
+    'Waived',
+    '?',
+  ])
+    assert.equal(ended(s), true, s);
+  assert.equal(ended(''), false);
+  const d = item();
+  d.projection.charges[1].disposition = 'Held for Court';
+  assert.equal(buildBatch(d).length, 3);
+  assert.match(rowIssue({ ...a, disposition: 'Withdrawn' }).text, /“Withdrawn.”/);
+  assert.equal(rowIssue({ ...a, disposition: 'Withdrawn' }).open, true);
+});
+test('a paper that never prints parentheses finds the line without them, a complaint does not', () => {
+  const ids = o => optionsFor({ ...a, ...o }, catalog).map(e => e.id);
+  assert.deepEqual(ids({ subsection: 'A1', group: 'mdj_docket:1' }), [85]);
+  assert.deepEqual(ids({ subsection: 'A11', group: 'mdj_docket:1' }), [900]);
+  assert.deepEqual(ids({ subsection: 'A1', group }), []);
+  assert.deepEqual(ids({ subsection: '(a)(1)(1)', group: 'mdj_docket:1' }), [], 'with parentheses they count');
+});
+test('one number twice on one paper is a clash, on two papers it is none', () => {
+  const row = (g, number) => ({ group: g, number });
+  assert.equal(clashes([row('complaint:1', '1'), row('mdj_docket:1', '1')]).length, 0);
+  assert.equal(clashes([row('complaint:1', '1'), row('complaint:1', '01')]).length, 1);
+  assert.equal(clashes([row('complaint:1', '1-3'), row('complaint:1', '2')]).length, 1);
+  assert.equal(clashes([row('notice:1', null), row('notice:1', null)]).length, 0);
+});
 const refusals = {
   'raw extraction without review': d => (d.projection = d.review.extraction),
   'older reader': d => (d.projection.version = '1.8.0'),
@@ -324,10 +393,23 @@ const refusals = {
   'disputed row': d => (d.projection.review.excluded_ids = [b.id]),
   'missing source row': d => d.projection.pages[0].row_ids.pop(),
   'page mismatch': d => (d.projection.charges[1].evidence = { page: 2 }),
-  'extra group': d => d.review.extraction.groups.push({ group: 'bail_bond:2' }),
+  /* A second list in the document is no reason any more. A charge of a list that the document does not have is one. */
+  'group that was not read': d => {
+    d.projection.charges[1].group = d.projection.groups[0].group = 'bail_bond:2';
+    d.projection.charges[1].kind = 'bail_bond';
+    d.choices[keyOf(d.projection.charges[1])] = { choice: '123', ok: true, date: '2025-03-02' };
+  },
   'mixed group': d => (d.projection.charges[1].group = 'complaint:2'),
   'docket mixed in': d => (d.projection.charges[1].kind = 'common_pleas_docket'),
   'inchoate mark': d => (d.projection.charges[0].inchoate = 'attempt'),
+  'inchoate mark on a line without figures for it': d => {
+    d.projection.charges[0].inchoate = 'attempt';
+    d.begins = () => false;
+  },
+  'inchoate mark that names two things': d => {
+    d.projection.charges[0].inchoate = 'attempt, conspiracy';
+    d.begins = () => true;
+  },
   'disposition entered': d => (d.projection.charges[1].disposition = 'withdrawn'),
   'missing grade on last row': d => (d.projection.charges[1].grade = null),
   'unresolved provisional row': d => (d.projection.charges[0].provisional = true),

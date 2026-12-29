@@ -95,14 +95,14 @@ export const SUBJECTS = {
   merger: 'Merger',
   'record-clearing': 'Record clearing',
 };
-/* What the user can say about the person, and the subjects each answer brings to the top. An answer is true, false, or missing: a question nobody asked is not a no.
+/* What the user can say about the person, and the subjects each answer brings to the top. An answer is true, false, or missing: a question nobody asked is not a no. Citizenship has answers of its own (CITIZEN).
    q: the question, where the label is too short for one. why: what hangs on it. ask: its name in the list of what is still to be asked. soon: a deadline or detention can hang on it. apart: it stands beside the charges, so it is asked whatever they are, and no rule is listed under it. */
 export const FLAGS = [
   {
     id: 'noncitizen',
     label: 'Not a U.S. citizen',
-    q: 'Not a U.S. citizen, or not sure',
-    why: 'Immigration advice comes before a plea. An arrest alone can lead to detention.',
+    q: 'Is the person a U.S. citizen?',
+    why: 'A green card, a visa or a work permit is not citizenship. Anyone who is not a citizen needs immigration advice before a plea, and an arrest alone can lead to detention.',
     ask: 'citizenship',
     soon: true,
     row: 'Immigration',
@@ -195,6 +195,27 @@ export const FLAGS = [
     subjects: ['housing', 'benefits'],
   },
 ];
+/* Citizenship is asked as a plain question with three answers (since December 28, 2026: the earlier “Not a U.S. citizen, or not sure” was a double negative). What is kept is still about not being a citizen, so that everything that asks “is this true?” goes on as before: false for a citizen, 'not a citizen' for someone who is not one, 'unsure' where nobody knows yet. The words are written out because a window of 0.4.0 that is still open prints them under the older question, where a bare “no” would say the opposite. true is the answer of an earlier version, whose words took in both, and is shown as neither. */
+export const CITIZEN = [
+  ['yes', 'Yes', false],
+  ['no', 'No', 'not a citizen'],
+  ['unsure', 'Unsure', 'unsure'],
+];
+export const EARLIER_CITIZEN = 'Not a U.S. citizen, or not sure';
+/* What the three answers and the earlier one are called where they are repeated. */
+export const citizenWords = v =>
+  v === undefined || v === null
+    ? 'Not asked'
+    : v === true
+    ? `“${EARLIER_CITIZEN}”, from an earlier version`
+    : (CITIZEN.find(x => x[2] === v) || CITIZEN[2])[1];
+/* An answer about the person as a list names it. Nobody is called a noncitizen because nobody knew. */
+export const flagName = (f, v) =>
+  f.id !== 'noncitizen' || v === 'not a citizen'
+    ? f.label
+    : v === 'unsure'
+    ? 'U.S. citizenship not known'
+    : EARLIER_CITIZEN;
 /* The order in which they are asked: what can have a deadline comes first. */
 export const ASK = [
   'children',

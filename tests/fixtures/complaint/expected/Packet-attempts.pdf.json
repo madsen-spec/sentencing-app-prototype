@@ -1,0 +1,903 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 1,
+   "description": "Aggravated Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.195092,
+     0.929412,
+     0.359588
+    ],
+    "excerpt": "1 | 2702 | (a)(1) | 18 | 1 | F1 | Aggravated Assault",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.585098,
+       0.276583,
+       0.630196,
+       0.29173
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "description": {
+      "box": [
+       0.0,
+       0.322932,
+       0.927843,
+       0.359588
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nAggravated Assault"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "F1"
+      ],
+      "box": [
+       0.634118,
+       0.276583,
+       0.682353,
+       0.29173
+      ],
+      "raw": "F1",
+      "readings": {
+       "field": [
+        "F1"
+       ],
+       "latin": [
+        "F1"
+       ],
+       "line": [
+        "F1"
+       ],
+       "print": [
+        "F1"
+       ],
+       "tesseract": [
+        "F1"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.119216,
+       0.276583,
+       0.18902,
+       0.29173
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2702"
+      ],
+      "box": [
+       0.192941,
+       0.276583,
+       0.319608,
+       0.29173
+      ],
+      "raw": "2702",
+      "readings": {
+       "digits": [
+        "2702"
+       ],
+       "field": [
+        "2702"
+       ],
+       "line": [
+        "2702"
+       ],
+       "tesseract": [
+        "2702"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 2,
+      "alternatives": [
+       "(a)(1)",
+       "(a1)",
+       "(1)"
+      ],
+      "box": [
+       0.323529,
+       0.276583,
+       0.450196,
+       0.29173
+      ],
+      "raw": "(a)(1)",
+      "readings": {
+       "field": [
+        "(a)(1)"
+       ],
+       "line": [
+        "(a)(1)"
+       ],
+       "tesseract": [
+        "(1)",
+        "(a1)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.454118,
+       0.276583,
+       0.581176,
+       0.29173
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr",
+    "check_subsection",
+    "check_lead"
+   ],
+   "grade": "F1",
+   "group": "complaint:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2702",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Robbery",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.504393,
+     0.929412,
+     0.668888
+    ],
+    "excerpt": "2 | 3701 | (a)(1)(ii) | 18 | 1 | F1 | Robbery",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.585098,
+       0.585883,
+       0.630196,
+       0.60103
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Robbery"
+      ],
+      "box": [
+       0.0,
+       0.632233,
+       0.927843,
+       0.668888
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nRobbery"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "F1"
+      ],
+      "box": [
+       0.634118,
+       0.585883,
+       0.682353,
+       0.60103
+      ],
+      "raw": "F1",
+      "readings": {
+       "field": [
+        "F1"
+       ],
+       "latin": [
+        "F1"
+       ],
+       "line": [
+        "F1"
+       ],
+       "print": [
+        "F1"
+       ],
+       "tesseract": [
+        "F1"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "2"
+      ],
+      "box": [
+       0.119216,
+       0.585883,
+       0.18902,
+       0.60103
+      ],
+      "raw": "2",
+      "readings": {
+       "digits": [
+        "2"
+       ],
+       "field": [
+        "2"
+       ],
+       "line": [
+        "2"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "3701"
+      ],
+      "box": [
+       0.192941,
+       0.585883,
+       0.319608,
+       0.60103
+      ],
+      "raw": "3701",
+      "readings": {
+       "digits": [
+        "3701"
+       ],
+       "field": [
+        "3701"
+       ],
+       "line": [
+        "3701"
+       ],
+       "tesseract": [
+        "3701"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 1,
+      "alternatives": [
+       "(a)(1)(ii)",
+       "(a)(1)(u)",
+       "(a)(1)(n)"
+      ],
+      "box": [
+       0.323529,
+       0.585883,
+       0.450196,
+       0.60103
+      ],
+      "raw": "(a)(1)(ii)",
+      "readings": {
+       "field": [
+        "(a)(1)(ii)"
+       ],
+       "latin": [
+        "(a)(1)(u)"
+       ],
+       "line": [
+        "(a)(1)(\")",
+        "(a)(1)(u)",
+        "(a)(1)(n)",
+        "(a)(1)(i)",
+        "(a)(1)(ii)"
+       ],
+       "print": [
+        "(a)(1)(i)",
+        "(a)(1)(I)",
+        "(a)(1)(ii)"
+       ],
+       "tesseract": [
+        "(@(1)(m)",
+        "(@(1)(n)",
+        "(a)(1)(ii)",
+        "(a)(1)(n)",
+        "(a)(1)(m)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.454118,
+       0.585883,
+       0.581176,
+       0.60103
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr",
+    "check_subsection",
+    "single_reading_subsection",
+    "check_lead"
+   ],
+   "grade": "F1",
+   "group": "complaint:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "2",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "3701",
+   "subsection": "(a)(1)(ii)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Criminal Conspiracy Engaging Robbery",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.195092,
+     0.929412,
+     0.359588
+    ],
+    "excerpt": "3 | 903 |  | 18 | 1 | F1 | Criminal Conspiracy Engaging Robbery",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.585098,
+       0.276583,
+       0.630196,
+       0.29173
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Criminal Conspiracy Engaging Robbery"
+      ],
+      "box": [
+       0.0,
+       0.322932,
+       0.927843,
+       0.359588
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nCriminal Conspiracy Engaging Robbery"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "F1"
+      ],
+      "box": [
+       0.634118,
+       0.276583,
+       0.682353,
+       0.29173
+      ],
+      "raw": "F1",
+      "readings": {
+       "field": [
+        "F1"
+       ],
+       "latin": [
+        "F1"
+       ],
+       "line": [
+        "F1"
+       ],
+       "print": [
+        "F1"
+       ],
+       "tesseract": [
+        "F1"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "3"
+      ],
+      "box": [
+       0.119216,
+       0.276583,
+       0.18902,
+       0.29173
+      ],
+      "raw": "3",
+      "readings": {
+       "digits": [
+        "3"
+       ],
+       "field": [
+        "3"
+       ],
+       "line": [
+        "3"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "903"
+      ],
+      "box": [
+       0.192941,
+       0.276583,
+       0.319608,
+       0.29173
+      ],
+      "raw": "903",
+      "readings": {
+       "digits": [
+        "903"
+       ],
+       "field": [
+        "903"
+       ],
+       "line": [
+        "903"
+       ],
+       "tesseract": [
+        "903"
+       ]
+      }
+     },
+     "subsection": {
+      "alternatives": [],
+      "box": [
+       0.323529,
+       0.276583,
+       0.450196,
+       0.29173
+      ],
+      "raw": null
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.454118,
+       0.276583,
+       0.581176,
+       0.29173
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 2
+   },
+   "flags": [
+    "ocr",
+    "check_lead"
+   ],
+   "grade": "F1",
+   "group": "complaint:1",
+   "id": "p2-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "3",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "903",
+   "subsection": null,
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Criminal Attempt - Aggravated Assault",
+   "disposition": "Held for Court",
+   "evidence": {
+    "box": [
+     0.066845,
+     0.29213,
+     0.859194,
+     0.302994
+    ],
+    "excerpt": "1      18 § 901 §§ A                 F1           Criminal Attempt - Aggravated Assault           07/15/2026        Held for Court",
+    "fields": {},
+    "line_end": 10,
+    "line_start": 10,
+    "method": "pdf_text",
+    "page": 4
+   },
+   "flags": [],
+   "grade": "F1",
+   "group": "mdj_docket:1",
+   "id": "p4-r1",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "1",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "901",
+   "subsection": "A",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Robbery-Threat Immed Ser Injury",
+   "disposition": "Withdrawn",
+   "evidence": {
+    "box": [
+     0.065742,
+     0.314857,
+     0.836474,
+     0.325653
+    ],
+    "excerpt": "2      18 § 3701 §§ A1II            F1           Robbery-Threat Immed Ser Injury                  07/15/2026        Withdrawn",
+    "fields": {},
+    "line_end": 11,
+    "line_start": 11,
+    "method": "pdf_text",
+    "page": 4
+   },
+   "flags": [],
+   "grade": "F1",
+   "group": "mdj_docket:1",
+   "id": "p4-r2",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "2",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "3701",
+   "subsection": "A1II",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Conspiracy - Robbery-Threat Immed Ser Inj",
+   "disposition": "Held for Court",
+   "evidence": {
+    "box": [
+     0.065859,
+     0.337585,
+     0.859194,
+     0.34838
+    ],
+    "excerpt": "3      18 § 903                        F1           Conspiracy - Robbery-Threat Immed Ser Inj    07/15/2026        Held for Court",
+    "fields": {},
+    "line_end": 12,
+    "line_start": 12,
+    "method": "pdf_text",
+    "page": 4
+   },
+   "flags": [],
+   "grade": "F1",
+   "group": "mdj_docket:1",
+   "id": "p4-r3",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "3",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "903",
+   "subsection": null,
+   "title": "18"
+  }
+ ],
+ "flags": [
+  "check_handwriting_and_continuations",
+  "multiple_charge_groups"
+ ],
+ "groups": [
+  {
+   "flags": [],
+   "group": "complaint:1",
+   "known_quantity_subtotal": 3,
+   "printed_quantity_sum": 3,
+   "provisional_row_count": 0,
+   "references": {
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "represented_quantity": 3,
+   "row_count": 3,
+   "unknown_quantity_rows": 0
+  },
+  {
+   "flags": [],
+   "group": "mdj_docket:1",
+   "known_quantity_subtotal": 3,
+   "printed_quantity_sum": null,
+   "provisional_row_count": 0,
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "represented_quantity": 3,
+   "row_count": 3,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 5,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "form_ocr",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 3,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "form_ocr",
+   "page": 2,
+   "printed_page": 2,
+   "printed_total": 3,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p2-r1"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "",
+   "kind": "non_charging",
+   "method": "pdf_text",
+   "page": 3,
+   "printed_page": 3,
+   "printed_total": 3,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  },
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "pdf_text",
+   "page": 4,
+   "printed_page": 1,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p4-r1",
+    "p4-r2",
+    "p4-r3"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "pdf_text",
+   "page": 5,
+   "printed_page": 2,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 6,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "93aeeedec031efe60aa8bae9b4dbaa72209543dc843e9953d77252ca20abe57b",
+ "status": "review_required",
+ "version": "1.8.1"
+}

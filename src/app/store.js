@@ -401,22 +401,27 @@ function arrive(target, fill, words) {
   });
   return added;
 }
-/* out: how many rows of the complaint the person left out. */
+/* out: how many charges the person skipped. */
 export function addReviewed(target, batch, out = 0) {
   if (!batch.length || batch.length > 40) throw new Error('More than 40 counts cannot be added at once.');
   stillThere(target);
-  const rows = batch.map(({ id, date, source }) => ({
-    ...newCharge(specOf(id), { offenseDate: date }),
-    count: printedNumber(source),
+  const rows = batch.map(({ id, date, begun, source }) => ({
+    ...newCharge(specOf(id), { offenseDate: date, ...(begun && { inchoate: true }) }),
+    count: source.apart ? '' : printedNumber(source),
     source181: { ...source },
   }));
-  const left = out ? `. ${out} ${out === 1 ? 'row was' : 'rows were'} left out` : '';
+  const left = out ? `. ${out} ${out === 1 ? 'was' : 'were'} skipped` : '',
+    /* Each count is an entry of its own in the case. A charge can bring several. */
+    charges = new Set(batch.map(b => b.source.group + '/' + b.source.row)).size,
+    many = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
   arrive(
     target,
     draft => {
       draft.charges.push(...rows);
     },
-    `${rows.length} ${rows.length === 1 ? 'charge' : 'charges'} added from the complaint${left}`,
+    `${many(charges, 'charge')}${charges < rows.length ? ` with ${rows.length} counts` : ''} added from the ${
+      batch.every(b => /^complaint:/.test(b.source.group)) ? 'complaint' : 'pages'
+    }${left}`,
   );
   return rows.map(r => r.uid);
 }

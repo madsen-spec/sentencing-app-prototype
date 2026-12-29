@@ -244,8 +244,8 @@ export async function makeSamples(app, out) {
   await p.waitForSelector('.sheet', { state: 'detached' });
   await p.fill('input[type=text]', 'Made-up example');
   await p.locator('button.row', { hasText: 'About the defendant' }).click();
-  for (const x of ['Owns or keeps firearms', 'Licensed or regulated work', 'Not a U.S. citizen'])
-    await lists.yesTo(p, x);
+  for (const x of ['Owns or keeps firearms', 'Licensed or regulated work']) await lists.yesTo(p, x);
+  await p.locator('.sheet [data-id=ask-noncitizen]').getByRole('radio', { name: 'No', exact: true }).click();
   await lists.license(p, 'nursing');
   await lists.save(p);
   const files = [];

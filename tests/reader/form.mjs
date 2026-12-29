@@ -303,6 +303,8 @@ test('typed by hand with the keyboard alone, without a charge, and Close asks fi
   await p.locator('[data-id=form-type]').waitFor();
   await p.locator('[data-id=form-type]').focus();
   await p.keyboard.press('Enter');
+  /* The new page puts the focus on its heading a moment after it is drawn. Without this wait the test typed faster than that on a busy computer. */
+  await p.waitForFunction(() => document.activeElement?.id === 'ci-title');
   await p.locator('#fm-client').focus();
   await p.keyboard.type('Made Up');
   await p.keyboard.press('Tab');
@@ -501,6 +503,8 @@ if (WEB)
     await p.locator('#fm-client').fill('Made Up');
     await p.locator('.ci-top').getByRole('button', { name: 'Report an issue' }).click();
     await p.locator('dialog.issue').waitFor();
+    /* The tap that opened the window puts its entry into the history a few milliseconds later. This script can be faster than that, a person is not. */
+    await p.waitForFunction(() => history.state?.open > 1);
     await p.goBack();
     await p.locator('dialog.issue').waitFor({ state: 'detached' });
     assert.equal(await p.locator('.ci-sure').count(), 0);
@@ -508,6 +512,8 @@ if (WEB)
     await p.locator('.ci-sure').waitFor();
     await p.locator('.ci-sure .btn', { hasText: 'Stay' }).click();
     assert.equal(await p.locator('#fm-client').inputValue(), 'Made Up');
+    /* The same for this tap. */
+    await p.waitForFunction(() => history.state?.open);
     await p.goBack();
     await p.locator('.ci-sure').waitFor();
     await close(p);

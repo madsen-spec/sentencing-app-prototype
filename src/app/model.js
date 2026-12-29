@@ -1815,8 +1815,9 @@ const boardRow = (list, slug) => {
   };
 };
 /* The private questions that nobody has answered and that a rule here turns on, the ones with a deadline first. Work with children has a notice of its own (duties.js). */
-export const unasked = (list, profile) =>
-  ASK.filter(id => id !== 'children' && (profile || {})[id] === undefined)
+/* unsure: with what was asked and is still not known, for the row that says what to ask in private. */
+export const unasked = (list, profile, unsure = false) =>
+  ASK.filter(id => id !== 'children' && (v => v === undefined || (unsure && v === 'unsure'))((profile || {})[id]))
     .map(id => FLAGS.find(f => f.id === id))
     .filter(
       f =>
@@ -2293,6 +2294,7 @@ export function caseView(state, side = state.side) {
     leftOut: leftOutOf(live),
     ...dutyView(state, hitsOf(state)),
     unasked: unasked(found, state.profile),
+    toAsk: unasked(found, state.profile, true),
   };
 }
 /* Every charge as filed, whatever became of it later, and the offer's, each with the rules it matches. A notice that an arrest started does not end with the charge (duties.js).
@@ -2361,6 +2363,7 @@ export function urgentFor(state, c, list) {
     duties: v.duties.filter(d => d.area !== 'orders' || d.counts.length),
     dutiesOut: v.dutiesOut.filter(d => !d.apart),
     unasked: unasked(list, state.profile).filter(f => f.soon && !f.apart),
+    toAsk: unasked(list, state.profile, true).filter(f => f.soon && !f.apart),
   };
 }
 /* ---- a new prior record score, before anyone says yes ---- */

@@ -1,0 +1,281 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 1,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.066845,
+     0.29213,
+     0.726624,
+     0.302846
+    ],
+    "excerpt": "1      18 § 2701 §§ A1              M2          Simple Assault                                           07/15/2026",
+    "fields": {},
+    "line_end": 10,
+    "line_start": 10,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "1",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065742,
+     0.314857,
+     0.726624,
+     0.325573
+    ],
+    "excerpt": "2      18 § 2701 §§ A1              M2          Simple Assault                                           07/15/2026",
+    "fields": {},
+    "line_end": 11,
+    "line_start": 11,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "2",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Terroristic Threats W/ Int To Terrorize",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065859,
+     0.337585,
+     0.726624,
+     0.348119
+    ],
+    "excerpt": "3      18 § 2706 §§ A1              M1          Terroristic Threats W/ Int To Terrorize            07/15/2026",
+    "fields": {},
+    "line_end": 12,
+    "line_start": 12,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "M1",
+   "group": "mdj_docket:1",
+   "id": "p1-r3",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "3",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2706",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Recklessly Endangering Another Person",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065727,
+     0.360312,
+     0.726624,
+     0.371176
+    ],
+    "excerpt": "4      18 § 2705                       M2          Recklessly Endangering Another Person         07/15/2026",
+    "fields": {},
+    "line_end": 13,
+    "line_start": 13,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p1-r4",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "4",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2705",
+   "subsection": null,
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Harassment - Subject Other to Physical",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.06583,
+     0.383039,
+     0.726624,
+     0.393835
+    ],
+    "excerpt": "5      18 § 2709 §§ A1              S            Harassment - Subject Other to Physical          07/15/2026",
+    "fields": {},
+    "line_end": 14,
+    "line_start": 14,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "S",
+   "group": "mdj_docket:1",
+   "id": "p1-r5",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "5",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2709",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Disorder Conduct Hazardous/Physi Off",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065918,
+     0.405766,
+     0.726624,
+     0.416562
+    ],
+    "excerpt": "6      18 § 5503 §§ A4              S            Disorder Conduct Hazardous/Physi Off           07/15/2026",
+    "fields": {},
+    "line_end": 15,
+    "line_start": 15,
+    "method": "pdf_text",
+    "page": 1
+   },
+   "flags": [],
+   "grade": "S",
+   "group": "mdj_docket:1",
+   "id": "p1-r6",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "6",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "5503",
+   "subsection": "A4",
+   "title": "18"
+  }
+ ],
+ "flags": [],
+ "groups": [
+  {
+   "flags": [],
+   "group": "mdj_docket:1",
+   "known_quantity_subtotal": 6,
+   "printed_quantity_sum": null,
+   "provisional_row_count": 0,
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "represented_quantity": 6,
+   "row_count": 6,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 2,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "pdf_text",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2",
+    "p1-r3",
+    "p1-r4",
+    "p1-r5",
+    "p1-r6"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "pdf_text",
+   "page": 2,
+   "printed_page": 2,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 6,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "0a3952f05c249321f3253cdfce25c318752a81a3ebebfc397292319bf81ec9de",
+ "status": "extracted",
+ "version": "1.8.1"
+}

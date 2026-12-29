@@ -728,7 +728,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       assert.equal(await saves(), 'Save', name + ': nothing is answered yet');
       assert.match(plain(await sheet.innerText()), /For this case, as filed and in the offer\./);
       await ask('gun', 'Yes').click();
-      await ask('noncitizen', 'No').click();
+      await ask('noncitizen', 'Yes').click(); // “Is the person a U.S. citizen?” since December 28, 2026
       await ask('cdl', 'Yes').click();
       assert.equal(await saves(), 'Save 3 answers', name);
       await ask('cdl', 'Not known').click();
@@ -741,7 +741,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
     }
     await row.click();
     await ask('gun', 'Yes').click();
-    await ask('noncitizen', 'No').click();
+    await ask('noncitizen', 'Yes').click();
     await sheet.getByRole('button', { name: 'Save 2 answers' }).click();
     await p.waitForSelector('.sheet', { state: 'detached' });
     assert.deepEqual(await profile(), { gun: true, noncitizen: false });

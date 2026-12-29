@@ -18,7 +18,8 @@ const times = (t, s) => t.split(s).length - 1,
   REGISTER =
     'Registration, supervision and imprisonment are separate. Obtain reporting instructions at sentencing and confirm when each obligation begins.',
   CUSTODY =
-    'Tell counsel today about custody proceedings and household changes. Filing and service may have different deadlines.',
+    /* Since December 28, 2026 an explanation, on request. Before that the accepted sentence stood here alone. */
+    'Each party in a custody case has to give a signed form, the Criminal Record/Abuse History form.',
   WAITING = 'Legal interpretation pending · Report review pending',
   INDECENT = 286, // § 3126(a)(1), Tier I
   MURDER = 25; // § 2502(b)
@@ -205,7 +206,7 @@ export default ({ test, open, tab, court, close, assert }) => {
     await close(p);
   });
 
-  test('B09 the custody questions begin with the accepted words, only once a custody case is there, and fit the smallest phone', async () => {
+  test('B09 the custody questions begin with an explanation of the form, only once a custody case is there, and fit the smallest phone', async () => {
     const p = await start(demo({ charges: [charge('a1', THEFT)] }), 'small', { big: true });
     await p.locator('[data-id=about]').first().click();
     const sheet = p.locator('.sheet');

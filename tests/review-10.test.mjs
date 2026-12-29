@@ -475,7 +475,8 @@ test('guns: the bans that come from the person and not from the charge are asked
     t = d.points.join(' ');
   for (const re of [
     /6105\(c\)\(1\), \(4\), \(5\), \(7\), \(8\)/,
-    /flight from justice/i,
+    /fugitive from justice/i, // “flight from justice” until December 28, 2026, when plainer words were asked for
+    /stay even if this charge is dismissed/i,
     /mental health/i,
     /juvenile/i,
     /lawful status/i,

@@ -76,7 +76,7 @@ export default ({ test, open, tab, court, assert, close }) => {
       await turn(p, 'As charged');
     };
   const CHANGES = {
-    citizenship: p => about(p, say('noncitizen', 'Yes')),
+    citizenship: p => about(p, say('noncitizen', 'No')), // the question is “Is the person a U.S. citizen?” since December 28, 2026
     'commercial driving': p => about(p, say('cdl', 'Yes')),
     guns: p => about(p, say('gun', 'Yes')),
     family: p => about(p, say('family', 'Yes')),

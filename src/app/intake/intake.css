@@ -152,6 +152,19 @@ dialog.ci-dialog {
 .ci-foot .btn {
   display: flex;
 }
+/* What the last decision changed about other charges. */
+.ci-told {
+  flex: none;
+  background: var(--surface);
+}
+.ci-told p {
+  margin: 0;
+  padding: 10px calc(16px + var(--r)) 10px calc(16px + var(--l));
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
 .ci-busy {
   position: absolute;
   inset: 0;
@@ -727,11 +740,32 @@ button.cam-side[aria-pressed='true'] {
 .ci-row.open {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
+/* With large type the button goes to a line of its own, so the name of the charge keeps its words whole. */
+.ci-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 4px;
+  padding-right: 8px;
+}
+.ci-skip {
+  flex: none;
+  margin: 4px 0;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: var(--fill);
+  color: var(--accent);
+  font-weight: 600;
+}
 .ci-row-head {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  flex: 1 1 12rem;
+  min-width: 0;
   min-height: 60px;
   padding: 10px 12px;
   text-align: left;
@@ -813,8 +847,7 @@ button.cam-side[aria-pressed='true'] {
     grid-column: span 6;
   }
 }
-.ci-field label,
-.ci-why label {
+.ci-field label {
   display: block;
   margin-bottom: 4px;
   font-size: 0.875rem;
@@ -825,7 +858,7 @@ button.cam-side[aria-pressed='true'] {
   display: flex;
   gap: 4px;
 }
-.ci-dialog :is(.ci-field input, .ci-field textarea, .ci-why input) {
+.ci-dialog .ci-field :is(input, textarea) {
   flex: 1;
   width: 100%;
   min-width: 0;
@@ -839,7 +872,7 @@ button.cam-side[aria-pressed='true'] {
   font-size: max(16px, 1rem);
   resize: vertical;
 }
-.ci-dialog :is(.ci-field input, .ci-field textarea, .ci-why input):focus {
+.ci-dialog .ci-field :is(input, textarea):focus {
   border-color: var(--accent);
   outline: none;
 }
@@ -859,13 +892,6 @@ button.cam-side[aria-pressed='true'] {
   width: 44px;
   min-height: 46px;
   color: var(--accent);
-}
-.ci-why {
-  display: grid;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--fill);
 }
 .ci-area {
   display: grid;
@@ -906,6 +932,43 @@ button.cam-side[aria-pressed='true'] {
   border-radius: 12px;
   background: var(--dep-bg);
   font-size: 0.9375rem;
+}
+/* What another paper of the same case says about a charge. It is no warning. */
+.ci-beside {
+  background: var(--fill);
+}
+.ci-beside ul {
+  margin: 2px 0 0;
+  padding-left: 20px;
+}
+.ci-beside li .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ci-match .ci-field .link {
+  min-height: 44px;
+  text-align: left;
+  white-space: normal;
+}
+.ci-same ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ci-same li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.ci-same :is(b, small) {
+  display: block;
+}
+.ci-same li span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
 }
 .ci-places,
 .ci-more {
@@ -1058,6 +1121,11 @@ button.cam-side[aria-pressed='true'] {
   .ci-body,
   .ci-side {
     overflow: visible;
+  }
+  .ci-told {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
   }
   .ci-split {
     display: block;

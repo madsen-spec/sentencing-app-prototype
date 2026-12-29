@@ -2,7 +2,8 @@
    The screens (Intake.jsx) only draw it and call these functions. */
 import { openReader } from '../../reader/client.js';
 import { WEB } from '../../reader/web.mjs';
-import { confirmProjection } from './decisions.mjs';
+import { clashes, confirmProjection, sourceDate } from './decisions.mjs';
+import { behindOf, besideOf, nearOf, otherCase, otherPage, siblingsOf } from './papers.mjs';
 import { MOST, Refused, edited, fitsWith, manifestOf, needsDrawing, needsLight, pageOf } from './queue.js';
 import * as R from './review.mjs';
 
@@ -13,7 +14,7 @@ const SAY = {
   load: 'The reader did not come over in full. Check the connection and try again.',
   memory: 'This device ran out of memory. Close other apps, or read fewer pages at a time.',
   source: 'The reader could not open this document. It may be damaged, locked with a password or of another kind.',
-  review: 'The reader did not accept this check. Go over the rows again.',
+  review: 'The reader did not accept this check. Go over the charges again.',
   stopped: 'The reader stopped. Nothing was added to a case. Try again.',
   gone: 'The reader stopped. Nothing was added to a case. Try again.',
 };
@@ -42,10 +43,8 @@ export function openJob({ reader = openReader(), paint }) {
       page: 1,
       row: null,
       place: null,
-      /* Which row was entered by hand in the place of which: { read: entered }. */
-      instead: {},
-      /* Charges that a person added from the page and then left out with a reason. The reader's form of a review has no place for them. */
-      dropped: [],
+      /* What the last decision did to other rows: { joined, back } (review.mjs, newsOf). */
+      told: null,
       mapped: null,
       choices: {},
       sure: { person: false, counsel: false },
@@ -242,14 +241,15 @@ export function openJob({ reader = openReader(), paint }) {
         review: R.begin(extraction),
         phase: 'check',
         page: 1,
-        row: extraction.charges.find(r => r.evidence.page === 1)?.id || null,
+        row: null,
         place: null,
-        instead: {},
-        dropped: [],
+        told: null,
         mapped: null,
         choices: {},
         sure: { person: false, counsel: false },
       });
+      /* The first page with a charge comes first, not a cover letter. */
+      goto(nextOpen());
     });
   /* The phone may end the reader's thread while the app is in the background. The same document read again gives the same reading, so the checks made so far stay. Anything else ends them. */
   async function again(signal) {
@@ -305,40 +305,76 @@ export function openJob({ reader = openReader(), paint }) {
   /* ---- the check by the attorney ---- */
   /* Any change of the check takes back what was built on it. id: the row that was changed. The line and the day chosen for it belong to what it said before. */
   const without = id => Object.fromEntries(Object.entries(s.choices).filter(([k]) => k.split('/').at(-1) !== id));
-  const review = (next, more, id) =>
+  /* told: what the change did to other rows, until the next one (review.mjs, newsOf). */
+  const review = (next, more, id) => {
+    const news = next !== s.review && R.newsOf(s.review, next);
     set({
       review: next,
       mapped: null,
       sure: { person: false, counsel: false },
       error: '',
       ...(id && next !== s.review && { choices: without(id) }),
+      told: news && Object.values(news).some(l => l.length) ? news : null,
       ...more,
     });
+  };
   const goto = (n, id) => {
-    const rows = R.entriesOn(s.review, n);
+    const rows = R.entriesOn(s.review, n).filter(e => !R.isRepeat(s.review, e.id));
     set({ page: n, row: id || (rows.find(e => e.status === 'pending') || rows[0])?.id || null, place: null });
   };
-  /* The row that was read, also for one that was entered by hand in its place. */
-  const originOf = id => Object.keys(s.instead).find(k => s.instead[k] === id) || null,
-    readOf = id => R.rowOf(s.reading.extraction, originOf(id) || id),
-    unlink = id => Object.fromEntries(Object.entries(s.instead).filter(([k, v]) => k !== id && v !== id));
+  const x = () => s.reading.extraction,
+    view = () => R.viewOf(s.review, x()),
+    entry = id => s.review.entries.find(e => e.id === id),
+    originOf = id => R.originOf(s.review, id),
+    readOf = id => R.rowOf(x(), originOf(id) || id);
   /* A row that is settled closes, and the next open one on the page opens. */
   const settled = (next, id) => {
     const left = R.entriesOn(next, s.page).find(e => e.status === 'pending' && e.id !== id);
     review(next, next === s.review ? {} : { row: left?.id || null, place: null }, id);
   };
-  const nextOpen = () => s.reading.extraction.pages.map(p => p.page).find(n => !s.review.pages.includes(n)) || null;
-  const finish = () => {
-    const now = R.finishPage(s.review, s.reading.extraction, s.page);
+  const nextOpen = () => R.nextPage(s.review, s.reading.extraction);
+  /* all: every page that has nothing open, this one too. */
+  const finish = all => {
+    const x = s.reading.extraction,
+      now = (all === true ? R.quiet(s.review, x) : [s.page]).reduce((r, n) => R.finishPage(r, x, n), s.review);
     if (now === s.review) return;
     review(now);
     const n = nextOpen();
     if (n) goto(n);
   };
+  /* Where a row stands in the list. */
+  const place = id => s.review.entries.findIndex(e => e.id === id);
+  /* What the other papers say about a charge, and the days that they print for it. */
+  const beside = id => {
+    const e = entry(id);
+    if (!e) return [];
+    const row = y => R.asRow(s.review, x(), y),
+      me = row(e),
+      /* A skipped one counts too: it is on the page. */
+      l = siblingsOf(
+        view(),
+        me,
+        R.listedIn(s.review, true)
+          .filter(y => y !== e)
+          .map(row),
+      ),
+      after = l.filter(y => y.group === e.group && !y.out).some(y => place(y.id) > place(me.id));
+    return besideOf(R.nowOf(s.review, x()), R.repeatsNow(s.review), me.id, me.values, l, !after);
+  };
+  const daysOf = id => {
+    const found = new Map();
+    for (const b of beside(id))
+      for (const d of b.dates) {
+        const day = sourceDate(d);
+        if (day && !found.has(day)) found.set(day, { day, name: b.name, pages: b.pages });
+      }
+    return [...found.values()];
+  };
+  const NOTHING = 'Every charge was skipped, so there is nothing to add.';
   const verify = () =>
     run('verify', async signal => {
-      const x = s.reading.extraction,
-        done = R.finished(s.review, x, new Date().toISOString()),
+      if (!R.sumOf(s.review).rows && R.leftOut(s.review).length) throw new Refused(NOTHING);
+      const done = R.finished(s.review, x(), new Date().toISOString()),
         ask = () => reader.ask('apply', { review: done }, { signal });
       const projection = await ask().catch(async e => {
         if (!lost(e)) throw e;
@@ -366,7 +402,10 @@ export function openJob({ reader = openReader(), paint }) {
     read,
     cancel: () => stop?.abort(),
     picture,
-    goto,
+    goto(n, id) {
+      s.told = null;
+      goto(n, id);
+    },
     look: (row, place = null) => set({ row, place }),
     /* A place that a remark names. It can stand on another page. */
     show: (n, place) => set(n === s.page ? { place } : { page: n, row: null, place }),
@@ -376,51 +415,118 @@ export function openJob({ reader = openReader(), paint }) {
       const page = s.review.entries.find(e => e.id === id).page;
       review(R.change(s.review, id, f, t), { phase: 'check', page, row: id, place: null }, id);
     },
-    byHand(id) {
-      const [next, made] = R.byHand(s.review, s.reading.extraction, id);
-      review(next, { row: made, place: null, instead: { ...s.instead, [id]: made } }, id);
+    /* From the match back to one charge, to look at it again. */
+    revisit(id) {
+      set({ phase: 'check', error: '' });
+      goto(s.review.entries.find(e => e.id === id).page, id);
+    },
+    /* counts: a quantity that the person gives in the same step. */
+    byHand(id, counts = null) {
+      const [next, made] = R.byHand(s.review, s.reading.extraction, id, counts);
+      review(next, { row: made, place: null }, id);
     },
     originOf,
+    placeOf: id => R.placeOf(s.review, id),
     readOf,
-    /* The rows that do not go into the case, each with its reason. One that was entered anew by hand is still in. */
-    leftOut: () => [
-      ...s.review.entries
-        .filter(e => e.status === 'excluded' && !s.instead[e.id])
-        .map(e => ({ id: e.id, page: e.page, text: e.values.description, note: e.note })),
-      ...s.dropped,
-    ],
-    check: id => settled(R.check(s.review, id), id),
+    leftOut: () => R.leftOut(s.review).map(e => ({ id: e.id, page: e.page, text: e.values.description })),
+    beside,
+    daysOf,
+    /* Another charge of the same paper that has the same number. */
+    clashOf(id) {
+      const open = s.review.entries.filter(e => e.status !== 'excluded'),
+        pair = clashes(open.map(e => ({ group: e.group, number: e.values.number, e }))).find(l =>
+          l.some(r => r.e.id === id),
+        );
+      return pair?.find(r => r.e.id !== id).e || null;
+    },
+    check: id => settled(R.check(s.review, id, x()), id),
     /* A row that was replaced takes its own place again, and the one entered by hand goes. */
     reopen(id) {
-      const made = s.instead[id];
+      const made = s.review.instead[id];
+      review(R.reopenRow(s.review, id, x()), { row: id, place: null }, made);
+    },
+    /* One step, and no question why. Nothing that stood on a page goes without a trace (review.mjs). */
+    skip: id => settled(R.skip(s.review, id, x()), id),
+    /* Every charge on this page that is still open. */
+    skipRest() {
+      const ids = R.entriesOn(s.review, s.page)
+        .filter(e => e.status === 'pending')
+        .map(e => e.id);
+      s.choices = Object.fromEntries(Object.entries(s.choices).filter(([k]) => !ids.includes(k.split('/').at(-1))));
       review(
-        R.reopenRow(made ? R.leaveOut(s.review, made) : s.review, id),
-        { row: id, place: null, instead: unlink(id) },
-        made,
+        ids.reduce((r, id) => R.skip(r, id, x()), s.review),
+        { row: null, place: null },
       );
     },
-    /* Nothing that stood on a page goes without a trace. The reason for a row entered by hand passes to the row that was read, and a charge that a person added is remembered with its reason. One that holds nothing yet is only taken away. */
-    leaveOut(id, why) {
-      const e = s.review.entries.find(x => x.id === id),
-        from = originOf(id),
-        note = String(why || '').trim();
-      if (e?.added && !note && !R.blank(e)) return;
-      let next = R.leaveOut(s.review, id, why);
-      if (from) next = R.leaveOut(next, from, note);
-      if (e?.added && !from && note)
-        s.dropped = [
-          ...s.dropped,
-          { id: `dropped-${s.dropped.length}`, page: e.page, text: e.values.description, note },
-        ];
-      s.instead = unlink(id);
-      settled(next, id);
+    /* From the last step. The other lines and days stay as they were chosen. */
+    async skipLast(id) {
+      const next = R.skip(s.review, id, x()),
+        old = s.mapped;
+      if (!R.sumOf(next).rows) return review(next, { phase: 'check', row: null, place: null, error: NOTHING }, id);
+      review(next, { mapped: old }, id);
+      /* Something waits for a person again. */
+      if (!R.isDone(next, x())) {
+        set({ phase: 'check', mapped: null });
+        return goto(nextOpen());
+      }
+      await verify();
+      /* The reader did not confirm it, so nothing may stand on what it confirmed before. */
+      if (s.mapped === old) review(next, { phase: 'check', error: s.error });
     },
-    reset: id => review(R.reset(s.review, s.reading.extraction, id), {}, id),
+    /* A row that was taken for a repeat, listed as a charge of its own. */
+    split(id) {
+      review(R.split(s.review, id), { page: entry(id).page, row: id, place: null });
+    },
+    /* A person says of which case a paper is: 'same' or 'other'. */
+    sayCase(group, word) {
+      review(R.sayCase(s.review, x(), group, word));
+      goto(s.page);
+    },
+    /* The paper of another case that a page or its paper may be of. said: what a person said about it. */
+    caseOf(n) {
+      const { group } = x().pages[n - 1],
+        now = group && otherCase(view(), group),
+        /* The numbers as they were read, where a person spoke about this very paper. Otherwise what is left to ask after all that was said about others. */
+        o = group && ((s.review.said[group] && otherCase(x(), group)) || now || otherPage(x(), n));
+      /* Whether the paper counts as another case can also follow from what a person said about a paper that it goes with. */
+      return o ? { ...o, ...(o.first.group && { sure: !!now?.sure }), group, said: s.review.said[group] || '' } : null;
+    },
+    /* Whether the charges of a paper count as those of another case. */
+    isOther: group => !!otherCase(view(), group)?.sure,
+    /* A row that a person says is the same charge as one that is listed. */
+    join: (id, to) => settled(R.join(s.review, id, to, x()), id),
+    /* The offense behind an attempt, a solicitation or a conspiracy that the page charges by its own section. */
+    behind(id) {
+      const e = entry(id);
+      return behindOf(
+        e.values,
+        R.listedIn(s.review, true).filter(y => y !== e),
+      );
+    },
+    /* fields: several at once, for one step of a person. */
+    fill: (id, fields) =>
+      review(
+        Object.entries(fields).reduce((r, [f, t]) => R.change(r, id, f, t), s.review),
+        {},
+        id,
+      ),
+    /* The listed charge of an earlier paper that a row is much like, as both stand now (papers.mjs, nearOf). → { id: its place, entry, exact, again } or null */
+    near(id) {
+      const e = entry(id);
+      if (e.added && R.blank(e)) return null;
+      const row = y => R.asRow(s.review, x(), y),
+        found = nearOf(R.nowOf(s.review, x()), R.repeatsNow(s.review), row(e), R.listedIn(s.review, true).map(row));
+      return found
+        ? { id: found.row.id, entry: R.liveOf(s.review, found.row.id), exact: found.exact, again: found.again }
+        : null;
+    },
+    reset: id => review(R.reset(s.review, x(), id), {}, id),
     addRow() {
       const [next, id] = R.add(s.review, s.reading.extraction, s.page);
       review(next, { row: id, place: null });
     },
     area: (i, yes) => review(R.seeArea(s.review, s.reading.extraction, i, yes)),
+    areas: () => review(R.seeAreas(s.review, s.reading.extraction, s.page)),
     finish,
     nextOpen,
     verify,

@@ -1,0 +1,852 @@
+/* One PDF often holds several papers of one case: the complaint, the notice of a hearing, the docket sheet. Each prints the same charges again, and a page can be there twice. Here the rows that stand for one charge are found, so that a person is offered each charge once (asked for on December 28, 2026).
+   No row is thrown away. One that repeats a charge stays in the record beside the row it repeats, where it differs is said there, and a person can list it on its own. Two counts of the same offense on one paper are two charges and stay two. Nothing here says which paper is right. */
+
+/* Which paper gives the list that the others are compared with: the one that charges comes first. */
+const RANK = [
+    'complaint',
+    'private_complaint',
+    'information',
+    'cp_docket',
+    'mdj_docket',
+    'charge_list',
+    'charge_attachment',
+    'summons',
+    'warrant',
+    'notice',
+    'bail_bond',
+  ],
+  NAMES = {
+    complaint: 'complaint',
+    private_complaint: 'complaint',
+    information: 'information',
+    cp_docket: 'docket sheet',
+    mdj_docket: 'docket sheet',
+    charge_list: 'list of charges',
+    charge_attachment: 'attached list',
+    summons: 'summons',
+    warrant: 'warrant',
+    notice: 'hearing notice',
+    bail_bond: 'bail bond',
+  };
+export const kindIn = group => String(group || '').split(':')[0];
+export const paperName = group => NAMES[kindIn(group)] || 'paper';
+/* Papers that print a number of their own for each charge, as the police form does. A notice prints none. */
+export const isNumbered = group => ['complaint', 'private_complaint', 'manual'].includes(kindIn(group));
+/* One line of these is one count, because they print each count on a line of its own. */
+export const isListed = group =>
+  ['cp_docket', 'mdj_docket', 'information', 'charge_list', 'charge_attachment'].includes(kindIn(group));
+
+/* ---- how two rows are compared. The original is never changed: this only makes “18 § 2701 §§ A1” and “18 Pa.C.S. § 2701(a)(1)” the same to look at. ---- */
+const tight = s =>
+    String(s ?? '')
+      .toUpperCase()
+      .replace(/\s+/g, ''),
+  scan = r => !!r.flags?.includes('ocr'),
+  /* The short names that departments write for the Crimes Code and the Vehicle Code. “CS” alone is none of them: title 75 is in the Consolidated Statutes too. */
+  TITLES = {
+    ...Object.fromEntries(['CC', 'PACC', 'CRIMES', 'PACRIMES', 'CRIMESCODE', 'PACRIMESCODE'].map(t => [t, '18'])),
+    ...Object.fromEntries(['VC', 'PAVC', 'VEHICLE', 'VEHICLECODE', 'PAVEHICLECODE'].map(t => [t, '75'])),
+    HEALTHSAFETY: '35',
+  },
+  /* A title that is no number and none of these says nothing. The section and the words decide then. Pennsylvania has no title above 79, so a scan that gives 90 did not read it (VC). */
+  unread = r => scan(r) && +tight(r.title) > 79,
+  titleOf = r => {
+    const t = tight(r.title).replace(/[^A-Z0-9]/g, '');
+    return TITLES[t] || (/^\d+$/.test(t) && !unread(r) ? t : '');
+  },
+  /* 3921A with nothing in the field for the subsection is 3921(a). */
+  TAIL = /^(\d{4}(?:\.\d)?)([A-Z]\d*)$/,
+  tail = r => (tight(r.subsection) ? null : TAIL.exec(tight(r.section).replace(/[-()]/g, ''))),
+  sectionOf = r =>
+    tail(r)?.[1] ||
+    tight(r.section)
+      .replace(/^(CC|CS|VC)(?=\d)/, '')
+      .replace(/^780\./, '780')
+      .replace(/-/g, ''),
+  /* A poor scan can read the “§§” between the section and the subsection as one or two figures more: 270285 for 2702. */
+  longer = (a, b) =>
+    scan(a) &&
+    sectionOf(b).length > 2 &&
+    sectionOf(a).startsWith(sectionOf(b)) &&
+    /^[58S]{1,2}$/.test(sectionOf(a).slice(sectionOf(b).length)),
+  sameSection = (a, b) => !!sectionOf(b) && (sectionOf(a) === sectionOf(b) || longer(a, b) || longer(b, a)),
+  /* A docket sheet writes A1 for (a)(1) and marks some with a star. Some departments write a-1. */
+  subOf = r =>
+    (tail(r)?.[2] || tight(r.subsection)).replace(/[()*]/g, '').replace(/([A-Z])-(?=\d)|(\d)-(?=[IVX])/g, '$1$2'),
+  pieces = r => (tight(r.subsection).match(/\([^()]*\)/g) || []).join('');
+export const gradeOf = v => {
+  const g = tight(v)
+    .replace(/\^\d+$/, '')
+    .replace(/[^A-Z0-9]/g, '');
+  /* An information writes “Felony of the First Degree.” */
+  const m = /^(FELONY|MISDEMEANOR)(?:(?:OFTHE)?(1|2|3|F|S|T)(?:ST|ND|RD|IRST|ECOND|HIRD)?(?:DEGREE)?)?$/.exec(g);
+  if (m) return m[1][0] + ({ F: 1, S: 2, T: 3 }[m[2]] || m[2] || '');
+  /* The short marks that the reader lets through as they are printed: an ungraded felony is F, and U alone is no grade. */
+  return /^S(UMM?(ARY(OFFENSE)?)?)?$/.test(g) ? 'S' : { FEL: 'F', FU: 'F', MISD: 'M', MU: 'M', U: '' }[g] ?? g;
+};
+const BEGUN = /^\W*(?:criminal\s+)?(attempt|conspiracy|solicitation)(?:ed)?\b(?!\s+of\b)/i;
+/* attempt, solicitation or conspiracy: by its mark, by its words or by its section, 18 Pa.C.S. §§ 901 to 903. */
+export const stageOf = r => {
+  const said = /attempt|solicit|conspir/i.exec(r.inchoate || '') || BEGUN.exec(r.description || ''),
+    by = titleOf(r) === '18' && { 901: 'A', 902: 'S', 903: 'C' }[sectionOf(r)];
+  return said ? (said[1] || said[0])[0].toUpperCase() : by || (r.inchoate ? '?' : '');
+};
+const alone = r => titleOf(r) === '18' && ['901', '902', '903'].includes(sectionOf(r)),
+  /* A letter and a figure that print alike, and the “§§” of a docket sheet that a scan turned into “5” or “S”. */
+  MARKS = /^[5S§$]+[-.]?(?=[A-Z])/,
+  alike = s =>
+    s
+      .replace(MARKS, '')
+      .replace(/[IL|!]/g, '1')
+      .replace(/O/g, '0'),
+  /* What a subsection can look like without its parentheses: A, A1, A1II, A30, D.11. A scan that gives anything else was not read right. */
+  READABLE = /^[A-Z]?(\.\d+)?([IVX]+|\d+(\.\d+)?([A-Z]{1,5}\d*)?)?$/,
+  garbled = r => scan(r) && !READABLE.test(alike(subOf(r))),
+  off = (a, b) => (a.length === b.length ? [...a].filter((x, i) => x !== b[i]).length : Infinity),
+  misread = (a, b) => a.length > 2 && off(a, b) === 1,
+  SMALL = new Set('and,the,for,with,int,criminal,attempt,attempted,conspiracy,solicitation'.split(',')),
+  /* What an officer writes in capitals, and a docket sheet in words. */
+  SHORT = {
+    pwid: 'manufacture delivery possession intent',
+    rsp: 'receiving stolen property',
+    reap: 'recklessly endangering another person',
+  },
+  words = r => [
+    ...new Set(
+      String(r.description || '')
+        .toLowerCase()
+        .replace(/[^a-z]+/g, ' ')
+        .split(' ')
+        .flatMap(w => (Object.hasOwn(SHORT, w) ? SHORT[w].split(' ') : [w]))
+        .filter(w => w.length > 2 && !SMALL.has(w))
+        .map(w => w.slice(0, 5)),
+    ),
+  ],
+  /* How much of the shorter description the other one has too. A docket sheet cuts its words short. */
+  shared = (a, b, of = words) => {
+    const [x, y] = [of(a), of(b)].sort((p, q) => p.length - q.length);
+    return x.length ? x.filter(w => y.some(v => v.startsWith(w) || w.startsWith(v))).length / x.length : 0;
+  },
+  /* The offense behind an attempt or a conspiracy, without the words that a paper writes for any of them. */
+  ANY = new Set('engag,agree,aid,aidin,commi,condu,crime,offen,subst,step,plann,promo,facil,overt,act'.split(',')),
+  behindIn = r =>
+    words(r)
+      .filter(w => !ANY.has(w))
+      .map(w => (w === 'murde' ? 'homic' : w)),
+  degree = r => ['first', 'secon', 'third'].find(w => words(r).includes(w)),
+  /* §§ 901 to 903 have the same section, subsection and grade whatever stands behind them. So there the words decide. */
+  sameBehind = (a, b) =>
+    !behindIn(a).length ||
+    !behindIn(b).length ||
+    (shared(a, b, behindIn) > 0.5 && (!degree(a) || !degree(b) || degree(a) === degree(b)));
+const cited = (a, b) =>
+    (titleOf(a) === titleOf(b) || unread(a) || unread(b)) &&
+    sameSection(a, b) &&
+    stageOf(a) === stageOf(b) &&
+    (!alone(a) || !alone(b) || sameBehind(a, b)),
+  strokes = r => alike(subOf(r)).replace(/1{2,}/g, '11'),
+  /* A word that makes another offense of it: aggravated indecent assault, homicide by vehicle while driving under influence, statutory sexual assault. A docket sheet writes “Agg.” and “DUI.” */
+  graver = (a, b) =>
+    [/^agg/, /^(influ|dui)/, /^statu/].some(w => words(a).some(v => w.test(v)) !== words(b).some(v => w.test(v))),
+  /* (a)(11) and (a)(1)(1) are written the same without their parentheses. */
+  sameSub = (a, b) => subOf(a) === subOf(b) && (!pieces(a) || !pieces(b) || pieces(a) === pieces(b)),
+  openSub = (a, b) =>
+    !subOf(a) ||
+    !subOf(b) ||
+    garbled(a) ||
+    garbled(b) ||
+    (subOf(a) === subOf(b) ? sameSub(a, b) : alike(subOf(a)) === alike(subOf(b))) ||
+    /* A scan reads A1II as “All”: how many strokes stand side by side is then not known. */
+    ((scan(a) || scan(b)) && strokes(a) === strokes(b)),
+  grades = (a, b) => [gradeOf(a.grade), gradeOf(b.grade)],
+  sameGrade = (a, b) => (([x, y]) => x === y)(grades(a, b)),
+  openGrade = (a, b) => (([x, y]) => x === y || !x || !y)(grades(a, b));
+/* 270141: a scan read “2701(a)(1)” as one number. */
+const stuck = (a, b) =>
+  scan(a) &&
+  /^\d{4}$/.test(sectionOf(b)) &&
+  sectionOf(a).startsWith(sectionOf(b)) &&
+  /^\d{2,3}$/.test(sectionOf(a).slice(4));
+/* The surest first. Each step looks only at what the steps before it left over. */
+const exact = (a, b) => cited(a, b) && sameSub(a, b) && sameGrade(a, b),
+  /* The form marks an attempt beside the offense itself. The docket sheet gives § 901 and the offense in words. */
+  begun = (a, b) =>
+    !!stageOf(a) && stageOf(a) === stageOf(b) && (alone(a) || alone(b)) && openGrade(a, b) && sameBehind(a, b),
+  STEPS = [
+    exact,
+    (a, b) => cited(a, b) && sameSub(a, b) && openGrade(a, b),
+    (a, b) => cited(a, b) && sameSub(a, b),
+    /* One of them prints no subsection, or a letter was read as a figure. */
+    (a, b) => cited(a, b) && openGrade(a, b) && openSub(a, b),
+    begun,
+    /* The same words, and a title or section that is missing or, in a scan, not read right. */
+    (a, b) =>
+      openGrade(a, b) &&
+      stageOf(a) === stageOf(b) &&
+      shared(a, b) >= 0.8 &&
+      words(a).some(w => w.length > 4) &&
+      openSub(a, b) &&
+      (!sectionOf(a) ||
+        !sectionOf(b) ||
+        (sameSection(a, b)
+          ? !titleOf(a) || !titleOf(b) || scan(a) || scan(b)
+          : (scan(a) || scan(b)) &&
+            !graver(a, b) &&
+            (titleOf(a) === titleOf(b) || !titleOf(a) || !titleOf(b)) &&
+            (misread(sectionOf(a), sectionOf(b)) || stuck(a, b) || stuck(b, a)))),
+  ];
+const units = r => (Number.isSafeInteger(r.counts) && r.counts > 0 ? r.counts : 1),
+  numberOf = r => tight(r.number).replace(/^0+(?=\d)/, '');
+export const sameCharge = (a, b) => STEPS.some(f => f(a, b));
+/* The very same offense: b may be a line of a paper that prints no grade, as a hearing notice does. */
+export const sameOffense = (a, b) => cited(a, b) && sameSub(a, b) && (sameGrade(a, b) || !gradeOf(b.grade));
+/* One of two gives § 901, 902 or 903 and the other the offense behind it, and both say which offense that is. */
+const named = (a, b) => begun(a, b) && behindIn(a).length > 0 && behindIn(b).length > 0;
+/* A full date, however it is written. */
+const dayOf = v => {
+    const m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})$/.exec(String(v ?? '').trim());
+    return m ? `${+m[1]}/${+m[2]}/${m[3].slice(-2)}` : '';
+  },
+  /* 1: the same day on both. -1: another day. 0: one of them has none. */
+  sameDay = (l, r) => {
+    const days = l.map(q => dayOf(q.offense_date)).filter(Boolean),
+      day = dayOf(r.offense_date);
+    return !day || !days.length ? 0 : days.includes(day) ? 1 : -1;
+  };
+
+/* ---- which case a paper is of ---- */
+/* Two papers can print numbers that name two cases. Then the same offense on both is two charges, and none of them may go as a repeat. An offense tracking number is a letter and seven figures. The two levels of court give one case two docket numbers, so only numbers of one court are compared. The number of a complaint or an incident counts where the first two say nothing.
+   → null: nothing says anything. { tied }: they have a number in common, 3 for one of the court, 2 for that of the complaint, 1 for that of the incident, which two defendants can share. { sure: true, … }: two cases. { sure: false, … }: the numbers differ, and a scan may have misread one, or the papers may mean two different numbers. none: two complaints, and no number that both of them have. */
+const plain = l => (l || []).map(v => tight(v).replace(/[^A-Z0-9]/g, '')).filter(Boolean),
+  WHOLE = { otn: /^[A-Z]\d{7}$/, docket: /^[A-Z]{2}\d{2,5}[A-Z]{2}\d{7}\d{4}$/ },
+  scanned = (x, group) => x.charges.some(r => r.group === group && scan(r)),
+  /* The form of a complaint is always read from its picture. A number that a page of printed text gives too was not misread. */
+  printed = (x, key, v) => x.pages.some(p => p.method === 'pdf_text' && plain(p.references?.[key]).includes(v)),
+  isComplaint = group => ['complaint', 'private_complaint'].includes(kindIn(group));
+/* a, b: the numbers of two papers or pages. poor(key, v, w): whether one of the two numbers may have been misread. both: both are complaints. */
+function differ(a = {}, b = {}, poor = () => false, both = false) {
+  const found = [],
+    pair = key => [plain(a[key]), plain(b[key])],
+    said = (key, what, sure) => ({ what, here: a[key].join(', '), there: b[key].join(', '), sure });
+  for (const [key, what] of [
+    ['otn', 'OTN'],
+    ['docket', 'docket number'],
+  ]) {
+    const court = v => (key === 'docket' ? v.slice(0, 2) : ''),
+      [l, m] = pair(key);
+    if (l.some(v => m.includes(v))) return { tied: 3 };
+    const pairs = l.flatMap(v => m.filter(w => court(v) === court(w)).map(w => [v, w]));
+    if (!pairs.length) continue;
+    /* Two figures can be misread in one poor scan. But two tracking numbers given out one after the other also differ in two, the last ones: those are two cases. */
+    const follow = (v, w) => key === 'otn' && v.slice(0, -2) === w.slice(0, -2) && off(v.slice(-2), w.slice(-2)) === 2,
+      doubt = pairs.some(
+        ([v, w]) => !WHOLE[key].test(v) || !WHOLE[key].test(w) || (poor(key, v, w) && off(v, w) < 3 && !follow(v, w)),
+      );
+    found.push(said(key, what, !doubt));
+  }
+  if (!found.some(f => f.sure)) {
+    const own = ['complaint', 'incident'],
+      all = r => own.flatMap(k => plain(r[k])),
+      unlike = own.filter(k => (([l, m]) => l.length && m.length && !l.some(v => m.includes(v)))(pair(k))),
+      shares = all(a).some(v => all(b).includes(v)),
+      named = k => (k === 'complaint' ? 'complaint number' : 'incident number'),
+      /* A docket sheet may give the number of the incident where the complaint gives its own. Otherwise two complaint numbers are two complaints, also after one incident: that of another defendant, for example. */
+      crossed = [
+        [a, b],
+        [b, a],
+      ].some(([r, q]) => plain(r.complaint).some(v => all(q).includes(v)));
+    if (plain(a.complaint).some(v => plain(b.complaint).includes(v))) return { tied: 2 };
+    if (shares && (!unlike.includes('complaint') || (crossed && !both))) return { tied: 1 };
+    if (unlike.length) {
+      const [l, m] = pair(unlike[0]),
+        /* 2026-4417, 2026-04417 and PA2026-004417 can be one number, typed by three people. */
+        bare = v => v.replace(/^[A-Z]+/, '').replace(/^(20\d\d)0+/, '$1'),
+        misread =
+          l.some(v => m.some(w => poor(unlike[0], v, w))) || all(a).some(v => all(b).some(w => bare(v) === bare(w)));
+      found.push(said(unlike[0], named(unlike[0]), !misread && !shares && (both || unlike.length > 1)));
+    } else if (both && !found.length) return { what: '', here: '', there: '', sure: false, none: true };
+  }
+  return found.find(f => f.sure) || found[0] || null;
+}
+const relate = (x, g, h) => {
+  const [a, b] = [g, h].map(k => x.groups.find(y => y.group === k)?.references);
+  return differ(
+    a,
+    b,
+    (key, v, w) => (scanned(x, g) && !printed(x, key, v)) || (scanned(x, h) && !printed(x, key, w)),
+    isComplaint(g) && isComplaint(h),
+  );
+};
+/* Which papers are of one case. All papers are looked at together, because a later one can show what two others have to do with each other.
+   First those that have a number in common are put together, the numbers of the court before the others, but never two that are surely of two cases. Then each such set goes to one of the cases that nothing shuts it out of: the one that has most of its charges.
+   x.said: what a person said about a paper, { group: 'other' | 'same' }: another case, or the same case as the first paper. It goes before the numbers.
+   → { of(g): the number of its case, 0 for that of the first paper. one(g, h): whether two papers have a case in common, as a notice has that names two. set(g): the papers that it is put together with. all(g): those of its case. loose(g): its charges fit another case as well, and no number says which one it is of } */
+function casesOf(x) {
+  const said = x.said || {},
+    papers = papersOf(x).map(p => p.group),
+    known = papers.map((g, i) => papers.slice(0, i).map(h => relate(x, g, h))),
+    between = (i, j) => (i === j ? null : known[Math.max(i, j)][Math.min(i, j)]),
+    word = i => (i ? said[papers[i]] : ''),
+    sets = papers.map((_, i) => [i]),
+    setOf = i => sets.find(l => l.includes(i)),
+    here = l => l.some(i => !i || word(i) === 'same'),
+    away = l => l.some(i => word(i) === 'other'),
+    apart = (i, j) => !!between(i, j)?.sure,
+    any = (l, m, f) => l.some(i => m.some(j => f(i, j))),
+    /* Where a person said that a paper is of the same case, its numbers are numbers of that case too, whatever the first paper prints. */
+    vouched = (l, m) => [...l, ...m].some(i => word(i) === 'same') && any(l, m, (i, j) => between(i, j)?.tied),
+    clash = (l, m) => (here(l) && away(m)) || (here(m) && away(l)) || (any(l, m, apart) && !vouched(l, m)),
+    join = (l, m) => (l.push(...m), sets.splice(sets.indexOf(m), 1));
+  /* What was of the first case before a person said that another paper is too stays in it, whatever numbers that one brings. */
+  if (Object.values(said).includes('same')) {
+    const old = casesOf({ ...x, said: Object.fromEntries(Object.entries(said).filter(([, w]) => w !== 'same')) });
+    papers.forEach(
+      (g, i) => (word(i) === 'same' || (!word(i) && !old.of(g))) && setOf(i) !== setOf(0) && join(setOf(0), setOf(i)),
+    );
+  }
+  for (const by of [3, 2, 1])
+    papers.forEach((_, i) => {
+      for (let j = 0; j < i; j++) {
+        const [l, m] = [setOf(j), setOf(i)];
+        if (l !== m && between(i, j)?.tied === by && !clash(l, m)) join(l, m);
+      }
+    });
+  const cases = [],
+    loose = new Set(),
+    rowsOf = l => x.charges.filter(r => l.some(i => papers[i] === r.group)),
+    fit = (l, m) => rowsOf(m).filter(r => rowsOf(l).some(q => sameCharge(q, r))).length;
+  for (const l of [...sets].sort((p, q) => Math.min(...p) - Math.min(...q))) {
+    const free = cases.filter(m => !clash(m, l)),
+      best = free.reduce((p, m) => (p && fit(p, l) >= fit(m, l) ? p : m), null);
+    /* Its charges fit two cases alike, and no number says which one it is of: a question for a person. */
+    if (free.some(m => m !== best && fit(m, l) === fit(best, l))) l.forEach(i => loose.add(papers[i]));
+    if (best) best.push(...l);
+    else cases.push([...l]);
+  }
+  const of = g =>
+      Math.max(
+        0,
+        cases.findIndex(l => l.includes(papers.indexOf(g))),
+      ),
+    /* One that is tied to papers of two cases by the numbers of the court is of both. */
+    all = g => {
+      const i = papers.indexOf(g);
+      return cases.flatMap((l, n) =>
+        l.includes(i) || (!word(i) && l.some(j => between(i, j)?.tied === 3) && !l.some(j => apart(i, j))) ? [n] : [],
+      );
+    },
+    kept = Object.fromEntries(papers.map(g => [g, all(g)]));
+  return {
+    of,
+    one: (g, h) => (kept[g] || [0]).some(n => (kept[h] || [0]).includes(n)),
+    set: g => (setOf(papers.indexOf(g)) || []).map(i => papers[i]),
+    all: g => (cases[of(g)] || []).map(i => papers[i]),
+    loose: g => loose.has(g),
+  };
+}
+/* A paper that is of another case than the first one, or that may be. → { sure, what, here, there, first: the paper it differs from, via: the paper of the other case that it goes with } or null */
+export function otherCase(x, group) {
+  const papers = papersOf(x),
+    i = papers.findIndex(p => p.group === group);
+  if (i < 1) return null;
+  const { of, one, set, all, loose } = casesOf(x),
+    old = papers.slice(0, i).map(q => [q, relate(x, group, q.group)]),
+    out = ([q, o]) => ({ what: '', here: '', there: '', ...o, first: q }),
+    mates = set(group).filter(g => g !== group);
+  if (of(group)) {
+    const direct = old.find(([q, o]) => o?.sure && !one(q.group, group)),
+      /* The paper it goes with, best one that names another case itself. */
+      via = papers.filter(p => mates.includes(p.group)),
+      shown = via.find(p => papers.some(q => !one(q.group, group) && relate(x, p.group, q.group)?.sure)) || via[0];
+    if (direct) return out(direct);
+    /* No number ties it to a paper of that case. Its charges do. */
+    const like = !shown && papers.find(p => p.group !== group && all(group).includes(p.group));
+    return { ...out([papers[0]]), sure: true, ...(shown && { via: shown }), ...(like && { via: like, like: true }) };
+  }
+  if (x.said?.[group] === 'same') return null;
+  /* Two complaints have a number of the police in common, and so have papers of two cases: perhaps two defendants after one incident. */
+  const tie = (g, h) => (g === h ? 0 : relate(x, g, h)?.tied || 0),
+    pair =
+      isComplaint(group) &&
+      old.find(
+        ([p]) =>
+          isComplaint(p.group) &&
+          mates.includes(p.group) &&
+          tie(group, p.group) < 3 &&
+          papers.some(q =>
+            papers.some(
+              r => relate(x, q.group, r.group)?.sure && [q, r].every(s => tie(group, s.group) && tie(p.group, s.group)),
+            ),
+          ),
+      );
+  if (pair) return { ...out([pair[0]]), sure: false, both: true };
+  /* A person said that another paper is of this case, and its numbers name another case than this one. */
+  const against = papers.find(
+    p => p.group !== group && x.said?.[p.group] === 'same' && relate(x, group, p.group)?.sure,
+  );
+  if (
+    against &&
+    !casesOf({ ...x, said: Object.fromEntries(Object.entries(x.said).filter(([, w]) => w !== 'same')) })
+      .set(group)
+      .includes(papers[0].group)
+  )
+    return { ...out([against, relate(x, group, against.group)]), sure: false };
+  /* A number that ties the paper to one before it answers the question that a missing number leaves open. */
+  if (papers.slice(0, i).some(p => mates.includes(p.group))) return null;
+  if (loose(group)) return { ...out([papers[0]]), sure: false, none: true };
+  const doubt =
+    old.find(([, o]) => o && !o.sure && !o.none && !o.tied) || (old.every(([, o]) => o?.none) ? old[0] : null);
+  return doubt ? out(doubt) : null;
+}
+/* Whether two papers are of one case, with what a person said. */
+export const oneCase = (x, g, h) => casesOf(x).one(g, h);
+/* Two complaints can come one after the other without a printed page number. The reader then takes them for one paper, and only the numbers on the pages tell them apart. */
+const pagesDiffer = (x, p, q) => {
+  const [a, b] = [p, q].map(n => x.pages[n - 1]),
+    o = p === q ? null : differ(a.references, b.references, undefined, isComplaint(a.group));
+  return o?.none || o?.tied ? null : o;
+};
+/* Another printed page of the same total, with other charges on it, is the next sheet and no copy. */
+const nextSheet = (x, p, q) => {
+  const [a, b] = [p, q].map(n => x.pages[n - 1]),
+    numbers = o =>
+      x.charges
+        .filter(r => r.evidence.page === o.page)
+        .map(numberOf)
+        .join();
+  return (
+    !!a.printed_total &&
+    a.printed_total === b.printed_total &&
+    a.printed_page !== b.printed_page &&
+    numbers(a) !== numbers(b)
+  );
+};
+export function otherPage(x, n) {
+  const here = x.pages[n - 1],
+    poor = x.charges.some(r => r.evidence.page === n && scan(r));
+  for (const p of x.pages.slice(0, n - 1)) {
+    if (!here.group || p.group !== here.group || !p.row_ids.length) continue;
+    const o = pagesDiffer(x, n, p.page);
+    if (o) return { ...o, sure: o.sure && !poor, first: { name: paperName(p.group), pages: [p.page] } };
+  }
+  return null;
+}
+
+/* ---- the papers of a document ---- */
+/* Where a paper comes in the list of those that are compared. */
+function orderOf(x, group) {
+  return (RANK.indexOf(kindIn(group)) + 1 || RANK.length + 1) * 1000 + x.groups.findIndex(g => g.group === group);
+}
+export function papersOf(x) {
+  return x.groups
+    .map(g => ({
+      group: g.group,
+      name: paperName(g.group),
+      pages: x.pages.filter(p => p.group === g.group && p.row_ids.length).map(p => p.page),
+      rows: x.charges.filter(r => r.group === g.group),
+      references: g.references || {},
+      at: orderOf(x, g.group),
+    }))
+    .sort((a, b) => a.at - b.at);
+}
+/* Whether one of two lists only says again what the other one says, in any order: a new notice after a charge was withdrawn. A single line more on the next sheet is one more count. */
+const again = (a, b) => {
+  const [few, many] = a.length < b.length ? [a, [...b]] : [b, [...a]];
+  return (
+    (few.length > 1 || many.length === 1) &&
+    few.every(r => {
+      const i = many.findIndex(q => sameCharge(q, r));
+      return i >= 0 && many.splice(i, 1).length > 0;
+    })
+  );
+};
+/* A notice with a heading of its own whose few lines all stand on the one before it. */
+const shorter = (p, q, a, b) =>
+  [p, q].every(y => plain(y.references?.docket).length && plain(y.references?.otn).length) &&
+  b.length < a.length &&
+  b.every(r => a.some(q => sameCharge(q, r)));
+/* The reader takes every page of these for a paper of its own. A list that goes on over two sheets is one paper, and two lines on it are two counts. → { group: the group of its first sheet } */
+const SHEETS = ['notice', 'summons', 'warrant', 'charge_attachment', 'bail_bond'];
+function sheetsOf(x) {
+  const lead = {},
+    rows = p => x.charges.filter(r => r.evidence.page === p.page && r.group === p.group);
+  let last = null;
+  for (const p of x.pages) {
+    const listed = p.group && p.row_ids.length > 0;
+    if (
+      listed &&
+      last &&
+      last.group !== p.group &&
+      last.page === p.page - 1 &&
+      SHEETS.includes(kindIn(p.group)) &&
+      kindIn(last.group) === kindIn(p.group) &&
+      !relate(x, last.group, p.group)?.sure
+    ) {
+      const [a, b] = [rows(last), rows(p)],
+        /* The same list once more, not its next sheet. */
+        anew = again(a, b) || shorter(last, p, a, b),
+        counted = last.printed_page && p.printed_page && last.printed_total === p.printed_total;
+      if (counted ? p.printed_page === last.printed_page + 1 : !anew) lead[p.group] = lead[last.group] || last.group;
+    }
+    last = listed ? p : null;
+  }
+  /* The sheets of one complaint or information in another order, or with a number that a scan misread: other pages of the same total, and no charge number twice. */
+  const has = l => l.every(Boolean),
+    none = (l, m) => has(l) && has(m) && !l.some(v => m.includes(v)),
+    seen = [];
+  for (const { group } of x.groups) {
+    if (!isNumbered(group) && kindIn(group) !== 'information') continue;
+    const pages = x.pages.filter(p => p.group === group && p.row_ids.length),
+      me = {
+        group,
+        groups: [group],
+        at: pages.map(p => p.printed_page),
+        total: pages.map(p => p.printed_total || 0),
+        numbers: x.charges.filter(r => r.group === group).map(numberOf),
+      },
+      first = seen.find(
+        q =>
+          kindIn(q.group) === kindIn(group) &&
+          (l => l.some(o => o && (o.tied || (!o.sure && !o.none))) && !l.some(o => o?.sure))(
+            q.groups.map(g => relate(x, group, g)),
+          ) &&
+          has(me.total) &&
+          new Set([...q.total, ...me.total]).size === 1 &&
+          none(q.at, me.at) &&
+          none(q.numbers, me.numbers),
+      );
+    /* The sheets of one paper are kept together. A page that one of them has already begins another copy. */
+    if (first) {
+      lead[group] = first.group;
+      first.groups.push(group);
+      for (const k of ['at', 'total', 'numbers']) first[k].push(...me[k]);
+    } else seen.push(me);
+  }
+  return g => lead[g] || g;
+}
+/* The first sheet of the paper that a group belongs to. */
+export const leadOf = (x, group) => sheetsOf(x)(group);
+const wordy = r => words(r).join(),
+  /* Whether the words of a line can tell which of several charges it is. Two lines of one paper with the very same words are told apart by their order alone. An attempt or a conspiracy has nothing but its words. */
+  telling = (r, lines) => alone(r) || !lines.some(o => o.id !== r.id && wordy(o) === wordy(r));
+/* Of several that fit, the one with the same number on the same kind of paper, then the same day, then the closest words, then, where the section and the subsection leave it open, as many of them, then the first. seen(q): the rows that a charge was found in. */
+const closest = (l, r, seen = q => [q], tells = true) => {
+  const score = q => [
+    kindIn(q.group) === kindIn(r.group) && !!numberOf(r) && numberOf(q) === numberOf(r) ? 1 : 0,
+    sameDay(seen(q), r),
+    Math.max(...seen(q).map(f => shared(f, r))),
+    /* “Robbery” is in “Robbery of Motor Vehicle” too. */
+    tells && (alone(r) || !sameSection(q, r) || !sameSub(q, r))
+      ? -Math.min(...seen(q).map(f => Math.abs(words(f).length - words(r).length)))
+      : 0,
+  ];
+  return l
+    .map(q => [q, score(q)])
+    .reduce((best, now) => {
+      const i = best[1].findIndex((v, k) => v !== now[1][k]);
+      return i >= 0 && now[1][i] > best[1][i] ? now : best;
+    })[0];
+};
+/* → { row: { to: [the rows it repeats], copy } }. copy: the same page of the same paper once more. */
+export function foldsOf(x) {
+  const same = {},
+    pool = [],
+    paper = sheetsOf(x),
+    { one } = casesOf(x),
+    /* Every row that a charge was found in. A notice may have the words that a poor scan of the complaint lacks, and the docket sheet is then known by them. */
+    seen = new Map(),
+    joins = (r, to) => to.forEach(id => seen.get(id).push(r)),
+    lists = r => (pool.push(r), seen.set(r.id, [r])),
+    papers = papersOf(x)
+      .filter(p => paper(p.group) === p.group)
+      .map(p => ({ group: p.group, rows: x.charges.filter(r => paper(r.group) === p.group) }));
+  for (const { group, rows } of papers) {
+    const own = [];
+    for (const r of rows) {
+      const twin =
+        numberOf(r) &&
+        own.find(
+          q =>
+            q.group === r.group &&
+            q.evidence.page !== r.evidence.page &&
+            numberOf(q) === numberOf(r) &&
+            sameCharge(q, r) &&
+            !pagesDiffer(x, q.evidence.page, r.evidence.page)?.sure &&
+            !nextSheet(x, q.evidence.page, r.evidence.page),
+        );
+      if (twin) same[r.id] = { to: [twin.id], copy: true };
+      else own.push(r);
+    }
+    /* What each charge that is already listed can still take in from this paper: one line for each of its counts. */
+    const room = new Map(pool.filter(r => one(r.group, group)).map(r => [r, units(r)]));
+    let open = own;
+    /* What stands in the row itself goes before what only another paper says about it. */
+    for (const [fits, own] of STEPS.flatMap(f => [
+      [f, true],
+      [f, false],
+    ])) {
+      const next = [];
+      for (const r of open) {
+        const to = [];
+        let n = units(r);
+        const free = () =>
+          [...room.keys()].filter(
+            p => room.get(p) > 0 && !to.includes(p.id) && (own ? fits(p, r) : seen.get(p.id).some(f => fits(f, r))),
+          );
+        for (let l = free(); n > 0 && l.length; l = free()) {
+          const p = closest(l, r, q => seen.get(q.id), telling(r, rows)),
+            take = Math.min(n, room.get(p));
+          room.set(p, room.get(p) - take);
+          n -= take;
+          to.push(p.id);
+        }
+        if (to.length) {
+          same[r.id] = { to };
+          joins(r, to);
+        } else next.push(r);
+      }
+      open = next;
+    }
+    for (const r of open) {
+      /* More lines of the very same charge than the first paper has counts: one charge, and the quantity is what differs (besideOf). Not where the line has a number of its own, as on a second complaint, or another day than the line before it: that is one more charge, and a person decides on it. */
+      const p =
+        !isNumbered(group) &&
+        [...room.keys()].findLast(
+          q =>
+            /* Or the same as a line of this paper that is in it already, as with a second line of another grade. */
+            (sameOffense(q, r) || seen.get(q.id).some(f => paper(f.group) === group && sameOffense(f, r))) &&
+            /* A second conspiracy on this paper is one more line of the first only if it is to commit the same offense. */
+            (!alone(r) || seen.get(q.id).every(f => paper(f.group) !== group || sameBehind(f, r))) &&
+            sameDay(
+              seen.get(q.id).filter(f => paper(f.group) === group),
+              r,
+            ) >= 0,
+        );
+      if (p) {
+        same[r.id] = { to: [p.id] };
+        joins(r, [p.id]);
+      } else lists(r);
+    }
+    /* Two counts on this paper that nothing before had are two charges. */
+  }
+  /* Once more, now with the words that later papers gave: a poor scan of the complaint may hold a section alone, the docket sheet a misread section with its words, and only the notice both. Two charges that one paper prints beside each other stay two. */
+  for (const r of [...pool].reverse()) {
+    const mine = seen.get(r.id),
+      p = pool.find(
+        q =>
+          q !== r &&
+          !same[q.id] &&
+          pool.indexOf(q) < pool.indexOf(r) &&
+          paper(q.group) !== paper(r.group) &&
+          one(q.group, r.group) &&
+          !seen.get(q.id).some(a => mine.some(b => paper(a.group) === paper(b.group))) &&
+          STEPS.some(fits => seen.get(q.id).some(a => mine.some(b => fits(a, b)))),
+      );
+    if (!p) continue;
+    for (const s of Object.values(same)) if (s.to.includes(r.id)) s.to = s.to.map(t => (t === r.id ? p.id : t));
+    same[r.id] = { to: [p.id] };
+    joins(r, [p.id]);
+    mine.filter(b => b !== r).forEach(b => joins(b, [p.id]));
+  }
+  /* A page that is there twice repeats the first one, whatever that one repeats (review.mjs, repeatsNow). */
+  return same;
+}
+
+/* ---- the same question while a person checks ---- */
+/* From here on a row is { id, group, values }, with the values as they stand now. same: the repeats as they stand now, each to the row that is listed (review.mjs, repeatsNow). */
+const takenOf = (x, paper, same, group, id) =>
+  x.charges
+    .filter(r => paper(r.group) === paper(group) && same[r.id]?.to.includes(id) && !same[r.id].copy)
+    .reduce((n, r) => n + units(r), 0);
+/* → whether p stands on an earlier paper of the same case than w */
+const beforeIn = (x, paper) => {
+  const { one } = casesOf(x);
+  return (p, w) =>
+    orderOf(x, p.group) < orderOf(x, w.group) && paper(p.group) !== paper(w.group) && one(p.group, w.group);
+};
+/* The listed row that a row of a later paper repeats, now that one of the two was corrected. The paper that comes first keeps the charge, and only as many lines go into it as it has counts. → its id, or null */
+export function sameNow(x, same, w, rows) {
+  const paper = sheetsOf(x),
+    before = beforeIn(x, paper),
+    l = rows.filter(
+      p =>
+        (sameOffense(p.values, w.values) || named(p.values, w.values)) &&
+        before(p, w) &&
+        units(p.values) - takenOf(x, paper, same, w.group, p.id) >= units(w.values),
+    );
+  return l.length
+    ? closest(
+        l.map(p => ({ ...p.values, id: p.id, group: p.group })),
+        { ...w.values, group: w.group },
+        undefined,
+        telling(
+          { ...w.values, id: w.id },
+          x.charges.filter(r => paper(r.group) === paper(w.group)),
+        ),
+      ).id
+    : null;
+}
+/* The same line of a page that is in the file twice, now that one of the two was corrected. → the id of the first one, or null */
+export function twinNow(x, w, rows) {
+  const pageOf = r => x.charges.find(q => q.id === r.id)?.evidence.page,
+    n = numberOf(w.values),
+    first =
+      n &&
+      rows.find(
+        p =>
+          p.group === w.group &&
+          pageOf(p) < pageOf(w) &&
+          numberOf(p.values) === n &&
+          sameOffense(p.values, w.values) &&
+          !pagesDiffer(x, pageOf(p), pageOf(w))?.sure &&
+          !nextSheet(x, pageOf(p), pageOf(w)),
+      );
+  return first ? first.id : null;
+}
+/* A charge that is listed on its own and is much like one of an earlier paper: another subsection, an attempt at it, a section that a scan may have misread, or one line more of the very same offense. Only a person can say whether the two are one. → { row: the one it is like, exact, again: that paper's line for it was already found } or null */
+export function nearOf(x, same, w, rows) {
+  const paper = sheetsOf(x),
+    before = beforeIn(x, paper),
+    old = rows.filter(p => p.id !== w.id && before(p, w)),
+    free = old.filter(p => !takenOf(x, paper, same, w.group, p.id)),
+    very = l => l.find(p => sameOffense(p.values, w.values)),
+    found = very(free) || very(old);
+  if (found) return { row: found, exact: true, again: !free.includes(found) };
+  const r = w.values,
+    section = (a, b) => titleOf(a) === titleOf(b) && sameSection(a, b) && (!alone(a) || !alone(b) || sameBehind(a, b)),
+    /* An attempt or a conspiracy, by its section on one paper and by its mark on the other. Half of the words of the offense behind it are enough to ask. */
+    begunLike = (a, b) =>
+      !!stageOf(a) && stageOf(a) === stageOf(b) && (alone(a) || alone(b)) && shared(a, b, behindIn) >= 0.5,
+    spoken = (a, b) => shared(a, b) >= 0.6 && words(a).some(y => y.length > 4),
+    find = f => free.find(p => f(p.values)),
+    like =
+      find(p => section(p, r) && stageOf(p) === stageOf(r) && openGrade(p, r)) ||
+      find(p => section(p, r) && openGrade(p, r)) ||
+      find(p => begunLike(p, r) && openGrade(p, r)) ||
+      find(p => spoken(p, r) && openGrade(p, r)) ||
+      find(p => section(p, r) || spoken(p, r));
+  return like ? { row: like, exact: false, again: false } : null;
+}
+/* Whether a row that was taken for a repeat still is one after the other row was corrected. first: the listed row now. was: the same row as it was read. w: the repeat. beside: the other rows that repeat the listed one, which may be what ties the two together. */
+export function stillSame(first, was, w, beside = []) {
+  /* The same line of a second copy of the paper is misread or misprinted the same way. */
+  if (
+    was &&
+    isNumbered(w.group) &&
+    numberOf(w.values) &&
+    numberOf(w.values) === numberOf(was) &&
+    sameCharge(was, w.values)
+  )
+    return true;
+  /* It had said the very same, and a person made another offense of the listed one. To give the offense behind a § 903 is no other offense: the app asks for it. */
+  if (
+    was &&
+    sameOffense(was, w.values) &&
+    !(cited(first, w.values) && sameSub(first, w.values)) &&
+    !(alone(was) && begun(first, w.values))
+  )
+    return false;
+  const tied = [first],
+    rest = [...beside];
+  for (let i = 0; i < rest.length; )
+    if (tied.some(t => sameCharge(t, rest[i]))) {
+      tied.push(...rest.splice(i, 1));
+      i = 0;
+    } else i++;
+  return tied.some(t => sameCharge(t, w.values));
+}
+
+/* ---- what the other papers say about one charge ---- */
+/* values: the row as it stands now. siblings: the other listed rows of the same offense and the same case, as they stand now, out: skipped. A quantity is compared for all of them together, and said at the last of them on the same paper.
+   → [{ group, name, pages, section, grade, subsection, description, form, dates, dispositions, copies, listed, lines, mine, more }]. Only what differs or says more is given. */
+export function besideOf(x, same, id, values, siblings = [], last = true) {
+  const at = r => r.evidence.page,
+    paper = sheetsOf(x),
+    rows = x.charges.filter(r => same[r.id]?.to.includes(id)),
+    all = [{ id, values }, ...siblings],
+    /* At the last of several counts also the papers that have a line only for one of the others. */
+    mineToo = r => !!same[r.id]?.to.some(t => t === id || (last && all.some(a => a.id === t))),
+    groups = [...new Set(x.charges.filter(mineToo).map(r => r.group))],
+    sum = l => l.reduce((n, a) => n + (a.values.counts || (a.out ? 1 : 0)), 0),
+    unique = l => [...new Set(l.filter(Boolean))];
+  /* A scan read one figure differently, and another paper agrees with what stands here. */
+  const slip = (r, f, near) =>
+    scan(r) &&
+    near(tight(r[f]), tight(values[f])) &&
+    rows.some(q => q.group !== r.group && tight(q[f]) === tight(values[f]));
+  return groups
+    .map((group, i) => {
+      const l = rows.filter(r => r.group === group),
+        own = l.filter(r => !same[r.id].copy),
+        first = x.charges.find(r => r.id === id),
+        /* Every line of this paper for the same offense, also one that a person listed on its own. */
+        every = x.charges.filter(
+          r =>
+            paper(r.group) === paper(group) &&
+            !same[r.id]?.copy &&
+            all.some(a => a.id === r.id || same[r.id]?.to.includes(a.id)),
+        ),
+        /* A skipped count can be one that the other paper has as well, or not. Only what differs either way is said, and only what goes in is counted. */
+        mine = sum(all.filter(a => !a.out || a.id === id)),
+        known = every.every(r => r.counts),
+        total = known ? every.reduce((n, r) => n + r.counts, 0) : every.length,
+        /* A number is missing in that list. A line that was not read may be the one that seems to lack. */
+        gap = x.groups.find(g => g.group === group)?.flags?.includes('sequence_gap'),
+        /* A paper without quantities says something only where it has more lines than there are counts. */
+        says = known ? !(gap && total < mine) : total > 1 && total > mine,
+        differs = total > sum(all) ? total - sum(all) : total < mine ? total - mine : 0,
+        once = !groups.slice(i + 1).some(g => paper(g) === paper(group));
+      return {
+        group,
+        name: paperName(group),
+        pages: [...new Set((l.length ? l : every).map(at))],
+        rows: l,
+        /* An attempt has a section of its own on a docket sheet, so there the two cannot be the same. */
+        section: unique(
+          l
+            .filter(r => !alone(r) && !alone(values) && !slip(r, 'section', misread) && !longer(r, values))
+            .map(r => r.section),
+        ).filter(s => sectionOf({ ...values, section: s }) !== sectionOf(values)),
+        grade: unique(l.map(r => r.grade)).filter(g => gradeOf(g) !== gradeOf(values.grade)),
+        /* A subsection that a scan left without a meaning helps nobody. */
+        subsection: unique(
+          l.filter(r => !garbled(r) && alone(r) === alone(values)).map(r => (r.subsection || '').replace(MARKS, '')),
+        ).filter(s => subOf({ subsection: s }) !== subOf(values)),
+        /* The words of the other paper, where this one has none. */
+        description: values.description ? [] : unique(l.map(r => r.description)).slice(0, 1),
+        /* An attempt there, and the finished offense here, or the other way round. '' stands for the finished one. */
+        form: [...new Set(l.filter(r => !garbled(r)).map(stageOf))]
+          .filter(s => s !== '?' && s !== stageOf(values))
+          .map(s => FORMS[s] || ''),
+        dates: unique(l.map(r => r.offense_date)),
+        dispositions: unique(l.map(r => r.disposition)),
+        /* The same page once more, with another quantity on it. */
+        copies: unique(l.filter(r => same[r.id].copy).map(r => r.counts)).filter(n => n !== first?.counts),
+        listed: total,
+        /* One line for each count, or a quantity in one line. */
+        lines: isListed(group) || !known,
+        mine,
+        several: siblings.length > 0,
+        more: last && once && (own.length || !l.length) && says ? differs : 0,
+      };
+    })
+    .filter(b => b.rows.length || b.more);
+}
+/* The other rows of the same offense in the same case. */
+export function siblingsOf(x, a, rows) {
+  const { one } = casesOf(x);
+  return rows.filter(b => a.id !== b.id && exact(a.values, b.values) && one(a.group, b.group));
+}
+/* ---- an attempt, a solicitation or a conspiracy that is charged by its own section ---- */
+export const FORMS = { A: 'Attempt', S: 'Solicitation', C: 'Conspiracy' };
+/* 18 Pa.C.S. §§ 901 to 903 have no figures of their own: they come from the offense behind them, which the page gives in words alone. rows: the other charges of the document as they stand, { id, values }. → { form, behind } or null. behind: the ones whose words the row repeats. A person says which one it is. */
+export function behindOf(values, rows) {
+  if (!alone(values)) return null;
+  const once = new Set(),
+    behind = rows.filter(({ values: v }) => {
+      const k = [titleOf(v), sectionOf(v), subOf(v)].join('/');
+      if (alone(v) || !sectionOf(v) || shared(v, values) < 0.5 || once.has(k)) return false;
+      return once.add(k);
+    });
+  return { form: FORMS[stageOf(values)], behind: behind.slice(0, 3) };
+}

@@ -1,0 +1,1598 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 2,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.000714,
+     0.193586,
+     0.930558,
+     0.360884
+    ],
+    "excerpt": "1 | 2701 | (a)(1) | 18 | 2 | M2 | Simple Assault",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "2"
+      ],
+      "box": [
+       0.585758,
+       0.27684,
+       0.630933,
+       0.292123
+      ],
+      "raw": "2",
+      "readings": {
+       "digits": [
+        "2"
+       ],
+       "field": [
+        "2"
+       ],
+       "line": [
+        "2"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Simple Assault"
+      ],
+      "box": [
+       0.000714,
+       0.321425,
+       0.928343,
+       0.360879
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nSimple Assault"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "M2"
+      ],
+      "box": [
+       0.634778,
+       0.276988,
+       0.683481,
+       0.292282
+      ],
+      "raw": "M2",
+      "readings": {
+       "field": [
+        "M2"
+       ],
+       "latin": [
+        "M2"
+       ],
+       "line": [
+        "M2"
+       ],
+       "print": [
+        "M2"
+       ],
+       "tesseract": [
+        "M2"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.120272,
+       0.275436,
+       0.18976,
+       0.290792
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2701"
+      ],
+      "box": [
+       0.193604,
+       0.275657,
+       0.320739,
+       0.291187
+      ],
+      "raw": "2701",
+      "readings": {
+       "digits": [
+        "2701"
+       ],
+       "field": [
+        "2701"
+       ],
+       "line": [
+        "2701"
+       ],
+       "tesseract": [
+        "2701"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 2,
+      "alternatives": [
+       "(a)(1)",
+       "(aX1)"
+      ],
+      "box": [
+       0.324584,
+       0.276052,
+       0.451326,
+       0.291581
+      ],
+      "raw": "(a)(1)",
+      "readings": {
+       "field": [
+        "(a)(1)"
+       ],
+       "line": [
+        "(a)(1)"
+       ],
+       "tesseract": [
+        "(aX1)",
+        "(ax(1)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.455171,
+       0.276446,
+       0.581913,
+       0.291975
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr",
+    "check_subsection",
+    "check_lead"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2701",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Terroristic Threats",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.502884,
+     0.929386,
+     0.670183
+    ],
+    "excerpt": "2 | 2706 | (a)(1) | 18 | 1 | M1 | Terroristic Threats",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.584587,
+       0.586139,
+       0.629761,
+       0.601422
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Terroristic Threats"
+      ],
+      "box": [
+       0.0,
+       0.631026,
+       0.92717,
+       0.670178
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance): :\nTerroristic Threats"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "M1"
+      ],
+      "box": [
+       0.633606,
+       0.586287,
+       0.681917,
+       0.601579
+      ],
+      "raw": "M1",
+      "readings": {
+       "field": [
+        "M1"
+       ],
+       "latin": [
+        "M1"
+       ],
+       "line": [
+        "M1"
+       ],
+       "print": [
+        "M1",
+        "M"
+       ],
+       "tesseract": [
+        "M1"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "lead": {
+      "box": [
+       0.066551,
+       0.584576,
+       0.115255,
+       0.59987
+      ],
+      "marked": null,
+      "readings": {
+       "latin": "",
+       "line": "—",
+       "print": "L",
+       "tesseract": "_"
+      },
+      "source": "printed"
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "2"
+      ],
+      "box": [
+       0.1191,
+       0.584735,
+       0.188588,
+       0.600091
+      ],
+      "raw": "2",
+      "readings": {
+       "digits": [
+        "2"
+       ],
+       "field": [
+        "2"
+       ],
+       "line": [
+        "2"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2706"
+      ],
+      "box": [
+       0.192433,
+       0.584956,
+       0.319175,
+       0.600485
+      ],
+      "raw": "2706",
+      "readings": {
+       "digits": [
+        "2706"
+       ],
+       "field": [
+        "2706"
+       ],
+       "line": [
+        "2706"
+       ],
+       "tesseract": [
+        "2706"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 3,
+      "alternatives": [
+       "(a)(1)",
+       "(a1)"
+      ],
+      "box": [
+       0.32302,
+       0.58535,
+       0.450154,
+       0.60088
+      ],
+      "raw": "(a)(1)",
+      "readings": {
+       "field": [
+        "(a)(1)"
+       ],
+       "line": [
+        "(a)(1)"
+       ],
+       "tesseract": [
+        "(a1)",
+        "(a)(1)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.453999,
+       0.585745,
+       0.580742,
+       0.601274
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr",
+    "check_subsection",
+    "check_lead"
+   ],
+   "grade": "M1",
+   "group": "complaint:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "2",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2706",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Recklessly Endangering Another Person",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.195092,
+     0.928627,
+     0.359588
+    ],
+    "excerpt": "3 | 2705 |  | 18 | 1 | M2 | Recklessly Endangering Another Person",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.584314,
+       0.276583,
+       0.629412,
+       0.29173
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Recklessly Endangering Another Person"
+      ],
+      "box": [
+       0.0,
+       0.322932,
+       0.927059,
+       0.359588
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nRecklessly Endangering Another Person"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "M2"
+      ],
+      "box": [
+       0.633333,
+       0.276583,
+       0.681961,
+       0.29173
+      ],
+      "raw": "M2",
+      "readings": {
+       "field": [
+        "M2"
+       ],
+       "latin": [
+        "M2"
+       ],
+       "line": [
+        "M2"
+       ],
+       "print": [
+        "M2"
+       ],
+       "tesseract": [
+        "M2"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "3"
+      ],
+      "box": [
+       0.118824,
+       0.276583,
+       0.188235,
+       0.29173
+      ],
+      "raw": "3",
+      "readings": {
+       "digits": [
+        "3"
+       ],
+       "field": [
+        "3"
+       ],
+       "line": [
+        "3"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2705"
+      ],
+      "box": [
+       0.192157,
+       0.276583,
+       0.319216,
+       0.29173
+      ],
+      "raw": "2705",
+      "readings": {
+       "digits": [
+        "2705"
+       ],
+       "field": [
+        "2705"
+       ],
+       "line": [
+        "2705"
+       ],
+       "tesseract": [
+        "2705"
+       ]
+      }
+     },
+     "subsection": {
+      "alternatives": [],
+      "box": [
+       0.323137,
+       0.276583,
+       0.449804,
+       0.29173
+      ],
+      "raw": null
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.453725,
+       0.276583,
+       0.580392,
+       0.29173
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 2
+   },
+   "flags": [
+    "ocr",
+    "check_lead"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p2-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "3",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2705",
+   "subsection": null,
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Harassment",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.504393,
+     0.929412,
+     0.668888
+    ],
+    "excerpt": "4 | 2709 | (a)(1) | 18 | 1 | S | Harassment",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.585098,
+       0.585883,
+       0.630196,
+       0.60103
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Harassment"
+      ],
+      "box": [
+       0.0,
+       0.632233,
+       0.927843,
+       0.668888
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nHarassment"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "S"
+      ],
+      "box": [
+       0.634118,
+       0.585883,
+       0.682745,
+       0.60103
+      ],
+      "raw": "S",
+      "readings": {
+       "field": [
+        "S"
+       ],
+       "line": [
+        "s"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "4"
+      ],
+      "box": [
+       0.119608,
+       0.585883,
+       0.18902,
+       0.60103
+      ],
+      "raw": "4",
+      "readings": {
+       "digits": [
+        "4"
+       ],
+       "field": [
+        "4"
+       ],
+       "line": [
+        "4"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2709"
+      ],
+      "box": [
+       0.192941,
+       0.585883,
+       0.319608,
+       0.60103
+      ],
+      "raw": "2709",
+      "readings": {
+       "digits": [
+        "2709"
+       ],
+       "field": [
+        "2709"
+       ],
+       "line": [
+        "2709"
+       ],
+       "tesseract": [
+        "2709"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 3,
+      "alternatives": [
+       "(a)(1)",
+       "(a1)"
+      ],
+      "box": [
+       0.323529,
+       0.585883,
+       0.450588,
+       0.60103
+      ],
+      "raw": "(a)(1)",
+      "readings": {
+       "field": [
+        "(a)(1)"
+       ],
+       "line": [
+        "(a)(1)"
+       ],
+       "tesseract": [
+        "(a1)",
+        "(a)(1)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.45451,
+       0.585883,
+       0.581176,
+       0.60103
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 2
+   },
+   "flags": [
+    "ocr",
+    "check_subsection",
+    "check_lead"
+   ],
+   "grade": "S",
+   "group": "complaint:1",
+   "id": "p2-r2",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "4",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2709",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": null,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.063681,
+     0.208316,
+     0.470073,
+     0.222647
+    ],
+    "excerpt": "18 § 2701 §§ A1 (Lead) Simple Assault",
+    "fields": {
+     "citation": {
+      "alternatives": [
+       "18 § 2701 §§ A1 (Lead)",
+       "18 §2701 §§ A1 (Lead)",
+       "18 § 2701 §5 A1 (Lead)"
+      ],
+      "raw": "18 § 2701 §§ A1"
+     },
+     "description": {
+      "alternatives": [
+       "Simple Assault",
+       "Simple Assaull"
+      ],
+      "raw": "Simple Assault",
+      "word_review": [
+       {
+        "before": "Assaull",
+        "methods": [
+         "english",
+         "latin",
+         "print",
+         "tesseract"
+        ],
+        "observed": "Assault",
+        "support": 10,
+        "word_index": 2
+       }
+      ]
+     },
+     "lead": {
+      "marked": true
+     }
+    },
+    "line_end": 9,
+    "line_start": 9,
+    "method": "ocr",
+    "page": 4
+   },
+   "flags": [
+    "secondary_charge_list",
+    "ocr",
+    "check_description",
+    "missing_number",
+    "missing_grade",
+    "missing_counts"
+   ],
+   "grade": null,
+   "group": "notice:1",
+   "id": "p4-r1",
+   "inchoate": null,
+   "kind": "notice",
+   "number": null,
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": null,
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": null,
+   "description": "Terroristic Threats W/ Int To Terrorize",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.063914,
+     0.22728,
+     0.618532,
+     0.242337
+    ],
+    "excerpt": "18 § 2706 §§ A1 Terroristic Threats W/ Int To Terrorize",
+    "fields": {
+     "citation": {
+      "alternatives": [
+       "18 § 2706 §§ A1",
+       "18 §2706 §§ A1"
+      ],
+      "raw": "18 § 2706 §§ A1"
+     },
+     "lead": {
+      "marked": false
+     }
+    },
+    "line_end": 11,
+    "line_start": 11,
+    "method": "ocr",
+    "page": 4
+   },
+   "flags": [
+    "secondary_charge_list",
+    "ocr",
+    "check_description",
+    "missing_number",
+    "missing_grade",
+    "missing_counts"
+   ],
+   "grade": null,
+   "group": "notice:1",
+   "id": "p4-r2",
+   "inchoate": null,
+   "kind": "notice",
+   "number": null,
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": null,
+   "section": "2706",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": null,
+   "description": "Recklessly Endangering Another Person",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.064154,
+     0.247754,
+     0.636817,
+     0.263542
+    ],
+    "excerpt": "18 § 2705 Recklessly Endangering Another Person",
+    "fields": {
+     "citation": {
+      "alternatives": [
+       "18 § 2705",
+       "18 §2705"
+      ],
+      "raw": "18 § 2705"
+     },
+     "lead": {
+      "marked": false
+     }
+    },
+    "line_end": 12,
+    "line_start": 12,
+    "method": "ocr",
+    "page": 4
+   },
+   "flags": [
+    "secondary_charge_list",
+    "ocr",
+    "check_description",
+    "missing_number",
+    "missing_grade",
+    "missing_counts"
+   ],
+   "grade": null,
+   "group": "notice:1",
+   "id": "p4-r3",
+   "inchoate": null,
+   "kind": "notice",
+   "number": null,
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": null,
+   "section": "2705",
+   "subsection": null,
+   "title": "18"
+  },
+  {
+   "counts": null,
+   "description": "Harassment - Subject Other to Physical",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.064383,
+     0.26749,
+     0.63038,
+     0.283232
+    ],
+    "excerpt": "18 § 2709 §§ A1 Harassment - Subject Other to Physical",
+    "fields": {
+     "citation": {
+      "alternatives": [
+       "18 § 2709 §§ A1",
+       "18 §2709 §§ A1"
+      ],
+      "raw": "18 § 2709 §§ A1"
+     },
+     "lead": {
+      "marked": false
+     }
+    },
+    "line_end": 13,
+    "line_start": 13,
+    "method": "ocr",
+    "page": 4
+   },
+   "flags": [
+    "secondary_charge_list",
+    "ocr",
+    "check_description",
+    "missing_number",
+    "missing_grade",
+    "missing_counts"
+   ],
+   "grade": null,
+   "group": "notice:1",
+   "id": "p4-r4",
+   "inchoate": null,
+   "kind": "notice",
+   "number": null,
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": null,
+   "section": "2709",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.06549,
+     0.29173,
+     0.725882,
+     0.303847
+    ],
+    "excerpt": "1 18 § 2701 §§ A1 M2 Simple Assault 07/15/2026",
+    "fields": {},
+    "line_end": 11,
+    "line_start": 11,
+    "method": "ocr",
+    "page": 5
+   },
+   "flags": [
+    "ocr"
+   ],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p5-r1",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "1",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.064706,
+     0.314147,
+     0.725882,
+     0.326265
+    ],
+    "excerpt": "2 18§27018§A1 M2 Simple Assault 07/15/2026",
+    "fields": {
+     "dated_prefix": {
+      "box": [
+       0.056863,
+       0.312633,
+       0.267843,
+       0.327779
+      ],
+      "citation_readings": {
+       "english": 3,
+       "latin": 2
+      },
+      "full_readings": {
+       "english": 4,
+       "latin": 4
+      },
+      "observed_prefix": "2 18 § 2701 §§ A1",
+      "raw": "2 18§27018§A1",
+      "selection_reason": "check_dated_columns",
+      "sequence": "2",
+      "sequence_box": [
+       0.056863,
+       0.312633,
+       0.096863,
+       0.327779
+      ]
+     }
+    },
+    "line_end": 12,
+    "line_start": 12,
+    "method": "ocr",
+    "page": 5
+   },
+   "flags": [
+    "check_ocr_columns",
+    "check_dated_columns",
+    "check_citation",
+    "check_sequence_number",
+    "ocr"
+   ],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p5-r2",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "2",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Terroristic Threats W/ Int To Terrorize",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065098,
+     0.337171,
+     0.725882,
+     0.349288
+    ],
+    "excerpt": "3 18 § 2706 §§ A1 M1 Terroristic Threats W/ Int To Terrorize 07/15/2026",
+    "fields": {},
+    "line_end": 13,
+    "line_start": 13,
+    "method": "ocr",
+    "page": 5
+   },
+   "flags": [
+    "ocr"
+   ],
+   "grade": "M1",
+   "group": "mdj_docket:1",
+   "id": "p5-r3",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "3",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2706",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Recklessly Endangering Another Person",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.064706,
+     0.359588,
+     0.726275,
+     0.371706
+    ],
+    "excerpt": "4 18 § 2705 M2 Recklessly Endangering Another Person 07/15/2026",
+    "fields": {},
+    "line_end": 14,
+    "line_start": 14,
+    "method": "ocr",
+    "page": 5
+   },
+   "flags": [
+    "ocr"
+   ],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p5-r4",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "4",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2705",
+   "subsection": null,
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Harassment - Subject Other to Physical",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065098,
+     0.382611,
+     0.726275,
+     0.394729
+    ],
+    "excerpt": "5 18 § 2709 §§ A1 S Harassment - Subject Other to Physical 07/15/2026",
+    "fields": {},
+    "line_end": 15,
+    "line_start": 15,
+    "method": "ocr",
+    "page": 5
+   },
+   "flags": [
+    "ocr"
+   ],
+   "grade": "S",
+   "group": "mdj_docket:1",
+   "id": "p5-r5",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "5",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2709",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Disorder Conduct Hazardous/Physi Off",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.065098,
+     0.405029,
+     0.726275,
+     0.417146
+    ],
+    "excerpt": "6 18 § 5503 §§ A4 S Disorder Conduct Hazardous/Physi Off 07/15/2026",
+    "fields": {},
+    "line_end": 16,
+    "line_start": 16,
+    "method": "ocr",
+    "page": 5
+   },
+   "flags": [
+    "ocr"
+   ],
+   "grade": "S",
+   "group": "mdj_docket:1",
+   "id": "p5-r6",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "6",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "5503",
+   "subsection": "A4",
+   "title": "18"
+  }
+ ],
+ "flags": [
+  "check_overlapping_lists",
+  "check_handwriting_and_continuations",
+  "pagination_unverified",
+  "multiple_charge_groups"
+ ],
+ "groups": [
+  {
+   "flags": [],
+   "group": "complaint:1",
+   "known_quantity_subtotal": 5,
+   "printed_quantity_sum": 5,
+   "provisional_row_count": 0,
+   "references": {},
+   "represented_quantity": 5,
+   "row_count": 4,
+   "unknown_quantity_rows": 0
+  },
+  {
+   "flags": [],
+   "group": "notice:1",
+   "known_quantity_subtotal": 0,
+   "printed_quantity_sum": null,
+   "provisional_row_count": 0,
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "represented_quantity": null,
+   "row_count": 4,
+   "unknown_quantity_rows": 4
+  },
+  {
+   "flags": [],
+   "group": "mdj_docket:1",
+   "known_quantity_subtotal": 6,
+   "printed_quantity_sum": null,
+   "provisional_row_count": 0,
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "represented_quantity": 6,
+   "row_count": 6,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 6,
+ "pages": [
+  {
+   "deskew": 0.2238,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "form_ocr",
+   "page": 1,
+   "printed_page": null,
+   "printed_total": null,
+   "reference_evidence": {
+    "numbered_footer": {
+     "box": [
+      0.810098,
+      0.937576,
+      0.890882,
+      0.952424
+     ],
+     "full_height": false,
+     "method": "optical_footer",
+     "number": 1,
+     "page": 1,
+     "readings": {
+      "1/3": {
+       "english": 4,
+       "latin": 4,
+       "page": 1,
+       "print": 4,
+       "rules": 1,
+       "tesseract": 2
+      }
+     },
+     "total": 3
+    }
+   },
+   "references": {},
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "form_ocr",
+   "page": 2,
+   "printed_page": null,
+   "printed_total": null,
+   "reference_evidence": {
+    "numbered_footer": {
+     "box": [
+      0.812843,
+      0.933939,
+      0.893627,
+      0.960909
+     ],
+     "full_height": false,
+     "method": "optical_footer",
+     "number": 2,
+     "page": 2,
+     "readings": {
+      "2/3": {
+       "english": 4,
+       "latin": 4,
+       "page": 1
+      }
+     },
+     "total": 3
+    }
+   },
+   "references": {},
+   "rotation": 0,
+   "row_ids": [
+    "p2-r1",
+    "p2-r2"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "",
+   "kind": "non_charging",
+   "method": "ocr",
+   "page": 3,
+   "printed_page": 3,
+   "printed_total": 3,
+   "reference_evidence": {
+    "numbered_footer": {
+     "box": [
+      0.808529,
+      0.938182,
+      0.889314,
+      0.956364
+     ],
+     "full_height": false,
+     "method": "optical_footer",
+     "number": 3,
+     "page": 3,
+     "readings": {
+      "3/3": {
+       "english": 4,
+       "latin": 4,
+       "page": 1,
+       "print": 3,
+       "rules": 3,
+       "tesseract": 2
+      }
+     },
+     "total": 3
+    }
+   },
+   "references": {
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  },
+  {
+   "deskew": -0.5148,
+   "flags": [
+    "visual_check_required",
+    "check_table_ocr",
+    "secondary_charge_list"
+   ],
+   "group": "notice:1",
+   "kind": "notice",
+   "method": "ocr",
+   "page": 4,
+   "printed_page": 1,
+   "printed_total": 1,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p4-r1",
+    "p4-r2",
+    "p4-r3",
+    "p4-r4"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required",
+    "check_table_ocr",
+    "check_dated_columns"
+   ],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "ocr",
+   "page": 5,
+   "printed_page": 1,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p5-r1",
+    "p5-r2",
+    "p5-r3",
+    "p5-r4",
+    "p5-r5",
+    "p5-r6"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "ocr",
+   "page": 6,
+   "printed_page": 2,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 14,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "c4e4fa231893c5bd14c0b007e02604654e65a02ad8288dc4ca787236b2924c25",
+ "status": "review_required",
+ "version": "1.8.1"
+}

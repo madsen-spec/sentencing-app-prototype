@@ -32,8 +32,29 @@ const day = t => dayWords(dayOf(t)),
     return n > 0 ? `${n} ${n === 1 ? 'day' : 'days'} left.` : 'Today is the last day.';
   };
 /* 18 Pa.C.S. § 6105(c) also bars people because of who they are or what happened to them. No charge brings these, so the app cannot find them. */
+export const OWN_BANS = {
+  lead: 'Guns can be barred for reasons that have nothing to do with this charge. These bans come from the person’s own past or status, so they stay even if this charge is dismissed, and the app cannot find them. Ask in private about each one:',
+  list: [
+    ['Being a fugitive from justice, other than for a summary traffic offense', '18 Pa.C.S. § 6105(c)(1)'],
+    [
+      'An involuntary commitment for inpatient mental health treatment, or a court finding of incompetence',
+      '18 Pa.C.S. § 6105(c)(4)',
+    ],
+    ['Being in the United States without lawful status', '18 Pa.C.S. § 6105(c)(5)'],
+    [
+      'A juvenile adjudication for certain serious offenses. Some of these bans end with time',
+      '18 Pa.C.S. § 6105(c)(7), (8)',
+    ],
+    [
+      'An earlier conviction. Federal law counts almost any offense with a maximum of more than one year, or more than two for a state misdemeanor, whatever the sentence was. Pennsylvania has a list of its own',
+      '18 U.S.C. § 922(g)(1); 18 Pa.C.S. § 6105(b), (c)',
+    ],
+  ],
+  end: 'If one of them applies, or may apply, treat guns as barred until it has been checked.',
+};
+/* The same in one paragraph, for the notice about a plea. */
 export const OTHER_BANS =
-  'Some bans come from the person and not from this charge: flight from justice, a commitment for mental health, some juvenile adjudications, and being in the country without lawful status. 18 Pa.C.S. § 6105(c)(1), (4), (5), (7), (8). An earlier conviction can bar guns too. Ask about each in private.';
+  'Some bans come from the person’s own past or status and stay even if this charge is dismissed: being a fugitive from justice, an involuntary mental health commitment, some juvenile adjudications, and being in the country without lawful status. 18 Pa.C.S. § 6105(c)(1), (4), (5), (7), (8). An earlier conviction can bar guns too. Ask about each in private.';
 /* What is not settled. Each is a question for the attorney, or a fact to ask for. A ban is treated as real until then. */
 const OPEN = {
   business:

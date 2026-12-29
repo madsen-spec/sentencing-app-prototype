@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-preact';
 import { nb, newUid } from '../model.js';
 import { RISK, RISK_LEAD, YESNO } from '../questions.js';
-import { OTHER_BANS } from '../risks.js';
+import { OWN_BANS } from '../risks.js';
 import { blankContempt, blankOrder } from '../../engine/risks.mjs';
 import { tap } from '../platform.js';
 import { Question } from './Answers.jsx';
@@ -92,13 +92,27 @@ export function RiskFacts({ id, r, change, victims = [] }) {
           }
         />
         <Victims list={victims} r={r} change={change} />
-        <p class="foot">{nb(OTHER_BANS)}</p>
+        <div class="foot own-bans">
+          <p>{nb(OWN_BANS.lead)}</p>
+          <ul>
+            {OWN_BANS.list.map(([words, cite]) => (
+              <li key={cite}>
+                {nb(words)}. <cite>{nb(cite)}</cite>
+              </li>
+            ))}
+          </ul>
+          <p>{nb(OWN_BANS.end)}</p>
+        </div>
       </div>
     );
   if (id === 'family')
     return (
       <div class="under" data-id="facts-family">
-        <p class="foot">{RISK_LEAD.custody}</p>
+        <div class="foot">
+          {RISK_LEAD.custody.map(t => (
+            <p key={t}>{nb(t)}</p>
+          ))}
+        </div>
         <Facts
           list={RISK.custody}
           of={r.custody}

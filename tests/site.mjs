@@ -921,7 +921,9 @@ test('tasks: all of them, one after another', async () => {
   });
   await step('about', async () => {
     await p.locator('button', { hasText: 'About the defendant' }).first().click();
-    for (const x of ['Not a U.S. citizen', 'Owns or keeps firearms', 'Drives commercially']) await yesTo(p, x);
+    /* Asked the plain way round since December 28, 2026: No is the answer that brings the immigration rules. */
+    await p.locator('.sheet [data-id=ask-noncitizen]').getByRole('radio', { name: 'No', exact: true }).click();
+    for (const x of ['Owns or keeps firearms', 'Drives commercially']) await yesTo(p, x);
     await save(p);
     assert.match(await said(p, 'main'), /Total exposure[\s\S]*For this defendant/);
   });

@@ -29,8 +29,12 @@ export default ({ test, open, tab, court, close, assert }) => {
     },
     answer = async (p, ids, name = 'Yes') => {
       await p.waitForSelector('.sheet');
+      /* “Is the person a U.S. citizen?” since December 28, 2026: there No is the answer that brings the rules. */
       for (const id of ids)
-        await p.locator(`.sheet [data-id=ask-${id}]`).getByRole('radio', { name, exact: true }).click();
+        await p
+          .locator(`.sheet [data-id=ask-${id}]`)
+          .getByRole('radio', { name: id === 'noncitizen' && name === 'Yes' ? 'No' : name, exact: true })
+          .click();
       await p.locator('.sheet button', { hasText: /^Save/ }).first().click();
       await p.waitForSelector('.sheet', { state: 'detached' });
       await p.waitForTimeout(150);
