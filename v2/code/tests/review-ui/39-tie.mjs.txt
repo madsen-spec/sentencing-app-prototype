@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Finding K3-1 on the screen: the answer behind the score raises the question who the victim was, and the exact tie starts the 24 hours. Accepted choice A08: the words are the client's (tests/review-39.test.mjs). */
 import { demo, seed, kept, charge } from './kit.mjs';
 const SIMPLE = 85, // § 2701(a)(1), M-2

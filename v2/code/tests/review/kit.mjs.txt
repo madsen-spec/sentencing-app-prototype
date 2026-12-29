@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the tests of the December 24, 2026 review share: one fictional case is read on every surface at once, so a correction in one place cannot hide a wrong figure in another.
    Every expected value in these tests was worked out by hand from the statute or the printed matrix, never copied from the app. */
 import { test, assert, server, M, rules, list, mk, byCite, done } from '../setup.mjs';

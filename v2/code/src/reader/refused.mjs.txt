@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Whether this device refused an engine more memory for good.
    Not every engine says so itself. PDFium leaves the picture of a page white, and the page would count as blank. OpenCV fails without a reason. So the asking is watched: an engine asks three times, each time for a little less, and any growth that is granted ends the row.
    Where this says yes, the result cannot be trusted and is given up. */

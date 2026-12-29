@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What has been gone over in court. A check belongs to one side of one case as it stood when the check was made: its charges, their facts and scores, what is known about the person, the agreement, the day of the hearing and the version of the rule. When any of these changes, every check on that side is taken off and kept apart as an earlier one, with the reason. The app never makes a check itself. */
 import { risksOf } from '../engine/risks.mjs';
 import { lineName } from './model.js';

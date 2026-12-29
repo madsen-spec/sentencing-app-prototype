@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The report as a page to read, from the preview that comes before every PDF [P03]. It has the words of exactly that PDF, in one column, with headings, tables and links that a keyboard and a screen reader can follow. */
 import { demo, seed, kept, openScore } from './kit.mjs';
 const flat = t =>

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The intake form PA-01: the window that takes one interview from the page to a case. First the page or an empty set of answers, then the answers section by section beside the page, then the charges. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Camera, Download, FileText, Keyboard, Share } from 'lucide-preact';

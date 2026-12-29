@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The rest of the wording that was accepted on December 26, 2026 [A06, A10, B01, B02, B03, B05, B07, B08, B09, C01], and headings that must not stand alone at the end of a page.
    Each sentence is typed here from the record of the decisions and never read from the app. It has to stand word for word, once on a page that needs it, and nowhere else.
    None of them moves a figure. A decision on wording settles no fact and no question of law. */
@@ -322,8 +322,14 @@ test('A06: placement, RRRI, restrictive conditions, reentry supervision and rele
 });
 
 /* ---- B09 ---- */
-test('B09: a custody case asks today about proceedings and the household, for the lawyer in the accepted words and for the client in the same words with “your lawyer”', async () => {
-  assert.equal(flat(Asks.RISK_LEAD.custody), B09);
+/* Changed by hand on December 28, 2026: the accepted sentence was too short to be understood by itself. For the lawyer an explanation stands in its place, which still makes each of its points: today, the proceedings, the household, and a deadline for serving that is not the one for filing. The client's sheet is unchanged. */
+test('B09: a custody case asks today about proceedings and the household, for the lawyer with an explanation of the form and for the client in the accepted words with “your lawyer”', async () => {
+  const lead = flat(Asks.RISK_LEAD.custody.join(' '));
+  assert.match(lead, /Criminal Record\/Abuse History form/);
+  assert.match(lead, /served, which means given to every other party, and filed, which means given to the court/);
+  assert.match(lead, /Each step can have its own deadline/);
+  assert.match(lead, /needs to know today about custody proceedings and household changes/);
+  assert.doesNotMatch(lead, /Tell counsel/);
   const s = of(AGG, {
       profile: { family: true },
       now: '2026-12-25T12:00',

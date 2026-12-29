@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The second step: the answers, one section at a time, each beside its place on the page. Nothing counts before a person has confirmed the section it stands in, and an entry that is not sure is looked at by itself first. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { ArrowRight, Check, FileText, Plus } from 'lucide-preact';

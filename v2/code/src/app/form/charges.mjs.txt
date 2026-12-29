@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* From the checked answers of the intake form to a case. A written citation only finds lines of the app's list. A person picks one for each count, says whether it was an attempt, a solicitation or a conspiracy, and looks again wherever the paper and the line differ. No law is applied here. */
 import { COUNTIES } from '../../engine/risks.mjs';
 import { Logic } from '../model.js';
@@ -134,7 +134,7 @@ const FLAGS = ['cdl', 'order', 'children', 'family', 'licensed', 'elder', 'publi
 export function personOf(v) {
   const p = {};
   for (const k of FLAGS) if (told(v[k])) p[k] = yes(v[k]);
-  if (told(v.citizen)) p.noncitizen = v.citizen === 'no';
+  if (told(v.citizen)) p.noncitizen = v.citizen === 'no' && 'not a citizen'; // the answers of areas.js, CITIZEN
   /* The case has one question for guns and a license to carry. One yes answers it. No needs both. */
   if (yes(v.firearm) || yes(v.permit)) p.gun = true;
   else if (v.firearm === 'no' && v.permit === 'no') p.gun = false;

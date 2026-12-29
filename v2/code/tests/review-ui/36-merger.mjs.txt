@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Finding D14, accepted decision B04. A shared drive alone does not decide merger. What the screen says first about two DUI counts, before and after somebody enters the drive.
    Worked out by hand: § 3802(a)(1), second offense, 6 months at most and 5 days at least; § 3802(d)(2), second offense, 5 years and 90 days. A sentence on each: 5 years, or 5 years 6 months one after the other, and 90 or 95 days. One sentence: 5 years and 90 days. */
 import { charge, demo, seed, unfoldTotals } from './kit.mjs';

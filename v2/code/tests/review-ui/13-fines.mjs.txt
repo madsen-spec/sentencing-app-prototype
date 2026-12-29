@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 13 [D05, B02, F2.11, F4.12]. A fine that a gain can raise: the ordinary limit first, the other one with its condition, and nothing read from the value of the property. */
 import { charge, demo, seed, kept, unfold, unfoldTotals, AGG, DUI, THEFT } from './kit.mjs';
 const plain = t =>

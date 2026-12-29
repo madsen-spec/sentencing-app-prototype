@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The window over the app in which a paper is read: the complaint (Intake.jsx) and the intake form (form/Form.jsx). */
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
@@ -19,10 +19,12 @@ export function Busy({ say, at, of, onStop }) {
     stop.current.focus({ preventScroll: true });
     return () =>
       setTimeout(() => {
-        if (document.activeElement !== document.body && !document.activeElement?.matches('dialog')) return;
+        const free = () => document.activeElement === document.body || !!document.activeElement?.matches('dialog');
+        if (!free()) return;
         if (from?.isConnected && !from.disabled && from.closest('dialog.ci-dialog'))
-          from.focus({ preventScroll: true });
-        else land('.ci-foot .btn:not(:disabled)', '#ci-title');
+          return from.focus({ preventScroll: true });
+        /* The step that opens meanwhile may have put the focus where it belongs. */
+        setTimeout(() => free() && land('.ci-foot .btn:not(:disabled)', '#ci-title'), 20);
       });
   }, []);
   return (

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useEffect, useState } from 'preact/hooks';
 import { ChevronDown, ChevronRight, CircleCheck, Clock, MessageCircleQuestionMark } from 'lucide-preact';
 import { edit, state as live, useDraft, useHeld } from '../store.js';
@@ -98,7 +98,7 @@ export function DutySheets({ v, id }) {
     <DutySheet key={open} rule={open} onClose={close} />
   ) : null;
 }
-/* What has a deadline, or has to be asked before one can be known. v: { duties, unasked }. part: “now” shows only what presses, “next” the rest, and neither draws the sheets. Without it the whole list stands in one place. link: what stands at the end of the heading. */
+/* What has a deadline, or has to be asked before one can be known. v: { duties, toAsk }. part: “now” shows only what presses, “next” the rest, and neither draws the sheets. Without it the whole list stands in one place. link: what stands at the end of the heading. */
 export function DoFirst({ v, id, brief, part, link }) {
   const [, setOpen] = useHeld(id, null),
     [more, setMore] = useHeld(id + '-more', false),
@@ -115,7 +115,7 @@ export function DoFirst({ v, id, brief, part, link }) {
     /* After the last of the pressing rows. A ban on having guns after a plea leads the list, and stays there. */
     at = shown.reduce((n, d, i) => (isPressing(d) ? i + 1 : n), 0),
     review = !brief && part !== 'now' && v.live.length > 0,
-    asks = part === 'now' ? [] : v.unasked;
+    asks = part === 'now' ? [] : v.toAsk;
   if (!rows.length && !asks.length && !review) return null;
   const row = (d, n) => (
     <button

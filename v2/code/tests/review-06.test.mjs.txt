@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 6 [D03, D08, B07]. A count keeps its number, says how it ended, and says which drive it came from. Whether two DUI counts bring one sentence turns on the drive and on the statutes, never on two lines that both say “second.”
    Changed December 27, 2026 for finding D14 and the accepted decision B04: these tests expected one sentence first wherever the drive was unknown or the pair unsettled. A shared drive alone does not decide merger, 42 Pa.C.S. § 9765, so a sentence on each now comes first there and one sentence stands beside it. No figure of either result changed. tests/review-36.test.mjs has the new cases.
    Worked out by hand from 75 Pa.C.S. §§ 3803 and 3804 and the printed matrix, 204 Pa. Code § 303a.14, at a prior record score of 1:

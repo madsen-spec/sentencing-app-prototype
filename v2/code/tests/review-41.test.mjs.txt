@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 8, the questions held open for counsel [R23, R28 to R30, F4-05]: sealing a Drug Act record, custody and drug charges, and a score that an example only states.
    The expected values come from the statutes, read at the General Assembly's site on December 27, 2026, never from the app:
    - 18 Pa.C.S. § 9102: a “qualifying offense” leaves out one with a sentence of 30 months or more of imprisonment at the minimum, or 60 months or more at the maximum. Either end is enough.

@@ -1,7 +1,8 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 // The reader finds printed rows. Only a human picks a Colloquy catalog entry.
 // No scoring or legal equivalence here. Keys are scoped to the source, group and physical page.
 import { changedBy } from './review.mjs';
+import { gradeOf, isListed, isNumbered, kindIn, paperName, papersOf } from './papers.mjs';
 export const VERSION = '1.8.1';
 export const MAX_COUNTS = 40; // Pilot resource limit. Never truncate or approximate.
 export const keyOf = r => [r.group, r.evidence.page, r.id].join('/');
@@ -63,49 +64,72 @@ export function confirmProjection(p, digest) {
   return p;
 }
 
-const COMPLAINT = /^complaint:[1-9][0-9]*$/,
-  BY_HAND = /^manual:[1-9][0-9]*$/;
-/* What keeps a whole document out, whatever a person enters. It is known as soon as the document was read, so it is said then. */
+const BY_HAND = /^manual:[1-9][0-9]*$/;
+/* What keeps a whole document out, whatever a person enters. It is known as soon as the document was read, so it is said then.
+   Until December 28, 2026, a PDF with a second list, or with a docket sheet alone, was refused here. The opposite was asked for: a complaint, a hearing notice and a docket sheet in one PDF, with each charge offered once (papers.mjs). Whether the pages belong to one person and one case is still for a person to say, on the last page. */
 export function documentIssue(x) {
   if (x.schema !== 'pa-charge-reader/1' || x.human_verified !== false || x.version !== VERSION)
     return 'The source document needs attention.';
   if (x.status === 'unreadable')
     return 'Nothing could be read on these pages. Go back and take them again, or add the charges by hand in the case.';
-  if (x.groups.length > 1)
-    return 'There is more than one list of charges here. Use one complaint for one person. If a page was taken twice, go back and remove one of the two.';
-  if (x.groups.length && !COMPLAINT.test(x.groups[0].group))
-    return 'This is not read as a criminal complaint. Only the charges of a complaint can be added this way. Add these by hand in the case.';
   return '';
 }
-/* A document in which no list was found can still be entered by hand from its pages. Each such charge then belongs to its page (reviewed.py of the reader). */
-const oneList = (p, original) =>
-  original.groups.length
-    ? p.groups.length === 1 &&
-      p.groups[0].group === original.groups[0].group &&
-      p.charges.every(r => r.kind === 'complaint' && r.group === p.groups[0].group)
-    : !original.charges.length &&
-      p.groups.every(g => BY_HAND.test(g.group)) &&
-      p.charges.every(
-        r => r.kind === 'manual' && r.group === `manual:${r.evidence.page}` && r.quantity_basis === 'reviewer_entered',
-      );
-const QUANTITY = ['printed_quantity', 'reviewer_entered', 'numbered_range'];
-/* Why a row cannot go into a case as it stands. hand: entering it anew by hand solves it, because the quantity is then the person's own. */
+/* Every charge belongs to a list that the reader found, or to its page where a person entered it from a page without a list (reviewed.py of the reader). A document with one list has no other place for a charge. */
+const knownLists = (p, original) => {
+  const lists = new Set(original.groups.map(g => g.group)),
+    byHand = r =>
+      lists.size !== 1 &&
+      r.kind === 'manual' &&
+      r.group === `manual:${r.evidence.page}` &&
+      r.quantity_basis === 'reviewer_entered';
+  return (
+    p.groups.every(g => lists.has(g.group) || (lists.size !== 1 && BY_HAND.test(g.group))) &&
+    p.charges.every(r => (lists.has(r.group) && r.kind === kindIn(r.group)) || byHand(r))
+  );
+};
+const QUANTITY = ['printed_quantity', 'reviewer_entered', 'numbered_range'],
+  /* A docket sheet and an information print each count on a line of its own. */
+  oneEach = r => isListed(r.group) && ['one_listed_row', 'numbered_count'].includes(r.quantity_basis);
+const BEGUN = [
+  ['attempt', /\battempt/i],
+  ['solicitation', /\bsolicit/i],
+  ['conspiracy', /\bconspir/i],
+];
+/* What the field for an attempt, a solicitation or a conspiracy says: one of the three, or nothing where it names none or more than one. */
+export const formOf = row => {
+  const l = BEGUN.filter(([, x]) => x.test(text(row.inchoate)));
+  return l.length === 1 ? l[0][0] : '';
+};
+/* The words of the charge name one of the three, and no mark for it was read. “Solicitation of” is an offense of its own name. */
+export const unmarked = row => {
+  const m = /^\W*(?:criminal\s+)?(attempt|solicitation|conspiracy)(?:ed)?\b(?!\s+of\b)/i.exec(text(row.description));
+  return !text(row.inchoate) && m ? m[1].toLowerCase() : '';
+};
+/* What a docket sheet writes beside a charge that goes on to the Court of Common Pleas. It is still open. Anything else in that column may be its end. */
+const GOES_ON =
+  /^\W*(((held|waived)( for)?|proceed(s|ed)?( to)?|bound over( for| to)?) (court|trial)|bound over)(\s*\((lower|common pleas) court\))?\W*$/i;
+export const ended = v => !!text(v) && !GOES_ON.test(text(v));
+/* Why a row cannot go into a case as it stands. hand: entering it anew by hand solves it, because the quantity is then the person's own. one: the quantity is one by the number of the row alone. open: the row says how the charge ended. */
 export function rowIssue(r) {
   if (r.provisional)
     return {
       text: 'The reader is not sure that this is a charge. If the page shows one, enter it by hand.',
       hand: true,
     };
-  if (text(r.inchoate) || text(r.disposition))
+  if (text(r.inchoate) && !formOf(r))
     return {
-      text: `${
-        text(r.inchoate) ? 'An attempt, a solicitation or a conspiracy' : 'A charge with a disposition'
-      } cannot be added this way. Leave the row out with a reason, and add the charge by hand in the case.`,
+      text: 'Write one word in the field for an attempt, a solicitation or a conspiracy, or skip this charge.',
     };
-  if (r.counts != null && !QUANTITY.includes(r.quantity_basis))
+  if (ended(r.disposition))
     return {
-      text: 'The page prints no quantity for this charge. The 1 comes from its number alone. Enter the charge by hand to give the quantity yourself.',
+      text: `The page says how this charge ended: “${text(r.disposition)}.” Skip it, or add it as an open charge.`,
+      open: true,
+    };
+  if (r.counts != null && !QUANTITY.includes(r.quantity_basis) && !oneEach(r))
+    return {
+      text: 'The page prints no quantity for this charge. The 1 comes from its number alone.',
       hand: true,
+      one: true,
     };
   return null;
 }
@@ -114,11 +138,14 @@ export function packetIssue(p, original) {
   if (all) return all;
   if (original.source_sha256 !== p.source_sha256 || original.page_count !== p.page_count)
     return 'The source document needs attention.';
-  if (!oneList(p, original)) return 'The charges do not all belong to the one list of this complaint.';
+  if (!knownLists(p, original)) return 'The charges do not all belong to the lists that were read.';
   if (p.charges.some(r => !Number.isSafeInteger(r.counts) || r.counts <= 0))
-    return 'The quantity of a row is not known. Go back and enter it from the page. Nothing is added until every row is settled.';
+    return 'The quantity of a charge is not known. Go back and enter it from the page. Nothing is added until every charge is settled.';
   const held = p.charges.find(rowIssue);
-  if (held) return `Page ${held.evidence.page}, offense ${text(held.number) || '?'}: ${rowIssue(held).text}`;
+  if (held)
+    return `Page ${held.evidence.page}, ${
+      text(held.number) ? 'offense ' + text(held.number) : text(held.description) || 'a charge'
+    }: ${rowIssue(held).text}`;
   const total = p.charges.reduce((n, c) => n + c.counts, 0),
     sum = f => p.groups.reduce((n, g) => n + g[f], 0);
   if (
@@ -130,20 +157,42 @@ export function packetIssue(p, original) {
     return 'The quantities do not add up. Go back and compare each one with the page.';
   if (total > MAX_COUNTS) return 'More than 40 counts cannot be added at once. Nothing was added.';
   // A printed offense label can itself represent multiple units. An explicit range
-  // must agree with its own quantity and must never overlap a second printed label.
-  const used = new Set();
+  // must agree with its own quantity and must never overlap a second printed label of the same paper.
   for (const row of p.charges) {
-    const m = /^([0-9]{1,6})(?:[-–]([0-9]{1,6}))?$/.exec(text(row.number));
-    if (!m || Number(m[1]) < 1) return 'Confirm the printed offense numbers on the original.';
-    const first = Number(m[1]),
-      last = m[2] ? Number(m[2]) : first;
-    if (m[2] && last - first + 1 !== row.counts) return 'The printed number range and quantity disagree.';
-    for (let n = first; n <= last; n++) {
-      if (used.has(n)) return 'Two printed offense numbers overlap. Check for a duplicated page or row.';
-      used.add(n);
+    if (!text(row.number) && !isNumbered(row.group)) continue;
+    const m = spanOf(row);
+    if (!m) return 'Confirm the printed offense numbers on the original.';
+    if (m.range && m.last - m.first + 1 !== row.counts) return 'The printed number range and quantity disagree.';
+  }
+  const [clash] = clashes(p.charges);
+  if (clash)
+    return `Two charges on the ${paperName(clash[0].group)} have the number ${text(
+      clash[1].number,
+    )}. Skip one of them, or correct its number.`;
+  return '';
+}
+const spanOf = row => {
+  const m = /^([0-9]{1,6})(?:[-–]([0-9]{1,6}))?$/.exec(text(row.number));
+  if (!m || Number(m[1]) < 1) return null;
+  return { first: Number(m[1]), last: m[2] ? Number(m[2]) : Number(m[1]), range: !!m[2] };
+};
+/* The charges of one paper that share a number: [[one, the other], …]. rows: { group, number }. Charges that repeat another are not among them (papers.mjs). */
+export function clashes(rows) {
+  const used = new Map(),
+    out = [];
+  for (const row of rows) {
+    const m = spanOf(row);
+    if (!m || m.last - m.first > MAX_COUNTS) continue;
+    for (let n = m.first; n <= m.last; n++) {
+      const k = row.group + '/' + n;
+      if (used.has(k)) {
+        out.push([used.get(k), row]);
+        break;
+      }
+      used.set(k, row);
     }
   }
-  return '';
+  return out;
 }
 
 // Do not drop a suffix, turn (a)(1) into (a)(11), or substitute a more serious grade.
@@ -151,25 +200,47 @@ export function packetIssue(p, original) {
 const norm = s => text(s).replace(/\s+/g, '');
 /* The listing marks some grades with the number of a footnote, such as F-3^1. A complaint prints S for a summary offense. */
 const grade = s => {
-  const g = text(s)
-    .replace(/\^\d+$/, '')
-    .toUpperCase()
-    .replace(/[\s-]/g, '');
-  return /^S(UMMARY(OFFENSE)?)?$/.test(g) ? 'SUMMARY' : g;
+  /* “Felony of the First Degree,” as an information writes it, is F1 (papers.mjs). */
+  const said = gradeOf(s),
+    g = text(s)
+      .replace(/\^\d+$/, '')
+      .toUpperCase()
+      .replace(/[\s-]/g, '');
+  return /^S(UMMARY(OFFENSE)?)?$/.test(g) ? 'SUMMARY' : /^[FM][123]?$/.test(said) ? said : g;
 };
 function parts(value) {
   const m = norm(value).match(/^(\d+)(?:Pa\.C\.S\.|P\.S\.)§([0-9][0-9a-zA-Z.-]*)((?:\([a-zA-Z0-9.-]+\))*)$/);
   return m && [m[1], m[2], m[3]];
 }
-export function optionsFor(row, list) {
+/* A docket sheet and a hearing notice print A1 where the list has (a)(1). They never print the parentheses, so there the letters and figures alone find the lines. On a complaint the parentheses count (writtenOtherwise). Either way a person picks the line and sees how the list writes it. */
+const unwritten = row => !!row.group && !isNumbered(row.group) && !/[()]/.test(text(row.subsection));
+/* begins(line): whether the list has figures for an attempt, a solicitation or a conspiracy on this line (lines.js). Without it no such charge finds a line. The few lines that are for nothing else have their own citation, such as “§ 2502 Inchoate”. */
+const ONLY = /\s+Inchoate$/;
+export const onlyBegun = e => ONLY.test(e.cite);
+export function optionsFor(row, list, begins = null) {
   const t = norm(row.title),
     s = norm(row.section),
     x = norm(row.subsection),
-    g = grade(row.grade);
-  if (!t || !s || !g || text(row.inchoate) || text(row.disposition) || !text(row.description)) return [];
+    g = grade(row.grade),
+    loose = unwritten(row),
+    begun = !!text(row.inchoate);
+  if (!t || !s || !g || (begun && (!begins || !formOf(row))) || ended(row.disposition) || !text(row.description))
+    return [];
   return list.filter(e => {
+    if (begun && onlyBegun(e)) {
+      const only = parts(e.cite.replace(ONLY, ''));
+      return !e.removed && !!only && t === only[0] && s === only[1];
+    }
     const c = parts(e.cite);
-    return !e.removed && c && t === c[0] && s === c[1] && x === c[2] && grade(e.cls) === g;
+    return (
+      !e.removed &&
+      c &&
+      t === c[0] &&
+      s === c[1] &&
+      (loose ? bare(x) === bare(c[2]) : x === c[2]) &&
+      grade(e.cls) === g &&
+      (!begun || begins(e))
+    );
   });
 }
 const sameSection = (row, list) => {
@@ -182,7 +253,7 @@ const sameSection = (row, list) => {
   });
 };
 /* The same letters and numbers written another way: A1, (A)(1) and (a)(1). The reader compares subsections like this too (compare.py). Such a line is never taken for the printed one. A person writes the subsection as the list does and checks the row again. */
-const bare = s => norm(s).replace(/[()]/g, '').toUpperCase();
+const bare = s => norm(s).replace(/[()*]/g, '').toUpperCase();
 export function writtenOtherwise(row, list) {
   const x = norm(row.subsection),
     g = grade(row.grade);
@@ -276,6 +347,7 @@ export function buildBatch({
   runtime,
   manifest,
   origins = {},
+  begins = null,
 }) {
   confirmProjection(p, digest);
   const original = review?.extraction;
@@ -291,12 +363,13 @@ export function buildBatch({
     problem('Confirm the person, the case and the attorney’s review first.');
   const issue = packetIssue(p, original);
   if (issue) problem(issue);
-  const batch = [];
+  const batch = [],
+    first = papersOf(original)[0]?.group;
   for (const row of p.charges) {
     const pick = choices[keyOf(row)],
-      options = optionsFor(row, catalog);
+      options = optionsFor(row, catalog, begins);
     if (!readyRow(row, pick, options))
-      problem('Every row requires a supported line, verified date and count confirmation.');
+      problem('Every charge requires a supported line, verified date and count confirmation.');
     const selected = options.find(e => String(e.id) === pick.choice),
       origin = origins[row.id],
       read = original.charges.find(r => r.id === (origin || row.id)),
@@ -308,6 +381,8 @@ export function buildBatch({
       batch.push({
         id: selected.id,
         date: pick.date,
+        /* The figures of the line step down for it. A line that is for nothing else needs no step. */
+        ...(formOf(row) && !onlyBegun(selected) && { begun: true }),
         source: {
           reader: VERSION,
           sha256: digest,
@@ -317,6 +392,9 @@ export function buildBatch({
           number: row.number,
           unit: i,
           quantity: row.counts,
+          /* Found on another paper than the one that gives the numbers, so its own number is no number of the case. */
+          ...(first && row.group !== first && { apart: true }),
+          ...(formOf(row) && { form: formOf(row) }),
           ...(runtime && { runtime }),
           ...(from && {
             from: from.from,

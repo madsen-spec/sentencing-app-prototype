@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Two findings of the engineering review of December 26, 2026.
    [E-C] A day that is not on the calendar, such as February 30, brings no range, maximum or total. The entry stays exactly as it was made, no other day takes its place, and every notice that an arrest starts stands.
    [E-B] Where a charge has no figure, the numbers say which charges they cover before the first one is shown, on every page that carries them.

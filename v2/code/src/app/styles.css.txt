@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Colloquy. The one accent is the green glaze of the State Capitol dome; it marks the guideline range and what can be pressed.
    Red, amber and blue are kept for consequence status, always with a word beside them. */
 :root {
@@ -2472,6 +2472,41 @@ label.ask-row > span {
 }
 .tri .segmented button:last-child::before {
   display: none;
+}
+/* Yes, No and Unsure are all answers, so the last one looks like the others. The way back to “not asked” stands under them. */
+.tri.three {
+  flex-wrap: wrap;
+}
+.tri.three > span {
+  flex: 1 1 11rem;
+}
+.tri.three > div {
+  flex: none;
+}
+.tri.three .segmented button {
+  padding-inline: 10px;
+}
+.tri.three .segmented button:last-child {
+  color: inherit;
+}
+.tri.three .segmented button:last-child[aria-checked='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.tri.three .segmented button:last-child::before {
+  display: inline-block;
+}
+.tri.three small.now {
+  color: var(--ink);
+}
+/* An explanation of more than one paragraph, before or after such questions. */
+.under > div.foot > * + * {
+  margin-top: 8px;
+}
+.own-bans li {
+  margin: 6px 0 0 1.1em;
+  list-style: disc;
 }
 /* The questions that follow a yes. Only in a sheet: under a figure the same class holds its notes. */
 .sheet-body .under {

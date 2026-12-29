@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The page scanner that iPhone and iPad bring along (ios/App/App/PageScanner.swift). It finds the edges of each page and lays it flat. Every other device uses the camera in the app (Camera.jsx).
    The pages come over one at a time and stay in memory. The plugin writes no file. */
 import { Capacitor, registerPlugin } from '@capacitor/core';

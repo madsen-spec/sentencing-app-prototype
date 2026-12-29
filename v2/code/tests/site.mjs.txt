@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The test site as a visitor meets it, in both browser engines: the start page, each task on it carried out in the app, the app with no connection, and the pages for a reviewer.
    usage: node tests/site.mjs [webkit|chromium] [only-regex]      Needs a fresh `npm run build:web` and `node tools/site.mjs`.
    SITE=https://… runs the same checks on the site that is online.
@@ -922,7 +922,9 @@ test('tasks: all of them, one after another', async () => {
   });
   await step('about', async () => {
     await p.locator('button', { hasText: 'About the defendant' }).first().click();
-    for (const x of ['Not a U.S. citizen', 'Owns or keeps firearms', 'Drives commercially']) await yesTo(p, x);
+    /* Asked the plain way round since December 28, 2026: No is the answer that brings the immigration rules. */
+    await p.locator('.sheet [data-id=ask-noncitizen]').getByRole('radio', { name: 'No', exact: true }).click();
+    for (const x of ['Owns or keeps firearms', 'Drives commercially']) await yesTo(p, x);
     await save(p);
     assert.match(await said(p, 'main'), /Total exposure[\s\S]*For this defendant/);
   });

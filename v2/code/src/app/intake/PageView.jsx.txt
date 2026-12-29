@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* One page of the document as the reader saw it, with the place that is being checked marked on it. Two fingers or the buttons make it larger. */
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Minus, Plus, RotateCw } from 'lucide-preact';

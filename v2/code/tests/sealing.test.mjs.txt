@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A second reading of the record sealing statutes, 18 Pa.C.S. §§ 9102 and 9122.1 to 9122.3, written apart from the rules and held against what the app says about each record in a case. */
 import { test, assert, M, mk, list, rules, server, done } from './setup.mjs';
 test.after(done);

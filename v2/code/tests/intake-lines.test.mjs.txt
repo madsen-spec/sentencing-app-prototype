@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Which lines a checked row is offered, with the real list, and what becomes of the questions when the reader's thread ends. */
 import { test, assert, server, done } from './setup.mjs';
 import { linesNear, optionsFor } from '../src/app/intake/decisions.mjs';

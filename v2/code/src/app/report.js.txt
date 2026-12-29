@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The three PDFs. The full report carries every figure, rule and citation; the short one gives the figures and each area at a glance, in about two pages; the client summary says it plainly. */
 import {
   byArea,

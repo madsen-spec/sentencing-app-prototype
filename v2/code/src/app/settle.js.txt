@@ -1,7 +1,7 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The words for what waits for a person: one thing that two windows entered in two ways (merge.js), and a saved count that this version cannot calculate (saved.js). Nothing is chosen or changed here, and there is no screen. */
 import { basisOf, boardName, cap, charge, factsFor, nameOf } from './model.js';
-import { FLAGS, ROLES } from './areas.js';
+import { FLAGS, ROLES, citizenWords } from './areas.js';
 import {
   COUNT,
   DATES,
@@ -157,6 +157,7 @@ function placed(c, { at, keys, values }) {
   if (a === 'profile') {
     const f = FLAGS.find(x => x.id === k),
       where = 'About the defendant';
+    if (k === 'noncitizen') return [where, f.q, one(citizenWords)];
     if (f) return [where, f.q || f.label, one(v => (v === undefined || v === null ? 'Not known' : any(v)))];
     if (k === 'homeAge') return [where, 'Age of the person who lives there', one(any)];
     if (k === 'homeDays') return [where, 'Days lived there in one calendar year', one(any)];

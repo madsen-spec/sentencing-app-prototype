@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The totals once more for each other result that the facts bring or still leave open.
  * A scenario is one set of findings. It takes the branches (branches.mjs) of that set on every counted charge they reach, leaves every other charge as it is, and runs the same calculator again.
  * So its minimum, its maximum, its range and its fine always belong together, and an ordinary ceiling is never read beside another result's floor.

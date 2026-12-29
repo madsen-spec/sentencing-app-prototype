@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 of the repair list of December 26, 2026 [D06, D13]: what a recorded admission does, and what stands first for second-degree murder.
    D06. 42 Pa.C.S. §§ 9714(d), 9718.2(c), read December 27, 2026: the court has the complete record of earlier convictions before it, the person gets a copy, and if either side contests the record the court must hold a hearing and decide by a
    preponderance of the evidence. So no answer in this app proves an earlier conviction, and none of the three answers may move a figure. Each has to say what is left to prove.

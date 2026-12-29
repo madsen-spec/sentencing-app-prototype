@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The fictional cases that the interface tests of the December 24, 2026 review share. Line numbers are those of the reviewed list; tests/review/kit.mjs checks that they still name the same lines. */
 export const AGG = 98, // § 2702(a)(1), caused serious bodily injury, F-1, OGS 18
   DUI = 2034, // 75 Pa.C.S. § 3802(c), second offense, M-1, OGS 9

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The answer of the Case page, in one card: which charges, on what score and day, what they could bring together, and what is still open. Everything it leaves out stands under it on the same page. */
 import { ChevronDown, ChevronRight } from 'lucide-preact';
 import { askScore, set, setBasis, state, useHeld, useOpened } from '../store.js';

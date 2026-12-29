@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 12 [K1.3, K1.4, K1.5, R05, E03, E06, U04]. DUI assessment, ARD, license restoration and commercial driving.
    75 Pa.C.S. § 3814(2): a full assessment after a DUI sentence in the ten years before this offense, a need shown by the evaluation, or an alcohol level of at least .16% at the time of the offense.
    75 Pa.C.S. § 3804(d); Commonwealth v. Prince, 320 A.3d 698 (Pa. Super. 2024): the judge finds whether more treatment is needed, and only that finding makes the longest maximum compulsory.

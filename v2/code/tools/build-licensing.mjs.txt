@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* node tools/build-licensing.mjs  -> rules/licensing.json and rules/boards.json
  * Sources: 49 Pa. Code §§ 43b.401-.452 (current through 56 Pa.B. 6640), 63 Pa.C.S. ch. 31 as amended by Act 41 of 2026, 42 Pa.C.S. § 9714(g), the practice acts.
  * S(...) below is each board's schedule, item by item, with its paragraph number. Items the Commission's offense list does not carry are in "unlisted".

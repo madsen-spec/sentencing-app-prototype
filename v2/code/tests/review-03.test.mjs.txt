@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 3 [P03, K5.3, B06, E12]. A duty that starts with an arrest is said before anything a conviction would bring, and on the client's first page.
    23 Pa.C.S. § 6344.3(g): written notice to the administrator or a designee within 72 hours of an arrest, a conviction, or notice of a founded or indicated listing. § 6344.3(h): a willful failure is a third-degree misdemeanor.
    24 P.S. § 1-111(j)(4), (6): the school employee's own notice, with a form and a penalty of its own. 23 Pa.C.S. § 6344(d)(4.1), (d.3): the household's. § 6344(o), (p): approval of the home. */

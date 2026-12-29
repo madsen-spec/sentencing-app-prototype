@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What each remark of the reader means. The words are the reader's own, copied unchanged from its review page (Charge Reader 1.8.1, review.js), so both say the same about the same mark. */
 const messages = {
   check_page_curvature: 'The page bends across the form. Check each box against the original.',

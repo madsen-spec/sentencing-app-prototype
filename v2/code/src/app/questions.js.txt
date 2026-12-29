@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The questions whose answers decide which rule reaches a charge, or how far. The score has its own (factsFor in model.js).
  *
  * Every question starts with no answer. A blank is never read as “no”: the results that the answer would decide between stay side by side until it is given.
@@ -6,7 +6,6 @@
  *   kind: 'choice' with options, 'age' in whole years, 'months', 'date', 'money' in dollars, 'hours', 'level' for an alcohol level such as .159
  */
 import { DRUG_COUNT, REMOVAL_COUNT, WORK_COUNT } from './asks.js';
-import { SAYS } from '../engine/accepted.mjs';
 import { COUNTIES, ELSEWHERE } from '../engine/risks.mjs';
 export const UNKNOWN = ['', 'Not known'];
 export const YESNO = [['yes', 'Yes'], ['no', 'No'], UNKNOWN];
@@ -614,26 +613,60 @@ const ORDER = [
   CUSTODY = [
     [
       'met',
-      'The first in-person contact with the custody court has happened',
+      'Has the person already appeared in person in the custody case?',
       {
-        why: 'A conference, a hearing or another appearance in person. Before it the form has other dates.',
+        why: 'At a conference, a hearing or any other appearance before the custody court. Papers that were only filed or mailed do not count. The form has other deadlines before the first appearance than after it.',
         cite: 'Pa.R.Civ.P. 1915.3-2(a)',
       },
     ],
-    ['contact', 'Day set for the first in-person contact', { day: true, if: c => c.met !== 'yes' }],
-    ['served', 'Day the custody papers were served on the person', { day: true, if: c => c.met !== 'yes' }],
-    ['first', 'The first form is served and filed', { if: c => c.met === 'no' }],
     [
-      'change',
-      'Day of the change to report',
+      'contact',
+      'Date of the first appearance, if it is scheduled',
       {
         day: true,
-        why: 'The day a charge was filed, or of a plea, a conviction, a program or a contempt case, for the person or anyone in the household.',
+        why: 'The first form must be served at least one day before this date, and filed by this date. The 30 days in the next question can end sooner.',
+        if: c => c.met !== 'yes',
+      },
+    ],
+    [
+      'served',
+      'Date the person was served with the custody papers',
+      {
+        day: true,
+        why: 'The day the other side’s custody complaint or petition reached the person. The first form must be served and filed within 30 days of it. A person who started the case files the form with the first papers instead.',
+        if: c => c.met !== 'yes',
+      },
+    ],
+    [
+      'first',
+      'Has the first form been served and filed?',
+      {
+        why: 'Served means given to every other party. Filed means given to the court. Choose Yes only if both are done.',
+        if: c => c.met === 'no',
+      },
+    ],
+    [
+      'change',
+      'Date of the earliest change that has not been reported yet',
+      {
+        day: true,
+        why: 'Enter the day of the first change that is not on a form yet. If there are several, the earliest one sets the deadline. The rule does not say what counts as a change. Treat these as one: a new charge for an offense that the form lists, from the day it was filed, a plea, a conviction, a diversion program or a contempt case, of the person or of anyone in the household. If someone moved in or out, ask custody counsel whether that day counts too. The updated form must be served within five days of the change and filed within 14 days of it.',
         if: c => c.met !== 'no',
       },
     ],
-    ['set', 'A conference, a hearing or a trial is set', { if: c => c.met !== 'no' }],
-    ['proceeding', 'Day of the next one', { day: true, if: c => c.met !== 'no' && c.set !== 'no' }],
+    [
+      'set',
+      'Is another custody conference, hearing or trial scheduled?',
+      {
+        why: 'It can make the updated form due sooner: served at least one day before it, and filed at least five days before it.',
+        if: c => c.met !== 'no',
+      },
+    ],
+    [
+      'proceeding',
+      'Date of the next custody conference, hearing or trial',
+      { day: true, if: c => c.met !== 'no' && c.set !== 'no' },
+    ],
   ],
   GUN = [
     [
@@ -660,8 +693,13 @@ const ORDER = [
     ],
     [
       'notice',
-      'Sheriff’s notice about the license received',
-      { day: true, why: 'The license is due within five days of it.', if: r => r.carry !== 'no' },
+      'Date the sheriff’s notice ending the license to carry was received',
+      {
+        day: true,
+        why: 'When a charge or a conviction bars the license to carry, the sheriff revokes it by a written notice sent by certified mail. The person must turn the license in to the sheriff within five days of receiving that notice. Enter the day it arrived. Leave this blank if no notice has come. In Philadelphia the police issue the license, so there the notice comes from the police, and the license goes back to them.',
+        cite: '18 Pa.C.S. § 6109(i)',
+        if: r => r.carry !== 'no',
+      },
     ],
   ];
 /* Who the victim was to the person, for the 24 hours after a conviction. The first four are the ties that both laws name (engine/risks.mjs). WIDER_ANSWER is an answer of an earlier version, which took in more than those. It is offered only where it stands. */
@@ -676,8 +714,14 @@ const WHO = [
     UNKNOWN,
   ],
   WIDER_ANSWER = ['family', 'Family or household, tie not entered'];
-/* What is said before the facts of a private answer are asked. The form of a custody case is about the household too, and serving it and filing it have a date each [B09]. */
-export const RISK_LEAD = { custody: SAYS.B09 };
+/* What is said before the facts of a private answer are asked. The form of a custody case is about the household too, and serving it and filing it have a date each [B09]. The accepted sentence stood here alone until December 28, 2026, when an explanation was asked for: what the form is, what serving and filing mean, and why the dates are asked. Each point of that sentence is still made. */
+export const RISK_LEAD = {
+  custody: [
+    'Each party in a custody case has to give a signed form, the Criminal Record/Abuse History form. It asks about certain charges, convictions and abuse cases of the person and of everyone in the household.',
+    'A new charge, or a change in the household, can mean that an updated form is due within days. It must be served, which means given to every other party, and filed, which means given to the court. Each step can have its own deadline.',
+    'The answers below work out both dates. If another lawyer handles the custody case, that lawyer needs to know today about custody proceedings and household changes.',
+  ],
+};
 /* What is asked under three of the private answers, and who the victim of a charge was. county: the question, its options, and what it is not. */
 export const RISK = {
   gun: GUN,

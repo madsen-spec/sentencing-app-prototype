@@ -1,8 +1,8 @@
-﻿Test version 0.4.0. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # The code
 
-The app’s code, version 0.4.0, as plain text. What is left out is named at the end. The app is written in JavaScript with Preact, built with Vite, and wrapped for iPhone and Android with Capacitor. It has no server.
+The app’s code, version 0.4.1, as plain text. What is left out is named at the end. The app is written in JavaScript with Preact, built with Vite, and wrapped for iPhone and Android with Capacitor. It has no server.
 
 Read these first: [src/app/model.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/model.js.txt), [src/engine/index.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/engine/index.mjs.txt), [src/engine/consequences.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/engine/consequences.mjs.txt), [src/app/screens/Case.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Case.jsx.txt), [tests/ui.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/ui.mjs.txt).
 
@@ -13,7 +13,7 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | File | What it is for | Size |
 | --- | --- | --- |
 | [src/app/main.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/main.jsx.txt) | Starts the app: the four tabs, moving between pages, the Back button and the wide layout. | 21 KB |
-| [src/app/model.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/model.js.txt) | What a screen or a report says about a charge, a case and an offer. Everything shown comes through here. | 182 KB |
+| [src/app/model.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/model.js.txt) | What a screen or a report says about a charge, a case and an offer. Everything shown comes through here. | 183 KB |
 | [src/app/counts.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/counts.js.txt) | The number a charge was filed under, and how the charge ended. | 4 KB |
 | [src/app/side.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/side.js.txt) | What the other counts of a case tell the page of one charge, so that the page says what the case says. | 2 KB |
 | [src/app/immigration.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/immigration.js.txt) | The immigration words that cannot wait, for the lawyer and for the client. | 10 KB |
@@ -40,7 +40,7 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [src/app/tags.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/tags.js.txt) | The outline inside a PDF report, which a screen reader follows. | 7 KB |
 | [src/app/plain.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/plain.js.txt) | Turns the rules into the plain words of the client summary. | 31 KB |
 | [src/app/plea.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/plea.js.txt) | The plea colloquy list, from Pa.R.Crim.P. 590. | 16 KB |
-| [src/app/risks.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/risks.js.txt) | The words for what can be due because of guns, a custody case, a protection order or a contempt case. | 48 KB |
+| [src/app/risks.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/risks.js.txt) | The words for what can be due because of guns, a custody case, a protection order or a contempt case. | 49 KB |
 | [src/app/store.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/store.js.txt) | What is on the screen, and every change that a person can make to it. | 27 KB |
 | [src/app/keeping.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/keeping.js.txt) | Where a case is kept: in its window alone, or on the device after Keep. Erasing, and what a window takes up from another one. | 26 KB |
 | [src/app/disk.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/disk.js.txt) | One careful step for every save: read, merge, write and read again, with other windows open. | 18 KB |
@@ -49,8 +49,8 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [src/app/settle.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/settle.js.txt) | The words for two versions that wait for a choice, and for a saved count that this version cannot calculate. | 14 KB |
 | [src/app/output.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/output.js.txt) | What a report will hold and what its file is called, for the preview before every PDF. | 8 KB |
 | [src/app/platform.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/platform.js.txt) | The few things that differ between iPhone, Android and a browser: storage, sharing, haptics, staying awake. | 16 KB |
-| [src/app/areas.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/areas.js.txt) | The nine areas of consequences, their subjects, and the questions about the defendant. | 9 KB |
-| [src/app/questions.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/questions.js.txt) | The questions whose answers decide which rule reaches a charge, or how far. | 27 KB |
+| [src/app/areas.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/areas.js.txt) | The nine areas of consequences, their subjects, and the questions about the defendant. | 11 KB |
+| [src/app/questions.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/questions.js.txt) | The questions whose answers decide which rule reaches a charge, or how far. | 30 KB |
 | [src/app/asks.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/asks.js.txt) | The questions about work, licenses, health care programs and drug charges, and for whom they matter. | 13 KB |
 | [src/app/duties.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/duties.js.txt) | The notices that can be due now, in words for the screen, the reports and the client. | 13 KB |
 | [src/app/hearing.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/hearing.js.txt) | The day of the plea hearing, and the version of Pa.R.Crim.P. 590 it brings. | 3 KB |
@@ -73,13 +73,13 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [src/app/screens/Readings.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Readings.jsx.txt) | Both readings of a DUI charge that contradicts its history, side by side. | 2 KB |
 | [src/app/screens/Saved.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Saved.jsx.txt) | What follows after private answers are saved. | 2 KB |
 | [src/app/screens/Charges.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Charges.jsx.txt) | Search, its first question, and the shortcuts by subject. | 27 KB |
-| [src/app/screens/Detail.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Detail.jsx.txt) | One charge. | 31 KB |
+| [src/app/screens/Detail.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Detail.jsx.txt) | One charge. | 32 KB |
 | [src/app/screens/Facts.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Facts.jsx.txt) | The facts that change a score. | 11 KB |
 | [src/app/screens/Outcome.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Outcome.jsx.txt) | How one count ended, and which counts came from one drive. | 6 KB |
 | [src/app/screens/AreaSheet.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/AreaSheet.jsx.txt) | The rules in one area. | 2 KB |
 | [src/app/screens/Case.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Case.jsx.txt) | A case: its parts in order, and the list of saved cases. | 28 KB |
 | [src/app/screens/Summary.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Summary.jsx.txt) | The answer at the head of a case: its figures, what they rest on and what is still open. | 12 KB |
-| [src/app/screens/About.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/About.jsx.txt) | The questions about the defendant. | 8 KB |
+| [src/app/screens/About.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/About.jsx.txt) | The questions about the defendant. | 10 KB |
 | [src/app/screens/Answers.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/Answers.jsx.txt) | Dates, earlier convictions and the other answers that a rule waits for. | 22 KB |
 | [src/app/screens/DoFirst.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/DoFirst.jsx.txt) | What has to be done before any conviction, with its deadline. | 18 KB |
 | [src/app/screens/PleaSheet.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/screens/PleaSheet.jsx.txt) | The plea hearing and the terms of the agreement. | 3 KB |
@@ -112,17 +112,18 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [src/app/intake/scanner.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/scanner.js.txt) | The page scanner of the iPhone and iPad. | 2 KB |
 | [src/app/intake/Edges.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/Edges.jsx.txt) | The four edges of the paper in a photo, and how to move them. | 4 KB |
 | [src/app/intake/PageView.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/PageView.jsx.txt) | A page as a picture, with a mark on the place that is being checked. | 5 KB |
-| [src/app/intake/Check.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/Check.jsx.txt) | Each row that was read beside its page, to be confirmed or corrected. | 21 KB |
-| [src/app/intake/Match.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/Match.jsx.txt) | The line of the listing for each row, picked by a person, and the one transfer. | 11 KB |
-| [src/app/intake/decisions.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/decisions.mjs.txt) | What has to be settled before a row can become a charge. | 14 KB |
-| [src/app/intake/review.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/review.mjs.txt) | What was read, what a person entered in its place, and what is still open. | 7 KB |
+| [src/app/intake/Check.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/Check.jsx.txt) | Each row that was read beside its page, to be confirmed or corrected. | 40 KB |
+| [src/app/intake/Match.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/Match.jsx.txt) | The line of the listing for each row, picked by a person, and the one transfer. | 19 KB |
+| [src/app/intake/decisions.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/decisions.mjs.txt) | What has to be settled before a row can become a charge. | 18 KB |
+| [src/app/intake/papers.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/papers.mjs.txt) | Which papers a PDF holds, and which charge of a later paper is one that an earlier paper already has. | 44 KB |
+| [src/app/intake/review.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/review.mjs.txt) | What was read, what a person entered in its place, and what is still open. | 22 KB |
 | [src/app/intake/lines.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/lines.js.txt) | Looks up the lines that fit a citation and a grade. | 1 KB |
-| [src/app/intake/job.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/job.js.txt) | One scan from the first picture to the case. It lets go of everything at the end. | 19 KB |
+| [src/app/intake/job.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/job.js.txt) | One scan from the first picture to the case. It lets go of everything at the end. | 23 KB |
 | [src/app/intake/queue.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/queue.js.txt) | Gets pictures ready one after the other: edges, turning, light. | 4 KB |
 | [src/app/intake/open.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/open.js.txt) | Opens a reader’s window. Nothing of it is loaded before. | 2 KB |
 | [src/app/intake/land.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/land.js.txt) | Where the app stands after a transfer. | 1 KB |
 | [src/app/intake/old.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/old.js.txt) | What a device without the needed parts is told. | 1 KB |
-| [src/app/intake/intake.css](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/intake.css.txt) | The look of the readers’ windows. | 21 KB |
+| [src/app/intake/intake.css](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/intake/intake.css.txt) | The look of the readers’ windows. | 22 KB |
 | [src/app/form/Form.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/form/Form.jsx.txt) | The intake form: the empty form, and the ways to bring a filled one in. | 8 KB |
 | [src/app/form/Answers.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/form/Answers.jsx.txt) | The answers in five sections, each beside its piece of the page. | 14 KB |
 | [src/app/form/CasePage.jsx](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/src/app/form/CasePage.jsx.txt) | The line for each charge, and what else goes into the case. | 15 KB |
@@ -313,16 +314,23 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [tests/ios-types/UIKit.swift](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/ios-types/UIKit.swift.txt) | Stand-in for the names of UIKit that the app uses. | 3 KB |
 | [tests/ios-types/VisionKit.swift](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/ios-types/VisionKit.swift.txt) | Stand-in for the names of VisionKit that the app uses. | 1 KB |
 | [tests/ios-types/WebKit.swift](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/ios-types/WebKit.swift.txt) | Stand-in for the names of WebKit that the app uses. | 1 KB |
-| [tests/intake.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/intake.test.mjs.txt) | What a person has to confirm before a scanned row can become a charge. | 14 KB |
+| [tests/intake.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/intake.test.mjs.txt) | What a person has to confirm before a scanned row can become a charge. | 18 KB |
 | [tests/intake-check.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/intake-check.test.mjs.txt) | The check of a scan, step by step, and the one transfer into a case. | 24 KB |
+| [tests/papers.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/papers.test.mjs.txt) | A complaint, a hearing notice and a docket sheet in one PDF: each charge once, separate counts and cases apart. | 14 KB |
+| [tests/papers-review.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/papers-review.test.mjs.txt) | The same with misread characters, conspiracies and 150 files put together at random. | 23 KB |
+| [tests/papers-cases.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/papers-cases.test.mjs.txt) | Papers of two cases in one PDF, and sheets that are out of order. | 22 KB |
+| [tests/papers-steps.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/papers-steps.test.mjs.txt) | Rarer papers of two cases, and corrections and skipped lines in every order. | 27 KB |
+| [tests/papers-kit.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/papers-kit.mjs.txt) | What these tests share: small made-up documents, and a scan that gives them back. | 5 KB |
+| [tests/about.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/about.test.mjs.txt) | The question about citizenship, and the explanations under the questions on guns and custody. | 8 KB |
 | [tests/intake-lines.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/intake-lines.test.mjs.txt) | Which lines of the listing fit a scanned row, and that none is picked by itself. | 7 KB |
 | [tests/form.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/form.test.mjs.txt) | The answers of the intake form: what is asked again, what may go into a case, and what stays out. | 19 KB |
-| [tests/reader/ui.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/reader/ui.mjs.txt) | The scan of a complaint in two browser engines, with the real reader. | 53 KB |
+| [tests/reader/ui.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/reader/ui.mjs.txt) | The scan of a complaint in two browser engines, with the real reader. | 68 KB |
 | [tests/reader/form.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/reader/form.mjs.txt) | The intake form in two browser engines, from the page to the case. | 31 KB |
-| [tests/reader/parity.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/reader/parity.mjs.txt) | What the reader finds in this app, compared with what it finds on a computer. | 10 KB |
+| [tests/reader/parity.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/reader/parity.mjs.txt) | What the reader finds in this app, compared with what it finds on a computer. | 11 KB |
 | [tests/reader/memory.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/reader/memory.mjs.txt) | A device that refuses more memory ends the read with a message. | 3 KB |
 | [tests/reader/node.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/reader/node.mjs.txt) | Runs the reader without a browser, for the tests. | 1 KB |
 | [tests/fixtures/complaint/make.py](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/fixtures/complaint/make.py.txt) | Draws the made-up complaints. | 4 KB |
+| [tests/fixtures/complaint/packets.py](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/fixtures/complaint/packets.py.txt) | Draws made-up PDFs that hold several papers of one case, or of two. | 10 KB |
 | [tests/fixtures/complaint/reference.py](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/fixtures/complaint/reference.py.txt) | Writes down what the reader finds on a computer. | 1 KB |
 | [tests/issue.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/issue.test.mjs.txt) | What a report of an issue holds, where it stays, how it reads as an email, and that nothing sends it by itself. | 9 KB |
 | [tests/review-10.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-10.test.mjs.txt) | Guns, custody, protection orders and contempt, with every date counted by hand on a calendar. | 73 KB |
@@ -355,7 +363,7 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [tests/review-46.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-46.test.mjs.txt) | The first page of the lawyer’s reports, read alone. | 19 KB |
 | [tests/review-47.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-47.test.mjs.txt) | A range that turns on a gravity score nobody has settled. | 6 KB |
 | [tests/review-48.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-48.test.mjs.txt) | Which earlier convictions count toward the score of each charge. | 22 KB |
-| [tests/review-49.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-49.test.mjs.txt) | The accepted wording, word for word, and headings that never stand alone at the end of a page. | 25 KB |
+| [tests/review-49.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-49.test.mjs.txt) | The accepted wording, word for word, and headings that never stand alone at the end of a page. | 26 KB |
 | [tests/review-50.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-50.test.mjs.txt) | The links of the full report, and the report as a page. | 9 KB |
 | [tests/review-51.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-51.test.mjs.txt) | Rows that count every ground, and what an offer changes on which charge. | 6 KB |
 | [tests/review-52.test.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-52.test.mjs.txt) | The records behind an earlier DUI, private immigration questions, and proof of a notice. | 12 KB |
@@ -389,6 +397,7 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [tests/review-ui/53-asks.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-ui/53-asks.mjs.txt) | Records to ask for, private questions and proof of a notice, on the screens. | 8 KB |
 | [tests/review-ui/54-issue.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-ui/54-issue.mjs.txt) | Report an issue, from every screen. | 15 KB |
 | [tests/review-ui/55-simple.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-ui/55-simple.mjs.txt) | The answer first on every main screen, and everything else still one tap away. | 21 KB |
+| [tests/review-ui/56-about.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tests/review-ui/56-about.mjs.txt) | About the defendant: citizenship, and the explanations on guns and custody. | 6 KB |
 
 ## Tools and settings
 
@@ -405,7 +414,7 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [tools/notices.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tools/notices.mjs.txt) | Collects the licenses of the parts written by others. | 2 KB |
 | [tools/reader-plugin.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tools/reader-plugin.mjs.txt) | Puts the two readers into a build, or leaves them out when their files are not there. | 3 KB |
 | [tools/reader-files.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/tools/reader-files.mjs.txt) | Fetches, compares and assembles the files of the readers: Python, three recognition engines and the models. | 12 KB |
-| [reader/README.md](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/reader/README.md.txt) | How the two readers are built, tested and brought in. | 6 KB |
+| [reader/README.md](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/reader/README.md.txt) | How the two readers are built, tested and brought in. | 10 KB |
 | [reader/lock.json](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/reader/lock.json.txt) | Every file of the readers, with its size and fingerprint. | 4 KB |
 | [reader/opencv/build.sh](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/reader/opencv/build.sh.txt) | Builds OpenCV with only the parts that the reader calls. | 9 KB |
 | [reader/tesseract/build.sh](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/reader/tesseract/build.sh.txt) | Builds Tesseract for the browser. | 3 KB |
@@ -425,7 +434,7 @@ The files are here to be read and assessed. No license to use them elsewhere is 
 | [web/site/cases.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/web/site/cases.mjs.txt) | The worked examples. | 15 KB |
 | [web/site/screens.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/web/site/screens.mjs.txt) | The list of screens described for reviewers. | 15 KB |
 | [web/site/tries.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/web/site/tries.mjs.txt) | What a human tester is asked to do. | 4 KB |
-| [web/site/files.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/web/site/files.mjs.txt) | This list. | 42 KB |
+| [web/site/files.mjs](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/web/site/files.mjs.txt) | This list. | 43 KB |
 | [vite.config.js](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/vite.config.js.txt) | How the app is built. | 5 KB |
 | [capacitor.config.json](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/capacitor.config.json.txt) | The iPhone and Android wrapper. | 1 KB |
 | [package.json](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/package.json.txt) | The parts the app uses, and the commands. | 2 KB |

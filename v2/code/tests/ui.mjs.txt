@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The app in real browser engines: WebKit (iPhone, iPad) and Chromium (Android). Needs a fresh `npm run build`.
    usage: node tests/ui.mjs [webkit|chromium] [only-regex]   With no engine, both run side by side. PAGES=2 opens fewer pages at a time, for a busy computer.
    DIST=dist-web runs it on the public test version (npm run build:web), with the tests of its line at the top and of the browser's Back.
@@ -123,9 +123,10 @@ const shut = async p => {
   await p.keyboard.press('Escape');
   await p.waitForSelector('.sheet', { state: 'detached' });
 };
-/* The Yes beside a private question. */
+/* The Yes beside a private question. Citizenship is asked the plain way round since December 28, 2026 (“Not a U.S. citizen, or not sure” was a double negative), so there the answer that leads to the immigration rules is No. */
+const NO = /^Not a U\.S/;
 const ASKED = [
-  [/^Not a U\.S/, 'noncitizen'],
+  [NO, 'noncitizen'],
   [/firearms/, 'gun'],
   [/^Licensed/, 'licensed'],
   [/^Custody/, 'family'],
@@ -137,7 +138,7 @@ const says = (p, x, word = 'Yes') =>
     .getByRole('radio', { name: word, exact: true });
 const about = async (p, chips, board) => {
   await p.locator('[data-id=about]').click();
-  for (const x of chips) await says(p, x).click();
+  for (const x of chips) await says(p, x, NO.test(x) ? 'No' : 'Yes').click();
   for (const b of [].concat(board || []))
     await p
       .locator('.sheet')
@@ -464,7 +465,7 @@ test('client details move the right rows to the top', async () => {
   assert.equal(plainOf(await text(p, '[data-id=about]')), 'About the defendant 4 private answers saved');
   await p.locator('[data-id=about]').click();
   for (const x of ['Not a U.S. citizen', 'Owns firearms', 'Licensed or regulated work', 'Custody case'])
-    assert.equal(await says(p, x).getAttribute('aria-checked'), 'true', x);
+    assert.equal(await says(p, x, NO.test(x) ? 'No' : 'Yes').getAttribute('aria-checked'), 'true', x);
   for (const w of [/Nursing/, /EMS certification/, /Ride-share driving/i]) assert.match(await text(p, '.sheet'), w);
   await shut(p);
   const rows = await text(p, 'section:has(> h2:text-is("For this defendant"))');

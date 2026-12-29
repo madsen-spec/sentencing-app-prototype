@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The third step: which line of the list each count is, and what else goes from the interview into the case. A person picks every line, also where there is only one. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { ArrowLeft } from 'lucide-preact';

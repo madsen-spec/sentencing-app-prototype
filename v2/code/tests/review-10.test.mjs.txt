@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 10 [A01, A04, U03, R01, B03, E05]. What can be due now because of guns, a custody case, a protection order or a contempt case about one. The immigration part of the item has tests of its own.
    Guns: 18 U.S.C. §§ 921(a)(14), (a)(20), 922(g)(1), (g)(8), (n); 18 Pa.C.S. §§ 6102, 6105, 6105.2, 6109; 23 Pa.C.S. §§ 6108 to 6108.3.
    Custody: Pa.R.Civ.P. 1915.3-2 as in force since July 1, 2025.
@@ -476,7 +476,8 @@ test('guns: the bans that come from the person and not from the charge are asked
     t = d.points.join(' ');
   for (const re of [
     /6105\(c\)\(1\), \(4\), \(5\), \(7\), \(8\)/,
-    /flight from justice/i,
+    /fugitive from justice/i, // “flight from justice” until December 28, 2026, when plainer words were asked for
+    /stay even if this charge is dismissed/i,
     /mental health/i,
     /juvenile/i,
     /lawful status/i,

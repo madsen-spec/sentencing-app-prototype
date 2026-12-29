@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Runs the calculator's modules (see PROVENANCE.json) without a page around them.
  * The only figures defined in this file are in OWN and WHEN, below. Attempts are finished in attempt.mjs. Offenses the list does not have are in unlisted.mjs, and a grade that turns on an answer is settled in grading.mjs. */
 import './self.js';

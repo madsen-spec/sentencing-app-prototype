@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The scores for offenses that the Commission does not list, 204 Pa. Code § 303a.11: on the matrix, and as the warning before one is chosen. The figures and the law behind them are in engine/omnibus.mjs and the calculator. */
 import { useState } from 'preact/hooks';
 import { Logic, nb } from '../model.js';

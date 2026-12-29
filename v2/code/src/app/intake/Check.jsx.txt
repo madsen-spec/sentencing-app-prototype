@@ -1,13 +1,15 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
-/* The second step: every page beside what was read on it. A person compares each row with the page, corrects it, leaves it out with a reason or adds one that is missing. Nothing is settled by itself. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* The second step: every page beside what was read on it. A person compares each charge with the page, corrects it, skips it or adds one that is missing. A charge that several pages print is asked about once (papers.mjs). Nothing else is settled by itself. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { ArrowLeft, Check as Tick, ChevronDown, Eye, PencilLine, Plus } from 'lucide-preact';
 import { explain, kindOf } from '../../reader/messages.mjs';
 import { isBox, notesOf, othersOf, restOf } from '../../reader/notes.mjs';
 import { tap } from '../platform.js';
 import { PageView } from './PageView.jsx';
-import { documentIssue, rowIssue, sourceDate } from './decisions.mjs';
-import { land } from './land.js';
+import { documentIssue, ended, rowIssue, sourceDate, unmarked, writtenOtherwise } from './decisions.mjs';
+import { land, reveal } from './land.js';
+import { catalog } from './lines.js';
+import { leadOf, paperName, papersOf } from './papers.mjs';
 import * as R from './review.mjs';
 
 const LABEL = {
@@ -33,6 +35,8 @@ const LABEL = {
     grade: 'the grade',
     description: 'the description',
   },
+  /* What this screen does by itself where several papers print the same charges. */
+  HANDLED = ['multiple_charge_groups', 'check_overlapping_lists', 'secondary_charge_list'],
   /* Said on every scanned page, so it says nothing about this one. */
   USUAL = ['visual_check_required', 'image_text_layer', 'ocr', 'missing_subsection'];
 /* What names the case on a page. It helps to see whether a page belongs here. No case in the app takes it over. */
@@ -49,7 +53,14 @@ export const namesOf = refs =>
     .filter(([, l]) => l?.length)
     .map(([k, l]) => `${CASE[k] || k.replaceAll('_', ' ')} ${l.join(' / ')}`)
     .join(', ');
-const list = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
+const list = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]),
+  upper = s => s.replace(/^./, c => c.toUpperCase()),
+  a = s => (/^[aeiou]/.test(s) ? 'an ' : 'a ') + s;
+export const times = n => (n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times');
+/* How often another paper has a charge: by its lines, or by the quantity it prints. */
+export const quantity = b =>
+  b.lines ? `It lists this charge ${times(b.listed)}` : `It gives the quantity ${b.listed} for this charge`;
+export const pagesText = l => (l.length === 1 ? 'page ' : 'pages ') + list(l);
 /* A place on a page, as a button that marks it there. */
 const Place = ({ job, p }) => (
   <button type="button" class="link" onClick={() => job.show(p.page, p.box)}>
@@ -83,16 +94,175 @@ const onward = () =>
       '.ci-area:not(.done) .btn',
       '.ci-side h3',
     ),
-  onRow = () => land('.ci-row.open .ci-row-head');
-const STATE = { pending: 'To check', checked: 'Checked', excluded: 'Left out' };
+  onRow = () => reveal('.ci-row.open .ci-row-head'),
+  /* After a skip on a closed row the list stays where it was, so the focus stays there too. */
+  onNear = e => {
+    const all = [...document.querySelectorAll('.ci-row.pending .ci-row-head')],
+      here = e.currentTarget.closest('.ci-row').querySelector('.ci-row-head'),
+      next = all.slice(all.indexOf(here) + 1).concat(all)[0];
+    setTimeout(() => (next?.isConnected && next !== here ? next.focus() : onward()));
+  };
+const STATE = { checked: 'Checked', excluded: 'Skipped' };
 
-function Row({ e, job }) {
+/* What the other papers of the same document say about a charge. Where nothing differs, one line names them. Where something does, it can be taken over with one tap, and the row is still compared with its page. */
+function Beside({ e, job }) {
+  const all = job.beside(e.id),
+    v = e.values,
+    settled = e.status !== 'pending',
+    says = b => {
+      const out = [],
+        use = (words, label, f, value) => out.push({ words, label, act: () => job.change(e.id, f, value) });
+      for (const s of b.section)
+        use(
+          v.section ? `It gives the section ${s}, not ${v.section}.` : `It gives the section ${s}.`,
+          `Use ${s}`,
+          'section',
+          s,
+        );
+      for (const f of b.form)
+        if (f) use(`It lists ${a(f.toLowerCase())}.`, `Enter it as ${a(f.toLowerCase())}`, 'inchoate', f);
+        else out.push({ words: 'It lists the finished offense.' });
+      for (const g of b.grade)
+        use(v.grade ? `It gives the grade ${g}, not ${v.grade}.` : `It gives the grade ${g}.`, `Use ${g}`, 'grade', g);
+      for (const s of b.subsection) {
+        /* The list may write it with parentheses. */
+        const [as] = writtenOtherwise({ ...v, subsection: s, grade: v.grade || b.grade[0] }, catalog());
+        use(
+          v.subsection ? `It gives the subsection ${s}, not ${v.subsection}.` : `It gives the subsection ${s}.`,
+          `Use ${as || s}`,
+          'subsection',
+          as || s,
+        );
+      }
+      for (const d of b.description) use(`It calls the charge “${d}.”`, 'Use these words', 'description', d);
+      if (b.more) {
+        const n = (v.counts || 0) + b.more,
+          words = `${quantity(b)}${b.several ? `, and here it stands ${times(b.mine)}` : ''}.`;
+        if (n > 0) use(words, `Make the quantity ${n}`, 'counts', n);
+        else out.push({ words });
+      }
+      for (const n of b.copies) use(`It gives the quantity ${n}.`, `Make the quantity ${n}`, 'counts', n);
+      for (const d of b.dates)
+        if (v.offense_date && sourceDate(d) && sourceDate(d) !== sourceDate(v.offense_date))
+          use(`It gives the offense date ${d}.`, `Use ${d}`, 'offense_date', d);
+      for (const d of b.dispositions)
+        out.push({ words: `It says “${d}.”${ended(d) ? ' If the charge is no longer open, skip it.' : ''}` });
+      return out;
+    },
+    where = b => `${pagesText(b.pages)} (${b.group === e.group ? 'the same page again' : b.name})`,
+    /* One set of words is enough. */
+    worded = all.find(b => b.description.length),
+    parts = all.map(b => [b, says(b === worded ? b : { ...b, description: [] })]),
+    plain = parts.filter(([, l]) => !l.length).map(([b]) => where(b)),
+    days = [...new Set(all.flatMap(b => b.dates))];
+  if (!all.length) return null;
+  return (
+    <div class="ci-note ci-beside">
+      <b>
+        {all.some(b => b.rows.length)
+          ? 'Printed more than once, listed once'
+          : 'Another paper has a different number of counts'}
+      </b>
+      {plain.length > 0 && <p>The same on {list(plain)}.</p>}
+      {parts
+        .filter(([, l]) => l.length)
+        .map(([b, l]) => (
+          <div key={b.group}>
+            <p>{upper(where(b))}:</p>
+            <ul>
+              {l.map(o => (
+                <li key={o.words}>
+                  {o.words}{' '}
+                  {o.act && !settled && (
+                    <button type="button" class="link" onClick={() => (tap(), o.act(), onRow())}>
+                      {o.label}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      {!v.offense_date && days.length > 0 && <p>Offense date there: {list(days)}. You can use it in the next step.</p>}
+    </div>
+  );
+}
+/* The rows of a page that say once more what is already listed. */
+function Repeats({ rows, job }) {
+  const { review } = job.s,
+    now = R.repeatsNow(review),
+    /* A line with the quantity 2 can stand for two charges. */
+    all = rows.map(e => [e, now[e.id].to.map(t => R.liveOf(review, t)).filter(Boolean)]).filter(([, l]) => l.length),
+    /* What repeats a skipped charge is not in the list either. */
+    out = all.filter(([, l]) => l.every(t => t.status === 'excluded')).length,
+    are = n => (n === 1 ? 'is' : 'are'),
+    of = n => (n === 1 ? '1 charge' : `${n} charges`);
+  return (
+    <details class="ci-raw ci-same">
+      <summary>
+        {!out
+          ? `${of(all.length)} on this page ${are(all.length)} already in your list`
+          : out === all.length
+          ? `${of(out)} on this page ${are(out)} the same as ${out === 1 ? 'one' : 'those'} you skipped`
+          : `${of(all.length)} on this page ${are(all.length)} the same as others: ${
+              all.length - out
+            } in your list, ${out} skipped`}
+      </summary>
+      <ul>
+        {all.map(([e, l]) => {
+          const t = l.find(y => y.status !== 'excluded') || l[0],
+            name = [e.values.description || 'this charge', e.values.number && 'line ' + e.values.number]
+              .filter(Boolean)
+              .join(', ');
+          return (
+            <li key={e.id}>
+              <b>{e.values.description || 'No description'}</b>
+              <small>
+                {citation(e.values)}. The same as{' '}
+                {l
+                  .map(
+                    y =>
+                      `${y.values.number ? 'offense ' + y.values.number : 'the charge'} on page ${y.page}${
+                        y.status === 'excluded' ? ', which was skipped' : ''
+                      }`,
+                  )
+                  .join(', and as ')}
+                .
+              </small>
+              <span>
+                <button
+                  type="button"
+                  class="link"
+                  aria-label={`Go to page ${t.page}, ${t.values.description || 'the charge'}`}
+                  onClick={() => (tap(), job.goto(t.page, t.id), onRow())}
+                >
+                  Go there
+                </button>
+                <button
+                  type="button"
+                  class="link"
+                  aria-label={`List it as another charge: ${name}`}
+                  onClick={() => (tap(), job.split(e.id), onRow())}
+                >
+                  List it as another charge
+                </button>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
+/* still: the page has a notice above the list that nobody has seen yet, so nothing scrolls it away. */
+function Row({ e, job, still }) {
   const { reading, row } = job.s,
     x = reading.extraction,
     was = job.readOf(e.id),
     /* This row was entered by hand in the place of the one that was read, or it is the one that was read and gave way. */
     hand = e.added && !!was,
-    gave = !!job.s.instead[e.id],
+    gave = !!job.s.review.instead[e.id],
     open = row === e.id,
     lacks = R.lacks(e),
     edited = !was ? [] : hand ? R.changedBy(was, e) : R.changed(x, e),
@@ -101,25 +271,38 @@ function Row({ e, job }) {
     [more, setMore] = useState(REST.some(f => e.values[f])),
     /* Also when the field is empty now: a word that was read there must not vanish with its field. */
     rests = REST.some(f => e.values[f] || was?.[f]),
-    [why, setWhy] = useState(null),
-    asked = why !== null,
-    at = useRef(),
-    reason = useRef();
-  useEffect(() => {
-    if (asked) reason.current.focus();
-  }, [asked]);
+    also = [
+      ...new Set(
+        job
+          .beside(e.id)
+          .filter(b => b.rows.length)
+          .flatMap(b => b.pages),
+      ),
+    ].sort((p, q) => p - q),
+    /* A charge on another paper than the one that comes first, and what is like it there. */
+    [first] = papersOf(x),
+    apart = x.groups.length > 1 && leadOf(x, e.group) !== first?.group && first?.name,
+    strange = apart && job.isOther(e.group),
+    near = apart && !strange && job.near(e.id),
+    lone = apart && !e.added && !near?.exact,
+    at = useRef();
   useEffect(() => {
     /* The next row begins at the top of the list, wherever the last one ended. On a very small window the whole step moves instead of the list. */
     const el = at.current,
       box = el && [el.closest('.ci-side'), el.closest('.ci-in')].find(b => getComputedStyle(b).overflowY !== 'visible');
     if (!open || !box) return;
+    if (still) return void (box.scrollTop = 0);
     const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top;
     if (top < 0 || top > box.clientHeight / 2) box.scrollTop += top - 12;
   }, [open]);
   const notes = was ? notesOf(was) : [],
     rest = was ? restOf(was, [...MAIN, ...REST]) : [],
     see = box => job.look(e.id, box),
-    issue = e.status !== 'excluded' && rowIssue(R.asItStands(x, e));
+    issue = e.status !== 'excluded' && rowIssue(R.asItStands(x, e)),
+    blank = e.added && R.blank(e),
+    begun = e.status !== 'excluded' && unmarked(e.values),
+    clash = e.status !== 'excluded' && job.clashOf(e.id),
+    core = e.status !== 'excluded' && job.behind(e.id);
   const field = f => {
     const id = `${e.id}-${f}`,
       seen = fields[f] || {},
@@ -164,26 +347,45 @@ function Row({ e, job }) {
   };
   return (
     <li class={`ci-row ${e.status}${open ? ' open' : ''}`} ref={at}>
-      <button
-        type="button"
-        class="ci-row-head"
-        aria-expanded={open}
-        onClick={() => (tap(), job.look(open ? null : e.id))}
-      >
-        <span class="ci-no">{e.values.number || '?'}</span>
-        <span class="ci-row-text">
-          <b>{e.values.description || 'No description'}</b>
-          <small>
-            {citation(e.values)} · {e.values.counts === null ? 'quantity not known' : `quantity ${e.values.counts}`}
-          </small>
-        </span>
-        <span class={'ci-state ' + e.status}>{gave ? 'Replaced' : STATE[e.status]}</span>
-        <ChevronDown size={18} class="turn" aria-hidden="true" />
-      </button>
+      <div class="ci-row-top">
+        <button
+          type="button"
+          class="ci-row-head"
+          aria-expanded={open}
+          onClick={() => (tap(), job.look(open ? null : e.id))}
+        >
+          <span class="ci-no">{e.values.number || '?'}</span>
+          <span class="ci-row-text">
+            <b>{e.values.description || 'No description'}</b>
+            <small>
+              {citation(e.values)} · {e.values.counts === null ? 'quantity not known' : `quantity ${e.values.counts}`}
+              {also.length > 0 && ` · also on ${pagesText(also)}`}
+              {strange
+                ? ' · from another case'
+                : near?.exact
+                ? ` · like page ${near.entry.page}`
+                : lone && ` · not on the ${apart}`}
+            </small>
+          </span>
+          {e.status !== 'pending' && <span class={'ci-state ' + e.status}>{gave ? 'Replaced' : STATE[e.status]}</span>}
+          <ChevronDown size={18} class="turn" aria-hidden="true" />
+        </button>
+        {/* One tap, whether the row is open or not. One that was checked has the same button inside. */}
+        {e.status === 'pending' && !blank && (
+          <button
+            type="button"
+            class="ci-skip"
+            aria-label={`Skip ${e.values.description || 'this charge'}`}
+            onClick={ev => (tap(), open ? onward() : onNear(ev), job.skip(e.id))}
+          >
+            Skip
+          </button>
+        )}
+      </div>
       {open && (
         <div class="ci-row-body">
           {e.status === 'excluded' ? (
-            <p>{gave ? 'A row that was entered by hand takes its place.' : `Left out: ${e.note}`}</p>
+            <p>{gave ? 'A row that was entered by hand takes its place.' : 'Skipped. It does not go into the case.'}</p>
           ) : (
             <>
               {flags.length > 0 && (
@@ -208,6 +410,65 @@ function Row({ e, job }) {
                   )}
                 </div>
               ))}
+              {(lone || near || strange) && (
+                <div class="ci-note ci-beside">
+                  <b>
+                    {strange
+                      ? `The ${paperName(e.group)} is of another case`
+                      : near?.again
+                      ? `Page ${near.entry.page} has this offense, and the ${paperName(e.group)} has it once more`
+                      : near?.exact
+                      ? `Page ${near.entry.page} has this offense too`
+                      : apart === paperName(e.group)
+                      ? `This charge is not on the first ${apart}`
+                      : `Found on the ${paperName(e.group)}, not on the ${apart}`}
+                  </b>
+                  {near ? (
+                    <>
+                      <p>
+                        {near.exact ? 'Compare it with' : 'It is much like'}{' '}
+                        {near.entry.values.number ? 'offense ' + near.entry.values.number : 'the charge'} on page{' '}
+                        {near.entry.page}: {near.entry.values.description || 'no description'},{' '}
+                        {citation(near.entry.values)}, quantity {near.entry.values.counts ?? 'not known'}
+                        {near.entry.status === 'excluded' && ', which you skipped'}.
+                        {near.exact && ' Add this line only if it is one more count.'}
+                      </p>
+                      <button type="button" class="link" onClick={() => (tap(), job.join(e.id, near.id), onward())}>
+                        It is the same charge
+                      </button>
+                    </>
+                  ) : (
+                    <p>Add it if it belongs to this case. If not, skip it.</p>
+                  )}
+                </div>
+              )}
+              <Beside {...{ e, job }} />
+              {core && (
+                <div class="ci-note ci-beside">
+                  <b>{upper(a(core.form.toLowerCase()))} is charged by its own section</b>
+                  <p>
+                    Its sentencing figures come from the offense behind it.{' '}
+                    {core.behind.length
+                      ? 'Which one is it?'
+                      : `Enter the section, subsection and grade of that offense, and ${core.form} in its own field.`}
+                  </p>
+                  {core.behind.map(b => (
+                    <button
+                      type="button"
+                      class="link"
+                      key={b.id}
+                      onClick={() => {
+                        const { title, section, subsection } = b.values;
+                        tap();
+                        job.fill(e.id, { title, section, subsection, inchoate: core.form });
+                        onRow();
+                      }}
+                    >
+                      {b.values.description}, {b.values.title} § {b.values.section} {b.values.subsection}
+                    </button>
+                  ))}
+                </div>
+              )}
               {hand && (
                 <p class="foot out">
                   The fields were taken over from the reading. The quantity is yours to give. Compare every field with
@@ -251,92 +512,168 @@ function Row({ e, job }) {
                       : `The page was read as “${was[f]}.” Without it, the charge would be added as an open one.`}
                   </p>
                 ))}
+              {begun && !core && (
+                <div class="notice stop">
+                  <p>
+                    The page calls this {begun === 'attempt' ? 'an attempt' : a(begun)}, and no mark for it was read. As
+                    it stands, the finished offense would be added.
+                  </p>
+                  <button
+                    type="button"
+                    class="link"
+                    onClick={() => (tap(), job.change(e.id, 'inchoate', upper(begun)), onRow())}
+                  >
+                    Enter it as {begun === 'attempt' ? 'an attempt' : a(begun)}
+                  </button>
+                </div>
+              )}
               {issue && (
                 <div class="notice stop">
                   <p>{issue.text}</p>
+                  {issue.one && (
+                    <button type="button" class="link" onClick={() => (tap(), job.byHand(e.id, 1), onRow())}>
+                      It is 1 count
+                    </button>
+                  )}
                   {issue.hand && (
                     <button type="button" class="link" onClick={() => (tap(), job.byHand(e.id), onRow())}>
-                      <PencilLine size={17} aria-hidden="true" /> Enter it by hand
+                      <PencilLine size={17} aria-hidden="true" />{' '}
+                      {issue.one ? 'Enter another quantity' : 'Enter it by hand'}
+                    </button>
+                  )}
+                  {issue.open && (
+                    <button
+                      type="button"
+                      class="link"
+                      onClick={() => (tap(), job.change(e.id, 'disposition', ''), onRow())}
+                    >
+                      Add it as an open charge
                     </button>
                   )}
                 </div>
               )}
+              {clash && (
+                <p class="notice stop">
+                  The {paperName(e.group)} has another charge with the number {e.values.number}, on page {clash.page}.
+                  If it is the same charge, skip one of the two. If not, correct the number.
+                </p>
+              )}
+              {e.status === 'pending' && core && !lacks.length && (
+                <p class="foot out warn">
+                  To add this charge, enter the offense behind it. If you do not want it, skip it.
+                </p>
+              )}
               {e.status === 'pending' && lacks.length > 0 && (
                 <p class="foot out warn">
-                  Enter {list(lacks.map(f => LACK[f]))} from the page. If the page does not say, this row cannot go into
-                  the case.
+                  To add this charge, enter {list(lacks.map(f => LACK[f]))}. If you do not want it, skip it.
                 </p>
               )}
             </>
           )}
-          {why !== null ? (
-            <form
-              class="ci-why"
-              onSubmit={ev => {
-                ev.preventDefault();
-                if (!why.trim()) return;
-                job.leaveOut(e.id, why);
-                setWhy(null);
-                onward();
-              }}
-            >
-              <label for={e.id + '-why'}>Why is this row left out?</label>
-              <input
-                id={e.id + '-why'}
-                ref={reason}
-                type="text"
-                value={why}
-                maxLength={300}
-                placeholder="For example: printed twice"
-                autocomplete="off"
-                onInput={ev => setWhy(ev.currentTarget.value)}
-              />
-              <div class="pair">
-                <button type="button" class="btn quiet" onClick={() => (setWhy(null), onRow())}>
-                  Cancel
+          <div class="pair">
+            {e.status === 'pending' ? (
+              <>
+                <button type="button" class="btn quiet" onClick={() => (tap(), job.skip(e.id), onward())}>
+                  {blank ? 'Remove' : 'Skip it'}
                 </button>
-                <button type="submit" class="btn" disabled={!why.trim()}>
-                  Leave it out
+                <button
+                  type="button"
+                  class="btn"
+                  disabled={lacks.length > 0 || !!core}
+                  onClick={() => (tap(), job.check(e.id), onward())}
+                >
+                  <Tick size={18} aria-hidden="true" /> Matches the page
                 </button>
-              </div>
-            </form>
-          ) : (
-            <div class="pair">
-              {e.status === 'pending' ? (
-                <>
-                  <button
-                    type="button"
-                    class="btn quiet"
-                    onClick={() => (e.added && R.blank(e) ? (job.leaveOut(e.id), onward()) : setWhy(''))}
-                  >
-                    {e.added && R.blank(e) ? 'Remove' : 'Leave out'}
+              </>
+            ) : (
+              <>
+                {e.status === 'checked' && (
+                  <button type="button" class="btn quiet" onClick={() => (tap(), job.skip(e.id), onward())}>
+                    Skip it
                   </button>
-                  <button
-                    type="button"
-                    class="btn"
-                    disabled={lacks.length > 0}
-                    onClick={() => (tap(), job.check(e.id), onward())}
-                  >
-                    <Tick size={18} aria-hidden="true" /> Matches the page
-                  </button>
-                </>
-              ) : (
-                <button type="button" class="btn quiet" onClick={() => (job.reopen(e.id), onRow())}>
-                  {gave ? 'Use the reading again' : e.status === 'excluded' ? 'Take it back in' : 'Change'}
+                )}
+                <button type="button" class="btn quiet" onClick={() => (tap(), job.reopen(e.id), onRow())}>
+                  {gave ? 'Use the reading again' : e.status === 'excluded' ? 'Add it after all' : 'Change'}
                 </button>
-              )}
-            </div>
-          )}
+              </>
+            )}
+          </div>
         </div>
       )}
     </li>
+  );
+}
+/* “One charge on page 5 is” */
+const someOn = l =>
+  `${l.length === 1 ? 'One charge' : `${l.length} charges`} on ${pagesText(
+    [...new Set(l.map(e => e.page))].sort((p, q) => p - q),
+  )} ${l.length === 1 ? 'is' : 'are'}`;
+/* A page that names another case than a paper before it, or that may. A person can say which it is, both ways and again. */
+function OtherCase({ job, other: o, listed, repeats }) {
+  const { review } = job.s,
+    now = R.repeatsNow(review),
+    /* Where the charges of this page are listed, if none is listed here. */
+    there = [...new Set(repeats.flatMap(e => now[e.id].to.map(t => R.liveOf(review, t)?.page).filter(Boolean)))].sort(
+      (p, q) => p - q,
+    ),
+    where =
+      listed.length || !there.length
+        ? `apart from those on ${pagesText(o.first.pages)}`
+        : `with those on ${pagesText(there)}`,
+    from = `The ${o.first.name} on ${pagesText(o.first.pages)}`,
+    say = word => (tap(), job.sayCase(o.group, word), onRow()),
+    /* Two complaints that the reader took for one paper cannot be told apart as papers. */
+    whole = o.first.group && o.first.group !== o.group,
+    apart = o.said ? o.said === 'other' : o.sure;
+  return (
+    <div class="notice stop">
+      <p>
+        {o.via
+          ? `This page ${o.like ? 'has the charges of' : 'goes with'} the ${o.via.name} on ${pagesText(
+              o.via.pages,
+            )}, which is of another case. `
+          : o.both
+          ? `${from} and this page have the same number of the police, and other papers in this file show two cases with that number. Two defendants after one incident have it in common, for example. `
+          : !o.what && !o.none
+          ? ''
+          : o.none
+          ? `${from} and this page have no number in common that shows that they are of one case. `
+          : `This page has the ${o.what} ${o.here}. ${from} has ${o.there}. `}
+        {o.said
+          ? apart
+            ? `You said that this is another case, so its charges are listed ${where}.`
+            : 'You said that it is the same case, so each charge is listed once.'
+          : apart
+          ? `The charges here are listed ${where}. Skip them${
+              listed.length ? '' : ' there'
+            } if they do not belong to this case.`
+          : o.none || o.both
+          ? 'If this is another case, its charges are not the same ones.'
+          : 'If one of the two was misread, go on. If this is another case, its charges are not the same ones.'}
+      </p>
+      {whole &&
+        (apart ? (
+          <button type="button" class="link" onClick={() => say('same')}>
+            It is the same case: list each charge once
+          </button>
+        ) : (
+          /* The last step sends a person here to answer it. */
+          (repeats.length > 0 || o.said || !o.sure) && (
+            <button type="button" class="link" onClick={() => say('other')}>
+              It is another case: list its charges on their own
+            </button>
+          )
+        ))}
+    </div>
   );
 }
 export function Check({ job }) {
   const { reading, review, page: n, row, place, busy } = job.s,
     x = reading.extraction,
     page = x.pages[n - 1],
-    entries = R.entriesOn(review, n),
+    here = R.entriesOn(review, n),
+    entries = here.filter(e => !R.isRepeat(review, e.id)),
+    repeats = here.filter(e => R.isRepeat(review, e.id)),
     areas = R.areasOn(x, n),
     left = R.openOn(review, x, n),
     done = review.pages.includes(n),
@@ -345,14 +682,28 @@ export function Check({ job }) {
     sum = R.sumOf(review),
     names = namesOf(page.references),
     head = useRef(),
-    flags = page.flags.filter(f => !USUAL.includes(f)),
+    papers = papersOf(x),
+    several = papers.length > 1,
+    strange = papers.filter(p => job.isOther(p.group)),
+    /* This page names another case than a paper before it, or it may. */
+    other = here.length > 0 && job.caseOf(n),
+    told = job.s.told,
+    /* The pages that are left when no charge waits any more. */
+    calm = R.quiet(review, x),
+    rest = calm.length > 1 && calm.length === x.page_count - review.pages.length,
+    /* What the reader says about lists that repeat each other is taken care of here. */
+    flags = page.flags.filter(f => !USUAL.includes(f) && !(f === 'secondary_charge_list' && several)),
     refs = page.reference_evidence || {},
     footer = refs.numbered_footer || refs.pagination,
     jumps = [refs.previous_footer, refs.next_footer].filter(Boolean),
+    /* The notice over the list is seen first when a page opens for the first time. */
+    shown = useRef(new Set()),
+    still = !shown.current.has(n) && ((several && n === papers[0].pages[0]) || !!other),
     /* A charge whose heading stands on this page and whose row stands on another. */
     heads = x.charges.filter(r => r.evidence.fields?.description?.page === n && r.evidence.page !== n);
   const first = useRef(true);
   useEffect(() => {
+    shown.current.add(n);
     if (first.current) return void (first.current = false);
     head.current?.focus();
   }, [n]);
@@ -362,7 +713,7 @@ export function Check({ job }) {
   }, [place]);
   const marks = [
     ...entries
-      .filter(e => !job.s.instead[e.id])
+      .filter(e => !review.instead[e.id])
       .map(e => [e, job.readOf(e.id)?.evidence.box])
       .filter(([, b]) => isBox(b))
       .map(([e, box]) => ({ box, kind: e.status, main: !place && e.id === row })),
@@ -404,6 +755,18 @@ export function Check({ job }) {
           </h3>
           {names && <p class="foot out">On this page: {names}</p>}
           {issue && <p class="notice stop">{issue}</p>}
+          {several && n === papers[0].pages[0] && (
+            <p class="notice ci-papers">
+              Charges stand on{' '}
+              {list([...papers].sort((p, q) => p.pages[0] - q.pages[0]).map(p => `${pagesText(p.pages)} (${p.name})`))}.
+              The same charge is listed only once.
+              {strange.length > 0 &&
+                ` The ${list(strange.map(p => `${p.name} on ${pagesText(p.pages)}`))} ${
+                  strange.length === 1 ? 'is' : 'are'
+                } of another case, so the charges there are listed apart from the others.`}
+            </p>
+          )}
+          {other && <OtherCase {...{ job, other, listed: entries, repeats }} />}
           {!issue && !x.groups.length && (
             <p class="notice">
               No list of charges was found in this document. Go back and take the pages again, or add each charge by
@@ -440,22 +803,30 @@ export function Check({ job }) {
           ))}
           {n === 1 &&
             x.flags
-              .filter(f => !['unresolved_source_text', ...USUAL].includes(f))
+              .filter(f => !['unresolved_source_text', ...HANDLED, ...USUAL].includes(f))
               .map(f => (
                 <p class="foot out" key={f}>
                   {explain(f)}
                 </p>
               ))}
-          {entries.length === 0 && (
+          {here.length === 0 && (
             <p class="foot out">
               No charge was found on this page. Read the page yourself, including its margins, before you go on.
             </p>
           )}
-          <ul class="ci-rows">
-            {entries.map(e => (
-              <Row key={e.id} e={e} job={job} />
-            ))}
-          </ul>
+          {entries.length > 0 && (
+            <ul class="ci-rows">
+              {entries.map(e => (
+                <Row key={e.id} {...{ e, job, still }} />
+              ))}
+            </ul>
+          )}
+          {repeats.length > 0 && <Repeats key={n} rows={repeats} job={job} />}
+          {left.rows > 1 && (
+            <button type="button" class="link ci-add" onClick={() => (tap(), job.skipRest(), onward())}>
+              Skip the {left.rows} charges on this page that are not checked
+            </button>
+          )}
           {areas.map(({ value, index }) => {
             const seen = review.areas.includes(index);
             return (
@@ -481,16 +852,38 @@ export function Check({ job }) {
               </div>
             );
           })}
+          {left.areas > 1 && (
+            <button type="button" class="btn quiet full" onClick={() => (tap(), job.areas(), onward())}>
+              I looked at all {left.areas} places
+            </button>
+          )}
           <button type="button" class="link ci-add" onClick={() => (tap(), job.addRow(), onRow())}>
             <Plus size={18} aria-hidden="true" /> Add a charge that was missed
           </button>
         </div>
       </div>
+      {/* It stands by itself, so that it stays in view where the whole step moves as one column. */}
+      <div class="ci-told" role="status">
+        {told && (
+          <p>
+            {told.joined.length > 0 &&
+              `${someOn(told.joined)} the same as ${told.joined.length === 1 ? 'one' : 'others'} in your list, so ${
+                told.joined.length === 1 ? 'it is' : 'they are'
+              } listed once. `}
+            {told.passed.length > 0 &&
+              `${someOn(told.passed)} the same as ${told.passed.length === 1 ? 'one' : 'others'} you skipped. `}
+            {told.back.length > 0 &&
+              `${someOn(told.back)} no longer the same as ${
+                told.back.length === 1 ? 'one' : 'others'
+              } in your list. Check or skip ${told.back.length === 1 ? 'it' : 'them'}.`}
+          </p>
+        )}
+      </div>
       <footer class="ci-foot">
         {sum.rows > 0 && (
           <p class="foot">
-            {sum.rows} {sum.rows === 1 ? 'row' : 'rows'}, {sum.counts} {sum.counts === 1 ? 'charge' : 'charges'}
-            {sum.open > 0 && `, and ${sum.open} ${sum.open === 1 ? 'row' : 'rows'} without a quantity`}
+            {sum.rows} {sum.rows === 1 ? 'charge' : 'charges'}, {sum.counts} {sum.counts === 1 ? 'count' : 'counts'}
+            {sum.open > 0 && `, and ${sum.open} without a quantity`}
           </p>
         )}
         {all ? (
@@ -506,7 +899,7 @@ export function Check({ job }) {
             {(left.rows > 0 || left.areas > 0) && (
               <p class="foot" role="status">
                 {[
-                  left.rows && `${left.rows} ${left.rows === 1 ? 'row' : 'rows'} to check`,
+                  left.rows && `${left.rows} ${left.rows === 1 ? 'charge' : 'charges'} to check`,
                   left.areas && `${left.areas} ${left.areas === 1 ? 'place' : 'places'} to look at`,
                 ]
                   .filter(Boolean)
@@ -522,6 +915,18 @@ export function Check({ job }) {
             >
               I checked all of page {n}
             </button>
+            {rest && calm.includes(n) && (
+              <>
+                <p class="foot">Nothing waits on {pagesText(calm)}. Look through them for a charge that was missed.</p>
+                <button
+                  type="button"
+                  class="btn quiet full"
+                  onClick={() => (tap(), job.finish(true), land('.ci-foot .btn'))}
+                >
+                  I checked {pagesText(calm)}
+                </button>
+              </>
+            )}
           </>
         )}
       </footer>

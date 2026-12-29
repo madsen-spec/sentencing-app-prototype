@@ -1,11 +1,13 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The lines a checked row can stand for, and how each one reads. */
-import { datedText, getIndex, gradeText, nb, offered, repeats, tidyDesc, wordsOf } from '../model.js';
+import { Logic, datedText, getIndex, gradeText, nb, offered, repeats, tidyDesc, wordsOf } from '../model.js';
 
 /* What the search on Charges offers too: the Commission's list without its doubles, and the app's own lines for what the list leaves out, such as summary offenses. */
 let lines = null;
 export const catalog = () =>
   (lines ||= [...getIndex().list.filter(e => !e.removed && !repeats().has(e.id)), ...offered(getIndex().list)]);
+/* Whether the list has a step down for an attempt, a solicitation or a conspiracy on this line. */
+export const begins = e => !!Logic.adjustability(e).inchoate;
 /* The words of the Charges screen. Two lines can differ only in an earlier conviction, in the score or in the day they begin. */
 export const lineText = e => ({
   title: tidyDesc(wordsOf(e)),

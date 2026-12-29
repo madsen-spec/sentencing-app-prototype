@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The reader's own thread. It holds the pages of one import and nothing of the case.
    It loads files of this app only and has no way to send anything out (fence.mjs). Ending the thread is how a read is stopped and how everything it holds is given up. */
 import './fence.mjs';

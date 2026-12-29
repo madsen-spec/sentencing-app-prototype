@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The app's screens and reports as words, read in Node without a browser. Preact draws the app's own components on a stand-in for the page: elements, text and listeners, no layout.
    tests/ui.mjs checks what things look like. This shows what they say, so a test or tools/impact.mjs can read every surface of one case in a moment. */
 import fs from 'node:fs';

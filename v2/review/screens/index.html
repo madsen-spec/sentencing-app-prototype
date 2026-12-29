@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../../site.css">
 <link rel="alternate" type="text/plain" href="index.txt" title="This page as plain text">
 </head>
-<body class="doc" data-version="0.4.0">
+<body class="doc" data-version="0.4.1">
 <header class="wrap bar"><a class="brand" href="../../"><img src="../../app/favicon.svg" alt="" width="32" height="32">Colloquy</a><nav aria-label="Pages"><a href="../../app/">Open the app</a><a href="../../review/">Overview</a><a href="../../review/screens/" aria-current="page">Screens</a><a href="../../review/cases/">Examples</a><a href="../../review/rules/">Rules</a><a href="../../code/">Code</a></nav></header>
 <main class="wrap">
 <h1 id="every-main-screen">Every main screen</h1>
@@ -23,7 +23,7 @@
 <p class="note"><strong>Test version. Draft.</strong> No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case. <a href="../../">About this test</a></p>
 <p>One made-up case on a phone, from the first search through the plea colloquy and an offer, then the Matrix and the Guide. After that, three iPad screens and one in the dark setting.</p>
 <p>The case is aggravated assault, a loaded firearm carried by a person barred from having one, and a second DUI, with a prior record score of 2. <a href="../../review/cases/three-counts/">The Three counts example</a> adds a deadly weapon, so its figures are higher. The last four phone screens show the two readers with other made-up papers.</p>
-<p>The pictures were taken from the running app, version 0.4.0, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.</p>
+<p>The pictures were taken from the running app, version 0.4.1, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.</p>
 <p>The text under each phone picture is what the app gives a screen reader, so it can stand in for the picture. It leaves out the bar at the bottom, which moves between Charges, Case, Matrix and Guide. The matrix is written out as a table. A word such as “button” or “heading” at the start of a line names the kind of element. The iPad pictures and the dark one have no text.</p>
 <p>On this page:</p>
 <ul class="contents"><li><a href="#home">Find a charge</a></li><li><a href="#search">Search results</a></li><li><a href="#charge">One charge</a></li><li><a href="#firearms">Firearms for one charge</a></li><li><a href="#immigration">Immigration for one charge</a></li><li><a href="#case">A case with three charges</a></li><li><a href="#about">About the defendant</a></li><li><a href="#case-for-client">The same case for that defendant</a></li><li><a href="#court">Court view: one charge</a></li><li><a href="#court-total">Court view: all charges</a></li><li><a href="#court-plea">Court view: plea colloquy</a></li><li><a href="#offer">What an offer changes</a></li><li><a href="#preview">Before a PDF is made</a></li><li><a href="#matrix">Matrix</a></li><li><a href="#guide">Guide</a></li><li><a href="#score">Prior record score helper</a></li><li><a href="#privacy">Privacy and saved data</a></li><li><a href="#limits">Sources and limits</a></li><li><a href="#scan">Scan or Import Charges</a></li><li><a href="#scan-check">A complaint, checked against its page</a></li><li><a href="#form">Intake form</a></li><li><a href="#form-answers">Intake form: the answers, section by section</a></li><li><a href="#ipad-charge">iPad: the list and a charge side by side</a></li><li><a href="#ipad-case">iPad: a case</a></li><li><a href="#ipad-court">iPad: Court view</a></li><li><a href="#dark-charge">Dark setting: a charge</a></li></ul>
@@ -117,7 +117,7 @@ button &quot;Add § 2702(a)(7), Aggravated assault: use tear gas/electronic devi
 <div class="shots" tabindex="0" role="group" aria-label="Pictures: One charge"><img src="../../img/charge.png" width="780" height="1688" alt="One charge, picture 1 of 3" loading="lazy"> <img src="../../img/charge-2.png" width="780" height="1688" alt="One charge, picture 2 of 3" loading="lazy"> <img src="../../img/charge-3.png" width="780" height="1688" alt="One charge, picture 3 of 3" loading="lazy"></div>
 <p>What a screen reader is given:</p>
 <pre tabindex="0" role="group" aria-label="One charge, as text">article
-  button &quot;Back to results&quot;: Results
+  button &quot;Back to results&quot;
   button &quot;New search&quot;
   button &quot;Add to case&quot;
   paragraph: 18 Pa.C.S. § 2702(a)(1) F-1 Gravity score 18
@@ -150,7 +150,7 @@ button &quot;Add § 2702(a)(7), Aggravated assault: use tear gas/electronic devi
     paragraph
       text: Under Alleyne, the facts that trigger the minimum for a victim over 60, both ages and that the victim was not a police officer, must be proved to a jury beyond a reasonable doubt, not found by a judge at sentencing. No decision was found that settles whether § 9717 can still be enforced.
       link &quot;42 Pa.C.S. § 9717(a); Alleyne v. United States, 570 U.S. 99, 103 (2013); Commonwealth v. Russell, 209 A.3d 419, 424–25 &amp; n.8 (Pa. Super. 2019)&quot;
-    paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 9cb5a786.
+    paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
   heading &quot;Do first&quot; [level=2]
   button &quot;Work with children Ask now Ask in private about paid or volunteer work with children. Written notice may be due within 72 hours of the arrest.&quot;
   button &quot;Child-care centers: entry while the case is open Ask now Ask today whether the person goes into a child-care center or home, for work or even to pick up a child.&quot;
@@ -509,7 +509,7 @@ paragraph: Prior record score assumed. Confirm what still counts for each charge
 paragraph
   text: &quot;Still open: earlier convictions for a crime of violence (charge 1); the victim’s age (charge 1); earlier DUI matters (charge 3) and 4 more. Each can change a figure.&quot;
   button &quot;Go to the charges&quot;
-paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 9cb5a786.
+paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
 heading &quot;What can change the totals 9&quot; [level=2]
   button &quot;What can change the totals 9&quot;
 heading &quot;What to do next&quot; [level=2]
@@ -562,7 +562,7 @@ button &quot;Start from an intake form Opens a new case&quot;</pre>
     heading &quot;About the defendant&quot; [level=2]
     button &quot;Report an issue&quot;
     button &quot;Close&quot;
-  paragraph: For this case only. Ask these in private. A question mark means not asked, never no.
+  paragraph: For this case only. Ask these in private. A question mark, or no choice, means not asked, never no.
   text: Works or volunteers with children Or has or lives in a foster, adoptive or host home. Written notice can be due within 72 hours of an arrest.
   radiogroup &quot;Works or volunteers with children&quot;
     radio &quot;Yes&quot;
@@ -584,14 +584,21 @@ button &quot;Start from an intake form Opens a new case&quot;</pre>
     radio &quot;Yes&quot;
     radio &quot;No&quot;
     radio &quot;Not known&quot; [checked]
-  text: Sheriff’s notice about the license received The license is due within five days of it.
-  textbox &quot;Sheriff’s notice about the license received The license is due within five days of it.&quot;
-  paragraph: &quot;Some bans come from the person and not from this charge: flight from justice, a commitment for mental health, some juvenile adjudications, and being in the country without lawful status. 18 Pa.C.S. § 6105(c)(1), (4), (5), (7), (8). An earlier conviction can bar guns too. Ask about each in private.&quot;
-  text: Not a U.S. citizen, or not sure Immigration advice comes before a plea. An arrest alone can lead to detention.
-  radiogroup &quot;Not a U.S. citizen, or not sure&quot;
+  text: Date the sheriff’s notice ending the license to carry was received When a charge or a conviction bars the license to carry, the sheriff revokes it by a written notice sent by certified mail. The person must turn the license in to the sheriff within five days of receiving that notice. Enter the day it arrived. Leave this blank if no notice has come. In Philadelphia the police issue the license, so there the notice comes from the police, and the license goes back to them. 18 Pa.C.S. § 6109(i)
+  textbox &quot;Date the sheriff’s notice ending the license to carry was received When a charge or a conviction bars the license to carry, the sheriff revokes it by a written notice sent by certified mail. The person must turn the license in to the sheriff within five days of receiving that notice. Enter the day it arrived. Leave this blank if no notice has come. In Philadelphia the police issue the license, so there the notice comes from the police, and the license goes back to them. 18 Pa.C.S. § 6109(i)&quot;
+  paragraph: &quot;Guns can be barred for reasons that have nothing to do with this charge. These bans come from the person’s own past or status, so they stay even if this charge is dismissed, and the app cannot find them. Ask in private about each one:&quot;
+  list
+    listitem: Being a fugitive from justice, other than for a summary traffic offense. 18 Pa.C.S. § 6105(c)(1)
+    listitem: An involuntary commitment for inpatient mental health treatment, or a court finding of incompetence. 18 Pa.C.S. § 6105(c)(4)
+    listitem: Being in the United States without lawful status. 18 Pa.C.S. § 6105(c)(5)
+    listitem: A juvenile adjudication for certain serious offenses. Some of these bans end with time. 18 Pa.C.S. § 6105(c)(7), (8)
+    listitem: An earlier conviction. Federal law counts almost any offense with a maximum of more than one year, or more than two for a state misdemeanor, whatever the sentence was. Pennsylvania has a list of its own. 18 U.S.C. § 922(g)(1); 18 Pa.C.S. § 6105(b), (c)
+  paragraph: If one of them applies, or may apply, treat guns as barred until it has been checked.
+  text: Is the person a U.S. citizen? A green card, a visa or a work permit is not citizenship. Anyone who is not a citizen needs immigration advice before a plea, and an arrest alone can lead to detention.
+  radiogroup &quot;Is the person a U.S. citizen?&quot;
     radio &quot;Yes&quot;
     radio &quot;No&quot;
-    radio &quot;Not known&quot; [checked]
+    radio &quot;Unsure&quot;
   text: Custody case or custody order
   radiogroup &quot;Custody case or custody order&quot;
     radio &quot;Yes&quot;
@@ -728,7 +735,7 @@ paragraph: Prior record score assumed. Confirm what still counts for each charge
 paragraph
   text: &quot;Still open: earlier convictions for a crime of violence (charge 1); the victim’s age (charge 1); earlier DUI matters (charge 3) and 4 more. Each can change a figure.&quot;
   button &quot;Go to the charges&quot;
-paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 9cb5a786.
+paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
 heading &quot;What can change the totals 9&quot; [level=2]
   button &quot;What can change the totals 9&quot;
 heading &quot;What to do next&quot; [level=2]
@@ -792,7 +799,7 @@ button &quot;Start from an intake form Opens a new case&quot;</pre>
   heading &quot;Aggravated assault Cause serious bodily injury&quot; [level=1]
   paragraph: Standard range for the minimum
   paragraph: 60 to 72 months 5 to 6 years
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 9cb5a786.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
   term: Mandatory minimum
   definition: Depends on the facts
   term: Maximum
@@ -990,7 +997,7 @@ button &quot;Start from an intake form Opens a new case&quot;</pre>
   heading &quot;Ordinary fines, added together&quot; [level=2]
   paragraph: $1,500 to $60,000
   paragraph: With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 9cb5a786.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
   paragraph: &quot;Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. One known change in the law took effect since then: Police animals of the Office of Attorney General, December 26, 2026. The statements it touches are marked. Confirm every figure before you use it in court.&quot;</pre>
 <h2 id="court-plea">Court view: plea colloquy</h2>
 <p><strong>The way there:</strong> Go one page further. Choose “Enter the hearing date,” enter December 28, 2026 and save. The app comes back to this page.</p>
@@ -1113,7 +1120,7 @@ button &quot;Start from an intake form Opens a new case&quot;</pre>
   definition: As charged $1,500 to $60,000 , with the offer $1,500 to $35,000
   paragraph: &quot;Does not change: guideline range for the minimum (60 to 72 months (5 to 6 years) concurrent); maximum (20 years concurrent); mandatory minimum (90 days).&quot;
   paragraph: &quot;Conditions or alternatives also differ: guideline range for the minimum; maximum; fines.&quot;
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 9cb5a786.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
   heading &quot;All figures side by side With every condition and alternative result&quot; [level=3]
     button &quot;All figures side by side With every condition and alternative result&quot;
   heading &quot;Consequences that change&quot; [level=3]
@@ -1165,9 +1172,9 @@ button &quot;Start from an intake form Opens a new case&quot;</pre>
   paragraph: &quot;Someone who reads the PDF can learn or guess these: owns firearms, nursing, dates of the case. Check who will receive it.&quot;
   heading &quot;Page 1 of 13&quot; [level=2]
   article
-    paragraph: Unofficial software test with fictional facts. Drafted by AI, not approved by an attorney. Not for a real client. Offer | version 9cb5a786
+    paragraph: Unofficial software test with fictional facts. Drafted by AI, not approved by an attorney. Not for a real client. Offer | version 8af41028
     heading &quot;What a conviction could mean&quot; [level=3]
-    paragraph: Printed December 28, 2026
+    paragraph: Printed December 29, 2026
     paragraph: &quot;The offer: charges 1 and 3&quot;
     paragraph: 1. Aggravated assault (first-degree felony)
     paragraph: 3. DUI, treated as a second offense (first-degree misdemeanor)
@@ -1384,7 +1391,7 @@ button &quot;Software by others The parts of this app that others wrote, with th
     listitem: Programs and supervision. Unlawful towing, 18 Pa.C.S. § 7332, in effect since December 17, 2026, is here with its fines and the impoundment of a tow truck. The section states no grade and no jail term, so no score, no maximum and no general consequence is shown for it. Does not cover county ARD policies, treatment courts, county fees, monthly supervision fees, the smaller surcharges on other Vehicle Code violations (75 Pa.C.S. § 6506(a)(1), (8), (9)), merger of specific offense pairs, sentences run together across cases, or effects of a particular prior record. On a summary offense the only cost it names is the emergency medical services cost. Probation without verdict is shown as conditions to check, and no result says that a person qualifies for it. Restitution, and judgments for fines and costs, are covered under Family, housing and civic life. Record clearing covers sealing and expungement after a conviction, under 18 Pa.C.S. §§ 9122 to 9122.3. It does not cover charges that ended without a conviction, ARD, juvenile records, convictions in federal court or other states, or how to apply for a pardon.
     listitem: Work and public office. State licensing boards are under Professional licenses. Does not cover state troopers, sheriffs’ deputies, constables, judges’ pensions, taxi and limousine drivers, federal employment or security clearances, military service, or local hiring ordinances. Federal and out-of-state convictions are not mapped.
   paragraph: General information about Pennsylvania law, not legal advice. Using the app does not create an attorney-client relationship. Colloquy is not affiliated with or endorsed by the Pennsylvania Commission on Sentencing or any other government body.
-  paragraph: Test version 0.4.0
+  paragraph: Test version 0.4.1
   paragraph</pre>
 <h2 id="scan">Scan or Import Charges</h2>
 <p><strong>The way there:</strong> Close the sheet. On Charges, clear the search and choose “Scan or Import Charges.”</p>
@@ -1400,12 +1407,12 @@ button &quot;Software by others The parts of this app that others wrote, with th
       listitem: ›Charges
     button &quot;Report an issue&quot;
     button &quot;Close&quot;
-  paragraph: One criminal complaint against one person. Every page, in order, up to 20 pages. Include the first and the last page, both margins and anything written by hand.
-  paragraph: The charges go into a new case, after you have checked each one. “Unnamed, Dec 28, 2:46 PM” stays as it is.
+  paragraph: &quot;The criminal complaint of one case. A hearing notice or a docket sheet can come with it: a charge that several papers print is listed once. A docket sheet can also be read by itself. Add every page, in order, up to 20 pages, with both margins and anything written by hand.&quot;
+  paragraph: The charges go into a new case, after you have checked each one. “Unnamed, Dec 29, 4:47 AM” stays as it is.
   paragraph: The first time, the reader itself comes over, about 119 MB. Use Wi-Fi and keep the app open. If this browser has room, it stays here and then works without a connection.
   button &quot;Take photos With the camera, one page after the other&quot;
   button &quot;Choose photos Pictures of the pages on this device&quot;
-  button &quot;Choose a PDF One file with only the complaint&quot;
+  button &quot;Choose a PDF One file with the papers of one case&quot;
   paragraph: It is read on this device. Nothing is sent. This is a test version, so use made-up documents only.
   button &quot;Check the reader on this device&quot;</pre>
 <h2 id="scan-check">A complaint, checked against its page</h2>
@@ -1438,7 +1445,8 @@ button &quot;Software by others The parts of this app that others wrote, with th
   paragraph: Check handwritten additions, strikeouts and continuation pages.
   list
     listitem
-      button &quot;1 Simple Assault 18 § 2701 (a)(1) · M2 · quantity 2 To check&quot; [expanded]
+      button &quot;1 Simple Assault 18 § 2701 (a)(1) · M2 · quantity 2&quot; [expanded]
+      button &quot;Skip Simple Assault&quot;: Skip
       list
         listitem: Verify the subsection, including every letter, numeral and printed symbol.
         listitem: The lead designation could not be read. Verify the mark if present.
@@ -1467,14 +1475,17 @@ button &quot;Software by others The parts of this app that others wrote, with th
       textbox &quot;Offense date, if printed&quot;
       button &quot;More fields&quot;
       group: Text as it was read
-      button &quot;Leave out&quot;
+      button &quot;Skip it&quot;
       button &quot;Matches the page&quot;
     listitem
-      button &quot;2 Harassment 18 § 2709 (a)(1) · S · quantity 1 To check&quot;
+      button &quot;2 Harassment 18 § 2709 (a)(1) · S · quantity 1&quot;
+      button &quot;Skip Harassment&quot;: Skip
+  button &quot;Skip the 2 charges on this page that are not checked&quot;
   button &quot;Add a charge that was missed&quot;
+  status
   contentinfo
-    paragraph: 2 rows, 3 charges
-    status: 2 rows to check on this page.
+    paragraph: 2 charges, 3 counts
+    status: 2 charges to check on this page.
     button &quot;I checked all of page 1&quot; [disabled]</pre>
 <h2 id="form">Intake form</h2>
 <p><strong>The way there:</strong> Close the scan. On Charges, under “Other ways to start,” choose “Start from an intake form.”</p>
@@ -1497,7 +1508,7 @@ button &quot;Software by others The parts of this app that others wrote, with th
   button &quot;Choose the form The filled PDF, or a photo or scan of the page&quot;
   button &quot;Take a photo The whole page, with all four black squares&quot;
   button &quot;Type the answers The same questions, without a page&quot;
-  paragraph: The answers go into a new case, after you have checked them. “Unnamed, Dec 28, 2:46 PM” stays as it is. It is read on this device and nothing is sent. This is a test version, so use a made-up person only.</pre>
+  paragraph: The answers go into a new case, after you have checked them. “Unnamed, Dec 29, 4:47 AM” stays as it is. It is read on this device and nothing is sent. This is a test version, so use a made-up person only.</pre>
 <h2 id="form-answers">Intake form: the answers, section by section</h2>
 <p><strong>The way there:</strong> Choose the made-up form that the start page hands out.</p>
 <p><strong>What to judge:</strong> Whether the answers can be compared with the page, and whether it is clear which of them go into the case.</p>
@@ -1588,6 +1599,6 @@ button &quot;Software by others The parts of this app that others wrote, with th
 <div class="shots" tabindex="0" role="group" aria-label="Picture: Dark setting: a charge"><img src="../../img/dark-charge.png" width="780" height="1688" alt="Dark setting: a charge" loading="lazy"></div>
 <p>Picture only. There is no text for this one.</p>
 </main>
-<footer class="wrap"><p>Test version 0.4.0. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="index.txt">This page as plain text</a> · <a href="../../THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
+<footer class="wrap"><p>Test version 0.4.1. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="index.txt">This page as plain text</a> · <a href="../../THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
 </body>
 </html>

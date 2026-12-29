@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 11 [F5.10, K5.1, E04, A07, A09, R27]. First offense, registration and supervision results.
    The expected values were worked out by hand from the statutes, never copied from the app:
    - 18 Pa.C.S. § 3126(a)(7), (b)(3): a first-degree misdemeanor, up to 5 years (§ 1104(1)). A third-degree felony, up to 7 years (§ 1103(3)), for a second or subsequent offense, a course of

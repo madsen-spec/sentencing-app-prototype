@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 22, the screens [C04, C05, C07, C08], and the held answer (review of December 25, R1). Sizes, type, turning, both schemes and reduced motion in a browser: a stand-in for a device, never a device. */
 import fs from 'node:fs';
 import { charge, demo, openAreas, openScore, seed, showAll, unfold, unfoldCase, unfoldSheet, weapon } from './kit.mjs';

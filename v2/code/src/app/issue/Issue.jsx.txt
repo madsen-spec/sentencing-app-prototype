@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* “Report an issue”, which every screen has: in the line at the top, in the head of every sheet, over the scan of a complaint and on the pages that open when something went wrong.
    It is a window of its own, so it opens over whatever is there and leaves it as it was. Nothing is sent from here. The person keeps the report on this device, and emails it from their own mail app or shares it by hand. */
 import { render } from 'preact';

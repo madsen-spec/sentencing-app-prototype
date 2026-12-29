@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 #!/bin/sh
 # Checks the grammar, the names and the types of the four Swift files of the app without a Mac.
 # usage: SWIFTC=<path of swiftc> sh tests/ios-types/check.sh

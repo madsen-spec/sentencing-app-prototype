@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Search as it is said in a courtroom. The matching itself is in the calculator's modules; this reads courthouse shorthand, puts the likelier lines first, adds the app's own lines and narrows a long DUI list. */
 import { Logic, getIndex, offered, ownHits, repeats } from './model.js';
 import { isRetail, retailLeft, retailWords } from './retail.js';

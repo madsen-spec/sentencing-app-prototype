@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 # The two readers
 
 This folder is about Charge Reader 1.8.1, which reads a criminal complaint. The reader of the intake form PA-01 is small and uses two of the same engines, PDFium and Tesseract. It stands in `src/reader/form/`: `sheet.mjs` finds the page by its printed marks, `layout.json` names the place of every field, and `read.mjs` takes a typed PDF as it was typed and reads a picture box by box. What it is not sure of stays marked until a person has looked at it.
@@ -50,7 +50,7 @@ node tests/reader/ui.mjs chromium        # the screens with the real reader
 node tests/reader/ui.mjs webkit
 node tests/reader/form.mjs               # the intake form, from the page to the case
 DIST=dist-web node tests/reader/ui.mjs   # the same on the web version
-node --test tests/{intake,form}*.test.mjs       # the rules of the check and of the transfer
+node --test tests/{intake,papers,form}*.test.mjs       # the rules of the check and of the transfer
 ```
 
 `expected/` was written by Charge Reader 1.8.1 on a computer, with its own native parts (`tests/fixtures/complaint/reference.py`). Never write it with the reader in the app.
@@ -62,6 +62,27 @@ A plain page goes in as it came. A photo is changed only in three ways, each of 
 - The cut is made only when all four corners lie inside the photo and nothing that looks like print lies beyond them. A shadow across a page that fills the photo is no edge.
 - Light is evened when a part of the paper is darker than nine tenths of the rest.
 - Pages from the scanner of an iPhone or iPad are not cut again.
+
+## Several papers of one case in one PDF
+
+Charge Reader lists each paper by itself, so a complaint, a hearing notice and a docket sheet give the same charge three times. It still does. What a person is asked about is worked out afterwards, in `src/app/intake/papers.mjs`:
+
+- The paper that charges is the list: the complaint where there is one, then an information, then a docket sheet. A row of a later paper joins the row of the list that it matches in section, subsection, grade, number, count and date, as far as both print them. One row joins one count only, so two counts of one offense stay two.
+- A line too many is not folded away. If an amended complaint or a docket sheet has a charge more often than the list, that is said beside the charge, or the line is listed on its own.
+- Attempt, solicitation and conspiracy (§§ 901 to 903) have the same section whatever offense is behind them. There the words count, so a conspiracy to commit robbery and one to commit murder stay two charges.
+- A row that matches nothing is a new charge and is asked about. A row that only looks much like one is asked about too, with one button to say that it is the same.
+- Papers are of one case if a number leads from one to the other: an OTN or a docket number first, then the number of the complaint, then that of the incident, which two defendants can share. All papers are looked at together (`casesOf`), because a later one can show that two others have nothing to do with each other. If the OTNs, or two docket numbers of one court, differ, they are of two cases and nothing is joined between them. A notice that names two cases is of both. A paper with no number in common with the others goes to the case that has most of its charges, and the page says so. If its charges fit two cases alike, the page asks. It also asks if two complaints share a number of the police and other papers in the file show two cases: that can be one incident with two defendants.
+- If a scan may have misread a number, or two numbers differ only in how they were typed (`2026-4417`, `PA2026-004417`), or two complaints have no number in common, the page asks which it is. The form of a complaint is always read from its picture, so its numbers count as doubtful unless a page of printed text gives the same one. A person can say “It is the same case” or “It is another case” on that page, and can change it. The papers that belong to that one follow it, and what was decided about others stays. If a paper that was in the case already names another case than the one a person just called the same, it stays, and its page asks.
+- The sheets of one complaint that are in the file in the wrong order are one paper, and so are the sheets of one long notice. A second notice with a shorter list is a second notice, not one more sheet.
+- The usual short names are known: CC, PACC, Crimes Code and VC for the title, `3921A` for § 3921(a), “Felony of the First Degree” for F1. A figure of the section that is off counts as misread only in a scan, only with the same words, and never where one of the two is the graver offense.
+- What a later paper adds, such as a grade or “Withdrawn,” is shown beside the charge and never put into it by itself.
+- After every correction the comparison is made again, in `src/app/intake/review.mjs` (`settle`). A line that no longer matches comes back to be checked, one that matches now is listed once, and the window says which. If several papers have the line that comes back, it comes back once. A line that was skipped takes part too, after those that a person checked: “Withdrawn” on it is shown beside the charge that is corrected later. If the next correction lets it go again, it is skipped as before.
+- Pages on which nothing waits can be finished together. A page that asks about another case is not among them.
+- Every row that was read stays in the record of the scan, with where it stood and why it was not listed. The original's own check of the record still has to pass.
+
+Skipping a charge takes one tap and asks for no reason (asked for on December 28, 2026). A charge that was checked already is opened first, or skipped on the last step. The record says “Skipped by the person who checked the pages.”
+
+`tests/fixtures/complaint/packets.py` draws the made-up packets. `tests/papers.test.mjs` and `tests/papers-review.test.mjs` test the matching, the second one also with 150 papers put together at random. `tests/papers-cases.test.mjs` has what a second check found, and 3,000 random files with papers of two cases. `tests/papers-steps.test.mjs` has what a third check found, and rarer cases after its repairs.
 
 ## What never changes without a person
 

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 [P02, E01, E02, E10, D05, B05]. One conditional sentencing result drives the minimum, the maximum, the range and the totals.
    42 Pa.C.S. § 9714(a)(1), (a)(2), (a.1): 10 years with one earlier conviction for a crime of violence, 25 years with two or more from separate criminal transactions, and a maximum of twice the minimum.
    42 Pa.C.S. § 9718(a)(1), (a)(2), (c), (c.1): 2 years when the victim is under 16, 5 years when under 13, with notice before conviction and proof at trial beyond a reasonable doubt.

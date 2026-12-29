@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 21, search, selection and moving about under pressure [B01, D10, C01, C02, C03, C06]. The lines, grades and scores that are expected here come from the Commission's printed table and the statutes named beside them. Everything is a browser at the size of a phone, never a phone. */
 import fs from 'node:fs';
 import { charge, demo, kept, openScore, seed, showAll, unfold, weapon } from './kit.mjs';
@@ -729,7 +729,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       assert.equal(await saves(), 'Save', name + ': nothing is answered yet');
       assert.match(plain(await sheet.innerText()), /For this case, as filed and in the offer\./);
       await ask('gun', 'Yes').click();
-      await ask('noncitizen', 'No').click();
+      await ask('noncitizen', 'Yes').click(); // “Is the person a U.S. citizen?” since December 28, 2026
       await ask('cdl', 'Yes').click();
       assert.equal(await saves(), 'Save 3 answers', name);
       await ask('cdl', 'Not known').click();
@@ -742,7 +742,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
     }
     await row.click();
     await ask('gun', 'Yes').click();
-    await ask('noncitizen', 'No').click();
+    await ask('noncitizen', 'Yes').click();
     await sheet.getByRole('button', { name: 'Save 2 answers' }).click();
     await p.waitForSelector('.sheet', { state: 'detached' });
     assert.deepEqual(await profile(), { gun: true, noncitizen: false });

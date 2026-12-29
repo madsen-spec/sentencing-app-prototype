@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 of the repair list of December 26, 2026 [D09]. A DUI line prints the number of the offense, and the entered history gives another one.
    Highest rate, 75 Pa.C.S. § 3802(c), worked out by hand from the statute and the matrix:
      first offense: ungraded misdemeanor with up to six months, § 3803(b)(2); at least 72 consecutive hours and $1,000 to $5,000, § 3804(c)(1); gravity score 7

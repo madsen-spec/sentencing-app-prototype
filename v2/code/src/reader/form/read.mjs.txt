@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Reads one intake form PA-01: the fields of the PDF where it was filled in on a screen, and otherwise the marks and the writing on the page. It uses two of the engines of the complaint reader, PDFium and Tesseract, and none of its models.
    Nothing is guessed. A box that is empty stays empty, two marks stay a question, and a reading that is not sure says so. A person compares every answer with the page (src/app/form/). */
 import { pdfium, tesseract } from '../engines.mjs';

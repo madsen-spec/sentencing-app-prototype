@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* 18 Pa.C.S. § 9102, “qualifying offense”: an offense under § 13 of the Drug Act, or an attempt, conspiracy or solicitation of one, unless the sentence had a minimum of 30 months or more or a maximum of 60 months or more.
  * §§ 9122.1(a.1)(6), 9122.2(a)(1.1) and 9122.3 turn on it. Either limit alone takes the count out. A blank is never read as a short sentence, and an entry that cannot be right is not used.
  * The terms are the ones agreed or ordered on that count. No guideline figure and no maximum in the statute ever stands in for them. */

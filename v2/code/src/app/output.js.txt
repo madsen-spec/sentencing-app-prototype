@@ -1,7 +1,7 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a report will hold and what its file is called, for the preview that comes before every PDF (screens/Export.jsx). Everything here is read from the same case view that the report is made from. There is no screen here. */
 import { bareNote, basisOf, boardName, cap, chargesOf, floorText, linesOf, nameOf, outside } from './model.js';
-import { FLAGS } from './areas.js';
+import { FLAGS, flagName } from './areas.js';
 import { notice } from './approval.js';
 import { lawPoints } from './paper.js';
 import { asides } from './settle.js';
@@ -50,7 +50,7 @@ function answers(c) {
     h = c.history || {},
     plea = (c.plea || {})[c.side === 'offer' && c.offer ? 'offer' : 'charged'] || {};
   return [
-    ...FLAGS.filter(f => p[f.id] && f.id !== 'licensed').map(f => low(f.label)),
+    ...FLAGS.filter(f => p[f.id] && f.id !== 'licensed').map(f => low(flagName(f, p[f.id]))),
     ...(p.licensed ? (p.boards || []).map(b => low(boardName(b))) : []),
     ((h.list || []).length || ['violent', 'sexual', 'dui', 'older'].some(k => h[k] === 'some')) &&
       'earlier convictions',

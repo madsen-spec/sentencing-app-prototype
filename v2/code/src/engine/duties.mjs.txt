@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Written notices that can be due before any conviction. rules/duties.json holds the words, the offenses and the authority. This file decides which event starts which notice, when the time ends, and what is still unknown.
  *
  * Four rules keep a duty from disappearing:

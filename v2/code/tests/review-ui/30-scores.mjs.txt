@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 4 of the repair list of December 26, 2026 [D10, D11]. The sheet that comes before a change of score names every figure that will move, a change for one count of the offer moves nothing else, and a side with a conviction that bars restrictive conditions is offered none. */
 import { weapon, seed, kept, charge, ends, openScore, AGG, DUI, THEFT } from './kit.mjs';
 export default ({ test, open, tab, court, close, assert }) => {

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What one count can bring when a fact the app does not have turns out one way or the other.
  *
  * The ordinary result of a count is its own maximum, its own fixed minimum and its own range. A branch is another complete result: the minimum, the maximum and the range that go together

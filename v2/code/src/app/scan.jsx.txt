@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The ways into Scan or Import Charges and into the intake form. They stand on the first screen, on an empty case and at the end of a case. A build without the readers (tools/reader-plugin.mjs) shows none of these. */
 import { useEffect, useState } from 'preact/hooks';
 import { openForm, openIntake, readParts, scanWasCut } from 'virtual:intake';

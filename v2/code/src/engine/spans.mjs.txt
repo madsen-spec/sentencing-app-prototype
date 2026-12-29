@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Lengths of time in words.
  * The calculator's own files round years to one decimal, “53 to 71 months (4.4 to 5.9 years)”, and count a 90-day maximum as three months. Those files are not edited.
  * Their figures are right, so they stay. Only the words are made exact here, each time from the number of months that stands before them:

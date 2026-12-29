@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 10 on the Case screen: private answers stay closed, what is new after them is one tap away, and finished tasks step back while a running clock never does [C04]. A charge leaves the offer from its own row, and what that does not end is said there [C06]. In two columns both show the same side and say which charges they speak of [C08]. */
 import { demo, seed, kept, charge, AGG, DUI, RETAIL, unfoldSheet } from './kit.mjs';
 const flat = t =>
@@ -30,8 +30,12 @@ export default ({ test, open, tab, court, close, assert }) => {
     },
     answer = async (p, ids, name = 'Yes') => {
       await p.waitForSelector('.sheet');
+      /* “Is the person a U.S. citizen?” since December 28, 2026: there No is the answer that brings the rules. */
       for (const id of ids)
-        await p.locator(`.sheet [data-id=ask-${id}]`).getByRole('radio', { name, exact: true }).click();
+        await p
+          .locator(`.sheet [data-id=ask-${id}]`)
+          .getByRole('radio', { name: id === 'noncitizen' && name === 'Yes' ? 'No' : name, exact: true })
+          .click();
       await p.locator('.sheet button', { hasText: /^Save/ }).first().click();
       await p.waitForSelector('.sheet', { state: 'detached' });
       await p.waitForTimeout(150);

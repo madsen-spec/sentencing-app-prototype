@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A DUI line prints the number of the offense, and the entered history gives a number too. Here is when the two cannot both be right, and which lines the count could stand on instead.
  *
  * The app does not know which one is wrong. The charging document can call a second offense what the record makes a first one, and the history can lack a case or hold one that does not count. So neither is changed. The count

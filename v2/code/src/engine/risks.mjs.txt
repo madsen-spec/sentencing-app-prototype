@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What can be due now, or already bars something, because of guns, a custody case, a protection order or a contempt case about one. rules/duties.json holds the words and the authority. This file only works out dates and answers.
  *
  * Four rules hold it together:

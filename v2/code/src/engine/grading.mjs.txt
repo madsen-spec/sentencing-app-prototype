@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the answers about one count do to its grade.
  *
  * A few offenses have one grade or another by a fact the Commission's list does not ask about. settle() takes the line that was chosen and what was answered, and works out which grades are still possible.

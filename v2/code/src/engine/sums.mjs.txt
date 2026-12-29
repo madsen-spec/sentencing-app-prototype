@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The totals, with what has to be read beside them: a death sentence, figures that are floors, the alternatives to jail, charges scored from another crime, and charges nobody checked.
  * totals.js is not edited, so its rows and notes are finished here. */
 import { Totals, matrixRow } from './index.mjs';

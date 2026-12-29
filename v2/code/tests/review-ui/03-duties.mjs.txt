@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 3 [P03, K5.3, B06, E12]. What an arrest can start stands before everything a conviction would bring: on the first relevant screen, in court view, and in the private questions. */
 import { demo, charge, seed, kept } from './kit.mjs';
 const INDECENT = 286;
@@ -172,7 +172,11 @@ export default ({ test, open, tab, court, close, look, assert, url }) => {
       await p.waitForSelector('.sheet');
       /* A question nobody asked is never shown as a no. */
       for (const id of ['children', 'gun', 'noncitizen', 'family']) {
-        assert.equal(await ask(p, id, 'Not known').getAttribute('aria-checked'), 'true', id);
+        /* Citizenship has Yes, No and Unsure since December 28, 2026, and starts with none of them chosen. */
+        if (id === 'noncitizen')
+          for (const x of ['Yes', 'Unsure'])
+            assert.equal(await ask(p, id, x).getAttribute('aria-checked'), 'false', id + ', ' + x);
+        else assert.equal(await ask(p, id, 'Not known').getAttribute('aria-checked'), 'true', id);
         assert.equal(await ask(p, id, 'No').getAttribute('aria-checked'), 'false', id);
       }
       await ask(p, 'gun', 'Yes').click();

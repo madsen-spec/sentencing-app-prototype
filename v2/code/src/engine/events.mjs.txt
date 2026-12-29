@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Counts that came from one event: a drive, a trip on the water or a crash.
  *
  * The calculator takes two DUI lines for the same offense number as one drive and gives them one sentence. Both are guesses, and neither is made here. Which counts came from one event is a fact that the lawyer

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The reports on this device, under a key of their own. “Erase saved data” takes them out with the cases (store.js). Where the device does not keep them, this page holds them until it closes. */
 import { device } from '../platform.js';
 import { MOST, isReport, without, withReport } from './issue.mjs';

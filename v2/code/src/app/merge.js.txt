@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Puts two versions of one case together. Both grew out of one earlier version, the base. What one of them changed stays changed. Where both changed the same thing in two ways nothing is chosen: the case keeps both values under “split” until a person takes one.
    There is no storage and no screen here. A field this file does not know is merged like any other, so it survives. */
 

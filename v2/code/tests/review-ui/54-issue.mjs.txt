@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Report an issue [asked for on December 27, 2026]: it can be reached from every screen, says what goes with a report before anything is kept, sends nothing by itself, and leaves the screen behind it as it was. It goes out only as an email of the person's own, or by hand. The report itself is tested in tests/issue.test.mjs. */
 import fs from 'node:fs';
 import { demo, seed } from './kit.mjs';

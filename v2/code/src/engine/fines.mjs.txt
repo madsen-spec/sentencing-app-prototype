@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Fines measured by something other than the grade: what the person gained, what was paid for an arson, the assets and profits of a drug crime, and the value behind counterfeit goods and laundered money.
  *
  * 18 Pa.C.S. § 1101 has an ordinary limit for each grade in paragraphs (1) to (7). Paragraph (8) allows “any higher amount equal to double the pecuniary gain derived from the offense by the offender.”

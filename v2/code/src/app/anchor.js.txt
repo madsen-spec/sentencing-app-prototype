@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Where each screen was left. The same window comes back by the number of points it was scrolled. A window that was turned, or type that was changed, comes back by what stood under the header, because the same number of points is another place there. What was chosen, and the control that was used last, stay in view if they were in view. */
 import { bring } from './platform.js';
 import { rem } from './room.js';

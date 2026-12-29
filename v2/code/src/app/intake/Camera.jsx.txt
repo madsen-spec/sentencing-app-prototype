@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The camera inside the app: one page after another, with the light of the phone and a word when it is too dark. It opens only after a tap, asks for the picture alone and never for sound, keeps no film, and is let go as soon as it closes, the app goes to the background or the import ends. */
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Check, Flashlight, FlashlightOff, X } from 'lucide-preact';

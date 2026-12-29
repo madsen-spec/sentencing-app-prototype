@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a report of an issue is, and how it reads when it is shared. No screen and no storage here.
    A report holds what the person wrote and a few facts about this copy of the app. Nothing about a case goes in by itself: the line of the open charge only when the person ticks it. */
 export const KINDS = [

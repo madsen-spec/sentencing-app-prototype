@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A result that brings a grade, a score, a fine or an order of its own (src/engine/branches.mjs) stays in one piece from the engine to the last report.
    The two results here are made up for this test, with figures worked out by hand from the matrix in 204 Pa. Code § 303a.14 and from 18 Pa.C.S. §§ 1101, 1103, 1104. */
 import { test, assert, server, M, done, charge, caseOf, everywhere, row } from './review/kit.mjs';

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.0. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The outline of a report inside its PDF: which words are a heading, a paragraph, a list or a cell of a table, and in which order they are read. A screen reader follows it. Without it a PDF is only words at places on a page.
    jsPDF writes no tags, so this file adds them: marks around every piece of text while the pages are drawn, and at the end the tree of elements that points to those marks. ISO 32000-1, sections 14.6 to 14.8.
    Lines, bars, boxes and the repeated head and foot of a page are marked as decoration, so they are not read out.
