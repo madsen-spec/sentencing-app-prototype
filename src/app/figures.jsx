@@ -1,5 +1,16 @@
 /* The figures that are read with the range. They stand right under it, with the same names on the charge page and in Court view. The rules behind them come further down the page. */
-import { aloud, altText, altsOf, floorsBeside, maxLine, nb, rangeAltName, rangeAltText, rcBarred } from './model.js';
+import {
+  aloud,
+  altText,
+  altsOf,
+  broughtBy,
+  floorsBeside,
+  maxLine,
+  nb,
+  rangeAltName,
+  rangeAltText,
+  rcBarred,
+} from './model.js';
 import { doubtOf, eitherOf } from '../engine/scenarios.mjs';
 import { ZERO } from '../engine/prior.mjs';
 
@@ -42,11 +53,13 @@ const floor = (v, skip = NONE) =>
           v.min.text.replace(/\.$/, '').replace(INSTEAD, ''),
           ...floorsBeside(v.solo)
             .filter(a => !skip.has(a.id))
-            .map(a => `${altText(a).replace(INSTEAD, '')} under ${a.section}`),
+            .map(a => `${altText(a).replace(INSTEAD, '')} under ${broughtBy(a)}`),
         ].join(', or '),
       )
     : v.min.held
     ? 'Held back until a conflict is resolved'
+    : v.min.shared
+    ? v.min.text
     : v.min.tone === 'depends'
     ? v.range && v.range.name
       ? 'Depends on the court’s assessment'
@@ -107,7 +120,8 @@ export const resultsOf = v =>
         ),
       }),
       /* The authority stands with the rule, further down the page. */
-      ...(b.unsure && b.unsure !== ZERO && { note: doubtOf(b.unsure).replace(/(adopted score\.).*$/, '$1') }),
+      ...(b.unsure &&
+        b.unsure !== ZERO && { note: doubtOf(b.unsure).replace(/(adopted score\..*) 204 [^.]*\. Code .*$/, '$1') }),
       rest: [
         least === 'None found'
           ? 'No mandatory minimum found'
@@ -123,10 +137,12 @@ export const resultsOf = v =>
 /* The ordinary minimum loses its “or restrictive probation” on the way to the row that has its own name. In the line of a block it keeps it. */
 const alternative = (v, a) =>
   !a && v.min.tone === 'yes' && INSTEAD.test(v.min.text) ? ', or restrictive probation' : '';
-/* The name of the range itself. */
+/* The name of the range itself. Beside a minimum that the court has ruled on it is the ordinary one: that minimum is not in it. */
 export const captionOf = v =>
   v.range.name ||
-  (/^Life/.test(v.range.big) ? 'Matrix sentence' : v.range.min ? 'Standard range for the minimum' : 'Standard range');
+  (/^Life/.test(v.range.big)
+    ? 'Matrix sentence'
+    : (v.min.ruled ? 'Ordinary' : 'Standard') + (v.range.min ? ' range for the minimum' : ' range'));
 /* The range in whole words, beside the large figure that only the eye reads. Months of restrictive conditions in it are a part of these words. */
 export const Aloud = ({ range }) => <span class="sr">{aloud({ range: { ...range, rc: false } })}</span>;
 /* A small range in signs, “4–7 RC”, and beside it the same in whole words. The place around it has to be positioned. */

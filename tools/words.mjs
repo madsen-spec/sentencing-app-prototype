@@ -235,6 +235,7 @@ export async function reader(server) {
     'DoFirst',
     'Private',
     'Export',
+    'Settle',
   ])
     if (fs.existsSync(path.join(server.config.root, `src/app/screens/${n}.jsx`)))
       Object.assign(screens, await get(`screens/${n}.jsx`));

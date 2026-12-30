@@ -1,5 +1,5 @@
 /* Items 1 and 2 [P01, P02, D05]. The dates and earlier convictions of a case are entered on one sheet. Nothing is kept before Save. */
-import { demo, seed, kept } from './kit.mjs';
+import { demo, discard, seed, kept } from './kit.mjs';
 export default ({ test, open, tab, assert, close }) => {
   const flat = t => t.replace(/[\u200b\u2060]/g, '').replace(/[\u00a0\s]+/g, ' '),
     sheet = async p => {
@@ -68,7 +68,7 @@ export default ({ test, open, tab, assert, close }) => {
       await s.locator('input[type=date]').first().fill('2025-01-01');
       if (way === 'Escape') await p.keyboard.press('Escape');
       else await s.getByRole('button', { name: way, exact: true }).first().click();
-      await gone(p);
+      await discard(p); // it asks first since December 30, 2026
       await p.waitForTimeout(400);
       const c = await kept(p);
       assert.equal((c.history || {}).violent || '', '', way);

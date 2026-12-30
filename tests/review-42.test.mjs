@@ -363,13 +363,15 @@ test('U06: Act 87 changes nothing for a founded report or for corruption of mino
   const c = Cur.changeOf('act-87-2026');
   assert.deepEqual(c.lines, []);
   assert.deepEqual(c.rules, [REPORT]);
+  /* These offenses are of January 2027. A day that is still to come is no day of an offense, so today stands after them here. */
+  const since = { now: '2027-01-21T09:00' };
   for (const id of ['civ-custody-founded-report', 'childcare-founded-report', 'educator-founded-report'])
     for (const d of ['2027-01-19', '2027-01-20']) {
-      const m = one(charge(1189, { offenseDate: d })).consequences.find(x => x.rule.id === id);
+      const m = one(charge(1189, { offenseDate: d }), since).consequences.find(x => x.rule.id === id);
       if (m) assert.equal(m.change, undefined, `${id} on ${d}`);
     }
   /* The figures of the line no longer close on that day. */
-  const v = first(charge(1189, { offenseDate: '2027-01-20' }));
+  const v = first(charge(1189, { offenseDate: '2027-01-20' }), since);
   assert.ok(!v.row.none);
   assert.ok(v.range);
 });

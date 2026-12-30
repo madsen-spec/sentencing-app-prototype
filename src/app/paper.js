@@ -13,11 +13,12 @@ import {
   noticesFor,
   shortDay,
 } from './currency.js';
-import { basisOf, cap, chargesOf, courtSets, duiOpen, nameOf, outside, whyOwn } from './model.js';
+import { basisOf, cap, chargesOf, courtSets, duiOpen, nameOf, outside, prsOf, whyOwn } from './model.js';
 import { idsOf } from './counts.js';
 import { SAYS } from '../engine/accepted.mjs';
 import { lineWords } from '../engine/dui-lines.mjs';
-import { isOdd } from './currency.js';
+import { asksEarlier, levelOpen, lineOpen, mattersOpen } from '../engine/dui-after.mjs';
+import { isEarly, isOdd } from './currency.js';
 import { isHeld } from './misfit.js';
 import { figureSources } from '../engine/notes.mjs';
 import { reviewLine } from './review.js';
@@ -92,6 +93,7 @@ const lower = t => t.charAt(0).toLowerCase() + t.slice(1),
     sameday: 'which DUI is sentenced first',
     outcome: 'how a count ends',
   },
+  DEATH_FITS = 'whether earlier DUI matters count for homicide by vehicle while DUI',
   /* These also need notice and proof, whatever the facts are. */
   PROOF = ['violent', 'sexual', 'murder', 'child', 'elder'],
   sections = t => (t || '').match(/\d+(?:\.\d+)?(?=[(),;\s]|$)/g) || [];
@@ -114,7 +116,7 @@ export function ownScores(state, view) {
     .filter(x => !x.row.none && !outside(x) && ![null, undefined, state.prs].includes(x.charge.own))
     .forEach(x => {
       const why = whyOwn(x),
-        k = [x.charge.own, why && why.id].join('|');
+        k = [x.charge.own, why && why.said].join('|');
       if (!by.has(k)) by.set(k, { ids: [], given: !!why, why, score: x.charge.own });
       by.get(k).ids.push(x.id);
     });
@@ -129,17 +131,19 @@ export function ownScores(state, view) {
     }.`,
   }));
 }
-/* A DUI line that prints the number of the offense takes a record for granted. The filing stays as it is, and the sentence goes once the earlier matters are entered and agree with it. A charge that only the offer adds was never filed, and one that is looked up is no more than a line of the list. → [{ ids, text }] */
+/* A DUI line that prints the number of the offense takes a record for granted. The filing stays as it is, and the sentence goes once the earlier matters are entered and settle it. The count of prior offenses can be settled while the line itself still lacks a fact, such as the day a diversion program was completed. A charge that only the offer adds was never filed, and one that is looked up is no more than a line of the list. → [{ ids, text }] */
 export function filedCheck(state, view) {
-  if (!duiOpen(state)) return [];
   const by = new Map(),
+    open = duiOpen(state),
     ids = idsOf(state.charges),
     /* An offer can keep the number of a filed charge and change its line. */
     asFiled = x => state.charges[ids.indexOf(x.id)]?.spec.offense === x.row.entry.id,
     what = x =>
       view.lookup ? 'what this line stands for' : asFiled(x) ? 'the filed description' : 'the offered description';
   view.live
-    .filter(x => x.row.entry && !x.row.none && /^75 Pa\.C\.S\. § 3802/.test(x.row.entry.cite))
+    .filter(
+      x => x.row.entry && !x.row.none && /^75 Pa\.C\.S\. § 3802/.test(x.row.entry.cite) && (open || lineOpen(x.row)),
+    )
     .forEach(x => {
       const t = `${cap(lineWords(x.row.entry).replace(/^an? /, ''))} is ${what(x)}`;
       by.set(t, [...(by.get(t) || []), x.id]);
@@ -149,6 +153,18 @@ export function filedCheck(state, view) {
     text: `${t}. Confirm the prior record before relying on this grade, minimum or fine.`,
   }));
 }
+/* The answer that there is no earlier DUI matter, beside a score that counts a DUI conviction. One of the two entries is wrong and the app does not know which, so both are named and no figure changes [A03]. open: another person can read the screen. */
+export function duiClash(state, view, open) {
+  const n = state.counts || {},
+    duis = (n.dui1 || 0) + (n.dui2 || 0) + (n.dui3 || 0),
+    on = view.live.filter(x => !x.row.none && !outside(x));
+  if (!duis || (state.history || {}).dui !== 'none' || state.prs === null) return '';
+  if (!on.length || (prsOf(n) !== state.prs && !on.some(x => x.charge.ownBy === 'worked'))) return '';
+  if (open) return 'Two entries on earlier convictions do not fit each other. See Case before using the figures.';
+  return `The entries on earlier DUI matters do not fit each other. “Dates and earlier convictions” says there is none, and the convictions entered for the prior record score include ${duis} DUI ${
+    duis > 1 ? 'convictions' : 'conviction'
+  }. Correct the wrong entry before using the figures.`;
+}
 /* What to ask for while the record behind a filed DUI is open [A03]. */
 export const RECORDS =
   'Ask for each earlier statute and its version, the dates of the conduct and the judgment, any diversion and when it was completed, the disposition now proposed, and the PennDOT record.';
@@ -157,12 +173,32 @@ export function specialRules(view) {
   const on = view.live.filter(x => !x.row.none && courtSets(x));
   return on.length ? [{ ids: on.map(x => x.id), text: `${courtSets(on[0])}. ${SAYS.B07}` }] : [];
 }
-/* All of it for one side, each as one sentence, in the order of page one of the reports. The totals on the screens say the same. open: another person can read the screen, so a reason that is there stays with the charge, and only a missing one is named. */
-export function firstChecks(state, view, { open } = {}) {
+/* A day of the offense that lies after the arrest, the plea or the sentence (currency.js). It can be right, so no figure waits for it. → [{ ids, text }] */
+export function passedDays(view) {
+  const by = new Map();
+  view.live.filter(x => x.passed).forEach(x => by.set(x.passed.text, [...(by.get(x.passed.text) || []), x.id]));
+  return [...by].map(([text, ids]) => ({ ids, text: lower(text) }));
+}
+/* The same as sentences, for one view or for both sides of a comparison. */
+export function dayLines(...views) {
+  const by = new Map();
+  views
+    .flatMap(passedDays)
+    .forEach(k =>
+      by.set(k.text, [...(by.get(k.text) || []), ...k.ids.filter(id => !(by.get(k.text) || []).includes(id))]),
+    );
+  return [...by].map(([t, ids]) =>
+    views.some(v => v.views.length > 1) ? `${cap(chargesOf(ids.sort((a, b) => a - b)))}: ${t}` : cap(t),
+  );
+}
+/* All of it for one side, each as one sentence, in the order of page one of the reports. The totals on the screens say the same. open: another person can read the screen, so a reason that is there stays with the charge, and only a missing one is named. brief: without passedDays(), for a page that names them in fewer words (report.js). */
+export function firstChecks(state, view, { open, brief } = {}) {
   const several = view.views.length > 1,
     on = (ids, t) => (several ? `${cap(chargesOf(ids))}: ${t}` : cap(t));
   return [
     ...specialRules(view).map(k => on(k.ids, k.text)),
+    duiClash(state, view, open),
+    ...(brief ? [] : passedDays(view)).map(k => on(k.ids, k.text)),
     scoreCheck(state, view),
     ...ownScores(state, view)
       .filter(k => !open || !k.given)
@@ -173,19 +209,25 @@ export function firstChecks(state, view, { open } = {}) {
 /* The same beside the figure of one charge. mine: it is in the case. What the case score rests on stands with the score itself there. */
 export const chargeChecks = (state, v, mine) => {
   const one = { live: [v], views: [v], lookup: !mine };
-  return [...specialRules(one), ...(mine ? ownScores(state, one) : []), ...filedCheck(state, one)].map(k =>
-    cap(k.text),
-  );
+  return [
+    ...specialRules(one).map(k => k.text),
+    duiClash(state, one),
+    ...(mine ? ownScores(state, one) : []).map(k => k.text),
+    ...filedCheck(state, one).map(k => k.text),
+  ]
+    .filter(Boolean)
+    .map(cap);
 };
 /* A separate score that nobody has given a reason for. */
 export const noReason = (state, v) => ownScores(state, { live: [v] }).some(k => !k.given);
-/* → { list: each open fact in a few words with its charges, beside: the same without the score that scoreCheck() names, rest: those of them that have no result of their own, keys: the same for the client (content/plain.json, first.facts), proof: whether a higher minimum also waits for notice and proof }. An empty list means that nothing the app knows of is open. */
+/* → { list: each open fact in a few words with its charges, beside: the same without what a sentence above it says on every page, which is the score of scoreCheck(), the entries of duiClash(), the days of passedDays() and the notices on merged charges, rest: those of them that have no result of their own, few: the same without what the preview has a sentence on, keys: the same for the client (content/plain.json, first.facts), proof: whether a higher minimum also waits for notice and proof }. An empty list means that nothing the app knows of is open. */
 export function openFacts(state, view) {
   const by = new Map(),
     keys = new Set(),
     /* The facts whose result stands in the table, and the score where scoreCheck() speaks of it. */
     shown = new Set(),
     checked = new Set(),
+    told = new Set(),
     many = view.views.length > 1,
     /* No key: the client has read it another way. */
     add = (key, t, ids = []) => {
@@ -201,22 +243,49 @@ export function openFacts(state, view) {
     /* All established results at once are no fact of their own (whole). Each of them has its own entry. */
     open = (t.scenarios || []).filter(s => s.status !== 'found' && !s.held && !s.whole);
   held.forEach(s => add('ruling', 'a saved court ruling that conflicts with the earlier convictions entered', s.ids));
-  if (scored.length > own.length && state.prs === null) add('basis', 'the prior record score, which is not chosen');
-  else if (scored.length > own.length && !['record', 'agreed'].includes(state.prsBasis)) {
+  if (scored.length > own.length && state.prs === null) {
+    const t = 'the prior record score, which is not chosen';
+    told.add(t);
+    add('basis', t);
+  } else if (scored.length > own.length && !['record', 'agreed'].includes(state.prsBasis)) {
     const t = `the prior record score, which ${
       state.prsBasis === 'worked' ? 'follows the convictions entered and was not checked' : 'is ' + basisOf(state)
     }`;
     checked.add(t);
     add('basis', t);
   }
-  own.forEach(x => add('basis', 'the separate score', [x.id]));
+  own.forEach(x => {
+    told.add('the separate score');
+    add('basis', 'the separate score', [x.id]);
+  });
+  if (duiClash(state, view)) {
+    const t = 'whether there is an earlier DUI conviction';
+    checked.add(t);
+    add('dui', t);
+  }
   /* Nothing in a record settles it. The client's sheet says so beside the figure. */
   on.filter(courtSets).forEach(x => add('', 'how the court assesses individual culpability', [x.id]));
+  /* The entered matters leave open whether the line itself fits, or whether another one does. For homicide by vehicle this has words of its own, because the result for two earlier matters stands in the table and does not answer it. */
+  const unsure = on.filter(x => mattersOpen(x.row)),
+    deaths = unsure.filter(x => asksEarlier(x.row.entry).length).map(x => x.id);
   open.forEach(s => {
-    const t = FACT[s.family] || lower(s.label);
+    const t = FACT[s.family] || lower(s.label),
+      /* Those words name the earlier matters too, so the result has no entry beside them. */
+      ids = s.family === 'dui' ? s.ids.filter(id => !deaths.includes(id)) : s.ids;
     shown.add(t);
-    add(s.family, t, ARRANGE.has(s.family) ? [] : s.ids);
+    if (ids.length || !s.ids.length) add(s.family, t, ARRANGE.has(s.family) ? [] : ids);
   });
+  unsure.forEach(x => add('dui', deaths.includes(x.id) ? DEATH_FITS : FACT.dui, [x.id]));
+  /* Separate drives for which the totals have no result on that question (events.mjs). */
+  if (view.notes.some(n => n.unsaid)) add('event', FACT.event);
+  if (view.notes.some(n => n.sameday)) add('sameday', FACT.sameday);
+  /* The client's first page says it in a sentence of its own. */
+  if (view.notes.some(n => n.crossed)) {
+    const t = 'the dates of an earlier case, which cannot all be right';
+    checked.add(t);
+    add('', t);
+  }
+  on.filter(x => levelOpen(x.row)).forEach(x => add('level', 'whether the alcohol level fits the DUI line', [x.id]));
   /* A minimum that turns on a fact without a result of its own. */
   view.conditions
     .filter(k => ![...held, ...open].some(s => sections(s.cite).some(n => sections(k.cite).includes(n))))
@@ -226,10 +295,38 @@ export function openFacts(state, view) {
       .map(l => l.replace(/ \(.*$/, ''))
       .forEach(l => add(GENERAL.has(l) ? l : 'fact', lower(l), [x.id])),
   );
+  /* It counts in the figures, and nobody has entered how it is known. */
+  on.filter(x => x.assumed).forEach(x =>
+    x.assumed.facts.forEach(f => add(f.label, 'the source for ' + f.name, [x.id])),
+  );
+  const day = (key, t, ids) => {
+    told.add(t);
+    add(key, t, ids);
+  };
   view.live.forEach(x => {
-    if (isHeld(x)) add('dui', 'whether the DUI line or the entered history is right', [x.id]);
-    else if (isOdd(x)) add('date', 'the day of the offense, because the entry is not on the calendar', [x.id]);
+    if (isHeld(x)) {
+      if (x.row.none.history) add('dui', 'whether the DUI line or the entered history is right', [x.id]);
+      if (x.row.none.level) add('level', 'whether the alcohol level fits the DUI line', [x.id]);
+    } else if (isEarly(x)) day('date', 'the day of the offense, because the entry is still to come', [x.id]);
+    else if (isOdd(x)) day('date', 'the day of the offense, because the entry is not on the calendar', [x.id]);
     else if (x.row.none && x.row.none.closed) add('date', 'the law on the day of the offense', [x.id]);
+    /* The client's first page says it in a sentence of its own. */
+    view.notes
+      .filter(n => n.merged && n.of === x.id)
+      .forEach(n => {
+        const t =
+          n.merged !== 'score'
+            ? 'which charge carries the sentence after the merger'
+            : 'which range applies after the merger';
+        checked.add(t);
+        add('', t, [x.id]);
+      });
+    /* The client reads only that the lawyer has to check the date, because no figure waits. */
+    if (x.passed) {
+      const t = `the day of the offense, which is after ${and(x.passed.what)}`;
+      checked.add(t);
+      add('date', t, [x.id]);
+    }
     if (!x.row.entry) add('offense', 'the offense, which was entered by its grade only', [x.id]);
   });
   scored
@@ -240,6 +337,7 @@ export function openFacts(state, view) {
     list: named([...by]),
     beside: named([...by].filter(([t]) => !checked.has(t))),
     rest: named([...by].filter(([t]) => !checked.has(t) && !shown.has(t))),
+    few: named([...by].filter(([t]) => !checked.has(t) && !shown.has(t) && !told.has(t))),
     keys: [...keys],
     proof: open.some(s => PROOF.includes(s.family)),
   };
@@ -338,7 +436,7 @@ export function authority(view) {
 }
 
 const and = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
-const LEAD = { good: 0, soon: 1, date: 2, ahead: 3, review: 4, crosses: 5, line: 6, outside: 7 };
+const LEAD = { good: 0, early: 0, soon: 1, date: 2, ahead: 3, review: 4, crosses: 5, line: 6, outside: 7 };
 /* The plea page names its own version of Rule 590, and no other page prints that list. */
 const here = c => !c.outputs.includes('plea');
 /* The days this case lacks. The day of the offense always counts. Another day is named where a result turns on it: a law that begins on that day, an open point, or a text that this copy does not hold. Where the app's own words state both sides with their days, nothing is missing. */
@@ -375,7 +473,17 @@ function points(state, view) {
           } ${t.change.authority[0].cite}.`,
         };
       }),
-    open = openDays(state, view, x);
+    open = openDays(state, view, x),
+    early = view.views.filter(isEarly).map(v => v.id);
+  if (early.length)
+    out.push({
+      closed: true,
+      text: `${view.views.length < 2 ? 'This charge' : cap(chargesOf(early))} ${
+        early.length > 1 ? 'have' : 'has'
+      } an offense date that is still to come. Until it is corrected, no change in the law is compared for ${
+        early.length > 1 ? 'them' : 'it'
+      }.`,
+    });
   if (open.length) {
     const all = [...new Map(open.flatMap(k => k.changes).map(c => [c.id, c])).values()].sort((a, b) =>
         a.date < b.date ? -1 : 1,
@@ -411,7 +519,11 @@ export function lawPoints(state, view) {
   const l = points(state, view);
   return {
     first: l.filter(p => p.stop).map(p => p.text),
-    rest: [...noticesFor(state, updateNotice()).map(n => n.text), ...l.filter(p => !p.stop).map(p => p.text)],
+    rest: [
+      ...noticesFor(state, updateNotice()).map(n => n.text),
+      /* The preview already prints the note on a charge that is not calculated. */
+      ...l.filter(p => !p.stop && !p.closed).map(p => p.text),
+    ],
   };
 }
 /* How far the sources behind these pages had been published when they were read. */

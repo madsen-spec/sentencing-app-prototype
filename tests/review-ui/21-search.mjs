@@ -1,6 +1,6 @@
 /* Item 21, search, selection and moving about under pressure [B01, D10, C01, C02, C03, C06]. The lines, grades and scores that are expected here come from the Commission's printed table and the statutes named beside them. Everything is a browser at the size of a phone, never a phone. */
 import fs from 'node:fs';
-import { charge, demo, kept, openScore, seed, showAll, unfold, weapon } from './kit.mjs';
+import { charge, demo, discard, kept, openScore, seed, showAll, unfold, weapon } from './kit.mjs';
 export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, browser, url, S }) => {
   const plain = t =>
       t
@@ -734,7 +734,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       await ask('cdl', 'Not known').click();
       assert.equal(await saves(), 'Save 2 answers', name + ': a question mark is not an answer');
       await leave();
-      await p.waitForSelector('.sheet', { state: 'detached' });
+      await discard(p); // it asks first since December 30, 2026
       assert.deepEqual(await profile(), {}, name + ' kept an answer');
       assert.equal(plain(await row.innerText()), before, name);
       assert.ok(await row.evaluate(e => e === document.activeElement), name + ': the focus did not return');

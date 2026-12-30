@@ -19,6 +19,12 @@ export default [
     ask: 'Is it clear what applies, and why?',
   },
   {
+    id: 'law',
+    title: 'Read the law behind it',
+    text: 'On the same charge, open <strong>Elements and full statute</strong>. Tap a citation beside one of the elements to see the words it rests on.',
+    ask: 'Is each element right, and is one missing?',
+  },
+  {
     id: 'facts',
     title: 'Change a fact',
     text: 'Look up “2702(a)(1).” Open <strong>Facts that change the score</strong>, set the deadly weapon to <strong>Used</strong> and watch the range.',
@@ -57,7 +63,7 @@ export default [
   {
     id: 'scan',
     title: 'Read a complaint',
-    text: 'Save the <a href="./samples/made-up-complaint.pdf" download>made-up complaint</a>. On Charges, clear the search and choose <strong>Scan or Import Charges</strong>, then <strong>Choose a PDF</strong>. The reader comes over the first time, about 119 MB, so use Wi-Fi. Go through the check and add the charges. The paper names no day, so enter any day since January 1, 2024.',
+    text: 'Save the <a href="./samples/made-up-complaint.pdf" download>made-up complaint</a>. On Charges, clear the search and choose <strong>Scan or Import Charges</strong>, then <strong>Choose a PDF</strong>. The reader comes over the first time, about 119 MB, so use Wi-Fi. Go through the check and add the charges. The paper names no day, so enter any past day since January 1, 2024.',
     ask: 'Was it clear what was read, and what you had to check?',
   },
   {

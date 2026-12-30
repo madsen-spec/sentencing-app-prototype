@@ -34,7 +34,7 @@ const guide = x =>
     ? ''
     : ` Guidelines: ${x.range.min ? 'minimum ' : ''}${low(x.range.words)}${
         x.range.rc && !x.noRc ? ', or probation with restrictive conditions, if eligible' : ''
-      }.`;
+      }${x.min.ruled ? ', the ordinary range' : ''}.`;
 
 /* Another result, with what it turns on. One that a conflict holds back has a name and no figure, so it is not read out as a sentence that could follow. */
 const result = (a, words) => (a.held ? `${altName(a)}: ${low(a.both)}. ${a.cite}.` : `${words} if ${a.if}. ${a.cite}.`);

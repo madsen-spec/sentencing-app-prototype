@@ -109,7 +109,8 @@ test('page one alone holds the charges, the urgent steps, what the figures assum
             ],
             score: 'a prior record score of 1 for each charge',
             table: [
-              'Longest sentence the law allows 20 years 32 years',
+              /* “the law allows” until December 30, 2026: a higher term stays possible, so the row does not call this one the limit [A02]. */
+              'Ordinary longest sentence 20 years 32 years Could be longer if earlier convictions for violence count, or if an earlier DUI case counts.',
               'Shortest sentence the law requires 90 days 90 days',
               'guideline range for the minimum 48 to 60 months 53 to 71 months',
               'fine $1,500 to $50,000 $1,500 to $50,000',
@@ -128,7 +129,7 @@ test('page one alone holds the charges, the urgent steps, what the figures assum
             ],
             score: 'a prior record score of 2 for each charge',
             table: [
-              'Longest sentence the law allows 20 years 45 years',
+              'Ordinary longest sentence 20 years 45 years',
               'Shortest sentence the law requires 90 days 90 days',
               'guideline range for the minimum 60 to 72 months 125 to 152 months',
               'fine $1,500 to $60,000 $1,500 to $60,000',
@@ -146,7 +147,7 @@ test('page one alone holds the charges, the urgent steps, what the figures assum
             ],
             score: 'a prior record score of 2 for each charge',
             table: [
-              'Longest sentence the law allows 20 years 25 years',
+              'Ordinary longest sentence 20 years 25 years',
               'Shortest sentence the law requires 90 days 90 days',
               'guideline range for the minimum 60 to 72 months 65 to 80 months',
               'fine $1,500 to $35,000 $1,500 to $35,000',
@@ -298,7 +299,9 @@ test('numbers that find no room on page one stand whole on the next page, with w
       'No offense date is entered.',
       HOME,
       'Sentences at the same time One after another',
-      'Longest sentence the law allows',
+      /* Both have an open fact that could bring a longer one. */
+      'Ordinary longest sentence',
+      'Could be longer if ',
       'Shortest sentence the law requires',
       'uideline range for the minimum',
       'ine',
@@ -331,7 +334,7 @@ test('no figure of the short table ever stands on another page than its heading,
         assert.doesNotMatch(p.join(' '), /in short, continued/);
         const page = p.find(t => t.includes(NUMBERS)),
           t = page.slice(page.indexOf(NUMBERS));
-        for (const w of [A01, HOME, 'Longest sentence', 'Shortest sentence the law requires', B06]) has(t, w, day);
+        for (const w of [A01, HOME, 'ongest sentence', 'Shortest sentence the law requires', B06]) has(t, w, day);
         assert.match(t, /[Ff]ine (?:Up to )?\$/);
       }
 });

@@ -1,7 +1,7 @@
 import { useMemo } from 'preact/hooks';
 import { ChevronRight, Plus } from 'lucide-preact';
 import { edit, set, state as live, useDraft, useHeld, useStore } from '../store.js';
-import { COUNT, DATES, DUI_ASKED, DUI_WHAT, DUI_WHY, EARLIER, HOW, UNKNOWN, YESNO } from '../questions.js';
+import { COUNT, DATES, DUI_ASKED, DUI_WHAT, DUI_WHY, EARLIER, HOW, UNKNOWN, YESNO, wordedFor } from '../questions.js';
 import { RECORDS } from '../paper.js';
 import {
   asksOf,
@@ -14,6 +14,7 @@ import {
   nb,
   newUid,
   questionsOf,
+  raisedOpen,
   splitDesc,
   wordsOf,
 } from '../model.js';
@@ -21,8 +22,9 @@ import { entry } from '../../engine/index.mjs';
 import { admissionNotes } from '../../engine/history.mjs';
 import { dayWords, noDay } from '../../engine/calendar.mjs';
 import { idsOf } from '../counts.js';
-import { lacksLaw } from '../currency.js';
-import { Cite, DraftSheet, Fold, Segmented, Switch, someOf } from '../ui.jsx';
+import { crossedDays, dayCheck, lacksLaw } from '../currency.js';
+import { isBlank } from '../draft.js';
+import { Cite, DraftSheet, Fold, Segmented, Switch, someOf, useNoDay } from '../ui.jsx';
 import { useStill } from './Facts.jsx';
 import { LaterDays, OwnDays, ownDays, putOwnDays } from './Days.jsx';
 
@@ -34,9 +36,10 @@ const TYPED = {
   level: { ok: /^0?\.\d{1,4}$/, mode: 'decimal', long: 7 },
   months: { ok: /^\d{1,3}(?:\.\d{1,2})?$/, mode: 'decimal', long: 6 },
 };
-/* One question. Not known is an answer of its own, and the first one every question has. */
-export function Question({ q, value, onChange }) {
+/* One question. Not known is an answer of its own, and the first one every question has. note: what has to be said about the day that was entered (dayCheck in currency.js). */
+export function Question({ q, value, onChange, note }) {
   const still = useStill(),
+    noDayYet = useNoDay(),
     head = (
       <span>
         <b>{q.label}</b>
@@ -83,6 +86,7 @@ export function Question({ q, value, onChange }) {
         {head}
         <input
           type={typed ? 'text' : 'date'}
+          {...(typed ? {} : noDayYet.look)}
           inputmode={typed ? typed.mode : undefined}
           maxLength={typed ? typed.long : undefined}
           placeholder={typed ? 'Not known' : undefined}
@@ -105,7 +109,13 @@ export function Question({ q, value, onChange }) {
   ) : (
     <>
       {field}
+      {noDayYet.said}
       <OddDay value={value} onClear={() => onChange('')} />
+      {note && (
+        <p class="when-odd" role="status">
+          {nb(note.text)}
+        </p>
+      )}
     </>
   );
 }
@@ -124,7 +134,12 @@ export function LawFacts({ v, onChange, mine, open, onFlip }) {
       <Fold level="h2" label="Facts that decide the law" sub={nb(someOf(names, 2, '; '))} open={open} onFlip={onFlip}>
         <div class="group pad">
           {own.map(a => (
-            <Question q={COUNT[a]} value={(v.charge.facts || {})[a] || ''} onChange={x => onChange({ [a]: x })} />
+            <Question
+              q={wordedFor(COUNT[a], raisedOpen(v))}
+              value={(v.charge.facts || {})[a] || ''}
+              note={a === 'offenseDate' && dayCheck((v.charge.facts || {})[a], s.current, v.uid || '')}
+              onChange={x => onChange({ [a]: x })}
+            />
           ))}
           {earlier.map(k => (
             <button type="button" class="switch-row ask-row to" onClick={() => setOpen(true)}>
@@ -150,6 +165,11 @@ export function LawFacts({ v, onChange, mine, open, onFlip }) {
   );
 }
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+/* “Yes” opens an empty record by itself, and that stands for an earlier matter nobody has described yet. Once the answer is taken back it says nothing. */
+const known = d => ({
+  ...d,
+  history: { ...d.history, list: d.history.list.filter(x => d.history[x.kind] === 'some' || !isBlank(x)) },
+});
 /* The facts about the case that reach every charge, on both sides. Nothing changes until Save. */
 export function HistorySheet({ onClose }) {
   const c = live.current,
@@ -176,6 +196,7 @@ export function HistorySheet({ onClose }) {
       title="Dates and earlier convictions"
       sub={c.offer ? 'For every charge, as filed and in the offer.' : 'For every charge in the case.'}
       draft="history-draft"
+      as={known}
       onClose={onClose}
       onSave={() =>
         edit(x => {
@@ -190,6 +211,7 @@ export function HistorySheet({ onClose }) {
           <Question
             q={{ kind: 'date', label, why }}
             value={d.dates[k]}
+            note={k === 'offense' && dayCheck(d.dates[k], next)}
             onChange={t =>
               change(x => {
                 x.dates[k] = t;
@@ -209,6 +231,7 @@ export function HistorySheet({ onClose }) {
       </div>
       <OwnDays
         c={c}
+        next={next}
         days={d.own || {}}
         onChange={(uid, t) =>
           change(x => {
@@ -370,6 +393,7 @@ function Earlier({ kind, h, setH, next }) {
                 t => put(x.id, { event: t }),
               )}
               {q('Does the person admit it?', YESNO, x.admitted || '', t => put(x.id, { admitted: t }))}
+              <CrossedDays id={x.id} next={next} />
               {left
                 .filter(n => n.ids.includes(x.id))
                 .map(n => (
@@ -504,6 +528,7 @@ function DuiMatters({ h, setH, next }) {
                   onChange={t => put(x.id, { [a.id]: t })}
                 />
               ))}
+              <CrossedDays id={x.id} next={next} />
             </div>
           ))}
           <button
@@ -578,6 +603,17 @@ export const OddDay = ({ value, onClear }) =>
       </button>
     </p>
   ) : null;
+/* Under the entries of one earlier matter whose days do not fit each other. Each of them is a real day, so its own field says nothing. Nothing is changed for anyone. */
+const CrossedDays = ({ id, next }) =>
+  crossedDays(next)
+    .filter(x => x.id === id)
+    .map(({ text }) => (
+      <p class="when-odd" role="status">
+        {nb(
+          `These days cannot all be right: ${text}. They count as not entered until they are corrected from the original document.`,
+        )}
+      </p>
+    ));
 export const historyLine = c => {
   const day = dayText,
     d = c.dates || {},

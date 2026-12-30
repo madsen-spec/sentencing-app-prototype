@@ -781,6 +781,8 @@ export function generalOn(e, given, facts, adjustments, family) {
         : '',
       /* theft: a yes here adds points only if no firearm was taken, and that is not entered. */
       theft,
+      /* limit: what the calculator says of a line that is about a weapon, such as § 5122: the weapon of the offense itself adds nothing. What was taken in a theft has a question and words of its own (weaponOn). */
+      limit: (x.id === 'dw' && /^(?:open|yes)$/.test(state) && !itemAsked(e) && a.dw.caveat) || '',
       basis: BASIS[basis] || '',
       that: x.that(v),
       sets,
@@ -1393,6 +1395,7 @@ export function unansweredNote(views, names) {
         ]),
     blank = told(g => !g.alleged && !g.waits),
     rest = told(g => g.alleged || !!g.waits),
+    alleged = told(g => g.alleged && !g.waits),
     theft = views.filter(v => (v.row.general || []).some(g => g.theft && g.state === 'open')).map(v => v.id);
   if (!blank.length && !rest.length) return null;
   return {
@@ -1407,6 +1410,10 @@ export function unansweredNote(views, names) {
         `Entered but not counted, because it is only alleged or a condition is still open: ${and(
           rest.map(x => x[1]),
         )}.`,
+      alleged.length &&
+        `A finding by the court would raise the gravity score: ${andThen(
+          alleged.map(([x]) => `${x.short} by ${x.adds}`),
+        )}.`,
       theft.length &&
         `No points are added for a weapon where a firearm was taken, and it is not entered what was taken on ${
           views.length > 1 ? names(theft) : 'this charge'
@@ -1418,6 +1425,21 @@ export function unansweredNote(views, names) {
     cite: '204 Pa. Code § 303a.3(b)(1), (5)',
     url: CODE('303a.3'),
   };
+}
+
+/* The limit on those points for the charges that are about a weapon. It stands beside the raise wherever one is announced or counted, because only the lawyer can say whether the weapon is the one of the offense. */
+export function limitNotes(views, names) {
+  const by = new Map();
+  for (const v of views)
+    for (const g of v.row.general || []) if (g.limit) by.set(g.limit, [...(by.get(g.limit) || []), v.id]);
+  return [...by].map(([limit, ids]) => ({
+    text: `${views.length > 1 ? `On ${names(ids)}, the` : 'The'} points for a deadly weapon ${limit.replace(
+      /^Does/,
+      'do',
+    )}`,
+    cite: '204 Pa. Code § 303a.3(b)(5)(i)',
+    url: CODE('303a.3'),
+  }));
 }
 
 /* ---- lines that look as if they took points, and take none ---- */

@@ -421,17 +421,32 @@ test('the app writes to the log in one place, sends nothing of a case, never tou
   const log = uses(/\bconsole\s*\./);
   assert.equal(log.length, 1, log.join('\n'));
   assert.match(log[0], /^platform\.js: export const log = \(where, e\)/);
-  /* Two requests, and neither carries anything. One, only in the public web version (review-19): which version is published at its own address. The other, since December 28, 2026: the empty intake form, a file of the app itself, on the way to a person's downloads. */
+  /* Three requests, and none carries anything. One, only in the public web version (review-19): which version is published at its own address. The other, since December 28, 2026: the empty intake form, a file of the app itself, on the way to a person's downloads. The third, since December 30, 2026: the texts of the statutes and their elements, 14 files of the app itself, one pair for each title of law. */
   assert.deepEqual(
     uses(/\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket|EventSource|navigator\.clipboard|execCommand/).sort(),
     [
       'form/Form.jsx: const r = await fetch(blank);',
+      "law/law-files.js: export const load = f => fetch(f).then(r => (r.ok ? r.json() : Promise.reject(Error(f + ' ' + r.status))));",
       "update.js: const r = await fetch('./version.json', { cache: 'no-store', signal: stop.signal });",
     ],
   );
   assert.match(
     fs.readFileSync('src/app/form/Form.jsx', 'utf8'),
     /^import blank from '\.\/Colloquy-Intake-PA01\.pdf\?url';$/m,
+  );
+  /* What is fetched there is a file from one of two lists that the build itself writes, never an address made of anything that was typed. */
+  assert.deepEqual(
+    uses(/^import .*law-files\.js|\bload\(files/).map(l => l.replace(/\s+/g, ' ')),
+    [
+      "law/load.js: import { load, parts, texts } from './law-files.js';",
+      'law/load.js: load(files[path]).catch(e => {',
+    ],
+  );
+  assert.equal(
+    fs
+      .readFileSync('src/app/law/law-files.js', 'utf8')
+      .match(/import\.meta\.glob\('[^']+', \{\s*query: '\?url&no-inline',/g).length,
+    2,
   );
   assert.match(fs.readFileSync('src/app/update.js', 'utf8'), /export function look\(\) \{\n  if \(!LOOKS\) return/);
   /* Each call of it passes fixed words. */

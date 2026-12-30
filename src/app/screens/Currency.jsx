@@ -4,7 +4,7 @@ import { cap, caseView, chargesOf, nb } from '../model.js';
 import { checked } from '../data.js';
 import { notice, version } from '../approval.js';
 import { STANDS, currencyOf, dayOfEvent, known, noticesFor, todayOf } from '../currency.js';
-import { ageLine, caseLines, lagLine } from '../paper.js';
+import { ageLine, caseLines, dayLines, lagLine } from '../paper.js';
 import { LOOKS, look, updateNotice, updateWords, useUpdate } from '../update.js';
 import { dayWords } from '../../engine/calendar.mjs';
 import { Cite, Fold, Sheet } from '../ui.jsx';
@@ -84,7 +84,7 @@ export function Currency({ onClose }) {
     today = todayOf(c),
     notices = noticesFor(c, updateNotice(update)),
     mine = v && v.live.length ? currencyOf(c, v) : null,
-    lines = mine ? caseLines(c, v) : [],
+    lines = mine ? [...dayLines(v), ...caseLines(c, v)] : [],
     ahead = T.changes.filter(x => x.date > today),
     since = T.changes.filter(x => x.date > checked && x.date <= today),
     past = T.changes.filter(x => x.date <= checked && x.date <= today).reverse(),

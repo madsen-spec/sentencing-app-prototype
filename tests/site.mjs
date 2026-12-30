@@ -900,6 +900,12 @@ test('tasks: all of them, one after another', async () => {
       await shut();
     }
   });
+  await step('law', async () => {
+    await p.locator('.detail [data-id=open-law]').click();
+    await p.locator('.offense-law .elements .pin').first().click();
+    assert.match(await said(p, '.offense-law .statute .charged'), /\w/);
+    await shut();
+  });
   await step('facts', async text => {
     await search(p, /“(.+?)[,.]?”/.exec(text)[1]);
     await p.locator('.results .line-main').first().click();

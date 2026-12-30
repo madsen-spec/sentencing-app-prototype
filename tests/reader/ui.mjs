@@ -673,7 +673,7 @@ test('missing quantity, missing grade, an unknown section, a cut row: nothing is
   await p.waitForFunction(() => document.querySelectorAll('.ci-match').length === 3);
   await close(p);
 });
-/* Until December 28, 2026, such a document was refused at the very end. Then it was asked for that a charge that is there twice is offered once. */
+/* Until December 28, 2026, such a document was refused at the very end. Now a charge that is there twice is offered once. */
 test('a page twice in a PDF: its charges are listed once and can be added', async () => {
   const p = await open();
   await start(p, 'Twice.pdf');
@@ -757,6 +757,92 @@ for (const f of ['Packet.pdf', 'Packet-scanned.pdf'])
     assert.deepEqual(await clean(p), CLEAN);
     await close(p);
   });
+test('a charge that somebody struck through is no row of the reader: the line is shown, and the page waits until a person looked at it', async () => {
+  const p = await open();
+  await start(p, 'Struck-line.pdf');
+  assert.match(await text(p, '.ci-foot'), /^1 charge, 2 counts/);
+  assert.match(
+    await text(p, '.ci-area'),
+    /^Look here Something is drawn or written by hand at this line of the list\. Compare it with the charges above\. If one that you want is missing, add it below\. 2 2706 \(a\)\(1\) 18 1 M1 I looked at it$/,
+  );
+  await btn(p, 'Matches the page').first().click();
+  assert.equal(await btn(p, /^I checked all of page/).isEnabled(), false, 'not before the line was looked at');
+  await btn(p, 'I looked at it').click();
+  assert.equal(await btn(p, /^I checked all of page/).isEnabled(), true);
+  await shot(p, '45-struck');
+  await btn(p, 'Looked at').click();
+  assert.equal(await btn(p, /^I checked all of page/).isEnabled(), false, 'taken back');
+  await btn(p, 'I looked at it').click();
+  await checkAll(p);
+  await match(p);
+  await confirm(p);
+  assert.equal(await charges(p), 2);
+  assert.deepEqual(await clean(p), CLEAN);
+  await close(p);
+});
+test('on the picture of the page a frame stands around its line and never runs through the words', async () => {
+  const p = await open();
+  await start(p, 'Several-lines.pdf');
+  await p.locator('.pv-mark').first().waitFor();
+  const inner = await p.locator('.pv-mark').evaluateAll(l =>
+    l.map(e => {
+      const page = e.offsetParent.getBoundingClientRect(),
+        r = e.getBoundingClientRect(),
+        line = parseFloat(getComputedStyle(e).borderTopWidth),
+        top = page.top + (parseFloat(e.style.top) / 100) * page.height,
+        low = top + (parseFloat(e.style.height) / 100) * page.height;
+      return [r.top + line <= top + 0.5, r.bottom - line >= low - 0.5];
+    }),
+  );
+  assert.ok(inner.length > 1, 'more than the frame of the charge that is open');
+  assert.deepEqual(
+    inner.filter(x => !x[0] || !x[1]),
+    [],
+  );
+  await close(p);
+});
+test('what somebody wrote beside a charge has to be looked at, and a charge that the docket sheet calls withdrawn needs an answer', async () => {
+  const p = await open();
+  await start(p, 'Packet-ended.pdf');
+  assert.match(await text(p, '.ci-foot'), /^2 charges, 3 counts/);
+  /* The writing beside the grade of the first charge. The page waits for it. */
+  assert.match(
+    await text(p, '.ci-area'),
+    /^Look here Something is drawn or written by hand at this charge\. Only the print was read: Simple Assault, .*M2/,
+  );
+  await btn(p, 'Matches the page').first().click();
+  await btn(p, 'Matches the page').first().click();
+  assert.equal(await btn(p, /^I checked all of page/).isEnabled(), false);
+  await btn(p, 'Show it').click();
+  await shot(p, '43-pen');
+  await btn(p, 'I looked at it').click();
+  await checkAll(p);
+  await p.locator('.ci-matches').waitFor();
+  /* Terroristic Threats: page 3 calls it withdrawn. */
+  const one = p.locator('.ci-match').nth(1),
+    tick = one.locator('.ci-tick input');
+  assert.match(
+    (await one.innerText()).replace(/\s+/g, ' '),
+    /The docket sheet, page 3, says “Withdrawn” for this charge\. If this charge is no longer open, skip it\./,
+  );
+  assert.equal(await p.getByText(/If this charge is no longer open/).count(), 1, 'the other charge goes on to trial');
+  await btn(p, /^Use the days? from the docket sheet/).click();
+  for (const g of await p.locator('.ci-match').all()) await g.locator('input[type=radio]').first().check();
+  await p.locator('.ci-match').first().locator('.ci-tick input').check();
+  assert.equal(await tick.isEnabled(), false);
+  await shot(p, '44-withdrawn');
+  await btn(p, 'It is still open').click();
+  await tick.check();
+  /* Taking it back takes the tick back as well. */
+  await btn(p, 'Take that back').click();
+  assert.deepEqual([await tick.isChecked(), await tick.isEnabled()], [false, false]);
+  await one.getByRole('button', { name: /^Skip/ }).click();
+  await p.waitForFunction(() => document.querySelectorAll('.ci-match').length === 1);
+  await confirm(p);
+  assert.equal(await charges(p), 2, 'two counts of the charge that is left');
+  assert.deepEqual(await clean(p), CLEAN);
+  await close(p);
+});
 test('skip: one tap on a closed row, for a whole page and in the last step, and it can come back', async () => {
   const p = await open(),
     skip = name => p.locator('.ci-skip').and(btn(p, name));
@@ -897,10 +983,21 @@ test('what a decision changed stands where it is seen, and the focus stays in vi
     await btn(p, 'Matches the page').click();
     assert.match(await text(p, '.ci-told'), /no longer the same as (one|others) in your list\. Check or skip/, at);
     const box = await p.locator('.ci-told p').boundingBox();
-    assert.ok(box.y >= 0 && box.y + box.height <= size[1] + 1, `${at}: the message is at ${box.y}, ${box.height} high`);
-    assert.equal(await inView(p, '.ci-told p'), true, at);
+    /* Changed by hand on December 30, 2026: the message also says which line stands for another charge now, so in the smallest window it is longer than the place for it. It starts in view, moves in itself to its end, and a charge stays free above it. */
+    const told = p.locator('.ci-told');
+    assert.ok(box.y >= 0 && box.y < size[1] - 60, `${at}: the message is at ${box.y}, ${box.height} high`);
+    if (box.y + box.height > size[1] + 1) {
+      assert.deepEqual([size[0], big], [320, 200], `${at}: the message has room for all of it`);
+      assert.ok(
+        await told.evaluate(e => (e.scrollTo(0, 9999), e.scrollTop + e.clientHeight >= e.scrollHeight - 1)),
+        at,
+      );
+    } else assert.equal(await inView(p, '.ci-told p'), true, at);
     await shot(p, `45-told-${size.join('x')}-${big}`);
-    await p.locator('.ci-row-head').first().click();
+    /* As a thumb does it: the head of the charge is moved to the top of the free place and tapped there. */
+    const head = p.locator('.ci-row-head').first();
+    await head.evaluate(e => e.scrollIntoView({ block: 'start' }));
+    await head.click({ position: { x: 60, y: 20 } });
     await btn(p, 'Change').first().press('Enter');
     await seen();
     await btn(p, 'Put back what was read').first().press('Enter');
@@ -951,6 +1048,9 @@ test('an attempt, a conspiracy and a charge that was withdrawn: what the docket 
   assert.match(await text(p, '.ci-match:nth-child(1)'), /The docket sheet, page 4, has an attempt\./);
   assert.match(await text(p, '.ci-match:nth-child(2)'), /says “Withdrawn” for this charge/);
   assert.match(await text(p, '.ci-match:nth-child(3)'), /as a conspiracy/);
+  /* Since December 29, 2026 a person answers first whether a charge is open that another page calls withdrawn. */
+  assert.equal(await p.locator('.ci-match').nth(1).locator('input[type=checkbox]').isDisabled(), true);
+  await btn(p, 'It is still open').click();
   await match(p);
   await confirm(p);
   assert.equal(await charges(p), 3);
@@ -1020,6 +1120,45 @@ test('a case is open: the charges go into a new one, the open one stays, and the
   await btn(p, 'Close').first().click();
   await btn(p, 'Close').last().click();
   assert.equal(await charges(p), 3);
+  await close(p);
+});
+/* A copy that was saved again has another fingerprint, and until December 30, 2026, nothing said that a case has its charges. */
+test('another file of a case that is saved: the last step names the case that has the same charges with the same days', async () => {
+  const p = await open(),
+    copy = Buffer.concat([fs.readFileSync(doc('Complaint.pdf')), Buffer.from('\n% saved again\n')]),
+    again = async () => {
+      await scan(p);
+      await p
+        .locator('dialog.ci-dialog input[type=file]')
+        .nth(1)
+        .setInputFiles({ name: 'Complaint (1).pdf', mimeType: 'application/pdf', buffer: copy });
+      await looked(p);
+      await read(p);
+      await checkAll(p);
+    };
+  await start(p, 'Complaint.pdf');
+  await checkAll(p);
+  await match(p);
+  assert.doesNotMatch(await text(p, '.ci-final'), /already/);
+  await confirm(p);
+  const n = await charges(p);
+  await again();
+  await p.locator('.ci-matches').waitFor();
+  assert.doesNotMatch(await text(p, '.ci-final'), /already/, 'before the lines and days are chosen');
+  await match(p);
+  assert.match(
+    await text(p, '.ci-final'),
+    /already has these charges with the same days\. If this is the same case, close this and open “.+” instead\. Adding the charges again makes a second case\./,
+  );
+  await btn(p, 'Close').first().click();
+  await btn(p, 'Close').last().click();
+  assert.equal(await charges(p), n);
+  /* Another day is another case, as far as the app can tell. */
+  await again();
+  await match(p, '2026-07-16');
+  assert.doesNotMatch(await text(p, '.ci-final'), /already/);
+  await btn(p, 'Close').first().click();
+  await btn(p, 'Close').last().click();
   await close(p);
 });
 test('Escape and Close ask before work is lost, and the window for issues opens over the scan', async () => {

@@ -92,7 +92,7 @@ const AGE_PROOF =
     'Whether two convictions came from separate criminal transactions is a different question from whether they exist. A judge has decided it until now. After Erlinger v. United States (U.S. 2024) it is unsettled whether a jury must.';
 
 /* A saved ruling and the answers that leave less possible than it counts (history.mjs). Either can be wrong, so no result that turns on earlier convictions is worked out, and the ordinary figures say that they are only that.
- * text: the whole notice, short: what stands in place of the minimum. */
+ * It speaks for its own section alone: a ruling under the other one can still set the figures. text: the whole notice, short: what stands in place of the minimum. */
 const COUNTED = { one: 'one qualifying conviction', two: 'two or more qualifying convictions' };
 const conflictOf = (h, section, limit) => ({
   section,
@@ -106,7 +106,7 @@ const conflictOf = (h, section, limit) => ({
       : h.most
       ? 'the convictions entered allow only one'
       : 'no conviction entered can count for this charge'
-  }. Check the dates and which charge the ruling covers. No repeat-offender figure or total for this charge is available until you resolve the conflict. If the ruling stands, the figures shown here are too low. ${
+  }. Check the dates and which charge the ruling covers. No repeat-offender figure or total under ${section} is available for this charge until you resolve the conflict. If the ruling stands, the figures shown here may be too low. ${
     h.most
       ? 'If a conviction is missing, add it.'
       : `If no earlier conviction counts, this charge has its ordinary maximum${
@@ -115,6 +115,9 @@ const conflictOf = (h, section, limit) => ({
   }`,
   short: `Held back. A saved court ruling conflicts with the earlier convictions entered, so no ${section} minimum is shown.`,
 });
+
+/* Why the entered ones do not count, each reason once (history.mjs, counts). */
+const whyNot = h => [...new Set((h.left || []).map(l => ' ' + l.why))].join('');
 
 /* a: Limits, the engine's own limits. row and info: one charge. */
 export function branchesOf(a, row, info, cov, tier) {
@@ -166,7 +169,7 @@ export function branchesOf(a, row, info, cov, tier) {
           ? 'You entered that the court ruled out § 9714.'
           : h.said === 'none'
           ? 'You answered that there is no earlier conviction for a crime of violence.'
-          : 'No earlier conviction that you entered counts under § 9714.',
+          : 'No earlier conviction that you entered counts under § 9714.' + whyNot(h),
         cite: P9714.cite,
       });
     const one = h.can.includes(1),
@@ -265,7 +268,7 @@ export function branchesOf(a, row, info, cov, tier) {
           ? 'You entered that the court ruled out § 9718.2.'
           : h.said === 'none'
           ? 'You answered that there is no earlier conviction for an offense listed in § 9799.14.'
-          : 'No earlier conviction that you entered counts under § 9718.2.',
+          : 'No earlier conviction that you entered counts under § 9718.2.' + whyNot(h),
         cite: '42 Pa.C.S. § 9718.2(a)',
       });
     if (one)

@@ -23,6 +23,7 @@ export const releasePrint = root => {
     output: ofFiles(root, [
       ...under(root, 'src/app', /./),
       ...under(root, 'content', /\.json$/).filter(f => f !== 'content/approval.json'),
+      ...under(root, 'statutes', /\.json$/),
     ]),
   };
   return { ...parts, all: print(parts) };

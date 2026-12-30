@@ -235,9 +235,13 @@ test('a merged count carries no probation, so the ordinary review date of the ot
 test('a merged count keeps every consequence of the conviction', () => {
   const ids = outcome =>
       M.caseView(caseOf([charge(THEFT), { ...charge(SIMPLE, { dv: 'yes' }), outcome }]))
-        /* A rule that adds up the terms of every sentence (total) has one term less. */
+        /* A rule that adds up the terms of every sentence (total) has one term less. Whether two charges merge is no consequence of a conviction, and it is no open question any more once the only other charge is marked as merged (changed by hand on December 29, 2026). */
         .consequences.filter(
-          m => m.rule.subject !== 'probation-review' && !m.rule.total && m.each.some(e => e.id === 2),
+          m =>
+            m.rule.subject !== 'probation-review' &&
+            m.rule.id !== 'merger-general' &&
+            !m.rule.total &&
+            m.each.some(e => e.id === 2),
         )
         .map(m => m.rule.id),
     kept = ids('merged');

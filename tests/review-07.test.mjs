@@ -295,8 +295,10 @@ test('a second offense with an unseen record is open, and a record that shows an
 });
 
 /* ---- ten years ---- */
-const since = (completed, offense) => {
-  const l = raised(one(SECOND, h1({ completed, convicted: '2026-04-14', sentenced: '2026-04-14' }), on(offense)));
+const since = (completed, offense, o) => {
+  const l = raised(
+    one(SECOND, h1({ completed, convicted: '2026-04-14', sentenced: '2026-04-14' }), { ...on(offense), ...o }),
+  );
   return l.length ? l[0].status : 'none';
 };
 test('the ten years run from the end of the diversion program: inside, on the day, and one day later', () => {
@@ -324,9 +326,11 @@ test('the ten years are counted back from the offense, and where their last day 
   assert.equal(since('2016-05-12', '2026-05-14'), 'none');
   assert.equal(since('2016-05-16', '2026-05-16'), 'fits');
   assert.equal(since('2016-05-16', '2026-05-18'), 'none');
-  assert.equal(since('2018-03-01', '2028-02-29'), 'fits');
-  assert.equal(since('2018-02-28', '2028-02-29'), 'open');
-  assert.equal(since('2018-02-27', '2028-02-29'), 'none');
+  /* This offense is of February 2028. A day that is still to come is no day of an offense, so today stands after it here. */
+  const then = { now: '2028-03-01T09:00' };
+  assert.equal(since('2018-03-01', '2028-02-29', then), 'fits');
+  assert.equal(since('2018-02-28', '2028-02-29', then), 'open');
+  assert.equal(since('2018-02-27', '2028-02-29', then), 'none');
 });
 
 /* ---- Act 58 ---- */

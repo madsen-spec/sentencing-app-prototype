@@ -7,7 +7,8 @@ export function Readings({ v, onUse, onFix }) {
   if (!isHeld(v)) return null;
   const all = v.readings;
   if (all.length < 2)
-    return (
+    /* The button opens the earlier DUI matters. The alcohol level and the question about it stand on the charge page itself. */
+    return !v.row.none.history ? null : (
       <p class="foot">
         <button type="button" class="link" onClick={onFix}>
           Correct the entries

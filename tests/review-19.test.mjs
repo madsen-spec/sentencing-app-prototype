@@ -513,7 +513,9 @@ test('the fee for child victims goes by the conviction or by the day of acceptan
   const id = 'cost-child-victim',
     /* § 3121(a)(1) stands in 42 Pa.C.S. § 9799.14, which § 2 of the act names. */
     lineOf = M.getIndex().list.find(e => /§ 3121\(a\)\(1\)/.test(e.cite)).id,
-    at = dates => ruleOf(M.caseView(caseOf([charge(lineOf)], { dates })), id);
+    at = dates => ruleOf(M.caseView(caseOf([charge(lineOf)], { dates })), id),
+    /* The offenses below are of April 2027. A day that is still to come is no day of an offense, so today stands after them here. What the act says for each day is the same. */
+    since = dates => ruleOf(M.caseView(caseOf([charge(lineOf)], { dates, now: '2027-06-02T09:00' })), id);
   assert.ok(at({}), 'a blank day shows the rule with its condition');
   assert.equal(at({ hearing: '2027-04-19', sentencing: '2027-04-19' }), undefined);
   /* A plea before that day and a sentence on or after it: the act does not say. */
@@ -524,13 +526,13 @@ test('the fee for child victims goes by the conviction or by the day of acceptan
   );
   assert.ok(at({ hearing: '2027-04-19' }), 'the day of sentencing is still open');
   /* Every event on or after the day: nothing is left to wait for. The text was read before that day, so the page asks to confirm it. */
-  const on = at({ hearing: '2027-04-20', sentencing: '2027-06-01', offense: '2027-04-20' });
+  const on = since({ hearing: '2027-04-20', sentencing: '2027-06-01', offense: '2027-04-20' });
   assert.deepEqual([on.status, on.change.state], ['yes', 'ahead']);
   assert.match(on.change.text, /read before that day\. Confirm it/);
-  assert.equal(at({ hearing: '2027-04-20', sentencing: '2027-06-01', offense: '2027-04-19' }).status, 'review');
+  assert.equal(since({ hearing: '2027-04-20', sentencing: '2027-06-01', offense: '2027-04-19' }).status, 'review');
   assert.equal(at({ program: '2027-04-19' }), undefined, 'accepted before that day');
-  assert.ok(at({ program: '2027-04-20', offense: '2027-04-20' }));
-  assert.equal(at({ program: '2027-04-20', offense: '2027-04-01' }).status, 'review');
+  assert.ok(since({ program: '2027-04-20', offense: '2027-04-20' }));
+  assert.equal(since({ program: '2027-04-20', offense: '2027-04-01' }).status, 'review');
   /* The day of sentencing alone decides nothing here. */
   assert.ok(at({ sentencing: '2027-01-05' }));
   /* One of the two days is enough, so a report asks for the one or the other and names the fee once. */
@@ -739,6 +741,8 @@ test('a change that touches no output marks nothing', async () => {
   assert.ok(idle.length >= 8);
   const s = caseOf([charge(2034, { restoration: '2026-12-01' }), line('L0124')], {
       dates: { offense: '2028-05-01', sentencing: '2026-12-01' },
+      /* Today stands after the offense, or neither charge would have figures. */
+      now: '2028-05-02T09:00',
     }),
     touched = new Set(currencyOf(s, M.caseView(s)).touching.map(t => t.change.id));
   for (const c of idle) assert.ok(!touched.has(c.id), c.id);

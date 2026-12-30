@@ -14,6 +14,7 @@ This page describes a test version of an app and asks for a critical review of i
 | Rules | [review/rules](@/review/rules/) | All {{rules}} rules on what follows a conviction, word for word, with their sources. A rule that several boards share is printed once |
 | Rules to check first | [review/rules/check](@/review/rules/check/) | A short list of rules, for a reader who can check only some of them |
 | Listing | [review/offenses-draft.csv](@/review/offenses-draft.csv) | All {{lines}} charge lines: grade, score, maximum, fine, mandatory minimum and the range at each prior record score. The codes are explained below this table |
+| Statutes and elements | [elements of Title 18](@/code/content/elements/18.json.txt), [text of Title 18](@/code/statutes/18.json.txt) | What the window behind each charge shows, as data. [The code index](@/code/) has the files for the other titles |
 | Code | [code](@/code/) | The app’s source files as plain text |
 | Sample reports | [Short report](@/samples/short-report.pdf), [Full report](@/samples/full-report.pdf), [Client summary](@/samples/client-summary.pdf) | The three PDFs the app makes, for one made-up case: aggravated assault, a second DUI and retail theft, with a prior record score of 1. That case is not among the screens or the worked examples |
 | Made-up papers | [Complaint](@/samples/made-up-complaint.pdf), [filled intake form](@/samples/made-up-intake-form.pdf) | Trying the two readers without a real paper. The empty form is in the app |
@@ -29,6 +30,7 @@ Colloquy is meant to be one app for iPhone, iPad and Android, for a lawyer in cr
 
 - be quick enough to use in court, and deep enough to prepare a case and advise a client;
 - give the guideline range, the statutory maximum, any mandatory minimum and the fine;
+- show the statute behind each charge, and what has to be proved, element by element;
 - say what a conviction does beyond the sentence, such as firearm bans, license suspension, professional licenses and immigration;
 - take the charges from a complaint or from an intake form, once a person has checked them against the page;
 - put all of it in a report;
@@ -44,25 +46,70 @@ This web version runs the same code as the phone app. The iPhone and Android pro
 - Two lines of the published Code are left out. They are a first and a later offense of retail sale of a product containing ephedrine, 35 P.S. § 780-113(a)(40). The Commission’s corrections take them off the listing.
 - The listing also has lines from two other Commission lists: newly enacted offenses, dated September 22, 2026, and a reference list of offenses with an omnibus score. The Commission says that neither list should be used in official court communications, and the app says so on each of those lines.
 - The Commission documents that were used are named at the top of [src/data/offenses.json](@/code/src/data/offenses.json.txt).
-- The app has a few entries of its own for offenses that are not on the listing: a willful failure to give the 72-hour notice in 23 Pa.C.S. § 6344.3, Medicaid provider fraud in 62 P.S. § 1407, contempt of a protection order, unlawful towing in 18 Pa.C.S. § 7332, and some summary offenses (harassment, a first retail theft under $150, disorderly conduct, underage alcohol, careless and reckless driving, an open container, driving while suspended). A score on one of these is the default for an unlisted offense and is marked provisional. Summary offenses and contempt have no guideline range. Towing has its fines alone, because the statute names no grade and no jail term.
+- The app has a few entries of its own for offenses that are not on the listing: a willful failure to give the 72-hour notice in 23 Pa.C.S. § 6344.3, Medicaid provider fraud in 62 P.S. § 1407, contempt of a protection order, unlawful towing in 18 Pa.C.S. § 7332, promoting prostitution by compulsion or with a person in the defendant’s family or care in 18 Pa.C.S. § 3027(a)(5) to (9), and some summary offenses (harassment, a first retail theft under $150, disorderly conduct, underage alcohol, careless and reckless driving, an open container, driving while suspended). A score on one of these is the default for an unlisted offense and is marked provisional. Summary offenses and contempt have no guideline range. Towing has its fines alone, because the statute names no grade and no jail term.
+- Each charge line opens the full text of its statute and a breakdown of the offense into its elements: {{breakdowns}} breakdowns and {{sections}} sections, copied on December 30, 2026 from the General Assembly’s site. The breakdowns are drafts by an AI tool.
 - Not covered: all other summary offenses, juvenile cases, federal and out-of-state charges, and offenses before 2024.
 - The app does not decide whether offenses merge, does not recommend a sentence and does not predict what a judge will do. Where DUI counts may come from one drive, it asks, and shows the totals both ways until that is answered.
 - Pennsylvania acts of 2026 were read through No. 119, dated November 23, 2026. A later act is not in the app. These pages do not list the acts that were read.
 - The sources cited for the rules were opened and read while the rules were drafted, nearly all of them on or before {{checked}}. [The rules index](@/review/rules/) states any exceptions, and says what each area leaves out. The app has the same list under Guide, Sources and limits.
 
+## What changed since 0.4.1
+
+0.4.1 stood at this address from the early morning of December 29, 2026 until December 30. Unlike 0.3.0, 0.4.0 and 0.4.1, this version shows other figures in some cases, so look again at any case that you worked out in an earlier one. A case kept in an earlier version opens here, and nothing in it is lost. If a figure or a rule in it changed, a window named “The rules have changed” opens. It shows each changed figure before and now. A changed rule it may only mention. Until you accept the new results, the app makes no report of that case and does not open Court view. A warning that is only new, such as one about a day or a late notice, stands on the pages and opens no window. The one exception is the warning that a merged charge is graver than the one that stays. “Facts checked against the record” turns itself off, so that a person looks again.
+
+If you used an earlier version in this browser, open the app once with a connection, close every window of it, and open it again. Until then a reload with a slow or missing connection can bring the earlier version back, with its figures.
+
+New:
+
+- **Elements and full statute.** One new row on each charge opens a window with two views. Elements says what the Commonwealth has to prove, one line for each element, with the state of mind marked, and what sets the grade. Some offenses have notes on court decisions. Full statute has the whole section as the General Assembly prints it, and opens at the subsection that is charged. Every line of a breakdown leads to the words it rests on. After the first use it works with no connection.
+- **Nothing you typed is lost without a question.** In 0.4.1 the cross, Cancel, Escape, a tap beside a sheet, a swipe and Back threw away what was typed there. Now the app asks: Discard, Stay or Save.
+
+Figures and results that can differ from 0.4.1:
+
+- **The order of entry.** Where one repeat-offender term of 25 years could go on either of two counts, the lowest and the highest combined result stand side by side. In 0.4.1 the count with the shortest maximum got the term, and of equal ones the count that was entered first.
+- **A court ruling on earlier convictions.** Once it is entered, the minimum that it brings, 10 or 25 years, stands as the mandatory minimum on every page. In 0.4.1 the charge still said there that it depends on the facts. Where the ruling also brings a longer maximum, such as “50 years or more,” that stands beside the ordinary one.
+- **A DUI outside its line.** If the alcohol level entered does not fit the DUI line that was charged, that charge has no figure until you correct the level, choose another line, or answer that the record supports this one.
+- **Three or more drives sentenced on one day.** The result can turn on which DUI comes first, and 0.4.1 worked out only the order of entry. Now the app names the order behind each result. With three or four drives it shows the orders with the lowest and the highest maximum, mandatory jail term and range. With more it shows two orders. It says where another order can give other figures.
+- **Days that cannot all be right.** If the days of an earlier case contradict each other, such as a sentence before the conviction, the app names them and treats them as not entered. A DUI whose level turns on that case shows no figure until they are corrected. In such a case 0.4.1 could tell the client that at least 90 days follow.
+- **An earlier DUI.** A blank day of sentence no longer closes the question whether the earlier DUI lies within ten years, and an earlier homicide by vehicle while DUI that was left behind the answer No is no longer read. In both cases 0.4.1 could show no figure.
+- **The score sheet and a DUI.** An earlier DUI on the sheet is left out of the score of a new DUI charge, and the other charges keep the full score, in whatever order you work. In 0.4.1 the order could give the DUI a score that was too high, or the other charges one that was too low. A score that was kept in an earlier case stays as it was, so work it out again there.
+- **The day of the offense.** A day that is still to come brings no figure, and the totals leave that charge out. Where the day lies after the arrest, the plea or the sentence, the figures stay, and the app names both days and asks you to check them. A missing day is named beside the figures in more places, such as Court view.
+- **A merged charge that is graver.** If you mark a charge as merged although its grade, its maximum or its score is higher than that of the charge that stays, the app says so. For a higher grade or maximum it says that the totals may be too low. For a higher score alone it says that the totals do not use its range, and that it is open which range applies.
+- **Repeat drug offenses.** At a prior record score of 1, 2 or 3, 63 lines under 35 P.S. § 780-115 also show one or two lower ranges, because it is open whether the earlier drug conviction that doubled the maximum also counts in the score.
+- **Firearms, 18 Pa.C.S. § 6105.** After an earlier § 6105 conviction, the lower range without the conviction behind the ban now also shows at a score of 4, and after you answer that the score already leaves out the conviction that raised the charge.
+- **Promoting prostitution, 18 Pa.C.S. § 3027.** Where compulsion, or a person in the defendant’s family or care, makes it a felony, the prior offense group is marked open, 2 or 3. Where family points apply as well, two ranges show, because it is open whether those points count again. For a day before September 18, 2026 the section now has no figure, whatever was answered. Here and in § 5902 the fine can reach twice a proven gain.
+- **Registration.** Registration for life because of another conviction is no longer named where that conviction came after the offense.
+
+Notices, reports and the client summary:
+
+- **A notice that was given late.** Once the day of a 72-hour notice was entered, 0.4.1 could drop the notice from the client summary, even if it was late or its proof was missing. Now it stays and says what to do. Until a plea or a verdict is entered, the app also says that one can start another 72 hours.
+- **The report to a licensing board.** The row of each state board that you choose under About the defendant starts with the report that is due within 30 days.
+- **A fact that nobody has confirmed.** A weapon, a school zone, a gang or a relationship without a source reads “if established,” with the range without it.
+- **What the client reads.** “Longest sentence the law allows” became “Ordinary longest sentence” wherever the app shows a result with a longer one. Beside an offer, the client no longer gets the two ranges of a DUI after an earlier conviction under § 3802(h)(1), and reads that it is not settled which one applies. For an open score the client reads the usual range and the lowest one, with its condition.
+- **Open points.** The preview before a PDF, Court view and the Matrix name more of the open facts that can change a figure. If a deadly weapon is only alleged, the app says what a finding by the court would add.
+
+Scan or Import Charges:
+
+- **An added count.** Where an information or a docket sheet lists one more count of an offense than the complaint, that count is a charge of its own, and a person checks it. 0.4.1 put it with the first count.
+- **Outcomes.** If another page says “Withdrawn” or “Guilty” for a charge, the charge goes into the case only after a person says “It is still open.” Outcomes are noticed in more places, such as the list of dispositions on a Common Pleas docket sheet.
+- **Several counts of one offense.** The app compares the act, the person, the number and the day that are printed around each count, and says so where a line can be either of two. This needs a PDF with its own text. In a photo or a scan it has only the rows.
+- **Marks by hand.** Where something is drawn or written by hand at a charge, or over a line of the list, on a PDF with its own text, a person has to look before the page can be finished. Writing elsewhere on the page can go unnoticed. The app does not read the handwriting. In a photo or a scan it does not see such marks.
+- **Missing and mixed pages.** The app names the pages of a paper that are not in the file. A page that belongs to two cases waits for a person.
+- **The reader files come over once more,** about 119 MB for a complaint and 23 MB for the form, also in a browser that kept those of 0.4.1. The reader is still Charge Reader 1.8.1.
+
 ## What changed since 0.4.0
 
-0.4.0 stood at this address before, from the afternoon of December 28, 2026. No rule, figure or source changed since then. A case kept in 0.4.0 opens here as it was. Only “Facts checked against the record” turns itself off with a new version, so that a person looks again. The files of the two readers are the same, so a browser that kept them does not fetch them again. If you used an earlier version in this browser, close every window of the app once, so that the new version takes over.
+0.4.0 stood at this address from the afternoon of December 28, 2026 until the next morning, before 0.4.1. No rule, figure or source changed from one to the other.
 
-- **Each charge once.** One PDF can hold a complaint, a hearing notice and a docket sheet that print the same charges. 0.4.0 listed the same charge again for each paper, and in the end could add none of them. Now a charge is listed once, and the pages that print it again are named beside it. Separate counts of one offense stay separate charges. Papers whose OTNs, or two docket numbers of one court, clearly differ stay apart. Where the app is not sure, it asks on that page.
+- **Each charge once.** One PDF can hold a complaint, a hearing notice and a docket sheet that print the same charges. 0.4.0 listed the same charge again for each paper, and in the end could add none of them. Since 0.4.1 a charge is listed once, and the pages that print it again are named beside it. Separate counts of one offense stay separate charges. Papers whose OTNs, or two docket numbers of one court, clearly differ stay apart. Where the app is not sure, it asks on that page.
 - **Skip in one tap.** A charge, or all charges of a page that are not checked yet, can be skipped with no reason asked. A skipped charge can be taken back.
-- **A docket sheet by itself.** It can be read without a complaint, which 0.4.0 refused. What it says about a charge, such as “Withdrawn” or “Held for Court,” is shown beside the charge, and a person decides.
+- **A docket sheet by itself.** It can be read without a complaint, which 0.4.0 refused. What it says about a charge, such as “Withdrawn” or “Held for Court,” is shown beside the charge.
 - **Attempts and conspiracies.** An attempt, a solicitation or a conspiracy on the pages can now go into the case. Where the page gives only § 901, 902 or 903, a person says which offense stands behind it. 0.4.0 left these to be added by hand.
 - **About the defendant.** The app asks “Is the person a U.S. citizen?” with Yes, No and Unsure. Unsure brings the immigration rules, as No does. An answer to the older question, “Not a U.S. citizen, or not sure,” still counts, and the app asks which of the two it was. The questions on the sheriff’s notice and on the custody form now say what each one means and what is due by it. The gun bans that come from the person stand in a list, each with its section.
 
 ## What changed since 0.3.0
 
-0.3.0 stood at this address from the evening of December 27, 2026 until the next afternoon, before 0.4.0. No rule, figure or source changed since then. A case kept in 0.3.0 opens here as it was.
+0.3.0 stood at this address from the evening of December 27, 2026 until the next afternoon, before 0.4.0. No rule, figure or source changed from one to the other.
 
 - **Simpler screens.** Each screen leads with the answer, what is still open and what to do next. The longer lists, explanations and sources stand behind buttons that say what they hold. Nothing was taken out. A search with many results asks one question first, and “Not known. Show all” skips it.
 - **Scan or Import Charges.** The app reads the charges from photos or a PDF of a criminal complaint. The reader is Charge Reader 1.8.1. It shows every row beside the place on the page it came from. A person confirms or skips each row and picks its line, and only then do the charges go into a new or empty case, all at once. Undo takes them back.
@@ -107,25 +154,40 @@ The first test version, 0.1.1, is still at [its old address]({{first}}). A revie
 - **Keeping and erasing.** New work stays in its window until someone chooses Keep. Two windows cannot overwrite each other in silence. The app checks an erasure before it reports one.
 - **The reports.** Page one holds the answer and what it rests on. Every page names the side and the version and says that it is a test. Before a PDF is made, the app shows what will be in it. The client summary can be saved here to look at, but not shared.
 
-Known to be wrong, and not repaired yet:
+## What is wrong, open or unfinished in this version
 
-- **Two counts with the same maximum.** Where a repeat-offender term of 25 years could go on either of two counts, the app puts it on the one that was entered first. So the order of entry can change the combined minimum. In one made-up case the consecutive minimum is 31 years or 26. Which count should carry the term is a question for an attorney.
-- **A notice that was given late.** Once the day of a 72-hour or childcare notice is entered, the client summary can leave the notice out, even if it was late or its proof is missing.
-- **The day of the offense.** A day in the future, or after the arrest, brings figures and no warning.
+Known to be open, although the app shows a figure:
+
+- **A refused test in a DUI case.** The lines for a refusal show the least that 75 Pa.C.S. § 3804(c) sets for one: 72 hours, 90 days or one year in jail, by the number of the offense. The client summary gives it as settled. The app does not ask which test was refused, breath or blood, and whether there was a warrant. Whether that minimum applies can turn on that. The lawyer’s pages say only that the figures assume the refusal that § 3804(c) describes.
+- **A first DUI.** On a line for a first offense the client summary still says “Longest sentence the law allows,” although an earlier DUI or a passenger under 18 can bring a longer one. The lawyer’s pages name both.
+- **The day of the offense.** With no day, the figures assume an offense on or after January 1, 2024. With a day after the arrest, the plea or the sentence, they use it as it was entered. In both cases the app says so, and still shows them.
+- **Lines that the Commission corrected.** On 58 lines the published Code and the Commission’s correction differ: on 40 in the gravity score and on 22 in the grade and the prior offense group, four of them in both. The figures follow the correction alone. The charge names both and asks which one the court will use. The client summary does not.
+- **A charge that cannot be calculated beside one that was withdrawn.** If the only charge left has a day outside the app, such as one still to come, the list of consequences reads “None found.” That does not mean that the app looked at that charge.
+- **A case kept in 0.4.1.** In the window “The rules have changed,” some older totals do not say whether they are a minimum or a maximum.
+- **The 25-year term.** Which of several counts carries it is a question for an attorney. The app shows the lowest and the highest result.
+- **A notice.** When exactly a 72-hour notice counts as given is not settled either.
+
+Known about the statutes and the elements:
+
+- No attorney has approved any breakdown. A program compared each quoted passage with the statute. That shows that the words stand there, not that a breakdown is complete or right.
+- 77 notes on court decisions stand under 171 offenses. No citator was used, and most of them, 61 of 77, link to copies on sites that are not a court’s own. The other breakdowns have none, which does not mean that there is no decision.
+- Nine sections could be read only on the page of the whole title, not on their own page: 18 Pa.C.S. §§ 2806, 2810, 3018, 3019, 3218, 5560, 5561 and 6308.1, and 42 Pa.C.S. § 9712.
+- Some charge lines do not fit the statute as it reads today, because the Commission’s listing is older. Section 5902(b) of Title 18, repealed on September 18, 2026, is one. The window then shows the older words, or says that the grade is not in the text. For eight older lines it has only today’s text, and says so.
 
 Known to be unfinished:
 
 - The readers were tested with made-up papers alone, on a computer. The handwriting in those tests was drawn with a typeface that looks like handwriting. Nobody has tried a real complaint, a real hand or a phone’s camera. A reader can miss a row or read a wrong figure, and the check beside the page is there for that.
+- On the smallest phones, and with type at twice its size, the range in Court view can stand partly below the first screen, because two lines at the top belong to the test.
 - In Court view the totals come after the charges, one press away. The screens do not name the version beside each number, as the reports do.
 - The PDFs have tags for headings, tables and reading order, and each report can be read as a page in the app. Nobody has tried either with a screen reader. Do not count them as accessible.
-- There is no place yet for a dated list of earlier convictions, for the waiver of a bar to restrictive probation, or for a date that is in dispute.
+- There is no place yet for a dated list of the convictions behind the prior record score, for the waiver of a bar to restrictive probation, or for a date that is in dispute.
 - On a tablet, the letter of the sentence level can touch the figures in the widest cells of the matrix.
-- Many points of law wait for an attorney’s decision. Where one is open, the app is meant to say so or to show both results. A place where it does neither is worth a report.
+- Many points of law wait for an attorney’s decision. No attorney has read what changed in this version. Where one is open, the app is meant to say so or to show both results. A place where it does neither is worth a report.
 
 ## How to review it
 
 1. **If you can run a web page,** open [the app](@/app/) and do the tasks on [the start page](@/#try). Then read on.
-2. **If you cannot,** read [the screens](@/review/screens/) in order. They follow one case from the first search through a plea colloquy and an offer, then show the Matrix, the Guide and the two readers. Then read one worked example from start to finish. [Three counts](@/review/cases/three-counts/) shows the most.
+2. **If you cannot,** read [the screens](@/review/screens/) in order. They follow one case from the first search through the window with the elements and the statute, a plea colloquy and an offer, then show the Matrix, the Guide and the two readers. Then read one worked example from start to finish. [Three counts](@/review/cases/three-counts/) shows the most.
 3. **To check the law,** start with [the rules to check first](@/review/rules/check/) and with examples from the table below. Open the official source for each figure or rule and compare it digit by digit. Each example page says what to check, and where.
 4. **To review the code,** start with the map below, then [the code index](@/code/).
 5. **If you reviewed the first version,** go back to each point you raised then. Say whether it is repaired, repaired in part, or still there, and what you checked.
@@ -194,7 +256,8 @@ It is a small Preact app built with Vite and wrapped for phones with Capacitor. 
 | [src/engine/branches.mjs](@/code/src/engine/branches.mjs.txt) and [scenarios.mjs](@/code/src/engine/scenarios.mjs.txt) | The other results that an open fact leaves, for a charge and for the totals |
 | [src/engine/consequences.mjs](@/code/src/engine/consequences.mjs.txt) | How a conviction is matched to the rules. Its first comment defines a rule |
 | [src/engine/answers.mjs](@/code/src/engine/answers.mjs.txt) | What an answer in the app does to a rule that waits for it |
-| [src/app/screens/Case.jsx](@/code/src/app/screens/Case.jsx.txt) | The largest screen |
+| [src/app/law/law.mjs](@/code/src/app/law/law.mjs.txt) and [LawSheet.jsx](@/code/src/app/law/LawSheet.jsx.txt) | How a citation finds its statute and its elements, and the window that shows them. The texts are in statutes/ and content/elements/ |
+| [src/app/screens/Case.jsx](@/code/src/app/screens/Case.jsx.txt) | The screen of a whole case: its parts in order |
 | [src/app/report.js](@/code/src/app/report.js.txt) | The PDF reports |
 | [src/app/keeping.js](@/code/src/app/keeping.js.txt) | What stays in the window, what is kept on the device, and how it is erased |
 | [src/app/merge.js](@/code/src/app/merge.js.txt) | What happens when two windows change one case |
@@ -213,6 +276,7 @@ Tested by programs:
 - The figures, the matching of rules, totals, offers, search and the plain-words summary.
 - The app’s copy of the matrix, cell by cell, against a second copy typed from the printed one.
 - Points of the December 24, 2026 review, with figures worked out by hand from the statutes and the matrix, not copied from the app.
+- Each quoted passage of the {{breakdowns}} breakdowns, letter by letter against the statute, and that every charge line leads to one.
 - The layout of the reports, for sample cases and for 24 lines spread over the listing.
 - What one conviction does to the sealing of another, against a second reading of the same statutes written separately, on 4,000 random cases of two to four counts.
 - The main flows in WebKit, the engine on iPhone and iPad, and in Chromium, the engine on Android. That includes two windows open on one case, a browser that refuses to store or erase, and work with no connection.
@@ -240,6 +304,8 @@ In the app, a note or a rule says that each of these is open or turns on a fact.
 - How a past ARD counts in a later DUI.
 - Whether a jury must find the facts behind the longer repeat-offender terms in 42 Pa.C.S. §§ 9714 and 9718.2, after Erlinger v. United States, 602 U.S. 821 (2024).
 - Which DUI counts from one drive merge for sentencing.
+- Whether an earlier drug conviction that doubles the maximum under 35 P.S. § 780-115 also counts in the prior record score of the same charge.
+- Whether family points count beside compulsion in 18 Pa.C.S. § 3027, and which prior offense group applies there.
 - When three kinds of old cases can be sealed: a drug felony without a grade, a drug conviction with another offense beside it, and a first possession beside indecent exposure.
 
 ## Questions to answer
@@ -248,14 +314,15 @@ In the app, a note or a rule says that each of these is open or turns on a fact.
 2. **In court.** Is Court view fast and legible enough to answer a judge’s question? What should be removed from it?
 3. **The case.** Are the totals right, and is it clear which figure is which?
 4. **The law.** Which figures or rules are wrong, out of date or overstated? Which consequences are missing that a careful Pennsylvania defense lawyer would expect?
-5. **Honesty.** Does any screen say more than the law supports? Are Applies, Depends and Review used correctly? Is it clear enough that this is a draft?
-6. **The client summary.** Is it plain, accurate and kind? Could it lead a client to a wrong decision?
-7. **The amount.** Does the app show too much? What could go one level down?
-8. **The design.** Are the order, spacing, type, color and movement clear and consistent? What looks unfinished?
-9. **Access.** What would fail a person using VoiceOver, large text or one hand?
-10. **The code.** Is it correct, clear and safe to change? Where would a change in the law be hard to make, and what is not tested that should be?
-11. **The readers.** Could anyone take a misread charge for a checked one? Is the check quick enough to be done with care?
-12. **What is missing.** What would a lawyer still have to look up somewhere else?
+5. **The elements.** Is each breakdown complete and right for the grade that is charged? Is it quick to find the words it rests on?
+6. **Honesty.** Does any screen say more than the law supports? Are Applies, Depends and Review used correctly? Is it clear enough that this is a draft?
+7. **The client summary.** Is it plain, accurate and kind? Could it lead a client to a wrong decision?
+8. **The amount.** Does the app show too much? What could go one level down?
+9. **The design.** Are the order, spacing, type, color and movement clear and consistent? What looks unfinished?
+10. **Access.** What would fail a person using VoiceOver, large text or one hand?
+11. **The code.** Is it correct, clear and safe to change? Where would a change in the law be hard to make, and what is not tested that should be?
+12. **The readers.** Could anyone take a misread charge for a checked one? Is the check quick enough to be done with care?
+13. **What is missing.** What would a lawyer still have to look up somewhere else?
 
 ## How to report
 

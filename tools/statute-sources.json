@@ -1,0 +1,79 @@
+{
+ "read": "2026-12-30",
+ "sources": {
+  "t18.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/18.HTM",
+   "revised": "2026-11-24 08:45:43 AM",
+   "sha256": "8398a0729299bf5de095c09abcd67c23a504ddedcc21053bfdf0c6621a5991d1"
+  },
+  "l-2026-41.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0041..HTM",
+   "revised": "2026-07-29 09:54:15 AM",
+   "sha256": "1d5dc50e3bf5656b359fe0537edff15e7f30a7229b6cd33e667920899aeddf60"
+  },
+  "l-2025-5.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2025/0/0005..HTM",
+   "revised": "2025-07-04 05:00:27 PM",
+   "sha256": "ac878114084c85efd31dc8dd36fd8acaa6f477663b860256d5efab1e5a009c6a"
+  },
+  "l-2015-34.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2015/0/0034..HTM",
+   "revised": "2015-07-27 12:15:12 PM",
+   "sha256": "1d77c31bceb9ef8f61e4cbce08fba37373ce8fd393415040808db23223ab9eb3"
+  },
+  "t30.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/30/30.HTM",
+   "revised": "2026-11-04 11:55:44 AM",
+   "sha256": "977875212a963adbadd39f2a3fe4047c798871cfdc8d9ab92076c3d8c9aec985"
+  },
+  "u-1972-64.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
+   "revised": "2025-07-18 05:00:43 PM",
+   "sha256": "5cbcae60a20cf93f67d7ca204e323431e1c6b29c32899b5e45376c65e6e32428"
+  },
+  "l-2013-53.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2013/0/0053..HTM",
+   "sha256": "097c4f2cfbd0ba05f954b94e258cfecf00e4f86396409f123943b456227063f1"
+  },
+  "t42.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/42.HTM",
+   "revised": "2026-11-17 04:01:09 PM",
+   "sha256": "bea606da05a792b25da4f5adf4e805605c9906b2def3781e17f747526152f444"
+  },
+  "t75.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/75.HTM",
+   "revised": "2026-11-30 02:28:31 PM",
+   "sha256": "6008d7affd958613f379112f3a159a27126df5fb386eed4b58c49d340ac82d73"
+  },
+  "l-2026-36.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0036..HTM",
+   "revised": "2026-08-03 02:40:18 PM",
+   "sha256": "0eb2b9f70dfda1b2387c339a4246eceb7403277b9ff2d3d11d7c34a721bc4db9"
+  },
+  "t23.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/23/23.HTM",
+   "revised": "2026-11-30 02:28:09 PM",
+   "sha256": "1680675c01110dee60aa02e7e26248e20baf2b926176755504586796b10dcc18"
+  },
+  "u-1967-21.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1967/0/0021..HTM",
+   "revised": "2026-11-09 10:20:47 AM",
+   "sha256": "86b422d48c2d75132eb13838f39b75a3356dc18e043dbd67bad70174cc3af49f"
+  },
+  "u-1980-97.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1980/0/0097..HTM",
+   "revised": "2021-02-19 08:16:27 AM",
+   "sha256": "c0873e33e055d2bc46f98f24dd0b0b14fe524324c2c94fbc9c1fb8243b952b6d"
+  },
+  "u-1959-787.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1959/0/0787..HTM",
+   "revised": "2015-04-30 02:06:38 PM",
+   "sha256": "428276d19667f5a839ed5b095fabf3554b251e855f7cee049f010e515ab27403"
+  },
+  "u-1937-394.htm": {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0394..HTM",
+   "revised": "2015-04-30 02:05:04 PM",
+   "sha256": "e9e8e7df804ba9e86d44bd6e1eb297d6b0c20530f58a9782c4a9178dcb22051a"
+  }
+ }
+}

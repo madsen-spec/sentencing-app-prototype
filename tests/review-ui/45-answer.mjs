@@ -91,7 +91,15 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     await tab(p, 'Case');
     await court(p);
     const where = (await p.locator('.court .page:not([inert]) .where > span').allInnerTexts()).map(flat);
-    assert.deepEqual(where, ['75 Pa.C.S. § 3802(c)', 'M-1', 'OGS 9', 'PRS 1, assumed', 'History open']);
+    /* Changed by hand on December 29, 2026: a missing day of the offense is named here too, because the day decides which law applies. */
+    assert.deepEqual(where, [
+      '75 Pa.C.S. § 3802(c)',
+      'M-1',
+      'OGS 9',
+      'PRS 1, assumed',
+      'History open',
+      'Offense date not entered',
+    ]);
     assert.match(await said(p, '.court > header'), /Charge 2 \(1 of 2\) Offer/);
     const link = p.locator('.court > header').getByRole('button', { name: 'Urgent tasks' });
     assert.equal(await link.count(), 1);

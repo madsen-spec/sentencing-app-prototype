@@ -83,7 +83,8 @@ export default ({ test, open, tab, find, close, assert }) => {
 
   test('M04 towing: the fines are shown, and the class, the jail term and the score are left to counsel', async () => {
     const p = await open();
-    await seed(p, demo({ charges: [], prs: null, dates: { offense: '2027-01-05' } }));
+    /* The section is in effect since December 17, 2026. The day was January 5, 2027 here, and an offense cannot have a day that is still to come. */
+    await seed(p, demo({ charges: [], prs: null, dates: { offense: '2026-12-18' } }));
     await look(p, '18 § 7332(b)');
     const l = await hits(p);
     assert.equal(l.length, 2);

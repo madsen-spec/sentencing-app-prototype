@@ -1,7 +1,7 @@
 /* Notes on single lines of the listing.
  * key marks a note that changes a figure or a grade, so the short report prints it too. whole marks one that says nothing about an attempt. */
 import { Limits, Logic, analyze, entry, getIndex, makeRow, setBy } from './index.mjs';
-import { matterNotes } from './dui-after.mjs';
+import { lineOf, matterNotes } from './dui-after.mjs';
 import prints from '../data/code-prints.json';
 export { afterTable } from './dui-after.mjs';
 
@@ -196,6 +196,62 @@ const after = e =>
     cite: '75 Pa.C.S. §§ 3803(a)(2), (b)(3), (b)(4.1)(i.1), (b)(5)(ii), 3806(b)(4)',
     url: law('75', '3803'),
   };
+/* § 3804(c)(2)(ii) and (c)(3)(ii) say “not less than” and stop there, while every other clause on a DUI fine names both ends. The highest amount is then the one 18 Pa.C.S. § 1101 sets for the grade. */
+const GENERAL = {
+  'M-1': ['first-degree misdemeanor', '$10,000', 4],
+  'F-3': ['third-degree felony', '$15,000', 3],
+  'F-2': ['second-degree felony', '$25,000', 2],
+};
+export function fineNote(e) {
+  const l = lineOf(e),
+    top = GENERAL[e.cls.slice(0, 3)];
+  if (!l || l.level !== 'C' || l.n === 1 || !top) return null;
+  const [clause, least] = l.n === 'h' || l.n === 2 ? ['(c)(2)(ii)', '$1,500'] : ['(c)(3)(ii)', '$2,500'];
+  return {
+    key: true,
+    text: `The DUI penalty section sets a fine of at least ${least} here and names no highest amount. The ${top[1]} is the general limit for a ${top[0]}.`,
+    cite: `75 Pa.C.S. § 3804${clause}; 18 Pa.C.S. § 1101(${top[2]})`,
+    url: law('75', '3804'),
+  };
+}
+/* A passenger under 18 and an accident each have lines of their own. A line without them says nothing about either, so the page says what they would change until the answer is there, and says that the line does not fit once the answer goes against it.
+   The accident counts only under § 3802(a)(1), § 3804(b), and any injury or damage is enough. The question on the charge is about ARD and asks for a death or a serious injury, so “no” there does not settle this. */
+export function drivenNotes(row) {
+  const e = row.entry,
+    l = lineOf(e),
+    f = row.facts || {};
+  if (!l || l.n === 'h' || row.adjustments?.inchoate) return [];
+  const own = wordsOf(e),
+    twin = l.child ? null : getIndex().list.find(x => x.cite === e.cite && wordsOf(x).startsWith(own + ';')),
+    out = [];
+  if (!l.child && f.passenger !== 'none') {
+    const young = f.passenger === '13' || f.passenger === '14',
+      adds = `${
+        twin && twin.cls !== e.cls ? 'a higher grade and ' : ''
+      }a further penalty: a fine of at least $1,000 the first time, and jail after an earlier one`;
+    out.push({
+      key: true,
+      text: !young
+        ? `Not entered: whether a passenger was under 18. That would bring ${adds}.`
+        : twin
+        ? `A passenger under 18 is entered, and this line is for a DUI without one. Use the line for a minor occupant. It brings ${adds}.`
+        : `A passenger under 18 is entered, and this line is for a DUI without one. The list has no line for this offense with a minor occupant. The law adds ${adds}.`,
+      cite: '75 Pa.C.S. §§ 3803(b)(5), 3804(c.1)',
+      url: law('75', '3804'),
+    });
+  }
+  if (l.level === 'A' && /\(a\)\(1\)$/.test(e.cite))
+    out.push({
+      key: true,
+      text:
+        f.hurt === 'yes'
+          ? 'An accident with a death or a serious injury is entered, and this line is for a DUI without an accident. Use the line that names the accident. It brings the penalties for the high rate.'
+          : 'This line is for a DUI without an accident. If one injured anyone or damaged a vehicle or other property, the penalties for the high rate apply. Use the line that names the accident.',
+      cite: '75 Pa.C.S. § 3804(b)',
+      url: law('75', '3804'),
+    });
+  return out;
+}
 /* Two DUI counts from one drive. The totals count one and cite Hill, where both counts were under § 3802(a)(1). Each pair of subsections here names the decision found for it, or says that none was found.
  * open marks a pair that no controlling decision settles, and brief is what the Case screen says about it. Both results then stand in the totals. one marks an open pair for which a decision gives one sentence, on that pair or on the one next to it, so that result comes first there. For every other open pair a sentence on each comes first, because § 9765 merges nothing unless the elements do. The reports print more, with the authority on each side. Read on CourtListener, the courts' and the General Assembly's sites on December 23 to 25, 2026. No citator was run. */
 const OPINION = 'https://www.courtlistener.com/opinion/',

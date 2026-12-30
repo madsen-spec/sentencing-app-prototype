@@ -57,6 +57,13 @@ export async function ends(p, n, how) {
   await p.locator('.sheet .btn', { hasText: 'Save' }).click();
   await p.locator('.sheet').waitFor({ state: 'detached' });
 }
+/* Since December 30, 2026 a window with entries that were not saved asks before it closes. Discard is the answer that leaves the case as it was. */
+export async function discard(p) {
+  await p.locator('.sheet [role=alertdialog]').waitFor();
+  await p.waitForTimeout(500); // the question takes no answer from a double tap
+  await p.locator('.sheet [role=alertdialog]').getByRole('button', { name: 'Discard' }).click();
+  await p.locator('.sheet').waitFor({ state: 'detached' });
+}
 /* The case on the screen as it is stored: in its window until someone presses Keep, and on the device afterwards. */
 export const kept = p =>
   p.evaluate(() => JSON.parse(sessionStorage.getItem('colloquy2.current') || localStorage.getItem('colloquy2.current')));

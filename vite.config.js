@@ -72,7 +72,14 @@ const webTest = {
 export default defineConfig(({ mode }) => ({
   base: './',
   publicDir: mode === 'web' ? 'web/app' : 'public',
-  resolve: { alias: { html2canvas: '/src/app/empty.js', canvg: '/src/app/empty.js', dompurify: '/src/app/empty.js' } }, // jsPDF options this app does not use
+  resolve: {
+    alias: {
+      /* jsPDF options this app does not use */
+      html2canvas: '/src/app/empty.js',
+      canvg: '/src/app/empty.js',
+      dompurify: '/src/app/empty.js',
+    },
+  },
   plugins: [
     engine,
     versionsPlugin(import.meta.dirname),

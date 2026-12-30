@@ -1,7 +1,7 @@
 /* Scan or Import Charges: the window over the app that takes a complaint from its pages to the counts of a case. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { supported } from '../../reader/client.js';
-import { addReviewed, intakeTarget, movedTarget, readBefore } from '../store.js';
+import { addReviewed, alreadyIn, intakeTarget, movedTarget, readBefore } from '../store.js';
 import { buildBatch } from './decisions.mjs';
 import { openJob } from './job.js';
 import { TOO_OLD } from './old.js';
@@ -78,6 +78,7 @@ function Intake({ job, begun, close, listen }) {
         begins,
         runtime: reading.runtime,
         manifest: reading.manifest,
+        ends: Object.fromEntries(job.s.mapped.projection.charges.map(r => [r.id, job.endedBy(r.id)])),
         origins: Object.fromEntries(Object.entries(job.s.review.instead).map(([read, made]) => [made, read])),
       });
       addReviewed(target, batch, job.leftOut().length);
@@ -121,6 +122,7 @@ function Intake({ job, begun, close, listen }) {
           job={job}
           target={target}
           earlier={readBefore([reading.sha256, ...reading.manifest.map(m => m.sha256)])}
+          known={alreadyIn}
           onCommit={commit}
         />
       )}

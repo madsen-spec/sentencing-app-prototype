@@ -2,8 +2,9 @@ import { ArrowRight } from 'lucide-preact';
 import { APART_HEAD, STAYS_HEAD, cap, chargesOf, compareView, nb } from '../model.js';
 import { STATUS } from '../areas.js';
 import { isOut, outcomeOf, stateOf } from '../counts.js';
-import { AreaIcon, Fold, Pill, Sheet, Stamp, Years } from '../ui.jsx';
+import { AreaIcon, Cite, Fold, Pill, Sheet, Stamp, Years } from '../ui.jsx';
 import { leftAside } from '../settle.js';
+import { dayLines } from '../paper.js';
 import { dropOffer, useOpened } from '../store.js';
 import { ORDER } from '../spoken.js';
 import { bring } from '../platform.js';
@@ -187,6 +188,7 @@ function Lead({ x, c }) {
             ))}
           </dl>
         )}
+        {x.counts.length > 0 && <p class="same">{nb(x.counts.join(' '))}</p>}
         {same.length > 0 && (
           <p class="same">
             <b>{changed.length ? 'Does not change:' : 'No main figure changes:'}</b> {nb(sayFigures(same).join('; '))}.
@@ -214,6 +216,14 @@ export function Compare({ c, onClose }) {
     <Sheet title="What the offer changes" sub={c.label.trim() || 'As charged, beside the offer'} onClose={onClose} wide>
       {foot(x.empty)}
       {lacks && <p class="notice stop">{nb(lacks)}</p>}
+      {x.figures.length > 0 &&
+        x.merged.map(n => (
+          <p class="notice stop">
+            {n.side && <b>{n.side} </b>}
+            {nb(n.text)} <Cite cite={n.cite} url={n.url} />
+          </p>
+        ))}
+      {x.figures.length > 0 && dayLines(x.a, x.b).map(t => <p class="notice stop">{nb(t)}</p>)}
       {x.figures.length > 0 && (
         <>
           <Lead x={x} c={c} />

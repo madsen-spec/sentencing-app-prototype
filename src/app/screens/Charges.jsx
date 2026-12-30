@@ -336,10 +336,7 @@ function Start({ recents, type, pick }) {
 }
 /* The listing prints POG1. The app says the words. */
 const priorGroup = pog =>
-  ('Prior offense group ' + pogText(pog).replace('Same', 'same').replace('/POG', ' or ')).replace(
-    / (?=\S+$)/,
-    '\u00a0',
-  );
+  ('Prior offense group ' + pogText(pog).replace('Same', 'same')).replace(/ (?=\S+$)/, '\u00a0');
 /* An amount stays with its unit at the end of a line. */
 const amounts = t => nb(t).replace(/(\d) (?=(?:g|lbs?|pills|plants)\b)/g, '$1\u00a0');
 /* A default score is marked, and a line without one shows a dash. */

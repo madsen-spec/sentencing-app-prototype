@@ -1,5 +1,5 @@
 /* Item 1 of the repair list of December 26, 2026 [D01, R09]. A saved ruling stays in sight whatever is answered above it, the form says what does not fit, and nothing is cleared without being asked. */
-import { charge, demo, seed, kept } from './kit.mjs';
+import { charge, demo, discard, seed, kept } from './kit.mjs';
 const LISTED = 266, // § 3124.2(a.1), F-3
   OTHER = 202; // § 2904(a) where the person is a parent or guardian: not a listed offense
 export default ({ test, open, tab, assert, close }) => {
@@ -91,7 +91,7 @@ export default ({ test, open, tab, assert, close }) => {
       if (how === 'ruling') await ruling(s).selectOption('');
       else await asked(s).getByRole('radio', { name: 'Not known', exact: true }).click();
       await s.getByRole('button', { name: 'Cancel', exact: true }).first().click();
-      await p.waitForSelector('.sheet', { state: 'detached' });
+      await discard(p); // it asks first since December 30, 2026
       assert.match(await main(p), /Conflicting history/, 'Cancel kept a change');
       s = await sheet(p);
       if (how === 'ruling') await ruling(s).selectOption('');

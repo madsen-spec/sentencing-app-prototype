@@ -4,6 +4,7 @@ import { caseView, nb, splitDesc, wordsOf } from '../model.js';
 import { idsOf } from '../counts.js';
 import { PROGRAM, SUSPICION } from '../questions.js';
 import { openDays } from '../paper.js';
+import { dayCheck } from '../currency.js';
 import { entry } from '../../engine/index.mjs';
 import { Fold } from '../ui.jsx';
 import { Question } from './Answers.jsx';
@@ -40,7 +41,8 @@ export const putOwnDays = (c, days) =>
     .forEach(x => {
       if (x.uid in days) x.facts = { ...x.facts, offenseDate: days[x.uid] };
     });
-export function OwnDays({ c, days, onChange }) {
+/* next: the case with what the form holds, for the check of each day. */
+export function OwnDays({ c, next, days, onChange }) {
   const n = Object.values(days).filter(Boolean).length,
     [open, setOpen] = useState(n > 0);
   if (c.charges.length + (c.offer || []).length < 2) return null;
@@ -60,6 +62,7 @@ export function OwnDays({ c, days, onChange }) {
               <Question
                 q={{ kind: 'date', label: `Charge ${ids[i]}${side}`, why: nameOf(x) }}
                 value={days[x.uid] || ''}
+                note={dayCheck(days[x.uid], next, x.uid)}
                 onChange={t => onChange(x.uid, t)}
               />
             ));

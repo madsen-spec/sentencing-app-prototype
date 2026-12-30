@@ -73,9 +73,9 @@ export const measureNote = fine =>
     : null;
 
 /* ---- 18 Pa.C.S. § 1101(8): twice the gain ---- */
-/* Where a person can take or earn money: corrupt organizations, burglary, robbery, theft, forgery and fraud, bribery, gambling and computer crimes. Paragraph (8) names no offense and reaches every one in the Crimes Code. The rule on findings (fine-findings) says so on the others.
+/* Where a person can take or earn money: corrupt organizations, burglary, robbery, theft, prostitution, forgery and fraud, bribery, gambling and computer crimes. Paragraph (8) names no offense and reaches every one in the Crimes Code. The rule on findings (fine-findings) says so on the others.
    Only a count with the plain § 1101 fine of its grade gets this result. A statute that sets a fine of its own is left as it is. */
-const GAINFUL = /^(?:911|3502|37\d\d(?:\.\d)?|39\d\d(?:\.\d)?|41\d\d(?:\.\d)?|4701|551[234]|761[1345])$/;
+const GAINFUL = /^(?:911|3027|3502|37\d\d(?:\.\d)?|39\d\d(?:\.\d)?|41\d\d(?:\.\d)?|4701|551[234]|5902|761[1345])$/;
 const ORDINARY = { 'F-1': 'Up to $25,000', ...Object.fromEntries(Object.entries(GRADES).map(([g, x]) => [g, x.fine])) };
 const FINDINGS = 'The court still has to make the findings that a fine needs. 42 Pa.C.S. § 9726.',
   FINDER = {

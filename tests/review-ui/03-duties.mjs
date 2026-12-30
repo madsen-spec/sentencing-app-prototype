@@ -1,5 +1,5 @@
 /* Item 3 [P03, K5.3, B06, E12]. What an arrest can start stands before everything a conviction would bring: on the first relevant screen, in court view, and in the private questions. */
-import { demo, charge, seed, kept } from './kit.mjs';
+import { demo, charge, discard, seed, kept } from './kit.mjs';
 const INDECENT = 286;
 export default ({ test, open, tab, court, close, look, assert, url }) => {
   const flat = t => t.replace(/[\u200b\u2060]/g, '').replace(/[\u00a0\s]+/g, ' '),
@@ -188,7 +188,7 @@ export default ({ test, open, tab, court, close, look, assert, url }) => {
     ]) {
       await start();
       await leave();
-      await p.waitForSelector('.sheet', { state: 'detached' });
+      await discard(p); // it asks first since December 30, 2026
       assert.equal(await p.evaluate(() => document.activeElement.dataset.id), 'about');
     }
     await start();

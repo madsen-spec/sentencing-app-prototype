@@ -1,0 +1,666 @@
+{
+ "candidates": [],
+ "charges": [
+  {
+   "counts": 2,
+   "description": "Simple Assault",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.195092,
+     0.929412,
+     0.359588
+    ],
+    "excerpt": "1 | 2701 | (a)(1) | 18 | 2 | M2 | Simple Assault",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "2"
+      ],
+      "box": [
+       0.585098,
+       0.276583,
+       0.630196,
+       0.29173
+      ],
+      "raw": "2",
+      "readings": {
+       "digits": [
+        "2"
+       ],
+       "field": [
+        "2"
+       ],
+       "line": [
+        "2"
+       ]
+      }
+     },
+     "description": {
+      "box": [
+       0.0,
+       0.322932,
+       0.927843,
+       0.359588
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nSimple Assault"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "M2"
+      ],
+      "box": [
+       0.634118,
+       0.276583,
+       0.682353,
+       0.29173
+      ],
+      "raw": "M2",
+      "readings": {
+       "field": [
+        "M2"
+       ],
+       "latin": [
+        "M2"
+       ],
+       "line": [
+        "M2"
+       ],
+       "print": [
+        "M2"
+       ],
+       "tesseract": [
+        "M2"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.119216,
+       0.276583,
+       0.18902,
+       0.29173
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2701"
+      ],
+      "box": [
+       0.192941,
+       0.276583,
+       0.319608,
+       0.29173
+      ],
+      "raw": "2701",
+      "readings": {
+       "digits": [
+        "2701"
+       ],
+       "field": [
+        "2701"
+       ],
+       "line": [
+        "2701"
+       ],
+       "tesseract": [
+        "2701"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 2,
+      "alternatives": [
+       "(a)(1)",
+       "(a1)",
+       "(1)"
+      ],
+      "box": [
+       0.323529,
+       0.276583,
+       0.450196,
+       0.29173
+      ],
+      "raw": "(a)(1)",
+      "readings": {
+       "field": [
+        "(a)(1)"
+       ],
+       "line": [
+        "(a)(1)"
+       ],
+       "tesseract": [
+        "(1)",
+        "(a1)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.454118,
+       0.276583,
+       0.581176,
+       0.29173
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr",
+    "check_subsection",
+    "check_lead"
+   ],
+   "grade": "M2",
+   "group": "complaint:1",
+   "id": "p1-r1",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "1",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2701",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Terroristic Threats",
+   "disposition": null,
+   "evidence": {
+    "box": [
+     0.0,
+     0.504393,
+     0.929412,
+     0.668888
+    ],
+    "excerpt": "2 | 2706 | (a)(1) | 18 | 1 | M1 | Terroristic Threats",
+    "fields": {
+     "counts": {
+      "agreement": 3,
+      "alternatives": [
+       "1"
+      ],
+      "box": [
+       0.585098,
+       0.585883,
+       0.630196,
+       0.60103
+      ],
+      "raw": "1",
+      "readings": {
+       "digits": [
+        "1"
+       ],
+       "field": [
+        "1"
+       ],
+       "line": [
+        "1"
+       ]
+      }
+     },
+     "description": {
+      "alternatives": [
+       "Terroristic Threats"
+      ],
+      "box": [
+       0.0,
+       0.632233,
+       0.927843,
+       0.668888
+      ],
+      "raw": "Statute Description (include the name of statute or ordinance):\nTerroristic Threats"
+     },
+     "grade": {
+      "agreement": 2,
+      "alternatives": [
+       "M1"
+      ],
+      "box": [
+       0.634118,
+       0.585883,
+       0.682353,
+       0.60103
+      ],
+      "raw": "M1",
+      "readings": {
+       "field": [
+        "M1"
+       ],
+       "latin": [
+        "M1"
+       ],
+       "line": [
+        "M1"
+       ],
+       "print": [
+        "M1"
+       ],
+       "tesseract": [
+        "M1"
+       ]
+      }
+     },
+     "inchoate": {
+      "mark_ratios": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "number": {
+      "agreement": 3,
+      "alternatives": [
+       "2"
+      ],
+      "box": [
+       0.119216,
+       0.585883,
+       0.18902,
+       0.60103
+      ],
+      "raw": "2",
+      "readings": {
+       "digits": [
+        "2"
+       ],
+       "field": [
+        "2"
+       ],
+       "line": [
+        "2"
+       ]
+      }
+     },
+     "section": {
+      "agreement": 4,
+      "alternatives": [
+       "2706"
+      ],
+      "box": [
+       0.192941,
+       0.585883,
+       0.319608,
+       0.60103
+      ],
+      "raw": "2706",
+      "readings": {
+       "digits": [
+        "2706"
+       ],
+       "field": [
+        "2706"
+       ],
+       "line": [
+        "2706"
+       ],
+       "tesseract": [
+        "2706"
+       ]
+      }
+     },
+     "subsection": {
+      "agreement": 3,
+      "alternatives": [
+       "(a)(1)",
+       "(a1)"
+      ],
+      "box": [
+       0.323529,
+       0.585883,
+       0.450196,
+       0.60103
+      ],
+      "raw": "(a)(1)",
+      "readings": {
+       "field": [
+        "(a)(1)"
+       ],
+       "line": [
+        "(a)(1)"
+       ],
+       "tesseract": [
+        "(a1)",
+        "(a)(1)"
+       ]
+      }
+     },
+     "title": {
+      "agreement": 4,
+      "alternatives": [
+       "18"
+      ],
+      "box": [
+       0.454118,
+       0.585883,
+       0.581176,
+       0.60103
+      ],
+      "raw": "18",
+      "readings": {
+       "digits": [
+        "18"
+       ],
+       "field": [
+        "18"
+       ],
+       "line": [
+        "18"
+       ],
+       "tesseract": [
+        "18"
+       ]
+      }
+     }
+    },
+    "line_end": null,
+    "line_start": null,
+    "method": "form_ocr",
+    "page": 1
+   },
+   "flags": [
+    "ocr",
+    "check_subsection",
+    "check_lead"
+   ],
+   "grade": "M1",
+   "group": "complaint:1",
+   "id": "p1-r2",
+   "inchoate": null,
+   "kind": "complaint",
+   "number": "2",
+   "offense_date": null,
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "printed_quantity",
+   "section": "2706",
+   "subsection": "(a)(1)",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Simple Assault",
+   "disposition": "Held for Court",
+   "evidence": {
+    "box": [
+     0.066845,
+     0.29213,
+     0.859194,
+     0.302846
+    ],
+    "excerpt": "1      18 § 2701 §§ A1              M2          Simple Assault                                           07/15/2026        Held for Court",
+    "fields": {},
+    "line_end": 10,
+    "line_start": 10,
+    "method": "pdf_text",
+    "page": 3
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p3-r1",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "1",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Simple Assault",
+   "disposition": "Held for Court",
+   "evidence": {
+    "box": [
+     0.065742,
+     0.314857,
+     0.859194,
+     0.325573
+    ],
+    "excerpt": "2      18 § 2701 §§ A1              M2          Simple Assault                                           07/15/2026        Held for Court",
+    "fields": {},
+    "line_end": 11,
+    "line_start": 11,
+    "method": "pdf_text",
+    "page": 3
+   },
+   "flags": [],
+   "grade": "M2",
+   "group": "mdj_docket:1",
+   "id": "p3-r2",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "2",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2701",
+   "subsection": "A1",
+   "title": "18"
+  },
+  {
+   "counts": 1,
+   "description": "Terroristic Threats W/ Int To Terrorize",
+   "disposition": "Withdrawn",
+   "evidence": {
+    "box": [
+     0.065859,
+     0.337585,
+     0.836474,
+     0.348119
+    ],
+    "excerpt": "3      18 § 2706 §§ A1              M1          Terroristic Threats W/ Int To Terrorize            07/15/2026        Withdrawn",
+    "fields": {},
+    "line_end": 12,
+    "line_start": 12,
+    "method": "pdf_text",
+    "page": 3
+   },
+   "flags": [],
+   "grade": "M1",
+   "group": "mdj_docket:1",
+   "id": "p3-r3",
+   "inchoate": null,
+   "kind": "mdj_docket",
+   "number": "3",
+   "offense_date": "07/15/2026",
+   "original_number": null,
+   "provisional": false,
+   "quantity_basis": "one_listed_row",
+   "section": "2706",
+   "subsection": "A1",
+   "title": "18"
+  }
+ ],
+ "flags": [
+  "check_handwriting_and_continuations",
+  "multiple_charge_groups"
+ ],
+ "groups": [
+  {
+   "flags": [],
+   "group": "complaint:1",
+   "known_quantity_subtotal": 3,
+   "printed_quantity_sum": 3,
+   "provisional_row_count": 0,
+   "references": {
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "represented_quantity": 3,
+   "row_count": 2,
+   "unknown_quantity_rows": 0
+  },
+  {
+   "flags": [],
+   "group": "mdj_docket:1",
+   "known_quantity_subtotal": 3,
+   "printed_quantity_sum": null,
+   "provisional_row_count": 0,
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "represented_quantity": 3,
+   "row_count": 3,
+   "unknown_quantity_rows": 0
+  }
+ ],
+ "human_verified": false,
+ "page_count": 4,
+ "pages": [
+  {
+   "deskew": 0.0,
+   "flags": [
+    "visual_check_required"
+   ],
+   "group": "complaint:1",
+   "kind": "complaint",
+   "method": "form_ocr",
+   "page": 1,
+   "printed_page": 1,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p1-r1",
+    "p1-r2"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "",
+   "kind": "non_charging",
+   "method": "pdf_text",
+   "page": 2,
+   "printed_page": 2,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  },
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "pdf_text",
+   "page": 3,
+   "printed_page": 1,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ],
+    "otn": [
+     "X 123456-7"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": [
+    "p3-r1",
+    "p3-r2",
+    "p3-r3"
+   ]
+  },
+  {
+   "deskew": 0.0,
+   "flags": [],
+   "group": "mdj_docket:1",
+   "kind": "mdj_docket",
+   "method": "pdf_text",
+   "page": 4,
+   "printed_page": 2,
+   "printed_total": 2,
+   "reference_evidence": {},
+   "references": {
+    "docket": [
+     "MJ-00000-CR-0000123-2026"
+    ]
+   },
+   "rotation": 0,
+   "row_ids": []
+  }
+ ],
+ "provisional_row_count": 0,
+ "row_count": 5,
+ "schema": "pa-charge-reader/1",
+ "source_format": "pdf",
+ "source_sha256": "9f742fabb793a0620ec49dddde5db297dea4791f81e40351fd302c002335f0bf",
+ "status": "review_required",
+ "version": "1.8.1"
+}

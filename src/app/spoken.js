@@ -3,6 +3,7 @@ import { aloud, cellWords, chargesOf, gradeText, linesOf, listOf, needs, tidyDes
 import { scopeLine } from './ended.js';
 import { captionOf, figuresOf } from './figures.jsx';
 import { idsOf } from './counts.js';
+import { isClosed } from './currency.js';
 
 /* Marks that only steer the breaking of lines. */
 const bare = t =>
@@ -46,6 +47,8 @@ export const nameCell = (ogs, text) =>
 
 /* The answer to one charge: the range, the mandatory minimum, the maximum and restrictive conditions. */
 export const sayAnswer = v => {
+  /* A charge without figures says only why. “No mandatory minimum found” would be an answer. */
+  if (isClosed(v)) return end([words(needs(v))]);
   const [[, floor], [, most], [, conditions]] = figuresOf(v);
   return end([
     v.range && v.range.say

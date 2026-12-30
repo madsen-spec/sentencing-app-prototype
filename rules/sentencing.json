@@ -7042,11 +7042,17 @@
    "title": "A fine needs findings on means and restitution",
    "text": "Unless a statute requires it, a fine is the court’s choice. Added to jail or probation, it needs a gain by the person from the crime, or the court’s opinion that a fine is suited to deterrence or to correcting the person. Every such fine needs a record that the person can or will be able to pay it and that it will not keep the person from paying restitution. An agreement on a fine does not replace that record.",
    "confidence": "high",
-   "note": "There must be evidence that the person can pay. Gaither vacated two $150 fines for summary harassment because there was none. A fine that a statute requires needs no such record, slip op. at 4 n.1. The $1,500 minimum of 75 Pa.C.S. § 3804(c)(2)(ii) is one. A fine may be the only sentence where the court finds that it is enough, § 9726(a). For any offense in the Crimes Code the limit is twice the gain where that is more, 18 Pa.C.S. § 1101(8). The app asks about a gain on theft, robbery, burglary, forgery, fraud, bribery, gambling, corrupt organizations and computer crimes.",
+   "note": "There must be evidence that the person can pay. Gaither vacated two $150 fines for summary harassment because there was none. A fine that a statute requires needs no such record, slip op. at 4 n.1. The $1,500 minimum of 75 Pa.C.S. § 3804(c)(2)(ii) is one. A fine may be the only sentence where the court finds that it is enough, § 9726(a). For any offense in the Crimes Code the limit is twice the gain where that is more, 18 Pa.C.S. § 1101(8). The app asks about a gain on theft, robbery, burglary, forgery, fraud, bribery, gambling, prostitution, corrupt organizations and computer crimes.",
    "authority": [
     {
      "cite": "42 Pa.C.S. § 9726",
      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.026.000..HTM",
+     "weight": "binding",
+     "read": true
+    },
+    {
+     "cite": "18 Pa.C.S. § 1101(8) (for any Crimes Code offense the limit is twice the gain where that is more)",
+     "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.001.000..HTM",
      "weight": "binding",
      "read": true
     },

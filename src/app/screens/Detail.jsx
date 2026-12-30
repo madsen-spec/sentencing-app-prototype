@@ -45,6 +45,7 @@ import {
   leftOutOf,
   urgentFor,
   isDuiLine,
+  scoreFor,
   outside,
   provisional,
   rangeLine,
@@ -53,8 +54,13 @@ import {
   basisOf,
   factsFor,
   outAsked,
+  raisedOpen,
   whyOwn,
+  bySheet,
+  findCharge,
+  own as ownScore,
   nb,
+  withAnswers,
 } from '../model.js';
 import {
   Dots,
@@ -67,6 +73,7 @@ import {
   Checks,
   Row,
   RangeCap,
+  Applied,
   RangeNotes,
   OtherRanges,
   KeyNotes,
@@ -88,13 +95,15 @@ import { isClosed, isOdd, lacksLaw } from '../currency.js';
 import { readAs } from '../misfit.js';
 import { holds } from '../narrow.js';
 import { idsOf } from '../counts.js';
-import { NOT_ADDED } from '../ended.js';
-import { OWN_WHY } from '../questions.js';
+import { notAdded } from '../ended.js';
+import { OWN_WHY, wordedFor } from '../questions.js';
 import { Facts, useStill } from './Facts.jsx';
 import { HistorySheet, LawFacts, ReviewHistory } from './Answers.jsx';
 import { DoFirst, useMinute } from './DoFirst.jsx';
 import { Filed, Readings } from './Readings.jsx';
 import { AreaSheet } from './AreaSheet.jsx';
+import { LawSheet } from '../law/LawSheet.jsx';
+import { placeFor } from '../law/law.mjs';
 import { PrsHelper } from './Guide.jsx';
 import { AddScore } from './Score.jsx';
 import { takeOut } from './Rows.jsx';
@@ -102,13 +111,15 @@ import { bring, goTo, thud } from '../platform.js';
 import { placeAgain } from '../toast.jsx';
 import { longest, tight, useTall } from '../room.js';
 
-/* Why this charge has a score of its own. Leaving a conviction out of a score needs a reason [A05]. The list holds the question about this score that belongs to the charge (prior.mjs), and picking it answers that question. */
+const FromSheet = () => (
+  <p class="foot">Worked out from the convictions entered, without the earlier DUI convictions.</p>
+);
+/* Why this charge has a score of its own. Leaving a conviction out of a score needs a reason [A05]. The list holds the questions about this score that belong to the charge (prior.mjs), and picking one answers it. */
 function OwnWhy({ v }) {
   const c = v.charge,
     why = whyOwn(v),
     asked = outAsked(v);
-  if (c.ownBy === 'worked')
-    return <p class="foot">Worked out from the convictions entered, without the earlier DUI convictions.</p>;
+  if (c.ownBy === 'worked') return <FromSheet />;
   return (
     <label class="basis tall">
       <span>Why this charge has its own score</span>
@@ -118,8 +129,8 @@ function OwnWhy({ v }) {
         onChange={e => setOwnWhy(c.uid, e.currentTarget.value, asked)}
       >
         <option value="">No reason entered</option>
-        {OWN_WHY.filter(r => !r.of || r.of === asked).map(r => (
-          <option value={r.id}>{r.label}</option>
+        {OWN_WHY.filter(r => [].concat(r.of || []).every(q => asked.includes(q))).map(r => (
+          <option value={r.id}>{wordedFor(r, raisedOpen(v)).label}</option>
         ))}
       </select>
     </label>
@@ -223,13 +234,19 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     every = cur.charges.length + (cur.offer || []).length;
   if (o.uid && !mine) return null;
   /* Looking a charge up never changes the case. Until it is added it can be tried at any score. In a case with no score, the one tried last stays for the next charge and says where it came from. */
-  const carried = !mine && !o.prs && cur.prs === null && !!s.tried,
-    c = mine || {
+  const tried = !mine && !o.prs && cur.prs === null && s.tried?.of === cur.id ? s.tried : null,
+    /* What somebody tapped on a DUI charge can leave the earlier DUI convictions out, so it goes to no other kind of charge. The score sheet knows both scores. */
+    carried = !!tried && (tried.basis === 'worked' || !tried.dui || isDuiLine(o)),
+    look = {
       uid: 'look',
       spec: o.spec,
       facts: blankFactsOf(o.facts),
-      own: o.prs ?? (carried ? s.tried : null),
-    };
+      own: o.prs ?? (carried ? scoreFor(tried, o) : null),
+    },
+    /* The convictions behind the score that is tried here, if it was worked out. */
+    worked = mine ? null : o.prs ? o.ask : carried && tried.basis === 'worked' ? tried : null,
+    /* A charge that is looked up has the score that it would have once it is added. */
+    c = mine || bySheet(cur, look);
   /* The number that the charge has everywhere else. */
   const n = mine ? idsOf(list)[list.indexOf(mine)] : 1,
     alone = view(c, cur.prs, n, aboutOf(cur)),
@@ -241,6 +258,16 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     Hero = shut ? Nothing : 'section',
     e = row.entry,
     own = !!mine && mine.own !== null,
+    /* Where a score that nobody chose here comes from. One that was worked out can differ from the number that the last charge had. */
+    source =
+      carried &&
+      (worked
+        ? `Score ${v.prs} comes from the convictions you entered at an earlier lookup${
+            isDuiLine(o) && worked.duiTo && worked.duiTo !== worked.to ? ', without the earlier DUI convictions' : ''
+          }.`
+        : `Score ${v.prs} is from the last charge you looked up.`),
+    /* The score the charge would have if nobody had given it one. */
+    back = own && bySheet(cur, { ...mine, own: null }).own,
     longer = altsOf(v.solo, 'maximum');
   /* A part that has to be dealt with stands open at first: a score that waits for the score of another offense, an answer that a rule leaves out, and a day that is not on the calendar. */
   const waits = {
@@ -254,7 +281,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     pressed.current = document.activeElement;
     let undo = () => set({ open: { ...live.open, facts: o.facts } });
     if (mine) undo = answerFacts(mine.uid, f);
-    else set({ open: { ...o, facts: { ...o.facts, ...f } } });
+    else set({ open: { ...o, facts: withAnswers(o.facts, f) } });
     setLast({ text: entered(v, f), was: answerOf(v), ground: groundOf(live), undo });
   };
   const toFacts = () => {
@@ -272,9 +299,15 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     tell('Undone');
   };
   /* ask = { to, counts, duiTo, basis }. On a charge that is only looked up, a score is a trial and stays in this view. */
-  const pickPrs = ask => {
-    const p = ask.duiTo !== null && ask.duiTo !== undefined && isDuiLine(c) ? ask.duiTo : ask.to;
-    if (!mine) set({ open: { ...o, prs: p }, ...(cur.prs === null && { tried: p }) });
+  const pickPrs = took => {
+    /* A tap on the number that the convictions entered already give this charge agrees with it. They stay with the score, and with them the score of the other kind of charge. */
+    const ask = !took.counts && worked && took.to === scoreFor(worked, c) ? worked : took,
+      p = scoreFor(ask, c);
+    if (!mine)
+      set({
+        open: { ...o, prs: p, ask: ask.basis === 'worked' ? ask : undefined },
+        ...(cur.prs === null && { tried: { ...ask, dui: isDuiLine(c), of: cur.id } }),
+      });
     else if (own) useOwnScore(mine.uid, p, p === ask.to ? '' : 'outDui');
     else askScore({ ...ask, uid: mine.uid });
   };
@@ -285,7 +318,13 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     thud();
     const uid = addCharge(c.spec, c.facts, { say: words => tell(words) });
     set({ open: { uid, added: true, q: o.q } });
-    if (v.prs !== score) toast(`Added at the case score of ${score}. The ${v.prs} you tried was not kept.`);
+    const got = ownScore(findCharge(live.current, uid));
+    if (v.prs !== (got ?? score))
+      toast(
+        got === null
+          ? `Added at the case score of ${score}. The ${v.prs} you tried was not kept.`
+          : `Added at a score of ${got}, without the earlier DUI convictions. The ${v.prs} you tried was not kept.`,
+      );
   };
   const found = v.consequences,
     areas = byArea(found, cur.profile),
@@ -315,14 +354,16 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
           <>
             <p class="foot">
               This changes the score for this charge only. The other charges keep their scores, and the totals follow.{' '}
-              <button type="button" class="link" onClick={() => useOwnScore(mine.uid, null)}>
-                Use the case score
-              </button>
+              {back !== mine.own && (
+                <button type="button" class="link" onClick={() => useOwnScore(mine.uid, null)}>
+                  {back === null ? 'Use the case score' : 'Use the score from the convictions entered'}
+                </button>
+              )}
             </p>
             {cur.prs !== null && mine.own !== cur.prs && <OwnWhy v={v} />}
           </>
         ) : carried ? (
-          <p class="foot warn">Score {s.tried} is from the last charge you looked up. Check it for this one.</p>
+          <p class="foot warn">{source} Check it for this one.</p>
         ) : null}
         {note && (
           <p class="foot warn">
@@ -338,6 +379,8 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
           Score separately
         </button>
       </p>
+    ) : !mine && c.ownBy === 'worked' ? (
+      <FromSheet />
     ) : !mine && others && cur.prs !== null && v.prs !== cur.prs ? (
       <p class="foot">This view only. The case score stays at {cur.prs}.</p>
     ) : null;
@@ -353,7 +396,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
   /* The same count worked out for the line that fits the entered history. */
   const useLine = id => {
     if (mine) patchCharge(mine.uid, x => readAs(x, id));
-    else set({ open: { ...o, spec: specOf(id) } });
+    else set({ open: { ...o, spec: specOf(id), facts: { ...o.facts, bacLine: '' } } });
     toTop();
   };
   const scored = !!v.strip,
@@ -435,7 +478,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
         </h1>
         {d && <p class="desc">{d}</p>}
       </header>
-      {mine && NOT_ADDED[v.outcome] && <p class="notice">{nb(NOT_ADDED[v.outcome])}</p>}
+      {mine && notAdded(v) && <p class="notice">{nb(notAdded(v))}</p>}
       <Filed v={v} onUse={useLine} />
       {top.map(a => (
         <p class="notice stop">
@@ -466,6 +509,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
               bare
               strip={v.strip}
               value={v.prs}
+              carried={carried && (worked ? 'the convictions entered at an earlier lookup' : 'your last lookup')}
               onChange={(p, el) => {
                 picked.current = el;
                 still(el);
@@ -492,6 +536,11 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
                 </p>
               )}
             </div>
+            {v.assumed && (
+              <div class="under">
+                <Applied v={v} />
+              </div>
+            )}
             {ofScore}
             {missing}
             <Figures v={v} />
@@ -558,6 +607,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
                 <PrsStrip
                   strip={v.strip}
                   value={v.prs}
+                  carried={carried && (worked ? 'the convictions entered at an earlier lookup' : 'your last lookup')}
                   label="Range at each prior record score"
                   onChange={(p, el) => {
                     still(el);
@@ -588,11 +638,26 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
             <Listed label="If convicted" areas={areas} onOpen={setArea} {...part('convicted')} />
           </section>
         )}
+        {e && (
+          <section class="subject" data-part="elements">
+            <div class="group">
+              <Row
+                id="open-law"
+                label="Elements and full statute"
+                detail={nb(
+                  'What has to be proved, and the text of ' +
+                    (placeFor(e) ? '§ ' + placeFor(e).key.split(':')[1] : 'the statute'),
+                )}
+                onClick={() => setArea({ law: true })}
+              />
+            </div>
+          </section>
+        )}
         <section class="subject" data-part="sources">
           <Fold
             level="h2"
             label="Calculation and authorities"
-            sub="How the figures were reached, notes on this line and the statutes"
+            sub="How the figures were reached, notes on this line and the sources"
             {...part('sources')}
           >
             <div class="group pad">
@@ -748,12 +813,28 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
       {history ? (
         <HistorySheet onClose={() => setHistory(false)} />
       ) : area && area.score ? (
-        <PrsHelper onUse={pickPrs} onClose={() => setArea(null)} />
+        <PrsHelper
+          onUse={pickPrs}
+          onClose={() => setArea(null)}
+          start={mine ? undefined : (worked || {}).counts}
+          now={
+            own
+              ? `This charge has a score of ${v.prs} of its own.`
+              : !mine && v.prs !== null && cur.prs === null
+              ? carried
+                ? source
+                : `You are trying a score of ${v.prs}.`
+              : undefined
+          }
+        />
+      ) : area && area.law ? (
+        <LawSheet entry={e} name={t} started={!!c.facts?.inchoate} onClose={() => setArea(null)} />
       ) : area && area.adding ? (
         <AddScore
           spec={c.spec}
           facts={c.facts}
           prs={v.prs}
+          ask={worked}
           name={who + (d ? ', ' + d : '')}
           to={to}
           q={o.q}

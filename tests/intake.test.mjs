@@ -224,7 +224,7 @@ test('each kind of document that cannot go in has words of its own', () => {
     say = o => documentIssue({ ...x, ...o });
   assert.equal(say({}), '');
   assert.equal(say({ groups: [] }), '', 'it can be entered by hand');
-  /* Both were refused until the opposite was asked for (December 28, 2026): a docket sheet alone, and several papers of one case in one PDF. */
+  /* Both were refused until December 28, 2026: a docket sheet alone, and several papers of one case in one PDF. */
   assert.equal(say({ groups: [{ group: 'mdj_docket:1' }] }), '');
   assert.equal(say({ groups: [{ group }, { group: 'notice:1' }, { group: 'mdj_docket:1' }] }), '');
   assert.match(say({ status: 'unreadable' }), /Nothing could be read/);

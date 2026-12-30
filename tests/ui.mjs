@@ -940,9 +940,10 @@ test('a score tried on a charge that is only looked up does not reach the case',
   assert.equal(await text(p, '.big strong'), '84–120');
   await p.keyboard.press('Escape');
   await p.waitForSelector('.detail', { state: 'detached' });
-  /* The next charge starts from that score and says where it came from. */
+  /* The next charge starts from that score and says where it came from. Since December 30, 2026 it is marked there, and not checked as if someone had chosen it for this charge. */
   await look(p, 'burglary');
-  assert.equal(await chosen('.detail').innerText(), '4');
+  assert.equal(await chosen('.detail').count(), 0);
+  assert.equal(await text(p, '.detail .prs .carried .n'), '4');
   assert.match(await text(p, '.detail .foot.warn'), /Score 4 is from the last charge you looked up/);
   await p.keyboard.press('Escape');
   await p.waitForSelector('.detail', { state: 'detached' });
@@ -975,7 +976,8 @@ test('matrix, prior record helper, unlisted offense and score', async () => {
   await p.locator('button.row', { hasText: 'Work out the prior record score' }).click();
   await p.locator('.st [aria-label^="One more"]').first().click();
   const n = await text(p, '.answer strong');
-  await p.locator('.btn.full').click();
+  /* The button stands at the foot of the window beside Cancel since December 30, 2026. */
+  await p.locator('.sheet-acts .btn', { hasText: 'Use this score' }).click();
   await p.waitForSelector('.sheet', { state: 'detached' });
   await tab(p, 'Case');
   await openScore(p);
@@ -1710,7 +1712,7 @@ function audit(big) {
   const flat = words.filter(
     ([e]) =>
       !e.closest(
-        '.tops, .bar, .searchbar, .mx-score, .mx-at, .side-pin, .tabs, .toast-box, thead, .sheet-head, .sheet-acts, .court > header',
+        '.tops, .bar, .searchbar, .mx-score, .mx-at, .side-pin, .tabs, .toast-box, thead, .sheet-head, .sheet-acts, .court > header, .law-bar',
       ) && !slides(e),
   );
   let hits = 0;

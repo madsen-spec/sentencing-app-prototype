@@ -1,5 +1,5 @@
 /* Item 10 [A01, A04, U03, R01, B03, E05]. Guns, custody, protection orders and contempt on the screen: what is asked and when, what stands first, what stays when a charge goes, and what a courtroom never sees. The law behind each date is tested in tests/review-10.test.mjs. */
-import { demo, charge, seed, kept, toPlea, AGG } from './kit.mjs';
+import { demo, charge, discard, seed, kept, toPlea, AGG } from './kit.mjs';
 const SIMPLE = 85; // § 2701(a)(1), M-2
 export default ({ test, open, tab, add, court, close, look, assert }) => {
   const flat = t => t.replace(/[\u200b\u2060]/g, '').replace(/[\u00a0\s]+/g, ' '),
@@ -180,7 +180,8 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     /* A complaint is another answer. Cancel keeps nothing of it. */
     await about(p);
     await pick(p, '[data-id=facts-gun]', 'Charging paper on file', 'Criminal complaint only');
-    await cancel(p);
+    await p.locator('.sheet .btn', { hasText: 'Cancel' }).click();
+    await discard(p); // it asks first since December 30, 2026
     await p.waitForTimeout(400);
     assert.equal((await kept(p)).risks.paper, 'information');
     await about(p);

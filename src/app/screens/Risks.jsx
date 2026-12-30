@@ -6,7 +6,7 @@ import { risksOf } from '../../engine/risks.mjs';
 import { ruleStatus } from '../approval.js';
 import { YESNO } from '../questions.js';
 import { useResult } from '../voice.jsx';
-import { Cite, DraftSheet } from '../ui.jsx';
+import { Cite, DraftSheet, allFull, saved } from '../ui.jsx';
 import { Question } from './Answers.jsx';
 import { Victims } from './RiskFacts.jsx';
 import { When } from './When.jsx';
@@ -48,7 +48,10 @@ export function RiskSheet({ id, tone, onClose, onFacts }) {
               onChange={t =>
                 change(x => {
                   if (t) x.done[id] = t;
-                  else delete x.done[id];
+                  /* Without a day nothing asks about proof, so no answer to that stays behind. */ else {
+                    delete x.done[id];
+                    delete x.proof[id];
+                  }
                 })
               }
             />
@@ -81,8 +84,9 @@ export function RiskSheet({ id, tone, onClose, onFacts }) {
           type="button"
           class="link"
           onClick={() => {
+            if (!allFull()) return;
             if (changed) keep();
-            window.__closeSheet();
+            saved();
             setTimeout(() => onFacts(FACTS[duty.area]), 240);
           }}
         >

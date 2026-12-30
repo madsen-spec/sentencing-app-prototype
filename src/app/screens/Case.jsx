@@ -44,6 +44,7 @@ import {
   nb,
   boards,
   rangeLine,
+  withoutLine,
   maxLine,
   minLine,
   chargesOf,
@@ -541,7 +542,8 @@ export function Case({ wide }) {
             'Temporary workspace'
           ),
           !c.offer && nb('As charged'),
-          nb('8th Edition'),
+          /* Not where the day of every charge lies outside these guidelines. */
+          !(v.live.length && v.live.every(lacksLaw)) && nb('8th Edition'),
         ]}
       />
       <StoreNotes />
@@ -652,6 +654,7 @@ function ChargeLine({ c, v, on, tail, acts }) {
           note && 'See the note on this line',
           own && 'Scored at ' + v.charge.own,
           ...v.applied,
+          withoutLine(v),
           filed,
           state,
           twin,
@@ -672,7 +675,8 @@ function ChargeLine({ c, v, on, tail, acts }) {
           </small>
           <span class="mini">
             <span>
-              <Whole t={rangeLine(v)} />
+              {/* The ruled minimum in this row is not in the range. */}
+              <Whole t={v.min.ruled ? rangeLine(v).replace(/^Minimum /, 'Ordinary range ') : rangeLine(v)} />
             </span>
             {!isClosed(v) && <span>Max {nb(maxLine(v).replace(/^[DLOS]/, c => c.toLowerCase()))}</span>}
             {v.min.tone === 'yes' && <span class="must">Mandatory {nb(minLine(v))}</span>}
@@ -681,6 +685,7 @@ function ChargeLine({ c, v, on, tail, acts }) {
             {v.applied.map(a => (
               <span class="soft">{a}</span>
             ))}
+            {withoutLine(v) && <span class="soft">{nb(withoutLine(v))}</span>}
           </span>
           {filed && <small class="twin">{filed}</small>}
           {state && <small class="twin">{state}</small>}

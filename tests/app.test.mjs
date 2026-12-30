@@ -172,8 +172,9 @@ test('the Guide has every lapse period of 204 Pa. Code § 303a.4(c), for adults 
       ],
     ],
   );
-  /* A range has the same dash as in the matrix. */
-  for (const g of guide) for (const t of [...g.body, ...(g.bullets || [])]) assert.doesNotMatch(t, /\d-<?\d+ /, t);
+  /* A range has the same dash as in the matrix. The hyphen in the number of a section is none: since December 30, 2026 the Guide names 35 P.S. § 780-115. */
+  for (const g of guide)
+    for (const t of [...g.body, ...(g.bullets || [])]) assert.doesNotMatch(t.replace(/§ \d+-\d+/g, ''), /\d-<?\d+ /, t);
 });
 
 /* Safari learned to look behind in a pattern with version 16.4. In an older one a single such pattern stops the whole app when it starts, and no engine that these tests run in shows that. */

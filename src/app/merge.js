@@ -2,6 +2,7 @@
    There is no storage and no screen here. A field this file does not know is merged like any other, so it survives. */
 
 import { number } from './counts.js';
+import { bySheet } from './model.js';
 
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x),
   /* Keys in one order. A field that is missing and one that is null are the same. */
@@ -129,6 +130,15 @@ export function mergeCase(base, mine, theirs, me = '') {
   /* The counts are copied first: the versions that were put together stay as they are. */
   for (const k of ['charges', 'offer']) if (Array.isArray(value[k])) value[k] = value[k].map(x => ({ ...x }));
   if (value.charges) number(value, theirs);
+  /* The score sheet came from one window and a DUI charge from the other. The charge then has the score that the sheet gives it. Where one version already had both, the charge stays as it is. */
+  const score = v => pick(v, ['prs', 'prsBasis', 'counts']);
+  for (const k of ['charges', 'offer'])
+    if (Array.isArray(value[k]))
+      value[k] = value[k].map(x =>
+        [mine, theirs].some(v => same(score(v), score(value)) && (v[k] || []).some(y => keyOf(y) === keyOf(x)))
+          ? x
+          : bySheet(value, x, /^75 Pa\.C\.S\. § 3802/.test((x.rec || {}).cite || '')),
+      );
   const split = splits((base || {}).split, mine.split, theirs.split);
   for (const { at, keys, m, t } of clashes) {
     const id = [...at, keys[0]].join('/'),

@@ -9,8 +9,17 @@ const search = (p, q) => p.fill('input[type=search]', q),
   tab = (p, t) => p.locator('.tabs button', { hasText: t }).click(),
   sheet = p => p.waitForSelector('.sheet'),
   row = (p, t) => p.locator('button.row', { hasText: t }).first().click(),
+  /* A window with entries that were not saved asks first, and its question takes no answer in the first half second. */
   shut = async p => {
     await p.keyboard.press('Escape');
+    const asks = p.locator('.sheet [role=alertdialog]').getByRole('button', { name: 'Discard' });
+    await p.waitForFunction(
+      () => !document.querySelector('.sheet') || document.querySelector('.scrim.gone, .sheet [role=alertdialog]'),
+    );
+    if (await asks.count()) {
+      await p.waitForTimeout(600);
+      await asks.click();
+    }
     await p.waitForSelector('.sheet', { state: 'detached' });
   },
   add = async (p, q) => {
@@ -118,6 +127,32 @@ export const phone = [
     2,
   ),
   area('immigration', 'Immigration', 'Whether unsettled law is shown as unsettled.', 1),
+  {
+    id: 'elements',
+    title: 'What has to be proved',
+    how: 'On the page of the same charge, choose “Elements and full statute.”',
+    look: 'Whether each element is right and rests on the words it names, and whether anything is missing.',
+    sel: '.sheet',
+    parts: 2,
+    few: 30,
+    go: async p => {
+      await shut(p);
+      await p.locator('[data-id=open-law]').click();
+      await p.waitForSelector('.offense-law .elements');
+    },
+  },
+  {
+    id: 'statute',
+    title: 'The full statute',
+    how: 'In the same window, choose “Full statute.”',
+    look: 'Whether the subsection that is charged is easy to find.',
+    sel: '.sheet',
+    few: 12,
+    go: async p => {
+      await p.locator('.offense-law .segmented').getByRole('radio', { name: 'Full statute' }).click();
+      await p.waitForSelector('.offense-law .statute');
+    },
+  },
   {
     id: 'case',
     title: 'A case with three charges',

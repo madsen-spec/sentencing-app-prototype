@@ -323,7 +323,8 @@ test('from November 20, 2027 any one condition is enough, and an offense from be
 });
 test('an offense on or after November 20, 2027 has the later text alone', () => {
   const on = (offense, history) => {
-    const v = view(FIRST, {}, history, { dates: { offense } });
+    /* A day that is still to come is no day of an offense, so today stands after both days here. */
+    const v = view(FIRST, {}, history, { dates: { offense }, now: '2027-11-21T09:00' });
     return [status(v, 'interlock-first-general'), status(v, 'interlock-first-required')].join(' ');
   };
   assert.equal(on(NEW, finished), FITS, 'no prior offense is enough');

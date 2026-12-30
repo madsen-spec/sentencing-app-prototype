@@ -1,4 +1,4 @@
-/* “About the defendant” on the screen, as it was asked for on December 28, 2026: “Is the person a U.S. citizen?” with Yes, No and Unsure, and the explanations under the questions on guns and custody. What the answers mean for the rules is tested in tests/about.test.mjs. */
+/* “About the defendant” on the screen: “Is the person a U.S. citizen?” with Yes, No and Unsure, and the explanations under the questions on guns and custody. What the answers mean for the rules is tested in tests/about.test.mjs. */
 import { demo, charge, seed, kept, THEFT } from './kit.mjs';
 export default ({ test, open, tab, close, assert }) => {
   /* WebKit ends the text of a row of buttons with a line break. */

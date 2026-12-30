@@ -1094,7 +1094,11 @@ test('the guide, the key of the matrix and the open questions say what the rule 
     guide,
     /Prior DUI convictions are not scored on a DUI charge\. They can still count on the other charges\./,
   );
-  assert.match(guide, /Whether it also drops out of the other charges is an open question/);
+  /* In other words since December 30, 2026: the sentence before it now names a second open question, on 35 P.S. § 780-115. */
+  assert.match(
+    guide,
+    /is not scored on that conviction\. Whether that holds for a repeat drug offense under 35 P\.S\. § 780-115 is an open question\. So is whether such a prior also drops out of the other charges\./,
+  );
   assert.doesNotMatch(guide, /prior DUIs are not scored at a DUI sentencing/);
   assert.match(guide, /A fact that is only alleged is not counted/);
   if (questions) {

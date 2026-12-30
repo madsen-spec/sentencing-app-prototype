@@ -139,7 +139,8 @@
   "group": "Scoring",
   "body": [
    "Prior convictions and certain juvenile adjudications are sorted into four groups. Only the most serious group that remains is counted.",
-   "The prosecution must prove prior convictions by a preponderance of the evidence. An out-of-state conviction is scored as its current Pennsylvania equivalent."
+   "The prosecution must prove prior convictions by a preponderance of the evidence. An out-of-state, federal or foreign conviction takes the class of its current Pennsylvania equivalent. If there is none, its authorized maximum decides. If that is not known, the class is open for the attorney. A court-martial for a criminal offense counts as a federal conviction. Nonjudicial punishment does not count.",
+   "A juvenile adjudication counts only with an express finding by the juvenile court. For an offense at age 14 or 15, only group 4 counts. At age 16 or older, groups 2 to 4 count. Of the adjudications at one hearing, only the most serious counts."
   ],
   "bullets": [
    "Group 1: misdemeanors that are not serious crimes.",
@@ -149,7 +150,7 @@
   ],
   "authority": [
    {
-    "cite": "204 Pa. Code § 303a.4(a), (b), (d), (e)(6)(i)",
+    "cite": "204 Pa. Code § 303a.4(a), (b), (d), (e)(6)",
     "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html&d=reduce"
    },
    {
@@ -168,7 +169,7 @@
   "group": "Scoring",
   "body": [
    "The score runs from 0 to 4. It depends on the most serious prior group and the number of priors in that group.",
-   "Summary offenses, ARD, probation without verdict and contempt are not scored. A prior that raised the grade or maximum of a later conviction is not scored on that conviction. Whether it also drops out of the other charges is an open question. Prior DUI convictions are not scored on a DUI charge. They can still count on the other charges. The court may still consider unscored history when choosing a sentence.",
+   "Summary offenses, ARD, probation without verdict and contempt are not scored. A prior that raised the grade or maximum of a later conviction is not scored on that conviction. Whether that holds for a repeat drug offense under 35 P.S. § 780-115 is an open question. So is whether such a prior also drops out of the other charges. Prior DUI convictions are not scored on a DUI charge. They can still count on the other charges. The court may still consider unscored history when choosing a sentence.",
    "Older priors drop out of the score after set periods. For adults, a Group 1 misdemeanor lapses 10 years after the conviction date.",
    "The longer periods must be free of any new felony or misdemeanor. For adult convictions they run from the first release from confinement, or from sentencing when there was no confinement. A new offense during the period can keep the prior in the score.",
    "Juvenile adjudications have their own periods in 204 Pa. Code § 303a.4(c)(2). A Group 2 adjudication is removed at age 25. For Groups 3 and 4, a crime-free period runs from the last adjudication or conviction."
@@ -362,7 +363,7 @@
   "group": "Limits",
   "body": [
    "Each conviction gets its own offense gravity score and its own guideline range. When crimes merge, the guidelines are considered only on the offense with the higher gravity score.",
-   "Two crimes merge for sentencing only if they arise from a single criminal act and all of the statutory elements of one are included in the other. The court may then sentence only on the higher graded offense.",
+   "Two crimes merge for sentencing only if they arise from a single criminal act and all of the statutory elements of one are included in the other. The court may then sentence only on the higher graded offense. The higher score and the higher grade can belong to different offenses. Which range applies then is open and for an attorney.",
    "If either part of that test is missing, separate sentences are allowed."
   ],
   "authority": [

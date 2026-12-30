@@ -9,6 +9,7 @@
  *  - One event, and no such decision: a sentence on each, with the result for one sentence beside it.
  *  - Nobody entered which event it was: a sentence on each, and beside it what one event would bring. The question is asked before any figure is relied on.
  *  - Separate events: a sentence on each.
+ *  - Nobody entered the event of one count, and it fits more than one of the others: a sentence of its own, and beside it what one sentence with each of those events would bring.
  *  - DUIs from separate drives sentenced on one day: whether the one sentenced first is an earlier offense for the next is open, so that result stands beside the ordinary one.
  *  - Lines for different offense numbers cannot have come from one drive, because two counts from one drive have the same earlier offenses. They are taken as separate drives, and the case says so.
  *
@@ -17,7 +18,7 @@
  */
 import { Limits, Totals } from './index.mjs';
 import { duiPair } from './notes.mjs';
-import { KEYS, established, sameFigures } from './scenarios.mjs';
+import { KEYS, established, sameFigures, sizeOf as sizeIn } from './scenarios.mjs';
 import { KIND, NTH, clash, eventOf, kindOf, relation, words } from './same-event.mjs';
 export { eventWord, relation } from './same-event.mjs';
 
@@ -40,22 +41,53 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1),
 
 /* One count with what it is. The letter z stands for these below. */
 const known = x => ({ x, k: kindOf(x.row) });
-/* The counts of one kind, event by event. A count with no letter joins the first event it could belong to: loose holds those. */
+/* The counts of one kind, event by event. A count with no letter joins the one event it could belong to: loose holds those.
+   One that fits more than one event is tied to none of them, because the count that was entered first would then decide it. It stands apart, and hosts holds the events it could have come from. */
 function groupsOf(l) {
-  const out = [];
+  const out = [],
+    apart = [],
+    join = (g, z) => {
+      g.all.push(z);
+      if (!eventOf(z.x.row)) g.loose.push(z);
+    },
+    open = (letter, z) => {
+      const g = { letter, all: [], loose: [] };
+      out.push(g);
+      join(g, z);
+    },
+    fits = (g, z) => !g.all.some(q => clash(z.k, q.k)),
+    aside = (z, hosts) => {
+      const g = apart.find(g => fits(g, z) && g.hosts.length === hosts.length && g.hosts.every(h => hosts.includes(h)));
+      if (g) join(g, z);
+      else apart.push({ letter: '', all: [z], loose: [z], hosts });
+    };
   for (const z of l.filter(z => eventOf(z.x.row))) {
     const letter = eventOf(z.x.row),
       g = out.find(g => g.letter === letter);
-    if (g) g.all.push(z);
-    else out.push({ letter, all: [z], loose: [] });
+    if (g) join(g, z);
+    else open(letter, z);
   }
-  for (const z of l.filter(z => !eventOf(z.x.row))) {
-    let g = out.find(g => !g.all.some(q => clash(z.k, q.k)));
-    if (!g) out.push((g = { letter: '', all: [], loose: [] }));
-    g.all.push(z);
-    g.loose.push(z);
+  const loose = l.filter(z => !eventOf(z.x.row)),
+    entered = [...out],
+    hostsOf = new Map(loose.map(z => [z, entered.filter(g => fits(g, z))])),
+    /* Two counts that cannot share an event cannot both have come from the only one there is. */
+    alone = z =>
+      !loose.some(q => clash(z.k, q.k) && hostsOf.get(q).length === 1 && hostsOf.get(q)[0] === hostsOf.get(z)[0]);
+  for (const z of loose.filter(z => hostsOf.get(z).length)) {
+    const hosts = hostsOf.get(z);
+    if (hosts.length > 1 || !alone(z)) aside(z, hosts);
+    else join(hosts[0], z);
   }
-  return out;
+  /* The rest came from an event that nobody has named. The lines with an offense number say how many of those there are at least. */
+  const rest = loose.filter(z => !hostsOf.get(z).length),
+    unnamed = () => out.filter(g => !entered.includes(g));
+  for (const z of [...rest.filter(z => z.k.nth), ...rest.filter(z => !z.k.nth)]) {
+    const hosts = unnamed().filter(g => fits(g, z));
+    if (hosts.length > 1) aside(z, hosts);
+    else if (hosts.length) join(hosts[0], z);
+    else open('', z);
+  }
+  return [...out, ...apart];
 }
 const planOf = on => {
   const l = on.map(known).filter(z => z.k);
@@ -63,11 +95,13 @@ const planOf = on => {
     .map(kind => ({ kind, groups: groupsOf(l.filter(z => z.k.kind === kind)) }))
     .filter(p => p.groups.length);
 };
-/* The event each count is taken to have come from. A merged count is one of them, because it is still a conviction. */
+/* The event each count is taken to have come from. A merged count is one of them, because it is still a conviction. A count that fits several is taken to have come from the gravest. */
 export function eventsOf(items) {
   const at = new Map();
-  for (const p of planOf(items))
-    p.groups.forEach((g, i) => g.all.forEach(z => at.set(z.x.id, `${p.kind} ${g.letter || i + 1}`)));
+  for (const p of planOf(items)) {
+    const name = g => `${p.kind} ${g.letter || p.groups.indexOf(g) + 1}`;
+    p.groups.forEach(g => g.all.forEach(z => at.set(z.x.id, name(g.hosts ? graver(g.hosts)[0] : g))));
+  }
   return at;
 }
 
@@ -90,6 +124,17 @@ const heaviest = (a, b) => {
     i = p.findIndex((n, k) => n !== q[k]);
   return !!b.k.whole - !!a.k.whole || (i < 0 ? 0 : q[i] - p[i]);
 };
+/* The gravest count of an event, and events by it, the gravest first. Between two that weigh the same, the line and then the letter decide, and never which of them was entered first. */
+const leadOf = l => [...l].sort(heaviest)[0],
+  lineId = l => leadOf(l).x.row.entry.id,
+  letterOf = l => eventOf(leadOf(l).x.row),
+  graver = groups =>
+    [...groups].sort(
+      (a, b) =>
+        heaviest(leadOf(a.all), leadOf(b.all)) ||
+        lineId(a.all) - lineId(b.all) ||
+        letterOf(a.all).localeCompare(letterOf(b.all)),
+    );
 
 /* What the law says about one sentence or two for this pair, once both came from one event. open: nothing found settles it. */
 const subsection = row => Limits.identify(row).key.replace(/^[\d.]+/, '');
@@ -132,7 +177,7 @@ const own = z => z.x.outcome === 'own',
   /* Every count without a letter came from an event of its own, until somebody says otherwise. as: the count to use in its place. */
   named = g => g.all.filter(z => !g.loose.includes(z)),
   first = (g, as = z => z) => [...usual(named(g).map(as)), ...g.loose.map(as)],
-  together = how => g => how(g.all),
+  together = how => g => g.hosts ? first(g) : how(g.all),
   idsIn = l => l.map(z => z.x.id);
 
 /* The line for the same offense after more earlier ones, such as the third-offense line for a second. The last line of a series stands for every later one, and then nothing changes. */
@@ -150,16 +195,68 @@ export function laterLine(list, e, steps) {
   return hit ? hit.line : null;
 }
 
-/* What is said beside a count that shares its event with another one, or could. counted: it carries a sentence in the first result all the same. */
+/* What is said beside a count that shares its event with another one, or could. counted: it carries a sentence in the first result all the same. asked: the question that nobody has answered, without what the totals show for it. */
 export const SAME_INCIDENT =
   'A shared incident alone does not decide merger. Confirm the surviving counts and how the sentences must run.';
+/* The same for a count that could have come from more than one event. */
+function whichOf(kind, g, z) {
+  const K = KIND[kind],
+    hosts = g.hosts.filter(h => !(z.k.whole && leadOf(h.all).k.whole));
+  if (!hosts.length) return null;
+  const leads = hosts.map(h => leadOf(h.all)),
+    pairs = leads.map(w => pairOf(w, z)),
+    open = pairs.filter(q => q.open),
+    pair = open[0] || pairs[0],
+    { word: event, many } = eventWord(kind, [...leads, z]),
+    id = `charge ${z.x.id}`;
+  return {
+    with: leads[0].x.id,
+    which: true,
+    event,
+    many,
+    act: K.act,
+    part: false,
+    counted: true,
+    own: own(z),
+    open: pair.open,
+    known: false,
+    cite: pair.cite,
+    url: pair.url,
+    more: pair.more || '',
+    brief: (pair.open && pair.brief) || '',
+    line: own(z)
+      ? 'A sentence of its own, as entered.'
+      : `Counted with a sentence of its own until you say which ${event} it came from.`,
+    text: own(z)
+      ? `${cap(id)} carries a sentence of its own, as entered. Which ${event} it came from was not entered.`
+      : `Which ${event} ${id} came from was not entered, so the totals count a sentence of its own for it. They also show it in one sentence with ${hosts
+          .map(h => names(idsIn(h.all)))
+          .join(' or with ')}. ${
+          !open.length
+            ? kind === 'scene'
+              ? 'One crash brings one sentence for leaving the scene, however many people were hurt.'
+              : `Counts from one ${event} normally bring one sentence for ${K.act}.`
+            : open.length < pairs.length
+            ? 'Even then, whether the two merge is not settled for each of these pairs.'
+            : 'Even then, whether two such counts merge is not settled.'
+        }`,
+    asked: `Which ${event} ${id} came from was not entered, so it is open whether it brings a sentence of its own.`,
+  };
+}
 function twinsOf(plan) {
   const out = new Map();
   for (const p of plan)
     for (const g of p.groups) {
+      if (g.hosts) {
+        g.all.forEach(z => {
+          const t = whichOf(p.kind, g, z);
+          if (t) out.set(z.x.id, t);
+        });
+        continue;
+      }
       const K = KIND[p.kind],
         kept = first(g),
-        lead = [...g.all].sort(heaviest)[0];
+        lead = leadOf(g.all);
       for (const z of g.all) {
         if (z === lead) continue;
         const counted = kept.includes(z),
@@ -230,6 +327,7 @@ function twinsOf(plan) {
             : `${cap(
                 both,
               )} came from one ${event}. Whether they merge is not settled. The totals count one sentence and also show one on each.`,
+          asked: `Whether ${both} came from one ${event} was not entered. ${then}`,
         });
       }
     }
@@ -256,7 +354,7 @@ function numberNotes(plan) {
             cite: p.kind === 'dui' ? '75 Pa.C.S. § 3806' : '30 Pa.C.S. § 5503',
             url: p.kind === 'dui' ? Limits.link('75', '3806') : Limits.link('30', '5503'),
           });
-        else if (p.kind === 'dui' && a.x.can && b.x.can)
+        else if (p.kind === 'dui' && (a.x.can || b.x.can))
           out.push({
             text: `The lines for ${both} have different offense numbers, so they are taken as separate drives. If the line for charge ${later.x.id} counts charge ${first.x.id} as an earlier offense, that is not settled when both are sentenced on one day. Vellon holds that two DUIs sentenced together are not each an earlier offense of the other, and leaves open whether the one sentenced first counts for the other.`,
             ...VELLON,
@@ -266,25 +364,119 @@ function numberNotes(plan) {
   }
   return out;
 }
+/* Separate drives for which sameDay() works nothing out: a line for DUI after diversion prints no offense number, a drive with a crash crime is left out there, for some lines the list has no line for a later offense, and a count that is held back has no figure at all. The question is open for them too, so it is said without a figure.
+   told: a note on two offense numbers says already what Vellon holds. It is said once. */
+function driveNotes(plan, later, told) {
+  return plan
+    .filter(p => p.kind === 'dui')
+    .flatMap(p => {
+      const drives = p.groups.filter(g => g.letter).map(named),
+        plain = l => !l.some(z => z.k.whole),
+        number = l => l.reduce((n, z) => (z.k.nth > n ? z.k.nth : n), ''),
+        /* Another drive for the same offense number, as sameDay() takes them. */
+        paired = (l, of) => plain(l) && of.some(q => q !== l && plain(q) && number(q) === number(l)),
+        can = z => z.x.can,
+        lacks = z => !can(z) || !z.k.nth || !later(z.x),
+        /* A count without a letter can have a result with one of these drives, and then there is a figure. */
+        every = [...drives, ...p.groups.flatMap(g => g.loose.map(z => [z]))].filter(l => l.some(can)),
+        open =
+          drives.length > 1 &&
+          drives.some(l => l.some(can)) &&
+          drives.some(l => l.some(z => !z.k.nth || (paired(l, drives) && lacks(z))));
+      return [
+        ...(open
+          ? [
+              {
+                sameday: true,
+                text: `The DUIs here are marked as separate drives${
+                  told
+                    ? ', and whether the one sentenced first counts for another is open for all of them.'
+                    : '. Vellon holds that two DUIs sentenced together are not each an earlier offense of the other, and leaves open whether the one sentenced first counts for the other.'
+                } No figure is shown for that on ${names(
+                  drives.flatMap(l => idsIn(l.filter(z => lacks(z) || !paired(l, every)))),
+                )}. Attorney review.`,
+                ...VELLON,
+              },
+            ]
+          : []),
+        /* Nobody has entered whether these came from one drive, or which of several drives a count came from. The totals show both ways only for counts that have figures. */
+        ...p.groups.flatMap(g => {
+          const of = names(idsIn(g.all)),
+            near = [...g.all, ...(g.hosts || []).flatMap(h => h.all)],
+            /* Where the count without a letter has figures, the totals show it with every drive that has some. */
+            shown = g.hosts && g.all.every(can) && g.hosts.some(h => h.all.some(can)),
+            shut = (g.hosts && !g.all.every(can) ? g.all : near).filter(z => !can(z));
+          return !g.loose.length || !plain(near) || !near.some(can) || !shut.length || shown
+            ? []
+            : {
+                sameday: true,
+                unsaid: true,
+                text: `${
+                  g.hosts
+                    ? `Which drive ${of} came from was not entered`
+                    : `Whether ${of} came from one drive was not entered`
+                }${
+                  open || told
+                    ? ', and no'
+                    : `. If ${
+                        g.hosts ? 'the DUIs' : 'they'
+                      } came from separate drives, whether the one sentenced first counts as an earlier offense for ${
+                        near.length > 2 ? 'another' : 'the other'
+                      } is open. No`
+                } figure is shown for that with ${names(idsIn(shut))} while ${
+                  shut.length > 1 ? 'they are' : 'it is'
+                } held back. Attorney review.`,
+                ...VELLON,
+              };
+        }),
+      ];
+    });
+}
 
 /* items: [{ id, row, info, outcome, can, held }], can: this count may carry a sentence. held: it has no figures until its line and the entered history agree, and it is still one of the counts of its drive. base: the counts that carry one in the first result. results(raise): the others.
-   raise(x, steps): the count as it would stand with that many more earlier offenses, or null. */
-export function arrange(items) {
+   raise(x, steps): the count as it would stand with that many more earlier offenses, or null. later(x): the line for one more earlier offense, or null where the list has none. */
+export function arrange(items, later = () => true) {
   const on = items.filter(x => x.can),
     plan = planOf(on),
+    /* With the counts that are held back. They have no figures, and what is open about them and the others is said all the same. */
+    withHeld = items.some(x => x.held) ? planOf(items.filter(x => x.can || x.held)) : plan,
+    numbers = numberNotes(withHeld),
+    shut = withHeld === plan ? [] : [...twinsOf(withHeld)].filter(([id]) => items.some(x => x.held && x.id === id)),
     free = on.filter(x => !kindOf(x.row)).map(x => x.id),
-    /* how: the way the groups of one kind are counted. Every other kind stays as in the first result. */
-    count = (how, only) =>
-      new Set([...free, ...plan.flatMap(p => p.groups.flatMap(g => idsIn((only === p ? how : first)(g))))]);
+    /* how: the way the groups of one kind are counted. Every other kind stays as in the first result. groups: another way to put the counts of that kind together. */
+    count = (how, only, groups) =>
+      new Set([
+        ...free,
+        ...plan.flatMap(p =>
+          (p === only && groups ? groups : p.groups).flatMap(g => idsIn((only === p ? how : first)(g))),
+        ),
+      ]);
   return {
     base: count(first),
     twins: twinsOf(plan),
-    notes: numberNotes(items.some(x => x.held) ? planOf(items.filter(x => x.can || x.held)) : plan),
+    /* A held count that is part of a graver one from the same crash: whatever its line comes to, it brings no sentence of its own. */
+    held: new Map(shut.filter(([, t]) => t.part && t.known && !t.open && !t.own)),
+    notes: [
+      ...numbers,
+      /* Whether a held DUI came from the crash of another count decides if it brings a sentence at all. */
+      ...shut
+        .filter(([, t]) => t.event === KIND.dui.crash && !t.known && !t.own)
+        .map(([, t]) => ({ unsaid: true, text: `${t.asked} Attorney review.`, cite: t.cite, url: t.url })),
+      ...driveNotes(
+        withHeld,
+        later,
+        numbers.some(n => n.cite === VELLON.cite),
+      ),
+    ],
     /* The groups whose event nobody has entered yet, for the question on the screen. */
     asks: plan.flatMap(p =>
-      p.groups
-        .filter(g => g.all.length > 1 && g.loose.length)
-        .map(g => ({ ...eventWord(p.kind, g.all), ids: sorted(idsIn(g.all)) })),
+      p.groups.flatMap(g =>
+        g.hosts
+          ? g.all.map(z => ({ ...eventWord(p.kind, [z, ...g.hosts.flatMap(h => h.all)]), ids: [z.x.id], which: true }))
+          : g.all.length > 1 && g.loose.length
+          ? [{ ...eventWord(p.kind, g.all), ids: sorted(idsIn(g.all)) }]
+          : [],
+      ),
     ),
     results: raise => resultsOf({ items, on, plan, count, raise }),
   };
@@ -296,6 +488,8 @@ function resultsOf({ items, on, plan, count, raise }) {
     /* What the answers or a ruling establish on a count stays with it, however the counts are arranged. */
     run = (set, swap = new Map()) => established(items.map(x => ({ ...(swap.get(x.id) || x), choice: set.has(x.id) }))),
     ordinary = run(count(first)),
+    /* The lowest and the highest maximum, mandatory jail term and guideline range of one arrangement, one after another and at the same time, to tell the lowest from the highest. */
+    sizeOf = (set, swap) => sizeIn(items.map(x => ({ ...(swap.get(x.id) || x), choice: set.has(x.id) }))),
     add = ({ set, figures, ...o }) =>
       out.push({
         status: 'open',
@@ -319,16 +513,24 @@ function resultsOf({ items, on, plan, count, raise }) {
     const K = KIND[p.kind],
       base = count(first, p),
       /* The groups that a way of counting changes. */
-      moved = how => p.groups.filter(g => !sameSet(new Set(idsIn(how(g))), new Set(idsIn(first(g))))),
+      moved = (how, groups = p.groups) =>
+        groups.filter(g => !sameSet(new Set(idsIn(how(g))), new Set(idsIn(first(g))))),
       word = l => eventWord(p.kind, l).word,
       all = g => names(idsIn(g.all)),
       /* What the first figure takes for granted. */
       says = p.groups
         .filter(
-          g => g.all.length > 1 && (g.loose.length || [most, least].some(how => moved(together(how)).includes(g))),
+          g =>
+            g.hosts ||
+            (g.all.length > 1 && (g.loose.length || [most, least].some(how => moved(together(how)).includes(g)))),
         )
         .map(g =>
-          g.loose.length
+          g.hosts
+            ? `Counts a separate sentence on ${all(g)}, because nobody has entered which ${word([
+                ...g.all,
+                ...g.hosts.flatMap(h => h.all),
+              ])} ${g.all.length > 1 ? 'they' : 'it'} came from.`
+            : g.loose.length
             ? `Counts a separate sentence on each of ${all(
                 g,
               )}, because nobody has entered whether they came from one ${word(g.all)}.`
@@ -386,7 +588,62 @@ function resultsOf({ items, on, plan, count, raise }) {
         if: `${on} ${l.some(g => g.loose.length) ? `came from one ${K.one} and ` : ''}do not merge`,
       };
     });
-    if (p.kind === 'dui' && raise) sameDay({ p, count, raise, run, add, says });
+    /* A count that fits several events: the same ways, with it in each of those events in turn. Two events that come to the same counts share one line. */
+    const placed = p.groups
+      .filter(g => g.hosts)
+      .flatMap(g =>
+        g.hosts.map(h => {
+          /* Another count that nobody named an event for, and that cannot share one with these. */
+          const stays = h.loose.filter(z => g.all.some(q => clash(z.k, q.k))),
+            here = l => [...l.filter(z => !stays.includes(z)), ...g.all];
+          return {
+            h,
+            groups: p.groups
+              .filter(q => q !== g)
+              .flatMap(q =>
+                q === h
+                  ? [
+                      { ...q, all: here(q.all), loose: here(q.loose) },
+                      ...stays.map(z => ({ letter: '', all: [z], loose: [z] })),
+                    ]
+                  : [q],
+              ),
+          };
+        }),
+      );
+    /* Both ways share one list. Where two of them leave the same counts, the result names each event that brings it. */
+    const pairs = [];
+    for (const how of [usual, least])
+      placed.forEach(({ h, groups }) => {
+        const way = g => (g.all.includes(h.all[0]) ? how(g.all) : first(g)),
+          set = count(way, p, groups),
+          on = moved(way, groups),
+          twin = pairs.find(x => sameSet(x.set, set));
+        if (!on.length || (!twin && tried.some(x => sameSet(x, set)))) return;
+        const told = shared(how)(on),
+          ids = on.flatMap(g => idsIn(g.all));
+        if (!twin) {
+          const at = how === usual ? 'with' : 'all';
+          pairs.push({ at, n: pairs.filter(x => x.at === at).length + 1, set, ids, told: [told] });
+          tried.push(set);
+        } else if (!twin.told.some(t => t.named === told.named)) {
+          twin.ids.push(...ids);
+          twin.told.push(told);
+        }
+      });
+    pairs.forEach(x =>
+      add({
+        id: `${p.kind}-${x.at}-${x.n}`,
+        family: 'event',
+        ids: sorted([...new Set(x.ids)]),
+        set: x.set,
+        base: says,
+        ...MERGER,
+        named: x.told.map((t, k) => (k ? t.named.replace(/^With one sentence /, '') : t.named)).join(', or '),
+        if: x.told.map(t => t.if).join(', or '),
+      }),
+    );
+    if (p.kind === 'dui' && raise) sameDay({ p, count, raise, run, sizeOf, add, says });
   }
   /* A count whose outcome nobody entered may end without a conviction. */
   const maybe = on.filter(x => x.outcome === 'unknown'),
@@ -407,74 +664,122 @@ function resultsOf({ items, on, plan, count, raise }) {
 }
 /* DUIs from separate drives, sentenced together. Section 3806(a) asks for a judgment of sentence before the present one, and § 3806(b)(3) speaks of offenses sentenced on one day. Vellon reads (b)(3) as a rule for
    penalties at a later sentencing, so it makes neither an earlier offense of the other. Whether the first sentence of the day already makes the first DUI an earlier offense for the second is open. Two drives are
-   tried in both orders, more than two in the order listed. */
-function sameDay({ p, count, raise, run, add, says }) {
+   shown in both orders. With three or four, every order is worked out, and those with the lowest and the highest figures are shown. With more, only the two orders that go by weight are. Each names its own order, and none is the order in which the counts were entered. */
+const ordersOf = l =>
+    l.length < 2 ? [l] : l.flatMap((d, i) => ordersOf([...l.slice(0, i), ...l.slice(i + 1)]).map(r => [d, ...r])),
+  EVERY_ORDER = 4;
+/* The fewest results that hold the lowest and the highest of every size. */
+function ends(l) {
+  const at = [Math.min, Math.max].flatMap(f => l[0].size.map((_, k) => [k, f(...l.map(t => t.size[k]))])),
+    out = [];
+  for (let left = at; left.length; ) {
+    const hit = t => left.filter(([k, n]) => t.size[k] === n).length,
+      best = l.reduce((p, q) => (hit(q) > hit(p) ? q : p));
+    out.push(best);
+    left = left.filter(([k, n]) => best.size[k] !== n);
+  }
+  return l.filter(t => out.includes(t));
+}
+function sameDay({ p, count, raise, run, sizeOf, add, says }) {
   const drives = p.groups
       .flatMap(g => [named(g), ...g.loose.map(z => [z])])
       .filter(l => l.length && !l.some(z => z.k.whole))
-      .map(l => ({ l, nth: (l.find(z => z.k.nth) || l[0]).k.nth })),
+      /* Lines for two numbers under one letter are an error that has its own note. The higher number then stands for the drive, whichever was entered first. */
+      .map(l => ({ all: l, nth: l.map(z => z.k.nth).reduce((p, q) => (q > p ? q : p)) })),
     by = new Map();
   drives.filter(d => d.nth).forEach(d => by.set(d.nth, [...(by.get(d.nth) || []), d]));
   for (const [nth, same] of by) {
     if (same.length < 2) continue;
-    const ids = same.flatMap(d => idsIn(d.l)),
-      whole = names(ids),
+    const many = same.length > 2,
+      whole = names(same.flatMap(d => idsIn(d.all))),
       /* Nobody has said yet that these are separate drives. */
-      open = same.some(d => d.l.some(z => p.groups.some(g => g.all.length > 1 && g.loose.includes(z)))),
-      tries = (same.length === 2 ? [same, [same[1], same[0]]] : [same])
+      open = same.some(d => d.all.some(z => p.groups.some(g => (g.hosts || g.all.length > 1) && g.loose.includes(z)))),
+      weighed = graver(same),
+      orders = !many
+        ? [same, [same[1], same[0]]]
+        : same.length > EVERY_ORDER
+        ? [weighed, [...weighed].reverse()]
+        : ordersOf(weighed),
+      worked = orders
         .map(order => {
           const swap = new Map();
           let changed = false;
           order.forEach((d, k) =>
-            (k ? d.l : []).forEach(z => {
+            (k ? d.all : []).forEach(z => {
               const x = raise(z.x, k);
               if (!x) return;
               swap.set(z.x.id, x);
               changed = changed || x.row.entry !== z.x.row.entry;
             }),
           );
-          const as = z => (swap.has(z.x.id) ? { ...z, x: swap.get(z.x.id) } : z);
-          return (
-            changed && {
-              order: order.map(d => idsIn(d.l)),
-              raised: [...swap.values()].map(x => ({ id: x.id, row: x.row })),
-              figures: run(
-                count(g => first(g, as), p),
-                swap,
-              ),
-            }
-          );
+          if (!changed) return null;
+          const as = z => (swap.has(z.x.id) ? { ...z, x: swap.get(z.x.id) } : z),
+            set = count(g => first(g, as), p);
+          return {
+            order: order.map(d => idsIn(d.all)),
+            raised: [...swap.values()].map(x => ({ id: x.id, row: x.row })),
+            figures: run(set, swap),
+            size: many ? sizeOf(set, swap) : [],
+          };
         })
         .filter(Boolean),
-      alike = tries.length === 2 && sameFigures(tries[0].figures, tries[1].figures);
-    (alike ? tries.slice(0, 1) : tries).forEach(({ order, raised, figures }, i) => {
+      /* Two orders that come to the same figures are told once. */
+      tries = worked.filter((t, i) => !worked.slice(0, i).some(q => sameFigures(q.figures, t.figures))),
+      /* With more drives than that, only lines of one weight are sure to come to the same in every order. */
+      alike =
+        worked.length > 1 &&
+        tries.length === 1 &&
+        (same.length <= EVERY_ORDER || !heaviest(leadOf(weighed[0].all), leadOf(weighed[weighed.length - 1].all))),
+      every = same.length <= EVERY_ORDER,
+      kept = many && every && tries.length ? ends(tries) : tries,
+      /* What the first figure takes for granted, and that there are orders with other figures than those shown. */
+      base = [
+        open ? says : `Counts none of ${whole} as an earlier offense for another.`,
+        many && !alike && !every && 'Not every order is shown. Another order can give other figures.',
+        /* Without a prior record score there is no range, and the orders are then picked without it. */
+        kept.length < tries.length &&
+          `Of all orders, the ones with the lowest and the highest maximum${
+            kept.some(t => /\d/.test((t.figures.range || {}).apart))
+              ? ', mandatory jail term and guideline range'
+              : ' and mandatory jail term'
+          } are shown. Another order can give other figures.`,
+      ].filter(Boolean);
+    kept.forEach(({ order, raised, figures }) => {
       const [first, ...rest] = order,
         next = rest.flat(),
-        start = open ? `${whole} came from separate drives, ` : '';
+        start = open ? `${whole} came from separate drives, ` : '',
+        /* “charge 3 first, then charge 2, then charge 1” */
+        turns = order.map((ids, k) => names(ids) + (k ? '' : ' first')).join(', then ');
       add({
-        id: `dui-day-${nth}${i ? '-' + (i + 1) : ''}`,
+        /* The order is part of the name. Which orders are shown can change with the score, and the sheet on another score sets the figures of one order beside each other. */
+        id: `dui-day-${nth}-${order.map(ids => ids.join('+')).join('-')}`,
         family: 'sameday',
-        ids: sorted(ids),
+        ids: sorted(order.flat()),
         raised,
         alike,
+        /* What each order raises, where they all come to the same figures and are told once. */
+        ...(alike && { drives: order.length, each: worked.map(w => w.raised) }),
+        some: many && !alike,
         figures,
-        named: alike
+        named: many
+          ? alike
+            ? `With each of ${whole} as an earlier offense for the next`
+            : `With ${turns}, each as an earlier offense for the next`
+          : alike
           ? `With one of ${whole} as an earlier offense for the other`
-          : rest.length > 1
-          ? `With each of ${whole} as an earlier offense for the next`
           : `With ${names(first)} as an earlier offense for ${names(next)}`,
-        if: alike
+        if: many
+          ? `${start || whole + ' '}are sentenced on one day${
+              alike ? (open ? ',' : '') : `, ${turns},`
+            } and each counts as an earlier offense for the next`
+          : alike
           ? `${start || whole + ' '}are sentenced on one day${
               open ? ',' : ''
             } and the first one sentenced counts as an earlier offense for the other`
-          : rest.length > 1
-          ? `${
-              start || whole + ' '
-            }are sentenced on one day in the order listed, and each counts as an earlier offense for the next`
           : `${start}${names(
               first,
             )} is sentenced first on the same day, and it counts as an earlier offense for ${names(next)}`,
-        base: open ? says : `Counts none of ${whole} as an earlier offense for another.`,
+        base,
         needs: [
           'which of the DUIs is sentenced first',
           'whether the first one then counts as an earlier offense, which is not settled',

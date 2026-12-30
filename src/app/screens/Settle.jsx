@@ -12,12 +12,12 @@ import {
   useStore,
   waitsFor,
 } from '../store.js';
-import { cap, maxLine, nb, rangeLine } from '../model.js';
+import { cap, chargesOf, maxLine, nb, rangeLine } from '../model.js';
 import { checked, longDate } from '../data.js';
 import { canon, openSplits } from '../merge.js';
 import { SAYS, asked, wordsOf } from '../saved.js';
 import { asideView, choiceWords, conflictsOf, resultWith } from '../settle.js';
-import { Row, Sheet, Whole } from '../ui.jsx';
+import { Row, Sheet, Whole, saved } from '../ui.jsx';
 import { tap, thud } from '../platform.js';
 
 const dayOf = t => new Date(t).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
@@ -80,15 +80,18 @@ function Conflict({ onClose }) {
   useEffect(() => {
     if (now.length || own.current) return;
     toast('This was settled in another window.');
-    window.__closeSheet?.();
+    if (window.__closeSheet) saved();
   }, [now.length]);
   const chosen = list.map(x => x.values.find(v => canon(v.was) === took[x.id])),
     done = fn => () => {
       own.current = true;
       thud();
       fn();
-      window.__closeSheet();
-    };
+      saved();
+    },
+    ready = list.length > 0 && chosen.every(Boolean),
+    keep = done(() => settleAll(list.map((x, i) => [x.id, chosen[i].was]))),
+    words = list.length > 1 ? 'Keep these' : 'Keep this one';
   const who = (v, all) => {
     if (v.by === null) return 'In the case now';
     const far = [...new Set(all.filter(x => x.by && !mine(x.by)).map(x => x.by))],
@@ -103,18 +106,14 @@ function Conflict({ onClose }) {
     <Sheet
       title="Two windows changed this case"
       onClose={onClose}
+      guard={{ holds: () => Object.keys(took).length > 0, save: ready && keep, words }}
       foot={
         <>
           <button type="button" class="btn quiet" onClick={() => window.__closeSheet()}>
             Not now
           </button>
-          <button
-            type="button"
-            class="btn"
-            disabled={!list.length || chosen.some(x => !x)}
-            onClick={done(() => settleAll(list.map((x, i) => [x.id, chosen[i].was])))}
-          >
-            {list.length > 1 ? 'Keep these' : 'Keep this one'}
+          <button type="button" class="btn" disabled={!ready} onClick={keep}>
+            {words}
           </button>
         </>
       }
@@ -141,7 +140,8 @@ function Conflict({ onClose }) {
 }
 
 /* ---- another version of the rules ---- */
-const Pair = ({ label, before, now, heads = ['Before', 'Now'], level: H = 'h3' }) => (
+/* note: what belongs to a figure on either side. */
+const Pair = ({ label, before, now, note, heads = ['Before', 'Now'], level: H = 'h3' }) => (
   <div class="cmp-row">
     <H>{nb(label)}</H>
     <div class="two-up">
@@ -154,6 +154,7 @@ const Pair = ({ label, before, now, heads = ['Before', 'Now'], level: H = 'h3' }
         </div>
       ))}
     </div>
+    {note && <p class="note-of">{nb(note)}</p>}
   </div>
 );
 const SHORT = ['range', 'maximum', 'minimum', 'fine'];
@@ -232,25 +233,23 @@ function Review({ onClose }) {
     thud();
     acceptChanges(now.ask.filter(x => x.uid in took).map(x => [x.uid, took[x.uid]]));
     toast(now.b ? 'The new results are in use. The earlier ones stay with the case.' : 'Saved');
-    window.__closeSheet();
+    saved();
   };
+  const ready = !open.length && (!!now.b || Object.keys(took).length > 0),
+    words = now.b ? 'Use new results' : 'Save';
   return (
     <Sheet
       title={now.b ? 'The rules have changed' : 'Which line is it?'}
       onClose={onClose}
       wide
+      guard={{ holds: () => Object.keys(took).length > 0, save: ready && save, words }}
       foot={
         <>
           <button type="button" class="btn quiet" onClick={() => window.__closeSheet()}>
             Not now
           </button>
-          <button
-            type="button"
-            class="btn"
-            disabled={open.length > 0 || (!now.b && !Object.keys(took).length)}
-            onClick={save}
-          >
-            {now.b ? 'Use new results' : 'Save'}
+          <button type="button" class="btn" disabled={!ready} onClick={save}>
+            {words}
           </button>
         </>
       }
@@ -283,6 +282,21 @@ function Review({ onClose }) {
 }
 /* Calculated before, and now left out because of the day of the offense. */
 const closed = k => !!(k.now && k.now.closed && k.before && !k.before.closed && k.figures.length);
+/* A list that nobody worked out is not compared. “No rule found” would read as a result. */
+const UNLISTED = {
+  now: 'The consequences are not compared, because this version lists none for a charge that it does not calculate.',
+  before:
+    'The consequences are not compared, because the earlier version listed none for a charge that it did not calculate.',
+};
+/* The same for some of the charges, in the totals and the lists or in the lists alone. */
+const LEFT_OUT = {
+  now: { both: 'The totals and the lists now leave', totals: 'The totals now leave', lists: 'The lists now leave' },
+  before: {
+    both: 'The earlier totals and lists left',
+    totals: 'The earlier totals left',
+    lists: 'The earlier lists left',
+  },
+};
 function SideDiff({ x, many }) {
   const hit = x.counts.filter(k => k.status === 'gone' || k.changes.length || k.figures.length),
     rest = x.counts.filter(k => !hit.includes(k) && k.status !== 'ambiguous');
@@ -329,6 +343,12 @@ function SideDiff({ x, many }) {
           {nb(rest.map(k => `${k.id}. ${k.title}`).join('; '))}.
         </p>
       )}
+      {x.notices.map(t => (
+        <p class="notice">New notice. {nb(t)}</p>
+      ))}
+      {x.out.map(k => (
+        <p class="foot out">{nb(`${LEFT_OUT[k.side][k.from]} out ${chargesOf(k.ids)}.`)}</p>
+      ))}
       {(x.totals.length > 0 || x.areas.length > 0) && (
         <div class="cmp after">
           {x.totals.map(t => (
@@ -339,6 +359,7 @@ function SideDiff({ x, many }) {
           ))}
         </div>
       )}
+      {x.unlisted && <p class="foot out">{UNLISTED[x.unlisted]}</p>}
       {x.rules && !x.areas.length && (
         <p class="foot out">
           The rules about consequences changed too, in a way that no heading shows. Open the areas on Case to read them.

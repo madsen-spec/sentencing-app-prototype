@@ -352,7 +352,8 @@ test('charges that were checked or skipped first, and then the paper is of the s
   job.check('r3');
   job.sayCase(D, 'same');
   assert.deepEqual([at('r3').status, at('r4').status], ['excluded', 'excluded']);
-  assert.deepEqual(told(job), { joined: ['r3', 'r4'], passed: [], back: [] });
+  /* moved: since December 30, 2026, a line that goes from one charge to another is named too. */
+  assert.deepEqual(told(job), { joined: ['r3', 'r4'], passed: [], moved: [], back: [] });
   assert.deepEqual(
     R.leftOut(job.s.review).map(e => e.id),
     [],
@@ -375,7 +376,7 @@ test('charges that were checked or skipped first, and then the paper is of the s
   job.check('r3');
   job.sayCase(D, 'same');
   assert.deepEqual([at('r3').status, at('r4').status], ['checked', 'excluded']);
-  assert.deepEqual(told(job), { joined: [], passed: ['r4'], back: [] });
+  assert.deepEqual(told(job), { joined: [], passed: ['r4'], moved: [], back: [] });
 });
 test('what is said about one paper leaves the decisions on the others alone', async () => {
   const x = two(),

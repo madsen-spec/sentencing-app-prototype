@@ -29,6 +29,8 @@ export function useStill(room) {
     if (!el.matches(':focus-visible') || (seen(r.top + 2) && seen(r.bottom - 2))) held.current = { el, at: r.top };
   };
 }
+/* The ranges beside a weapon that is only alleged are not the range in use. */
+const ONLY_ALLEGED = 'Not counted yet. The ranges for possessed and used are what a finding by the court would bring.';
 /* The question the prosecutor raises most, with the range each answer gives. When the rule leaves this offense out, it says so and why. */
 export function Weapon({ v, onChange }) {
   const f = factsFor(v.row).find(x => x.id === 'dw'),
@@ -72,6 +74,7 @@ export function Weapon({ v, onChange }) {
           <Pick value={f.basis.value} options={f.basis.options} onChange={x => onChange({ dwBasis: x })} />
         </label>
       )}
+      {on && f.basis.value === 'alleged' && <small>{ONLY_ALLEGED}</small>}
     </div>
   );
 }
@@ -145,7 +148,9 @@ export const Unanswered = ({ v }) => {
 function beside(f) {
   if (f.id === 'dw' && /^(possessed|used)$/.test(f.value))
     return (
-      'How it is known: ' + f.basis.options.find(o => o[0] === f.basis.value)[1].replace(/^./, c => c.toLowerCase())
+      'How it is known: ' +
+      f.basis.options.find(o => o[0] === f.basis.value)[1].replace(/^./, c => c.toLowerCase()) +
+      (f.basis.value === 'alleged' ? '. ' + ONLY_ALLEGED : '')
     );
   return (f.numbers || [])
     .filter(([, , n]) => n)
@@ -162,7 +167,8 @@ export function FactsShown({ v, change }) {
     answer = f => f.options.find(o => o[0] === f.value)[1],
     armed = v.range && facts.some(f => f.id === 'dw' && f.kind !== 'none'),
     w = armed ? weaponRanges(v) : {},
-    said = armed ? weaponRanges(v, aloud) : {};
+    said = armed ? weaponRanges(v, aloud) : {},
+    limit = (row.general || []).map(g => g.limit).find(Boolean);
   if (!facts.length) return null;
   return (
     <section class="score-facts shown">
@@ -202,6 +208,7 @@ export function FactsShown({ v, change }) {
                   at || 'Not chosen'
                 )}
                 {f.kind !== 'none' && beside(f) && <small>{beside(f)}</small>}
+                {f.id === 'dw' && limit && <small>{nb(limit)}</small>}
               </dd>
             </div>
           );

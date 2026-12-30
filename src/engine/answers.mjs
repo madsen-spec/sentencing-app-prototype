@@ -13,7 +13,7 @@
  * s: the subject of consequences.mjs (subjectOf). row: the charge, with row.facts, row.history and row.person. r: the rule that asks.
  */
 import { DUI_ANSWERS } from './dui-priors.mjs';
-import { priors } from './history.mjs';
+import { convictionsOf, dated, priors } from './history.mjs';
 import { WORK } from './work.mjs';
 import { childAnswer, homeBar, rolesOf } from './duties.mjs';
 import { DIVERSION } from './diversion.mjs';
@@ -24,8 +24,17 @@ const OPEN = { answer: 'open' },
 const NONE_LISTED = 'You answered that there is no earlier conviction for an offense listed in § 9799.14.',
   NONE_OLDER = 'You answered that there is none under the older registration law.',
   listed = row => priors(row.history, 'sexual', (row.facts || {}).offenseDate),
-  /* “None” is taken only while no saved ruling says otherwise. */
-  noneListed = row => (row.history || {}).sexual === 'none' && !listed(row).conflict;
+  LATER_LISTED = 'No earlier conviction that you entered came before this offense.',
+  /* Every conviction that was entered came after the day of this offense. A day that is missing or the same leaves it open. */
+  allLater = row => {
+    const h = row.history || {},
+      on = (row.facts || {}).offenseDate,
+      list = convictionsOf(h, 'sexual').map(dated);
+    return h.sexual === 'some' && !!on && list.length > 0 && list.every(x => x.convicted && x.convicted > on);
+  },
+  /* Why no earlier listed conviction stands against this charge, or nothing. It is taken only while no saved ruling says otherwise. */
+  noneListed = row =>
+    listed(row).conflict ? '' : (row.history || {}).sexual === 'none' ? NONE_LISTED : allLater(row) ? LATER_LISTED : '';
 export const ANSWERS = {
   /* The charge says that the victim is a family or household member. The switch is about a completed crime. */
   family: s => (s.family && !s.inchoate ? YES : OPEN),
@@ -64,7 +73,7 @@ export const ANSWERS = {
      §§ 901 to 903 the crime that was aimed at can put the count on Tier III by itself. */
   'prior-registrable': (s, row) =>
     s.tier.ask !== 'object' && noneListed(row)
-      ? { answer: 'no', why: NONE_LISTED, cite: '42 Pa.C.S. § 9799.14(d)(16)' }
+      ? { answer: 'no', why: noneListed(row), cite: '42 Pa.C.S. § 9799.14(d)(16)' }
       : OPEN,
   /* § 9799.14(d)(17): one present conviction and one under the older law, § 9799.55, whose list is not the list of § 9799.14. */
   'prior-older': (s, row) =>
@@ -74,7 +83,7 @@ export const ANSWERS = {
   /* Either of the two. */
   'prior-either': (s, row) =>
     s.tier.ask !== 'object' && noneListed(row) && (row.history || {}).older === 'none'
-      ? { answer: 'no', why: NONE_LISTED + ' ' + NONE_OLDER, cite: '42 Pa.C.S. § 9799.14(d)(16), (17)' }
+      ? { answer: 'no', why: noneListed(row) + ' ' + NONE_OLDER, cite: '42 Pa.C.S. § 9799.14(d)(16), (17)' }
       : OPEN,
   /* Approval of a foster or adoptive home. The applicant is barred at any age. A person who lives there counts from the age of 18 and from 30 days in one calendar year. */
   home: (s, row) => {

@@ -1,6 +1,18 @@
 /* Item 22, the screens [C04, C05, C07, C08], and the held answer (review of December 25, R1). Sizes, type, turning, both schemes and reduced motion in a browser: a stand-in for a device, never a device. */
 import fs from 'node:fs';
-import { charge, demo, openAreas, openScore, seed, showAll, unfold, unfoldCase, unfoldSheet, weapon } from './kit.mjs';
+import {
+  charge,
+  demo,
+  discard,
+  openAreas,
+  openScore,
+  seed,
+  showAll,
+  unfold,
+  unfoldCase,
+  unfoldSheet,
+  weapon,
+} from './kit.mjs';
 import { heard, tree } from './tree.mjs';
 export default ({ test, look, find, tab, close, open, court, assert, eng, audit, WALK, WEB }) => {
   /* WebKit moves through buttons with Alt-Tab. */
@@ -761,7 +773,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await turn(p, ...a);
       await still();
       await p.keyboard.press('Escape');
-      await p.waitForSelector('.sheet', { state: 'detached' });
+      await discard(p); // it asks first since December 30, 2026
       await tab(p, 'Matrix');
       const cell = p.locator('[data-id="m5-1"]');
       await cell.click();
@@ -1248,7 +1260,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await sheet('about');
       await p.locator('.sheet .tri [role=radio]').nth(1).click();
       await p.locator('.sheet .btn', { hasText: 'Cancel' }).click();
-      await gone();
+      await discard(p); // it asks first since December 30, 2026
     });
     assert.deepEqual(said, [], 'Cancel: ' + said.join(' / '));
     await close(p);

@@ -37,10 +37,16 @@ export default ({ test, open, tab, shut, close, assert }) => {
 
   test('C08 the chosen cell is named above the table: whose it is, its scores, what is printed and what that leaves open', async () => {
     const p = await start(three({ side: 'offer', offer: [charge('b2', DUI), charge('b3', RETAIL)] }));
-    /* A charge of the offer keeps the number it was filed under. */
-    assert.equal(await at(p), 'Offer, charge 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility');
+    /* A charge of the offer keeps the number it was filed under. Changed by hand on December 29, 2026: the line also says that the earlier DUI matters are still open, because this table shows a figure like any other page. Later that day the missing day of the offense was added for the same reason. */
+    assert.equal(
+      await at(p),
+      'Offer, charge 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility · charge 2: history open, offense date not entered',
+    );
     await chip(p, 3).click();
-    assert.equal(await at(p), 'Offer, charge 3 · OGS 7 · PRS 1 · 1 to 4 months · check RC eligibility');
+    assert.equal(
+      await at(p),
+      'Offer, charge 3 · OGS 7 · PRS 1 · 1 to 4 months · check RC eligibility · charge 3: offense date not entered',
+    );
     /* A cell that no charge has. */
     await p.locator('[data-id="m13-0"]').click();
     await shut(p);
@@ -54,14 +60,22 @@ export default ({ test, open, tab, shut, close, assert }) => {
     await close(p);
     /* Without an offer there are no two sides. */
     const q = await start(three());
-    assert.equal(await at(q), 'Charge 1 · OGS 18 · PRS 1 · 48 to 60 months');
+    /* Changed by hand on December 29, 2026, for the same two reasons as above. */
+    assert.equal(
+      await at(q),
+      'Charge 1 · OGS 18 · PRS 1 · 48 to 60 months · charge 1: history open, offense date not entered',
+    );
     await close(q);
   });
 
   test('C08 with an offer the charges as filed are named as such', async () => {
     const p = await start(three({ side: 'charged', offer: [charge('b2', DUI)] }));
     await chip(p, 2).click();
-    assert.equal(await at(p), 'As charged, charge 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility');
+    /* Changed by hand on December 29, 2026, for the same reason as above. */
+    assert.equal(
+      await at(p),
+      'As charged, charge 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility · charge 2: history open, offense date not entered',
+    );
     await close(p);
   });
 

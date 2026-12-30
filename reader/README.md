@@ -32,6 +32,7 @@ node tools/reader-files.mjs                      # are they all here, and right?
 node tools/reader-files.mjs install <folder>      # take them from an unpacked reader-files.zip, if every one is right
 node tools/reader-files.mjs fetch <address>       # take them from the web version: its address with app/reader/ at the end
 node tools/reader-files.mjs assemble <originals> # put them together from the downloads and the kit
+node tools/reader-files.mjs own                  # after a change in src/reader/python: only python.zip and the lock are made anew
 READER=required npm run build                    # stop when one is missing
 READER=off npm run build                         # leave the reader out
 ```
@@ -79,7 +80,7 @@ Charge Reader lists each paper by itself, so a complaint, a hearing notice and a
 - Pages on which nothing waits can be finished together. A page that asks about another case is not among them.
 - Every row that was read stays in the record of the scan, with where it stood and why it was not listed. The original's own check of the record still has to pass.
 
-Skipping a charge takes one tap and asks for no reason (asked for on December 28, 2026). A charge that was checked already is opened first, or skipped on the last step. The record says “Skipped by the person who checked the pages.”
+Skipping a charge takes one tap and asks for no reason. A charge that was checked already is opened first, or skipped on the last step. The record says “Skipped by the person who checked the pages.”
 
 `tests/fixtures/complaint/packets.py` draws the made-up packets. `tests/papers.test.mjs` and `tests/papers-review.test.mjs` test the matching, the second one also with 150 papers put together at random. `tests/papers-cases.test.mjs` has what a second check found, and 3,000 random files with papers of two cases. `tests/papers-steps.test.mjs` has what a third check found, and rarer cases after its repairs.
 

@@ -1,5 +1,5 @@
 /* Item 6 [D03, D08, B07]. How each count ended, which drive it came from, and the number it was filed under. The words beside two DUI counts changed on December 27, 2026 with finding D14: a sentence on each comes first until one drive is entered and something supports one sentence. */
-import { charge, demo, ends, kept, openAreas, seed, unfoldTotals, AGG, DUI, RETAIL, THEFT } from './kit.mjs';
+import { charge, demo, discard, ends, kept, openAreas, seed, unfoldTotals, AGG, DUI, RETAIL, THEFT } from './kit.mjs';
 const DRUG = 2053, // 75 Pa.C.S. § 3802(d)(1)(i), second offense, M-1, OGS 9
   GENERAL = 1930, // § 3802(a)(1), second offense, ungraded misdemeanor, six months at most
   FIRST = 1927; // § 3802(a)(1), first offense, ungraded misdemeanor, six months at most
@@ -102,7 +102,7 @@ export default ({ test, open, tab, add, assert, close, court }) => {
       assert.match(await say(p, '.sheet'), /How did charge 2 end\?/);
       await p.locator('.sheet').getByRole('radio', { name: 'Acquitted' }).check();
       await leave();
-      await p.waitForSelector('.sheet', { state: 'detached' });
+      await discard(p); // it asks first since December 30, 2026
       assert.equal(await say(p, '.totals'), all);
       assert.equal((await saved(p)).charges[1].outcome, undefined);
       assert.equal(await p.evaluate(() => document.activeElement.className.split(' ')[0]), 'state', 'focus goes back');

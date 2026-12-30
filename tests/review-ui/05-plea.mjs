@@ -1,6 +1,6 @@
 /* Item 5 [P05, D09, E11, U04]. A check belongs to one side, one set of counts and terms, one hearing date and one version of the rule. */
 /* December 27, 2026: an item of a list in Court view is a checkbox with a short name (52-court.mjs), so these tests look for aria-checked where they looked for aria-pressed. */
-import { weapon, demo, ends, seed, kept, toPlea, unfold } from './kit.mjs';
+import { weapon, demo, discard, ends, seed, kept, toPlea, unfold } from './kit.mjs';
 const LINES = [/factual basis/i, /terms of (?:any|the) agreement/i, /voluntarily accepts/i];
 export default ({ test, open, tab, court, assert, close }) => {
   const box = (p, re) => p.locator('.court .page:not([inert]) button[aria-checked]', { hasText: re }).first();
@@ -145,7 +145,7 @@ export default ({ test, open, tab, court, assert, close }) => {
       await p.locator('.sheet input[type=date]').fill('2026-11-01');
       if (shut === 'Escape') await p.keyboard.press('Escape');
       else await p.locator('.sheet').getByRole('button', { name: 'Cancel' }).click();
-      await p.waitForSelector('.sheet', { state: 'detached' });
+      await discard(p); // it asks first since December 30, 2026
     }
     assert.match(flat(await p.locator('[data-id="plea-facts"]').innerText()), /Hearing Jan 15, 2027/);
     await details(p, s => s.locator('textarea').fill('Plea to both counts of the offer.'));

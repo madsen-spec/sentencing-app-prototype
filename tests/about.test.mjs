@@ -1,4 +1,4 @@
-/* “About the defendant”, as it was asked for on December 28, 2026: citizenship asked the plain way round with Yes, No and Unsure, and an explanation of the sheriff's notice, the bans that come from the person, and the custody form with its dates.
+/* “About the defendant”: citizenship asked the plain way round with Yes, No and Unsure, and an explanation of the sheriff's notice, the bans that come from the person, and the custody form with its dates.
    18 Pa.C.S. §§ 6105(c)(1), (4), (5), (7), (8) and 6109(i) were read again for the explanations. Those on the custody form rest on what rules/duties.json records of Pa.R.Civ.P. 1915.3-2(a)(3), (4). */
 import { test, assert, M, server, charge, caseOf, everywhere, nowhere, pages, flat, done } from './review/kit.mjs';
 test.after(done);

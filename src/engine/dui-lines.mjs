@@ -70,38 +70,56 @@ function fitting(row, list) {
     { offenseDate, sentencingDate } = row.facts,
     c = priorCount(h, offenseDate, sentencingDate),
     earlier = mattersOf(h).filter(x => x.what === '3735'),
-    /* With no day for that conviction the line keeps what it says. */
-    killed =
-      earlier.some(x => x.convicted && offenseDate && x.convicted < offenseDate) || (!!earlier.length && own.killed);
+    /* With no day for that conviction the line keeps what it says. Where its days cannot all be right, either reading can be the right one. */
+    killed = earlier.some(x => x.convicted && offenseDate && x.convicted < offenseDate)
+      ? [true]
+      : earlier.some(x => x.wrong)
+      ? [own.killed, !own.killed]
+      : [!!earlier.length && own.killed];
   if (c.most === Infinity) return [];
   const numbers = Array.from({ length: c.most - c.least + 1 }, (_, i) => c.least + 1 + i);
-  return [...new Set(numbers.map(n => lineFor(list, e, n, killed)).filter(Boolean))];
+  return [...new Set(killed.flatMap(k => numbers.map(n => lineFor(list, e, n, k))).filter(Boolean))];
 }
 /* How many other drives of the case could be the earlier offense. Only one with a lower number can: two lines for a second offense cannot each be the first one of the other. others: [{ nth, event }], the other DUI counts.
-   Two lines for the same number without a letter are taken as one drive, as in the totals (events.mjs). */
+   Two counts with the same letter are one drive. Without letters nobody has said yet whether two counts for the same number are one drive under two subsections, as the totals take them (events.mjs), or two drives. least: as few drives as they can be. most: as many. */
 function drivesBefore(row, others) {
   const { nth } = kindOf(row),
     own = eventOf(row),
-    from = others
-      .map((o, i) => ({ ...o, i }))
-      .filter(o => !(own && o.event === own) && (nth && o.nth ? +o.nth < +nth : !!(own && o.event)));
-  return new Set(from.map(o => o.event || o.i)).size;
+    from = others.filter(o => !(own && o.event === own) && (nth && o.nth ? +o.nth < +nth : !!(own && o.event))),
+    drives = [];
+  for (const o of [...from.filter(o => o.event), ...from.filter(o => !o.event)]) {
+    const same = drives.find(d => (o.event ? d.event === o.event : d.numbers.every(n => !n || !o.nth || n === o.nth)));
+    if (same) same.numbers.push(o.nth);
+    else drives.push({ event: o.event, numbers: [o.nth] });
+  }
+  return { least: drives.length, most: new Set(from.map((o, i) => o.event || i)).size };
 }
 /* → null where the line and the entries can both be right. Otherwise { why, cite, url, lines }, lines: [{ entry, by }], by: 'entries' for a line that fits what was entered, 'line' for the chosen one, which always comes last.
-   missing: the list has no line for the entries. It prints none for a fifth offense with a passenger under 18, or for a passenger beside an earlier § 3735 conviction. */
+   Another drive that fills the place of an earlier offense does not make up for a matter whose days cannot all be right. Where the line needs both, or may need both, it waits for those days.
+   missing: the list has no line for the entries. It prints none for a fifth offense with a passenger under 18, or for a passenger beside an earlier § 3735 conviction.
+   level: the alcohol level that was entered lies outside the line. No other line stands beside it then, because the entries do not say which level the record proves. history: the earlier matters do not fit. days: what does not fit are the days of one of them among themselves, so the entries are wrong whichever line is right. */
 export function misfitOf(row, list, others = []) {
   if (!row.entry || row.adjustments?.inchoate) return null;
-  const notes = matterNotes(row).filter(n => n.misfit);
+  let notes = matterNotes(row)
+    .filter(n => n.misfit)
+    .map(n => ({ ...n, ...n.misfit }));
+  const level = notes.some(n => n.level),
+    past = notes.filter(n => !n.level),
+    short = Math.max(0, ...past.map(n => n.short)),
+    { least, most } = short && past.length < 2 ? drivesBefore(row, others) : { least: 0, most: 0 };
+  if (short && most >= short)
+    notes = notes.flatMap(n => (n.level ? [n] : n.sound && least < n.sound.short ? [{ ...n, why: n.sound.why }] : []));
   if (!notes.length) return null;
-  const short = Math.max(...notes.map(n => n.misfit.short));
-  if (short && notes.length < 2 && drivesBefore(row, others) >= short) return null;
-  const fits = fitting(row, list).filter(e => e.id !== row.entry.id),
-    whys = notes.map(n => n.misfit.why);
+  const all = level ? [] : fitting(row, list),
+    fits = all.filter(e => e.id !== row.entry.id);
   return {
-    why: [...new Set(whys)].join(' '),
+    why: [...new Set(notes.map(n => n.why))].join(' '),
     cite: [...new Set(notes.map(n => n.cite))].join('; '),
     url: notes[0].url,
     lines: [...fits.map(entry => ({ entry, by: 'entries' })), { entry: row.entry, by: 'line' }],
-    missing: !fits.length && !!readLine(row.entry),
+    missing: !level && !all.length && !!readLine(row.entry),
+    level,
+    history: notes.some(n => !n.level),
+    days: notes.some(n => n.days),
   };
 }

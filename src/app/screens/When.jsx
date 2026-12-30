@@ -1,11 +1,14 @@
 import { dayOf, dayWords, hourWords, isGap, isTime } from '../../engine/calendar.mjs';
 import { nb } from '../model.js';
+import { useNoDay } from '../ui.jsx';
 import { OddDay } from './Answers.jsx';
 
 /* A day, and an hour where it is known. The hour can stay blank; the day alone is still a date. An hour that was skipped when the clocks went forward is sent back at the field where it was entered. */
 export function When({ label, why, cite, value, onChange }) {
   const day = dayOf(value),
-    hour = isTime(value) ? value.slice(11, 16) : '';
+    hour = isTime(value) ? value.slice(11, 16) : '',
+    { look, said } = useNoDay(),
+    clock = useNoDay('What was typed is not a full hour, so no hour is entered.');
   return (
     <div class="switch-row ask-row when" role="group" aria-label={label}>
       <span>
@@ -21,6 +24,7 @@ export function When({ label, why, cite, value, onChange }) {
           type="date"
           aria-label={label + ': day'}
           value={day}
+          {...look}
           onChange={e => {
             const d = e.currentTarget.value;
             onChange(d ? d + (hour ? 'T' + hour : '') : '');
@@ -31,12 +35,15 @@ export function When({ label, why, cite, value, onChange }) {
           aria-label={label + ': hour'}
           value={hour}
           disabled={!day}
+          {...clock.look}
           onChange={e => {
             const h = e.currentTarget.value;
             onChange(day + (h ? 'T' + h : ''));
           }}
         />
       </span>
+      {said}
+      {day && clock.said}
       <OddDay value={value} onClear={() => onChange('')} />
       {isGap(value) && (
         <p class="when-odd" role="status">

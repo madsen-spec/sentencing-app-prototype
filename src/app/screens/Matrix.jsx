@@ -2,7 +2,20 @@ import { flushSync } from 'preact/compat';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { useStore, useHeld, set } from '../store.js';
 import { matrix } from '../data.js';
-import { blankFactsOf, caseView, cellText, cellWords, charge, hoursOf, HOURS, nb, plainText } from '../model.js';
+import { laterSample, mattersOpen } from '../../engine/dui-after.mjs';
+import {
+  blankFactsOf,
+  caseView,
+  cellText,
+  cellWords,
+  charge,
+  hoursOf,
+  HOURS,
+  nb,
+  noOffenseDay,
+  openWords,
+  plainText,
+} from '../model.js';
 import { LEVELS, AGGMIT, LEVEL_CITE } from '../../data/text.js';
 import { AggMit, Cite, Dots, PrsStrip, Segmented, Sheet, Stamp, Whole } from '../ui.jsx';
 import { UnlistedScores } from './Unlisted.jsx';
@@ -169,6 +182,26 @@ export function Matrix() {
             ogs === 'H5'
               ? 'not automatic, individual review required'
               : /RC/.test(matrix.rows.find(r => r.ogs === ogs).cells[prs].text) && 'check RC eligibility',
+            /* A cell knows nothing of the charge that stands in it: what is still open about it, and where its own limit ends. */
+            ...mine
+              .filter(x => x.row.ogs === ogs && +x.prs === prs)
+              .flatMap(x => {
+                const open = [
+                  /* The entries on earlier DUI matters can leave open which line fits. */
+                  !x.uncounted.length && (openWords(x) || (mattersOpen(x.row) ? 'History open' : '')).toLowerCase(),
+                  x.passed
+                    ? `the day of the offense is after ${x.passed.what.join(' and ')}`
+                    : noOffenseDay(x) && 'offense date not entered',
+                  laterSample(x.row) && 'later sample, check § 3802(g)',
+                  x.outcome === 'unknown' && 'outcome not known',
+                ].filter(Boolean);
+                return [
+                  x.uncounted.length > 0 &&
+                    nb(`not counted on charge ${x.id}: ${x.uncounted.join(', ').toLowerCase()}`),
+                  open.length > 0 && nb(`charge ${x.id}: ${open.join(', ')}`),
+                  x.range && x.range.held && nb(`charge ${x.id} stops at its own limit: ${x.range.words}`),
+                ];
+              }),
           ]}
         />
       )}

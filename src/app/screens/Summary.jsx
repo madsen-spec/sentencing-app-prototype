@@ -2,6 +2,7 @@
 import { ChevronDown, ChevronRight } from 'lucide-preact';
 import { askScore, set, setBasis, state, useHeld, useOpened } from '../store.js';
 import {
+  MERGES,
   BASIS,
   basisOf,
   cap,
@@ -9,7 +10,9 @@ import {
   gradeText,
   isDui,
   isRaised,
+  raisedOpen,
   linesOf,
+  mayMerge,
   nameOf,
   nb,
   provisional,
@@ -20,7 +23,7 @@ import { notInTotals, scopeLine } from '../ended.js';
 import { firstChecks, openFacts, scoreCheck } from '../paper.js';
 import { goTo } from '../platform.js';
 import { ORDER } from '../spoken.js';
-import { Checks, Dots, PrsStrip, Stamp, Years, someOf } from '../ui.jsx';
+import { Checks, Cite, Dots, PrsStrip, Stamp, Years, someOf } from '../ui.jsx';
 import { dayText } from './Answers.jsx';
 import { Shut } from './Currency.jsx';
 
@@ -83,14 +86,23 @@ const dayOf = (v, c) =>
 const LEAVE = {
   dui: 'On a DUI charge, leave out every prior DUI conviction.',
   raised: 'A prior that raised the grade or maximum of a charge is left out of that charge’s score.',
+  doubled:
+    'Whether the prior that doubled the maximum of a drug charge under 35 P.S. § 780-115 is left out of that charge’s score is an open question.',
 };
-const scoreNotes = (v, c) => (+c.prs > 0 ? { dui: v.views.some(isDui), raised: v.views.some(isRaised) } : {});
+const scoreNotes = (v, c) =>
+  +c.prs > 0
+    ? {
+        dui: v.views.some(isDui),
+        raised: v.views.some(x => isRaised(x) && !raisedOpen(x)),
+        doubled: v.views.some(raisedOpen),
+      }
+    : {};
 /* What the figures rest on: the score of the case and the day of the offense. Until a score is chosen its row of five stands open. Later it opens with a tap, and stays open for as long as it is in use. */
 export function Rests({ v, c, onScore, onDay }) {
   const [held, setHeld] = useHeld('case-score', false),
     none = c.prs === null,
     open = none || held,
-    { dui, raised } = scoreNotes(v, c);
+    { dui, raised, doubled } = scoreNotes(v, c);
   return (
     <div class="rests">
       <div class="halves">
@@ -152,12 +164,20 @@ export function Rests({ v, c, onScore, onDay }) {
               Work it out
             </button>
           </div>
-          {(dui || raised) && (
+          {(dui || raised || doubled) && (
             <p class="foot warn">
               {dui &&
                 'On a DUI charge, leave out every prior DUI conviction. Open that charge and set its score there. A prior DUI that has not lapsed can still count on the other charges. '}
-              A prior that raised the grade or maximum of a charge is left out of that charge’s score. Whether it also
-              drops out of the other charges is an open question for the attorney.{' '}
+              {(dui || raised) &&
+                `A prior that raised the grade or maximum of a charge is left out of that charge’s score. ${
+                  doubled
+                    ? 'Whether that holds for the prior that doubled the maximum of a drug charge under 35 P.S. § 780-115 is an open question for the attorney. So is whether such a prior also drops out of the other charges. '
+                    : 'Whether it also drops out of the other charges is an open question for the attorney. '
+                }`}
+              {doubled &&
+                !dui &&
+                !raised &&
+                'Whether the prior that doubled the maximum of a drug charge under 35 P.S. § 780-115 is left out of that charge’s score, or of the others, is an open question for the attorney. '}
               <cite>{nb('204 Pa. Code § 303a.4(b)(4)')}</cite>
             </p>
           )}
@@ -281,7 +301,7 @@ export function Summary({ v, c, aside, wide, link, onScore, onDay }) {
     figures = !!t && t.rows.length > 0 && t.counted.length > 0,
     several = figures && t.counted.length > 1,
     note = scoreCheck(c, v),
-    { dui, raised } = scoreNotes(v, c),
+    { dui, raised, doubled } = scoreNotes(v, c),
     [held] = useHeld('case-score', false),
     shut = !held;
   /* The one open fact of one charge is asked on the page of that charge. */
@@ -316,7 +336,12 @@ export function Summary({ v, c, aside, wide, link, onScore, onDay }) {
             {/* A rule that controls the entry, or a score that nobody has explained, comes before the numbers. That the score is assumed stands with the score, and what to confirm about it right after them. */}
             <Checks list={firstChecks(c, v).filter(x => x !== note)} />
             <Table v={v} c={c} />
-            <Checks list={[note, ...(shut ? [dui && LEAVE.dui, raised && LEAVE.raised] : [])].filter(Boolean)} />
+            <Checks
+              list={[
+                note,
+                ...(shut ? [dui && LEAVE.dui, raised && LEAVE.raised, doubled && LEAVE.doubled] : []),
+              ].filter(Boolean)}
+            />
             <StillOpen v={v} c={c} onFacts={toFacts} />
             <Stamp />
           </>
@@ -326,6 +351,12 @@ export function Summary({ v, c, aside, wide, link, onScore, onDay }) {
           )
         )}
       </div>
+      {figures && v.notes.includes(MERGES) && mayMerge(v) && (
+        <p class="foot out" data-id="merges">
+          {nb('Each charge is counted with a sentence of its own. Charges that merge bring only one.')}{' '}
+          <Cite cite={MERGES.cite} url={MERGES.url} />
+        </p>
+      )}
       {figures && t.left.length > 0 && <p class="foot out">{nb(notInTotals(v))}</p>}
       {figures && aside.length > 0 && (
         <p class="foot out">{nb(`Not calculated, so not in these totals: ${aside.map(x => x.title).join('; ')}.`)}</p>

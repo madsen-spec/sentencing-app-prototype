@@ -169,8 +169,10 @@ export function finish(t, items) {
     }
   }
   /* noRc marks a charge in a case where a conviction closes restrictive probation, for the whole sentence. */
+  const BARRED =
+      'probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804.',
+    may = isLife(range) ? [] : on.filter(x => x.info.range && / \(RC\)/.test(x.info.range.big));
   if (!isLife(range)) {
-    const may = on.filter(x => x.info.range && / \(RC\)/.test(x.info.range.big));
     add(
       range,
       may.filter(x => !x.noRc),
@@ -179,7 +181,7 @@ export function finish(t, items) {
     add(
       range,
       may.filter(x => x.noRc),
-      'probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804.',
+      BARRED,
     );
   }
   /* A probation range that comes with restrictive conditions says so, charge by charge: the calculator totals only the probation. */
@@ -198,12 +200,20 @@ export function finish(t, items) {
       each(floor, () => 'Depends on the court’s assessment' + (alone ? '' : ' of ' + ids(judged)));
       floor.gaps = floor.gaps.filter(g => !/own assessment\.$/.test(g));
     }
-    if (!isLife(floor))
+    if (!isLife(floor)) {
+      const instead = on.filter(x => x.info.minimum.fixed && /restrictive/.test(x.info.minimum.fixed.text));
       add(
         floor,
-        on.filter(x => !x.noRc && x.info.minimum.fixed && /restrictive/.test(x.info.minimum.fixed.text)),
+        instead.filter(x => !x.noRc),
         'restrictive probation may be allowed instead of jail.',
       );
+      /* The way out of a DUI minimum does not go without a word. Where the range prints these conditions too, the range has said it. */
+      add(
+        floor,
+        instead.filter(x => x.noRc && !may.includes(x)),
+        BARRED,
+      );
+    }
     /* The minimum for a crime against a child needs notice from the Commonwealth, and proof of the age. */
     if (!isNone(floor))
       add(

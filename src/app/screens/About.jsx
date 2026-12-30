@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'preact/hooks';
-import { dropDraft, edit, state as live, useDraft } from '../store.js';
+import { edit, state as live, useDraft } from '../store.js';
 import { boardName, boards, hitsOf, nb } from '../model.js';
 import { victimsOf } from '../duties.js';
 import { ASK, CITIZEN, EARLIER_CITIZEN, FLAGS, JOBS, ROLES, SUBJECTS } from '../areas.js';
@@ -117,11 +117,8 @@ export function About({ onClose, at, from }) {
         c.offer ? ', as filed and in the offer' : ' only'
       }. Ask these in private. A question mark, or no choice, means not asked, never no.`}
       save={n ? `Save ${n} ${n > 1 ? 'answers' : 'answer'}` : 'Save'}
-      draft="about-draft"
-      onClose={() => {
-        dropDraft('about-risks');
-        onClose();
-      }}
+      draft={['about-draft', 'about-risks']}
+      onClose={onClose}
       onSave={() =>
         saved(n, () =>
           edit(x => {

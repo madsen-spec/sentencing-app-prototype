@@ -1217,7 +1217,17 @@
    "lines": [
     "L1030-L1078",
     "L2544-L2549",
-    "L2729-L2762"
+    "L2729-L2762",
+    "own:promoting-5-compelled",
+    "own:promoting-5-in-care",
+    "own:promoting-6-compelled",
+    "own:promoting-6-in-care",
+    "own:promoting-7-compelled",
+    "own:promoting-7-in-care",
+    "own:promoting-8-compelled",
+    "own:promoting-8-in-care",
+    "own:promoting-9-compelled",
+    "own:promoting-9-in-care"
    ],
    "rules": [
     "reg-tier2-former-5902",

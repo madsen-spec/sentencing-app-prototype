@@ -12,11 +12,12 @@ import {
   minimums,
   needs,
   provisional,
+  ruledOn,
   sentenceOf,
 } from './model.js';
 import { RANK } from './areas.js';
-import { clientChanges, isOdd } from './currency.js';
-import { isHeld } from './misfit.js';
+import { clientChanges, isClosed, isEarly, isOdd, lacksLaw } from './currency.js';
+import { heldBy, isHeld } from './misfit.js';
 import { mixedOf } from '../engine/scenarios.mjs';
 
 /* ---- figures ---- */
@@ -61,16 +62,22 @@ const NTH = { '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth' }
     const m = /\b(1st|2nd|3rd|4th)( or later|\/later)? offense\b/.exec(t);
     return m ? NTH[m[1]] + (m[2] ? ' or later' : '') : '';
   },
+  /* The words of a line that say which offense of its kind it is, and what joins them to the rest. */
+  COUNTED =
+    /(?:, |\()?\b\d(?:st|nd|rd|th)(?:\/\u200b?2nd)?(?:(?: or |\/\u200b?)later)?(?: (?:offense|violation))?(?: within \d+\syears)?(?: and |\))?(?! degree| truancy)/,
   UNGRADED = { M: 'misdemeanor', F: 'felony', Contempt: 'contempt case' };
 export function clientCharges(views) {
   const parts = views.map(v => {
       if (!v.row.entry) return { name: clientName(v), more: '', end: '' };
       const [name, more = ''] = v.title,
-        nth = nthOf(more),
+        /* The line and the entered history do not agree on the number, or the charge has no figures because of its day. The sheet then treats it as no such offense, so the first page names no number. */
+        none = isClosed(v) && !(isHeld(v) && !v.row.none.history),
+        nth = none ? '' : nthOf(more),
+        [which] = more.split(/ \(|: |; /),
         grade = low((plain.figures.grades[v.row.grade] || '').replace(/^An? /, '')) || UNGRADED[v.row.grade] || '';
       return {
         name,
-        more: more.split(/ \(|: |; /)[0],
+        more: none ? which.replace(COUNTED, '') : which,
         end: (nth && plain.first.nth.replace('{0}', nth)) + (grade && ` (${grade})`),
       };
     }),
@@ -81,9 +88,34 @@ export function clientCharges(views) {
     text: p.name + (p.more && alike(p) ? `: ${/^[A-Z]{2}/.test(p.more) ? p.more : low(p.more)}` : '') + p.end,
   }));
 }
+const named = l =>
+  l.map(a => plain.figures.facts[a.replace(/(?:, (?:[+−]|set at )\d+)?(?:, if established)?$/, '')]).filter(Boolean);
 export const clientFacts = v => {
-  const l = v.applied.map(a => plain.figures.facts[a.replace(/, (?:[+−]|set at )\d+$/, '')]).filter(Boolean);
+  const l = named(v.applied);
   return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
+};
+/* What the range counts, for the client. A fact that nobody has a source for is named as open, with the range without it. */
+export const clientCounts = v => {
+  const facts = clientFacts(v),
+    a = v.assumed,
+    open = a ? named(a.steps) : [];
+  if (!facts) return '';
+  return [
+    `This counts ${facts}.`,
+    open.length &&
+      (open.length === named(v.applied).length
+        ? plain.figures.notShown
+        : plain.figures.notShownOf.replace('{0}', open.join(' and '))),
+    a &&
+      a.range &&
+      plain.figures[open.length > 1 ? 'withoutThem' : 'withoutIt'].replace(
+        '{0}',
+        low(rangeWords(a.range.words, a.range.min)) +
+          (a.range.rc && !v.noRc ? ', or probation with strict conditions' : ''),
+      ),
+  ]
+    .filter(Boolean)
+    .join(' ');
 };
 /* Another result that a fact would bring: the condition first, then the figure. A result that fits what the lawyer entered says that it is not decided yet, and who decides it. */
 const inYourWords = t => plain.figures.ifs.reduce((s, [a, b]) => s.split(a).join(b), t);
@@ -105,9 +137,13 @@ export const clientAlt = (a, key) => {
     }`,
     /* Beside a line for everything that is established, what a part of it still needs has been told there. */
     ...(a.status === 'fits' && a.still ? [plain.figures.fitsFor[a.family] || plain.figures.fits] : []),
+    ...(ruledOn(a) ? [plain.figures.ruled] : []),
     ...(a.once ? [tell(a.once)] : []),
+    /* Which charge carries a term can change the figure. */
+    ...(a.turn ? [tell(a.turn)] : []),
     ...(a.also ? (a.also.each || [a.also.text]).map(tell) : []),
     ...(a.unsettled && key === 'range' ? [plain.figures.unsure] : []),
+    ...(a.bare && key === 'range' ? [plain.figures.bare] : []),
     ...(a.mixed
       ? [
           (mixedOf(a.mixed).on ? plain.figures.mixedOn : plain.figures.mixed).replace(
@@ -118,6 +154,25 @@ export const clientAlt = (a, key) => {
       : []),
   ];
 };
+/* The same in the table that sets the offer beside the charges as filed: the condition with its figure, whether it fits what was entered, and whether a range is settled. A row of that table is narrow and never divided, so the rest is told with the totals of the sheet. */
+export const clientBeside = (a, key) => {
+  const [first, ...rest] = clientAlt(a, key),
+    keep = [plain.figures.unsure, plain.figures.ruled, plain.figures.fits, ...Object.values(plain.figures.fitsFor)];
+  return [first, ...rest.filter(t => keep.includes(t))];
+};
+/* What a figure of that table counts because the judge ruled on it, and the ordinary figure beside it. q: one side of a row (compareView). ordinary: its ordinary figure in words. A range beside such figures says that it is the ordinary one. */
+export function clientLead(q, ordinary) {
+  const { facts, leads, leadsBoth, ordinary: name } = plain.first,
+    named = found =>
+      [
+        ...new Set(q.lead.parts.filter(p => (p.status === 'found') === found).map(p => facts[p.family] || facts.fact)),
+      ].join(' and ');
+  if (!q.lead) return q.ordinary ? [name + '.'] : [];
+  return [
+    (named(false) ? leadsBoth : leads).replace('{0}', named(true)).replace('{1}', named(false)),
+    `${name}: ${low(ordinary).replace(/\.$/, '')}.`,
+  ];
+}
 /* The range one charge would have with another score or grade. */
 export const clientRangeAlt = (b, v) =>
   `If ${inYourWords((b.range.either && b.ifLow) || b.if)}: ${
@@ -125,7 +180,8 @@ export const clientRangeAlt = (b, v) =>
       ? low(plain.figures.unsure)
       : low(rangeWords((b.range.low || b.range).words, b.range.min)) +
         ((b.range.low || b.range).rc && !v.noRc ? ', or probation with strict conditions' : '') +
-        '.'
+        '.' +
+        (b.bare ? ' ' + plain.figures.bare : '')
   }`;
 /* The guideline range is a range for the minimum, and the sheet always says so. */
 export const rangeWords = (words, min) =>
@@ -138,14 +194,26 @@ export const rangeWords = (words, min) =>
     : tell(words);
 /* An offense that the Commission does not list has the default score for its grade. */
 export const NO_CRIME = plain.figures.nocrime;
-/* A charge without figures: its law is not in this copy, because of the day of the offense (currency.js), or its line and the entered history do not fit (misfit.js). */
+/* A charge without figures: its law is not in this copy, because of the day of the offense (currency.js), or its line does not fit the entered history or the alcohol level (misfit.js). */
 export const closedFor = v =>
-  isHeld(v) ? plain.figures.number.charge : isOdd(v) ? plain.figures.badday.charge : plain.figures.closed;
-/* by: the reasons why the two sides are not compared: 'bad' for an entry that is no day, 'day' or 'held'. */
+  isHeld(v)
+    ? plain.figures[heldBy(v)].charge
+    : isEarly(v)
+    ? plain.figures.badday.early
+    : isOdd(v)
+    ? plain.figures.badday.charge
+    : plain.figures.closed;
+/* by: the reasons why the two sides are not compared: 'bad' for an entry that is no day, 'early' for one that is still to come, 'day', 'held', 'level' or 'both'. */
 export const uncomparedFor = by =>
   by.map(
     k =>
-      ({ held: plain.figures.number.uncompared, bad: plain.figures.badday.uncompared }[k] || plain.figures.uncompared),
+      ({
+        held: plain.figures.number.uncompared,
+        level: plain.figures.level.uncompared,
+        both: plain.figures.both.uncompared,
+        bad: plain.figures.badday.uncompared,
+        early: plain.figures.badday.apart,
+      }[k] || plain.figures.uncompared),
   );
 export const standIn = v => (v.range && provisional(v) ? plain.figures.standin : '');
 export const clientRange = v =>
@@ -167,9 +235,34 @@ export function clientMinimum(v) {
   ].filter(Boolean);
   return l.length > 1 ? l.map(t => t.replace(/\.?$/, '.')) : [ended(l[0])];
 }
+/* Why the first page has no numbers: the day entered for a charge has to be checked, or it lies outside this app. Nothing where the reason is another one. */
+export function numberless(v) {
+  const say = plain.first.none,
+    of = is => v.live.filter(is).map(x => x.id),
+    days = v.live.filter(lacksLaw),
+    l = [
+      ['early', of(isEarly), 'check'],
+      ['bad', of(x => isOdd(x) && !isEarly(x)), 'check'],
+      ['day', of(x => lacksLaw(x) && !isOdd(x)), 'law'],
+    ].filter(([, ids]) => ids.length);
+  return !days.length
+    ? ''
+    : [
+        say.say.replace(
+          '{0}',
+          l
+            .map(([k, ids]) => say[k].replace('{0}', v.views.length > 1 ? chargesOf(ids) : 'this charge'))
+            .join(', and because '),
+        ),
+        ...new Set(l.map(([, , then]) => say[then])),
+      ].join(' ');
+}
+const merges = n => plain.figures.merge.starts.some(s => n.text.startsWith(s));
+/* The one line for the client on charges that merge, always with its condition. Which charges can merge at all is open for counsel, so different days and separate events do not take it away: the lawyer's pages leave that open too. */
+export const mergeFor = v => (v.notes.some(merges) ? plain.figures.merge.say : '');
 /* What the law adds to the totals. Notes on which charges merge are for the lawyer, so the client gets one line that covers them. */
 export function clientNotes(v) {
-  const merges = n => plain.figures.merge.starts.some(s => n.text.startsWith(s)),
+  const merge = mergeFor(v),
     /* A note with words of its own for the client stands on the first page (report.js). */
     out = v.notes.filter(n => !n.lawyer && !n.client && !merges(n)).map(n => tell(n.text));
   /* What a statute says about release, for a charge that is counted. An attempt is not named there. */
@@ -179,7 +272,7 @@ export function clientNotes(v) {
       .map(x => x.id);
     return at.length ? [tagged(say, tagOf(v, at))] : [];
   });
-  return [...own, ...out, ...(v.notes.some(merges) ? [plain.figures.merge.say] : [])];
+  return [...own, ...out, ...(merge ? [merge] : [])];
 }
 
 /* The charges a line speaks for. They are named unless the line speaks for the whole case: every charge that is left, or the only one there is. */

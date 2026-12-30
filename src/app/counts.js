@@ -76,7 +76,7 @@ export const OUTCOMES = [
     'unknown',
     'Not known',
     'outcome not known',
-    'The totals show the case with this charge and without it. What needs a conviction waits for one.',
+    'The figures are for a conviction. Where another charge is certain, the totals also show the case without this one. What needs a conviction waits for one.',
   ],
 ];
 export const stateOf = k => (OUTCOMES.find(o => o[0] === k) || OUTCOMES[0])[2];

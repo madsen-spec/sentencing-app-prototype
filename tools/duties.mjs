@@ -1,4 +1,4 @@
-/* The duties of rules/duties.json: the check that tools/rules.mjs runs on them, and the pages that tools/review-sheet.mjs prints for the attorney. */
+/* The duties of rules/duties.json: the check that tools/rules.mjs runs on them, and the pages that are printed from them for the attorney. */
 export const esc = s =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -22,7 +22,6 @@ const EACH = ['id', 'area', 'title', 'text', 'to', 'how', 'when', 'short', 'cite
   SAID = {
     yes: 'When it is due or in force',
     each: 'With more than one event, before their dates',
-    conviction: 'While no conviction is entered',
     listing: 'While no listing is entered',
     sooner: 'What can bring the dates forward',
     ask: 'While something has to be asked',
@@ -43,7 +42,7 @@ const EACH = ['id', 'area', 'title', 'text', 'to', 'how', 'when', 'short', 'cite
     afterMore: 'What to do after the plea or verdict',
     civilMore: 'What to do in a civil petition',
   },
-  TITLES = ['title', 'both', 'afterTitle', 'civilTitle'],
+  TITLES = ['title', 'both', 'gave', 'afterTitle', 'civilTitle'],
   LONG = 280;
 const blank = x => !x || (typeof x === 'string' && !x.trim()) || (Array.isArray(x) && !x.length);
 /* Every rule id that a duty rests on, with the lists of both kinds. */

@@ -1,5 +1,5 @@
 /* Item 4 [P04, B04, B08, D09, F4.05]. A score is changed in one place, for one count or for all, after the app has said which. */
-import { weapon, seed, kept, charge, openScore, AGG, DUI, THEFT, RETAIL } from './kit.mjs';
+import { weapon, seed, kept, charge, discard, openScore, AGG, DUI, THEFT, RETAIL } from './kit.mjs';
 /* The app glues a range together with a sign that prints nothing. */
 const plain = t => t.replace(/\u2060/g, '');
 const bigs = async (p, side) => {
@@ -154,7 +154,7 @@ export default ({ test, open, tab, look, court, assert, close }) => {
     };
     await work();
     await p.keyboard.press('Escape');
-    await p.waitForSelector('.sheet', { state: 'detached' });
+    await discard(p); // it asks first since December 30, 2026
     await p.waitForTimeout(400);
     let c = await kept(p);
     assert.deepEqual([c.prs, c.counts], [null, undefined]);

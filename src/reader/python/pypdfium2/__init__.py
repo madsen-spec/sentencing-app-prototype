@@ -120,6 +120,10 @@ class PdfPage:
             if item.type == raw.FPDF_PAGEOBJ_FORM and _level < max_depth - 1:
                 yield from self.get_objects(filter, max_depth, handle, _level + 1)
 
+    def get_drawn(self):
+        """Not in the original: what was drawn on the page by hand (engines.mjs, drawn)."""
+        return _engine.drawn(self.raw).to_py()
+
     def render(self, scale=1, crop=(0, 0, 0, 0), grayscale=False):
         full_width = math.ceil(self.get_width() * scale)
         full_height = math.ceil(self.get_height() * scale)

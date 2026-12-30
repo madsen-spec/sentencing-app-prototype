@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { createPortal } from 'preact/compat';
+import { createPortal, flushSync } from 'preact/compat';
 import {
   Crosshair,
   Car,
@@ -23,10 +23,24 @@ import { ruleStatus, stamp } from './approval.js';
 import { federalThrough } from './currency.js';
 import { changesOf, cited } from './currency.js';
 import { calm, tap } from './platform.js';
-import { clearToast, dropDraft, saveDraft, state } from './store.js';
+import { clearToast, dropDraft, isTouched, saveDraft, state } from './store.js';
 import { Voice, tell } from './voice.jsx';
 import { IssueButton } from './issue/Issue.jsx';
-import { EDITION, HOURS, Limits, cap, chargesOf, maxNote, nb, needsLead, needsOf, rcNote } from './model.js';
+import {
+  EDITION,
+  HOURS,
+  Limits,
+  cap,
+  chargesOf,
+  maxNote,
+  nb,
+  needsLead,
+  needsOf,
+  noOffenseDay,
+  pastBar,
+  rcNote,
+  withoutLine,
+} from './model.js';
 
 const ICONS = { Crosshair, Car, MapPin, Plane, Award, Briefcase, House, Route, FileCheck };
 export const AreaIcon = ({ name }) => {
@@ -215,7 +229,8 @@ export function PrsTable({ strip, value }) {
   );
 }
 /* bare: only the five numbers, for the place right above the answer. Their ranges are then in the spoken names, and stand in the comparison further down the page. */
-export function PrsStrip({ strip, value, onChange, label = 'Prior record score', bare }) {
+/* carried: where the score comes from, when nobody has chosen it for this charge. It is marked, and not checked. */
+export function PrsStrip({ strip, value, onChange, label = 'Prior record score', bare, carried }) {
   const box = useFit(bare ? null : strip);
   const move = ev => {
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
@@ -230,16 +245,18 @@ export function PrsStrip({ strip, value, onChange, label = 'Prior record score',
     <div class={'prs' + (bare ? '' : isLong(strip))} role="radiogroup" aria-label={label} ref={box} onKeyDown={move}>
       {[0, 1, 2, 3, 4].map(p => {
         const c = strip && strip[p],
-          on = value === String(p);
+          here = value === String(p),
+          on = here && !carried;
         return (
           <button
             type="button"
             role="radio"
+            class={here && carried ? 'carried' : undefined}
             aria-checked={on}
-            tabIndex={on || (value === null && p === 0) ? 0 : -1}
+            tabIndex={here || (value === null && p === 0) ? 0 : -1}
             aria-label={`Prior record score ${p}${
               !c ? '' : `, ${c.say}${c.printed && '. The matrix prints ' + c.printed}, level ${c.level}`
-            }`}
+            }${here && carried ? `. From ${carried}, not chosen here` : ''}`}
             onClick={e => {
               tap();
               onChange(String(p), e.currentTarget);
@@ -255,7 +272,8 @@ export function PrsStrip({ strip, value, onChange, label = 'Prior record score',
 }
 
 /* Everything the court can do on this count, drawn to scale from zero to the statutory maximum. The red mark carries the printed minimum. */
-export function ExposureBar({ bar, range, min }) {
+/* ordinary: the court has ruled on a minimum that this maximum does not reach (pastBar, model.js). */
+export function ExposureBar({ bar, range, min, ordinary }) {
   if (!bar) return null;
   if (bar.life)
     return (
@@ -275,12 +293,20 @@ export function ExposureBar({ bar, range, min }) {
     words = [];
   if (range) words.push('Standard range ' + range.words);
   if (bar.floor) words.push('Mandatory minimum ' + min);
-  if (!prob) words.push('Highest minimum the law allows ' + bar.say.half);
-  words.push('Maximum ' + bar.say.max);
+  if (!prob)
+    words.push(
+      (ordinary ? 'Highest minimum under the ordinary maximum ' : 'Highest minimum the law allows ') + bar.say.half,
+    );
+  words.push((ordinary ? 'Ordinary maximum ' : 'Maximum ') + bar.say.max);
   const at = bar.floor ? Math.min(1, bar.floor / bar.max) : 0,
     late = at > 0.5;
   return (
     <figure class={'expo' + (prob ? ' prob' : '')}>
+      {ordinary && (
+        <p class="foot top" aria-hidden="true">
+          Under the ordinary maximum
+        </p>
+      )}
       {bar.floor ? (
         <p
           class={'flag' + (late ? ' late' : '')}
@@ -323,6 +349,13 @@ export const RangeCap = ({ v }) => (
     {v.ranges.length > 0 && ', unless a fact below applies'}
   </p>
 );
+/* What was added to the score. While nobody has entered how a fact is known, this stands right under the range, with the range without that fact. */
+export const Applied = ({ v }) =>
+  v.applied.length > 0 && (
+    <p class="applied">
+      {nb([v.applied.join('. ') + '.', withoutLine(v) && withoutLine(v) + '.'].filter(Boolean).join(' '))}
+    </p>
+  );
 /* Every other result that an open fact would bring, right under the ordinary one: what brings it, its range, and the figures that go with that range. */
 export const OtherRanges = ({ v }) =>
   v.ranges.length > 0 && (
@@ -346,11 +379,13 @@ export function Scale({ v, open, onFlip }) {
   return (
     <div class="scale-fold">
       <Fold level="h2" label="How minimum and maximum terms relate" open={open} onFlip={onFlip}>
-        <ExposureBar bar={bar} range={v.range} min={v.min.text} />
-        {bar.kind !== 'probation' && !bar.life && (
+        <ExposureBar bar={bar} range={v.range} min={(v.min.own || v.min).text} ordinary={pastBar(v)} />
+        {!bar.life && (
           <p class="foot">
             {nb(
-              adjective
+              bar.kind === 'probation'
+                ? `If the court imposes confinement, a minimum may be no more than half of the maximum imposed. Half of ${long} is ${bar.say.half}.`
+                : adjective
                 ? `For an ordinary ${adjective} maximum imposed, half is ${bar.say.half}.`
                 : `For an ordinary maximum of ${long} imposed, half is ${bar.say.half}.`,
             )}{' '}
@@ -519,8 +554,11 @@ export function RangeNotes({ v, first, more }) {
           {nb(r.hours)} <Cite cite={HOURS} />
         </p>
       )}
-      {v.applied.length > 0 && <p class="applied">{v.applied.join('. ')}.</p>}
-      <p class="edition">{first ? `${EDITION}.` : `Level ${r.level}. ${EDITION}.`}</p>
+      {!v.assumed && <Applied v={v} />}
+      <p class="edition">
+        {first ? `${EDITION}.` : `Level ${r.level}. ${EDITION}.`}
+        {noOffenseDay(v) && ' The day of the offense is not entered.'}
+      </p>
     </div>
   );
 }
@@ -666,33 +704,65 @@ export function RuleText({ m, charges, level: H = 'h4' }) {
   );
 }
 
-/* A sheet that changes nothing until Save. Cancel, the cross, Escape, a tap beside it and a swipe down all leave the case as it was. */
-export function DraftSheet({ title, sub, onClose, onSave, save = 'Save', draft, children, ready = true, wide }) {
+/* A day that does not exist, or half of one, typed into a date field: the browser keeps it to itself and hands over an empty value, so without a word the field would count as left blank. */
+export const isNoDay = field => !!(field.validity && field.validity.badInput);
+const NO_DAY = 'What was typed is not a full day on the calendar, so no day is entered. Check the original document.';
+export function useNoDay(words = NO_DAY) {
+  const [odd, setOdd] = useState(false),
+    look = e => setOdd(isNoDay(e.currentTarget));
+  return {
+    look: { onBlur: look, ...(odd && { onInput: look }) },
+    said: odd && (
+      <p class="when-odd" role="status">
+        {nb(words)}
+      </p>
+    ),
+  };
+}
+/* What is typed into the sheet on the screen and is not a full day or a full hour. */
+const noDay = () => [...document.querySelectorAll('.sheet :is(input[type=date], input[type=time])')].find(isNoDay);
+/* Nothing is saved over half a day or half an hour. The way goes back to its field. */
+export function allFull() {
+  const odd = noDay();
+  if (!odd) return true;
+  odd.focus();
+  odd.scrollIntoView({ block: 'center' });
+  tell(`Not saved. ${odd.type === 'time' ? 'An hour is not complete' : 'A date is not a full day on the calendar'}`);
+  return false;
+}
+const SAVED = 'saved';
+/* How a sheet closes once its entries are saved, so that it does not ask about them. */
+export const saved = () => window.__closeSheet(SAVED);
+/* A sheet that changes nothing until Save. Cancel, the cross, Escape, Back, a tap beside it and a swipe down leave the case as it was, and where something was entered they ask first. draft: the name of its draft, or a list of them. as: what Save would keep of the first one (store.js, isTouched). */
+export function DraftSheet({ title, sub, onClose, onSave, save = 'Save', draft, as, children, ready = true, wide }) {
+  const drafts = [].concat(draft || []);
+  const keep = () => {
+    if (!allFull()) return;
+    if (drafts.length) saveDraft(drafts[0], onSave);
+    else onSave();
+    tell('Saved for this case');
+    saved();
+  };
   return (
     <Sheet
       title={title}
       sub={sub}
       wide={wide}
       onClose={() => {
-        if (draft) dropDraft(draft);
+        drafts.forEach(dropDraft);
         onClose();
+      }}
+      guard={{
+        holds: () => drafts.some((k, i) => isTouched(k, i ? undefined : as)) || !!noDay(),
+        save: ready && keep,
+        words: save,
       }}
       foot={
         <>
           <button type="button" class="btn quiet" onClick={() => window.__closeSheet()}>
             Cancel
           </button>
-          <button
-            type="button"
-            class="btn"
-            disabled={!ready}
-            onClick={() => {
-              if (draft) saveDraft(draft, onSave);
-              else onSave();
-              tell('Saved for this case');
-              window.__closeSheet();
-            }}
-          >
+          <button type="button" class="btn" disabled={!ready} onClick={keep}>
             {save}
           </button>
         </>
@@ -702,23 +772,61 @@ export function DraftSheet({ title, sub, onClose, onSave, save = 'Save', draft, 
     </Sheet>
   );
 }
-/* Bottom sheet on a phone, centered panel on a tablet. */
-export function Sheet({ title, sub, onClose, children, wide, foot }) {
+/* Bottom sheet on a phone, centered panel on a tablet.
+   guard: { holds, save, words } for a sheet that takes entries. While holds() is true no way out closes it at once: it says that something is not saved, and asks. save: what its own button does, where it can be pressed now. words: what that button says. */
+export function Sheet({ title, sub, onClose, children, wide, foot, guard }) {
   /* WebKit does not focus a button that was tapped, so the last control pressed stands in for it. */
   const box = useRef(),
     body = useRef(),
     from = useRef(document.activeElement === document.body ? window.__pressed : document.activeElement),
     drag = useRef(null);
   const [gone, setGone] = useState(false),
+    [sure, setSure] = useState(false),
     leaving = useRef(false),
+    stayAt = useRef(),
+    fresh = useRef(false),
+    asked = useRef(null),
     last = useRef(); // the sheet closes with what it shows then, not with what it showed when it opened
-  last.current = onClose;
+  last.current = { onClose, guard, sure };
   const close = () => {
     if (leaving.current) return;
     leaving.current = true;
     setGone(true);
-    setTimeout(() => last.current(), calm() ? 0 : 220);
+    setTimeout(() => last.current.onClose(), calm() ? 0 : 220);
   };
+  /* A browser hands over what is typed into a field only when the field is left. */
+  const loses = () => {
+    const f = document.activeElement;
+    if (box.current.contains(f) && f.matches('input, textarea')) {
+      asked.current = f;
+      f.blur();
+    }
+    return !!last.current.guard && last.current.guard.holds();
+  };
+  const leave = () => {
+    if (leaving.current) return;
+    if (last.current.sure) return stayAt.current.focus();
+    asked.current = document.activeElement;
+    if (loses()) setSure(true);
+    else close();
+  };
+  const stay = () => {
+    flushSync(() => setSure(false));
+    const f = asked.current;
+    (f?.isConnected && f !== document.body && !f.disabled ? f : body.current).focus({ preventScroll: true });
+  };
+  /* Escape and the phone's own Back answer the question with Stay, as in the window that reads a paper. */
+  const step = () => (last.current.sure ? stay() : leave());
+  /* The question stands where Cancel and Save were. The second half of a double tap there answers nothing. */
+  useLayoutEffect(() => {
+    if (!sure) return;
+    stayAt.current.focus();
+    fresh.current = true;
+    const t = setTimeout(() => {
+      fresh.current = false;
+    }, 450);
+    return () => clearTimeout(t);
+  }, [sure]);
   useLayoutEffect(() => {
     const app = document.querySelector('.app');
     if (state.toast) clearToast();
@@ -729,12 +837,12 @@ export function Sheet({ title, sub, onClose, children, wide, foot }) {
       if (document.querySelector('dialog[open]')) return;
       if (e.key === 'Escape') {
         e.stopPropagation();
-        close();
+        step();
       }
       if (e.key === 'Tab') {
         const f = [
           ...box.current.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled),select,textarea'),
-        ].filter(n => n.offsetParent);
+        ].filter(n => n.offsetParent && !n.closest('[inert]'));
         if (!f.length) return;
         const a = document.activeElement;
         const last = f[f.length - 1];
@@ -747,10 +855,18 @@ export function Sheet({ title, sub, onClose, children, wide, foot }) {
         }
       }
     };
+    /* A reload or a closed tab would lose the entries without a question, so the browser asks its own. */
+    const warn = e => {
+      if (leaving.current || !last.current.guard?.holds()) return;
+      e.preventDefault();
+      e.returnValue = true;
+    };
     document.addEventListener('keydown', key, true);
-    window.__closeSheet = close;
+    if (guard) addEventListener('beforeunload', warn);
+    window.__closeSheet = how => (how === SAVED ? close() : step());
     return () => {
       document.removeEventListener('keydown', key, true);
+      removeEventListener('beforeunload', warn);
       window.__closeSheet = null;
       if (app) app.inert = false;
       if (from.current?.isConnected) from.current.focus({ preventScroll: true });
@@ -770,11 +886,13 @@ export function Sheet({ title, sub, onClose, children, wide, foot }) {
     const d = drag.current?.d || 0;
     drag.current = null;
     box.current.style.transition = '';
-    box.current.style.transform = d > 90 ? 'translateY(100%)' : '';
-    if (d > 90) close();
+    const out = d > 90 && !loses();
+    box.current.style.transform = out ? 'translateY(100%)' : '';
+    if (out) close();
+    else if (d > 90) leave();
   };
   return createPortal(
-    <div class={'scrim' + (gone ? ' gone' : '')} onClick={e => e.target === e.currentTarget && close()}>
+    <div class={'scrim' + (gone ? ' gone' : '')} onClick={e => e.target === e.currentTarget && leave()}>
       <section
         class={'sheet' + (wide ? ' wide' : '')}
         role="dialog"
@@ -789,13 +907,13 @@ export function Sheet({ title, sub, onClose, children, wide, foot }) {
           <h2>{title}</h2>
           <span class="head-acts">
             <IssueButton />
-            <button type="button" class="round" aria-label="Close" onClick={close}>
+            <button type="button" class="round" aria-label="Close" onClick={leave}>
               <X size={20} />
             </button>
           </span>
         </header>
         {/* The sentence under the title scrolls with the rest. In large type on a small phone it left no room for anything else. */}
-        <div class={'sheet-body' + (foot ? ' footed' : '')} tabIndex={-1} ref={body}>
+        <div class={'sheet-body' + (foot || sure ? ' footed' : '')} tabIndex={-1} ref={body} inert={sure}>
           {sub && (
             <p class="sheet-sub" id="sheet-sub">
               {sub}
@@ -803,7 +921,37 @@ export function Sheet({ title, sub, onClose, children, wide, foot }) {
           )}
           {children}
         </div>
-        {foot && <div class="pair sheet-acts">{foot}</div>}
+        {sure ? (
+          <div class="unsaved" role="alertdialog" aria-labelledby="unsaved" aria-describedby="unsaved-more">
+            <p>
+              <b id="unsaved">You have unsaved entries.</b>{' '}
+              <span id="unsaved-more">Discard leaves the case as it was.</span>
+            </p>
+            <div class="pair">
+              <button type="button" class="btn quiet" onClick={() => fresh.current || close()}>
+                Discard
+              </button>
+              <button type="button" class="btn quiet" ref={stayAt} onClick={stay}>
+                Stay
+              </button>
+            </div>
+            {guard.save && (
+              <button
+                type="button"
+                class="btn full"
+                onClick={() => {
+                  if (fresh.current) return;
+                  flushSync(() => setSure(false));
+                  guard.save();
+                }}
+              >
+                {guard.words}
+              </button>
+            )}
+          </div>
+        ) : (
+          foot && <div class="pair sheet-acts">{foot}</div>
+        )}
         <Voice />
       </section>
     </div>,

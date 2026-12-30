@@ -45,7 +45,10 @@ function Moves({ list, label, level: H }) {
       <ul class="group score-list">
         {l.map(x => (
           <li>
-            <span class="rt">{nb(x.name)}</span>
+            <span class="rt">
+              {nb(x.name)}
+              {x.caution && <small>{nb(x.caution)}</small>}
+            </span>
             <FromTo {...x} />
           </li>
         ))}
@@ -176,9 +179,12 @@ export function ScoreChange() {
     </Sheet>
   );
 }
-/* A charge is added after it was looked at with a score, and the case has none yet. That score was only tried, so the app asks what it is for. name, to: which charge every choice adds, and to which side, because the page behind the sheet can stand beside the list of another search. */
-export function AddScore({ spec, facts, prs, name, to, q, onClose }) {
+/* A charge is added after it was looked at with a score, and the case has none yet. That score was only tried, so the app asks what it is for. name, to: which charge every choice adds, and to which side, because the page behind the sheet can stand beside the list of another search.
+   ask: the convictions behind the score, where the score sheet worked it out. They then go into the case with it. On a DUI charge prs leaves the earlier DUI convictions out, and the score of the case does not: a case that took prs would show the other charges too low. */
+export function AddScore({ spec, facts, prs, ask, name, to, q, onClose }) {
   const s = useStore(),
+    all = ask ? ask.to : prs,
+    apart = all !== prs,
     offer = s.current.side === 'offer' && s.current.offer,
     add = (then, words) => () => {
       thud();
@@ -191,23 +197,35 @@ export function AddScore({ spec, facts, prs, name, to, q, onClose }) {
     };
   return (
     <Sheet
-      title={`Is ${prs} the prior record score?`}
+      title={apart ? 'Use the scores you worked out?' : `Is ${prs} the prior record score?`}
       sub={nb(
-        `Each choice adds ${name}, to ${to}. You looked at it with a score of ${prs}. The case has no score yet.`,
+        `Each choice adds ${name}, to ${to}. ${
+          apart
+            ? `The convictions you entered give a score of ${all}, and ${prs} on a DUI charge, which leaves the earlier DUI convictions out.`
+            : `You looked at it with a score of ${prs}.`
+        } The case has no score yet.`,
       )}
       onClose={onClose}
     >
       <button
         type="button"
         class="btn full"
-        onClick={add(() => useScore({ to: prs }), `Added. The case score is ${prs}, assumed`)}
+        onClick={add(
+          () => useScore(ask || { to: prs }),
+          `Added. The case score is ${all}, ${ask ? 'from the convictions entered' : 'assumed'}${
+            apart ? `. This charge has ${prs}` : ''
+          }`,
+        )}
       >
-        Use {prs} for the case
+        Use {all} for the case{apart && `, ${prs} on this DUI`}
       </button>
       <button
         type="button"
         class="btn quiet full"
-        onClick={add(uid => useOwnScore(uid, prs), `Added. Score ${prs} is for this charge only`)}
+        onClick={add(
+          uid => useOwnScore(uid, prs, apart ? 'outDui' : ''),
+          `Added. Score ${prs} is for this charge only`,
+        )}
       >
         Use {prs} for this charge only
       </button>
