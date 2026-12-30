@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The test site as a visitor meets it, in both browser engines: the start page, each task on it carried out in the app, the app with no connection, and the pages for a reviewer.
    usage: node tests/site.mjs [webkit|chromium] [only-regex]      Needs a fresh `npm run build:web` and `node tools/site.mjs`.
    SITE=https://… runs the same checks on the site that is online.
@@ -900,6 +900,12 @@ test('tasks: all of them, one after another', async () => {
       assert.match(await said(p, '.sheet'), new RegExp(name));
       await shut();
     }
+  });
+  await step('law', async () => {
+    await p.locator('.detail [data-id=open-law]').click();
+    await p.locator('.offense-law .elements .pin').first().click();
+    assert.match(await said(p, '.offense-law .statute .charged'), /\w/);
+    await shut();
   });
   await step('facts', async text => {
     await search(p, /“(.+?)[,.]?”/.exec(text)[1]);

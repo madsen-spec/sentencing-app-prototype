@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* DUI statutory penalty adapter. Pure; no storage, DOM, network or PRS inference.
  * Primary sources: 75 Pa.C.S. §§3803,3804,3806; Acts58/2025 and36/2026;
  * 18 Pa.C.S. §§1101,1103,1104 for verified-grade fallback limits.

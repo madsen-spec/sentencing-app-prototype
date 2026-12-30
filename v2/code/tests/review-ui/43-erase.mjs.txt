@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 10, E01: an erase or a Clear is called done only after the store of the window has been read again without the case. A browser can refuse to take an entry out, or say nothing and keep it. The store of each test is one that is told to misbehave, so this shows what the app does then, and not that any browser does it. */
 import { demo, seed, AGG, charge } from './kit.mjs';
 import { all, lift, refuse, rest, until, words, LABEL } from './windows.mjs';

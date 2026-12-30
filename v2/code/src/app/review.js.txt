@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Who has looked at what [C01]. Three reviews stand apart: the facts against the record, what the law makes of them, and the words of the report. Trained staff can prepare and check the first. The second and the third are for counsel, so the app has no way to say that either was done.
    A note that the facts were checked holds for exactly the entries it was made on, on both sides, and for one version of the rules. It is compared with the case each time it is read. So any change ends it, and taking the change back with Undo brings it back. */
 import { version } from './approval.js';

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Findings K1-1 to K1-5 of December 26, 2026, on a second DUI: which day a commercial license has to be shown for, what the interlock asks of a person without a car, which treatment order bars parole, and which grade a school-work or a probation clock belongs to.
    Read December 27, 2026 at the General Assembly’s pages:
    75 Pa.C.S. § 1611(a)(1), (c), (m): a commercial driver “at the time the violation occurred”, two or more separate incidents mean life, and an older violation in another vehicle is left out;

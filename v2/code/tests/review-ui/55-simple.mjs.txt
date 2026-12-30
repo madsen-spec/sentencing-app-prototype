@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The simpler screens of December 28, 2026: each begins with what it is about, the answer and what to do next, and keeps the rest one tap away. The four sizes and the examples are those of the request: one charge, three charges, no score yet, a prior record that contradicts itself, two urgent notices, a long title, and an offer without one of the charges. The windows of a browser stand in for the devices. */
 import { demo, seed, kept, charge, weapon, AGG, DUI, RETAIL, unfold, openScore, showAll } from './kit.mjs';
 const ASSAULT = 85, // § 2701(a)(1), M-2, OGS 4

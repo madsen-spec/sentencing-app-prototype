@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The number a charge was filed under, and how the charge ended.
  *
  * A number stays with its charge. An offer without charge 1 still holds charges 2 and 3, and a charge that Undo brings back has the number it had. Only a case with no offer is numbered again from 1 when a charge
@@ -77,7 +77,7 @@ export const OUTCOMES = [
     'unknown',
     'Not known',
     'outcome not known',
-    'The totals show the case with this charge and without it. What needs a conviction waits for one.',
+    'The figures are for a conviction. Where another charge is certain, the totals also show the case without this one. What needs a conviction waits for one.',
   ],
 ];
 export const stateOf = k => (OUTCOMES.find(o => o[0] === k) || OUTCOMES[0])[2];

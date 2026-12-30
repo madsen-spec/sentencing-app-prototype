@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The third step: which line of the Commission's list each checked charge is, and the day of the offense. Only lines with exactly the same title, section, subsection and grade are offered, and a person picks one even where there is only one. All charges go into the case together or none does. One that is not wanted can still be skipped here. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { ArrowLeft, FileText } from 'lucide-preact';
@@ -6,10 +6,10 @@ import { gradeText, nb } from '../model.js';
 import { tap } from '../platform.js';
 import {
   dayNow,
-  ended,
   formOf,
   keyOf,
   linesNear,
+  onlyBegun,
   optionsFor,
   packetIssue,
   readyRow,
@@ -18,18 +18,28 @@ import {
   writtenOtherwise,
 } from './decisions.mjs';
 import { begins, catalog, lineText } from './lines.js';
-import { namesOf, pagesText, quantity, times } from './Check.jsx';
+import { namesOf, quantity, times } from './Check.jsx';
 import { viewOf } from './review.mjs';
 import { land, reveal } from './land.js';
 import { otherCase, papersOf } from './papers.mjs';
 import { PageView } from './PageView.jsx';
 import { isBox } from '../../reader/notes.mjs';
+import { pagesText, vagueText } from './words.mjs';
 
 const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
 export const stays = t => (t.name ? `“${t.name}” stays as it is.` : 'The open case stays as it is.');
 const FEW = 12,
   AS = { attempt: 'an attempt', solicitation: 'a solicitation', conspiracy: 'a conspiracy' },
   linesOf = row => optionsFor(row, catalog(), begins),
+  /* The line and the day that a row has so far, as buildBatch() hands them over. */
+  lineOf = (row, pick) => {
+    const line = linesOf(row).find(e => String(e.id) === pick?.choice);
+    return {
+      id: line?.id,
+      date: sourceDate(row.offense_date) || pick?.date,
+      begun: !!line && !!formOf(row) && !onlyBegun(line),
+    };
+  },
   dayText = d =>
     new Date(d + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
   /* 18 Pa.C.S. §§ 901 to 903: the attempt, the solicitation and the conspiracy themselves. */
@@ -51,12 +61,12 @@ function Line({ row, i, job, issue }) {
     other = list.length ? [] : writtenOtherwise(row, catalog()),
     near = list.length || other.length ? [] : linesNear(row, catalog()),
     badDate = printed && !sourceDate(row.offense_date),
-    can = readyRow(row, { ...pick, ok: true }, list),
+    ends = job.endedBy(row.id),
+    can = readyRow(row, { ...pick, ok: true }, list, ends),
     /* The days that a docket sheet of the same case prints for this charge. */
     days = printed ? [] : job.daysOf(row.id),
     /* What a docket sheet of the same case says became of it. */
     beside = job.beside(row.id),
-    over = beside.flatMap(b => b.dispositions.filter(ended).map(d => ({ d, name: b.name, pages: b.pages }))),
     /* Where another paper names another charge than the one that goes in. */
     unlike = beside
       .map(b => [
@@ -120,11 +130,17 @@ function Line({ row, i, job, issue }) {
           marks={isBox(row.evidence.box) ? [{ box: row.evidence.box, kind: 'row', main: true }] : []}
         />
       )}
-      {over.map(o => (
-        <p class="notice stop" key={o.d}>
-          The {o.name}, {pagesText(o.pages)}, says “{o.d}” for this charge. If it is no longer open, skip it.
-        </p>
-      ))}
+      {ends && (
+        <div class="notice stop">
+          <p>
+            {ends}{' '}
+            {pick.open ? 'You said that this charge is still open.' : 'If this charge is no longer open, skip it.'}
+          </p>
+          <button type="button" class="link" onClick={() => (tap(), put({ open: !pick.open, to: ends }))}>
+            {pick.open ? 'Take that back' : 'It is still open'}
+          </button>
+        </div>
+      )}
       {unlike.map(([b, l]) => (
         <p class="notice" key={b.group}>
           The {b.name}, {pagesText(b.pages)}, has {l.join(', ')}.
@@ -276,12 +292,12 @@ function Line({ row, i, job, issue }) {
     </li>
   );
 }
-export function Match({ job, target, earlier, onCommit }) {
+export function Match({ job, target, earlier, known, onCommit }) {
   const { mapped, choices, sure } = job.s,
     p = mapped.projection,
     issue = packetIssue(p, mapped.review.extraction),
     total = p.charges.reduce((n, r) => n + (r.counts || 0), 0),
-    left = p.charges.filter(r => !readyRow(r, choices[keyOf(r)], linesOf(r))).length,
+    left = p.charges.filter(r => !readyRow(r, choices[keyOf(r)], linesOf(r), job.endedBy(r.id))).length,
     papers = papersOf(mapped.review.extraction),
     paper = papers[0]?.name || 'paper',
     from = [...new Set(p.charges.map(r => r.group))],
@@ -299,6 +315,8 @@ export function Match({ job, target, earlier, onCommit }) {
     /* The one day that another paper prints for a charge that has none yet. */
     given = undated.map(r => [r, job.daysOf(r.id)]).filter(([, l]) => l.length === 1),
     names = namesOf(papers[0]?.references),
+    /* Another file of the same case: every line and day chosen here is in one saved case. */
+    same = earlier ? '' : known(p.charges.flatMap(r => Array(r.counts || 1).fill(lineOf(r, choices[keyOf(r)])))),
     head = useRef();
   useEffect(() => head.current?.focus(), []);
   return (
@@ -385,6 +403,13 @@ export function Match({ job, target, earlier, onCommit }) {
                 charges.
               </p>
             )}
+            {same && (
+              <p class="notice stop">
+                “{same}” already has{' '}
+                {total === 1 ? 'this charge with the same day' : 'these charges with the same days'}. If this is the
+                same case, close this and open “{same}” instead. Adding the charges again makes a second case.
+              </p>
+            )}
             {names && <p>The pages name {names}.</p>}
             {strange.map(([q, o]) => (
               <p class="notice stop" key={q.group}>
@@ -399,7 +424,9 @@ export function Match({ job, target, earlier, onCommit }) {
             ))}
             {unsure.map(([q, o]) => (
               <p class="notice stop" key={q.group}>
-                {o.both
+                {o.torn
+                  ? `The ${q.name} on ${pagesText(q.pages)} ${o.bare ? 'names no case' : 'names two cases'}.`
+                  : o.both
                   ? `The ${q.name} on ${pagesText(q.pages)} and the ${o.first.name} on ${pagesText(
                       o.first.pages,
                     )} have the same number of the police, and other papers in this file show two cases with that number.`

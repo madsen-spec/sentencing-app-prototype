@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Scan or Import Charges: a window over the app. The colors, the type and the buttons are those of styles.css. */
 dialog.ci-dialog {
   width: 100%;
@@ -654,6 +654,10 @@ button.cam-side[aria-pressed='true'] {
 }
 .pv-mark {
   position: absolute;
+  /* The frame stands around the line, as in .pv-main: one that ran through the words would look like a stroke of a pen. */
+  margin: -4px;
+  padding: 2px;
+  box-sizing: content-box;
   border: 2px solid rgb(14 92 84 / 0.45);
   border-radius: 3px;
   pointer-events: none;
@@ -1127,6 +1131,9 @@ button.cam-side[aria-pressed='true'] {
     position: sticky;
     bottom: 0;
     z-index: 2;
+    /* A long message moves in itself, so that a charge stays free above it. */
+    max-height: 40cqh;
+    overflow: auto;
   }
   .ci-split {
     display: block;

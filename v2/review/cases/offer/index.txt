@@ -1,4 +1,4 @@
-﻿Test version 0.4.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # As charged against an offer
 
@@ -222,7 +222,7 @@ No change: sex-offense registration. A rule that is not listed is not a promise 
 
 - **Immigration:** Depends. Before any plea, program or travel: immigration advice. Detention without bond can follow a conviction. Aggravated assault with a one-year sentence: aggravated felony risk, plus 5 more.
 - **Firearms:** Applies. Pennsylvania and federal bans; no license to carry.
-- **Nursing:** Depends. Felony: no multistate nursing license.
+- **Nursing:** Depends. Report a felony or misdemeanor conviction, plea or ARD to the board in writing within 30 days. Felony: no multistate nursing license.
 - **Medicare and Medicaid:** Depends. Mandatory exclusion from Medicare and Medicaid for patient abuse.
 
 ## If convicted as charged

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the answers about one count do to its grade.
  *
  * A few offenses have one grade or another by a fact the Commission's list does not ask about. settle() takes the line that was chosen and what was answered, and works out which grades are still possible.
@@ -446,13 +446,32 @@ const PROMOTE = /^18 Pa\.C\.S\. § 3027\(a\)\([5-9]\)$/,
   COMPELS = 'the person compelled someone to engage in or promote prostitution',
   OWN_CARE =
     'the person promoted the prostitution of a spouse, child or ward, or of someone the person was responsible for';
-function promoting(e, f) {
+/* Each ground as a result of its own. */
+const GROUNDS = {
+    compelled: { if: COMPELS, short: 'compulsion', needs: 'whether the person compelled anyone' },
+    'in-care': {
+      if: OWN_CARE,
+      short: 'a spouse, child, ward or someone in the person’s care',
+      needs: 'whether the person was responsible for the one who was promoted',
+    },
+  },
+  /* Whether the family points go on top of compulsion where the relationship makes the grade too, nobody has settled. So neither score stands alone. */
+  BESIDE = 'whether the family points count beside compulsion, which is for an attorney to settle';
+/* family: whether the points for a family or household member count on this charge, or null while nobody has answered that. They go with compulsion and not with the relationship that makes the grade (index.mjs, familyIsElement), so each ground then has a score of its own. */
+function promoting(e, f, find, family) {
   const compelled = yes(f.compelled),
     inCare = yes(f.inCare),
     felony = any(compelled, inCare),
     can = [...(felony !== true ? [e.cls] : []), ...(felony !== false ? ['F-3'] : [])],
-    /* The relationship makes the grade only where compulsion is not what makes it, so the family points can still be a fact of their own beside compulsion (index.mjs, familyIsElement). */
-    ground = compelled === false || (inCare === true && compelled !== true) ? 'in-care' : 'compelled';
+    line = ground => ownEntry(`own:promoting-${e.cite.slice(-2, -1)}-${ground}`),
+    left = [compelled === null && 'compelled', inCare === null && 'in-care'].filter(Boolean),
+    /* The two grounds are one result while they bring the same score. A ground by itself has an id of its own, because another count can wait for the other one. */
+    apart = left.length < 2 || family,
+    join = (k, by) => left.map(g => GROUNDS[g][k]).join(by),
+    score = {
+      family: 'score',
+      cite: '18 Pa.C.S. § 3027(c)(1)(i)(B)–(C); 204 Pa. Code § 303a.3(b)(3), (5)(iv)',
+    };
   return {
     key: '18-3027',
     section: '§ 3027(c)(1)(i)',
@@ -462,22 +481,54 @@ function promoting(e, f) {
     now: can[0],
     can,
     why: [compelled === true && COMPELS, inCare === true && OWN_CARE].filter(Boolean),
-    line: cls => (cls === 'F-3' ? ownEntry(`own:promoting-${e.cite.slice(-2, -1)}-${ground}`) : e),
+    /* The relationship makes the grade only where compulsion is not what makes it, so the family points can still be a fact of their own beside compulsion. */
+    line: cls =>
+      cls !== 'F-3'
+        ? e
+        : line(compelled === false || (inCare === true && compelled !== true) ? 'in-care' : 'compelled'),
     open: {
-      'F-3': {
-        if: [compelled === null && COMPELS, inCare === null && OWN_CARE].filter(Boolean).join(', or '),
-        short: [
-          compelled === null && 'compulsion',
-          inCare === null && 'a spouse, child, ward or someone in the person’s care',
-        ]
-          .filter(Boolean)
-          .join(', or '),
-        needs: [
-          compelled === null && 'whether the person compelled anyone',
-          inCare === null && 'whether the person was responsible for the one who was promoted',
-        ].filter(Boolean),
-      },
+      'F-3': apart
+        ? left.map(g => ({
+            ...GROUNDS[g],
+            needs: [GROUNDS[g].needs],
+            entry: line(g),
+            id: 'F-3-' + g,
+            like: 'F-3',
+          }))
+        : { if: join('if', ', or '), short: join('short', ', or '), needs: left.map(g => GROUNDS[g].needs) },
     },
+    /* The grade is settled, and an open point can still move the score. */
+    beside: !felony
+      ? []
+      : compelled === null && family !== false
+      ? [
+          {
+            ...score,
+            entry: line('compelled'),
+            /* The points of this result, whether or not the family question is answered yet. */
+            with: { dv: 'yes' },
+            id: 'points-added',
+            if: COMPELS + ', and the family points are added beside compulsion',
+            short: 'compulsion and the family points',
+            needs: [
+              GROUNDS.compelled.needs,
+              ...(family ? [] : ['whether the victim was a family or household member']),
+              BESIDE,
+            ],
+          },
+        ]
+      : compelled && family && inCare !== false
+      ? [
+          {
+            ...score,
+            entry: line('in-care'),
+            id: 'points-once',
+            if: (inCare ? '' : OWN_CARE + ', and ') + 'the relationship is not counted again for the family points',
+            short: 'no family points beside compulsion',
+            needs: [...(inCare ? [] : [GROUNDS['in-care'].needs]), BESIDE],
+          },
+        ]
+      : [],
     notes: [
       {
         text: 'The family question for the score is wider than these grounds and settles neither of them. It asks about any family or household member.',
@@ -571,12 +622,12 @@ const READ = [
   [e => e.id === 'own:clearance-notice', notice, true],
 ];
 /* e: the chosen line. f: the facts of the count. lines: the listing. started: an attempt, a solicitation or a conspiracy. It keeps the grade of the crime itself, so the same facts decide it, but no summary offense is offered for one.
-   Returns null where nothing here speaks to this line. */
-export function settle(e, f, lines, started) {
+   family: whether the points for a family or household member count on it, or null where that is not answered. Returns null where nothing here speaks to this line. */
+export function settle(e, f, lines, started, family) {
   const hit = READ.find(([fits, , tries]) => fits(e) && (tries || !started));
   if (!hit) return null;
   const find = (cite, cls, re) => lines.find(x => !x.removed && x.cite === cite && x.cls === cls && re.test(x.desc)),
-    g = hit[1](e, f, find),
+    g = hit[1](e, f, find, family),
     out = { asks: g.asks, notes: g.notes, none: g.none || null, only: g.none ? '' : g.only || '', open: [], entry: e };
   if (g.none) return out;
   const to = g.now === e.cls ? e : g.line(g.now);
@@ -591,14 +642,19 @@ export function settle(e, f, lines, started) {
       url: g.url,
     };
   }
-  out.open = g.can
-    .filter(cls => cls !== g.now)
-    .map(cls => ({ entry: g.line(cls), cls, ...g.open[cls] }))
+  /* A grade can have more than one result, where the facts that bring it give it different scores. */
+  out.open = [
+    ...g.can
+      .filter(cls => cls !== g.now)
+      .flatMap(cls => [].concat(g.open[cls]).map(o => ({ entry: g.line(cls), cls, id: cls, ...o }))),
+    ...(g.beside || []).map(o => ({ cls: g.now, ...o })),
+  ]
     .filter(o => o.entry)
     .map((o, i) => ({
       cite: g.cite,
       ...o,
-      id: `grade-${g.key}-${o.cls}`,
+      id: `grade-${g.key}-${o.id}`,
+      like: o.like && `grade-${g.key}-${o.like}`,
       rank: i + 1,
       section: g.section,
       url: g.url,
@@ -622,10 +678,13 @@ export const fixedOf = l =>
 export function make(a, row, info, { add }) {
   for (const o of row.open || []) {
     const own = isOwn(o.entry.id) && figuresOf(o.entry.id, row.facts),
-      f = own || GRADES[o.cls];
+      f = own || GRADES[o.cls],
+      /* The same grade with another score leaves the maximum and the fine as they are. */
+      alike = o.cls === row.grade;
     add({
       id: o.id,
-      family: 'grade',
+      ...(o.like && { like: o.like }),
+      family: o.family || 'grade',
       rank: o.rank,
       section: o.section,
       status: 'open',
@@ -635,10 +694,9 @@ export function make(a, row, info, { add }) {
       grade: o.entry.cls,
       ogs: o.ogs ?? o.entry.ogs, // with the points that were found for this count (index.mjs)
       entry: o.entry,
-      most: f.most,
-      fine: f.fine,
+      ...(!alike && { most: f.most, fine: f.fine }),
       floor: null,
-      moves: ['maximum', 'range', 'probation', 'fine'],
+      moves: alike ? ['range', 'probation'] : ['maximum', 'range', 'probation', 'fine'],
       needs: o.needs,
       asks: o.asks,
       cite: o.cite,

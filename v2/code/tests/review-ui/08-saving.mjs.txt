@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 8 [D07, D16]. Two windows of one browser write to one store, and a later version of the app opens an old case. Every barrier is one that the test controls (windows.mjs). */
 import { charge, demo, openScore, seed, kept, toPlea, unfold, unfoldSheet, AGG, THEFT, RETAIL } from './kit.mjs';
 import * as W from './windows.mjs';

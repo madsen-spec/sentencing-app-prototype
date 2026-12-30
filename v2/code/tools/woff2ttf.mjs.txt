@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* WOFF 1 is a zlib-packed TrueType file. jsPDF embeds TrueType only, so this unpacks it. */
 import fs from 'fs';
 import zlib from 'zlib';

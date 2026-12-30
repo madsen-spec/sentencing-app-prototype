@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The built app behind Capacitor's own bridge scripts: WebKit as iPhone and iPad, Chromium as Android. A stand-in answers for the Swift and Java side,
    so this checks what the page asks of the phone and what it does with the answers. It is not a device: share sheets, haptics and keyboards are only recorded.
    Needs a fresh `npm run build`. usage: node tests/native.mjs [ios|android] [only-regex]   With no system, both run side by side. */

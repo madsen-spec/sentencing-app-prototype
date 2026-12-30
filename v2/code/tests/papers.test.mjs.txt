@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* One PDF with several papers of one case: which rows stand for the same charge, and what becomes of them up to the counts in a case. The readings are those of the original Charge Reader 1.8.1 for fictional documents (tests/fixtures/complaint/packets.py). Since December 28, 2026, a charge that several papers print is listed once. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

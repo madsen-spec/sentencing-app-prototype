@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 1 of the repair list of December 26, 2026 [D01, D02, R09]. A ruling that counts earlier convictions, and the answers that do not fit it.
    42 Pa.C.S. § 9718.2(a)(1): at least 25 years when, at the time of the offense, the person had already been convicted of a listed or equivalent offense, and (b) a maximum of twice that, 50 years.
    (a)(2): life for two or more from separate criminal transactions, the second after the sentence for the first and a chance to reform (Commonwealth v. Helsel, 53 A.3d 906, 915–17 (Pa. Super. 2012)).

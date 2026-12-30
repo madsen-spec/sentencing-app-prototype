@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Colloquy. The one accent is the green glaze of the State Capitol dome; it marks the guideline range and what can be pressed.
    Red, amber and blue are kept for consequence status, always with a word beside them. */
 :root {
@@ -1541,6 +1541,10 @@ dt {
 .prs [aria-checked='true'] .t {
   color: inherit;
 }
+/* A score that comes from the last charge looked up. It is marked, and has no check mark, because nobody chose it here. */
+.prs .carried {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
 /* The same row where nothing can be changed. */
 .prs.fixed {
   list-style: none;
@@ -2364,10 +2368,28 @@ label.ask-row > span {
   padding: 10px 16px calc(14px + var(--b));
   border-top: 1px solid var(--line);
 }
+/* The question that comes before a sheet with unsaved entries closes. It takes the place of its buttons. The entries behind it give up their room first, and on the smallest screen in large type the question itself scrolls. */
+.unsaved {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px calc(14px + var(--b));
+  background: var(--dep-bg);
+  border-top: 1px solid var(--line);
+}
+.unsaved p {
+  margin: 0;
+}
+.unsaved .btn.full {
+  margin-top: 10px;
+}
 .sheet-body.footed {
   flex: 0 1 auto;
   min-height: 0;
   padding-bottom: 20px;
+}
+.sheet-body.footed[inert] {
+  flex-shrink: 9999;
 }
 .sheet-body > h2,
 .sheet-body > section > h2,
@@ -3427,6 +3449,11 @@ p.cell {
   padding: 16px 4px 0;
   font-weight: 600;
 }
+/* The score that is in use while another is worked out. */
+.in-use {
+  margin: 0 4px 14px;
+  font-weight: 600;
+}
 .answer strong {
   font-size: 3rem;
   line-height: 1;
@@ -3575,7 +3602,7 @@ p.cell {
 .moved .pill.none {
   padding-left: 0;
 }
-.gone {
+p.gone {
   font-size: 0.9375rem;
   line-height: 1.42;
   color: var(--ink-2);
@@ -3583,7 +3610,7 @@ p.cell {
   padding-top: 10px;
   border-top: 1px solid var(--line);
 }
-.gone b {
+p.gone b {
   color: var(--ink);
   font-weight: 600;
 }
@@ -5786,4 +5813,147 @@ li .is-to {
 .answers dd small {
   display: block;
   color: var(--ink-2);
+}
+
+/* The elements of an offense and the text of its statute (law/LawSheet.jsx). */
+.offense-law {
+  container: law / inline-size;
+}
+.law-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--sheet, var(--bg));
+  box-shadow: 0 0 0 6px var(--sheet, var(--bg));
+}
+.law-bar .away {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 14px;
+}
+.law-bar + * {
+  margin-top: 14px;
+}
+.offense-law .statute p:focus {
+  outline: none;
+}
+.offense-law .notice small,
+.offense-law .notes small {
+  display: block;
+  color: inherit;
+}
+.offense-law h3 {
+  margin: 22px 0 8px;
+}
+.offense-law h3.of {
+  margin-top: 14px;
+}
+.offense-law .back-to {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+}
+.elements.group {
+  padding-left: 2.5rem;
+}
+ul.elements.group {
+  list-style: none;
+  padding-left: 16px;
+}
+.elements > li + li {
+  margin-top: 13px;
+}
+.elements > li::marker {
+  font-weight: 600;
+}
+.elements small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.elements .either {
+  list-style: none;
+  margin-top: 4px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+.elements .either li + li {
+  margin-top: 5px;
+}
+.elements .either i {
+  color: var(--ink-2);
+  font-style: normal;
+}
+.offense-law .ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.offense-law .ways .link {
+  min-height: 44px;
+}
+/* A citation at the end of a sentence stands in its line, and its place for the thumb reaches over the lines above and below. */
+.offense-law .pin,
+.offense-law .foot .link,
+.offense-law .notes .link {
+  min-height: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.offense-law .notes li:first-child {
+  border: 0;
+  padding-top: 4px;
+}
+.offense-law .pin {
+  margin-left: 2px;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.statute p {
+  margin: 0;
+  padding: 5px 10px 5px calc(12px + min(var(--deep, 0) * 1.1rem, 24%));
+  border-left: 3px solid transparent;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.statute.group p {
+  padding-inline-start: min(var(--deep, 0) * 1.1rem, 24%);
+}
+.statute .charged {
+  border-left-color: var(--accent);
+  background: var(--soft);
+}
+/* On a phone in very large type the words need the room: the two views scroll away with the page, and lists move to the edge. */
+@container law (max-width: 15rem) {
+  .law-bar {
+    display: contents;
+    position: static;
+  }
+  .law-bar .away {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: var(--sheet, var(--bg));
+    box-shadow: 0 0 0 6px var(--sheet, var(--bg));
+  }
+  .offense-law h3 {
+    font-size: 1rem;
+  }
+  .elements.group {
+    padding: 12px 8px 12px 1.6rem;
+  }
+  ul.elements.group {
+    padding-left: 8px;
+  }
+  .elements .either {
+    margin-left: -1rem;
+    padding-left: 8px;
+  }
+  ul.elements .either {
+    margin-left: 0;
+  }
 }

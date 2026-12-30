@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A saved case and the version of the law it was worked out with.
    Each count is stored with the permanent record of its line (registry.mjs), and the case with the version of the rules and the figures it showed. When a later version opens it, nothing is worked out anew in silence:
      a line with new words or a new score keeps its count, and the old figures stand beside the new ones until someone has looked at them;
@@ -10,6 +10,7 @@ import { entry, ownKnown } from '../engine/index.mjs';
 import { ownId } from '../engine/unlisted.mjs';
 import { stamp as clockAt } from '../engine/calendar.mjs';
 import { plansApart } from '../engine/duties.mjs';
+import { cautionOf } from '../engine/scenarios.mjs';
 import { risksOf } from '../engine/risks.mjs';
 import registry from '../data/registry.json';
 import { checked } from './data.js';
@@ -17,6 +18,7 @@ import { byArea, cap, caseView, lineName, linesOf, maxLine, nameOf, rangeLine } 
 import { isClosed } from './currency.js';
 import { outcome } from './outcome.js';
 import { print, renew } from './checks.js';
+import { isOut } from './counts.js';
 import { same } from './merge.js';
 
 export const LAW = {
@@ -172,14 +174,20 @@ const span = t =>
       : t.life
       ? 'life'
       : [t, ...(t.plus || [])].map(p => `${p.n} ${p.n === 1 ? p.unit.slice(0, -1) : p.unit}`).join(' '),
+  /* The print beside it is the one of the ordinary minimum, so a ruled one never takes its place. What it brings is compared with the results that turn on a fact. */
+  minimumOf = m =>
+    !m ? '' : m.ruled ? `${m.own.text.replace(/\.$/, '')}, or ${m.ruled.text} as the court ruled` : m.text || '',
   /* What a line of words says in numbers. */
   numbers = t =>
     (String(t || '').match(/\d[\d,.]*|life|year|month|day|hour|\bRS\b|\bno(?:ne|t)?\b/gi) || [])
       .join(' ')
       .toLowerCase();
+const MERGER = 'merger-general depends';
 /* What the app shows for one side: in the words on the screen, and beside each a print of the figure itself, so that new words alone are not taken for a new figure. */
 function figuresOf(c, side) {
-  const v = caseView(c, side);
+  const v = caseView(c, side),
+    ids = v.consequences.map(m => m.rule.id + ' ' + m.status),
+    merged = v.notes.filter(n => n.merged);
   return {
     counts: v.views.map(x => {
       const o = outcome(x),
@@ -193,7 +201,7 @@ function figuresOf(c, side) {
           aggravated: x.agg || '',
           mitigated: x.mit || '',
           maximum: maxLine(x),
-          minimum: (x.min && x.min.text) || '',
+          minimum: minimumOf(x.min),
           depends: o.conditional
             .map(k => {
               const figures = [
@@ -204,7 +212,11 @@ function figuresOf(c, side) {
               /* A result that is held back says so in sentences of its own and has no figure to name. */
               return !figures.length && /\.$/.test(k.when)
                 ? cap(k.when).slice(0, -1)
-                : `${cap(k.when)}: ${figures.join(', ') || 'another result'}`;
+                : `${
+                    !/^[a-z]/.test(k.when)
+                      ? k.when
+                      : `${k.status === 'found' ? 'The court ruled that' : 'If'} ${k.when}`
+                  }: ${figures.join(', ') || 'another result'}`;
             })
             .join('. '),
           fine: x.fine || '',
@@ -235,24 +247,37 @@ function figuresOf(c, side) {
         prints: Object.fromEntries(Object.entries(figures).map(([k, f]) => [k, print(f)])),
       };
     }),
-    totals: ((v.totals && v.totals.rows) || [])
-      .flatMap(linesOf)
-      .map(r => [
+    /* The name, the figure, beside two ranges for one result the words that belong to them [A04, A05], and the figure it is a result for, with “+” for one that waits for a fact. */
+    totals: ((v.totals && v.totals.rows) || []).flatMap(row =>
+      linesOf(row).map(r => [
         r.name,
         r.both || (r.together === r.apart ? r.together : `${r.together} concurrent, ${r.apart} consecutive`),
+        cautionOf(r) || '',
+        row.key + (r.alt ? '+' : ''),
       ]),
+    ),
     areas: byArea(v.consequences, c.profile || {}).map(a => [a.label, a.status, a.headline]),
-    rules: print(v.consequences.map(m => m.rule.id + ' ' + m.status).sort()),
+    rules: print([...ids].sort()),
+    /* With every other charge marked as merged, the general rule on merger is no longer listed. An older version listed it. This is the print with it, so that its absence alone is not taken for a change. */
+    ...(v.merged.length > 0 && !ids.includes(MERGER) && { withMerger: print([...ids, MERGER].sort()) }),
+    /* The notices on merged charges, each with a sign that stays the same when its words change. */
+    ...(merged.length > 0 && { merged: merged.map(n => [`${n.merged} ${n.of}`, n.text]) }),
   };
 }
 /* It goes through the store, so it holds nothing that JSON would drop. */
 export const shownBy = c =>
   JSON.parse(JSON.stringify({ charged: figuresOf(c, 'charged'), ...(c.offer && { offer: figuresOf(c, 'offer') }) }));
-const countsDiffer = (a, b) =>
-    !b || a.counted !== b.counted || Object.keys(SAYS).some(k => a.prints[k] !== b.prints[k]),
+/* The minimum that a court has ruled on stands in the words alone. Its print holds only what the statute fixes for the charge, so the figure in the words counts too. */
+const figureDiffers = (a, b, k) =>
+    a.prints[k] !== b.prints[k] || (k === 'minimum' && numbers(a.says[k]) !== numbers(b.says[k])),
+  countsDiffer = (a, b) => !b || a.counted !== b.counted || Object.keys(SAYS).some(k => figureDiffers(a, b, k)),
+  sameRules = (a, b) => a.rules === b.rules || (!!b.withMerger && a.rules === b.withMerger),
+  /* What nobody was told before: a merged charge that ranks above the ones in the totals. */
+  newNotices = (a, b) => (b.merged || []).filter(([k]) => !(a.merged || []).some(x => x[0] === k)).map(x => x[1]),
   sideDiffers = (a, b) =>
     !b ||
-    a.rules !== b.rules ||
+    !sameRules(a, b) ||
+    newNotices(a, b).length > 0 ||
     a.counts.length !== b.counts.length ||
     a.counts.some(x =>
       countsDiffer(
@@ -315,6 +340,64 @@ const rowName = (side, name) => {
   const l = side.counts.filter(x => x.counted);
   return l.length === 1 ? name.replace(/\((?=§)/, `(charge ${l[0].id}, `) : name;
 };
+/* The row for a figure itself can change its name: “Maximum” is called “Ordinary maximum” once there is another result. */
+const HEADS = [
+    ['maximum', /^(?:Ordinary )?maximum$/i],
+    ['range', /^Guideline range (?:for the minimum|otherwise)$/],
+    ['probation', /^Probation (?:in the guideline ranges|otherwise)$/],
+    ['minimum', /^Mandatory minimum(?: otherwise)?$/],
+    ['fine', /^(?:Ordinary )?fines?(?:, added together)?$/i],
+  ],
+  headOf = ([name, , , key]) =>
+    (key ? !/\+$/.test(key) && key : (HEADS.find(([, re]) => re.test(name)) || [])[0]) || '',
+  WHAT = {
+    maximum: 'Maximum',
+    range: 'Guideline range',
+    probation: 'Probation',
+    minimum: 'Mandatory minimum',
+    fine: 'Fine',
+  };
+/* The charges that a row names in parentheses. */
+const NAMED = /\(charges? ([\dand, ]+), (?=§)/g;
+/* The rows of the totals of two versions that belong together. One result has a row of the same name under each figure that it changes, so the name alone does not find it. Older versions stored a row without its figure. Then the rows of one name go together in their order, and where one side has fewer of them, the ones that read the same go first.
+   A row that is left can name fewer charges or more than before, because one of them was marked as merged or is held back. It goes with a row of the same name that shares a charge with it. → [[was, is]], either of them can be missing */
+function pairedRows(was, is) {
+  const keyed = was.totals.every(x => x[3]),
+    rowsOf = side =>
+      side.totals.map(x => {
+        const head = headOf(x),
+          key = keyed ? x[3] + ' ' : '',
+          name = rowName(side, x[0]),
+          ids = [...name.matchAll(NAMED)].flatMap(m => m[1].match(/\d+/g));
+        return {
+          x,
+          at: head || key + name,
+          bare: head || key + name.replace(NAMED, '('),
+          ids: ids.length ? ids : side.counts.filter(k => k.counted).map(k => String(k.id)),
+        };
+      }),
+    old = rowsOf(was),
+    rest = rowsOf(is),
+    take = fits => {
+      const i = rest.findIndex(fits);
+      return i < 0 ? null : rest.splice(i, 1)[0].x;
+    },
+    pair = (by, fits = () => true) => {
+      const left = old.filter(o => !o.now),
+        few = at => left.filter(o => o[by] === at).length !== rest.filter(q => q[by] === at).length,
+        uneven = new Set(left.map(o => o[by]).filter(few)),
+        mate = o => q => q[by] === o[by] && fits(o, q);
+      left
+        .filter(o => uneven.has(o[by]))
+        .forEach(o => (o.now = take(q => mate(o)(q) && numbers(q.x[1]) === numbers(o.x[1]))));
+      left.filter(o => !o.now).forEach(o => (o.now = take(mate(o))));
+    };
+  pair('at');
+  pair('bare', (o, q) => o.ids.some(id => q.ids.includes(id)));
+  return [...old.map(o => [o.x, o.now]), ...rest.map(q => [null, q.x])];
+}
+/* A charge without its law. It has no figures and lists no consequences. One whose line and history do not fit each other keeps its consequences, and its words begin with “Stop.” (misfit.js). */
+const lawless = k => !!k.closed && !/^Stop\. /.test(k.closed);
 /* The old result beside the new one, worked out from the old inputs. */
 export function differences(b, blank) {
   const { law, shown, saved, inputs: old } = b,
@@ -327,6 +410,12 @@ export function differences(b, blank) {
     .map(([k, where, label]) => {
       const was = shown && shown[k],
         is = now[k],
+        ended = new Set(old[where].filter(x => isCharge(x) && isOut(x)).map(x => x.uid)),
+        /* No charge that is left has its law, so the side lists nothing for any of them. “No rule found” would be wrong for it. What is still listed for a charge that ended without a conviction says nothing about the others. */
+        unlisted = ({ counts: l }) => {
+          const left = l.filter(x => !ended.has(x.uid));
+          return l.length > 0 && (left.length ? left : l).every(lawless);
+        },
         counts = old[where].filter(isCharge).map((x, i) => {
           const at = lineOf(x),
             a = (was && was.counts.find(y => y.uid === x.uid)) || null,
@@ -341,7 +430,7 @@ export function differences(b, blank) {
             figures:
               a && n
                 ? Object.keys(SAYS)
-                    .filter(s => a.prints[s] !== n.prints[s])
+                    .filter(s => figureDiffers(a, n, s))
                     .map(s => ({ label: SAYS[s], before: a.says[s], now: n.says[s] }))
                 : [],
             before: a,
@@ -354,19 +443,60 @@ export function differences(b, blank) {
         counts,
         totals: !was
           ? []
-          : was.totals.flatMap(([name, a]) => {
-              const n = (is.totals.find(x => rowName(is, x[0]) === rowName(was, name)) || [])[1];
-              return numbers(a) === numbers(n) ? [] : [{ label: name, before: a, now: n || 'Not calculated' }];
+          : pairedRows(was, is).flatMap(([old, own]) => {
+              const [short, , , key = ''] = own || old,
+                /* A row that spoke for other charges before says which one it speaks for now. */
+                full = rowName(is, short),
+                name = old && own && rowName(was, old[0]) !== full ? full : short,
+                [a, n] = [old, own].map(x => (x ? x[1] : '')),
+                note = [...new Set([old, own].map(x => x && x[2]).filter(Boolean))].join(' ');
+              return old && own && numbers(a) === numbers(n)
+                ? []
+                : [
+                    {
+                      label: /\+$/.test(key) ? `${WHAT[key.slice(0, -1)]}: ${name}` : name,
+                      before: a || 'Not shown',
+                      /* With another charge in the totals, a figure without a row is one that this charge does not have, such as a range beside probation alone. */
+                      now: n || (headOf(old) && !is.totals.length ? 'Not calculated' : 'Not shown'),
+                      ...(note && { note }),
+                    },
+                  ];
             }),
+        /* The charges that one version leaves out and the other does not, of its totals, of its lists or of both. One that was merged, withdrawn or acquitted was in no total, and at most in the lists. One that is only held back stays in the lists. */
+        out: !was
+          ? []
+          : [
+              ['now', 'before', is],
+              ['before', 'now', was],
+            ]
+              .filter(([, , shown]) => !unlisted(shown))
+              .flatMap(([side, other]) => {
+                const l = counts.filter(x => x[side] && x[other] && x[side].closed && !x[other].closed),
+                  of = x =>
+                    !lawless(x[side])
+                      ? x[other].counted && 'totals'
+                      : x[other].counted
+                      ? 'both'
+                      : !sameRules(was, is) && 'lists';
+                return ['both', 'totals', 'lists'].map(from => ({
+                  side,
+                  from,
+                  ids: l.filter(x => of(x) === from).map(x => x.id),
+                }));
+              })
+              .filter(k => k.ids.length),
+        /* Which version lists nothing, because it calculates no charge here. */
+        unlisted: was && unlisted(was) !== unlisted(is) ? (unlisted(is) ? 'now' : 'before') : '',
+        notices: was ? newNotices(was, is) : [],
         areas:
-          !was || was.rules === is.rules
+          !was || sameRules(was, is) || unlisted(was) !== unlisted(is)
             ? []
             : is.areas.flatMap(([name, status, line]) => {
                 const a = was.areas.find(x => x[0] === name);
                 return a && a[1] === status && a[2] === line ? [] : [{ label: name, before: a ? a[2] : '', now: line }];
               }),
         /* A rule came or went, or has another status, and no headline shows it. */
-        rules: !!was && was.rules !== is.rules,
+        rules: !!was && !sameRules(was, is) && unlisted(was) === unlisted(is),
       };
     });
   return { law, now: LAW, saved, figures: !!shown, sides };

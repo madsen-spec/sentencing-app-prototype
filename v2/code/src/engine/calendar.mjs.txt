@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Clock and calendar arithmetic for deadlines. No legal rule is stated here.
  *
  * A time is the time on a clock in Pennsylvania, written YYYY-MM-DDTHH:mm. A day is written YYYY-MM-DD. The zone of the device never moves a deadline: the device only says what time it is now.

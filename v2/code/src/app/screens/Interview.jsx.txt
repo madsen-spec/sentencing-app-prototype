@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The checked answers of the intake form that a case was opened from. They are read here and changed nowhere: a later change belongs to the case. */
 import { Sheet } from '../ui.jsx';
 

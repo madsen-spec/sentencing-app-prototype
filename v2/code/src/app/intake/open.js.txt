@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The way into Scan or Import Charges and into the intake form. Only a build that holds the reader has this file (tools/reader-plugin.mjs). The window and the reader load when they are first asked for. */
 import { device, native } from '../platform.js';
 import { clearPicks } from './scanner.js';

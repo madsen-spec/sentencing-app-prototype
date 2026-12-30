@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The notices that can be due now, in words for the screen, the reports and the client. The engine decides which are due and when (engine/duties.mjs). rules/duties.json and content/plain.json hold the sentences.
    Nothing here is a clearance: where no notice is shown, the app has found none for the answers given. */
 import data from '../../rules/duties.json';
@@ -192,9 +192,14 @@ const pointsOf = r =>
         r.counts,
       )}.`,
   ].filter(Boolean);
+/* A delivery that somebody reports is not yet one that something shows. Until the case says who received the notice, whether it was in writing and that there is proof, the notice stays an open task, in time or not [A09]. */
+const claimOf = r => !!r.loose && ['late', 'check', 'given'].includes(r.status);
+/* Given late, or given while nobody can say whether it was in time, or not shown yet. There is no notice left to give, but the client still has to ask the lawyer about this one. */
+const doubtOf = r => claimOf(r) || ['late', 'check'].includes(r.status) || (r.status === 'given' && !r.due);
 /* The client is told what to do and by when, in the words of content/plain.json. line: the same for one of several events in one task (clientBlocks). */
 function clientOf(r) {
   const p = plain.duties[r.rule],
+    doubt = doubtOf(r),
     known = !['ask', 'counsel'].includes(r.status),
     e = r.event && YOURS[r.event.kind],
     after = r.event && (FROM[r.event.kind] || e),
@@ -202,6 +207,8 @@ function clientOf(r) {
     last = r.until ? timeWords(r.until) + ' at the latest' : end,
     NOW = 'Call your lawyer today. Give the notice now, even though it is late.',
     MAYBE = 'may already have ended. Call your lawyer today, and give the notice now.',
+    ASK = `Ask your lawyer whether the notice about ${e} was given within the 72 hours.`,
+    KEPT = r.loose ? 'Show your lawyer the notice that was given and any proof of delivery.' : 'Keep the proof.',
     say = {
       due: ['end at', end],
       ahead: ['end at', end],
@@ -214,18 +221,23 @@ function clientOf(r) {
           open: `The 72 hours run from the day ${
             FROM[r.event && r.event.kind] || 'of ' + e
           }, and that day is not on this page. The notice may already be due. Call your lawyer today.`,
-          late: 'The notice was late. Talk to your lawyer about it.',
-          check: 'Ask your lawyer whether the notice was given within the 72 hours.',
-          given: r.loose
-            ? 'Show your lawyer the notice that was given and any proof of delivery.'
-            : 'The notice was given. Keep the proof.',
+          /* That it was late is for the lawyer’s pages. The client carries this one. */
+          late: `Go over the notice about ${e} with your lawyer. ${KEPT}`,
+          check: `${ASK} ${KEPT}`,
+          given:
+            r.event && !r.due
+              ? `${ASK} The 72 hours run from the day ${
+                  FROM[r.event.kind] || 'of ' + e
+                }, and that day is not on this page. ${KEPT}`
+              : (r.loose ? '' : 'The notice was given. ') + KEPT,
         }[r.status];
   return {
-    title: p.title,
-    first: [...(known ? (r.fact && p.fact) || p.yes : p.ask).map(t => t.replace('{0}', e)), when]
+    /* Nobody is told to give a notice that was given. */
+    title: doubt ? p.gave : p.title,
+    first: [...(doubt ? [] : known ? (r.fact && p.fact) || p.yes : p.ask).map(t => t.replace('{0}', e)), when]
       .filter(Boolean)
       .join(' '),
-    more: p.more,
+    more: doubt ? [] : p.more,
     line:
       e &&
       `${cap(FROM[r.event.kind] ? 'word of ' + e : e)}: ${
@@ -235,7 +247,13 @@ function clientOf(r) {
           ? `the 72 hours ${MAYBE}`
           : r.status === 'open'
           ? 'its day is not on this page. The 72 hours may already have ended. Call your lawyer today.'
-          : 'ask your lawyer whether the notice was given within the 72 hours.'
+          : r.status === 'late'
+          ? `go over this notice with your lawyer. ${KEPT}`
+          : r.status === 'given' && r.due
+          ? KEPT.charAt(0).toLowerCase() + KEPT.slice(1)
+          : `${
+              r.due ? 'ask' : 'its day is not on this page. Ask'
+            } your lawyer whether the notice was given within the 72 hours. ${KEPT}`
       }`,
   };
 }
@@ -244,6 +262,55 @@ const LEFT = {
   young: 'You answered that the resident is under 18.',
   old: 'The offense date is more than five years before the event.',
 };
+/* A plea or a verdict starts 72 hours of its own, whatever became of the notice about the arrest. Until one is entered this stands with the tasks, so it does not go away with the first notice. It asks the engine what a conviction of the charges that are still open would start today. had: the notices there are now. → [{ rules, duties, title, text, court, client }] with one entry at most.
+   A plea or a verdict on some charges leaves the others open. One to the offer ends the charges as filed, and the other way round. */
+function againOf(state, hits, now, had) {
+  const events = state.events || [],
+    live = hits.filter(h => !h.gone && !h.out),
+    ended = events.filter(e => e.kind === 'conviction').map(e => e.counts || []),
+    named = new Set(ended.flat()),
+    sides = new Set(live.filter(h => named.has(h.uid)).map(h => !!h.offer)),
+    open = ended.some(l => !l.length)
+      ? []
+      : live.filter(h => !named.has(h.uid) && (!sides.size || sides.has(!!h.offer)));
+  if (!open.length) return [];
+  const rows = dutiesOf({
+    list: CHILDREN,
+    person: state.profile,
+    hits,
+    events: [...events, { id: 'next', kind: 'conviction', at: now, counts: open.map(h => h.uid) }],
+    now,
+    paper: risksOf(state).paper,
+  }).rows.filter(r => r.event && r.event.id === 'next');
+  if (!rows.length) return [];
+  const sure = r => !r.why.length && !r.five,
+    /* Every charge that is still open starts it. Otherwise it is named where the lawyer reads, and it “can” start where the client does. */
+    each = r => sure(r) && r.counts.length === open.length,
+    starts = yes => (yes ? 'starts' : 'can start'),
+    time = l => (l.some(r => had.some(x => x.rule === r.rule)) ? 'another 72 hours' : 'a limit of 72 hours'),
+    uids = new Set(rows.flatMap(r => r.counts.map(h => h.uid))),
+    on = open.filter(h => uids.has(h.uid)),
+    names = rows.map(r => r.duty.title.replace(/: 72 hours$/, '')).map(t => t.charAt(0).toLowerCase() + t.slice(1));
+  return [
+    {
+      rules: rows.map(r => r.rule),
+      duties: rows.map(r => r.duty),
+      title: cap(time(rows).replace('a limit of ', '')) + ' after a plea or verdict',
+      text: `A plea or verdict${on.length < live.length ? ' on ' + namesOf(on) : ''} ${starts(rows.some(sure))} ${time(
+        rows,
+      )} for the ${names.join(' and the ')}.`,
+      court: `A plea or verdict ${starts(rows.some(each))} a time limit.`,
+      client: rows.map(r => ({
+        rule: r.rule,
+        title: plain.duties[r.rule].gave,
+        says: plain.first.again.replace('{0}', starts(each(r))).replace('{1}', time([r])),
+        call: plain.first.againCall,
+      })),
+    },
+  ];
+}
+/* A delivery that still has to be shown has the place of a notice that has to be checked, and stands before those that have not begun. */
+const placed = r => (r.claim ? { ...r, status: 'check' } : r);
 /* hits: every charge as filed, with the ids of the rules it matches (model.js). */
 export function dutyView(state, hits) {
   const now = state.now || nowHere(),
@@ -261,8 +328,10 @@ export function dutyView(state, hits) {
       ...rows.map(r => ({
         ...r,
         key: r.rule + ':' + (r.event ? r.event.id : r.status),
-        /* now: something to do or to ask today. later: done, or not yet begun. */
-        now: ['overdue', 'maybe', 'due', 'open', 'counsel', 'ask', 'check'].includes(r.status),
+        /* now: something to do, to ask or to confirm today. later: done, or not yet begun. */
+        now: ['overdue', 'maybe', 'due', 'open', 'counsel', 'ask', 'check'].includes(r.status) || claimOf(r),
+        claim: claimOf(r),
+        doubt: doubtOf(r),
         title: r.status === 'ask' && r.rule !== 'educator-notice' ? 'Work with children' : r.duty.title,
         when: standing(r),
         paper: standing(r, true),
@@ -273,7 +342,8 @@ export function dutyView(state, hits) {
       ...risks.rows,
     ]
       .map(r => ({ ...r, by: r.due ? byWords(r.due) : '' }))
-      .sort(byUrgency),
+      .sort((a, b) => byUrgency(placed(a), placed(b))),
+    again: againOf(state, hits, now, rows),
     dutiesOut: [
       ...left.map(x => ({
         title: x.duties.map(d => d.title).join('; '),

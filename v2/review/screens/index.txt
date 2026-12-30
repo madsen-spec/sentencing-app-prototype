@@ -1,4 +1,4 @@
-﻿Test version 0.4.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Every main screen
 
@@ -6,7 +6,7 @@ One made-up case on a phone, from the first search through the plea colloquy and
 
 The case is aggravated assault, a loaded firearm carried by a person barred from having one, and a second DUI, with a prior record score of 2. [The Three counts example](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/three-counts/) adds a deadly weapon, so its figures are higher. The last four phone screens show the two readers with other made-up papers.
 
-The pictures were taken from the running app, version 0.4.1, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.
+The pictures were taken from the running app, version 0.4.2, on a computer, in WebKit, the browser engine of the iPhone and iPad. The letters in them are Public Sans. An iPhone or iPad shows its own typeface.
 
 The text under each phone picture is what the app gives a screen reader, so it can stand in for the picture. It leaves out the bar at the bottom, which moves between Charges, Case, Matrix and Guide. The matrix is written out as a table. A word such as “button” or “heading” at the start of a line names the kind of element. The iPad pictures and the dark one have no text.
 
@@ -17,6 +17,8 @@ On this page:
 - [One charge](#charge)
 - [Firearms for one charge](#firearms)
 - [Immigration for one charge](#immigration)
+- [What has to be proved](#elements)
+- [The full statute](#statute)
 - [A case with three charges](#case)
 - [About the defendant](#about)
 - [The same case for that defendant](#case-for-client)
@@ -184,7 +186,7 @@ article
     paragraph
       text: Under Alleyne, the facts that trigger the minimum for a victim over 60, both ages and that the victim was not a police officer, must be proved to a jury beyond a reasonable doubt, not found by a judge at sentencing. No decision was found that settles whether § 9717 can still be enforced.
       link "42 Pa.C.S. § 9717(a); Alleyne v. United States, 570 U.S. 99, 103 (2013); Commonwealth v. Russell, 209 A.3d 419, 424–25 & n.8 (Pa. Super. 2019)"
-    paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
+    paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 921db813.
   heading "Do first" [level=2]
   button "Work with children Ask now Ask in private about paid or volunteer work with children. Written notice may be due within 72 hours of the arrest."
   button "Child-care centers: entry while the case is open Ask now Ask today whether the person goes into a child-care center or home, for work or even to pick up a child."
@@ -197,8 +199,9 @@ article
     button "Compare all five scores With this score, mitigated 51 to under 60 months, aggravated more than 72 up to 81 months"
   heading "If convicted Applies: Firearms; Professional licenses; Work and public office; Family, housing and civic life; Programs and supervision; Record clearing. 2 areas depend on the facts." [level=2]
     button "If convicted Applies: Firearms; Professional licenses; Work and public office; Family, housing and civic life; Programs and supervision; Record clearing. 2 areas depend on the facts."
-  heading "Calculation and authorities How the figures were reached, notes on this line and the statutes" [level=2]
-    button "Calculation and authorities How the figures were reached, notes on this line and the statutes"
+  button "Elements and full statute What has to be proved, and the text of § 2702"
+  heading "Calculation and authorities How the figures were reached, notes on this line and the sources" [level=2]
+    button "Calculation and authorities How the figures were reached, notes on this line and the sources"
   heading "Other lines for 18 Pa.C.S. § 2702(a)(1) 1" [level=2]
     button "Other lines for 18 Pa.C.S. § 2702(a)(1) 1"
   paragraph: Draft rules, not yet approved by an attorney. No list of consequences is complete.
@@ -515,6 +518,76 @@ dialog "Immigration"
   paragraph
 ```
 
+## What has to be proved {#elements}
+
+**The way there:** On the page of the same charge, choose “Elements and full statute.”
+
+**What to judge:** Whether each element is right and rests on the words it names, and whether anything is missing.
+
+![What has to be proved, picture 1 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/img/elements.png) ![What has to be proved, picture 2 of 2](https://madsen-spec.github.io/sentencing-app-prototype/v2/img/elements-2.png)
+
+What a screen reader is given:
+
+```
+dialog "Aggravated assault"
+  banner
+    heading "Aggravated assault" [level=2]
+    button "Report an issue"
+    button "Close"
+  paragraph: 18 Pa.C.S. § 2702(a)(1)
+  radiogroup "What to show"
+    radio "Elements" [checked]
+    radio "Full statute"
+  heading "The Commonwealth has to prove" [level=3]
+  list
+    listitem
+      paragraph
+        text: The defendant attempted to cause, or caused, serious bodily injury to another person.
+        button "Read (a)(1) in the statute": (a)(1)
+    listitem
+      paragraph: The defendant acted with the state of mind for what is charged.
+      list
+        listitem: "For an attempt: with intent to cause serious bodily injury"
+        listitem
+          text: "or for an injury that was caused: intentionally, knowingly or recklessly under circumstances manifesting extreme indifference to the value of human life"
+          button "Read (a)(1) in the statute": (a)(1)
+      text: State of mind
+  paragraph
+    text: "Grade: F-1. Every violation of (a)(1)."
+    button "Read (b) in the statute": (b)
+  heading "What the courts have said" [level=3]
+  list
+    listitem
+      text: "When serious bodily injury is caused recklessly, ordinary recklessness is not enough. The state of mind must amount to malice, as for third-degree murder: conscious disregard of an unjustified and extremely high risk of death or serious bodily harm."
+… and 9 more lines of the same kind
+```
+
+## The full statute {#statute}
+
+**The way there:** In the same window, choose “Full statute.”
+
+**What to judge:** Whether the subsection that is charged is easy to find.
+
+![The full statute](https://madsen-spec.github.io/sentencing-app-prototype/v2/img/statute.png)
+
+What a screen reader is given:
+
+```
+dialog "Aggravated assault"
+  banner
+    heading "Aggravated assault" [level=2]
+    button "Report an issue"
+    button "Close"
+  paragraph: 18 Pa.C.S. § 2702(a)(1)
+  radiogroup "What to show"
+    radio "Elements"
+    radio "Full statute" [checked]
+  heading "§ 2702. Aggravated assault." [level=3]
+  paragraph: "(a) Offense defined.--A person is guilty of aggravated assault if he:"
+  paragraph: (1) attempts to cause serious bodily injury to another, or causes such injury intentionally, knowingly or recklessly under circumstances manifesting extreme indifference to the value of human life;
+… and 60 more lines of the same kind
+```
+
 ## A case with three charges {#case}
 
 **The way there:** Add “2702(a)(1),” “persons not to possess within reach” and “dui 2nd offense highest” from the search, then choose Case in the bar at the bottom. Choose 2 as the prior record score and confirm the change.
@@ -567,7 +640,10 @@ paragraph: Prior record score assumed. Confirm what still counts for each charge
 paragraph
   text: "Still open: earlier convictions for a crime of violence (charge 1); the victim’s age (charge 1); earlier DUI matters (charge 3) and 4 more. Each can change a figure."
   button "Go to the charges"
-paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
+paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 921db813.
+paragraph
+  text: Each charge is counted with a sentence of its own. Charges that merge bring only one.
+  link "42 Pa.C.S. § 9765"
 heading "What can change the totals 9" [level=2]
   button "What can change the totals 9"
 heading "What to do next" [level=2]
@@ -580,7 +656,7 @@ button "Add a charge to the case": Add
 button "Edit, remove charges": Edit
 button "Charge 1, Aggravated assault, Cause serious bodily injury. Prior record score 2, shared score. Standard range for the minimum 60 to 72 months. Restrictive conditions are not in this range. Mandatory minimum depends on the facts. Maximum 20 years, or 50 years or more under § 9714. See the note on this line.": 1 Aggravated assault Cause serious bodily injury Minimum 60 to 72 months (5 to 6 years) Max 20 years, or 50 years or more under § 9714 See the note on this line
 button "Charge 1: convicted or still open. Change"
-button "Charge 2, Firearms: persons not to possess, Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach). Prior record score 2, shared score. Standard range for the minimum 60 to 72 months, unless an open fact applies. Restrictive conditions are not in this range. No mandatory minimum found. Maximum 20 years."': "2 Firearms: persons not to possess Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Minimum 60 to 72 months (5 to 6 years) Max 20 years"
+button "Charge 2, Firearms: persons not to possess, Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach). Prior record score 2, shared score. Standard range for the minimum 60 to 72 months, unless an open fact applies. Restrictive conditions are not in this range. No mandatory minimum found. Maximum 20 years. See the note on this line."': "2 Firearms: persons not to possess Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Minimum 60 to 72 months (5 to 6 years) Max 20 years See the note on this line"
 button "Charge 2: convicted or still open. Change"
 button "Charge 3, DUI, Highest rate of alcohol: BAC at least .16 (2nd offense). Prior record score 2, shared score. Standard range for the minimum 5 to 8 months, unless an open fact applies. Restrictive conditions barred unless waived. Mandatory minimum 90 days, or 1 year under §§ 3803, 3804. Maximum 5 years, or 7 under §§ 3803, 3804. See the note on this line."': "3 DUI Highest rate of alcohol: BAC at least .16 (2nd offense) Minimum 5 to 8 months Max 5 years, or 7 under §§ 3803, 3804 Mandatory 90 days, or 1 year under §§ 3803, 3804 See the note on this line"
 button "Charge 3: convicted or still open. Change"
@@ -809,7 +885,10 @@ paragraph: Prior record score assumed. Confirm what still counts for each charge
 paragraph
   text: "Still open: earlier convictions for a crime of violence (charge 1); the victim’s age (charge 1); earlier DUI matters (charge 3) and 4 more. Each can change a figure."
   button "Go to the charges"
-paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
+paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 921db813.
+paragraph
+  text: Each charge is counted with a sentence of its own. Charges that merge bring only one.
+  link "42 Pa.C.S. § 9765"
 heading "What can change the totals 9" [level=2]
   button "What can change the totals 9"
 heading "What to do next" [level=2]
@@ -825,7 +904,7 @@ button "Add a charge to the case": Add
 button "Edit, remove charges": Edit
 button "Charge 1, Aggravated assault, Cause serious bodily injury. Prior record score 2, shared score. Standard range for the minimum 60 to 72 months. Restrictive conditions are not in this range. Mandatory minimum depends on the facts. Maximum 20 years, or 50 years or more under § 9714. See the note on this line.": 1 Aggravated assault Cause serious bodily injury Minimum 60 to 72 months (5 to 6 years) Max 20 years, or 50 years or more under § 9714 See the note on this line
 button "Charge 1: convicted or still open. Change"
-button "Charge 2, Firearms: persons not to possess, Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach). Prior record score 2, shared score. Standard range for the minimum 60 to 72 months, unless an open fact applies. Restrictive conditions are not in this range. No mandatory minimum found. Maximum 20 years."': "2 Firearms: persons not to possess Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Minimum 60 to 72 months (5 to 6 years) Max 20 years"
+button "Charge 2, Firearms: persons not to possess, Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach). Prior record score 2, shared score. Standard range for the minimum 60 to 72 months, unless an open fact applies. Restrictive conditions are not in this range. No mandatory minimum found. Maximum 20 years. See the note on this line."': "2 Firearms: persons not to possess Convicted of enumerated felony or drug felony (loaded, or ammunition available) (a.1)(1) (possession/control of firearm or within reach) Minimum 60 to 72 months (5 to 6 years) Max 20 years See the note on this line"
 button "Charge 2: convicted or still open. Change"
 button "Charge 3, DUI, Highest rate of alcohol: BAC at least .16 (2nd offense). Prior record score 2, shared score. Standard range for the minimum 5 to 8 months, unless an open fact applies. Restrictive conditions barred unless waived. Mandatory minimum 90 days, or 1 year under §§ 3803, 3804. Maximum 5 years, or 7 under §§ 3803, 3804. See the note on this line."': "3 DUI Highest rate of alcohol: BAC at least .16 (2nd offense) Minimum 5 to 8 months Max 5 years, or 7 under §§ 3803, 3804 Mandatory 90 days, or 1 year under §§ 3803, 3804 See the note on this line"
 button "Charge 3: convicted or still open. Change"
@@ -842,7 +921,7 @@ paragraph: Facts not checked Legal interpretation pending Report review pending
 paragraph: Counsel decides contested facts, the law and the client’s words.
 heading "For this defendant" [level=2]
 button "Firearms Applies Pennsylvania and federal bans; no license to carry"
-button "Nursing Applies Crime of violence: 3-year wait before a license may issue, plus 1 more"
+button "Nursing Applies Report a felony or misdemeanor conviction, plea or ARD to the board in writing within 30 days. Crime of violence: 3-year wait before a license may issue, plus 1 more"
 button "Medicare and Medicaid Depends Mandatory exclusion from Medicare and Medicaid for patient abuse"
 heading "If convicted on every charge Applies: Firearms; Driving; Professional licenses; Work and public office; Family, housing and civic life; Programs and supervision; Record clearing. 1 area depends on the facts." [level=2]
   button "If convicted on every charge Applies: Firearms; Driving; Professional licenses; Work and public office; Family, housing and civic life; Programs and supervision; Record clearing. 1 area depends on the facts."
@@ -877,11 +956,11 @@ What a screen reader is given:
 
 ```
 group "Charge 1, Aggravated assault, Cause serious bodily injury"
-  paragraph: 18 Pa.C.S. § 2702(a)(1) F-1 OGS 18 PRS 2, assumed History open
+  paragraph: 18 Pa.C.S. § 2702(a)(1) F-1 OGS 18 PRS 2, assumed History open Offense date not entered
   heading "Aggravated assault Cause serious bodily injury" [level=1]
   paragraph: Standard range for the minimum
   paragraph: 60 to 72 months 5 to 6 years
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 921db813.
   term: Mandatory minimum
   definition: Depends on the facts
   term: Maximum
@@ -899,10 +978,14 @@ group "Charge 1, Aggravated assault, Cause serious bodily injury"
   paragraph
     text: Court view shows the case and does not change it.
     button "Change it on the charge page"
-  paragraph: Level E. 8th Edition, offenses from January 1, 2024.
+  paragraph: Level E. 8th Edition, offenses from January 1, 2024. The day of the offense is not entered.
   paragraph
     text: Under Alleyne, the facts that trigger the minimum for a victim over 60, both ages and that the victim was not a police officer, must be proved to a jury beyond a reasonable doubt, not found by a judge at sentencing. No decision was found that settles whether § 9717 can still be enforced.
     link "42 Pa.C.S. § 9717(a); Alleyne v. United States, 570 U.S. 99, 103 (2013); Commonwealth v. Russell, 209 A.3d 419, 424–25 & n.8 (Pa. Super. 2019)"
+  paragraph
+    text: A prior that raised the grade or maximum of charge 3 is not scored on it. Whether it also drops out of the score for this charge is an open question for the attorney.
+    link "204 Pa. Code § 303a.4(b)(4)(i)"
+  paragraph: This statute has more than one line. The score depends on facts the court finds at sentencing, or on a mandatory-minimum provision. Use the line whose facts match. 204 Pa. Code § 303a.3(a)(2)
   term: Mitigated
   definition: 51 to under 60 months
   term: Aggravated
@@ -1087,7 +1170,7 @@ group "Total exposure"
   heading "Ordinary fines, added together" [level=2]
   paragraph: $1,500 to $60,000
   paragraph: With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) $2,500 to $65,000
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 921db813.
   paragraph: "Draft rules, not yet approved by an attorney. Sources checked December 23, 2026. One known change in the law took effect since then: Police animals of the Office of Attorney General, December 26, 2026. The statements it touches are marked. Confirm every figure before you use it in court."
 ```
 
@@ -1226,7 +1309,7 @@ dialog "What the offer changes"
   definition: As charged $1,500 to $60,000 , with the offer $1,500 to $35,000
   paragraph: "Does not change: guideline range for the minimum (60 to 72 months (5 to 6 years) concurrent); maximum (20 years concurrent); mandatory minimum (90 days)."
   paragraph: "Conditions or alternatives also differ: guideline range for the minimum; maximum; fines."
-  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 8af41028.
+  paragraph: Unofficial AI test. Fictional facts only. No attorney approval. Do not rely on this in a case. Sources checked December 23, 2026, version 921db813.
   heading "All figures side by side With every condition and alternative result" [level=3]
     button "All figures side by side With every condition and alternative result"
   heading "Consequences that change" [level=3]
@@ -1278,17 +1361,18 @@ dialog "Check the PDF first"
     listitem: "License to carry: turn it in. Ask whether there is a license to carry. This charge can end it now, before any plea."
     listitem: "Child-care centers: entry while the case is open. Ask today whether the person goes into a child-care center or home, for work or even to pick up a child. While the case is open the operator may have to keep the person out."
     listitem: Gun bans at the plea or verdict. Plan this before the plea. The ban on having guns starts with the plea or verdict, and federal law gives no time after it. The plea hearing is on Monday, December 28, 2026.
+    listitem: "Open in the figures: deadly weapon (charges 1 and 3), family or household member (charge 1) and criminal gang (charge 1). Each can change a figure."
     listitem: The prior record score is assumed. Nobody has checked it.
     listitem: Draft rules, not yet approved by an attorney.
   heading "8 more open points Questions not asked, mandatory minimums that a fact can bring, facts that can change a figure and the law" [level=3]
     button "8 more open points Questions not asked, mandatory minimums that a fact can bring, facts that can change a figure and the law"
   heading "Private answers" [level=2]
   paragraph: "Someone who reads the PDF can learn or guess these: owns firearms, nursing, dates of the case. Check who will receive it."
-  heading "Page 1 of 13" [level=2]
+  heading "Page 1 of 14" [level=2]
   article
-    paragraph: Unofficial software test with fictional facts. Drafted by AI, not approved by an attorney. Not for a real client. Offer | version 8af41028
+    paragraph: Unofficial software test with fictional facts. Drafted by AI, not approved by an attorney. Not for a real client. Offer | version 921db813
     heading "What a conviction could mean" [level=3]
-    paragraph: Printed December 29, 2026
+    paragraph: Printed December 30, 2026
     paragraph: "The offer: charges 1 and 3"
     paragraph: 1. Aggravated assault (first-degree felony)
     paragraph: 3. DUI, treated as a second offense (first-degree misdemeanor)
@@ -1304,7 +1388,7 @@ dialog "Check the PDF first"
     paragraph: about a protection order, bail conditions, a custody case or any earlier case, ARD included. Some have a time limit of 24 hours. The next page has the whole list and more on each step.
   heading "The rest of page 1 Before you sign anything; The numbers in short" [level=3]
     button "The rest of page 1 Before you sign anything; The numbers in short"
-  button "Read all 13 pages here"
+  button "Read all 14 pages here"
   heading "What is in it" [level=2]
   heading "Charges 1. Aggravated assault; 3. DUI" [level=3]
     button "Charges 1. Aggravated assault; 3. DUI"
@@ -1446,6 +1530,7 @@ dialog "Prior record score"
     button "Report an issue"
     button "Close"
   paragraph: Count convictions, and qualifying juvenile adjudications, decided before this offense.
+  paragraph: The case uses 2, assumed.
   text: "Group 4: crimes of violence Offenses listed in 42 Pa.C.S. § 9714(g)"
   button "One fewer, Group 4: crimes of violence" [disabled]
   status: "0"
@@ -1470,6 +1555,7 @@ dialog "Prior record score"
     button "What not to count"
   text: Prior record score
   strong: "3"
+  button "Cancel"
   button "Use this score"
   paragraph
 ```
@@ -1545,7 +1631,7 @@ dialog "Sources and limits"
     listitem: Programs and supervision. Unlawful towing, 18 Pa.C.S. § 7332, in effect since December 17, 2026, is here with its fines and the impoundment of a tow truck. The section states no grade and no jail term, so no score, no maximum and no general consequence is shown for it. Does not cover county ARD policies, treatment courts, county fees, monthly supervision fees, the smaller surcharges on other Vehicle Code violations (75 Pa.C.S. § 6506(a)(1), (8), (9)), merger of specific offense pairs, sentences run together across cases, or effects of a particular prior record. On a summary offense the only cost it names is the emergency medical services cost. Probation without verdict is shown as conditions to check, and no result says that a person qualifies for it. Restitution, and judgments for fines and costs, are covered under Family, housing and civic life. Record clearing covers sealing and expungement after a conviction, under 18 Pa.C.S. §§ 9122 to 9122.3. It does not cover charges that ended without a conviction, ARD, juvenile records, convictions in federal court or other states, or how to apply for a pardon.
     listitem: Work and public office. State licensing boards are under Professional licenses. Does not cover state troopers, sheriffs’ deputies, constables, judges’ pensions, taxi and limousine drivers, federal employment or security clearances, military service, or local hiring ordinances. Federal and out-of-state convictions are not mapped.
   paragraph: General information about Pennsylvania law, not legal advice. Using the app does not create an attorney-client relationship. Colloquy is not affiliated with or endorsed by the Pennsylvania Commission on Sentencing or any other government body.
-  paragraph: Test version 0.4.1
+  paragraph: Test version 0.4.2
   paragraph
 ```
 
@@ -1570,7 +1656,7 @@ dialog "Scan or Import Charges"
     button "Report an issue"
     button "Close"
   paragraph: "The criminal complaint of one case. A hearing notice or a docket sheet can come with it: a charge that several papers print is listed once. A docket sheet can also be read by itself. Add every page, in order, up to 20 pages, with both margins and anything written by hand."
-  paragraph: The charges go into a new case, after you have checked each one. “Unnamed, Dec 29, 4:47 AM” stays as it is.
+  paragraph: The charges go into a new case, after you have checked each one. “Unnamed, Dec 30, 3:17 PM” stays as it is.
   paragraph: The first time, the reader itself comes over, about 119 MB. Use Wi-Fi and keep the app open. If this browser has room, it stays here and then works without a connection.
   button "Take photos With the camera, one page after the other"
   button "Choose photos Pictures of the pages on this device"
@@ -1686,7 +1772,7 @@ dialog "Intake Form"
   button "Choose the form The filled PDF, or a photo or scan of the page"
   button "Take a photo The whole page, with all four black squares"
   button "Type the answers The same questions, without a page"
-  paragraph: The answers go into a new case, after you have checked them. “Unnamed, Dec 29, 4:47 AM” stays as it is. It is read on this device and nothing is sent. This is a test version, so use a made-up person only.
+  paragraph: The answers go into a new case, after you have checked them. “Unnamed, Dec 30, 3:17 PM” stays as it is. It is read on this device and nothing is sent. This is a test version, so use a made-up person only.
 ```
 
 ## Intake form: the answers, section by section {#form-answers}

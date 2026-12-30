@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The questions whose answers decide which rule reaches a charge, or how far. The score has its own (factsFor in model.js).
  *
  * Every question starts with no answer. A blank is never read as “no”: the results that the answer would decide between stay side by side until it is given.
@@ -66,6 +66,10 @@ export const COUNT = {
     options: YESNO,
     label: 'Does this score leave out the conviction that raised this charge?',
     why: 'An earlier offense that raised the grade or maximum of a charge is not scored on that charge.',
+    /* On a repeat drug offense, whose maximum § 780-115 doubles (prior.mjs, isDoubled). */
+    doubled: {
+      why: 'An earlier offense that raised the grade or maximum of a charge is not scored on that charge. Whether that holds for a repeat drug offense under 35 P.S. § 780-115 is an open question.',
+    },
     cite: '204 Pa. Code § 303a.4(b)(4)(i)',
   },
   outBan: {
@@ -273,6 +277,14 @@ export const COUNT = {
     why: 'The full assessment looks at the level at the time of the offense. A sample taken later does not settle it, high or low.',
     cite: '75 Pa.C.S. § 3814(2)(ii)(B)',
   },
+  /* Asked only where the level that was entered lies outside the line. */
+  bacLine: {
+    kind: 'choice',
+    options: YESNO,
+    label: 'Does the record support this line at the level entered?',
+    why: 'The line asks for the level within two hours after driving. Yes keeps the charge as filed and shows its figures.',
+    cite: '75 Pa.C.S. § 3802(a)(2), (b), (c), (g)',
+  },
   evaluation: {
     kind: 'choice',
     options: YESNO,
@@ -324,6 +336,7 @@ export const COUNT = {
 export const DUI_ORDER = [
   'bac',
   'bacAt',
+  'bacLine',
   'evaluation',
   'treatment',
   'hurt',
@@ -341,7 +354,7 @@ export const HOW = [
   ['ard', 'ARD or another diversion'],
   ['vacated', 'Conviction vacated or overturned'],
 ];
-/* The reasons for which one charge can have a score of its own [A05]. label: in the list of choices. said: after “score 0 for this charge only,”. of: only a charge that raises this question has the choice. */
+/* The reasons for which one charge can have a score of its own [A05]. label: in the list of choices. said: after “score 0 for this charge only,”. of: only a charge that raises this question, or both of them, has the choice. */
 const RULE = '204 Pa. Code § 303a.4(b)';
 export const OWN_WHY = [
   {
@@ -357,12 +370,24 @@ export const OWN_WHY = [
     label: 'The conviction that raised this charge left out',
     said: 'the conviction that raised this charge left out',
     cite: RULE + '(4)(i)',
+    /* The same on a repeat drug offense. */
+    doubled: {
+      label: 'The conviction that doubled this maximum left out (open question)',
+      said: 'the conviction that doubled this maximum left out, an open question under',
+    },
   },
   {
     id: 'outBan',
     of: 'outBan',
     label: 'The conviction behind the ban left out (open question)',
     said: 'the conviction behind the ban left out, an open question under',
+    cite: RULE + '(4)(i)',
+  },
+  {
+    id: 'outBoth',
+    of: ['outRaiser', 'outBan'],
+    label: 'Both of these left out (the second is an open question)',
+    said: 'the conviction that raised this charge and the conviction behind the ban left out, the second an open question under',
     cite: RULE + '(4)(i)',
   },
   {
@@ -385,7 +410,9 @@ export const OWN_WHY = [
     cite: '',
   },
 ];
-export const reasonOf = id => OWN_WHY.find(r => r.id === id) || null;
+/* A question or a reason in the words for this charge. doubled: a repeat drug offense, for which the rule on raising convictions is itself open. */
+export const wordedFor = (q, doubled) => (doubled && q && q.doubled ? { ...q, ...q.doubled } : q);
+export const reasonOf = (id, doubled) => wordedFor(OWN_WHY.find(r => r.id === id) || null, doubled);
 
 /* What an earlier DUI matter was, and what is asked about each kind (src/engine/dui-priors.mjs). Each fits the closed field on a phone. */
 export const DUI_WHY =
@@ -425,7 +452,7 @@ export const DUI_ASKED = [
   {
     id: 'completed',
     label: 'Day the diversion program before it ended',
-    why: 'The higher sentence holds for 10 years from that day. After that the conviction counts as an ordinary one.',
+    why: 'The higher sentence holds for 10 years from that day. After that the conviction counts as an ordinary one. Whether the 10 years also hold for homicide by vehicle while DUI is an open question.',
     cite: '75 Pa.C.S. § 3806(b)(4)',
     of: ['h1'],
   },
@@ -714,7 +741,7 @@ const WHO = [
     UNKNOWN,
   ],
   WIDER_ANSWER = ['family', 'Family or household, tie not entered'];
-/* What is said before the facts of a private answer are asked. The form of a custody case is about the household too, and serving it and filing it have a date each [B09]. The accepted sentence stood here alone until December 28, 2026, when an explanation was asked for: what the form is, what serving and filing mean, and why the dates are asked. Each point of that sentence is still made. */
+/* What is said before the facts of a private answer are asked. The form of a custody case is about the household too, and serving it and filing it have a date each [B09]. The accepted sentence stood here alone until December 28, 2026. Since then it is explained: what the form is, what serving and filing mean, and why the dates are asked. Each point of that sentence is still made. */
 export const RISK_LEAD = {
   custody: [
     'Each party in a custody case has to give a signed form, the Criminal Record/Abuse History form. It asks about certain charges, convictions and abuse cases of the person and of everyone in the household.',

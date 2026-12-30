@@ -1,4 +1,4 @@
-﻿Test version 0.4.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Programs and supervision, part 3 of 3
 
@@ -123,8 +123,8 @@ These are the app’s own rules in this area, with the status, the reach and the
 
 - **Attempt, solicitation or conspiracy:** the same rule applies.
 - **Reach:** 2,761 of the 2,761 lines in the listing, under 356 sections.
-- **Authority:** [42 Pa.C.S. § 9726](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.026.000..HTM); [Commonwealth v. Gaither, 2026 PA Super 99 (May 14, 2026) (citing Commonwealth v. Ford, 217 A.3d 824, 827 (Pa. 2019))](https://www.pacourts.us/assets/opinions/Superior/out/J-S07039-26o%20-%20106783903358577690.pdf?cb=1).
-- **Drafting confidence (not a legal opinion):** high. There must be evidence that the person can pay. Gaither vacated two $150 fines for summary harassment because there was none. A fine that a statute requires needs no such record, slip op. at 4 n.1. The $1,500 minimum of 75 Pa.C.S. § 3804(c)(2)(ii) is one. A fine may be the only sentence where the court finds that it is enough, § 9726(a). For any offense in the Crimes Code the limit is twice the gain where that is more, 18 Pa.C.S. § 1101(8). The app asks about a gain on theft, robbery, burglary, forgery, fraud, bribery, gambling, corrupt organizations and computer crimes.
+- **Authority:** [42 Pa.C.S. § 9726](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.026.000..HTM); [18 Pa.C.S. § 1101(8) (for any Crimes Code offense the limit is twice the gain where that is more)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.011.001.000..HTM); [Commonwealth v. Gaither, 2026 PA Super 99 (May 14, 2026) (citing Commonwealth v. Ford, 217 A.3d 824, 827 (Pa. 2019))](https://www.pacourts.us/assets/opinions/Superior/out/J-S07039-26o%20-%20106783903358577690.pdf?cb=1).
+- **Drafting confidence (not a legal opinion):** high. There must be evidence that the person can pay. Gaither vacated two $150 fines for summary harassment because there was none. A fine that a statute requires needs no such record, slip op. at 4 n.1. The $1,500 minimum of 75 Pa.C.S. § 3804(c)(2)(ii) is one. A fine may be the only sentence where the court finds that it is enough, § 9726(a). For any offense in the Crimes Code the limit is twice the gain where that is more, 18 Pa.C.S. § 1101(8). The app asks about a gain on theft, robbery, burglary, forgery, fraud, bribery, gambling, prostitution, corrupt organizations and computer crimes.
 - **Rule id:** `fine-findings`
 
 ### Emergency medical services cost of $20 may be added {#cost-ems}

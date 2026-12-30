@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 1 [P01, D06, R09]. 42 Pa.C.S. § 9718.2 reaches only an offense that § 9799.14 itself lists, with that paragraph's exceptions.
    § 9799.14(b)(3) leaves out a parent, guardian or other lawful custodian, and § 3124.2(a.6)(1) is on no tier.
    § 9718.2(a)(1): at least 25 years when, at the time of the offense, the person had already been convicted of a listed or equivalent offense. (a)(2): life for two or more from separate criminal

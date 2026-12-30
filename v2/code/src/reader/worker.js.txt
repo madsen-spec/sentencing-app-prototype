@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The reader's own thread. It holds the pages of one import and nothing of the case.
    It loads files of this app only and has no way to send anything out (fence.mjs). Ending the thread is how a read is stopped and how everything it holds is given up. */
 import './fence.mjs';
@@ -112,8 +112,14 @@ const does = {
     const code = broken(extraction);
     if (code) throw Object.assign(new Error('page'), { code });
     source = { bytes, text, sha256 };
+    /* What a PDF with a text of its own prints around each charge (printed.mjs). It stands beside the reading and is no part of it, so a file that does not give it is read all the same. */
+    let printed = null;
+    if (kind === 'pdf')
+      try {
+        printed = JSON.parse(reader.printed(bytes));
+      } catch {}
     /* The mark names the set of files too, so it changes with every engine and model. */
-    return { sha256, packed, extraction, runtime: `${RUNTIME} ${lock.id}` };
+    return { sha256, packed, extraction, printed, runtime: `${RUNTIME} ${lock.id}` };
   },
   /* One page of the document that was read, as the reader saw it. */
   async page(id, { sha256, number }) {

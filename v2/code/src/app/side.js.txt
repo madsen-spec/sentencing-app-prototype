@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the counts of one side tell the page of one charge, so that the page says what the case says. In the case itself consequences.mjs works these answers out over every count (across).
    losses    what was entered on the fraud counts, because the losses of related counts can be added (engine/removal.mjs)
    program   what bears on probation without verdict: a delivery charge beside it, and the answers about the person (engine/diversion.mjs)

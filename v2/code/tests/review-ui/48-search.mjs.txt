@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The search page asks and never decides [C01, and the search table of the UX brief], an open charge that belongs to another search says so [UX brief, “An old result stays actionable during a new search”], and Court view keeps the focus [UX brief, “Court focus and interruptions”].
    The steps of retail theft that are expected here come from 18 Pa.C.S. § 3929(b)(1); tests/review-43.test.mjs works them out one by one. */
 import { charge, demo, kept, seed, showAll, unfold } from './kit.mjs';

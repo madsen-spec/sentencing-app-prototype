@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Fines measured by something other than the grade: what the person gained, what was paid for an arson, the assets and profits of a drug crime, and the value behind counterfeit goods and laundered money.
  *
  * 18 Pa.C.S. § 1101 has an ordinary limit for each grade in paragraphs (1) to (7). Paragraph (8) allows “any higher amount equal to double the pecuniary gain derived from the offense by the offender.”
@@ -74,9 +74,9 @@ export const measureNote = fine =>
     : null;
 
 /* ---- 18 Pa.C.S. § 1101(8): twice the gain ---- */
-/* Where a person can take or earn money: corrupt organizations, burglary, robbery, theft, forgery and fraud, bribery, gambling and computer crimes. Paragraph (8) names no offense and reaches every one in the Crimes Code. The rule on findings (fine-findings) says so on the others.
+/* Where a person can take or earn money: corrupt organizations, burglary, robbery, theft, prostitution, forgery and fraud, bribery, gambling and computer crimes. Paragraph (8) names no offense and reaches every one in the Crimes Code. The rule on findings (fine-findings) says so on the others.
    Only a count with the plain § 1101 fine of its grade gets this result. A statute that sets a fine of its own is left as it is. */
-const GAINFUL = /^(?:911|3502|37\d\d(?:\.\d)?|39\d\d(?:\.\d)?|41\d\d(?:\.\d)?|4701|551[234]|761[1345])$/;
+const GAINFUL = /^(?:911|3027|3502|37\d\d(?:\.\d)?|39\d\d(?:\.\d)?|41\d\d(?:\.\d)?|4701|551[234]|5902|761[1345])$/;
 const ORDINARY = { 'F-1': 'Up to $25,000', ...Object.fromEntries(Object.entries(GRADES).map(([g, x]) => [g, x.fine])) };
 const FINDINGS = 'The court still has to make the findings that a fine needs. 42 Pa.C.S. § 9726.',
   FINDER = {

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Earlier DUI matters: what each one is, when it counts, and what it changes.
  *
  * history.dui: '' | 'none' | 'some'. Each matter stands in history.list with kind 'dui':
@@ -28,7 +28,7 @@
  * Read in the statutes as they stood on December 25, 2026: 75 Pa.C.S. §§ 1603, 1611, 3735, 3802 to 3807, 3814; Act 58 of 2025; Act 36 of 2026.
  */
 import { isDay } from './calendar.mjs';
-import { dated } from './history.mjs';
+import { CROSSED, dated } from './history.mjs';
 
 export const ACT58 = '2025-12-22',
   ANY_FROM = '2027-11-20'; // § 3805(a.1) as Act 36 of 2026 rewrites it, 16 months after July 20, 2026
@@ -89,7 +89,28 @@ const EDGE =
   'whether the ten years had run, because their last day was a weekend day, February 29 or a day that may be a legal holiday, 1 Pa.C.S. § 1908';
 
 /* ---- one matter, one question ---- */
-export const mattersOf = h => ((h && h.list) || []).filter(x => x.kind === 'dui').map(dated);
+/* The answers that belong to each kind of matter, besides the day of the offense, the commercial driver and the record. The form asks for no others (DUI_ASKED in src/app/questions.js). One that was given for another kind before stays in the saved case, where nobody sees it, so it is not read here. */
+const ASKED = {
+    dui: ['state', 'convicted', 'sentenced', 'lowest'],
+    unsure: ['state', 'convicted', 'sentenced', 'lowest'],
+    h1: ['completed', 'convicted', 'sentenced'],
+    3735: ['convicted', 'sentenced'],
+    juvenile: ['state', 'convicted'],
+    completed: ['state', 'accepted', 'completed', 'lowest'],
+    accepted: ['state', 'accepted', 'lowest'],
+    refusal: [],
+  },
+  LEFT = ['state', 'offense', 'accepted', 'completed', 'convicted', 'sentenced', 'lowest', 'commercial', 'seen'],
+  own = x => {
+    const l = x.what ? ['offense', 'commercial', 'seen', ...(ASKED[x.what] || [])] : [];
+    return { ...x, ...Object.fromEntries(LEFT.filter(k => x[k] && !l.includes(k)).map(k => [k, ''])) };
+  };
+/* The entered matters, while the answer is that there are any. After a change to “No” or “Not known” the entries stay in the saved case, where nobody sees them, so they are not read. */
+export const mattersOf = h =>
+  ((h && h.dui === 'some' && h.list) || [])
+    .filter(x => x.kind === 'dui')
+    .map(own)
+    .map(dated);
 const saidOf = h => (h && h.dui) || '',
   IS_CONVICTION = /^(?:dui|h1|unsure|juvenile)$/,
   IS_ARD = /^(?:accepted|completed)$/,
@@ -122,8 +143,11 @@ export function countsAsPrior(x, offense, sentencing = '') {
   if (state === 'other') missing.push('whether that state’s law is substantially similar to § 3802');
   if (!state) missing.push('the state of the earlier conviction');
   if (!isDay(offense)) missing.push(THIS_DAY);
-  if (!isDay(x.convicted)) missing.push(child ? 'the day of the adjudication' : 'the day of the earlier conviction');
-  if (!isDay(judged) && !child) missing.push('the day of sentence for the earlier conviction');
+  if (x.wrong) missing.push(CROSSED);
+  else {
+    if (!isDay(x.convicted)) missing.push(child ? 'the day of the adjudication' : 'the day of the earlier conviction');
+    if (!isDay(judged) && !child) missing.push('the day of sentence for the earlier conviction');
+  }
   if (isDay(judged) && isDay(sentencing)) {
     if (judged > sentencing) return no('That case came to its sentence after this one.');
     if (judged === sentencing) missing.push('whether a DUI sentenced on the same day counts');
@@ -132,7 +156,8 @@ export function countsAsPrior(x, offense, sentencing = '') {
   const at = [x.convicted, judged]
     .filter(isDay)
     .map(d => (!isDay(offense) ? '' : d >= offense ? 'yes' : withinTen(d, offense)));
-  if (at.length && at.every(a => a === 'no'))
+  /* A sentence comes on the day of the conviction or after it. So an old day of sentence settles both, and an old day of conviction alone settles nothing: the sentence can lie within the ten years. */
+  if (isDay(judged) && at.every(a => a === 'no'))
     return no('The earlier conviction came more than 10 years before this offense.');
   if (at.includes('edge')) missing.push(EDGE);
   else if (at.includes('yes') && at.includes('no'))
@@ -143,21 +168,34 @@ export function countsAsPrior(x, offense, sentencing = '') {
    So such matters are one for sure, and more only perhaps. */
 const ONE_DAY = 'whether two convictions with the same offense date count as one prior offense or as two',
   drives = l => new Set(l.map((x, i) => (isDay(x.offense) ? x.offense : i))).size;
-/* How many prior offenses the entered matters come to: the fewest and the most. */
+/* What does not fit among the days of these matters, in words (history.mjs). Such days are not used, so the matter stays open. A line whose figures rest on it has none until they are corrected (dui-after.mjs). */
+export const wrongIn = l => [...new Set(l.flatMap(x => x.wrong || []))];
+/* How many prior offenses the entered matters come to: the fewest and the most. wrong: what does not fit among the days of the ones that may count. sound: the most without those. */
 export function priorCount(history, offense, sentencing) {
-  if (saidOf(history) === 'none') return { least: 0, most: 0, missing: [], said: 'none', left: [] };
+  if (saidOf(history) === 'none')
+    return { least: 0, most: 0, sound: 0, missing: [], said: 'none', left: [], wrong: [] };
   const l = mattersOf(history);
   if (saidOf(history) !== 'some' || !l.length)
-    return { least: 0, most: Infinity, missing: ['the earlier DUI matters'], said: saidOf(history), left: [] };
+    return {
+      least: 0,
+      most: Infinity,
+      sound: Infinity,
+      missing: ['the earlier DUI matters'],
+      said: saidOf(history),
+      left: [],
+      wrong: [],
+    };
   const read = l.map(x => countsAsPrior(x, offense, sentencing)),
     of = re => l.filter((x, i) => re.test(read[i].answer)),
     may = of(/^(?:yes|open)$/);
   return {
     least: drives(of(/^yes$/)),
     most: may.length,
+    sound: may.filter(x => !x.wrong).length,
     missing: [...new Set([...read.flatMap(r => r.missing || []), ...(drives(may) < may.length ? [ONE_DAY] : [])])],
     said: 'some',
     left: [...new Set(read.filter(r => r.why).map(r => r.why))],
+    wrong: wrongIn(may),
   };
 }
 /* § 3802(h)(1): did this offense come after a completed diversion program, and no more than ten years after it? A conviction under § 3802(h)(1) tells of such a program too. */
@@ -171,7 +209,7 @@ export function afterDiversion(x, offense) {
   const state = stateOf(x);
   if (UNLIKE[state]) return no(UNLIKE[state]);
   if (!isDay(offense)) return open(THIS_DAY);
-  if (!isDay(x.completed)) return open('the day the diversion program was completed');
+  if (!isDay(x.completed)) return open(x.wrong ? CROSSED : 'the day the diversion program was completed');
   if (x.completed > offense) return no('The diversion program was completed after this offense.');
   if (x.completed === offense) return open('which came first on that day, the completion or this offense');
   const t = tenYears(x.completed, offense);
@@ -269,14 +307,15 @@ function beforeDeath(x, offense, sentencing) {
   if (state === 'ny') missing.push('whether that New York offense is substantially similar to § 3802');
   if (state === 'other') missing.push('whether that state’s law is substantially similar to § 3802');
   if (!state) missing.push('the state of the earlier ' + (ard ? 'ARD' : 'conviction'));
-  if (!isDay(day)) missing.push(ard ? 'the day the ARD was accepted' : 'the day of the earlier conviction');
+  if (!isDay(day))
+    missing.push(x.wrong ? CROSSED : ard ? 'the day the ARD was accepted' : 'the day of the earlier conviction');
   else if (isDay(sentencing) && day > sentencing) return no('That case was decided after the sentence here.');
   else if (isDay(sentencing) ? day === sentencing : !isDay(offense) || day >= offense)
     missing.push('the day of sentencing here, which has to come after that case was decided');
   return missing.length ? open(...missing) : YES;
 }
 const SEVEN = '75 Pa.C.S. § 3735(a)(3)';
-/* one: is there an earlier matter at all? two: are there two? h1: is there a conviction under § 3802(h)(1)? The ten years of § 3806 do not hold here. */
+/* wrong: what does not fit among the days of the ones that may count. one: is there an earlier matter at all? two: are there two? h1: is there a conviction under § 3802(h)(1)? The ten years of § 3806 do not hold here. */
 export function deathPriors(history, offense, sentencing = '') {
   const l = mattersOf(history),
     early =
@@ -288,10 +327,11 @@ export function deathPriors(history, offense, sentencing = '') {
       );
   if (saidOf(history) === 'none') {
     const none = no('You answered that there is no earlier DUI matter.', SEVEN);
-    return { one: none, two: none, h1: none };
+    return { wrong: [], one: none, two: none, h1: none };
   }
   if (saidOf(history) !== 'some' || !l.length)
     return {
+      wrong: [],
       one: open('the earlier DUI matters'),
       two: open('how many earlier DUI matters there are'),
       h1: early || open('whether there is an earlier conviction under § 3802(h)(1)'),
@@ -308,9 +348,15 @@ export function deathPriors(history, offense, sentencing = '') {
         : most >= n
         ? open(...new Set([...all(read), ...(drives(may) < may.length ? [ONE_DAY] : [])]))
         : no(
-            `You entered ${sure ? 'one earlier matter that counts' : 'no earlier matter that counts'}.${[
-              ...new Set(read.filter(r => r.why).map(r => ' ' + r.why)),
-            ].join('')} Seven years need two, or a conviction under § 3802(h)(1).`,
+            `You entered ${
+              sure
+                ? 'one earlier matter that counts'
+                : most
+                ? 'only one earlier matter that may count'
+                : 'no earlier matter that counts'
+            }.${[...new Set(read.filter(r => r.why).map(r => ' ' + r.why))].join(
+              '',
+            )} Seven years need two, or a conviction under § 3802(h)(1).`,
             SEVEN,
           ),
     under = l.map((x, i) => {
@@ -326,6 +372,7 @@ export function deathPriors(history, offense, sentencing = '') {
       return missing.length ? open(...missing) : YES;
     });
   return {
+    wrong: wrongIn(may),
     one: atLeast(1),
     two: atLeast(2),
     h1:

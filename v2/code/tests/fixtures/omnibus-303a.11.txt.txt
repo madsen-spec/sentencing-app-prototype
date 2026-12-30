@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 # The omnibus scores of 204 Pa. Code § 303a.11, copied by hand.
 #
 # Source: the official Pennsylvania Code page of § 303a.11, read on December 25, 2026 (effective through 56 Pa.B. 6640, October 3, 2026).

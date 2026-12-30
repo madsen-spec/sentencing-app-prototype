@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A photo as the pixels that the reader works on, and the page that it gives back as a picture for the screen. Both stay in memory. */
 const LONGEST = 3300;
 const drawn = (width, height) => Object.assign(document.createElement('canvas'), { width, height });

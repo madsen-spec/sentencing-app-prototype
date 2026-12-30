@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 of the repair list of December 26, 2026 [D03, D04, D05, D19, F2-11]. Results that the answers or a ruling already establish apply together, and every figure of one result rests on the same facts.
    The case: aggravated assault with serious bodily injury, a second DUI at the highest rate, and a retail theft, all sentenced together, with no merger. Worked out by hand from the statutes:
      assault, 18 Pa.C.S. §§ 1101(1.1) or (2), 1103(1): up to 20 years, up to $25,000. After two or more earlier crimes of violence, 42 Pa.C.S. § 9714(a)(2), (a.1): at least 25 years and a maximum of twice that, 50 years

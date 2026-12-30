@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 """What the app asks of Charge Reader 1.8.1. The reader itself is unchanged; it stands beside this file.
 
 Everything stays in the memory of one worker. No file is written and nothing is sent.
@@ -7,6 +7,7 @@ Everything stays in the memory of one worker. No file is written and nothing is 
 import io
 import json
 import math
+from collections import Counter
 
 import cv2
 import numpy as np
@@ -71,6 +72,88 @@ def pages(buffer):
 def read(buffer, kind, progress):
     result = extract(_data(buffer), format=kind, progress=lambda page, total: progress(page, total))
     return _plain(result)
+
+
+def _marks(page, lines):
+    """What is drawn at the words of a page, as [None, box]. A level line counts only where it goes through the words, a short
+    one only on them: the rules, the frames and the boxes of a form do not. Without lines, as on a scan, everything counts."""
+    width, height = page.get_size()
+    left, _, _, top = page.get_bbox()
+    turn = lambda x, b, r, t: [(x - left) / width, (top - t) / height, (r - left) / width, (top - b) / height]
+    drawn = page.get_drawn()
+    boxes = [turn(*b) for b in drawn["boxes"]]
+    items = [(turn(*m[:4]), m[4]) for m in drawn["marks"]]
+    # The same small sign beside several lines is printed.
+    signs = Counter((round(b[0] * 500), round((b[2] - b[0]) * 500), round((b[3] - b[1]) * 500)) for b, kind in items if kind == 0)
+    rows = [(line.box, [(w.left, w.right) for w in line.words] or [(line.box[0], line.box[2])]) for line in lines if line.box]
+    marks = []
+    for box, kind in items:
+        x, y, r, b = box
+        straight, wide, tall = kind in (1, 4), r - x, b - y
+        if straight and wide < 0.001 or (not straight and tall > 0.4):
+            continue
+        if kind != 2 and wide < 0.035 and any(c[0] - 0.003 <= x and r <= c[2] + 0.003 and c[1] - 0.003 <= y and b <= c[3] + 0.003 for c in boxes):
+            continue
+        if kind == 0 and signs[round(x * 500), round(wide * 500), round(tall * 500)] > 1:
+            continue
+        middle, centre = (y + b) / 2, (x + r) / 2
+        hit = not rows
+        for line, words in rows:
+            quarter = (line[3] - line[1]) / 4
+            if not straight:
+                hit = y < line[3] and b > line[1] and (kind != 3 or any(x < q and r > p for p, q in words))
+            elif tall < 0.006:
+                # A rule is exactly level. A stroke of a hand hardly ever is.
+                # A bar is as thick as the line that it draws under a heading, so its own height says nothing here.
+                edge = quarter if kind == 4 or tall < 0.0008 else 0
+                hit = line[1] + edge < middle < line[3] - edge and any(x < q and r > p for p, q in words)
+                # A program strikes words through with a bar that is as long as they are.
+                hit = hit and (kind == 1 or (x > line[0] - 0.02 and r < line[2] + 0.02))
+            elif wide < 0.035 and tall < 0.035:
+                hit = line[1] < middle < line[3] and any(p <= centre <= q for p, q in words)
+            else:
+                hit = y < line[3] and b > line[1] and x < line[2] and r > line[0]
+            if hit:
+                break
+        if hit:
+            marks.append([None, [round(min(1, max(0, v)), 6) for v in (x, y - 0.0005, r, b + 0.0005)]])
+    if drawn["full"]:
+        marks.append([None, [0, 0, 1, 1]])
+    return marks
+
+
+def _turned(page):
+    """A turned page gives its lines without a place. Where a hand or a program drew on it, nobody can say here at which charge,
+    so it is every charge of the page."""
+    return [[None, [0, 0, 1, 1]]] if any(mark[4] in (0, 2) for mark in page.get_drawn()["marks"]) else []
+
+
+def printed(buffer):
+    """The printed lines of a PDF that has a text of its own, each with its place on the page. The reader takes from a charge
+    what stands in its row or box. The day, the act and the outcome are often printed on the lines below it, and only they
+    tell two counts of the same offense apart. Nothing is recognized here: a page that is only a picture gives no lines.
+    A line without words is a mark that somebody drew over the print. The reader takes what is printed under it.
+    A line of a turned page has no place."""
+    import pypdfium2
+    from pa_charge_reader.layout import native_lines
+
+    found = []
+    with pypdfium2.PdfDocument(_data(buffer)) as document:
+        for number in range(len(document)):
+            here, page = [], None
+            found.append(here)
+            # One bad page takes nothing from the others.
+            try:
+                page = document[number]
+                lines = native_lines(page)
+                here += [[line.text, line.box] for line in lines]
+                here += _marks(page, lines) if not page.get_rotation() else _turned(page)
+            except Exception:
+                pass
+            finally:
+                if page:
+                    page.close()
+    return _plain(found)
 
 
 def page(buffer, result, number):

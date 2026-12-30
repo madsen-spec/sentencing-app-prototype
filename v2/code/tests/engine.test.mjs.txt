@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import {
   test,
   assert,
@@ -943,7 +943,8 @@ test('the rule on health care licenses speaks only for the boards that license h
   for (const b of boards) {
     if (HEALTH.has(b.slug)) {
       health++;
-      assert.match(row(b.slug).headline, /^The prosecutor must report/, b.slug);
+      /* Since December 30, 2026 the licensee’s own report, which has a time limit, stands first in the row of every board. */
+      assert.match(row(b.slug).headline, /^Report a .* within 30 days\. The prosecutor must report/, b.slug);
     } else {
       assert.doesNotMatch(row(b.slug).headline, /prosecutor/, b.slug);
       assert.ok(

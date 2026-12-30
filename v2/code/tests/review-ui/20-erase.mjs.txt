@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 20 [D14, D11, D12, B09]. What the app keeps and where, what an erase leaves behind, and what a PDF shows before it is made. The profile of each test is a new one of the browser, so nothing of a real person is ever near. */
 import fs from 'node:fs';
 import { demo, weapon, seed, kept, charge, openScore, unfoldSheet, AGG, DUI, RETAIL } from './kit.mjs';

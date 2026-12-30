@@ -1,6 +1,6 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 of the repair list of December 26, 2026 [D09]. A DUI line and the entered history that contradict each other: no figure on any page, both readings side by side on the charge page, and two ways to settle it. Neither changes how the charge was filed. */
-import { charge, demo, seed, kept } from './kit.mjs';
+import { charge, demo, discard, seed, kept } from './kit.mjs';
 const FIRST = 2031, // 75 Pa.C.S. § 3802(c), first offense
   SECOND = 2034, // the same, second offense
   THEFT = 430;
@@ -110,7 +110,7 @@ export default ({ test, open, tab, assert, close }) => {
       .click();
     assert.equal(await s.locator('.notice.stop').count(), 0);
     await s.getByRole('button', { name: 'Cancel' }).click();
-    await s.waitFor({ state: 'detached' });
+    await discard(p); // it asks first since December 30, 2026
     assert.equal((await kept(p)).history.dui, 'none');
     assert.equal(await p.locator('.readings').count(), 1);
     /* The notice at the top leads there too. */

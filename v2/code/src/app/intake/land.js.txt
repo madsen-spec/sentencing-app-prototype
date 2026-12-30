@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Where the focus goes when the control that was pressed is gone: the first of these places that is there. Without it a keyboard or a screen reader starts again at the top. */
 const go = (places, then) =>
   setTimeout(() => {

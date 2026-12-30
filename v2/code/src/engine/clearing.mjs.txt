@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The ways to clear a conviction from a record, each by itself: automatic limited access after 7 or 10 years, a petition after 7 or 10 years, a conditional pardon, an unconditional pardon, and expungement at age 70.
  * 18 Pa.C.S. §§ 9102, 9122, 9122.1 to 9122.4, read in the official text, December 2026.
  * Nothing here gives a date or a promise. A blank fact is named in "missing" and is never read as "no". A question that no court has answered stays "not settled", whatever the facts.

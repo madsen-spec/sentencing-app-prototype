@@ -1,8 +1,9 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 // The reader finds printed rows. Only a human picks a Colloquy catalog entry.
 // No scoring or legal equivalence here. Keys are scoped to the source, group and physical page.
 import { changedBy } from './review.mjs';
 import { gradeOf, isListed, isNumbered, kindIn, paperName, papersOf } from './papers.mjs';
+import { outcomeOf } from './printed.mjs';
 export const VERSION = '1.8.1';
 export const MAX_COUNTS = 40; // Pilot resource limit. Never truncate or approximate.
 export const keyOf = r => [r.group, r.evidence.page, r.id].join('/');
@@ -66,7 +67,7 @@ export function confirmProjection(p, digest) {
 
 const BY_HAND = /^manual:[1-9][0-9]*$/;
 /* What keeps a whole document out, whatever a person enters. It is known as soon as the document was read, so it is said then.
-   Until December 28, 2026, a PDF with a second list, or with a docket sheet alone, was refused here. The opposite was asked for: a complaint, a hearing notice and a docket sheet in one PDF, with each charge offered once (papers.mjs). Whether the pages belong to one person and one case is still for a person to say, on the last page. */
+   Until December 28, 2026, a PDF with a second list, or with a docket sheet alone, was refused here. Since then a complaint, a hearing notice and a docket sheet can stand in one PDF, with each charge offered once (papers.mjs). Whether the pages belong to one person and one case is still for a person to say, on the last page. */
 export function documentIssue(x) {
   if (x.schema !== 'pa-charge-reader/1' || x.human_verified !== false || x.version !== VERSION)
     return 'The source document needs attention.';
@@ -105,10 +106,16 @@ export const unmarked = row => {
   const m = /^\W*(?:criminal\s+)?(attempt|solicitation|conspiracy)(?:ed)?\b(?!\s+of\b)/i.exec(text(row.description));
   return !text(row.inchoate) && m ? m[1].toLowerCase() : '';
 };
-/* What a docket sheet writes beside a charge that goes on to the Court of Common Pleas. It is still open. Anything else in that column may be its end. */
+/* What a docket sheet writes beside a charge that waits, or that goes on to the Court of Common Pleas. It is still open. Anything else in that column may be its end. */
 const GOES_ON =
-  /^\W*(((held|waived)( for)?|proceed(s|ed)?( to)?|bound over( for| to)?) (court|trial)|bound over)(\s*\((lower|common pleas) court\))?\W*$/i;
+  /^\W*(pending|((held|waived)( for)?|proceed(s|ed)?( to)?|bound over( for| to)?) (court|trial)|bound over)(\s*\([^()]*\))?\W*$/i;
 export const ended = v => !!text(v) && !GOES_ON.test(text(v));
+/* The outcome that the reading left at the end of the description, as it does with the last column of a docket sheet of the Court of Common Pleas. → { text, description: the words without it } or null */
+export const endingOf = r => {
+  const o = !text(r.disposition) && r.evidence && outcomeOf(r);
+  return o && o.description !== r.description ? o : null;
+};
+const endOf = r => text(r.disposition) || endingOf(r)?.text || '';
 /* Why a row cannot go into a case as it stands. hand: entering it anew by hand solves it, because the quantity is then the person's own. one: the quantity is one by the number of the row alone. open: the row says how the charge ended. */
 export function rowIssue(r) {
   if (r.provisional)
@@ -120,9 +127,9 @@ export function rowIssue(r) {
     return {
       text: 'Write one word in the field for an attempt, a solicitation or a conspiracy, or skip this charge.',
     };
-  if (ended(r.disposition))
+  if (ended(endOf(r)))
     return {
-      text: `The page says how this charge ended: “${text(r.disposition)}.” Skip it, or add it as an open charge.`,
+      text: `The page says how this charge ended: “${endOf(r)}.” Skip it, or add it as an open charge.`,
       open: true,
     };
   if (r.counts != null && !QUANTITY.includes(r.quantity_basis) && !oneEach(r))
@@ -224,8 +231,7 @@ export function optionsFor(row, list, begins = null) {
     g = grade(row.grade),
     loose = unwritten(row),
     begun = !!text(row.inchoate);
-  if (!t || !s || !g || (begun && (!begins || !formOf(row))) || ended(row.disposition) || !text(row.description))
-    return [];
+  if (!t || !s || !g || (begun && (!begins || !formOf(row))) || ended(endOf(row)) || !text(row.description)) return [];
   return list.filter(e => {
     if (begun && onlyBegun(e)) {
       const only = parts(e.cite.replace(ONLY, ''));
@@ -325,15 +331,18 @@ export function sourceDate(s) {
     iso = y ? `${y.length === 2 ? '20' + y : y}-${two(m)}-${two(d)}` : value;
   return validDate(iso) ? iso : '';
 }
-export function readyRow(row, pick, options) {
+/* ends: what another paper prints as the end of this charge. A person says that it is still open, or it does not go in. */
+export function readyRow(row, pick, options, ends = '') {
   return !!(
     pick?.ok === true &&
+    (!ends || pick.open === true) &&
     validDate(pick.date) &&
     (!text(row.offense_date) || sourceDate(row.offense_date) === pick.date) &&
     options.some(e => String(e.id) === pick.choice)
   );
 }
 /* runtime: how the reader was run (src/reader/about.mjs), so a count never claims more than what read it. */
+/* ends: { row: what another paper prints as its end }. */
 /* origins: { entered: read }, the rows that were entered by hand in the place of one that was read. */
 /* manifest: which photo or file each page came from (queue.js), so a second import of the same photos is known even when they were cut or turned otherwise. */
 export function buildBatch({
@@ -347,6 +356,7 @@ export function buildBatch({
   runtime,
   manifest,
   origins = {},
+  ends = {},
   begins = null,
 }) {
   confirmProjection(p, digest);
@@ -368,7 +378,9 @@ export function buildBatch({
   for (const row of p.charges) {
     const pick = choices[keyOf(row)],
       options = optionsFor(row, catalog, begins);
-    if (!readyRow(row, pick, options))
+    if (ends[row.id] && pick?.open !== true)
+      problem('Another page says how a charge ended. Say that it is still open, or skip it.');
+    if (!readyRow(row, pick, options, ends[row.id]))
       problem('Every charge requires a supported line, verified date and count confirmation.');
     const selected = options.find(e => String(e.id) === pick.choice),
       origin = origins[row.id],

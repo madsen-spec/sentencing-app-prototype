@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The subsection in a search. A docket sheet can print “18 § 3124.2 §§ A.1”, and that can be read as § 3124.2(a.1) or as § 3124.2(a)(1). In some sections these are two offenses, with another score and another registration tier, so the app says what was typed, names each reading that has a line, and waits for someone who has read the original page.
    Read in the statutes and the Commission's listing:
      18 Pa.C.S. § 3124.2(a.1), F-3, OGS 10, is Tier III under 42 Pa.C.S. § 9799.14(d)(6). § 3124.2(a), F-3, OGS 9, is Tier I under (b)(5).

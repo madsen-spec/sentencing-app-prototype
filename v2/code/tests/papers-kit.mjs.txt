@@ -1,9 +1,10 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the tests of several papers in one PDF share: small made-up documents, the original readings, and a job whose reader gives them back. */
 import fs from 'node:fs';
 import * as P from '../src/app/intake/papers.mjs';
 import * as R from '../src/app/intake/review.mjs';
 import { openJob } from '../src/app/intake/job.js';
+import { factsOf } from '../src/app/intake/printed.mjs';
 
 export const read = f => JSON.parse(fs.readFileSync(`tests/fixtures/complaint/expected/${f}.json`, 'utf8')),
   /* A small document of our own: rows as [group, page, section, subsection, grade, more]. */
@@ -95,7 +96,8 @@ export const applied = ({ review }) => {
     },
   };
 };
-export const start = async x => {
+/* printed: the lines of each page as the PDF itself gives them, [text, box] (colloquy_reader.py, printed). */
+export const start = async (x, printed = null) => {
   const asked = [],
     job = openJob({
       paint: () => {},
@@ -105,7 +107,7 @@ export const start = async x => {
           asked.push([what, o]);
           return {
             pages: () => ({ total: x.page_count, thumb: new Uint8Array(4) }),
-            read: () => ({ sha256: 'a'.repeat(64), packed: false, extraction: structuredClone(x) }),
+            read: () => ({ sha256: 'a'.repeat(64), packed: false, extraction: structuredClone(x), printed }),
             apply: () => applied(o),
           }[what]();
         },
@@ -128,3 +130,85 @@ export const settle = job => {
     }
   }
 };
+
+/* ---- papers whose pages are printed text, so that the lines around each charge count too ---- */
+export const I = 'charge_list:1',
+  CP = 'cp_docket:1',
+  /* A document whose pages are printed text. rows: [group, page, number, section, subsection, grade, { act, day, end, … }]. Each row stands on its own line, and what belongs to it on the lines below. notes: { page: a sentence above the list }. */
+  paper = (rows, refs = {}, notes = {}) => {
+    const at = {},
+      x = doc(
+        rows.map(([group, page, number, section, subsection, grade, { act, day, end, below, ...more } = {}]) => {
+          const n = (at[page] = (at[page] || 0) + 1),
+            top = 0.1 + n * 0.1,
+            docket = /docket/.test(group);
+          return [
+            group,
+            page,
+            section,
+            subsection,
+            grade,
+            {
+              number,
+              evidence: {
+                page,
+                fields: {},
+                box: [0.1, top, 0.9, top + 0.015],
+                excerpt: docket
+                  ? `${number} 18 § ${section} ${subsection} ${more.description || 'Simple Assault'} ${day || ''} ${
+                      end || ''
+                    }`
+                  : '',
+              },
+              ...(docket && {
+                kind: group.split(':')[0],
+                offense_date: day,
+                /* The reader puts the last column of this sheet at the end of the words. */
+                description: `${more.description || 'Simple Assault'}${end ? ' ' + end : ''}`,
+              }),
+              ...more,
+              ...(docket && end && { description: `${more.description || 'Simple Assault'} ${end}` }),
+            },
+          ];
+        }),
+        refs,
+      ),
+      printed = x.pages.map(p => [
+        ...(notes[p.page] ? [[notes[p.page], [0.1, 0.05, 0.9, 0.065]]] : []),
+        ...x.charges
+          .map((r, i) => [r, rows[i][6] || {}])
+          .filter(([r]) => r.evidence.page === p.page)
+          .flatMap(([r, m]) => {
+            const [a, top, b, low] = r.evidence.box;
+            return [
+              [m.line || `${r.number} ${r.section}${r.subsection} ${r.grade}`, r.evidence.box],
+              ...[m.act, !/docket/.test(r.group) && m.day && `Offense date: ${m.day}`, m.below]
+                .filter(Boolean)
+                .map((t, k) => [t, [a, low + 0.002 + k * 0.016, b, low + 0.016 + k * 0.016]]),
+            ];
+          }),
+      ]);
+    x.pages.forEach(p => {
+      p.method = 'pdf_text';
+      p.kind = p.group?.split(':')[0];
+      p.references = refs[p.group] || {};
+    });
+    return [x, printed];
+  },
+  links = ([x, printed]) =>
+    Object.fromEntries(
+      Object.entries(P.foldsOf({ ...x, facts: factsOf(x, printed) })).map(([k, s]) => [
+        k,
+        s.to.join('+') + (s.or ? ' or ' + s.or.join(' or ') : ''),
+      ]),
+    ),
+  ONE = { docket: ['MJ-12345-CR-0000071-2026'], otn: ['T 123456-1'] },
+  ONE_CP = { docket: ['CP-12-CR-0000071-2026'], otn: ['T 123456-1'] },
+  TWO = { docket: ['CP-12-CR-0000090-2026'], otn: ['T 765432-1'] };
+/* The same of a job as it stands now. */
+export const linksOf = job =>
+  Object.fromEntries(
+    Object.entries(R.repeatsNow(job.s.review))
+      .sort()
+      .map(([k, s]) => [k, s.to.join('+') + (s.or ? ' or ' + s.or.join(' or ') : '')]),
+  );

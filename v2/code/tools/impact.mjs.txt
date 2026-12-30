@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a change does: the rules, lines, cases, screens and reports that differ between two versions of the app.
  *   node tools/impact.mjs                      the working copy against the last commit
  *   node tools/impact.mjs <commit>             the working copy against that commit

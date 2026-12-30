@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { render } from 'preact';
 import { useEffect, useErrorBoundary, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Search, FolderClosed, Grid3x3, BookOpen } from 'lucide-preact';
@@ -284,8 +284,14 @@ function App() {
       });
       return;
     }
-    was[s.tab] = s.open;
-    set({ tab: t, open: live(was[t]) ? was[t] : null });
+    was[s.tab] = s.open && { ...s.open, of: s.current.id };
+    const { of, ...o } = was[t] || {};
+    /* A charge that is only looked up stays open over a new case. The score that was tried on it does not, because that was the score of somebody else. */
+    if (of !== s.current.id) {
+      delete o.prs;
+      delete o.ask;
+    }
+    set({ tab: t, open: of && live(o) ? o : null });
   };
   const n = listOf(s.current).length,
     Main = { charges: Charges, case: Case, matrix: Matrix, guide: Guide }[s.tab];
@@ -410,7 +416,9 @@ function useBrowserBack() {
     const entries = () => +history.state?.open || 0,
       layers = () =>
         document.querySelectorAll('dialog.ci-dialog, dialog.ci-dialog :is(.cam, .edges), dialog.ci-dialog ~ dialog')
-          .length || +!!(window.__closeSheet || state.court || live(state.open));
+          .length ||
+        +!!(window.__closeSheet || state.court || live(state.open)) +
+          !!document.querySelector('.offense-law[data-led]');
     let held = entries();
     const hold = e => {
         if (e.target.closest?.('a')) return;

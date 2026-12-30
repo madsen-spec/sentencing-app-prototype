@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useEffect, useState } from 'preact/hooks';
 import { ChevronDown, ChevronRight, CircleCheck, Clock, MessageCircleQuestionMark } from 'lucide-preact';
 import { edit, state as live, useDraft, useHeld } from '../store.js';
@@ -48,8 +48,8 @@ const TAG = {
 };
 /* A step that is taken, not a notice that is given. */
 const STEP = { late: 'Done late', given: 'Done', check: 'Check the hour' },
-  /* A delivery that somebody reports is not yet one that something shows. */
-  isClaim = d => d.status === 'given' && !!d.loose,
+  /* A delivery that somebody reports, in time or not, is not yet one that something shows (duties.js, claimOf). Where an hour decides whether it was in time, the word asks for the hour. */
+  isClaim = d => !!d.claim && d.status !== 'check',
   tagOf = d => (d.own && STEP[d.status]) || (isClaim(d) ? 'Not confirmed' : TAG[d.status][0]),
   toneOf = d => (isClaim(d) ? 'depends' : TAG[d.status][1]);
 /* What a row opens. A question about the person opens the private questions, at the one that was asked. Who the victim of a charge was is asked in the row's own sheet, and so is what a charge or the day of advice answers. tools/words.mjs opens each row the same way. */
@@ -104,17 +104,20 @@ export function DoFirst({ v, id, brief, part, link }) {
     [more, setMore] = useHeld(id + '-more', false),
     [past, setPast] = useHeld(id + '-done', false),
     pressing = part ? pressingOf(v) : [],
-    all = brief ? v.duties.filter(d => d.now) : v.duties,
+    all = brief ? v.duties.filter(d => d.now || d.doubt) : v.duties,
     rows = !part ? all : part === 'now' ? pressing : all.filter(d => !pressing.includes(d)),
     done = rows.filter(isDone),
     still = rows.filter(d => !isDone(d)),
-    later = still.filter(isLater),
+    /* What waits to be confirmed is work for today, however long the list is. */
+    later = still.filter(d => isLater(d) && !isClaim(d)),
     /* How long the list is goes by all of it, wherever its rows stand. */
     rest = part !== 'now' && all.filter(d => !isDone(d)).length > MANY && later.length > 1 ? later : [],
     shown = still.filter(d => !rest.includes(d)),
     /* After the last of the pressing rows. A ban on having guns after a plea leads the list, and stays there. */
     at = shown.reduce((n, d, i) => (isPressing(d) ? i + 1 : n), 0),
     review = !brief && part !== 'now' && v.live.length > 0,
+    /* Stands until a plea or a verdict is entered, also when the notice about the arrest is done. */
+    again = brief || part === 'now' ? [] : v.again,
     asks = part === 'now' ? [] : v.toAsk;
   if (!rows.length && !asks.length && !review) return null;
   const row = (d, n) => (
@@ -193,6 +196,21 @@ export function DoFirst({ v, id, brief, part, link }) {
           </button>
         )}
         {shown.slice(at).map(row)}
+        {again.map(x => (
+          <button type="button" class="row due none" data-id="again" onClick={() => setOpen(x.rules[0])}>
+            <span class="ri">
+              <Clock size={20} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <span class="rt">
+              <span class="rl">
+                <b>{x.title}</b>
+                <span class="pill none">{TAG.ahead[0]}</span>
+              </span>
+              <em>{nb(x.text)} Enter its day here when it happens.</em>
+            </span>
+            <ChevronRight class="chev" size={18} aria-hidden="true" />
+          </button>
+        ))}
         {behind(rest, 'In force, and for later', 'more-due', Clock, more, () => setMore(!more))}
         {asks.length > 0 && (
           <button type="button" class="row due" data-id="asks" onClick={() => setOpen('about')}>
@@ -225,6 +243,11 @@ const startedBy = rows =>
     ),
   ].sort((a, b) => a - b);
 const KIND = new Map(EVENTS);
+/* What Save keeps: an event without any day is a line that nobody filled in. */
+const filled = d => ({
+  ...d,
+  events: d.events.filter(e => e.at || [e.given, e.planned].some(l => Object.values(l || {}).some(Boolean))),
+});
 /* One notice: where it stands, the days it turns on, and the rule. Nothing changes until Save. */
 export function DutySheet({ rule, onClose }) {
   const c = live.current,
@@ -264,14 +287,12 @@ export function DutySheet({ rule, onClose }) {
       title={duty.title}
       sub={cap(duty.to) + '. ' + duty.how}
       draft="duty-draft"
+      as={filled}
       onClose={onClose}
       onSave={() =>
         edit(x => {
           /* A delivery that is still to come is kept as a plan, and the task stays open. */
-          x.events = plansApart(
-            d.events.filter(e => e.at || [e.given, e.planned].some(l => Object.values(l || {}).some(Boolean))),
-            nowHere(),
-          );
+          x.events = plansApart(filled(d).events, nowHere());
           x.was = d.was;
         })
       }

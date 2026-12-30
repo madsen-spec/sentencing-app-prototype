@@ -1,4 +1,4 @@
-﻿Test version 0.4.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Third retail theft, licensed nurse
 
@@ -47,7 +47,7 @@ Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([t
 
 ## For this defendant
 
-- **Nursing:** Depends. Felony: no multistate nursing license.
+- **Nursing:** Depends. Report a felony or misdemeanor conviction, plea or ARD to the board in writing within 30 days. Felony: no multistate nursing license.
 - **Medicare and Medicaid:** Depends. Mandatory exclusion from Medicare and Medicaid for health fraud.
 
 ## If convicted

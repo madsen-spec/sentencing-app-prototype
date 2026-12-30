@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What can be due now, or already bars something, because of guns, a custody case, a protection order or a contempt case about one, in words for the screen, the reports and the client. The engine works out the rows and their dates (engine/risks.mjs). rules/duties.json and content/plain.json hold the sentences.
    Nothing here is a clearance. A fact that nobody knows is a question, and the state period of up to 60 days is never called permission to keep a gun. */
 import plain from '../../content/plain.json';
@@ -584,6 +584,8 @@ const LAST = r => (r.until ? byWords(r.until) + ' at the latest' : byWords(r.due
             : `the day entered for this step, ${exactly(r.said)}, is still to come`
         }. `
       : '';
+/* The guns are turned in, but the day that starts the 24 hours is not entered, so nobody can say whether that was in time. */
+const undated = r => r.rule === 'gun-domestic' && r.status === 'given' && !r.due;
 function whenOf(r, now) {
   const own = CARE[r.rule]
     ? CARE[r.rule](r)
@@ -609,7 +611,11 @@ function whenOf(r, now) {
   if (r.given && OWN.has(r.rule))
     return `${DONE[r.rule]} ${isTime(r.given) ? 'at' : 'on'} ${exactly(r.given)}${
       r.status === 'late' ? `, after the time had ended at ${LAST(r)}` : r.due ? ', in time' : ''
-    }.`;
+    }.${
+      undated(r)
+        ? ' The day of the plea or verdict is not entered, so the app cannot say whether this was within 24 hours.'
+        : ''
+    }`;
   if (r.status === 'maybe')
     return `The 24 hours may have ended. The hour they run from is not entered, so they end ${HOURS(r)}. ${
       r.rule === 'gun-license' ? 'Turn it in today.' : 'Call counsel and turn the guns in today, by a lawful route.'
@@ -683,6 +689,7 @@ function pointsOf(r) {
 /* What the client reads: the sentence of the duty in plain words, then the day. */
 function clientOf(r, title) {
   const p = plain.duties[r.rule],
+    taken = r.status === 'late' || undated(r),
     civil = r.contempt && isCivil(r.contempt),
     end = r.due && byWords(r.due),
     asked = r.rule === 'order-surrender' && r.order.surrender !== 'yes',
@@ -713,7 +720,9 @@ function clientOf(r, title) {
           ask: r.event && end && `The time would end at ${end}.`,
           late: 'This was done after the time had ended. Talk to your lawyer about it.',
           check: 'Ask your lawyer whether this was done in time.',
-          given: 'This has been done. Keep the proof.',
+          given: undated(r)
+            ? 'This has been done. The day of your plea or the verdict is not on this page. Ask your lawyer whether this was done in time. Keep the proof.'
+            : 'This has been done. Keep the proof.',
         }[r.status]
       : r.contempt && r.rule === 'contempt-case' && !r.contempt.result
       ? r.contempt.heard
@@ -741,9 +750,10 @@ function clientOf(r, title) {
           : 'the day is not on this page. The time may be running now. Call your lawyer today.'
       }`,
     title: (civil && p.civilTitle) || (r.event && p.afterTitle) || p.title || title,
-    first: [...body, when].filter(Boolean).join(' '),
+    /* A step that was taken, late or on an open day, is not asked for again. */
+    first: [...(taken ? [] : body), when].filter(Boolean).join(' '),
     more:
-      r.status === 'over'
+      taken || r.status === 'over'
         ? []
         : (civil && p.civilMore) ||
           (r.event && p.afterMore) ||
@@ -781,6 +791,8 @@ export function riskView(state, hits, now, list) {
         ...r,
         duty,
         now: !['ahead', 'late', 'given', 'over'].includes(r.status),
+        /* Done, but late or nobody can say: the client still has to ask about it. */
+        doubt: r.status === 'late' || undated(r),
         own: OWN.has(r.rule),
         title: (r.stage === 'plea' && duty.before) || duty.title,
         when: when + (soon ? ' ' + leftWords(r.due, now) : ''),
@@ -799,7 +811,7 @@ export function riskView(state, hits, now, list) {
     })),
   };
 }
-/* What the client reads first, in as few blocks as the subjects allow. The notices of one rule stand in one block, with a line for each event. So do the two steps of the custody form, each with its own day, and the one that is due first is read first. What the District Attorney and the county do stands under the contempt case it belongs to. In a long list the blocks that are not due keep their first line of advice. */
+/* What the client reads first, in as few blocks as the subjects allow. The notices of one rule stand in one block, with a line for each event. So do the two steps of the custody form, each with its own day, and the one that is due first is read first. What the District Attorney and the county do stands under the contempt case it belongs to. In a long list the blocks that are not due keep their first line of advice. What was done late, and a notice whose time nobody knows, stand in a block of their own that asks for nothing to be done again. */
 const PAIR = {
   'custody-serve': 'custody-file',
   'custody-file': 'custody-serve',
@@ -812,52 +824,83 @@ const briefOf = d => {
     say = area && !d.event && !d.due && (area.each[d.rule] || {})[d.status];
   return say === undefined || say === false || say === null ? null : { area: d.area, text: say };
 };
-export function clientBlocks(rows) {
+/* again: what a plea or a verdict would still start (duties.js, againOf). It is said in the block of its notice, and where no block speaks of that notice it has one of its own. */
+export function clientBlocks(rows, again = []) {
   /* The door of a child-care center is asked about with the other questions of the first page. */
-  const open = rows.filter(d => (d.now || d.status === 'ahead') && d.rule !== 'childcare-entry'),
+  const open = rows.filter(d => (d.now || d.doubt || d.status === 'ahead') && d.rule !== 'childcare-entry'),
     under = new Set(),
+    next = again.flatMap(x => x.client),
     blocks = [];
   for (const d of open) {
     if (under.has(d)) continue;
     const p = plain.duties[d.rule],
-      mate = PAIR[d.rule] && open.find(x => x.rule === PAIR[d.rule]),
+      mate = !d.doubt && PAIR[d.rule] && open.find(x => x.rule === PAIR[d.rule] && !x.doubt),
       /* The words for the pair stand with the step that goes to the other side. */
       pair = mate && [p, plain.duties[mate.rule]].find(x => x.each),
       /* The other events of the same notice. */
-      also = d.event && d.client.line ? open.filter(x => x !== d && x.rule === d.rule && x.client.line) : [],
+      also =
+        d.event && d.client.line
+          ? open.filter(x => x !== d && x.rule === d.rule && x.client.line && !!x.doubt === !!d.doubt)
+          : [],
       about =
         d.rule === 'contempt-case'
           ? open.filter(x => x.id === d.id && ['contempt-approval', 'contempt-local'].includes(x.rule))
           : [],
-      events = [d, ...also].map(x => x.event && x.event.kind),
-      /* What can still start another time, while it has not happened. */
-      later = d.area === 'children' && d.event ? ['conviction', 'listing'].filter(k => !events.includes(k)) : [];
+      events = rows.filter(x => x.rule === d.rule && x.event).map(x => x.event.kind),
+      /* What can still start another time, while it has not happened. It is said once for each notice. */
+      later =
+        d.area === 'children' && d.event && !blocks.some(b => b.rules.includes(d.rule))
+          ? [
+              ...next.filter(x => x.rule === d.rule).map(x => x.says),
+              ...((!events.includes('listing') && p.listing) || []),
+            ]
+          : [],
+      said = [later.join(' ')].filter(Boolean);
     [mate, ...also, ...about].filter(Boolean).forEach(x => under.add(x));
     blocks.push({
       row: d,
+      keep: said,
       brief: mate || also.length || about.length ? null : briefOf(d),
       /* How a notice is given and what a failure costs is read with it, on the first page. */
       whole: d.area === 'children' && !!d.event,
       rules: [d, mate, ...about].filter(Boolean).map(x => x.rule),
       title: pair ? pair.both : d.client.title,
-      first: pair ? pair.each.join(' ') : also.length ? p.each.join(' ') : d.client.first,
+      first: pair ? pair.each.join(' ') : !also.length ? d.client.first : d.doubt ? '' : p.each.join(' '),
       lines: pair || also.length ? [d, mate, ...also].filter(Boolean).map(x => x.client.line) : [],
       more: [
         ...(d.rule === 'educator-notice' && open.some(x => x.rule === 'school-notice') ? [] : d.client.more),
         ...(mate ? [...mate.client.more, ...(pair.sooner || [])] : []),
-        ...[later.flatMap(k => p[k] || []).join(' ')].filter(Boolean),
+        ...said,
         ...about.flatMap(x => [x.client.first, ...x.client.more]),
       ],
     });
   }
   /* A row of the District Attorney or the county can come before the case it belongs to. */
+  const spoken = new Set(blocks.flatMap(b => b.rules));
+  next
+    .filter(x => !spoken.has(x.rule))
+    .forEach(x => {
+      const first = `${x.says} ${x.call}`;
+      blocks.push({
+        row: { ...x, area: 'children', status: 'ahead' },
+        keep: [],
+        brief: { area: 'children', text: first },
+        whole: true,
+        rules: [x.rule],
+        title: x.title,
+        first,
+        lines: [],
+        more: [],
+      });
+    });
   const list = blocks.filter(b => !under.has(b.row)),
     /* The precautions about guns stand together, once, beside the first alert that speaks of them. */
     guns = list.find(b => b.row.area === 'guns' || b.row.rule === 'order-surrender');
-  return list.map(({ row, ...b }) => ({
+  return list.map(({ row, keep, ...b }) => ({
     ...b,
     ...(b.rules === (guns && guns.rules) && { now: plain.first.guns }),
-    more: list.length > 5 && isLater(row) ? b.more.slice(0, 1) : b.more,
+    /* What starts another time is never cut. */
+    more: list.length > 5 && isLater(row) ? [...new Set([...b.more.slice(0, 1), ...keep])] : b.more,
   }));
 }
 /* ---- what stands beside a comparison ---- */

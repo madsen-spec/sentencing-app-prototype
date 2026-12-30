@@ -1,4 +1,4 @@
-﻿Test version 0.4.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Homicide by vehicle while DUI
 
@@ -65,8 +65,9 @@ Why the range is held: The matrix prints 24 P. This charge’s mandatory minimum
 
 Notes under the figures:
 
+- Not entered: whether a passenger was under 18. That would bring a higher grade and a further penalty: a fine of at least $1,000 the first time, and jail after an earlier one. [75 Pa.C.S. §§ 3803(b)(5), 3804(c.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM)
 - Probation with restrictive conditions (RC) is open only to an eligible person. Another count may prevent this option. Review the whole disposition and any required waiver. [42 Pa.C.S. §§ 9802, 9804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.002.000..HTM)
-- 72-hour mandatory minimum. Instead of jail, the court may order probation with restrictive DUI conditions, such as house arrest with electronic monitoring, for at least that long, after a drug and alcohol assessment. This lookup does not decide whether that option is available. [75 Pa.C.S. § 3804(c)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM)
+- The mandatory minimum is 72 consecutive hours. Instead of jail, the court may order probation with restrictive DUI conditions, such as house arrest with electronic monitoring, for at least that long, after a drug and alcohol assessment. This lookup does not decide whether that option is available. [75 Pa.C.S. § 3804(c)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM)
 - The matrix prints 24 P. This charge’s mandatory minimum is higher, so it controls, and probation cannot run longer than the charge’s 6-month maximum. [204 Pa. Code § 303a.3(c)(1)](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter303a/chap303atoc.html)
 - This subsection also has lines of other grades (M-1, F-3, F-2). Use the line whose facts match.
 - All offenses contained within this section (related to driving under influence of alcohol or controlled substance) are subject to a mandatory penalty under 75 Pa.C.S. § 3804 (relating to penalties). Note printed in 204 Pa. Code § 303a.10

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The thread that reads an intake form. It holds one page while it reads and nothing of the case. Like the thread of the complaint reader it loads files of this app only and cannot send anything out (fence.mjs), and ending it gives up everything it holds. */
 import '../fence.mjs';
 import { failed } from '../failed.mjs';

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 24 [C09]. Exact years beside months, days that stay days, straight columns, and nothing cut off on a phone 320 pixels wide. */
 import { demo, charge, seed, toPlea, AGG, DUI, RETAIL, unfold, unfoldSheet, unfoldTotals } from './kit.mjs';
 const INTERLOCK = 1783, // 75 Pa.C.S. § 3808(a)(1), maximum 90 days

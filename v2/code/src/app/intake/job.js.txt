@@ -1,12 +1,13 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* One import, from the first page to the counts in a case. Everything it knows is in this object, in memory. It is given up as a whole when the import ends or is closed, and nothing of it is written anywhere.
    The screens (Intake.jsx) only draw it and call these functions. */
 import { openReader } from '../../reader/client.js';
 import { WEB } from '../../reader/web.mjs';
-import { clashes, confirmProjection, sourceDate } from './decisions.mjs';
-import { behindOf, besideOf, nearOf, otherCase, otherPage, siblingsOf } from './papers.mjs';
+import { clashes, confirmProjection, ended, endingOf, rowIssue, sourceDate } from './decisions.mjs';
+import { behindOf, besideOf, nearOf, otherCase, otherPage, paperName, papersOf, siblingsOf } from './papers.mjs';
 import { MOST, Refused, edited, fitsWith, manifestOf, needsDrawing, needsLight, pageOf } from './queue.js';
 import * as R from './review.mjs';
+import { pagesText, upper, vagueText } from './words.mjs';
 
 const SAY = {
   files: WEB
@@ -44,7 +45,7 @@ export function openJob({ reader = openReader(), paint }) {
       page: 1,
       row: null,
       place: null,
-      /* What the last decision did to other rows: { joined, back } (review.mjs, newsOf). */
+      /* What the last decision did to other rows: { joined, passed, moved, back } (review.mjs, newsOf). */
       told: null,
       mapped: null,
       choices: {},
@@ -234,12 +235,12 @@ export function openJob({ reader = openReader(), paint }) {
   }
   const read = () =>
     run('read', async signal => {
-      const { sha256, packed, extraction, runtime } = await extractionOf(signal);
+      const { sha256, packed, extraction, printed, runtime } = await extractionOf(signal);
       if (closed) return;
       dropPictures();
       set({
         reading: { sha256, packed, extraction, runtime, manifest: manifestOf(s.items), of: stateOf(s.items) },
-        review: R.begin(extraction),
+        review: R.begin(extraction, printed),
         phase: 'check',
         page: 1,
         row: null,
@@ -320,6 +321,7 @@ export function openJob({ reader = openReader(), paint }) {
     });
   };
   const goto = (n, id) => {
+    if (!n) return;
     const rows = R.entriesOn(s.review, n).filter(e => !R.isRepeat(s.review, e.id));
     set({ page: n, row: id || (rows.find(e => e.status === 'pending') || rows[0])?.id || null, place: null });
   };
@@ -362,19 +364,63 @@ export function openJob({ reader = openReader(), paint }) {
       after = l.filter(y => y.group === e.group && !y.out).some(y => place(y.id) > place(me.id));
     return besideOf(R.nowOf(s.review, x()), R.repeatsNow(s.review), me.id, me.values, l, !after);
   };
+  const fact = id => R.factOf(s.review, id);
+  /* The day that the page itself prints below the charge comes first. */
   const daysOf = id => {
-    const found = new Map();
-    for (const b of beside(id))
+    const found = new Map(),
+      e = entry(id),
+      own = fact(id)?.day,
+      all = [...(e && own ? [{ dates: [own], name: paperName(e.group), pages: [e.page] }] : []), ...beside(id)];
+    for (const b of all)
       for (const d of b.dates) {
         const day = sourceDate(d);
         if (day && !found.has(day)) found.set(day, { day, name: b.name, pages: b.pages });
       }
     return [...found.values()];
   };
+  /* Why a row cannot be checked as it stands, beside what it lacks. case: its page names two cases, or none in a file with two. ended: the page prints an outcome for it (decisions.mjs, rowIssue). number: the page prints another number than the one that was read. */
+  /* What another paper of the case prints as the end of a charge. A person decides on it in the last step (Match.jsx): they skip the charge, or say that it is still open. */
+  const endedBy = id => {
+    const all = beside(id),
+      said = all.flatMap(b =>
+        b.dispositions.filter(ended).map(d => `the ${b.name}, ${pagesText(b.pages)}, says “${d}” for this charge`),
+      ),
+      either = [...new Set(all.flatMap(b => b.vague.filter(v => ended(v.outcome)).map(v => vagueText(s.review, v))))];
+    return [said.length && upper(said.join(', and ')) + '.', ...either].filter(Boolean).join(' ');
+  };
+  const caseOpen = group => !!otherCase(view(), group)?.torn && s.review.said[group] !== 'other',
+    issueOf = id => {
+      const e = entry(id),
+        f = fact(id),
+        below = R.outcomeBelow(s.review, e);
+      if (caseOpen(e.group))
+        return { text: 'Say above which case this page is of. If you do not want this charge, skip it.', case: true };
+      if (f?.span && !e.added && e.values.number === readOf(id)?.number && e.values.number !== f.span)
+        return {
+          text: `The page prints the numbers ${f.span} here, and they were read as ${e.values.number || 'nothing'}.`,
+          number: f.span,
+        };
+      if (ended(below))
+        return {
+          text: `The page says how this charge ended: “${below}.” Skip it, or add it as an open charge.`,
+          open: true,
+        };
+      return rowIssue(R.asItStands(x(), e));
+    };
   const NOTHING = 'Every charge was skipped, so there is nothing to add.';
   const verify = () =>
     run('verify', async signal => {
       if (!R.sumOf(s.review).rows && R.leftOut(s.review).length) throw new Refused(NOTHING);
+      /* The reader knows nothing of these, so they are looked at here once more. */
+      const held = s.review.entries.find(
+        e => e.status === 'checked' && (o => o?.case || o?.number || o?.open)(issueOf(e.id)),
+      );
+      if (held) {
+        const o = issueOf(held.id),
+          n = held.values.number;
+        goto(held.page, held.id);
+        throw new Refused(`Page ${held.page}${n && !o.case ? `, offense ${n}` : ''}: ${o.text}`);
+      }
       const done = R.finished(s.review, x(), new Date().toISOString()),
         ask = () => reader.ask('apply', { review: done }, { signal });
       const projection = await ask().catch(async e => {
@@ -388,7 +434,14 @@ export function openJob({ reader = openReader(), paint }) {
       } catch (e) {
         throw new Refused(e.message);
       }
-      set({ mapped: { projection, review: done }, phase: 'match' });
+      /* “It is still open” was said to what the other papers said then. */
+      const now = Object.fromEntries(
+        Object.entries(s.choices).map(([k, c]) => [
+          k,
+          c.open && c.to !== endedBy(k.split('/').at(-1)) ? { ...c, open: false, ok: false } : c,
+        ]),
+      );
+      set({ mapped: { projection, review: done }, phase: 'match', choices: now });
     });
   return {
     s,
@@ -440,7 +493,21 @@ export function openJob({ reader = openReader(), paint }) {
         );
       return pair?.find(r => r.e.id !== id).e || null;
     },
-    check: id => settled(R.check(s.review, id, x()), id),
+    check: id => {
+      const o = issueOf(id);
+      if (!o?.case && !o?.number) settled(R.check(s.review, id, x()), id);
+    },
+    issueOf,
+    endedBy,
+    caseOpen,
+    factOf: fact,
+    /* A person says that a charge is open, whatever the page prints beside it. */
+    asOpen(id) {
+      const e = entry(id),
+        o = endingOf(R.asItStands(x(), e)),
+        next = R.asOpen(s.review, id);
+      review(o ? R.change(next, id, 'description', o.description) : R.change(next, id, 'disposition', ''), {}, id);
+    },
     /* A row that was replaced takes its own place again, and the one entered by hand goes. */
     reopen(id) {
       const made = s.review.instead[id];
@@ -476,7 +543,7 @@ export function openJob({ reader = openReader(), paint }) {
     },
     /* A row that was taken for a repeat, listed as a charge of its own. */
     split(id) {
-      review(R.split(s.review, id), { page: entry(id).page, row: id, place: null });
+      review(R.split(s.review, id, x()), { page: entry(id).page, row: id, place: null });
     },
     /* A person says of which case a paper is: 'same' or 'other'. */
     sayCase(group, word) {
@@ -486,11 +553,17 @@ export function openJob({ reader = openReader(), paint }) {
     /* The paper of another case that a page or its paper may be of. said: what a person said about it. */
     caseOf(n) {
       const { group } = x().pages[n - 1],
+        { [group]: own, ...said } = s.review.said,
         now = group && otherCase(view(), group),
-        /* The numbers as they were read, where a person spoke about this very paper. Otherwise what is left to ask after all that was said about others. */
-        o = group && ((s.review.said[group] && otherCase(x(), group)) || now || otherPage(x(), n));
+        /* Where a person spoke about this very paper: the numbers as they were read, or what was asked after they had spoken about others. What was answered can always be taken back, also where nothing would ask it any more. */
+        asked =
+          own &&
+          (otherCase(x(), group) ||
+            otherCase({ ...view(), said }, group) ||
+            now || { what: '', here: '', there: '', first: papersOf(x())[0] }),
+        o = group && (asked || now || otherPage(x(), n));
       /* Whether the paper counts as another case can also follow from what a person said about a paper that it goes with. */
-      return o ? { ...o, ...(o.first.group && { sure: !!now?.sure }), group, said: s.review.said[group] || '' } : null;
+      return o ? { ...o, ...(o.first.group && { sure: !!now?.sure }), group, said: own || '' } : null;
     },
     /* Whether the charges of a paper count as those of another case. */
     isOther: group => !!otherCase(view(), group)?.sure,
@@ -511,14 +584,27 @@ export function openJob({ reader = openReader(), paint }) {
         {},
         id,
       ),
-    /* The listed charge of an earlier paper that a row is much like, as both stand now (papers.mjs, nearOf). → { id: its place, entry, exact, again } or null */
+    /* The listed charge of an earlier paper that a row is much like, as both stand now (papers.mjs, nearOf). → { id: its place, entry, others: the places of those that it is like just as much, exact, again } or null */
     near(id) {
       const e = entry(id);
       if (e.added && R.blank(e)) return null;
       const row = y => R.asRow(s.review, x(), y),
-        found = nearOf(R.nowOf(s.review, x()), R.repeatsNow(s.review), row(e), R.listedIn(s.review, true).map(row));
+        listed = R.listedIn(s.review, true),
+        like = nearOf(R.nowOf(s.review, x()), R.repeatsNow(s.review), row(e), listed.map(row)),
+        /* A line that a person took out of a charge goes back to that one. */
+        was = R.cameFrom(s.review, x(), id),
+        found =
+          was && listed.some(y => R.placeOf(s.review, y.id) === was)
+            ? { again: false, ...like, row: { id: was }, others: [], exact: !like || like.exact || like.row.id !== was }
+            : like;
       return found
-        ? { id: found.row.id, entry: R.liveOf(s.review, found.row.id), exact: found.exact, again: found.again }
+        ? {
+            id: found.row.id,
+            entry: R.liveOf(s.review, found.row.id),
+            others: found.others.map(p => p.id),
+            exact: found.exact,
+            again: found.again,
+          }
         : null;
     },
     reset: id => review(R.reset(s.review, x(), id), {}, id),
@@ -527,7 +613,11 @@ export function openJob({ reader = openReader(), paint }) {
       review(next, { row: id, place: null });
     },
     area: (i, yes) => review(R.seeArea(s.review, s.reading.extraction, i, yes)),
+    doubt: (id, yes) => review(R.seeDoubt(s.review, id, yes)),
     areas: () => review(R.seeAreas(s.review, s.reading.extraction, s.page)),
+    loose: yes => review(R.seeLoose(s.review, s.page, yes)),
+    /* The page shows that others may be missing. */
+    gap: yes => review(R.seeGap(s.review, s.page, yes)),
     finish,
     nextOpen,
     verify,

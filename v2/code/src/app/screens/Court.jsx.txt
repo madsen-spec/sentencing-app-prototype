@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { X, ChevronLeft, ChevronRight, Check, Info } from 'lucide-preact';
 import { useStore, useHeld, set, say, clearSaid, setPage } from '../store.js';
@@ -22,6 +22,8 @@ import {
   linesOf,
   basisOf,
   openWords,
+  noOffenseDay,
+  lineChoice,
   nb,
   IMMIGRATION,
 } from '../model.js';
@@ -40,13 +42,14 @@ import {
   Pill,
   PrsTable,
   RangeCap,
+  Applied,
   RangeNotes,
   Scale,
   Stamp,
   Years,
 } from '../ui.jsx';
 import { Aloud, Figures, within } from '../figures.jsx';
-import { firstChecks, noReason } from '../paper.js';
+import { duiClash, firstChecks, noReason } from '../paper.js';
 import { placeOf, sayCount, sayRow, sayTotals, sayWhich } from '../spoken.js';
 import { FactsShown } from './Facts.jsx';
 import { Shut, openFigures } from './Currency.jsx';
@@ -55,7 +58,7 @@ import { CHECKED, plea } from '../plea.js';
 import { lastTaken, marksOf, WHY } from '../checks.js';
 import { ReviewHistory, dayText } from './Answers.jsx';
 import { Filed } from './Readings.jsx';
-import { NOT_ADDED, notInTotals, scopeLine } from '../ended.js';
+import { notAdded, notInTotals, scopeLine } from '../ended.js';
 import { calm, goTo, keepAwake, tap } from '../platform.js';
 import { longest, tight, useRoom } from '../room.js';
 import { linksOf, parts } from '../reading.js';
@@ -261,8 +264,12 @@ export function Court() {
       ? 'A time limit may be running.'
       : stands(['plea'])
       ? 'Something has to be settled before a plea.'
+      : urgent.some(d => d.claim)
+      ? 'A notice still has to be checked.'
       : urgent.length
       ? 'Other matters stay open whatever happens here.'
+      : v.again.length
+      ? v.again[0].court
       : '';
   /* Leaves Court view for the list it speaks of, which stands at the top of Case. */
   const toUrgent = () => {
@@ -457,10 +464,11 @@ const Nothing = () => null;
 /* Someone else can read this screen. The areas are therefore the ones that everyone gets: no answer about the person changes a word here. The Case page has the private view. */
 const ANYONE = {};
 function Charge({ x, basis, bare, line, clear, taken, lacks, many, scale, onScale, openArea }) {
-  const all = notesFor(x, true),
+  const c = useStore().current,
+    all = notesFor(x, true),
     /* A DUI line that the entered history contradicts has rules to go over, and no figure (misfit.js). */
     shut = isClosed(x),
-    keys = shut ? [] : all.filter(n => n.key && !n.stop),
+    keys = shut ? [] : [...all.filter(n => n.key && !n.stop), ...lineChoice(x, false, all)],
     marks = all.filter(n => n.change && n.stop),
     from = shut ? [] : figureSources(x.row, x.info),
     own = x.charge.own !== null && x.charge.own !== undefined,
@@ -528,13 +536,14 @@ function Charge({ x, basis, bare, line, clear, taken, lacks, many, scale, onScal
               ? 'No prior record score'
               : `PRS ${x.prs}, ${own ? 'for this charge only' + (bare ? ', no reason entered' : '') : basis}`),
           !shut && openWords(x),
+          !shut && noOffenseDay(x) && 'Offense date not entered',
         ]}
       />
       <h1 style={longest(x.title[0])}>
         {x.title[0]}
         {x.title[1] && <span> {x.title[1]}</span>}
       </h1>
-      {NOT_ADDED[x.outcome] && <p class="notice">{nb(NOT_ADDED[x.outcome])}</p>}
+      {notAdded(x) && <p class="notice">{nb(notAdded(x))}</p>}
       <Filed v={x} />
       {x.alerts.map(a => (
         <p class="notice stop">
@@ -546,7 +555,7 @@ function Charge({ x, basis, bare, line, clear, taken, lacks, many, scale, onScal
           {nb(n.text)} <Cite cite={n.cite} url={n.url} />
         </p>
       ))}
-      {shut && <p class="foot">{change}</p>}
+      {shut ? <p class="foot">{change}</p> : <Checks list={[duiClash(c, { live: [x] }, true)].filter(Boolean)} />}
       <Cols class="court-cols">
         <div class={scale ? 'scaled' : undefined}>
           {x.range ? (
@@ -567,6 +576,11 @@ function Charge({ x, basis, bare, line, clear, taken, lacks, many, scale, onScal
                 />
               </p>
               {tight() && <RangeCap v={x} />}
+              {x.assumed && (
+                <div class="under">
+                  <Applied v={x} />
+                </div>
+              )}
               <Stamp />
               <Figures v={x} />
               <OtherRanges v={x} />

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Finding D12 and transition U03 of the December 26, 2026 review: a civil petition about a protection order goes to the court that issued the order, and nothing of the criminal case comes with it.
    23 Pa.C.S. § 6114.1(a): "A plaintiff may file a petition for civil contempt with the issuing court." (c): jail lasts until the person complies or shows the intent to comply, "in no case shall a term of imprisonment under this section exceed a period of six months." (d): no jury, and a right to counsel.
    § 6113(f), the hearing within ten days of filing, § 6113.1, the private complaint, § 6114(a.1), the two counties, and § 6114(b), the fine, each speak of indirect criminal contempt.

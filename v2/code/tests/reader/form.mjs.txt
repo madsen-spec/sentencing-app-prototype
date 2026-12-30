@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The intake form in a real browser engine with its real reader, on the built app. Only the fictional pages that came with the form. No phone is part of this.
    Needs a build with reader-files/ in place (reader/README.md). DIST=dist-web tries the web version, where the reader comes over the net and the app must work without one afterwards.
    usage: node tests/reader/form.mjs [webkit|chromium] [only-regex]   SHOTS=dir keeps pictures of the steps. */

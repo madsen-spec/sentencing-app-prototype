@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The answers of one intake form PA-01 while a person checks them. Every function gives back a new record and changes nothing. A record holds:
      values    what counts now, by the key of the box
      read      what was read or stood in the PDF, untouched

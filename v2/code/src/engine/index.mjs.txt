@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Runs the calculator's modules (see PROVENANCE.json) without a page around them.
  * The only figures defined in this file are in OWN and WHEN, below. Attempts are finished in attempt.mjs. Offenses the list does not have are in unlisted.mjs, and a grade that turns on an answer is settled in grading.mjs. */
 import './self.js';
@@ -42,7 +42,8 @@ export const Logic = S.SGLogic,
   Limits = S.SGChargeLimits,
   Totals = S.SGChargeTotals;
 let index = null,
-  matrix = {};
+  matrix = {},
+  ranks = [];
 /* The calculator's figures come in through these doors. Its rounded years, and a maximum in days that it counts in months, are put into exact words there: see spans.mjs. */
 const own = {
   charge: Limits.charge,
@@ -309,12 +310,15 @@ export function load(offenses, matrixData) {
     }
   }
   matrix = Object.fromEntries(matrixData.rows.map(r => [r.ogs, r.cells]));
+  ranks = matrixData.rows.map(r => r.ogs).reverse();
   return index;
 }
 export const getIndex = () => index;
 /* A line by its number on the list, or one of the app's own by its key: 'own:reckless-driving'. */
 export const entry = id => (isOwn(id) ? ownEntry(id) : index.list[id]);
 export const matrixRow = ogs => matrix[ogs] || null;
+/* Where a gravity score stands in the matrix, from the lowest row up. The rows for murder have letters, so a score cannot be read as a number. NaN: it has no row. */
+export const rankOf = ogs => (matrix[ogs] ? ranks.indexOf(ogs) : NaN);
 export const cellAt = (ogs, prs) => (prs === null || prs === undefined || !matrix[ogs] ? null : matrix[ogs][prs]);
 /* Facts that move the score. A general enhancement is '' | false | 'none' while nobody has answered it, 'no' for a no, and otherwise how it is known (findings.mjs). */
 export const blankFacts = () => ({
@@ -332,6 +336,7 @@ export const blankFacts = () => ({
  * event: '' | 'A' | 'B' …   the criminal episode, drive or crash this count came from. The same letter on two counts means the same one
  * For DUI (dui-priors.mjs):
  * bac: '' | '.159'   bacAt: '' | 'driving' | 'later'      the alcohol level, and whether it is the level at the time of the offense or a later sample
+ * bacLine: '' | 'yes' | 'no'   whether the record supports a line whose levels the entered one is outside of. Without a yes the count has no figure (dui-after.mjs, levelNote)
  * evaluation: '' | 'yes' | 'no'   does the evaluation show a need for counseling or treatment?   treatment: '' | 'yes' | 'no'   the judge's own finding
  * hurt: '' | 'yes' | 'no'   someone other than the defendant was killed or seriously injured   passenger: '' | '13' | '14' | 'none'   the youngest passenger
  * commercial: '' | 'yes' | 'no'   a commercial driver at the time   restoration: '' | 'YYYY-MM-DD'   the day of the license step
@@ -353,6 +358,7 @@ export const blankLaw = () => ({
   event: '',
   bac: '',
   bacAt: '',
+  bacLine: '',
   evaluation: '',
   treatment: '',
   hurt: '',
@@ -470,12 +476,18 @@ export function makeRow(spec, id = 1) {
   if (chosen !== null) {
     let e = entry(chosen),
       waiting = null;
-    const g = settle(e, row.facts, index.list, !!row.adjustments.inchoate);
+    const g = settle(
+      e,
+      row.facts,
+      index.list,
+      !!row.adjustments.inchoate,
+      heard(row.adjustments, row.facts, e).dv || (row.adjustments.dv === 'no' ? false : null),
+    );
     if (g) {
       e = g.entry;
       Object.assign(row, { asks: g.asks, gradeNotes: g.notes, moved: g.moved || null, none: g.none, only: g.only });
       row.open = g.open.map(o => {
-        const r = score(o.entry, row.adjustments, row.facts),
+        const r = score(o.entry, { ...row.adjustments, ...o.with }, row.facts),
           /* A weapon that adds nothing to that line before it is known what was taken (findings.mjs). */
           item = r.general.find(x => x.theft && x.waits);
         waiting ||= item;
@@ -572,13 +584,15 @@ export const keepRc = info => {
 };
 /* The minimums that turn on an earlier conviction or on someone's age, each as a whole result of its own (branches.mjs). Their sentences take the place of the ones the calculator gives, so an answered fact changes the words as well as the figures. */
 const BRANCHED = /^42 Pa\.C\.S\. § 97(?:14|15|17|18|18\.2)\(a\)/;
+const RULED = new Set(['violent', 'sexual']);
 const branched = (row, info) => {
   info.cov = !!info.short.violentPriorNote;
   if (row.sourceKind !== 'offense' || row.none) return { ...info, branches: [], ruled: [], held: [] };
   const { list, ruled, held } = branchesOf(S.SGChargeLimits, row, info, info.cov, info.raw.tier),
     said = new Map();
+  /* What the court has ruled is no longer a condition, so it is left out of the conditions and stands as the minimum itself (model.js, ruledFloor). */
   list
-    .filter(b => b.when)
+    .filter(b => b.when && !(b.status === 'found' && RULED.has(b.family)))
     .forEach(b => said.has(b.when) || said.set(b.when, { text: b.when, cite: b.shown || b.cite, url: b.url }));
   return {
     ...info,

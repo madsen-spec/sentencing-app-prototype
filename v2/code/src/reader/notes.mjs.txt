@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the reader noted about the fields of one row: the places it doubts, other readings of the same print, and where to look. It says what the reader's own review page says, under the same conditions and in the same words (Charge Reader 1.8.1, review.js: sourcePanels and card). Only its form is new: a list that a screen of this app can draw. */
 import { explain } from './messages.mjs';
 

@@ -1,4 +1,4 @@
-﻿Test version 0.4.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # First DUI, general impairment
 
@@ -29,6 +29,8 @@ A worked example with made-up facts. Everything after the first list is the app�
 
 Notes under the figures:
 
+- Not entered: whether a passenger was under 18. That would bring a higher grade and a further penalty: a fine of at least $1,000 the first time, and jail after an earlier one. [75 Pa.C.S. §§ 3803(b)(5), 3804(c.1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM)
+- This line is for a DUI without an accident. If one injured anyone or damaged a vehicle or other property, the penalties for the high rate apply. Use the line that names the accident. [75 Pa.C.S. § 3804(b)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM)
 - 6 months of probation; no jail required. [75 Pa.C.S. § 3804(a)(1)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.038.004.000..HTM)
 - This subsection also has lines of other grades (M-1, F-3, M-2, F-2). Use the line whose facts match.
 - All offenses contained within this section (related to driving under influence of alcohol or controlled substance) are subject to a mandatory penalty under 75 Pa.C.S. § 3804 (relating to penalties). Note printed in 204 Pa. Code § 303a.10

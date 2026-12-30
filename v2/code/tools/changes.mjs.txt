@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The known changes in the law of rules/changes.json, as tools/review-sheet.mjs, tools/decisions.mjs and tools/versions.mjs print them for the attorney. It only reads. Nothing here approves anything. */
 import fs from 'node:fs';
 import { esc } from './duties.mjs';

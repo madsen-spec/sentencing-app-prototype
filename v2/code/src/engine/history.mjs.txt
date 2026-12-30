@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the entered facts say about earlier convictions, for the statutes that raise a sentence because of them.
  *
  * history = {
@@ -28,7 +28,7 @@
  * The prior record score is not read here. It counts other things in another way, so it proves nothing under these statutes.
  */
 import { SAYS } from './accepted.mjs';
-import { noDay, realDay } from './calendar.mjs';
+import { dayWords, isDay, noDay, realDay } from './calendar.mjs';
 
 export const blankHistory = () => ({
   violent: '',
@@ -41,12 +41,58 @@ export const blankHistory = () => ({
 });
 /* How many earlier convictions a ruling counts, or null where the court has not ruled. */
 export const numberRuled = r => ({ none: 0, one: 1, two: 2 }[r] ?? null);
-/* An earlier matter with only the days that exist. An entry such as February 30 counts as not entered (calendar.mjs), and the case says so (model.js, dayNotice). */
+/* An earlier matter with only the days that exist and that fit each other. An entry such as February 30 counts as not entered (calendar.mjs), and the case says so (model.js, dayNotice). */
 const DAYS = ['offense', 'accepted', 'completed', 'convicted', 'sentenced', 'released'];
-export const dated = x =>
+const onCalendar = x =>
   DAYS.some(k => noDay(x[k]))
     ? { ...x, ...Object.fromEntries(DAYS.filter(k => k in x).map(k => [k, realDay(x[k])])) }
     : x;
+/* Two days of one matter that cannot both be right: a conviction before its offense, a sentence before its conviction, the end of a program before it began. One day for both is possible, so only an earlier one counts.
+ * A release is compared with the offense alone, because a person can be let out before the trial. The program that ended before an offense under § 3802(h)(1) belongs to an earlier case, so its end is not compared with that offense.
+ * The entries do not say which of the two is wrong. So neither is used, as with a day that does not exist. wrong: the same in words, for the notice on the case (currency.js) and for a DUI line that rests on the matter (dui-after.mjs). */
+const ORDER = [
+    ['offense', 'accepted'],
+    ['accepted', 'completed'],
+    ['offense', 'completed'],
+    ['offense', 'convicted'],
+    ['convicted', 'sentenced'],
+    ['offense', 'sentenced'],
+    ['offense', 'released'],
+  ],
+  NAMED = {
+    offense: 'offense',
+    accepted: 'acceptance into the program',
+    completed: 'end of the program',
+    convicted: 'conviction',
+    sentenced: 'sentence',
+    released: 'release',
+  },
+  /* A day that is no longer asked for stays in the saved case, where nobody sees it (Answers.jsx). The entries of a DUI matter come here without those (dui-priors.mjs). */
+  seen = (x, k) =>
+    isDay(x[k]) &&
+    !(x.how === 'merged' && /^(?:sentenced|released)$/.test(k)) &&
+    !(k === 'released' && x.confined !== 'yes') &&
+    !(k === 'completed' && x.what === 'h1');
+function inTurn(x) {
+  const bad = ORDER.filter(([a, b]) => seen(x, a) && seen(x, b) && x[b] < x[a]);
+  if (!bad.length) return x;
+  const name = k => (k === 'convicted' && x.what === 'juvenile' ? 'adjudication' : NAMED[k]),
+    /* The first pair for each day says enough: a conviction before the offense puts the sentence there too. */
+    said = bad.filter(([a, b], i) => !bad.slice(0, i).some(([c, d]) => a === c || b === d));
+  return {
+    ...x,
+    ...Object.fromEntries(bad.flat().map(k => [k, ''])),
+    wrong: said.map(([a, b]) => `the ${name(b)} on ${dayWords(x[b])} comes before the ${name(a)} on ${dayWords(x[a])}`),
+  };
+}
+export const dated = x => inTurn(onCalendar(x));
+/* The earlier convictions of one kind, without the answers that nobody is asked for there. Confinement and release count under § 9718.2 only for the order of two convictions, so the form does not ask about them beside a single one (Answers.jsx).
+   What was given while there were two stays in the saved case, where nobody sees it. */
+export function convictionsOf(history, kind) {
+  const l = ((history && history.list) || []).filter(x => x.kind === kind);
+  return kind === 'sexual' && l.length < 2 ? l.map(x => ({ ...x, confined: '', released: '' })) : l;
+}
+export const CROSSED = 'the right days of an earlier case, because the ones entered do not fit each other';
 export const KINDS = {
   violent: 'crime of violence',
   sexual: 'offense listed in 42 Pa.C.S. § 9799.14',
@@ -80,8 +126,11 @@ export function counts(x, offenseDate) {
       }`,
     );
   if (x.listed !== 'yes') missing.push('whether the earlier offense is listed, or equivalent to a listed one');
-  if (!x.convicted) missing.push('the date of the earlier conviction');
-  if (!x.sentenced && x.how !== 'merged') missing.push('the day of sentence for the earlier conviction');
+  if (x.wrong) missing.push(CROSSED);
+  else {
+    if (!x.convicted) missing.push('the date of the earlier conviction');
+    if (!x.sentenced && x.how !== 'merged') missing.push('the day of sentence for the earlier conviction');
+  }
   if (!offenseDate) missing.push('the date of the present offense');
   if (x.convicted && x.convicted === offenseDate)
     missing.push('which came first on that day, the conviction or the present offense');
@@ -134,7 +183,7 @@ export function entered(history, kind, offenseDate = '') {
   const h = history || {},
     said = h[kind] || '';
   if (said === 'none') return { can: [0], known: true, missing: [], left: [], said };
-  const list = (h.list || []).filter(x => x.kind === kind).map(dated);
+  const list = convictionsOf(h, kind).map(dated);
   if (said !== 'some' || !list.length)
     return {
       can: [0, 1, 2],
@@ -214,8 +263,7 @@ const DAY = t =>
 export function admissionNotes(history, kind, offenseDate = '', each = false) {
   const h = history || {};
   if (h[kind] !== 'some' || numberRuled(h.ruling && h.ruling[kind]) !== null) return [];
-  const all = (h.list || [])
-      .filter(x => x.kind === kind)
+  const all = convictionsOf(h, kind)
       .map((x, i) => ({ x: dated(x), n: i + 1 }))
       .filter(({ x }) => counts(x, offenseDate).answer !== 'no'),
     what =

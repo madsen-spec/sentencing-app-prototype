@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 7 [D04]. A new DUI after an earlier conviction for DUI after diversion, 75 Pa.C.S. § 3802(h)(1).
    75 Pa.C.S. § 3803(b)(4): a refusal, highest-rate or drug DUI with one prior offense is a first-degree misdemeanor. (b)(4.1)(i.1): a third-degree felony if that one is under § 3802(h)(1). (b)(4.1)(iii): a second-degree
    felony with two, one of them under (h)(1). The other levels: (a)(2), (a)(4), (b)(3). With a passenger under 18: (b)(5)(ii).
@@ -296,8 +296,10 @@ test('a second offense with an unseen record is open, and a record that shows an
 });
 
 /* ---- ten years ---- */
-const since = (completed, offense) => {
-  const l = raised(one(SECOND, h1({ completed, convicted: '2026-04-14', sentenced: '2026-04-14' }), on(offense)));
+const since = (completed, offense, o) => {
+  const l = raised(
+    one(SECOND, h1({ completed, convicted: '2026-04-14', sentenced: '2026-04-14' }), { ...on(offense), ...o }),
+  );
   return l.length ? l[0].status : 'none';
 };
 test('the ten years run from the end of the diversion program: inside, on the day, and one day later', () => {
@@ -325,9 +327,11 @@ test('the ten years are counted back from the offense, and where their last day 
   assert.equal(since('2016-05-12', '2026-05-14'), 'none');
   assert.equal(since('2016-05-16', '2026-05-16'), 'fits');
   assert.equal(since('2016-05-16', '2026-05-18'), 'none');
-  assert.equal(since('2018-03-01', '2028-02-29'), 'fits');
-  assert.equal(since('2018-02-28', '2028-02-29'), 'open');
-  assert.equal(since('2018-02-27', '2028-02-29'), 'none');
+  /* This offense is of February 2028. A day that is still to come is no day of an offense, so today stands after it here. */
+  const then = { now: '2028-03-01T09:00' };
+  assert.equal(since('2018-03-01', '2028-02-29', then), 'fits');
+  assert.equal(since('2018-02-28', '2028-02-29', then), 'open');
+  assert.equal(since('2018-02-27', '2028-02-29', then), 'none');
 });
 
 /* ---- Act 58 ---- */

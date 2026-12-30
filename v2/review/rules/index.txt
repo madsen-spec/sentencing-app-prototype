@@ -1,4 +1,4 @@
-﻿Test version 0.4.1. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # The rules
 
@@ -27,7 +27,7 @@ A rule shared by several boards is printed once, with every id under it. The 856
 - Some rules turn on the maximum sentence. Where the maximum for a charge is itself unsettled, the app shows such a rule as Depends on that charge, even if it is marked Applies here.
 - Some rules turn on something the app already asks, such as whether the victim is a family or household member. The answer can turn Depends into Applies, leave the rule out or fix how long it lasts. The rule then has a line that begins “What the app already asks.”
 - **Reach** is how many of the listing’s 2,761 charge lines trigger the rule when that charge stands alone. The number after a section is how many of its lines do.
-- **Authority** links to the source. It is binding unless a word after it says otherwise. Of 3,092 entries, 2,892 are binding, 140 are from an agency and 60 are persuasive only.
+- **Authority** links to the source. It is binding unless a word after it says otherwise. Of 3,093 entries, 2,893 are binding, 140 are from an agency and 60 are persuasive only.
 - Those entries were opened and read while the rules were drafted, nearly all of them on or before December 23, 2026. No attorney has repeated that check. No citator was run on the decisions.
 - The official site for federal regulations, ecfr.gov, may turn automated readers away. The “unofficial copy” after such a link is the same section at law.cornell.edu. That address is made from the section number and was not opened.
 - **Drafting confidence** is the AI tool’s own estimate of how sure a rule is: 584 high, 266 medium, 6 lower or not stated. It is not a legal opinion, and no attorney has approved it. The words after it are drafting notes: what was read, what was not found and what is still open.

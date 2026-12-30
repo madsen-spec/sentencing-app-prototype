@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The permanent register of the lines in the Commission's lists.
  *
  * A line's number in src/data/offenses.json is only its place, and a new edition of the lists moves it. So each line has an ID that never changes and is never used for another line.

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Every rule in the app, written out for a reader: what it says, when it applies, how far it reaches and what it rests on. Two more pages list the same rules: the ones to check first, and all of them with one line each. */
 import { ACT36 } from '../../web/site/cases.mjs';
 import { link, safe } from '../markdown.mjs';

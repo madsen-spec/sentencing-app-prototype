@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The totals once more for each other result that the facts bring or still leave open.
  * A scenario is one set of findings. It takes the branches (branches.mjs) of that set on every counted charge they reach, leaves every other charge as it is, and runs the same calculator again.
  * So its minimum, its maximum, its range and its fine always belong together, and an ordinary ceiling is never read beside another result's floor.
@@ -14,6 +14,8 @@ export const KEYS = ['maximum', 'range', 'probation', 'minimum', 'fine'];
 const text = r => (r ? [r.both || r.together, r.both || r.apart].join('|') : '');
 const same = (a, b) => text(a) === text(b);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const SIDES = ['together', 'apart'],
+  RANGES = ['range', 'probation'];
 /* The five rows of a total, as another result keeps them. */
 export const figuresOf = t =>
   Object.fromEntries(
@@ -34,24 +36,46 @@ export const figuresOf = t =>
   );
 export const sameFigures = (a, b) => KEYS.every(k => same(a[k], b[k]));
 
-/* With two strikes only one 25-year term can be imposed for crimes from one criminal episode: Commonwealth v. McClintic, 909 A.2d 1241 (Pa. 2006). Whether several counts each carry a life term
-   under § 9718.2 is not settled. The count that gives up the shortest maximum of its own takes the term, so the total is the most the law could allow.
-   least: the counts that take it if the ones whose event nobody has named came from one episode. most: if each of those was an episode of its own. */
 /* One charge as it would stand if a branch applied: its row, with the grade and the score of that result, and its figures. */
 export const other = (x, b) => {
   const row = rowUnder(x.row, b, cellAt);
   return { ...x, row, info: keepRc(under(Limits, row, x.info, b, row.cell)) };
 };
 const eventOf = h => (h.x.row.facts && h.x.row.facts.event) || '';
-function onceEach(hits) {
-  const own = h => (h.x.info.limit.life ? Infinity : h.x.info.limit.months || 0),
-    first = l => [...l].sort((a, b) => own(a) - own(b))[0],
-    named = new Map(),
-    loose = hits.filter(h => !eventOf(h));
-  hits.filter(eventOf).forEach(h => named.set(eventOf(h), [...(named.get(eventOf(h)) || []), h]));
-  const sure = [...named.values()].map(first);
-  return { least: sure.length ? sure : [first(loose)], most: [...sure, ...loose] };
-}
+/* With two strikes only one 25-year term can be imposed for crimes from one criminal episode: Commonwealth v. McClintic, 909 A.2d 1241 (Pa. 2006). Whether several counts each carry a life term under § 9718.2 is not settled.
+   Which of the counts then carries the term is not settled either, and it can move every total. So the lowest and the highest of all the ways are worked out, and none is chosen. The order in which the charges were entered decides nothing.
+   hits: the counts that can carry such a term. Those whose event nobody has named came from an episode that is named, or all from one of their own, and each takes one term at most. apart: each of those was an episode of its own. */
+const carries = b => b.once && !b.life,
+  lettersIn = hits => new Set(hits.map(eventOf).filter(Boolean)).size,
+  termsIn = (hits, apart) =>
+    apart ? lettersIn(hits) + hits.filter(h => !eventOf(h)).length : lettersIn(hits) || Math.min(1, hits.length),
+  /* A fixed order of the counts that has nothing to do with the order in which they were entered. Two counts with the same figures are told apart by their facts, so that an example names the same one each time. */
+  signs = new WeakMap(),
+  signOf = h => {
+    if (!signs.has(h.x)) {
+      const { row, info } = h.x;
+      signs.set(
+        h.x,
+        JSON.stringify([
+          row.entry && row.entry.id,
+          row.grade,
+          row.ogs,
+          info.limit,
+          info.minimum.fixed,
+          Object.entries(row.facts || {}).sort(([p], [q]) => (p < q ? -1 : 1)),
+        ]),
+      );
+    }
+    return signs.get(h.x);
+  },
+  inTurn = (p, q) => (signOf(p) < signOf(q) ? -1 : signOf(p) > signOf(q) ? 1 : p.x.id - q.x.id),
+  /* One choice for each episode, which count carries its term, or none of its own (null), and one for each count without a letter. */
+  choicesOf = (hits, apart) => {
+    const by = new Map(),
+      l = [...hits].sort(inTurn);
+    l.forEach(h => by.set(eventOf(h) || h, [...(by.get(eventOf(h) || h) || []), h]));
+    return [...by.values()].map(of => ({ of, who: apart ? of : [null, ...of] }));
+  };
 /* A repeat-offender result that a conflict holds back (history.mjs). It has a name and a place in every total, and no figure, so the ordinary figures beside it are never read as the whole answer. */
 export const HELD = 'Held back until the conflict is resolved';
 const heldBack = items =>
@@ -124,7 +148,11 @@ const others = (x, l) => {
 function tellOf(b, hits, counted) {
   const ids = hits.map(h => h.x.id),
     /* Counts with figures of their own, such as two gains, share the words for several. */
-    shared = (k, several) => (b[several] && hits.some(h => h.b[k] !== b[k]) ? b[several] : b[k]);
+    shared = (k, several) => (b[several] && hits.some(h => h.b[k] !== b[k]) ? b[several] : b[k]),
+    charges = ids.length < counted ? Totals.names(ids) : '',
+    /* The words for two points of law at once (speaker) say “each of these charges”. The case can hold others beside them, also some without a sentence of their own, and nothing raised those. So they are named. */
+    named = t =>
+      t && t.replace('raised each of these charges', `raised ${ids.length > 1 ? 'each of ' : ''}${Totals.names(ids)}`);
   return {
     id: b.id,
     family: b.family,
@@ -135,9 +163,9 @@ function tellOf(b, hits, counted) {
       : hits.every(h => h.b.status !== 'open')
       ? 'fits'
       : 'open',
-    charges: ids.length < counted ? Totals.names(ids) : '',
+    charges,
     label: cap(shared('short', 'several')),
-    if: shared('if', 'severalIf'),
+    if: named(shared('if', 'severalIf')),
     section: [...new Set([b.section, ...hits.map(h => h.b.section)])].join('; '),
     moves: [...new Set(hits.flatMap(h => movesOf(h.b)))],
     also: b.also,
@@ -145,7 +173,9 @@ function tellOf(b, hits, counted) {
     unsure: [...new Set(hits.map(h => h.b.unsure).filter(Boolean))].join(' '),
     /* No figure of this range goes to the client. */
     unsettled: hits.some(h => h.b.ogsElse),
-    ifLow: b.ifLow || '',
+    /* The range leaves out points that were entered for the charge. */
+    bare: hits.some(h => h.b.bare),
+    ifLow: named(b.ifLow) || '',
     needs: [...new Set(hits.flatMap(h => h.b.needs || []))],
     proof: b.proof,
     still: b.still || '',
@@ -153,36 +183,47 @@ function tellOf(b, hits, counted) {
     url: b.url,
   };
 }
-/* → { own: count → its established branches, parts: the results they come from }. most: a term that one episode brings only once is on every count that could be an episode of its own. */
-export function settledOf(items, most) {
+/* Which of several counts words one result: the lowest rank, and among equal ones the longer condition, because it asks for more. Where the condition is the same, the shorter name holds for each of them: “a victim under 16” is right for one of 12 and one of 14. Never the one that was entered first. Where the counts have one result on two points of law, neither condition holds for the other, and the words for each of them are used (prior.mjs, each). */
+const wording = b => [b.if, b.short, b.cite, b.proof].join('|'),
+  speaker = hits => {
+    const [b] = hits
+      .map(h => h.b)
+      .sort(
+        (p, q) =>
+          p.rank - q.rank ||
+          q.if.length - p.if.length ||
+          p.short.length - q.short.length ||
+          (wording(p) < wording(q) ? -1 : wording(p) > wording(q) ? 1 : 0),
+      );
+    return hits.some(h => h.b.point !== b.point) ? { ...b, ...b.each } : b;
+  };
+/* What is established. → { hits: [{ x, b }], every count with each result that stands on it, parts: the results they come from }. Of the hits with a term that one episode brings once (carries), only some stand at a time (choicesOf). */
+function settledOf(items) {
   const on = items.filter(x => x.counted),
-    by = new Map(),
-    own = new Map();
+    by = new Map();
   on.forEach(x =>
     (x.info.branches || []).filter(isSettled).forEach(b => by.set(b.id, [...(by.get(b.id) || []), { x, b }])),
   );
   const parts = [...by.values()]
-    .map(hits => ({ hits, b: hits.reduce((p, q) => (q.b.rank < p.b.rank ? q : p)).b }))
+    .map(hits => ({ hits, b: speaker(hits) }))
     .sort((p, q) => inOrder(p.b, q.b))
-    .map(({ hits, b }) => {
-      const once = b.once && hits.length > 1 && onceEach(hits);
-      (once ? once[most ? 'most' : 'least'] : hits).forEach(h => own.set(h.x, [...(own.get(h.x) || []), h.b]));
-      return { ...tellOf(b, hits, on.length), b, hits, once };
-    });
-  return { own, parts };
+    .map(({ hits, b }) => ({ ...tellOf(b, hits, on.length), b, hits }));
+  return { hits: parts.flatMap(p => p.hits), parts };
 }
 /* A maximum that is only the pair of a mandatory minimum is no limit: the court may impose a longer minimum, and the maximum is then twice that (branches.mjs, also). A figure that holds one is a figure “or more”, and never a ceiling. */
-const paired = own => [...own.values()].flat().some(b => b.also && !b.life),
-  open = (t, own) => {
-    const m = t.maximum,
-      more = s => (/^\d/.test(s || '') && !/ or more$/.test(s) ? s + ' or more' : s);
-    return m && paired(own)
-      ? { ...t, maximum: { ...m, together: more(m.together), apart: more(m.apart), both: more(m.both) } }
+const more = s => (/^\d/.test(s || '') && !/ or more$/.test(s) ? s + ' or more' : s),
+  open = (t, hits) =>
+    t.maximum && hits.some(h => h.b.also && !h.b.life)
+      ? {
+          ...t,
+          maximum: {
+            ...t.maximum,
+            together: more(t.maximum.together),
+            apart: more(t.maximum.apart),
+            both: more(t.maximum.both),
+          },
+        }
       : t;
-  };
-/* Every count with the results it has in one set of findings. */
-export const withResults = (items, own) =>
-  items.map(x => ({ ...(own.has(x) ? others(x, own.get(x)) : x), choice: x.counted }));
 /* ---- a score that is not settled ---- */
 /* A result can stand on one of two gravity scores (ogs and ogsElse, dui-after.mjs) [A04], or on what is left of a prior record score (prs and prsElse, prior.mjs) [A05]. Its range is then told for both ends, the lower first, each with the score it stands on. Neither is chosen. */
 const SCORES = [
@@ -211,6 +252,13 @@ export const eitherOf = t => {
 };
 /* What an open score rests on, without the reason for each gravity score, which stands with the notes of the charge (dui-after.mjs). */
 export const doubtOf = t => t.replace(/ OGS \d+ is the DUI omnibus score [^.]*\. OGS \d+ adds [^.]*\./g, '');
+/* The words that never leave two ranges for one result: that neither score is adopted [A04], or what has to remain for each [A05]. The authority stands with the rule. a: a result beside a total, with the results in it. */
+export const cautionOf = a =>
+  a.either
+    ? [...new Set((a.parts || [a]).map(p => doubtOf(p.unsure || '').replace(/(adopted score\.).*$/, '$1')))]
+        .filter(Boolean)
+        .join(' ')
+    : '';
 /* kind: which score is open. A gravity score that nobody has settled gives the client no figure at all (plain.js). For a prior record score the client reads the lower end alone (low), with the condition that belongs to it. */
 const twice = (low, high, names, kind) => {
   const out = { ...low };
@@ -230,57 +278,205 @@ const twice = (low, high, names, kind) => {
   }
   return out;
 };
-/* The figures of every count with one set of findings. */
-function workedOut(items, own) {
-  const once = own => {
-      const set = withResults(items, own);
-      return open(figuresOf(finish(Totals.total(set), set)), own);
+/* ---- a term that can stand on one count or on another ---- */
+/* What one count brings to each row, in whole hours, as the calculator reads it (totals.js). A range has two ends. Life is more than any term. */
+const hours = t => (t ? Math.round(Limits.inMonths(t) * 720) : 0),
+  sumOf = i => (i.range && i.range.sum) || {},
+  BRINGS = {
+    maximum: ({ limit }) => [limit.life ? Infinity : hours(limit.term)],
+    range: i => (sumOf(i).life ? [Infinity, Infinity] : [hours(sumOf(i).lo), hours(sumOf(i).hi || sumOf(i).lo)]),
+    probation: i => [hours({ m: sumOf(i).probation || 0 })],
+    minimum: ({ minimum: { fixed: f } }) => [
+      !f ? 0 : f.kind === 'life' ? Infinity : hours(f.jailToo || (f.kind === 'probation' ? null : f.term)),
+    ],
+  },
+  /* One after another every term is added. Together the longest controls, with what runs after everything on top of it and the deaths of one crash added up. */
+  onTop = (s, i, key, side) => {
+    const v = BRINGS[key](i),
+      how = side === 'apart' ? 'all' : (i.minimum.stack || {}).with,
+      k = how === 'all' ? 'rest' : how === 'death' ? 'deaths' : 'top';
+    return { ...s, [k]: s[k].map((n, j) => (k === 'top' ? Math.max(n, v[j]) : n + v[j])) };
+  },
+  /* This many ways to one figure are named. Where there are more, one of them stands for all as an example. */
+  NAMED = 2;
+/* Every size that one row can come to, the smallest first, each with the ways that bring it: the numbers of the counts that carry a term. Episode by episode, two ways that have come to the same so far go on as one. So the ends are exact however many counts there are, and nothing is cut off.
+   items: every count with its figures (of), without a term and with it. choices: choicesOf(). terms: how many there are. */
+function sizesOf({ items, of, choices, terms }, key, side) {
+  const zero = BRINGS[key]({ limit: {}, minimum: {} }).map(() => 0),
+    free = items.filter(x => x.counted && !choices.some(c => c.of.some(h => h.x === x))),
+    keyOf = s => [s.n, s.top, s.deaths, s.rest].join('|'),
+    /* Which count carries a single term is always told in full. */
+    keep = l => (terms > 1 ? l.slice(0, NAMED + 1) : l),
+    into = (all, k, s) => {
+      const was = all.get(k);
+      all.set(k, was ? { ...was, ways: keep([...was.ways, ...s.ways]) } : s);
+    };
+  let at = new Map([
+    ['', free.reduce((s, x) => onTop(s, of(x), key, side), { n: 0, top: zero, deaths: zero, rest: zero, ways: [[]] })],
+  ]);
+  for (const { of: group, who } of choices) {
+    const next = new Map();
+    for (const s of at.values())
+      for (const h of who) {
+        if (h && s.n === terms) continue;
+        const t = group.reduce((t, q) => onTop(t, of(q.x, q === h), key, side), {
+          ...s,
+          n: s.n + (h ? 1 : 0),
+          ways: h ? s.ways.map(w => [...w, h.x.id]) : s.ways,
+        });
+        into(next, keyOf(t), t);
+      }
+    at = next;
+  }
+  const out = new Map();
+  for (const s of at.values())
+    if (s.n === terms) {
+      const size = zero.map((_, j) => s.rest[j] + Math.max(s.top[j], s.deaths[j]));
+      into(out, size.join('|'), { size, ways: s.ways });
+    }
+  return [...out.values()].sort((p, q) => {
+    const j = p.size.findIndex((n, j) => n !== q.size[j]);
+    return j < 0 ? 0 : p.size[j] - q.size[j];
+  });
+}
+/* What a set of findings makes of the counts. hits: [{ x, b }]. ids: the counts that carry a term, where only some of them can. */
+function setOf(items, hits, apart) {
+  const carriers = hits.filter(h => carries(h.b)),
+    known = new Map(),
+    of = (x, on) => {
+      if (!known.has(x)) known.set(x, []);
+      const at = known.get(x),
+        l = hits.filter(h => h.x === x && (on || !carries(h.b))).map(h => h.b);
+      return (at[+!!on] ||= l.length ? others(x, l.sort(inOrder)) : x);
+    };
+  return {
+    items,
+    of: (x, on) => of(x, on).info,
+    choices: choicesOf(carriers, apart),
+    terms: termsIn(carriers, apart),
+    /* The figures with the terms on these counts. */
+    total: ids => {
+      const set = items.map(x => ({ ...of(x, ids.includes(x.id)), choice: x.counted }));
+      return open(figuresOf(finish(Totals.total(set), set)), hits);
     },
-    ends = [...own.values()].flat().map(bothScores).filter(Boolean);
-  if (!ends.length) return once(own);
-  const at = i =>
-    new Map([...own].map(([x, l]) => [x, l.map(b => (bothScores(b) ? { ...b, ...bothScores(b)[i] } : b))]));
-  return twice(
-    once(at(0)),
-    once(at(1)),
-    [0, 1].map(i => scoreName(...ends.map(e => e[i]))),
-    ends.some(([e]) => e.ogs) ? 'ogs' : 'prs',
-  );
+  };
+}
+/* The lowest and the highest maximum, required jail term and guideline range, with both of its ends, that a set of counts can come to with what is established on it, one after another and at the same time. */
+export function sizeOf(items) {
+  const l = items.map(x => ({ ...x, counted: x.choice })),
+    set = setOf(l, settledOf(l).hits),
+    all = ['maximum', 'minimum', 'range'].flatMap(key => ['apart', 'together'].map(side => sizesOf(set, key, side)));
+  return [Math.min, Math.max].flatMap(f => all.flatMap(s => s[0].size.map((_, j) => f(...s.map(z => z.size[j])))));
+}
+const ONE_KIND = /^(\d+) (years|months)$/,
+  /* “25 years” and “35 years” → “25 or 35 years”. many: there are results between the two. */
+  between = (low, high, many) => {
+    const [a, b] = [low, high].map(t => ONE_KIND.exec(t)),
+      link = many ? ' up to ' : ' or ';
+    return a && b && a[2] === b[2] ? a[1] + link + high : low + (/,| or /.test(low) && !many ? ',' : '') + link + high;
+  },
+  orList = l => (l.length < 3 ? l.join(' or ') : `${l.slice(0, -1).join(', ')} or ${l[l.length - 1]}`),
+  /* ways: the counts that carry a term in each of the ways that come to one figure. “on charge 1 or 3”, or, where each of two episodes brings a term, “on charges 1 and 4, or on charges 2 and 4”. */
+  onWhich = ways => {
+    const l = ways.map(w => [...w].sort((a, b) => a - b)).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    return l[0].length === 1
+      ? 'on charge ' + orList(l.flat())
+      : l.length > NAMED
+      ? 'for example on ' + Totals.names([...ways[0]].sort((a, b) => a - b))
+      : l.map(w => 'on ' + Totals.names(w)).join(', or ');
+  };
+/* The figures of a set. A figure that comes out the same whichever count carries the term stays as it is. Otherwise the lowest and the highest one stand side by side, and it is said which count brings each. term: “25-year” */
+function inEveryWay(set, term) {
+  const told = new Map(),
+    figures = ids => {
+      const k = ids.join();
+      if (!told.has(k)) told.set(k, set.total(ids));
+      return told.get(k);
+    };
+  if (!set.terms) return figures([]);
+  const out = { ...figures(sizesOf(set, 'maximum', 'apart')[0].ways[0]) },
+    says = ([low, high], name) => `the lower figure has ${name} ${low}, and the higher one has it ${high}`,
+    endsOf = (key, side) => {
+      const l = sizesOf(set, key, side),
+        [low, high] = [l[0], l[l.length - 1]].map(w => {
+          const r = figures(w.ways[0])[key];
+          return { words: r.both || r[side], on: onWhich(w.ways) };
+        });
+      return low.words === high.words
+        ? { figure: low.words, on: null }
+        : { figure: between(low.words, high.words, l.length > 2), on: [low.on, high.on] };
+    };
+  /* A fine turns on no term. */
+  for (const k of KEYS.filter(k => out[k] && k !== 'fine')) {
+    const [a, b] = SIDES.map(side => endsOf(k, side)),
+      name = `the ${term} term`;
+    if (!a.on && !b.on) continue;
+    out[k] = {
+      ...out[k],
+      both: '',
+      together: a.figure,
+      apart: b.figure,
+      turn:
+        a.on && b.on && says(a.on, name) !== says(b.on, name)
+          ? `If the sentences run together, ${says(a.on, name)}. If they run one after another, ${says(b.on, name)}.`
+          : cap(says(a.on || b.on, name)) + '.',
+    };
+  }
+  return out;
+}
+/* The figures of every count with one set of findings, in each way that its terms can stand on the counts. apart: see choicesOf(). */
+function workedOut(items, hits, apart) {
+  const term = hits.map(h => h.b).find(carries),
+    all = l => inEveryWay(setOf(items, l, apart), term && `${term.floor.y}-year`),
+    ends = hits.map(h => bothScores(h.b)).filter(Boolean),
+    at = i => hits.map(h => (bothScores(h.b) ? { ...h, b: { ...h.b, ...bothScores(h.b)[i] } } : h));
+  return !ends.length
+    ? all(hits)
+    : twice(
+        all(at(0)),
+        all(at(1)),
+        [0, 1].map(i => scoreName(...ends.map(e => e[i]))),
+        ends.some(([e]) => e.ogs) ? 'ogs' : 'prs',
+      );
 }
 /* The figures of some counts with everything that is established on them, and which results that is (with). choice: whether a count carries a sentence. */
 export function established(items) {
   const l = items.map(x => ({ ...x, counted: x.choice })),
-    { own, parts } = settledOf(l),
+    { hits, parts } = settledOf(l),
     counted = l.filter(x => x.counted).length;
-  return { ...workedOut(l, own), with: partsIn(own, parts, counted) };
+  return { ...workedOut(l, hits), with: partsIn(hits, parts, counted) };
 }
-const holds = (own, h) => (own.get(h.x) || []).includes(h.b);
-/* The established results that are in a set of findings, each with the counts on which it is. */
-const partsIn = (own, parts, counted) =>
+const lifeIn = hits => hits.some(h => h.b.life);
+/* The established results that are in a set of findings, each with the counts on which it is or can be. */
+const partsIn = (set, parts, counted) =>
   parts
-    .map(p => ({ p, hits: p.hits.filter(h => holds(own, h)) }))
+    .map(p => ({ p, hits: p.hits.filter(h => set.some(e => e.x === h.x && e.b === h.b)) }))
     .filter(({ hits }) => hits.length)
     .map(({ p, hits }) => tellOf(p.b, hits, counted));
 
 /* A term that one criminal episode brings only once is counted once, and the figure says what separate episodes would bring. */
-const onceWords = (life, r, wide) =>
+const onceWords = (life, terms, r, wide) =>
   life
     ? 'Life is counted once. Whether each of these charges carries its own life term is not settled.'
-    : 'One criminal episode brings only one such term, so it is counted once. What the other crimes of violence then carry is not settled.' +
+    : `One criminal episode brings only one such term, so it is counted once${
+        terms > 1 ? ' for each episode' : ''
+      }. What the other crimes of violence then carry is not settled.` +
       (wide && !same(r, wide)
         ? ` If the charges came from separate episodes, each can carry its own: ${wide.both || wide.apart} consecutive.`
         : '');
-/* t: the figures of a result. once: what onceEach() said of it. wide: the figures with every episode of its own. */
-const figures = (t, once, wide, life) =>
+/* t: the figures of a result. b, hits: a result that one episode brings once and the counts it reaches, if there is one. wide: the figures with every episode of its own. */
+const figures = (t, { b, hits } = {}, wide) =>
   Object.fromEntries(
     KEYS.map(k => [
       k,
       t[k] && {
         ...t[k],
-        once: once && once.least.length < once.all ? onceWords(life, t[k], wide && wide[k]) : '',
+        once: b && b.once && termsIn(hits) < hits.length ? onceWords(b.life, termsIn(hits), t[k], wide && wide[k]) : '',
       },
     ]),
   );
+/* Whether counts without a letter could bring more terms than are counted. */
+const couldBeMore = ({ b, hits }) => !!b.once && termsIn(hits, true) > termsIn(hits);
 
 /* items: what Totals.total() was given, after it has decided which ones count. */
 export function scenarios(items) {
@@ -290,8 +486,8 @@ function results(items) {
   const on = items.filter(x => x.counted && (x.info.branches || []).length),
     found = new Map();
   on.forEach(x => x.info.branches.forEach(b => found.set(b.id, [...(found.get(b.id) || []), { x, b }])));
-  /* One fact can do different things to two charges, such as a DUI and the death it caused. The result with the lowest rank then speaks for both. */
-  const lead = new Map([...found].map(([id, hits]) => [id, hits.reduce((p, q) => (q.b.rank < p.b.rank ? q : p)).b]));
+  /* One fact can do different things to two charges, such as a DUI and the death it caused. One of the results then speaks for both (speaker). */
+  const lead = new Map([...found].map(([id, hits]) => [id, speaker(hits)]));
   /* The same fact read the other way (like): a count for which it has only one reading takes that one. The count that has both stays first. */
   for (const [id, hits] of found) {
     const twin = lead.get(id).like,
@@ -301,11 +497,17 @@ function results(items) {
         x.info.branches.filter(b => b.id === twin).forEach(b => hits.push({ x, b })),
       );
   }
+  /* A result for either of two grounds says nothing more once each ground has a result of its own that reaches its counts. */
+  for (const id of [...found.keys()])
+    if ([...lead.values()].filter(b => b.like === id).length > 1) {
+      found.delete(id);
+      lead.delete(id);
+    }
   const counted = items.filter(x => x.counted).length,
-    run = own => workedOut(items, own),
+    run = (hits, apart) => workedOut(items, hits, apart),
     sure = settledOf(items),
-    base = sure.parts.length ? run(sure.own) : null,
-    whole = wholeOf({ ...sure, items, run, base, counted, loose: id => found.get(id).some(h => !isSettled(h.b)) });
+    base = sure.parts.length ? run(sure.hits) : null,
+    whole = wholeOf({ ...sure, run, base, counted, loose: id => found.get(id).some(h => !isSettled(h.b)) });
   return [
     ...(whole ? [whole] : []),
     ...[...found]
@@ -313,39 +515,37 @@ function results(items) {
       .map(([id, l]) => {
         const b = lead.get(id),
           hits = on.flatMap(x => l.filter(h => h.x === x)),
-          once = b.once && hits.length > 1 && { ...onceEach(hits), all: hits.length },
           settled = hits.every(h => isSettled(h.b)),
-          alone = l => new Map(l.map(h => [h.x, [h.b]])),
+          at = x => hits.find(h => h.x === x),
           /* An open result with what is established beside it. On its own counts it takes the place of a result of its own kind, and of any other that cannot hold with it. */
-          upon = (own, keep) => l => {
-            const all = new Map(own);
-            hits.forEach(h =>
-              all.set(
-                h.x,
-                (own.get(h.x) || []).filter(e => (l.includes(h) ? keep(h.b, e) : e.family !== h.b.family)),
-              ),
-            );
-            l.forEach(h => all.get(h.x).push(h.b));
-            return all;
-          };
-        let set = settled || !base ? alone : upon(sure.own, goesWith),
+          upon = l => [...l.filter(e => !at(e.x) || goesWith(at(e.x).b, e.b)), ...hits],
+          /* What the court has ruled for a count does not fail there. What was only entered can. The guideline range beside a ruled minimum is the ordinary one, though (besideRuled, model.js), so what moves that range is worked out without the ruling, or the range would be lost behind it. */
+          ranged = movesOf(b).some(k => RANGES.includes(k)),
+          fails = e => !!at(e.x) && (ranged || e.b.status !== 'found'),
+          moved = ranged && sure.hits.some(e => at(e.x) && e.b.status === 'found') ? RANGES : movesOf(b);
+        let set = settled || !base ? hits : upon(sure.hits),
           over = settled ? null : base,
-          t = run(set(once ? once.least : hits));
-        /* What is established on its own counts already goes further. The result is then worked out for the case that this fails there, with what is established on the other counts. */
-        if (over && hits.some(h => sure.own.has(h.x)) && movesOf(b).every(k => same(t[k], base[k]))) {
-          const rest = new Map([...sure.own].filter(([x]) => !hits.some(h => h.x === x)));
-          set = upon(rest, () => false);
-          over = rest.size ? run(rest) : null;
-          t = run(set(once ? once.least : hits));
+          t = run(set);
+        /* What is established on its own counts already goes further. The result is then worked out for the case that this fails there, with what is established on the other counts. A term that one episode brings once then stands on one of those. */
+        if (over && sure.hits.some(fails) && moved.every(k => same(t[k], base[k]))) {
+          const rest = sure.hits.filter(e => !fails(e));
+          set = upon(rest);
+          over = rest.length ? run(rest) : null;
+          t = run(set);
         }
-        const own = set(once ? once.least : hits),
-          wide = once && once.most.length > once.least.length ? run(set(once.most)) : null,
-          parts = settled ? [] : partsIn(own, sure.parts, counted);
+        /* A life term on another count hides the range too. The result is then told by itself. */
+        if (over && ranged && movesOf(b).every(k => same(t[k], over[k]))) {
+          set = hits;
+          over = null;
+          t = run(set);
+        }
+        const wide = couldBeMore({ b, hits }) ? run(set, true) : null,
+          parts = settled ? [] : partsIn(set, sure.parts, counted);
         return {
           ...tellOf(b, hits, counted),
           like: b.like || '',
-          ...figures(t, once, wide, b.life),
-          life: [...own.values()].flat().some(e => e.life),
+          ...figures(t, { b, hits }, wide),
+          life: lifeIn(set),
           chosen: !!b.chosen,
           /* over: the figures that this result is one more finding to. with: the established results in it. */
           over,
@@ -359,20 +559,17 @@ function results(items) {
           less:
             !settled &&
             !!base &&
-            hits.some(h => (sure.own.get(h.x) || []).some(e => e.family !== h.b.family && !goesWith(h.b, e))),
+            sure.hits.some(e => at(e.x) && e.b.family !== at(e.x).b.family && !goesWith(at(e.x).b, e.b)),
         };
       }),
   ];
 }
 /* Every established result at once, which is what the case comes to if all of them hold. One result alone needs no line for all, unless it is still open for a further count (loose), because its own line then speaks for that count too.
    Each part keeps the figures it brings by itself (by) and those that are left without it (without), so that a line names only the parts that move it. */
-function wholeOf({ own, parts, items, run, base, counted, loose }) {
+function wholeOf({ hits, parts, run, base, counted, loose }) {
   if (parts.length < 2 && !(parts.length && loose(parts[0].id))) return null;
   const several = parts.length > 1,
-    keep = f => new Map([...own].map(([x, l]) => [x, l.filter(f)]).filter(([, l]) => l.length)),
-    from = p => b => p.hits.some(h => h.b === b),
-    once = parts.find(p => p.once),
-    more = parts.some(p => p.once && p.once.most.length > p.once.least.length);
+    once = parts.find(p => p.b.once && p.hits.length > 1);
   return {
     ...parts[0],
     id: several ? 'together' : parts[0].id + '-entered',
@@ -382,13 +579,8 @@ function wholeOf({ own, parts, items, run, base, counted, loose }) {
     ids: [...new Set(parts.flatMap(p => p.ids))].sort((a, b) => a - b),
     status: parts.every(p => p.status === 'found') ? 'found' : 'fits',
     moves: KEYS.filter(k => parts.some(p => p.moves.includes(k))),
-    ...figures(
-      base,
-      once && { ...once.once, all: once.hits.length },
-      more ? run(settledOf(items, true).own) : null,
-      once && once.b.life,
-    ),
-    life: [...own.values()].flat().some(e => e.life),
+    ...figures(base, once, parts.some(couldBeMore) ? run(hits, true) : null),
+    life: lifeIn(hits),
     chosen: false,
     over: null,
     with: [],
@@ -398,7 +590,7 @@ function wholeOf({ own, parts, items, run, base, counted, loose }) {
     less: false,
     parts: parts.map(p => ({
       ...tellOf(p.b, p.hits, counted),
-      ...(several && { by: run(keep(from(p))), without: run(keep(b => !from(p)(b))) }),
+      ...(several && { by: run(p.hits), without: run(hits.filter(h => !p.hits.includes(h))) }),
     })),
   };
 }
@@ -451,6 +643,7 @@ export function linesOf(r) {
         a.first && `If ${a.if}.`,
         a.status === 'fits' && a.still,
         a.once,
+        a.turn,
         a.chosen && 'The court may impose this one or not.',
         a.also && a.also.text,
         a.unsure,
@@ -511,7 +704,7 @@ export function beside(t, list) {
       : others.find(s => s.alone);
     if (lead && lead !== whole) others = [lead, ...others.filter(s => s !== whole && s !== lead)];
     /* The first figure says what it takes for granted, wherever another arrangement would change it. */
-    r.gaps = [...new Set([...others.filter(s => s.base).map(s => s.base), ...r.gaps])];
+    r.gaps = [...new Set([...others.flatMap(s => s.base || []), ...r.gaps])];
     const unsure = new Set();
     r.alts = others
       .map(s => {

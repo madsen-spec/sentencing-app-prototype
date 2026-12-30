@@ -1,6 +1,6 @@
-# Colloquy, test version 0.4.1
+# Colloquy, test version 0.4.2
 
-> A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. It gives the sentencing guideline range, the maximum, any mandatory minimum and the fine for a charge, and what a conviction does to firearms, driving, licenses, immigration status, work and more. Draft: an AI tool drafted the rules, the wording and the code, and no attorney has approved the rules. Every case is made up. Not legal advice.
+> A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. It gives the sentencing guideline range, the maximum, any mandatory minimum and the fine for a charge, and what a conviction does to firearms, driving, licenses, immigration status, work and more. Behind each charge stand the elements of the offense and the full text of its statute. Draft: an AI tool drafted the rules, the wording and the code, and no attorney has approved the rules. Every case is made up. Not legal advice.
 
 The pages below are plain text, except the start page, the app, the sample reports, which are PDFs, and the listing, which is a CSV file. Where an address ends in index.txt, the same address without index.txt is the web page.
 
@@ -11,12 +11,12 @@ The pages below are plain text, except the start page, the app, the sample repor
 - [Worked examples](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/cases/index.txt): every figure for 16 made-up cases
 - [The rules](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/index.txt): how to read them, and what each area leaves out
 - [The code](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/index.txt): the app’s code, with what each file is for
-- [Start page](https://madsen-spec.github.io/sentencing-app-prototype/v2/): eleven tasks for a person who tests the app
+- [Start page](https://madsen-spec.github.io/sentencing-app-prototype/v2/): twelve tasks for a person who tests the app
 - [The app](https://madsen-spec.github.io/sentencing-app-prototype/v2/app/): needs JavaScript
 
 ## Sample reports from one made-up case
 
-- [Short report](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/short-report.pdf): 6 pages
+- [Short report](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/short-report.pdf): 7 pages
 - [Full report](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/full-report.pdf): 42 pages
 - [Client summary](https://madsen-spec.github.io/sentencing-app-prototype/v2/samples/client-summary.pdf): 11 pages
 
@@ -77,6 +77,7 @@ The pages below are plain text, except the start page, the app, the sample repor
 ## Data
 
 - [The whole listing](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/offenses-draft.csv): 2,761 lines, with the standard range at each prior record score, the maximum, the fine and any mandatory minimum
+- [Elements of the offenses in Title 18](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/content/elements/18.json.txt) and [the text of Title 18](https://madsen-spec.github.io/sentencing-app-prototype/v2/code/statutes/18.json.txt), as JSON. The code index has the files for the other titles
 
 In the listing, a column for each area says what a conviction does. **Applies** means the conviction alone brings at least one rule in that area. **Depends** means it turns on a fact. **Review** means the law is unsettled, or the charge alone cannot answer the question. **None found** means the app has no rule. It does not mean there is no consequence.
 

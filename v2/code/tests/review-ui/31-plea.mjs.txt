@@ -1,7 +1,7 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 5 of the repair list of December 26, 2026 [D07, U05]. On the forms themselves: each private answer and each event that changes takes the checks off both sides, a form that is left without Save changes nothing, and court view never says what the private fact was. */
 /* December 27, 2026: an item of a list in Court view is a checkbox with a short name (52-court.mjs), so these tests look for aria-checked where they looked for aria-pressed. */
-import { weapon, seed, kept, toPlea } from './kit.mjs';
+import { weapon, discard, seed, kept, toPlea } from './kit.mjs';
 const LINES = [/factual basis/i, /terms of (?:any|the) agreement/i, /voluntarily accepts/i],
   /* What would give a private fact away to somebody who looks at the screen in court. */
   TELLS = /citizen|commercial|licen[cs]e|gun|firearm|custody|arrest|children|protection order/i;
@@ -50,6 +50,7 @@ export default ({ test, open, tab, court, assert, close }) => {
       if (end === 'Escape') await p.keyboard.press('Escape');
       else if (end === 'Cancel') await p.locator('.sheet').getByRole('button', { name: 'Cancel' }).click();
       else await p.locator('.sheet .btn', { hasText: /^Save/ }).click();
+      if (end !== 'Save') await discard(p); // it asks first since December 30, 2026
       await p.waitForSelector('.sheet', { state: 'detached' });
     },
     say = (id, name) => s => s.locator(`[data-id=ask-${id}]`).getByRole('radio', { name, exact: true }).click(),

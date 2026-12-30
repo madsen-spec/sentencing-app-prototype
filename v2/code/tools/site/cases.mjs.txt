@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The worked examples. Each made-up case runs through the app's own code, and this writes down what the app says. */
 import { link, safe } from '../markdown.mjs';
 import { COUNT, DUI_ASKED, DUI_WHAT } from '../../src/app/questions.js';

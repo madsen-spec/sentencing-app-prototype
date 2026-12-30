@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="./site.css">
 <script src="./home.js" defer></script>
 </head>
-<body class="home" data-version="0.4.1">
+<body class="home" data-version="0.4.2">
 <header class="wrap bar"><a class="brand" href="./"><img src="./app/favicon.svg" alt="" width="32" height="32">Colloquy</a><nav aria-label="Pages"><a href="./app/">Open the app</a><a href="./review/">Overview</a><a href="./review/screens/">Screens</a><a href="./review/cases/">Examples</a><a href="./review/rules/">Rules</a><a href="./code/">Code</a></nav></header>
 <main class="wrap">
   <div class="text">
@@ -33,7 +33,10 @@
       <a href="#home-screen">Put it on your phone</a>
     </div>
     <div class="more">
-      <p>It can also read the charges from a complaint, or start a case from an intake form.</p>
+      <p>
+        It can also show the elements and the full statute behind each charge, read the charges from a complaint, or start
+        a case from an intake form.
+      </p>
       <p>
         An AI tool drafted the rules, the wording and the code, and compared the rules with their sources on
         December 23, 2026. The app does not give legal advice, and it is not a government site or an official calculator.
@@ -43,7 +46,7 @@
       </p>
     </div>
     <p class="ask">
-      <a href="#try">Eleven short things to try</a> are listed below. Please send your answers at the end.
+      <a href="#try">Twelve short things to try</a> are listed below. Please send your answers at the end.
     </p>
   </div>
   <a class="peek" href="./app/"><picture>
@@ -54,7 +57,7 @@
   </picture></a>
   <div class="phone" id="phone"></div>
   <div class="text">
-    <h2 id="try">Eleven things to try</h2>
+    <h2 id="try">Twelve things to try</h2>
     <p>
       Do them in order, or skip any you like. <span class="js-only" id="kept" tabindex="-1">Your answers stay in this
       window until you close it.</span>
@@ -84,6 +87,13 @@
         <p class="go"><a href="./app/">Open the app</a></p>
         <fieldset class="js-only"><legend>Is it clear what applies, and why?</legend><div class="picks"><label><input type="radio" name="after" value="Yes"><span>Yes</span></label><label><input type="radio" name="after" value="Partly"><span>Partly</span></label><label><input type="radio" name="after" value="No"><span>No</span></label></div></fieldset>
         <label class="say js-only">Anything to add?<textarea data-note="after-note" rows="1" aria-label="Anything to add? See what a conviction does"></textarea></label>
+      </li>
+      <li data-id="law">
+        <h3>Read the law behind it</h3>
+        <p>On the same charge, open <strong>Elements and full statute</strong>. Tap a citation beside one of the elements to see the words it rests on.</p>
+        <p class="go"><a href="./app/">Open the app</a></p>
+        <fieldset class="js-only"><legend>Is each element right, and is one missing?</legend><div class="picks"><label><input type="radio" name="law" value="Yes"><span>Yes</span></label><label><input type="radio" name="law" value="Partly"><span>Partly</span></label><label><input type="radio" name="law" value="No"><span>No</span></label></div></fieldset>
+        <label class="say js-only">Anything to add?<textarea data-note="law-note" rows="1" aria-label="Anything to add? Read the law behind it"></textarea></label>
       </li>
       <li data-id="facts">
         <h3>Change a fact</h3>
@@ -129,7 +139,7 @@
       </li>
       <li data-id="scan">
         <h3>Read a complaint</h3>
-        <p>Save the <a href="./samples/made-up-complaint.pdf" download>made-up complaint</a>. On Charges, clear the search and choose <strong>Scan or Import Charges</strong>, then <strong>Choose a PDF</strong>. The reader comes over the first time, about 119 MB, so use Wi-Fi. Go through the check and add the charges. The paper names no day, so enter any day since January 1, 2024.</p>
+        <p>Save the <a href="./samples/made-up-complaint.pdf" download>made-up complaint</a>. On Charges, clear the search and choose <strong>Scan or Import Charges</strong>, then <strong>Choose a PDF</strong>. The reader comes over the first time, about 119 MB, so use Wi-Fi. Go through the check and add the charges. The paper names no day, so enter any past day since January 1, 2024.</p>
         <p class="go"><a href="./app/">Open the app</a></p>
         <fieldset class="js-only"><legend>Was it clear what was read, and what you had to check?</legend><div class="picks"><label><input type="radio" name="scan" value="Yes"><span>Yes</span></label><label><input type="radio" name="scan" value="Partly"><span>Partly</span></label><label><input type="radio" name="scan" value="No"><span>No</span></label></div></fieldset>
         <label class="say js-only">Anything to add?<textarea data-note="scan-note" rows="1" aria-label="Anything to add? Read a complaint"></textarea></label>
@@ -207,16 +217,26 @@
     <h2 id="limits">What to know before you judge it</h2>
     <ul>
       <li>
-        This is the second test version, 0.4.1. It took the place of 0.4.0 on December&nbsp;29, 2026. A charge that
-        several papers in one PDF print is now listed once, and a charge can be skipped in one tap.
-        <a href="./review/#what-changed-since-0-4-0">What changed since 0.4.0</a>. If you tried 0.2.0, which stood here
-        until December&nbsp;27, do not rely on what it showed. Cases you kept in the first test version do not carry over.
+        This is the second test version, 0.4.2. It took the place of 0.4.1 on December&nbsp;30, 2026. Each
+        charge now opens its elements and its full statute, and the app asks before anything you typed is lost. Some
+        figures differ from 0.4.1. <a href="./review/#what-changed-since-0-4-1">What changed since 0.4.1</a>, and
+        <a href="./review/#what-is-wrong-open-or-unfinished-in-this-version">what is still open</a>.
+      </li>
+      <li>
+        If you used an earlier version in this browser, open the app once with a connection, close every window of it, and
+        open it again. Until then a slow or missing connection can bring the earlier version back. If you tried 0.2.0,
+        which stood here until December&nbsp;27, do not rely on what it showed. Cases you kept in the first test version
+        do not carry over.
       </li>
       <li>
         It covers Pennsylvania felonies and misdemeanors committed on or after January&nbsp;1, 2024, and a few summary
         offenses. It does not cover juvenile cases or federal charges.
       </li>
-      <li>A change in the law after December 23, 2026 is not in the app.</li>
+      <li>
+        Pennsylvania acts were read through No. 119, dated November&nbsp;23, 2026. A later change in the law can be
+        missing. The texts of the statutes were copied from the General Assembly’s site on December&nbsp;30, 2026. An AI
+        tool broke each offense into its elements, and no attorney has approved that.
+      </li>
       <li>“None found” means the app has no rule. It does not mean there is no consequence.</li>
       <li>
         It has been tested on a computer, in the browser software that iPhones, iPads and Android phones use. It has not
@@ -268,6 +288,6 @@
     </ul>
   </div>
 </main>
-<footer class="wrap"><p>Test version 0.4.1. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="./THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
+<footer class="wrap"><p>Test version 0.4.2. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="./THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
 </body>
 </html>

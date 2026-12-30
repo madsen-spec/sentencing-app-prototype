@@ -1,14 +1,14 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useRef, useState } from 'preact/hooks';
 import { Minus, Plus, Calculator, CalendarClock, Flag, ShieldCheck, Info, Package, SunMoon } from 'lucide-preact';
-import { useStore, useHeld, useDraft, dropDraft, askScore, settings } from '../store.js';
+import { useStore, useHeld, useDraft, dropDraft, askScore, isTouched, settings } from '../store.js';
 import { guide, checked, longDate, maker, makerSite, privacyPolicy, ruleFiles, rules } from '../data.js';
 import { releaseStatus } from '../approval.js';
-import { cap, nb, prsOf, prsWithout } from '../model.js';
+import { basisOf, cap, nb, prsOf, prsWithout } from '../model.js';
 import { AREAS } from '../areas.js';
 import { correctedLines } from '../../engine/notes.mjs';
 import { GROUPS } from '../../data/text.js';
-import { Sheet, Row, Cite, Fold, Segmented, Switch } from '../ui.jsx';
+import { Sheet, Row, Cite, Fold, Segmented, Switch, saved } from '../ui.jsx';
 import { Erase } from './Kept.jsx';
 import { OUTSIDE } from '../output.js';
 import { backup, canMail, native, tap } from '../platform.js';
@@ -133,7 +133,15 @@ const NOT_COUNTED = [
   ],
   ['Charges nolle prossed or dismissed.', '(e)(7)(ii)'],
   [
-    'A prior that raised the grade or maximum of a later conviction is not scored on that conviction. Whether it also drops out of the other charges is an open question.',
+    'Juvenile adjudications that do not qualify. One counts only with an express finding by the juvenile court. For an offense at age 14 or 15, only group 4 counts. At age 16 or older, groups 2 to 4 count. Of the adjudications at one hearing, only the most serious counts.',
+    '(b)(2)',
+  ],
+  [
+    'Nonjudicial military punishment, such as an Article 15. A court-martial for a criminal offense counts as a federal conviction. An out-of-state, federal or foreign conviction takes the class of its current Pennsylvania equivalent. If there is none, its authorized maximum decides. If that is not known, the class is open for the attorney.',
+    '(e)(6)',
+  ],
+  [
+    'A prior that raised the grade or maximum of a later conviction is not scored on that conviction. Whether that holds for a repeat drug offense under 35 P.S. § 780-115 is an open question. So is whether such a prior also drops out of the other charges.',
     '(b)(4)(i)',
   ],
   ['Prior DUI convictions are not scored on a DUI charge. They can still count on the other charges.', '(b)(4)(ii)'],
@@ -148,14 +156,24 @@ const sayCounts = (name, x, n) =>
   `${name.split(':')[0]}, ${x} ${x === 1 ? 'conviction' : 'convictions'}. Prior record score ${prsOf(n)}.` +
   (hasDui(n) ? ` On a DUI charge ${prsWithout(n)}.` : '');
 /* The counts stay with the case once their score is used, so the sheet can be opened again and corrected. Until then they are only a draft.
- * onUse(ask) gets { to, duiTo, counts, basis }: the score, and the score of a DUI charge, which leaves the earlier DUI convictions out. */
-export function PrsHelper({ onClose, onUse = askScore }) {
+ * onUse(ask) gets { to, duiTo, counts, basis }: the score, and the score of a DUI charge, which leaves the earlier DUI convictions out.
+ * start: the convictions to begin with, where they are not those of the case. now: which score is in use, where it is not the one of the case.
+ * With nothing entered there is no result, only a way to say that there is nothing to enter. That is somebody’s word and no working out, so such a 0 stays assumed. */
+export function PrsHelper({ onClose, onUse = askScore, start, now }) {
   const s = useStore(),
-    [n, change] = useDraft('counts', { ...NONE, ...s.current.counts }),
+    cur = s.current,
+    [n, change] = useDraft('counts', { ...NONE, ...(start || cur.counts) }),
     to = prsOf(n),
+    none = !Object.values(n).some(Boolean),
+    basis = !none ? 'worked' : cur.prs === to && cur.prsBasis !== 'worked' ? cur.prsBasis : '',
+    words = none ? 'No earlier convictions: use 0' : 'Use this score',
     duis = hasDui(n),
     duiTo = duis ? prsWithout(n) : null,
     used = useRef(false),
+    use = () => {
+      used.current = true;
+      saved();
+    },
     [not, setNot] = useState(false),
     step = (k, d, name) => {
       const x = n[k] + d,
@@ -206,12 +224,27 @@ export function PrsHelper({ onClose, onUse = askScore }) {
       title="Prior record score"
       sub="Count convictions, and qualifying juvenile adjudications, decided before this offense."
       onClose={() => {
-        const ask = used.current && { to, duiTo, counts: n, basis: 'worked' };
+        const ask = used.current && { to, duiTo, counts: n, basis, sheet: true };
         dropDraft('counts');
         onClose();
         if (ask) onUse(ask);
       }}
+      guard={{ holds: () => isTouched('counts'), save: use, words }}
+      foot={
+        <>
+          <button type="button" class="btn quiet" onClick={() => window.__closeSheet()}>
+            Cancel
+          </button>
+          <button type="button" class="btn" onClick={use}>
+            {words}
+          </button>
+        </>
+      }
     >
+      <p class="in-use">
+        {now || (cur.prs === null ? 'The case has no score yet.' : `The case uses ${cur.prs}, ${basisOf(cur)}.`)}
+        {none && ' No earlier convictions are entered here.'}
+      </p>
       <div class="group pad">
         {GROUPS.map(([k, title, what]) => [k, title.replace('POG', 'Group '), what]).map(([k, name, what]) => (
           <>
@@ -235,26 +268,18 @@ export function PrsHelper({ onClose, onUse = askScore }) {
           </div>
         </Fold>
       </div>
-      <div class="answer">
-        <span>Prior record score</span>
-        <strong>{to}</strong>
-      </div>
+      {!none && (
+        <div class="answer">
+          <span>Prior record score</span>
+          <strong>{to}</strong>
+        </div>
+      )}
       {duis && (
         <div class="answer">
           <span>On a DUI charge, without the earlier DUI convictions</span>
           <strong>{duiTo}</strong>
         </div>
       )}
-      <button
-        type="button"
-        class="btn full"
-        onClick={() => {
-          used.current = true;
-          window.__closeSheet();
-        }}
-      >
-        Use this score
-      </button>
     </Sheet>
   );
 }

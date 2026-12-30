@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useState, useLayoutEffect } from 'preact/hooks';
 import { ONLY_HERE, native } from './platform.js';
 import { specOf } from '../engine/index.mjs';
@@ -9,9 +9,11 @@ import {
   listOf,
   findCharge,
   own,
+  bySheet,
   withOwn,
   withScore,
   withWhy,
+  withAnswers,
   scoreChange,
 } from './model.js';
 import { blankHistory } from '../engine/history.mjs';
@@ -19,7 +21,8 @@ import { childAnswer } from '../engine/duties.mjs';
 import { blankRisks } from '../engine/risks.mjs';
 import { blankPlea, blankSide } from './hearing.js';
 import { mark, renew, takeOff } from './checks.js';
-import { apart, mergeCase, settle } from './merge.js';
+import { sameEntries } from './draft.js';
+import { apart, mergeCase, same, settle } from './merge.js';
 import { LAW, accept, answer, differences, dropAside, pack, unpack } from './saved.js';
 import { openKeeping } from './keeping.js';
 import { dropReports } from './issue/kept.js';
@@ -143,7 +146,7 @@ export function useOpened(page, of = '') {
     },
   ];
 }
-/* What is being entered in an open sheet. It is held apart from the case until Save, and like the sheet it outlives a turned tablet. change(fn) lets fn alter a copy. from: the case as it was at the first change, for saveDraft. */
+/* What is being entered in an open sheet. It is held apart from the case until Save, and like the sheet it outlives a turned tablet. change(fn) lets fn alter a copy. from: the case as it was at the first change, for saveDraft. first: what the sheet showed before it, for isTouched. */
 export function useDraft(key, from) {
   const [d, put] = useHeld(key, null),
     now = d || from;
@@ -152,16 +155,25 @@ export function useDraft(key, from) {
     fn => {
       const next = structuredClone(now);
       fn(next);
-      if (!d) state.held = { ...state.held, from: { ...state.held.from, [key]: state.current } };
+      if (!d)
+        state.held = {
+          ...state.held,
+          from: { ...state.held.from, [key]: state.current },
+          first: { ...state.held.first, [key]: now },
+        };
       put(next);
     },
   ];
 }
 export const dropDraft = key => {
   const { [key]: gone, ...rest } = state.held,
-    { [key]: old, ...from } = rest.from || {};
-  state.held = { ...rest, from };
+    { [key]: old, ...from } = rest.from || {},
+    { [key]: shown, ...first } = rest.first || {};
+  state.held = { ...rest, from, first };
 };
+/* Whether the entries of a sheet differ from what it showed when it opened. as(d): what Save would keep of them. */
+export const isTouched = (key, as = d => d) =>
+  !!state.held[key] && !sameEntries(as(state.held[key]), as((state.held.first || {})[key]));
 /* Save in such a sheet. Its changes belong to the case it was opened on. What another window has changed since then stays (merge.js). */
 let ground = null;
 export function saveDraft(key, fn) {
@@ -281,9 +293,10 @@ function fade(ms) {
   }, ms);
 }
 /* On Case a message lies over the totals, so it is gone sooner there. */
-export function toast(text, undo) {
+/* about: what the message speaks of, so that it can go when that is no longer so. */
+export function toast(text, undo, about) {
   covered();
-  state.toast = { text, undo };
+  state.toast = { text, undo, about };
   paint();
   fade(state.tab === 'case' ? 4000 : 5000);
 }
@@ -305,12 +318,18 @@ export function forgetRecents() {
 /* ---- the prior record score ----
  * A score belongs to a count, 204 Pa. Code § 303a.2(b)(1). The case holds one score for every charge that has none of its own, on both sides, so changing it can move figures that are not on the screen.
  * askScore is the only way a screen changes it: with more than one charge in the case it opens the sheet that lists what would change (screens/Score.jsx), and nothing is written until someone says yes there.
- * ask = { to, uid, basis, counts, duiTo } */
+ * ask = { to, uid, basis, counts, duiTo, sheet }. sheet: it comes from the sheet that works a score out (screens/Guide.jsx). */
 
 const everyCharge = c => [...c.charges, ...(c.offer || [])];
 export function askScore(ask) {
-  const c = state.current;
-  if (ask.to === c.prs && !ask.counts) return;
+  const c = state.current,
+    entered = n => (Object.values(n || {}).some(Boolean) ? n : null);
+  /* The score in use, known in the same way and from the same convictions, changes nothing. */
+  if (
+    ask.to === c.prs &&
+    (!ask.counts || (ask.basis === c.prsBasis && sameEntries(entered(ask.counts), entered(c.counts))))
+  )
+    return;
   if (everyCharge(c).length < 2 && !everyCharge(c).some(x => own(x) !== null)) return useScore(ask);
   state.held = { ...state.held, 'score-ask': ask };
   paint();
@@ -318,11 +337,23 @@ export function askScore(ask) {
 /* One score for the whole case. */
 export function useScore(ask) {
   const c = state.current,
-    n = scoreChange(c, ask).hit.length;
+    hit = scoreChange(c, ask).hit,
+    /* A DUI charge does not take the case score where the convictions entered hold an earlier DUI. */
+    n = hit.filter(r => !r.leaves).length,
+    dui = hit.length - n;
   edit(x => Object.assign(x, withScore(x, ask)));
   state.tried = undefined;
-  if (everyCharge(c).length > 1)
-    toast(`Score ${ask.to} now applies to ${n} ${n === 1 ? 'charge' : 'charges'}`, takeBack(c, state.current));
+  /* A tap on the row of five is taken back with another tap. A score from the sheet can replace one that is no longer in sight, so there is always a way back. */
+  if (everyCharge(c).length > 1 || ask.sheet)
+    toast(
+      (n
+        ? `Score ${ask.to} now applies to ${n} ${n === 1 ? 'charge' : 'charges'}`
+        : `The case score is ${ask.to} now`) +
+        (dui ? `, and ${dui === 1 ? 'the DUI charge has' : `${dui} DUI charges have`} ${ask.duiTo}` : ''),
+      takeBack(c, state.current),
+      'score',
+    );
+  else if (state.toast?.about === 'score') clearToast();
 }
 /* A score for one charge. The case score and every other charge stay as they are. why: its reason, where the app worked it out (model.js, withOwn). */
 export function useOwnScore(uid, p, why) {
@@ -330,8 +361,10 @@ export function useOwnScore(uid, p, why) {
     x = findCharge(c, uid);
   if (!x || own(x) === p) return;
   edit(y => Object.assign(y, withOwn(y, uid, p, why)));
+  /* With the convictions entered, a DUI charge that takes the case score again has it without the earlier DUIs. */
+  const now = own(findCharge(state.current, uid));
   toast(
-    p === null ? 'This charge takes the case score again' : `Score ${p} for this charge only`,
+    now === null ? 'This charge takes the case score again' : `Score ${now} for this charge only`,
     takeBack(c, state.current),
   );
 }
@@ -365,6 +398,24 @@ export function readBefore(marks) {
   );
   return c ? caseName(c) : '';
 }
+/* The case where every one of these charges is filed already: the line, the day, and whether it is the offense itself or an attempt, a solicitation or a conspiracy. Which of the three it is makes no difference here. It can come from another file: a second scan, or a copy that was saved again. An offer is no filing, so it does not count here.
+   A line that was chosen to match the entered history (misfit.js) stands under the one that was filed, and a count without a day of its own has the day of the case. picks: [{ id: the line, date, begun }] */
+export function alreadyIn(picks) {
+  if (!picks.length || picks.some(k => !k.id || !k.date)) return '';
+  const mark = (spec, day, begun) => JSON.stringify([spec, day, !!begun]),
+    wanted = picks.map(k => mark(specOf(k.id), k.date, k.begun)),
+    c = [state.current, ...state.cases, ...state.loose].find(x => {
+      const has = x.charges.map(k =>
+        mark(k.filed || k.spec, (k.facts || {}).offenseDate || (x.dates || {}).offense, (k.facts || {}).inchoate),
+      );
+      return wanted.every(k => {
+        const at = has.indexOf(k);
+        if (at >= 0) has.splice(at, 1);
+        return at >= 0;
+      });
+    });
+  return c ? caseName(c) : '';
+}
 /* The number that the complaint prints beside the charge. A range such as 3-5 gives each of its counts one number. */
 const printedNumber = ({ number, unit }) => {
   const [, first, last] = /^(\d+)(?:[-–](\d+))?$/.exec(number) || [],
@@ -386,6 +437,7 @@ export const movedTarget = target => {
 function arrive(target, fill, words) {
   const before = state.current;
   if (!target.fresh) turnTo(blank());
+  state.tried = undefined;
   edit(fill);
   const added = state.current;
   set({ tab: 'case', open: null, court: false, query: '' });
@@ -456,7 +508,7 @@ export function addCharge(spec, facts, { quiet, say = toast } = {}) {
     id = state.current.id,
     side = state.current.side;
   edit(x => {
-    listOf(x).push(c);
+    listOf(x).push(bySheet(x, c));
   });
   const undo = () => {
     if (state.open?.uid === c.uid) state.open = { spec, facts: facts || {} };
@@ -477,6 +529,8 @@ export function removeCharge(uid, { say = toast, order = listOf(state.current).m
   const id = state.current.id,
     side = state.current.side,
     place = order.indexOf(uid),
+    score = c => [c.prs, c.counts],
+    was = score(state.current),
     gone = listOf(state.current).find(c => c.uid === uid);
   if (!gone) return;
   if (state.open?.uid === uid) state.open = null;
@@ -498,7 +552,7 @@ export function removeCharge(uid, { say = toast, order = listOf(state.current).m
       if (l.some(c => c.uid === uid)) return;
       const next = l.findIndex(c => order.indexOf(c.uid) > place),
         before = l.findLastIndex(c => order.indexOf(c.uid) >= 0 && order.indexOf(c.uid) < place);
-      l.splice(next < 0 ? before + 1 : next, 0, gone);
+      l.splice(next < 0 ? before + 1 : next, 0, same(score(x), was) ? gone : bySheet(x, gone));
       put(x, side, l);
       x.was = (x.was || []).filter(c => c.uid !== uid);
     }),
@@ -515,7 +569,7 @@ export function patchCharge(uid, fn) {
 export function answerFacts(uid, f) {
   const was = state.current;
   patchCharge(uid, x => {
-    x.facts = { ...x.facts, ...f };
+    x.facts = withAnswers(x.facts, f);
   });
   return takeBack(was, state.current);
 }
@@ -593,6 +647,8 @@ function turnTo(next) {
   state.loose = [...(aside ? [before] : []), ...state.loose].filter(x => x.id !== next.id);
   state.current = keeping.onScreen(next);
   state.open = null;
+  /* A score that was tried on a charge belongs to the work on the case before. */
+  state.tried = undefined;
   persist();
   paint();
   return aside && before;
@@ -627,6 +683,7 @@ export function deleteCase(id) {
   if (open) {
     state.current = blank();
     state.open = null;
+    state.tried = undefined;
   }
   paint();
   const undo = () => {

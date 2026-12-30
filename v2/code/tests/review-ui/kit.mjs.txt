@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The fictional cases that the interface tests of the December 24, 2026 review share. Line numbers are those of the reviewed list; tests/review/kit.mjs checks that they still name the same lines. */
 export const AGG = 98, // § 2702(a)(1), caused serious bodily injury, F-1, OGS 18
   DUI = 2034, // 75 Pa.C.S. § 3802(c), second offense, M-1, OGS 9
@@ -56,6 +56,13 @@ export async function ends(p, n, how) {
   await p.locator('.line [data-outcome]').nth(n).click();
   await p.locator('.sheet').getByRole('radio', { name: how }).check();
   await p.locator('.sheet .btn', { hasText: 'Save' }).click();
+  await p.locator('.sheet').waitFor({ state: 'detached' });
+}
+/* Since December 30, 2026 a window with entries that were not saved asks before it closes. Discard is the answer that leaves the case as it was. */
+export async function discard(p) {
+  await p.locator('.sheet [role=alertdialog]').waitFor();
+  await p.waitForTimeout(500); // the question takes no answer from a double tap
+  await p.locator('.sheet [role=alertdialog]').getByRole('button', { name: 'Discard' }).click();
   await p.locator('.sheet').waitFor({ state: 'detached' });
 }
 /* The case on the screen as it is stored: in its window until someone presses Keep, and on the device afterwards. */

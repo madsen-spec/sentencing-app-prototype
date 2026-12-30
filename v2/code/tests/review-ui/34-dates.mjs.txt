@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Two findings of the engineering review of December 26, 2026, on the screen. A saved case can hold February 30 as the day of an offense, although no date field lets anyone enter it. The field then looks empty, so the entry is shown beside it. And where a charge has no figure, the page says which charges the numbers cover before it shows one. */
 import { demo, seed, kept, charge, RETAIL, THEFT, unfoldSheet } from './kit.mjs';
 export default ({ test, open, tab, close, assert }) => {

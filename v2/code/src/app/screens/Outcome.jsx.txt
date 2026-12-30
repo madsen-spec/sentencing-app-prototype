@@ -1,11 +1,11 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { CircleCheck, CircleQuestionMark, CircleSlash, Merge } from 'lucide-preact';
 import { edit, state as live, toast, useDraft } from '../store.js';
-import { listOf, nb, cap, chargesOf, fullName } from '../model.js';
+import { listOf, nb, cap, chargesOf, fullName, ifMerged } from '../model.js';
 import { LETTERS, OUTCOMES, idsOf, outcomeOf, stateOf } from '../counts.js';
 
 import { tap } from '../platform.js';
-import { Choices, DraftSheet } from '../ui.jsx';
+import { Choices, Cite, DraftSheet } from '../ui.jsx';
 
 const ICON = { withdrawn: CircleSlash, acquitted: CircleSlash, merged: Merge, unknown: CircleQuestionMark };
 /* The button at the end of a charge line: how the charge ended, and the way to change it. */
@@ -31,7 +31,7 @@ export const stateLine = v => {
   return v.outcome === 'merged'
     ? `${cap(s)}. In the consequences, not in the totals.`
     : v.outcome === 'unknown'
-    ? `${cap(s)}. The totals show both.`
+    ? `${cap(s)}.${v.both ? ' The totals show both.' : v.row.none ? '' : ' The figures are for a conviction.'}`
     : v.outcome === 'own'
     ? ''
     : s
@@ -89,6 +89,12 @@ export function OutcomeSheet({ uid, view, onClose }) {
           })
         }
       />
+      {d.outcome === 'merged' &&
+        ifMerged(c, uid).map(n => (
+          <p class="notice stop after" role="status">
+            {nb(n.text)} <Cite cite={n.cite} url={n.url} />
+          </p>
+        ))}
       {ask && (
         <section class="group pad after">
           <div class="switch-row stack">
@@ -121,7 +127,7 @@ export function OutcomeSheet({ uid, view, onClose }) {
     </DraftSheet>
   );
 }
-/* Charges 1 and 2: one drive, or separate drives? One tap answers it for all of them, and Undo takes the answer back. */
+/* Charges 1 and 2: one drive, or separate drives? One tap answers it for all of them, and Undo takes the answer back. A charge that fits several of the drives entered needs its own answer (which). */
 export function EventAsk({ asks, onEach }) {
   const answer = (a, one) => {
     const was = structuredClone(live.current);
@@ -149,29 +155,49 @@ export function EventAsk({ asks, onEach }) {
       }),
     );
   };
-  return asks.map(a => (
-    <div
-      class="event-ask"
-      role="group"
-      aria-label={`Did ${chargesOf(a.ids)} come from one ${a.word}?`}
-      key={a.ids.join()}
-    >
-      <p>
-        {nb(`Did ${chargesOf(a.ids)} come from one ${a.word}? Until you say, the totals count a sentence on each.`)}
-      </p>
-      <div class="pair">
-        <button type="button" class="btn quiet" onClick={() => answer(a, true)}>
-          One {a.word}
-        </button>
-        <button type="button" class="btn quiet" onClick={() => answer(a, false)}>
-          Separate {a.many}
+  return asks.map(a =>
+    a.which ? (
+      <div
+        class="event-ask"
+        role="group"
+        aria-label={`Which ${a.word} did ${chargesOf(a.ids)} come from?`}
+        key={a.ids.join()}
+      >
+        <p>
+          {nb(
+            `Which ${a.word} did ${chargesOf(
+              a.ids,
+            )} come from? Until you say, the totals count a sentence of its own for it.`,
+          )}
+        </p>
+        <button type="button" class="btn quiet" onClick={() => onEach(a.ids[0])}>
+          Choose the {a.word}
         </button>
       </div>
-      {a.ids.length > 2 && (
-        <button type="button" class="link" onClick={() => onEach(a.ids[a.ids.length - 1])}>
-          Some of each
-        </button>
-      )}
-    </div>
-  ));
+    ) : (
+      <div
+        class="event-ask"
+        role="group"
+        aria-label={`Did ${chargesOf(a.ids)} come from one ${a.word}?`}
+        key={a.ids.join()}
+      >
+        <p>
+          {nb(`Did ${chargesOf(a.ids)} come from one ${a.word}? Until you say, the totals count a sentence on each.`)}
+        </p>
+        <div class="pair">
+          <button type="button" class="btn quiet" onClick={() => answer(a, true)}>
+            One {a.word}
+          </button>
+          <button type="button" class="btn quiet" onClick={() => answer(a, false)}>
+            Separate {a.many}
+          </button>
+        </div>
+        {a.ids.length > 2 && (
+          <button type="button" class="link" onClick={() => onEach(a.ids[a.ids.length - 1])}>
+            Some of each
+          </button>
+        )}
+      </div>
+    ),
+  );
 }

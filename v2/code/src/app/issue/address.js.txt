@@ -1,3 +1,3 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Where “Keep and email” addresses a report of an issue. The person who makes this app chose it on December 27, 2026. Everyone who has the app can read it. */
 export const ADDRESS = 'madsen@myeastonattorney.com';

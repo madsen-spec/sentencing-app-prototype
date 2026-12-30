@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 // The three native engines the reader calls, run as WebAssembly in the same thread.
 // Every call is synchronous, so the unmodified Python code can use them as it does on a computer.
 
@@ -267,6 +267,137 @@ export function pdfium(mod) {
     // left, bottom, right, top
     objectBounds: o =>
       mod._FPDFPageObj_GetBounds(o, scratch, scratch + 4, scratch + 8, scratch + 12) ? floats(4) : null,
+    /* What was drawn on a page. Every line and every shape of a path stands for itself, so it does not matter how a program put them together.
+       → { marks: [[left, bottom, right, top, kind, count]], boxes, full }. kind: 1 a straight line, 0 ink (curves, many short parts), 2 ink that a program put on top, 3 a closed shape, 4 a bar as thin as a line. boxes: the small boxes of a form. full: there was more than fits. */
+    drawn(page) {
+      const marks = [],
+        boxes = [],
+        outlines = [],
+        MOST = 20000,
+        times = (a, b) => [
+          a[0] * b[0] + a[1] * b[2],
+          a[0] * b[1] + a[1] * b[3],
+          a[2] * b[0] + a[3] * b[2],
+          a[2] * b[1] + a[3] * b[3],
+          a[4] * b[0] + a[5] * b[2] + b[4],
+          a[4] * b[1] + a[5] * b[3] + b[5],
+        ],
+        at = ([x, y], m) => [x * m[0] + y * m[2] + m[4], x * m[1] + y * m[3] + m[5]],
+        put = (l, kind) => {
+          const x = l.map(p => p[0]),
+            y = l.map(p => p[1]);
+          marks.push([Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y), kind]);
+        },
+        /* Fully transparent: nobody sees it. A white stroke stays: it can hide what is read under it. */
+        shows = (o, fill) =>
+          !(fill ? mod._FPDFPageObj_GetFillColor : mod._FPDFPageObj_GetStrokeColor)(
+            o,
+            scratch,
+            scratch + 4,
+            scratch + 8,
+            scratch + 12,
+          ) || view().getUint32(scratch + 12, true) > 0,
+        /* A pen that is wider under pressure is saved as the outline of its stroke. That covers little of its place, and a label with round corners fills it. */
+        area = l => Math.abs(l.reduce((n, [x, y], i) => n + x * l.at(i - 1)[1] - y * l.at(i - 1)[0], 0)) / 2,
+        stroke = (l, w, h) => l.length > 10 && Math.max(w, h) > 5 && w < 80 && h < 40 && area(l) < w * h * 0.6,
+        flat = (a, b) => Math.abs(a[0] - b[0]) < 0.1 || Math.abs(a[1] - b[1]) < 0.1,
+        shape = (l, curves, closed, fill) => {
+          const [w, h] = [0, 1].map(k => Math.max(...l.map(p => p[k])) - Math.min(...l.map(p => p[k]))),
+            back = closed || (l.length > 3 && Math.hypot(l[0][0] - l.at(-1)[0], l[0][1] - l.at(-1)[1]) < 0.5);
+          if (fill) {
+            /* A bar that is as thin as a line, and the flat outline of a pen. */
+            if (h < 3 && w > 4) put(l, 4);
+            else if (curves && h < 20 && w > 8 * h) put(l, 0);
+            else if (stroke(l, w, h)) outlines.push(l);
+            return;
+          }
+          const lines = l.slice(1).flatMap((p, i) => (l[i].next || p.curve ? [] : [[l[i], p]]));
+          if (closed && l.length > 2) lines.push([l.at(-1), l[0]]);
+          const plain = lines.filter(([a, b]) => flat(a, b)),
+            long = plain.some(([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]) > 18);
+          if (back && !curves && w < 18 && h < 18 && plain.length === lines.length)
+            boxes.push(
+              [0, 1].map(k => Math.min(...l.map(p => p[k]))).concat([0, 1].map(k => Math.max(...l.map(p => p[k])))),
+            );
+          if (
+            curves
+              ? !long && !(l.length === 4 && w < 14 && h < 14) && !(back && h > 80)
+              : lines.length > 5 &&
+                /* A slow hand gives points so close that each step is level. */
+                (plain.length * 2 < lines.length ||
+                  (!back && lines.every(([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 6)))
+          )
+            put(l, back ? 3 : 0);
+          else lines.forEach(p => put(p, 1));
+        },
+        look = (owner, inForm, m, deep) => {
+          const n = inForm ? mod._FPDFFormObj_CountObjects(owner) : mod._FPDFPage_CountObjects(owner);
+          for (let i = 0; i < n && marks.length < MOST; i++) {
+            const o = inForm ? mod._FPDFFormObj_GetObject(owner, i) : mod._FPDFPage_GetObject(owner, i),
+              type = o ? mod._FPDFPageObj_GetType(o) : 0;
+            if (type === 5 && deep < 6)
+              look(o, true, mod._FPDFPageObj_GetMatrix(o, scratch) ? times(floats(6), m) : m, deep + 1);
+            if (type !== 2 || !mod._FPDFPath_GetDrawMode(o, scratch, scratch + 4)) continue;
+            const stroke = view().getInt32(scratch + 4, true),
+              parts = Math.min(mod._FPDFPath_CountSegments(o), 2000);
+            if (parts < 2 || !shows(o, !stroke)) continue;
+            const own = mod._FPDFPageObj_GetMatrix(o, scratch) ? times(floats(6), m) : m;
+            let l = [],
+              curves = 0,
+              closed = false;
+            const end = () => {
+              if (l.length > 1) shape(l, curves, closed, !stroke);
+              [l, curves, closed] = [[], 0, false];
+            };
+            for (let k = 0; k < parts; k++) {
+              const s = mod._FPDFPath_GetPathSegment(o, k),
+                type = mod._FPDFPathSegment_GetType(s);
+              if (type === 2) end();
+              mod._FPDFPathSegment_GetPoint(s, scratch, scratch + 4);
+              const p = at(floats(2), own);
+              if (type === 1) (p.curve = true), curves++;
+              l.push(p);
+              if (mod._FPDFPathSegment_GetClose(s)) closed = true;
+            }
+            end();
+          }
+        };
+      look(page, false, [1, 0, 0, 1, 0, 0], 0);
+      /* Many of them are the letters of a page whose print was saved as shapes. */
+      if (outlines.length <= 40) outlines.forEach(l => put(l, 0));
+      for (let i = 0, n = mod._FPDFPage_GetAnnotCount(page); i < n && marks.length < MOST; i++) {
+        const note = mod._FPDFPage_GetAnnot(page, i);
+        if (!note) continue;
+        const type = mod._FPDFAnnot_GetSubtype(note);
+        /* 1 a note, 3 free text, 4 line, 5 square, 6 circle, 7 polygon, 8 many lines, 12 strike, 13 stamp, 14 caret, 15 ink. Not what is hidden (2) or not shown (32). */
+        if ([1, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15].includes(type) && !(mod._FPDFAnnot_GetFlags(note) & 34)) {
+          const strokes = type === 15 ? mod._FPDFAnnot_GetInkListCount(note) : 0;
+          for (let k = 0; k < strokes; k++) {
+            const m = mod._FPDFAnnot_GetInkListPath(note, k, 0, 0),
+              p = m && mod._malloc(m * 8);
+            if (!p) continue;
+            mod._FPDFAnnot_GetInkListPath(note, k, p, m);
+            put(
+              Array.from({ length: m }, (_, i) => [0, 4].map(d => view().getFloat32(p + i * 8 + d, true))),
+              2,
+            );
+            mod._free(p);
+          }
+          if (!strokes && mod._FPDFAnnot_GetRect(note, scratch)) {
+            const [l, t, r, b] = floats(4);
+            put(
+              [
+                [l, t],
+                [r, b],
+              ],
+              2,
+            );
+          }
+        }
+        mod._FPDFPage_CloseAnnot(note);
+      }
+      return { marks, boxes, full: marks.length >= MOST };
+    },
     render(page, format, width, height, x, y, sourceWidth, sourceHeight, flags, form = 0) {
       const channels = format === 1 ? 1 : 3,
         stride = width * channels;

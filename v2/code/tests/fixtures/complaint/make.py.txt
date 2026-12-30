@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 """Draws the fictional documents that the pilot kit does not have. Every name, number and event is made up.
 usage: python3 make.py <folder of the Charge Reader 1.8.1 tests, for its own fictional form and docket>
 Needs reportlab, pypdfium2 and Pillow. The PDFs are the same on every run."""

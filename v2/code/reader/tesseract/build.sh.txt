@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 #!/usr/bin/env bash
 # Builds the text engine the reader uses: Tesseract 5.5.4 with Leptonica 1.87.0,
 # the same versions as the desktop reference, as one WebAssembly file.

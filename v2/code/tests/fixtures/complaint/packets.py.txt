@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 """Draws fictional packets: a complaint, a hearing notice and a docket sheet of one case in one PDF. Every name, number and event is made up. No form of a court is copied.
 usage: python3 packets.py
 Needs reportlab, pypdfium2 and Pillow. The PDFs are the same on every run."""
@@ -41,8 +41,10 @@ class Paper:
         return self.buf.getvalue()
 
 
-def complaint(p, rows, pages=1, otn=OTN, amended=False):
-    """rows: (number, title, section, subsection, counts, grade, description). Two boxes on a page, as on the forms with a grid."""
+def complaint(p, rows, pages=1, otn=OTN, amended=False, pen=(), struck=()):
+    """rows: (number, title, section, subsection, counts, grade, description). Two boxes on a page, as on the forms with a grid.
+    pen: the offense numbers beside whose grade somebody has written something by hand. struck: those whose line somebody
+    has struck through."""
     per = -(-len(rows) // pages)
     total = pages + 1
     for n in range(pages):
@@ -73,6 +75,22 @@ def complaint(p, rows, pages=1, otn=OTN, amended=False):
                 p.at(x + 3, top - 8, label, 6.2, True)
                 if value:
                     p.at(x + 3, top - 22, value, 10, True)
+            if number in pen:
+                x, y = xs[7] + 10, top - 22
+                p.c.setLineWidth(1.4)
+                by_hand = p.c.beginPath()
+                by_hand.moveTo(x, y)
+                by_hand.curveTo(x + 1, y + 6, x + 5, y + 10, x + 6, y + 9)
+                by_hand.curveTo(x + 9, y + 9, x + 9, y + 2, x + 12, y + 2)
+                by_hand.curveTo(x + 15, y + 2, x + 16, y + 9, x + 18, y)
+                p.c.drawPath(by_hand, stroke=1, fill=0)
+            if number in struck:
+                p.c.setLineWidth(1.2)
+                by_hand = p.c.beginPath()
+                by_hand.moveTo(60, top - 18.5)
+                for step in range(1, 47):
+                    by_hand.lineTo(60 + step * 10, top - 18.5 + (0.9, -0.4, 0.3, -0.8)[step % 4])
+                p.c.drawPath(by_hand, stroke=1, fill=0)
             p.at(44, top - 39, "Additional data", 7.5)
             p.at(44, top - 59, "Statute Description (include the name of statute or ordinance):", 7.5, True)
             p.at(44, top - 73, text, 10, True)
@@ -233,4 +251,13 @@ if __name__ == "__main__":
     (HERE / "Packet-attempts.pdf").write_bytes(
         made(lambda p: complaint(p, BEGUN, pages=2), lambda p: docket_sheet(p, BEGUN_ROWS))
     )
+    # The docket sheet says that one charge is withdrawn, and on the complaint somebody has written beside the grade of another.
+    (HERE / "Packet-ended.pdf").write_bytes(
+        made(
+            lambda p: complaint(p, COMPLAINT[:2], pen=("1",)),
+            lambda p: docket_sheet(p, [r[:5] + (e,) for r, e in zip(DOCKET_ROWS, ["Held for Court"] * 2 + ["Withdrawn"])]),
+        )
+    )
+    # Somebody has struck the second charge through with a pen. The reader finds no row there.
+    (HERE / "Struck-line.pdf").write_bytes(made(lambda p: complaint(p, COMPLAINT[:2], struck=("2",))))
     (HERE / "Packet-docket-alone.pdf").write_bytes(made(lambda p: docket_sheet(p, DOCKET_ROWS)))

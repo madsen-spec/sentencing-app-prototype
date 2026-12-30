@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.1. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Builds the public test site into dist-site/, and a set of files to hand to a reviewer who cannot open links into dist-upload/.
    Run `npm run build:web` first. usage: node tools/site.mjs
    Nothing about the law is written here. Every figure, note and rule on the pages is printed by the app's own code, and every screen is walked through in the built app.
@@ -336,6 +336,12 @@ const at = f => `"./img/${f}" width="${sizes.get(f)[0]}" height="${sizes.get(f)[
     <source media="(prefers-color-scheme: dark)" srcset=${at(await cut(night, 'start-dark.png'))}>
     <img src=${at(await cut(light, 'start-light.png'))} alt="The app on a phone, showing one charge. Opens the app.">
   </picture>`;
+/* How many breakdowns or sections stand in a folder. “read” is the day on which a file was made. */
+const entries = d =>
+  fs
+    .readdirSync(d)
+    .flatMap(f => Object.keys(JSON.parse(read(d + '/' + f))))
+    .filter(k => k !== 'read').length;
 const fill = {
   address,
   first,
@@ -351,6 +357,8 @@ const fill = {
   rules: number(c.rules),
   lines: number(c.lines),
   corrected: N.correctedLines,
+  breakdowns: number(entries('content/elements')),
+  sections: number(entries('statutes')),
   boards: c.boards,
   areaCount: word(A.AREAS.length),
   listing: LISTING,
@@ -493,7 +501,7 @@ put(
     [
       '# Colloquy, test version ' + version,
       '',
-      '> A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. It gives the sentencing guideline range, the maximum, any mandatory minimum and the fine for a charge, and what a conviction does to firearms, driving, licenses, immigration status, work and more. Draft: an AI tool drafted the rules, the wording and the code, and no attorney has approved the rules. Every case is made up. Not legal advice.',
+      '> A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. It gives the sentencing guideline range, the maximum, any mandatory minimum and the fine for a charge, and what a conviction does to firearms, driving, licenses, immigration status, work and more. Behind each charge stand the elements of the offense and the full text of its statute. Draft: an AI tool drafted the rules, the wording and the code, and no attorney has approved the rules. Every case is made up. Not legal advice.',
       '',
       'The pages below are plain text, except the start page, the app, the sample reports, which are PDFs, and the listing, which is a CSV file. Where an address ends in index.txt, the same address without index.txt is the web page.',
       '',
@@ -526,6 +534,7 @@ put(
       `- [The whole listing](@/review/${LISTING}): ${number(
         c.lines,
       )} lines, with the standard range at each prior record score, the maximum, the fine and any mandatory minimum`,
+      '- [Elements of the offenses in Title 18](@/code/content/elements/18.json.txt) and [the text of Title 18](@/code/statutes/18.json.txt), as JSON. The code index has the files for the other titles',
       '',
       'In the listing, a column for each area says what a conviction does. ' + AREA_WORDS,
       '',
