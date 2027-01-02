@@ -1,5 +1,7 @@
+import { flushSync } from 'preact/compat';
+import { useEffect } from 'preact/hooks';
 import { CircleCheck, CircleQuestionMark, CircleSlash, Merge } from 'lucide-preact';
-import { edit, state as live, toast, useDraft } from '../store.js';
+import { dropDraft, edit, state as live, toast, useDraft } from '../store.js';
 import { listOf, nb, cap, chargesOf, fullName, ifMerged } from '../model.js';
 import { LETTERS, OUTCOMES, idsOf, outcomeOf, stateOf } from '../counts.js';
 
@@ -49,8 +51,15 @@ export function OutcomeSheet({ uid, view, onClose }) {
     list = listOf(c),
     x = list.find(q => q.uid === uid),
     v = view.views.find(q => q.uid === uid),
-    [d, change] = useDraft('outcome-draft', { outcome: x ? outcomeOf(x) : '', event: x ? event(x) : '' });
-  if (!x || !v) return null;
+    [d, change] = useDraft('outcome-draft', { outcome: x ? outcomeOf(x) : '', event: x ? event(x) : '' }),
+    gone = !x || !v;
+  /* Another window took the charge out. If it comes back there, this does not open again by itself. */
+  useEffect(() => {
+    if (!gone) return;
+    dropDraft('outcome-draft');
+    onClose();
+  }, [gone]);
+  if (gone) return null;
   const ids = idsOf(list),
     word = v.event,
     others = view.views.filter(q => q.uid !== uid && q.event === word),
@@ -131,34 +140,41 @@ export function EventAsk({ asks, onEach }) {
   const answer = (a, one) => {
     const was = structuredClone(live.current);
     tap();
-    edit(k => {
-      const list = listOf(k),
-        ids = idsOf(list),
-        mine = list.filter((_, i) => a.ids.includes(ids[i])),
-        taken = new Set(list.map(event).filter(Boolean)),
-        free = () => {
-          const l = LETTERS.find(l => !taken.has(l)) || LETTERS[LETTERS.length - 1];
-          taken.add(l);
-          return l;
-        };
-      const shared = one && (mine.map(event).find(Boolean) || free());
-      mine.filter(q => !event(q)).forEach(q => setEvent(q, one ? shared : free()));
-    });
-    toast(`${cap(chargesOf(a.ids))}: ${one ? 'one ' + a.word : 'separate ' + a.many}.`, () =>
+    flushSync(() => {
       edit(k => {
-        for (const side of ['charges', 'offer'])
-          (k[side] || []).forEach(q => {
-            const old = (was[side] || []).find(z => z.uid === q.uid);
-            if (old) setEvent(q, event(old));
-          });
-      }),
-    );
+        const list = listOf(k),
+          ids = idsOf(list),
+          mine = list.filter((_, i) => a.ids.includes(ids[i])),
+          taken = new Set(list.map(event).filter(Boolean)),
+          free = () => {
+            const l = LETTERS.find(l => !taken.has(l)) || LETTERS[LETTERS.length - 1];
+            taken.add(l);
+            return l;
+          };
+        const shared = one && (mine.map(event).find(Boolean) || free());
+        mine.filter(q => !event(q)).forEach(q => setEvent(q, one ? shared : free()));
+      });
+      toast(`${cap(chargesOf(a.ids))}: ${one ? 'one ' + a.word : 'separate ' + a.many}.`, () =>
+        edit(k => {
+          for (const side of ['charges', 'offer'])
+            (k[side] || []).forEach(q => {
+              const old = (was[side] || []).find(z => z.uid === q.uid);
+              if (old) setEvent(q, event(old));
+            });
+        }),
+      );
+    });
+    /* The question is gone. The focus goes to the next one, or to the name of the list. */
+    (document.querySelector('.event-ask') || document.querySelector('.case .pinned h2'))?.focus({
+      preventScroll: true,
+    });
   };
   return asks.map(a =>
     a.which ? (
       <div
         class="event-ask"
         role="group"
+        tabIndex={-1}
         aria-label={`Which ${a.word} did ${chargesOf(a.ids)} come from?`}
         key={a.ids.join()}
       >
@@ -177,6 +193,7 @@ export function EventAsk({ asks, onEach }) {
       <div
         class="event-ask"
         role="group"
+        tabIndex={-1}
         aria-label={`Did ${chargesOf(a.ids)} come from one ${a.word}?`}
         key={a.ids.join()}
       >

@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { ADDRESS } from '../src/app/issue/address.js';
+import { onDay } from './review-ui/kit.mjs';
 const sys = process.argv[2],
   only = new RegExp(process.argv[3] || '.'),
   ios = sys === 'ios';
@@ -432,6 +433,7 @@ test('a share sheet that is closed, and one that fails, leave no file behind and
   const p = await open();
   await add(p, 'simple assault');
   await tab(p, 'Case');
+  await onDay(p); // the client summary waits for a day of the offense
   const go = await preview(p, 'Client summary');
   for (const [on, fails, says] of [
     [true, '', 'The share sheet was closed. Nothing was shared, saved or copied.'],
@@ -508,6 +510,7 @@ test('erasing saved data takes out the kept cases and the copies made for sharin
   await tab(p, 'Case');
   await p.fill('.case input[type=text]', 'DEMO ONLY');
   await keepIt(p);
+  await onDay(p); // the client summary waits for a day of the offense
   await report(p, 'Client summary');
   const kept = await p.evaluate(() => JSON.stringify(window.__phone.store));
   assert.match(kept, /2701/);
@@ -621,6 +624,7 @@ test('a phone that lets nothing be read opens all the same, and says that nothin
       document.querySelector('.notice.stop')?.textContent,
     ),
   );
+  await onDay(p); // the client summary waits for a day of the offense
   assert.ok((await report(p, 'Client summary')).size > 20000);
   await close(p);
 });

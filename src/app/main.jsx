@@ -285,10 +285,11 @@ function App() {
     }
     was[s.tab] = s.open && { ...s.open, of: s.current.id };
     const { of, ...o } = was[t] || {};
-    /* A charge that is only looked up stays open over a new case. The score that was tried on it does not, because that was the score of somebody else. */
+    /* A charge that is only looked up stays open over a new case. The score that was tried on it and the answers about it do not, because that was the score of somebody else. */
     if (of !== s.current.id) {
       delete o.prs;
       delete o.ask;
+      delete o.at;
     }
     set({ tab: t, open: of && live(o) ? o : null });
   };
@@ -367,15 +368,19 @@ function App() {
     </div>
   );
 }
-/* What stands above every screen, Court view included: the public test version says what it is, and every copy says how old it is. The pages make room for these lines as they do for the clock. */
+/* What stands above every screen, Court view included: the public test version says what it is, and every copy says how old it is. In Court view one line says both. The pages make room for these lines as they do for the clock. */
 function Tops() {
-  const lines = useRef(),
+  const { court } = useStore(),
+    lines = useRef(),
     [open, setOpen] = useState(false);
+  const fit = () =>
+    document.documentElement.style.setProperty('--strip', lines.current.getBoundingClientRect().height + 'px');
+  /* In the same step in which Court view opens or closes, or its head first stands too low and then jumps. */
   useLayoutEffect(() => {
-    const fit = () =>
-        document.documentElement.style.setProperty('--strip', lines.current.getBoundingClientRect().height + 'px'),
-      o = new ResizeObserver(() => requestAnimationFrame(() => lines.current && fit())); // a frame later, or Court view changes its height while the browser reports sizes
     fit();
+  }, [court]);
+  useLayoutEffect(() => {
+    const o = new ResizeObserver(() => requestAnimationFrame(() => lines.current && fit())); // a frame later, or Court view changes its height while the browser reports sizes
     o.observe(lines.current);
     return () => o.disconnect();
   }, []);
@@ -383,8 +388,8 @@ function Tops() {
     <>
       <div class="tops">
         <div ref={lines}>
-          {__WEB_TEST__ && <TestLine />}
-          <AgeLine onOpen={() => setOpen(true)} />
+          {__WEB_TEST__ && !court && <TestLine />}
+          <AgeLine joined={__WEB_TEST__ && court} onOpen={() => setOpen(true)} />
         </div>
       </div>
       {open && <Currency onClose={() => setOpen(false)} />}

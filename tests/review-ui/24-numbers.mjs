@@ -183,7 +183,11 @@ export default ({ test, open, tab, court, text, assert, close }) => {
         await p.waitForSelector('.detail', { state: 'detached' });
       }
       await court(p);
-      assert.match(plain(await p.locator('.court .page:not([inert])').innerText()), /Maximum 90 days\b/);
+      /* In large type on a phone the number stands before its name, as the range does. */
+      assert.match(
+        plain(await p.locator('.court .page:not([inert])').innerText()),
+        big ? /\b90 days Maximum\b/ : /\bMaximum 90 days\b/,
+      );
       await toPlea(p);
       assert.match(plain(await p.locator('.court .page:not([inert])').innerText()), /90 days/);
       assert.deepEqual(await p.evaluate(wrong), [], 'plea page');

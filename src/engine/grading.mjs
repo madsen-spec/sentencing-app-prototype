@@ -9,6 +9,7 @@
  *
  * Read in the official statutes on December 25, 2026, and §§ 2709 and 3027 on December 27, 2026: 18 Pa.C.S. §§ 2706, 2709, 2904, 3027, 3929, 5503; 23 Pa.C.S. § 6344.3; 62 P.S. § 1407; and, for the figures of each grade, 18 Pa.C.S. §§ 1101, 1103, 1104, 1105.
  */
+import { YES } from './findings.mjs';
 import { figuresOf, isOwn, ownEntry, termOf } from './unlisted.mjs';
 
 const yes = v => (v === 'yes' ? true : v === 'no' ? false : null),
@@ -454,29 +455,55 @@ const GROUNDS = {
       needs: 'whether the person was responsible for the one who was promoted',
     },
   },
-  /* Whether the family points go on top of compulsion where the relationship makes the grade too, nobody has settled. So neither score stands alone. */
-  BESIDE = 'whether the family points count beside compulsion, which is for an attorney to settle';
-/* family: whether the points for a family or household member count on this charge, or null while nobody has answered that. They go with compulsion and not with the relationship that makes the grade (index.mjs, familyIsElement), so each ground then has a score of its own. */
-function promoting(e, f, find, family) {
+  /* The family points go on top of compulsion only on a finding of their own. */
+  APART =
+    'there is a separate court finding that the victim was a family or household member, which did not already set the grade';
+/* Is it asked whether the court's family finding is separate from what set the grade? Only where both grounds are proved and there is a finding of the court. dv: the family answer. */
+export const apartAsked = (dv, f) => f.compelled === 'yes' && f.inCare === 'yes' && dv === 'found';
+/* Whether the family points count on the felony by compulsion. The court has to find the relationship, and that finding must not have set the grade: 204 Pa. Code § 303a.3(b)(3). An admission or an agreement is not taken for a finding of the court, so it leaves this open.
+   → true | false | null while it is open. The answer about a separate finding counts only while it is asked for, so one that is left from other answers moves nothing. */
+export const familyApart = (dv, f) =>
+  dv === 'no'
+    ? false
+    : dv !== 'found'
+    ? null
+    : f.inCare === 'no'
+    ? true
+    : apartAsked(dv, f)
+    ? yes(f.familyApart)
+    : null;
+/* What is missing before those points count, once the relationship is entered. */
+export const apartNeeds = dv =>
+  dv === 'found'
+    ? 'whether the court’s family finding already set the grade'
+    : 'a separate court finding that the victim was a family or household member';
+/* dv: the answer about a family or household member. The points go with compulsion and never with the relationship that makes the grade (index.mjs, familyIsElement). */
+function promoting(e, f, find, dv) {
   const compelled = yes(f.compelled),
     inCare = yes(f.inCare),
     felony = any(compelled, inCare),
     can = [...(felony !== true ? [e.cls] : []), ...(felony !== false ? ['F-3'] : [])],
     line = ground => ownEntry(`own:promoting-${e.cite.slice(-2, -1)}-${ground}`),
     left = [compelled === null && 'compelled', inCare === null && 'in-care'].filter(Boolean),
-    /* The two grounds are one result while they bring the same score. A ground by itself has an id of its own, because another count can wait for the other one. */
-    apart = left.length < 2 || family,
     join = (k, by) => left.map(g => GROUNDS[g][k]).join(by),
-    score = {
-      family: 'score',
-      cite: '18 Pa.C.S. § 3027(c)(1)(i)(B)–(C); 204 Pa. Code § 303a.3(b)(3), (5)(iv)',
+    /* Compulsion with the family points: a result of its own while it is open whether they count. */
+    points = familyApart(dv, f),
+    added = {
+      entry: line('compelled'),
+      with: { dv: 'found' },
+      facts: { compelled: 'yes', inCare: 'yes', familyApart: 'yes' },
+      ...(compelled
+        ? { id: 'points-apart', if: APART, short: 'a separate family finding' }
+        : { id: 'points-added', if: COMPELS + ', and ' + APART, short: 'compulsion and a separate family finding' }),
+      needs: [...(compelled ? [] : [GROUNDS.compelled.needs]), apartNeeds(dv)],
+      cite: '18 Pa.C.S. § 3027(c)(1)(i)(B)–(C); 204 Pa. Code § 303a.3(b)(3), (b)(5)(iv)',
     };
   return {
     key: '18-3027',
     section: '§ 3027(c)(1)(i)',
     cite: '18 Pa.C.S. § 3027(c)(1)(i)(B)–(C)',
     url: at('18', 30, 27),
-    asks: ['compelled', 'inCare'],
+    asks: ['compelled', 'inCare', 'familyApart'],
     now: can[0],
     can,
     why: [compelled === true && COMPELS, inCare === true && OWN_CARE].filter(Boolean),
@@ -486,48 +513,25 @@ function promoting(e, f, find, family) {
         ? e
         : line(compelled === false || (inCare === true && compelled !== true) ? 'in-care' : 'compelled'),
     open: {
-      'F-3': apart
-        ? left.map(g => ({
-            ...GROUNDS[g],
-            needs: [GROUNDS[g].needs],
-            entry: line(g),
-            id: 'F-3-' + g,
-            like: 'F-3',
-          }))
-        : { if: join('if', ', or '), short: join('short', ', or '), needs: left.map(g => GROUNDS[g].needs) },
+      'F-3': [
+        /* The two grounds are one result while both are open, because they bring the same score. A ground by itself has an id of its own, because another count can wait for the other one. */
+        ...(left.length < 2
+          ? left.map(g => ({
+              ...GROUNDS[g],
+              needs: [GROUNDS[g].needs],
+              entry: line(g),
+              id: 'F-3-' + g,
+              like: 'F-3',
+            }))
+          : [{ if: join('if', ', or '), short: join('short', ', or '), needs: left.map(g => GROUNDS[g].needs) }]),
+        ...(compelled === null && YES(dv) && points === null ? [{ ...added, onTop: true }] : []),
+      ],
     },
-    /* The grade is settled, and an open point can still move the score. */
-    beside: !felony
-      ? []
-      : compelled === null && family !== false
-      ? [
-          {
-            ...score,
-            entry: line('compelled'),
-            /* The points of this result, whether or not the family question is answered yet. */
-            with: { dv: 'yes' },
-            id: 'points-added',
-            if: COMPELS + ', and the family points are added beside compulsion',
-            short: 'compulsion and the family points',
-            needs: [
-              GROUNDS.compelled.needs,
-              ...(family ? [] : ['whether the victim was a family or household member']),
-              BESIDE,
-            ],
-          },
-        ]
-      : compelled && family && inCare !== false
-      ? [
-          {
-            ...score,
-            entry: line('in-care'),
-            id: 'points-once',
-            if: (inCare ? '' : OWN_CARE + ', and ') + 'the relationship is not counted again for the family points',
-            short: 'no family points beside compulsion',
-            needs: [...(inCare ? [] : [GROUNDS['in-care'].needs]), BESIDE],
-          },
-        ]
-      : [],
+    /* The grade is settled, and an open point can still move the score. With compulsion open this stands whether or not the family question is answered yet. */
+    beside:
+      felony && compelled !== false && points === null && (!compelled || YES(dv))
+        ? [{ family: 'score', ...added }]
+        : [],
     notes: [
       {
         text: 'The family question for the score is wider than these grounds and settles neither of them. It asks about any family or household member.',
@@ -621,12 +625,12 @@ const READ = [
   [e => e.id === 'own:clearance-notice', notice, true],
 ];
 /* e: the chosen line. f: the facts of the count. lines: the listing. started: an attempt, a solicitation or a conspiracy. It keeps the grade of the crime itself, so the same facts decide it, but no summary offense is offered for one.
-   family: whether the points for a family or household member count on it, or null where that is not answered. Returns null where nothing here speaks to this line. */
-export function settle(e, f, lines, started, family) {
+   dv: the answer about a family or household member (findings.mjs). Returns null where nothing here speaks to this line. */
+export function settle(e, f, lines, started, dv) {
   const hit = READ.find(([fits, , tries]) => fits(e) && (tries || !started));
   if (!hit) return null;
   const find = (cite, cls, re) => lines.find(x => !x.removed && x.cite === cite && x.cls === cls && re.test(x.desc)),
-    g = hit[1](e, f, find, family),
+    g = hit[1](e, f, find, dv),
     out = { asks: g.asks, notes: g.notes, none: g.none || null, only: g.none ? '' : g.only || '', open: [], entry: e };
   if (g.none) return out;
   const to = g.now === e.cls ? e : g.line(g.now);
@@ -683,6 +687,7 @@ export function make(a, row, info, { add }) {
     add({
       id: o.id,
       ...(o.like && { like: o.like }),
+      ...(o.onTop && { onTop: true }), // one more finding on another result of the same grade (branches.mjs)
       family: o.family || 'grade',
       rank: o.rank,
       section: o.section,

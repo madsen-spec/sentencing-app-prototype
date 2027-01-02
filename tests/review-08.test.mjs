@@ -745,8 +745,9 @@ test('new words alone ask nothing; a rule that no longer fits, and a new score f
         [
           {
             file: 'src/app/model.js',
-            from: "(v.range.min ? 'Minimum ' + v.range.words",
-            to: "(v.range.min ? 'Lowest term ' + v.range.words",
+            /* The range stands inside another call since a figure can have a condition (engine/refusal.mjs), so the parenthesis is gone. */
+            from: "v.range.min ? 'Minimum ' + v.range.words",
+            to: "v.range.min ? 'Lowest term ' + v.range.words",
           },
         ],
         cases,

@@ -1,10 +1,11 @@
-import { useMemo } from 'preact/hooks';
+import { useLayoutEffect, useMemo } from 'preact/hooks';
 import { ChevronRight, Plus } from 'lucide-preact';
 import { edit, set, state as live, useDraft, useHeld, useStore } from '../store.js';
 import { COUNT, DATES, DUI_ASKED, DUI_WHAT, DUI_WHY, EARLIER, HOW, UNKNOWN, YESNO, wordedFor } from '../questions.js';
 import { RECORDS } from '../paper.js';
 import {
   asksOf,
+  cap,
   carriersOf,
   chargesOf,
   conflictedCounts,
@@ -19,14 +20,25 @@ import {
   wordsOf,
 } from '../model.js';
 import { entry } from '../../engine/index.mjs';
-import { admissionNotes } from '../../engine/history.mjs';
+import { admissionNotes, entered } from '../../engine/history.mjs';
 import { dayWords, noDay } from '../../engine/calendar.mjs';
 import { idsOf } from '../counts.js';
+import { entriesOf } from '../choice.js';
 import { crossedDays, dayCheck, lacksLaw } from '../currency.js';
 import { isBlank } from '../draft.js';
 import { Cite, DraftSheet, Fold, Segmented, Switch, someOf, useNoDay } from '../ui.jsx';
-import { useStill } from './Facts.jsx';
-import { LaterDays, OwnDays, ownDays, putOwnDays } from './Days.jsx';
+import { toAnswer, useStill } from './Facts.jsx';
+import {
+  EntryDays,
+  LaterDays,
+  OwnDays,
+  ResultDays,
+  nameCharges,
+  ownDays,
+  putDay,
+  putOwnDays,
+  useToCheck,
+} from './Days.jsx';
 
 /* What may stand in a field for a number, and the keyboard that goes with it. Anything else is not taken. */
 const TYPED = {
@@ -36,7 +48,7 @@ const TYPED = {
   level: { ok: /^0?\.\d{1,4}$/, mode: 'decimal', long: 7 },
   months: { ok: /^\d{1,3}(?:\.\d{1,2})?$/, mode: 'decimal', long: 6 },
 };
-/* One question. Not known is an answer of its own, and the first one every question has. note: what has to be said about the day that was entered (dayCheck in currency.js). */
+/* One question. Not known is an answer of its own, and the first one every question has. q.ask: its name on the page, for a link that leads to it (toAnswer). note: what has to be said about the day that was entered (dayCheck in currency.js). */
 export function Question({ q, value, onChange, note }) {
   const still = useStill(),
     noDayYet = useNoDay(),
@@ -52,7 +64,7 @@ export function Question({ q, value, onChange, note }) {
     );
   if (q.kind === 'choice')
     return (
-      <div class={'switch-row ask-row ' + (q.brief ? 'brief' : 'stack')}>
+      <div class={'switch-row ask-row ' + (q.brief ? 'brief' : 'stack')} data-ask={q.ask}>
         {head}
         {q.brief || q.options.length > 3 || q.long ? (
           <select
@@ -82,7 +94,7 @@ export function Question({ q, value, onChange, note }) {
     );
   const typed = TYPED[q.kind],
     field = (
-      <label class="switch-row ask-row">
+      <label class="switch-row ask-row" data-ask={q.ask}>
         {head}
         <input
           type={typed ? 'text' : 'date'}
@@ -122,7 +134,10 @@ export function Question({ q, value, onChange, note }) {
 /* On a charge: the facts that decide which rule reaches it. The answers belong to this charge alone. Earlier convictions and dates belong to the case, so they open a sheet that says so. */
 export function LawFacts({ v, onChange, mine, open, onFlip }) {
   const s = useStore(),
-    asks = asksOf(v),
+    facts = v.charge.facts || {},
+    /* A day that is none on the calendar can be corrected here, also where nothing asks for it any more. */
+    odd = Object.keys(facts).filter(k => COUNT[k] && COUNT[k].kind === 'date' && noDay(facts[k])),
+    asks = [...new Set([...asksOf(v), ...odd])],
     [, setOpen] = useHeld('history', false),
     scored = questionsOf(v.row).map(q => q.id), // asked above, with the facts that change the score
     own = asks.filter(a => COUNT[a] && !scored.includes(a)),
@@ -135,17 +150,20 @@ export function LawFacts({ v, onChange, mine, open, onFlip }) {
         <div class="group pad">
           {own.map(a => (
             <Question
-              q={wordedFor(COUNT[a], raisedOpen(v))}
+              q={{ ...wordedFor(COUNT[a], raisedOpen(v)), ask: a }}
               value={(v.charge.facts || {})[a] || ''}
               note={a === 'offenseDate' && dayCheck((v.charge.facts || {})[a], s.current, v.uid || '')}
               onChange={x => onChange({ [a]: x })}
             />
           ))}
           {earlier.map(k => (
-            <button type="button" class="switch-row ask-row to" onClick={() => setOpen(true)}>
+            <button type="button" class="switch-row ask-row to" onClick={() => setOpen(k)}>
               <span>
                 <b>{EARLIER[k].row || 'Earlier convictions: ' + EARLIER[k].label.toLowerCase()}</b>
-                <small>{nb(earlierText(s.current, k))}</small>
+                {/* Of two versions that wait for a choice neither is named (choice.js). */}
+                <small>
+                  {nb(cap(entriesOf(s.current, 'law-' + k, c => [[k, earlierText(c, k), 'history']])[0][1]))}
+                </small>
               </span>
               <ChevronRight class="chev" size={18} aria-hidden="true" />
             </button>
@@ -153,7 +171,9 @@ export function LawFacts({ v, onChange, mine, open, onFlip }) {
           <p class="foot">
             {own.length > 0 &&
               (!mine
-                ? 'These answers are for this view only. '
+                ? `These answers go with the charge when you add it. ${
+                    own.some(a => a.startsWith('out')) ? 'An answer about the score stays only with that score. ' : ''
+                  }`
                 : own.some(a => COUNT[a].person)
                 ? 'What you answer about the person counts for every drug charge in the case. The other answers are for this charge only. '
                 : 'These answers are for this charge only. ')}
@@ -170,31 +190,40 @@ const known = d => ({
   ...d,
   history: { ...d.history, list: d.history.list.filter(x => d.history[x.kind] === 'some' || !isBlank(x)) },
 });
-/* The facts about the case that reach every charge, on both sides. Nothing changes until Save. */
-export function HistorySheet({ onClose }) {
+/* The facts about the case that reach every charge, on both sides. Nothing changes until Save.
+   From the page of a charge that is only looked up, also: the kinds of earlier conviction that matter to that charge, which no charge of the case may need. at: the kind that the sheet was opened for. */
+export function HistorySheet({ onClose, also = [], at }) {
   const c = live.current,
     from = {
       dates: { offense: '', hearing: '', sentencing: '', ...c.dates },
       history: { ...blank(), ...c.history },
       own: ownDays(c),
+      events: c.events || [],
     },
     [d, change] = useDraft('history-draft', from),
     asked = earlierKinds({ ...c, history: d.history }),
     /* A saved ruling is always in sight, also where no charge is left that it could reach. */
-    kinds = ['violent', 'sexual', 'dui'].filter(k => asked.includes(k) || (d.history.ruling || {})[k]),
+    kinds = ['violent', 'sexual', 'dui'].filter(
+      k => asked.includes(k) || also.includes(k) || (d.history.ruling || {})[k],
+    ),
     /* The case as it would stand once this is saved. The form says what does not fit before that. */
     next = useMemo(() => {
       const x = JSON.parse(JSON.stringify(c));
       x.dates = d.dates;
       x.history = d.history;
+      x.events = d.events || [];
       putOwnDays(x, d.own || {});
       return x;
-    }, [c, d]);
+    }, [c, d]),
+    wrong = useToCheck(c, next);
   const setH = fn => change(x => fn(x.history));
+  useLayoutEffect(() => toAnswer(at, '.sheet'), []);
   return (
     <DraftSheet
       title="Dates and earlier convictions"
-      sub={c.offer ? 'For every charge, as filed and in the offer.' : 'For every charge in the case.'}
+      sub={`For every charge${c.offer ? ', as filed and in the offer' : ' in the case'}${
+        also.length ? ', and for the charge on the screen' : ''
+      }.`}
       draft="history-draft"
       as={known}
       onClose={onClose}
@@ -202,6 +231,7 @@ export function HistorySheet({ onClose }) {
         edit(x => {
           x.dates = d.dates;
           x.history = d.history;
+          if (JSON.stringify(d.events) !== JSON.stringify(from.events)) x.events = d.events;
           putOwnDays(x, d.own || {});
         })
       }
@@ -222,6 +252,7 @@ export function HistorySheet({ onClose }) {
         <LaterDays
           c={c}
           dates={d.dates}
+          wrong={wrong}
           onChange={(k, t) =>
             change(x => {
               x.dates[k] = t;
@@ -239,11 +270,30 @@ export function HistorySheet({ onClose }) {
           })
         }
       />
+      <EntryDays
+        c={c}
+        next={next}
+        wrong={wrong}
+        onChange={(e, t) =>
+          change(x => {
+            x.events = putDay(x.events, e, t);
+          })
+        }
+      />
+      <ResultDays
+        c={c}
+        next={next}
+        onChange={(day, uids) =>
+          change(x => {
+            x.events = nameCharges(x.events, day, uids, from.events);
+          })
+        }
+      />
       {kinds.map(k =>
         k === 'dui' ? (
           <DuiMatters h={d.history} setH={setH} next={next} />
         ) : (
-          <Earlier kind={k} h={d.history} setH={setH} next={next} />
+          <Earlier kind={k} h={d.history} setH={setH} next={next} looked={also.includes(k)} />
         ),
       )}
       {!kinds.length && (
@@ -302,7 +352,8 @@ function Covers({ kind, counts, covers, setH }) {
     </div>
   );
 }
-function Earlier({ kind, h, setH, next }) {
+/* looked: the charge on the screen, which is not in the case yet, asks this. */
+function Earlier({ kind, h, setH, next, looked }) {
   const E = EARLIER[kind],
     list = h.list.filter(x => x.kind === kind),
     ruled = (h.ruling || {})[kind] || '',
@@ -311,8 +362,14 @@ function Earlier({ kind, h, setH, next }) {
     /* The count that the ruling was made on is no longer in the case. */
     lost = covers.length > 0 && !counts.some(x => x.on.some(c => covers.includes(c.uid))),
     against = ruled ? conflictedCounts(next, kind) : [],
+    /* A notice and a ruling belong to a charge of the case (rulingsOf, model.js), so there has to be one first. */
+    later = looked && !counts.length && !ruled,
+    offense = (next.dates || {}).offense || '',
     /* What an answer on an admission leaves to be proved, right under the question. */
-    left = admissionNotes(h, kind, (next.dates || {}).offense || '', true),
+    left = admissionNotes(h, kind, offense, true),
+    /* Whether the number of convictions that count turns on a dispute, on the day of any charge that could carry the result. A ruling ends it. */
+    days = ruled ? [] : [...new Set(counts.flatMap(x => x.on.map(c => (c.facts || {}).offenseDate || offense)))],
+    turns = days.some(day => entered(h, kind, day).dispute),
     q = (label, options, value, onChange) => (
       <Question q={{ kind: 'choice', label, options }} value={value} onChange={onChange} />
     ),
@@ -324,7 +381,7 @@ function Earlier({ kind, h, setH, next }) {
         );
       });
   return (
-    <section>
+    <section data-ask={kind}>
       <h2>
         {E.label} <cite>{nb(E.cite)}</cite>
       </h2>
@@ -386,6 +443,17 @@ function Earlier({ kind, h, setH, next }) {
                 q('Was it sentenced as a second strike, under § 9714(a)(1)?', YESNO, x.strike || '', t =>
                   put(x.id, { strike: t }),
                 )}
+              {list.length > 1 &&
+                q('Is it disputed whether this was a separate criminal transaction?', YESNO, x.disputed || '', t =>
+                  put(x.id, { disputed: t }),
+                )}
+              {list.length > 1 && x.disputed === 'yes' && days.length > 0 && (
+                <p class="foot" role="status">
+                  {turns
+                    ? 'The number of earlier convictions that count turns on this. No repeat-offender figure is shown until the court decides.'
+                    : 'The number of earlier convictions that count is the same either way. Nothing is held back for this.'}
+                </p>
+              )}
               {q(
                 'Which criminal transaction did it come from?',
                 [UNKNOWN, ...LETTERS.map(l => [l, 'Transaction ' + l])],
@@ -439,8 +507,9 @@ function Earlier({ kind, h, setH, next }) {
         </div>
       )}
       {against.length > 0 && <Conflict ruled={ruled} none={h[kind] === 'none'} at={against} />}
+      {later && h[kind] !== 'none' && <p class="foot">A notice or a ruling is entered after the charge is added.</p>}
       {/* The ruling stays here whatever is answered above it. */}
-      {(h[kind] !== 'none' || ruled) && (
+      {(h[kind] !== 'none' || ruled) && !later && (
         <div class="group pad after">
           {q('Has the Commonwealth given notice?', YESNO, (h.notice || {})[kind] || '', t =>
             setH(y => {
@@ -477,7 +546,7 @@ function DuiMatters({ h, setH, next }) {
         );
       });
   return (
-    <section>
+    <section data-ask="dui">
       <h2>
         {EARLIER.dui.label} <cite>{nb(EARLIER.dui.cite)}</cite>
       </h2>
@@ -551,7 +620,7 @@ function DuiMatters({ h, setH, next }) {
       {against.map(({ why, ids }) => (
         <p class="notice stop after" role="status">
           {nb(
-            `${why} Nothing was changed. Correct the entries here, or choose the line that fits on the charge page. Until then no figure is shown for ${chargesOf(
+            `${why} Nothing was changed. Earlier matters are corrected here. The line and its other answers are on the charge page. Until they agree, no figure is shown for ${chargesOf(
               ids,
             )}.`,
           )}
@@ -586,6 +655,7 @@ const one = kind => ({
   released: '',
   strike: '',
   event: '',
+  disputed: '',
   admitted: '',
 });
 /* The row that opens the sheet, with what has been entered. */
@@ -615,24 +685,38 @@ const CrossedDays = ({ id, next }) =>
       </p>
     ));
 export const historyLine = c => {
-  const day = dayText,
-    d = c.dates || {},
-    l = [
-      d.offense && 'Offense ' + day(d.offense),
-      d.sentencing && 'Sentencing ' + day(d.sentencing),
-      d.program && 'Accepted into a program ' + day(d.program),
-      ownDayLine(c),
-      ...earlierKinds(c).map(k => `${EARLIER[k].label}: ${earlierText(c, k).replace(/^./, x => x.toLowerCase())}`),
-    ].filter(Boolean);
+  /* Two entries wait for a choice (choice.js), so neither is named as the one. A remark that only one of them brings goes with it. */
+  const l = entriesOf(c, 'history', historyIn)
+    .filter(([, words]) => words)
+    .map(([name, words, waits]) => (waits ? `${name}: ${words}` : words));
   return l.length ? l.join('. ') : 'Not entered. They can change the minimum and the maximum';
+};
+/* Each entry of that row by its name, with the words that stand for it and its place in the case. */
+const historyIn = c => {
+  const on = (name, k) => [name, (c.dates || {})[k] ? `${name} ${dayText(c.dates[k])}` : '', 'dates/' + k];
+  return [
+    on('Offense', 'offense'),
+    on('Sentencing', 'sentencing'),
+    on('Accepted into a program', 'program'),
+    ['Another day for a charge', ownDayLine(c), 'charges'],
+    ...earlierKinds(c).map(k => [
+      EARLIER[k].label,
+      `${EARLIER[k].label}: ${earlierText(c, k).replace(/^./, x => x.toLowerCase())}`,
+      'history',
+    ]),
+  ];
 };
 /* “Another day for charge 2.” */
 const ownDayLine = c => {
   const ids = idsOf(c.charges).filter((_, i) => (c.charges[i].facts || {}).offenseDate);
   return ids.length && c.charges.length > 1 ? 'Another day for ' + chargesOf(ids) : '';
 };
-/* Under a notice about a ruling and an answer that do not fit, or about a DUI line and the entered matters: the way to the form that settles it. From Court view and from the totals it opens on the Case page. */
-const REVIEW = { history: 'Review earlier convictions', dui: 'Review earlier DUI matters' };
+/* Under a notice about a ruling and an answer that do not fit, or about a DUI line and the entered matters, or about days that do not fit each other: the way to the form that settles it. From Court view and from the totals it opens on the Case page. */
+const REVIEW = {
+  history: 'Review earlier convictions',
+  dui: 'Review earlier DUI matters',
+  days: 'Review the dates',
+};
 export const ReviewHistory = ({ n, open = () => set({ court: false, tab: 'case', held: { case: 'history' } }) }) =>
   REVIEW[n.settle] ? (
     <button type="button" class="link" onClick={open}>

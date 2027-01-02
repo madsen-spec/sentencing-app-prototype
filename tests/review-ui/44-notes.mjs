@@ -243,7 +243,7 @@ export default ({ test, open, tab, find, court, close, assert }) => {
 
   test('C02 the last look before a PDF: check the details, and earlier copies stay where they are', async () => {
     const p = await open();
-    await seed(p, weapon());
+    await seed(p, weapon({ dates: { offense: '2026-03-01' } })); // the client summary waits for a day of the offense
     await tab(p, 'Case');
     await p.locator('.outputs .row', { hasText: 'Client summary' }).click();
     await p.waitForSelector('.sheet .sum');

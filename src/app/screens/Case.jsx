@@ -35,15 +35,18 @@ import {
   useOpened,
 } from '../store.js';
 import {
+  assumes,
   caseView,
+  countedIn,
   byArea,
   forClient,
   floorText,
+  byDays,
   nameOf,
   notesFor,
   nb,
   boards,
-  rangeLine,
+  rangesLine,
   withoutLine,
   maxLine,
   minLine,
@@ -52,11 +55,13 @@ import {
   cap,
   pleaPage,
   filedAs,
+  countName,
 } from '../model.js';
 import { ASK } from '../areas.js';
 import { notice } from '../approval.js';
 import { isClosed, lacksLaw } from '../currency.js';
 import { Dots, ConsequenceRow, Fold, LeftOut, Listed, Notes, Segmented, Sheet, Switch, Row, Whole } from '../ui.jsx';
+import { Assumes } from '../figures.jsx';
 import { AreaSheet } from './AreaSheet.jsx';
 import { Compare } from './Compare.jsx';
 import { PrsHelper } from './Guide.jsx';
@@ -69,27 +74,34 @@ import { checkFacts, factsState, factsWhy, reviewParts, uncheckFacts } from '../
 import { PleaSheet, pleaLine } from './PleaSheet.jsx';
 import { EventAsk, OutcomeSheet, StateButton, stateLine } from './Outcome.jsx';
 import { Export } from './Export.jsx';
+import { clientWaits } from '../output.js';
 import { KeptLine, StoreNotes } from './Kept.jsx';
-import { Asides, EarlierRow, WaitingNote, blocked } from './Settle.jsx';
+import { Asides, Choose, EarlierRow, OnPaper, WaitingNote, blocked } from './Settle.jsx';
 import { twinLine } from '../ended.js';
+import { boardsOf, ofPerson, openUnder, withoutOpen } from '../choice.js';
 import { asides } from '../settle.js';
 import { backup, bring, goTo, native, tap } from '../platform.js';
 import { newSearch as findCharge } from '../place.js';
 import { longest, usePin, useTall } from '../room.js';
 import { ChargeRows, Copied, EditRows, OfferActs } from './Rows.jsx';
 import { SavedLine } from './Saved.jsx';
-import { ORDER, sayRow, sayTo, sayTotals } from '../spoken.js';
+import { sayRow, sayTo, sayTotals } from '../spoken.js';
 import { useResult } from '../voice.jsx';
 import { FormRow, ScanButton, ScanRow, canScan } from '../scan.jsx';
 import { interviewOf } from '../form/record.js';
+import { reminderRow } from '../reminders.js';
 import { Interview } from './Interview.jsx';
 import { FEW, Rests, Summary, openOn } from './Summary.jsx';
 
 const many = n => (n ? `${n} ${n > 1 ? 'charges' : 'charge'}` : 'no charges');
 /* “3 private answers saved”. The page can be seen by someone else, so the closed row never says which. */
-const about = p => {
-  const n = ASK.filter(id => p[id] !== undefined).length;
-  return n
+const about = c => {
+  /* The answers of its own sheet. Whether the person goes into a child-care center is asked and answered with the tasks. */
+  const n = ASK.filter(id => c.profile[id] !== undefined).length,
+    waits = openUnder(c, 'profile').length > 0;
+  return waits
+    ? 'Private answers: two entries, not chosen'
+    : n
     ? `${n} private ${n === 1 ? 'answer' : 'answers'} saved`
     : 'Citizenship, firearms, licenses, work and family';
 };
@@ -110,6 +122,7 @@ export function Case({ wide }) {
     off = taken && !taken.why.includes('cleared') ? taken.marks.filter(m => /^Plea: /.test(m)).length : 0,
     pin = usePin(wide),
     offer = v.side === 'offer',
+    label = c.label.trim(),
     close = () => setSheet(null),
     /* The hearing and the agreement can be opened from Court view. Then they close to the page they were opened from. */
     [inCourt] = useHeld('court', null),
@@ -118,11 +131,12 @@ export function Case({ wide }) {
       if (inCourt === true && !blocked(c)) set({ court: true, held: {} });
     };
   /* No file is made here. The preview comes first (Export.jsx). */
-  const report = kind => blocked(c) || setSheet({ report: kind });
-  useResult('.case')('case|' + c.id, sayTotals(v, ORDER));
+  const report = kind => blocked(c) || setSheet({ report: kind }),
+    waits = clientWaits(c);
+  useResult('.case')('case|' + c.id, sayTotals(v));
   /* What a person told in the interview this case was opened from, while this window is open. */
   const told = interviewOf(c.id);
-  const mine = v.live.some(x => x.row.entry) ? forClient(v.consequences, c.profile) : [];
+  const mine = v.live.some(x => x.row.entry) || v.onlyIfItStays ? ofPerson(c, p => forClient(v.consequences, p)) : [];
   /* What the figures rest on stands with them. Before there is a charge it has a place of its own. */
   const rests = <Rests v={v} c={c} onScore={() => setSheet('score')} onDay={() => setSheet('history')} />;
   const person = (
@@ -131,7 +145,7 @@ export function Case({ wide }) {
         <Row
           icon={<UserRound size={20} strokeWidth={1.75} />}
           label="About the defendant"
-          detail={about(c.profile)}
+          detail={about(c)}
           id="about"
           onClick={() => setSheet('about')}
         />
@@ -204,7 +218,7 @@ export function Case({ wide }) {
   const charges = (
     <section class="pinned">
       <div class="head">
-        <h2>{offer ? 'Charges in the offer' : 'Charges'}</h2>
+        <h2 tabIndex={-1}>{offer ? 'Charges in the offer' : 'Charges'}</h2>
         {has && (
           <span class="head-acts">
             <button type="button" class="link" aria-label={'Add a charge to ' + sayTo(c)} onClick={findCharge}>
@@ -256,12 +270,25 @@ export function Case({ wide }) {
           Removing a charge from the offer keeps its earlier duties and deadlines.
         </p>
       )}
+      {/* A version of the case still holds a charge that the one on the screen took out (choice.js). */}
+      {has && v.absent > 0 && (
+        <p class="notice">
+          {v.absent > 1 ? `${v.absent} more charges wait` : 'One more charge waits'} for the choice and{' '}
+          {v.absent > 1 ? 'are' : 'is'} not in this list. <Choose />
+        </p>
+      )}
       {!has && (
         <div class="empty">
           <p>
-            {offer
-              ? 'Add the charges in the offer.'
-              : 'Add charges to see the total exposure and every consequence in one place.'}
+            {v.absent ? (
+              <>
+                {v.absent > 1 ? `${v.absent} charges wait` : 'A charge waits'} for the choice. <Choose />
+              </>
+            ) : offer ? (
+              'Add the charges in the offer.'
+            ) : (
+              'Add charges to see the total exposure and every consequence in one place.'
+            )}
           </p>
           <button type="button" class="btn" onClick={findCharge}>
             <Plus size={18} aria-hidden="true" /> Find a charge
@@ -337,8 +364,9 @@ export function Case({ wide }) {
     </section>
   );
   /* An order and a contempt case stand here with no charge left. What is due today stands above the figures, and what can wait for them below. */
-  const presses = pressingOf(v).length > 0;
-  /* The questions marked “Ask now” stand below the figures. So the first heading of the page counts them and leads there. */
+  const dates = reminderRow(c),
+    presses = pressingOf(v).length > 0 || !!dates?.now;
+  /* The questions marked “Ask now” stand below the figures. So the first heading of the page counts them and leads to the first of them. */
   const toAsk = v.duties.filter(d => d.status === 'ask').length,
     ask = toAsk > 0 && (
       <span class="head-acts">
@@ -346,17 +374,17 @@ export function Case({ wide }) {
           type="button"
           class="link to-ask"
           data-id="to-ask"
-          onClick={() => goTo(document.querySelector('.first.next h2'))}
+          onClick={() => goTo(document.querySelector('.first.next [data-status=ask]'))}
         >
           {toAsk} <span>{toAsk === 1 ? 'question' : 'questions'} </span>
           {nb('to ask now')}
         </button>
       </span>
     );
-  const press = presses && <DoFirst id="first-case" v={v} part="now" link={ask} />;
-  const next = (has || v.duties.length > 0) && (
+  const press = presses && <DoFirst id="first-case" v={v} part="now" link={ask} dates={dates?.now && dates} />;
+  const next = (has || v.duties.length > 0 || dates) && (
     <>
-      <DoFirst id="first-case" v={v} part="next" />
+      <DoFirst id="first-case" v={v} part="next" dates={!dates?.now && dates} />
       <DutySheets v={v} id="first-case" />
     </>
   );
@@ -373,7 +401,7 @@ export function Case({ wide }) {
   );
   /* The counts that the lists speak for. */
   const read = v.live.filter(x => !lacksLaw(x)),
-    areas = byArea(v.consequences, c.profile);
+    areas = ofPerson(c, p => byArea(v.consequences, p));
   const results = (
     <>
       {mine.length > 0 && (
@@ -390,7 +418,9 @@ export function Case({ wide }) {
         <section class="changes listed">
           <Listed
             label={
-              v.views.length < 2 && v.live.length
+              v.onlyIfItStays
+                ? `If the ${v.absent > 1 ? 'charges stay and bring' : 'charge stays and brings'} a conviction`
+                : v.views.length < 2 && v.live.length
                 ? 'If convicted'
                 : !v.live.length
                 ? 'Without a conviction'
@@ -423,7 +453,7 @@ export function Case({ wide }) {
     </>
   );
   /* These qualify the totals, so they stay with them, behind one row that counts them. What controls the figures stands in the card itself. */
-  const open = has && v.totals && v.totals.counted.length > 0 ? openOn(v, c) : [],
+  const open = has && v.totals && v.totals.counted.length > 0 ? openOn(v, withoutOpen(c)) : [],
     points = [
       ...(open.length > FEW ? [{ text: `Still open: ${open.join('; ')}. Each can change a figure.` }] : []),
       ...v.live
@@ -443,6 +473,7 @@ export function Case({ wide }) {
         onFlip={() => setRows({ changes: !more })}
       >
         <div class="group pad">
+          {v.conditions.length > 0 && <Assumes of={countedIn(v)} />}
           <Notes list={points} />
         </div>
       </Fold>
@@ -473,7 +504,7 @@ export function Case({ wide }) {
         <Row
           icon={<UserRound size={20} strokeWidth={1.75} />}
           label="Client summary"
-          detail="PDF in plain language"
+          detail={waits ? waits.row : 'PDF in plain language'}
           onClick={() => report('client')}
         />
         <EarlierRow />
@@ -485,6 +516,7 @@ export function Case({ wide }) {
           label="Facts checked against the record"
           why={factsWhy(c)}
           checked={factsState(c) === 'checked'}
+          disabled={factsState(c) === 'open'}
           onChange={on => edit(x => (on ? checkFacts(x) : uncheckFacts(x)))}
         />
       </div>
@@ -504,8 +536,8 @@ export function Case({ wide }) {
   return (
     <div class={'screen case' + (wide ? ' two' : '')}>
       <header class="large">
-        <h1 tabIndex={-1} class={c.label.trim().length > 32 ? 'lengthy' : undefined} style={longest(c.label)}>
-          {c.label.trim() || 'Case'}
+        <h1 tabIndex={-1} class={label.length > 32 ? 'lengthy' : label ? 'labeled' : undefined} style={longest(label)}>
+          {label || 'Case'}
         </h1>
         <div class="large-acts">
           {v.live.length > 0 && (
@@ -541,21 +573,12 @@ export function Case({ wide }) {
           ) : (
             'Temporary workspace'
           ),
-          !c.offer && nb('As charged'),
           /* Not where the day of every charge lies outside these guidelines. */
           !(v.live.length && v.live.every(lacksLaw)) && nb('8th Edition'),
         ]}
       />
       <StoreNotes />
       <WaitingNote />
-      {told?.orders && (
-        <p class="notice stop" data-id="interview-orders">
-          The interview names orders or deadlines. None is scheduled.{' '}
-          <button type="button" class="link" onClick={() => setSheet('interview')}>
-            Read them
-          </button>
-        </p>
-      )}
       {/* What is due today, the figures with what they rest on, what to do next, and then everything that can be changed or read. Where two columns can be read, what is due today and the charges stand beside the figures. */}
       {over && <SidePin>{over}</SidePin>}
       {!wide && has && sides}
@@ -615,11 +638,11 @@ export function Case({ wide }) {
       ) : sheet && sheet.outcome ? (
         <OutcomeSheet uid={sheet.outcome} view={v} onClose={close} />
       ) : sheet && sheet.report ? (
-        <Export kind={sheet.report} onClose={close} />
+        <Export kind={sheet.report} onClose={close} onDay={() => setSheet('history')} />
       ) : sheet && sheet.list ? (
         <AreaSheet
           a={sheet}
-          boards={c.profile.licensed ? c.profile.boards : []}
+          boards={boardsOf(c)}
           title={c.label || (v.views.length > 1 ? 'All charges' : v.views[0]?.title[0])}
           onClose={close}
         />
@@ -634,14 +657,21 @@ function SidePin({ children }) {
     </div>
   );
 }
+/* The figures of a charge stand between its number and its bin. On a narrow phone, or in larger type, “December 22, 2025” is wider than that. A day moves down whole, and where the line is narrower than the day it breaks between the parts of the day, and so never inside a number. */
+const Dated = ({ t }) => byDays(t).map((x, i) => (i % 2 ? <span class="whole">{x}</span> : x));
 /* acts: the ways out of the offer, in a line of their own under the charge. */
 function ChargeLine({ c, v, on, tail, acts }) {
   const [t, d] = v.title,
     state = stateLine(v),
+    /* The figures that are the same whatever is chosen (choice.js), and those of any other charge. */
+    { of, keys } = v.stands || { of: v },
+    has = k => (keys ? keys.includes(k) : k !== 'maximum' || !isClosed(v)),
+    ordinary = v.stands ? v.stands.ruled : v.min.ruled,
     /* What the row shows under its figures. Its spoken name has to hold all of it. */
     own = v.charge.own !== null && v.charge.own !== undefined,
     note = v.alerts.length > 0 || v.min.caution || notesFor(v, true).some(n => n.key),
     filed = filedAs(v),
+    count = countName(v.charge),
     twin = v.twin && nb([v.twin.line, v.twin.open && v.twin.known && v.twin.brief].filter(Boolean).join(' '));
   return (
     <div class={'line' + (v.counted ? '' : ' out') + (acts ? ' with-acts' : '')}>
@@ -657,6 +687,7 @@ function ChargeLine({ c, v, on, tail, acts }) {
           withoutLine(v),
           filed,
           state,
+          v.ends,
           twin,
         ])}
         onClick={() => set({ open: { uid: v.uid } })}
@@ -665,9 +696,10 @@ function ChargeLine({ c, v, on, tail, acts }) {
         <span class="rt">
           <b>{t}</b>
           <small>
-            {v.charge.count && (
-              <span class="count-of">
-                {nb('Count ' + v.charge.count)}
+            {count && (
+              /* A name from a paper is long, so it has a line of its own. */
+              <span class={'count-of' + (/^Count/.test(count) ? '' : ' long')}>
+                {count}
                 <i> · </i>
               </span>
             )}
@@ -676,20 +708,53 @@ function ChargeLine({ c, v, on, tail, acts }) {
           <span class="mini">
             <span>
               {/* The ruled minimum in this row is not in the range. */}
-              <Whole t={v.min.ruled ? rangeLine(v).replace(/^Minimum /, 'Ordinary range ') : rangeLine(v)} />
+              <Whole
+                t={
+                  !has('range')
+                    ? v.wait
+                    : ordinary
+                    ? rangesLine(of).replace(/^Minimum /, 'Ordinary range ')
+                    : rangesLine(of)
+                }
+              />
             </span>
-            {!isClosed(v) && <span>Max {nb(maxLine(v).replace(/^[DLOS]/, c => c.toLowerCase()))}</span>}
-            {v.min.tone === 'yes' && <span class="must">Mandatory {nb(minLine(v))}</span>}
+            {has('maximum') && (
+              <span>
+                Max <Dated t={maxLine(of).replace(/^[DLOS]/, c => c.toLowerCase())} />
+              </span>
+            )}
+            {has('minimum') && of.min.tone === 'yes' && (
+              <span class="must">
+                Mandatory <Dated t={minLine(of)} />
+              </span>
+            )}
+            {v.stands && has('range') && (
+              <span>
+                <Dated t={v.wait} />
+              </span>
+            )}
+            {/* It speaks of every figure in this row, so it comes right after them. */}
+            {assumes(of) && (
+              <span class="soft">
+                <Dated t={cap(assumes(of))} />
+              </span>
+            )}
             {note && <span class="soft">See the note on this line</span>}
             {own && <span class="soft">Scored at {v.charge.own}</span>}
             {v.applied.map(a => (
               <span class="soft">{a}</span>
             ))}
-            {withoutLine(v) && <span class="soft">{nb(withoutLine(v))}</span>}
+            {withoutLine(v) && (
+              <span class="soft">
+                <Dated t={withoutLine(v)} />
+              </span>
+            )}
           </span>
           {filed && <small class="twin">{filed}</small>}
           {state && <small class="twin">{state}</small>}
+          {v.ends && <small class="twin">{nb(v.ends)}</small>}
           {twin && <small class="twin">{twin}</small>}
+          <OnPaper as="small" />
         </span>
         <ChevronRight class="chev" size={18} aria-hidden="true" />
       </button>

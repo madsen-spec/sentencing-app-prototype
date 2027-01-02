@@ -99,12 +99,13 @@ test('the one 25-year term of an episode is not shown as the minimum of each of 
   const both = { ruled: { violent: 'two' }, given: { violent: 'yes' } },
     state = one([INFLICTS, THREATENS], both),
     on = await read(state);
+  /* Neither count has a minimum of its own, so the one without the term reads “open”. */
   for (const v of views(state)) {
-    assert.equal(v.min.text, '25 years on one of charges 1 and 2');
+    assert.equal(v.min.text, '25 years on one of charges 1 and 2, open on the other');
     assert.equal(v.min.tone, 'depends');
   }
   for (const k of ['Court view', 'Charge detail 1', 'Charge detail 2']) {
-    assert.match(on(k), /Mandatory minimum \| 25 years on one of charges 1 and 2/, k);
+    assert.match(on(k), /Mandatory minimum \| 25 years on one of charges 1 and 2, open on the other/, k);
     assert.match(on(k), /One criminal episode brings only one such term\./, k);
   }
   assert.doesNotMatch((await everywhere(state)).client, /The minimum of 25 years.{0,30} applies to charge/);

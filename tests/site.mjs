@@ -11,7 +11,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { serve } from '../tools/site/screens.mjs';
 import tries from '../web/site/tries.mjs';
-import { save, yesTo } from '../web/site/screens.mjs';
+import { onDay, save, yesTo } from '../web/site/screens.mjs';
 import { lift, refuse, slowNews } from './review-ui/windows.mjs';
 const eng = process.argv[2],
   only = new RegExp(process.argv[3] || '.');
@@ -396,11 +396,11 @@ test('start page: Keep puts them on the device, and closing the window no longer
   assert.equal(await p.locator('#keep').isVisible(), false);
   assert.match(await onDevice(p), /to be kept/);
   /* what is typed now is kept as well */
-  await p.fill('[data-note=law]', 'typed later');
+  await p.fill('[data-note=wrong]', 'typed later');
   const q = await beside(p);
   await p.close();
   assert.equal(await answer(q, 'stop'), 'to be kept');
-  assert.equal(await answer(q, 'law'), 'typed later');
+  assert.equal(await answer(q, 'wrong'), 'typed later');
   assert.match(await said(q, '#kept'), /^Your answers are kept in this browser/);
   await q.context().close();
 });
@@ -411,8 +411,24 @@ test('start page: answers that were kept before stay, until they are erased', as
   assert.equal(await answer(p, 'stop'), 'an old answer');
   assert.ok(await p.locator('.tries input[name=range][value="Partly"]').isChecked());
   assert.match(await said(p, '#kept'), /^Your answers are kept in this browser/);
-  await p.fill('[data-note=law]', 'and a new one');
+  await p.fill('[data-note=wrong]', 'and a new one');
   assert.match(await onDevice(p), /an old answer.*and a new one|and a new one.*an old answer/);
+  await close(p);
+});
+test('start page: the answer to the task about the law and the last box do not take each other’s place', async () => {
+  const p = await visit();
+  const four = p.locator('.tries input[name=law][value="Yes"]');
+  await p.locator('.tries > li').nth(3).locator('.picks label', { hasText: 'Yes' }).click();
+  assert.ok(await four.isChecked());
+  await p.fill('[data-note=wrong]', 'Retail theft: made-up remark');
+  await p.reload();
+  assert.ok(await four.isChecked());
+  assert.equal(await answer(p, 'wrong'), 'Retail theft: made-up remark');
+  await p.click('#copy');
+  await says(p, '#said', /^Copied/);
+  const [text] = await p.evaluate(() => window.copied);
+  assert.match(text, /^4\. .*: Yes$/m);
+  assert.match(text, /Wrong on the law:\nRetail theft: made-up remark$/);
   await close(p);
 });
 test('start page: the copy names the browser only when the box is ticked', async () => {
@@ -421,7 +437,7 @@ test('start page: the copy names the browser only when the box is ticked', async
   assert.match(await said(p, '#said'), /nothing to copy/);
   await p.locator('.tries > li').nth(1).locator('.picks label', { hasText: 'Partly' }).click();
   await p.fill('[data-note=range-note]', 'The fine is hard to find.\nSecond line.');
-  await p.fill('[data-note=law]', 'Retail theft: made-up remark');
+  await p.fill('[data-note=wrong]', 'Retail theft: made-up remark');
   assert.equal(await p.locator('#browser').isChecked(), false);
   await p.click('#copy');
   assert.match(await said(p, '#said'), /^Copied/);
@@ -459,7 +475,7 @@ test('start page: two windows with answers of their own are put together when th
   const p = await visit(),
     q = await beside(p);
   await p.fill('[data-note=stop]', 'the reason of the first');
-  await p.fill('[data-note=law]', 'only in the first');
+  await p.fill('[data-note=wrong]', 'only in the first');
   await q.fill('[data-note=stop]', 'the reason of the second');
   await q.fill('[data-note=missing]', 'only in the second');
   await keep(p);
@@ -469,7 +485,7 @@ test('start page: two windows with answers of their own are put together when th
   for (const w of [p, q]) {
     await w.waitForFunction(() => document.querySelector('[data-note=missing]').value === 'only in the second');
     assert.equal(await answer(w, 'stop'), 'the reason of the first\nthe reason of the second');
-    assert.equal(await answer(w, 'law'), 'only in the first');
+    assert.equal(await answer(w, 'wrong'), 'only in the first');
   }
   assert.match(await said(q, '#keep-said'), /already held answers from another window/);
   await close(p);
@@ -723,12 +739,12 @@ test('start page: an old window that writes after the erase brings nothing back'
     yes(p);
     if (early) {
       await p.click('#clear');
-      await q.fill('[data-note=law]', 'typed by the old window');
+      await q.fill('[data-note=wrong]', 'typed by the old window');
       await says(p, '#said', GONE);
     } else {
       await p.click('#clear');
       await says(p, '#said', GONE);
-      await q.fill('[data-note=law]', 'typed by the old window');
+      await q.fill('[data-note=wrong]', 'typed by the old window');
     }
     await p.waitForFunction(k => !localStorage.getItem(k), NOTES);
     assert.equal(await answer(p, 'stop'), '');
@@ -753,7 +769,7 @@ test('start page: the old window writes and nobody else is open: the next visit 
   await p.click('#clear');
   await says(p, '#said', GONE);
   await p.goto(url + 'review/');
-  await q.fill('[data-note=law]', 'typed by the old window');
+  await q.fill('[data-note=wrong]', 'typed by the old window');
   assert.match(await onDevice(p), /from before the erase/, 'the barrier did not hold');
   await p.goto(url);
   assert.equal(await answer(p, 'stop'), '');
@@ -950,6 +966,7 @@ test('tasks: all of them, one after another', async () => {
     await p.waitForSelector('.court', { state: 'detached' });
   });
   await step('report', async () => {
+    await onDay(p);
     const b = await saved(p, 'Client summary');
     assert.ok(b.length > 20000);
   });

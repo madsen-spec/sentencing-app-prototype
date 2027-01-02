@@ -9,5 +9,17 @@ import { make as grading } from './grading.mjs';
 import { make as findings } from './findings.mjs';
 import { scoreResults } from './prior.mjs';
 import { gainResults, paidResults } from './fines.mjs';
+import { sourceResults } from './sources.mjs';
+import { refusalResults } from './refusal.mjs';
 
-export const MAKERS = [grading, findings, duiResults, deathResults, scoreResults, gainResults, paidResults];
+export const MAKERS = [
+  grading,
+  findings,
+  duiResults,
+  deathResults,
+  refusalResults,
+  scoreResults,
+  gainResults,
+  paidResults,
+  sourceResults,
+];

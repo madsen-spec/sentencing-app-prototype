@@ -45,17 +45,27 @@ test('the heading of a client page names no second offense once the history says
   assert.match(after('Client report'), /Your lawyer must first settle which earlier DUI cases count/);
 });
 
-test('the window on the law and the comparison name a day of the offense that lies after the sentence', async () => {
+/* An offense after its own sentence has no figure any more, so no change in the law is compared for it and nothing is compared with an offer. The two windows say why. After an arrest alone the figures stay, and both name the days beside them, as they did for a sentence before. */
+test('the window on the law and the comparison name a day of the offense that lies after the sentence or the arrest', async () => {
   const dates = { offense: '2026-08-10', hearing: '', sentencing: '2026-05-01' },
+    held = await read(caseOf([charge(THEFT)], { dates, offer: [{ ...charge(THEFT), uid: 'c1' }] }));
+  assert.match(
+    held('Dates and changes in the law'),
+    /This charge has an offense date that is after sentencing on May 1, 2026\. Check the days on the court papers\. Until one of them is corrected, no change in the law is compared for it\./,
+  );
+  assert.match(held('Comparison'), /because its offense date is after sentencing\./);
+  assert.doesNotMatch(held('Dates and changes in the law'), /None is open/);
+  const events = [{ id: 'e1', kind: 'arrest', at: '2026-05-01' }],
     SAID =
-      /The day of the offense, August 10, 2026, is after sentencing on May 1, 2026\. Check the days on the court papers\./i,
-    on = await read(caseOf([charge(THEFT)], { dates, offer: [{ ...charge(THEFT), uid: 'c1' }] }));
+      /The day of the offense, August 10, 2026, is after the arrest on May 1, 2026\. Check both on the charging papers\./i,
+    caught = { dates: { ...dates, sentencing: '' }, events },
+    on = await read(caseOf([charge(THEFT)], { ...caught, offer: [{ ...charge(THEFT), uid: 'c1' }] }));
   for (const k of ['Dates and changes in the law', 'Comparison']) assert.match(on(k), SAID, k);
   assert.doesNotMatch(on('Dates and changes in the law'), /None is open/);
   /* One of two charges: it is named, once for both sides. */
   const two = await read(
     caseOf([charge(THEFT, { offenseDate: '2026-04-01' }), charge(THEFT)], {
-      dates,
+      ...caught,
       offer: [
         { ...charge(THEFT, { offenseDate: '2026-04-01' }), uid: 'c1' },
         { ...charge(THEFT), uid: 'c2' },

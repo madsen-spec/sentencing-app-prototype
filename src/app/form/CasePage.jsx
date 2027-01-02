@@ -4,11 +4,14 @@ import { ArrowLeft } from 'lucide-preact';
 import { specOf } from '../../engine/index.mjs';
 import { COUNTIES } from '../../engine/risks.mjs';
 import { dayWords, hourWords } from '../../engine/calendar.mjs';
+import { SAID, whenWords } from '../reminders.js';
 import { FLAGS } from '../areas.js';
 import { charge, newCharge } from '../model.js';
 import { find } from '../find.js';
 import { tap } from '../platform.js';
 import { catalog, lineText } from '../intake/lines.js';
+import { BoxesLine, FootLine, LacksLine, LacksList } from '../intake/Lacks.jsx';
+import { show } from '../intake/land.js';
 import { stays } from '../intake/Match.jsx';
 import * as A from './answers.mjs';
 import * as C from './charges.mjs';
@@ -16,6 +19,21 @@ import * as C from './charges.mjs';
 const FEW = 6,
   many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`,
   list = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
+/* What a count can still need (charges.mjs, lackOf), in the order in which it is asked for. */
+const NEEDS = {
+    entry: ['Correct an entry', 'An entry of this count needs a correction.'],
+    line: ['Choose the offense', 'No offense is chosen.'],
+    form: ['Say how it is charged', 'Say how the count is charged.'],
+    differs: ['Check the difference', 'The difference from the form is not checked.'],
+  },
+  /* Where it stands on the screen. */
+  placesOf = (lack, id) =>
+    ({
+      entry: [`#${id}-entry`],
+      line: [`#${id}-lines input`, `#${id}-find`],
+      form: [`#${id}-form`],
+      differs: [`#${id}-differs`],
+    }[lack]);
 /* Why a line has no figures for the day of the offense, in the words of the case. */
 const closed = (e, day) => charge(newCharge(specOf(e.id), { offenseDate: day }), null).row.none?.text || '';
 const lineOf = pick => (pick?.choice ? catalog().find(e => String(e.id) === pick.choice) : null);
@@ -80,12 +98,12 @@ function Count({ job, x }) {
       {issue && (
         <p class="notice stop">
           {issue}{' '}
-          <button type="button" class="link" onClick={() => (tap(), job.goto('02'))}>
+          <button type="button" class="link" id={id + '-entry'} onClick={() => (tap(), job.goto('02'))}>
             Go back to the charges on the form
           </button>
         </p>
       )}
-      <fieldset class="ci-lines">
+      <fieldset class="ci-lines" id={id + '-lines'}>
         <legend>Which offense is it?</legend>
         {shown.map(e => (
           <label key={e.id}>
@@ -151,6 +169,7 @@ function Count({ job, x }) {
         <label class="ci-tick">
           <input
             type="checkbox"
+            id={id + '-differs'}
             checked={!!pick.differs}
             onChange={e => (tap(), put({ differs: e.currentTarget.checked }))}
           />
@@ -181,6 +200,55 @@ const Choice = ({ id, label, said, value, options, onChange }) => (
     <small>On the form: {said}</small>
   </div>
 );
+/* The dates that the case has no field for. They go in as reminders, each unless it is left out. dates: from charges.mjs, remindersOf. */
+function Dates({ job, dates }) {
+  const { answers: r, more } = job.s,
+    flip = d => {
+      const l = more.out?.[d.from] || [];
+      job.be({ out: { ...more.out, [d.from]: d.out ? l.filter(at => at !== d.at) : [...l, d.at] } });
+    };
+  return (
+    <section class="fm-more fm-dates">
+      <h3>Dates from the interview</h3>
+      <p class="foot">
+        They go into the case as reminders that nobody has confirmed. No deadline is counted from them, and the app sets
+        no alarm.
+      </p>
+      {Object.keys(SAID).map(from => {
+        const l = dates.filter(d => d.from === from);
+        return (
+          l.length > 0 && (
+            <div key={from}>
+              <h4>{SAID[from]}</h4>
+              <p>On the form: “{r.values[from].trim()}”</p>
+              <ul>
+                {l.map(d => {
+                  const name = d.at ? whenWords(d.at) : 'No full date';
+                  return (
+                    <li key={d.at}>
+                      <span>
+                        <b>{name}</b>
+                        {d.out ? <small>Not in the case</small> : !d.at && <small>A reminder without a date</small>}
+                      </span>
+                      <button
+                        type="button"
+                        class="link"
+                        aria-label={`${d.out ? 'Put back' : 'Leave out'}: ${name}`}
+                        onClick={() => (tap(), flip(d))}
+                      >
+                        {d.out ? 'Put back' : 'Leave out'}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        );
+      })}
+    </section>
+  );
+}
 export function CasePage({ job, target, onCommit }) {
   const { answers: r, picks, more, sure } = job.s,
     v = r.values,
@@ -188,12 +256,24 @@ export function CasePage({ job, target, onCommit }) {
     inCase = rows.filter(x => !picks[x.row]?.out),
     out = rows.filter(x => picks[x.row]?.out),
     issue = C.listIssue(r),
-    left = inCase.filter(x => !C.ready(x, picks[x.row], lineOf(picks[x.row]), closed, catalog())).length,
+    lacks = inCase
+      .map(x => ({ x, lack: C.lackOf(x, picks[x.row], lineOf(picks[x.row]), closed, catalog()) }))
+      .filter(o => o.lack)
+      .map(({ x, lack }) => ({ key: x.row, name: `Count ${x.n}`, lack, at: placesOf(lack, 'fm-' + x.row) })),
+    left = lacks.length,
     open = A.nextOpen(r),
     arrest = C.arrestOf(r),
+    dates = C.remindersOf(r, more),
     priors = C.PRIORS.filter(([k]) => ['yes', 'no'].includes(v[k])),
     hearing = A.dayOf(v.hearing),
     sentencing = A.dayOf(v.sentence),
+    /* What counsel can still choose above, and where: [name, place]. All of it may stay open. */
+    unset = [
+      v.filing.trim() && !more.paper && ['charging paper', '#fm-paper'],
+      v.county.trim() && !more.county && ['county', '#fm-place'],
+      arrest && !more.arrest && ['the arrest', '.fm-more input'],
+      ...priors.map(([k, label]) => !more[k] && [label[0].toLowerCase() + label.slice(1), '#fm-prior-' + k]),
+    ].filter(Boolean),
     /* What goes in, taken from the case itself, so that nothing goes in unnamed. */
     into = C.caseOf({ ...r, rows: { ...r.rows, c: [] } }, {}, [], more),
     person = Object.keys(into.profile).map(k => FLAGS.find(f => f.id === k).ask),
@@ -203,12 +283,14 @@ export function CasePage({ job, target, onCommit }) {
       hearing && `the plea hearing on ${dayWords(hearing)}`,
       sentencing && `the sentencing on ${dayWords(sentencing)}`,
       into.arrest && `the arrest on ${dayWords(into.arrest.slice(0, 10))}, with its deadlines`,
+      into.reminders.length > 0 && `${many(into.reminders.length, 'reminder').replace(' ', '\u00a0')} to check`,
       into.risks.paper && `the ${into.risks.paper} as the charging paper`,
       into.risks.county && `${into.risks.county} County`,
       ...C.PRIORS.filter(([k]) => into.history[k]).map(
         ([k, label]) => `${into.history[k] === 'some' ? 'an' : 'no'} ${label[0].toLowerCase()}${label.slice(1)}`,
       ),
     ].filter(Boolean),
+    opens = 'open the case' + (inCase.length ? ` with ${many(inCase.length, 'charge')}` : ''),
     head = useRef();
   useEffect(() => head.current?.focus(), []);
   return (
@@ -282,7 +364,7 @@ export function CasePage({ job, target, onCommit }) {
               ) : (
                 v.arrest.trim() && (
                   <p class="foot">
-                    The arrest, “{v.arrest}”, stays in the interview. It is not a past day with a time, such as
+                    No deadline is counted from the arrest, “{v.arrest}”. It is not a past day with a time, such as
                     11/09/2026 16:20.
                   </p>
                 )
@@ -304,6 +386,7 @@ export function CasePage({ job, target, onCommit }) {
               ))}
             </section>
           )}
+          {dates.length > 0 && <Dates {...{ job, dates }} />}
           <section class="ci-final">
             <h3>Before the case opens</h3>
             <p>
@@ -321,21 +404,25 @@ export function CasePage({ job, target, onCommit }) {
             )}
             {out.length > 0 && <p>Left out: {list(out.map(x => `count ${x.n}`))}.</p>}
             <p>
-              Name, contacts, earlier matters and notes go no further. All answers stay in this window as “Interview
+              Name, contacts, earlier matters and notes go no further.
+              {into.reminders.length > 0 && ' Only the dates above do.'} All answers stay in this window as “Interview
               answers” beside the case. That page is not saved or put in a report, and it is gone when this window
               closes or reloads.
             </p>
-            {v.urgent.trim() && (
-              <p class="notice stop">
-                The form speaks of orders, notices or deadlines: “{v.urgent}”. Nothing is scheduled from it. Enter each
-                one in the case.
+            {!open && !issue && <LacksList open={lacks} kinds={NEEDS} what="count" />}
+            {unset.length > 0 && (
+              <p>
+                Left open: {list(unset.map(u => u[0]))}.{' '}
+                <button type="button" class="link" onClick={() => (tap(), show(unset[0][1]))}>
+                  {unset.length === 1 ? 'Show it' : 'Show them'}
+                </button>
               </p>
             )}
             <label class="ci-tick">
               <input
                 type="checkbox"
                 disabled={!!open || !!issue || left > 0}
-                aria-describedby={open || issue || left > 0 ? 'fm-open' : undefined}
+                aria-describedby={open || issue || left > 0 ? 'ci-lack' : undefined}
                 checked={sure}
                 onChange={e => job.sure(e.currentTarget.checked)}
               />
@@ -351,25 +438,17 @@ export function CasePage({ job, target, onCommit }) {
       </div>
       <footer class="ci-foot">
         {open ? (
-          <p class="foot" role="status" id="fm-open">
-            Section {A.SECTIONS.indexOf(open) + 1} is not confirmed.{' '}
-            <button type="button" class="link" onClick={() => (tap(), job.goto(open))}>
-              Go there
-            </button>
-          </p>
+          <FootLine onGo={() => job.goto(open)} go="Go there">
+            Section {A.SECTIONS.indexOf(open) + 1} is not confirmed.
+          </FootLine>
         ) : issue ? (
-          <p class="foot" role="status" id="fm-open">
-            {issue}{' '}
-            <button type="button" class="link" onClick={() => (tap(), job.goto('02'))}>
-              Go back to the charges on the form
-            </button>
-          </p>
+          <FootLine onGo={() => job.goto('02')} go="Go back to the charges on the form">
+            {issue}
+          </FootLine>
+        ) : left > 0 ? (
+          <LacksLine open={lacks} kinds={NEEDS} what="count" />
         ) : (
-          left > 0 && (
-            <p class="foot" role="status" id="fm-open">
-              {many(left, 'charge')} still to settle.
-            </p>
-          )
+          <BoxesLine left={sure ? 0 : 1} at=".ci-final .ci-tick input" ready={`Ready to ${opens}.`} />
         )}
         <button
           type="button"
@@ -377,7 +456,7 @@ export function CasePage({ job, target, onCommit }) {
           disabled={!!open || !!issue || left > 0 || !sure}
           onClick={() => (tap(), onCommit())}
         >
-          Open the case{inCase.length > 0 && ` with ${many(inCase.length, 'charge')}`}
+          {opens[0].toUpperCase() + opens.slice(1)}
         </button>
       </footer>
     </>

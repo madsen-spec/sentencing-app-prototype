@@ -489,13 +489,12 @@ test('the license step decides the interlock: November 19 against November 20, 2
     ruleOf(M.caseView(caseOf([charge(2034, { restoration })], { dates })), 'interlock-required');
   assert.equal(at('2027-11-19').status, 'yes');
   assert.equal(at('2027-11-19').change || null, null);
-  for (const d of ['2027-11-20', '2027-11-21']) {
+  /* The later law starts on that Saturday, and the weekend no longer leaves its start in doubt (rules/changes.json). So the two days read like the Monday after them. The suspension came first: the act does not say how the later part applies. */
+  for (const d of ['2027-11-20', '2027-11-21', '2027-11-22']) {
     assert.equal(at(d).status, 'review', d);
-    assert.match(at(d).change.text, /Saturday/, d);
+    assert.match(at(d).change.text, /does not say/, d);
+    assert.doesNotMatch(at(d).change.text, /Saturday/, d);
   }
-  /* The suspension came first: the act does not say how the later part applies. */
-  assert.equal(at('2027-11-22').status, 'review');
-  assert.match(at('2027-11-22').change.text, /does not say/);
   /* Sentencing on the far side changes nothing. */
   for (const sentencing of ['2027-11-19', '2027-11-20', '2028-01-05']) {
     const m = at('', { offense: '2026-08-01', sentencing });
@@ -667,7 +666,8 @@ test('a change that passed after the check marks what it touches, even inside 60
   }
   const said = await everywhere(at('2026-12-27T09:00'));
   for (const k of ['short', 'full']) assert.match(said[k], /Police animals of the Office of Attorney General/, k);
-  assert.match(said.client, /Part of this law changed on December 26, 2026/);
+  /* Which of the two days starts the act is not settled, so both stand wherever the start is printed. */
+  assert.match(said.client, /Part of this law changed on December 26 or December 28, 2026/);
 });
 test('a law passed in between that this copy never read stops the result, on day 1 and not only after 60 days', async () => {
   /* A made-up act of January 4, 2027 that changes a mandatory minimum, in a copy of the table that is changed in memory. */
@@ -740,8 +740,8 @@ test('a change that touches no output marks nothing', async () => {
     idle = TABLE().changes.filter(c => !c.outputs.length);
   assert.ok(idle.length >= 8);
   const s = caseOf([charge(2034, { restoration: '2026-12-01' }), line('L0124')], {
-      dates: { offense: '2028-05-01', sentencing: '2026-12-01' },
-      /* Today stands after the offense, or neither charge would have figures. */
+      dates: { offense: '2028-05-01', sentencing: '2028-05-02' },
+      /* Today and the sentence stand after the offense, or neither charge would have figures. */
       now: '2028-05-02T09:00',
     }),
     touched = new Set(currencyOf(s, M.caseView(s)).touching.map(t => t.change.id));
@@ -1360,7 +1360,8 @@ test(
       /* The interlock rule names the change that waits for it, with the event that decides. */
       assert.match(
         cardOf('interlock-required'),
-        /November 20, 2027 to November 21, 2027<\/a>, by the day of the license step/,
+        /* The start is one day now, and no longer the two days of a weekend. */
+        /November 20, 2027<\/a>, by the day of the license step/,
       );
       for (const c of TABLE().changes) assert.ok(cardOf('change-' + c.id), c.id);
       const places = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]));
@@ -1389,7 +1390,8 @@ test('the tool for versions lists the changes that reach a rule', () => {
   let r = say(OTHER);
   assert.equal(r.status, 0, r.stderr);
   const changes = r.stdout.split('Known changes in the law that reach it:\n')[1] || '';
-  assert.match(changes, /^ {2}November 20, 2027 to November 21, 2027, by the day of the license step: /);
+  /* One day now, and no longer the two days of a weekend. */
+  assert.match(changes, /^ {2}November 20, 2027, by the day of the license step: /);
   assert.match(changes, /This copy holds the law on both sides of that day/);
   assert.match(r.stdout, /Approval: none recorded/);
   /* Where the table knows of none, the tool does not turn that into a statement about the law. */

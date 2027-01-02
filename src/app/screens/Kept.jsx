@@ -1,3 +1,4 @@
+import { flushSync } from 'preact/compat';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { TriangleAlert } from 'lucide-preact';
 import {
@@ -69,7 +70,21 @@ export function KeptLine() {
     kept = isStored(c.id),
     [sure, setSure] = useHeld('clear', false),
     [busy, setBusy] = useState(false),
+    box = useRef(),
     refused = s.refused && s.refused.id === c.id && s.refused;
+  /* Each of these buttons goes when it is pressed, so the focus goes to what stands there instead. */
+  const ask = on => {
+      flushSync(() => setSure(on));
+      const all = box.current?.querySelectorAll('.chips button');
+      all?.[on ? 0 : all.length - 1]?.focus({ preventScroll: true });
+    },
+    clear = () => {
+      flushSync(() => {
+        setSure(false);
+        clearCase();
+      });
+      document.querySelector('.case h1')?.focus({ preventScroll: true });
+    };
   const keep = async () => {
     if (busy) return;
     tap();
@@ -86,7 +101,7 @@ export function KeptLine() {
       </p>
     );
   return (
-    <div class="keeps" data-kept={kept ? 'device' : 'window'}>
+    <div class="keeps" data-kept={kept ? 'device' : 'window'} ref={box}>
       <p class="foot">
         {kept
           ? `Kept on this device until you erase it. No password protects it. ${
@@ -107,19 +122,14 @@ export function KeptLine() {
       )}
       {sure ? (
         <>
-          <p class="foot">Delete this case from this device?</p>
-          <div class="chips">
-            <button type="button" class="chip" onClick={() => setSure(false)}>
+          <p class="foot" id="sure-clear">
+            Delete this case from this device?
+          </p>
+          <div class="chips" role="group" aria-labelledby="sure-clear">
+            <button type="button" class="chip" onClick={() => ask(false)}>
               Leave it
             </button>
-            <button
-              type="button"
-              class="chip red"
-              onClick={() => {
-                setSure(false);
-                clearCase();
-              }}
-            >
+            <button type="button" class="chip red" onClick={clear}>
               Delete
             </button>
           </div>
@@ -131,7 +141,7 @@ export function KeptLine() {
               {busy ? 'Keeping…' : refused ? 'Try again to keep it' : 'Keep on this device'}
             </button>
           )}
-          <button type="button" class="chip" onClick={() => (kept ? setSure(true) : clearCase())}>
+          <button type="button" class="chip" onClick={() => (kept ? ask(true) : clear())}>
             Clear
           </button>
         </div>

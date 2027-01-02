@@ -93,6 +93,7 @@ export function openFormJob({ paint, reader = openReader(make), pixels = pixelsO
     const row = /^c\d+_/.test(key) ? key.split('_')[0] : '',
       { [row]: gone, ...picks } = s.picks,
       { [BESIDE[key]]: old, ...more } = s.more;
+    if (more.out) more.out = { ...more.out, [key]: [] };
     set({ answers: next, picks, more, sure: false, error: '' });
   };
   return {

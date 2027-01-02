@@ -655,7 +655,7 @@ export const blankFindings = () => ({
 export const servitudeOf = v => (v === 'labor' ? v : v === 'sexual' || v === 'counted' || BASIS[v] ? 'sexual' : '');
 
 /* ---- the general enhancements ---- */
-const YES = v => v === true || v === 'yes' || !!BASIS[v];
+export const YES = v => v === true || v === 'yes' || !!BASIS[v];
 /* The answers to a general question as the page shows them, and the one that was given. The first is no answer at all, and the figure is then the one without it. sets: the fact can already set the grade of this line. */
 export function generalAnswers(id, said, sets) {
   const v = said[id],
@@ -736,8 +736,9 @@ export const heard = (given, facts, e) => ({
   gang: YES(given.gang),
   dv: YES(given.dv),
 });
-/* The general enhancements this line can take, each with what was answered. family: the relationship is an element of the crime. */
-export function generalOn(e, given, facts, adjustments, family) {
+/* The general enhancements this line can take, each with what was answered. family: the relationship is an element of the crime.
+ * apart: on a line whose family points need a separate finding of the court (grading.mjs, familyApart), is: true | false | null, whether there is one, and needs, what is missing. */
+export function generalOn(e, given, facts, adjustments, family, apart) {
   const a = S.SGLogic.adjustability(e),
     item = weaponOn(e, facts),
     /* The ground that already sets the grade of a strangulation: 18 Pa.C.S. § 2718(d)(2)(i), (3)(ii). */
@@ -756,9 +757,12 @@ export function generalOn(e, given, facts, adjustments, family) {
       /* Terrorism and ecoterrorism are crimes of violence only as § 9714(g) says, so a gang counts there once that is confirmed. A weapon counts in a theft once it is known that no firearm was taken. */
       gang = x.id === 'gang' && yes && !adjustments.gang,
       theft = x.id === 'dw' && !!item.waits,
-      waits = gang || (theft && yes && basis !== 'counted'),
+      own = x.id === 'dv' && apart,
+      spent = own && yes && own.is === false,
+      unproved = own && yes && own.is === null,
+      waits = gang || unproved || (theft && yes && basis !== 'counted'),
       state =
-        v === 'counted' || (yes && basis === 'counted')
+        v === 'counted' || spent || (yes && basis === 'counted')
           ? 'counted'
           : v === 'no'
           ? 'no'
@@ -776,11 +780,15 @@ export function generalOn(e, given, facts, adjustments, family) {
       alleged: basis === 'alleged',
       waits: gang
         ? a.gang.confirmation.replace(/^The/, 'whether the').replace(/\.$/, '')
+        : unproved
+        ? own.needs
         : waits
         ? 'whether a firearm was taken'
         : '',
       /* theft: a yes here adds points only if no firearm was taken, and that is not entered. */
       theft,
+      /* apart: a yes here adds points only on a separate finding of the court. */
+      ...(own && { apart: true }),
       /* limit: what the calculator says of a line that is about a weapon, such as § 5122: the weapon of the offense itself adds nothing. What was taken in a theft has a question and words of its own (weaponOn). */
       limit: (x.id === 'dw' && /^(?:open|yes)$/.test(state) && !itemAsked(e) && a.dw.caveat) || '',
       basis: BASIS[basis] || '',
@@ -788,7 +796,9 @@ export function generalOn(e, given, facts, adjustments, family) {
       sets,
       reason:
         state === 'counted'
-          ? sets
+          ? spent
+            ? 'You answered that the court’s family finding is not separate from what set the grade, so its points are not added again.'
+            : sets
             ? `You answered that ${
                 x.id === 'dw' ? 'a weapon' : 'the family or household relationship'
               } sets this grade, so its points are not added again.`
@@ -902,12 +912,13 @@ const piece = (to, items, o = {}) => ({
   url: items[0].url,
   ...o,
 });
-/* The same for one finding by itself. What was already answered is not a condition any more: only the date, or the point of law, is left. */
+/* The same for one finding by itself. What was already answered is not a condition any more: only the date, or the point of law, is left. since: the first day of an offense that this finding counts for, while the day is not entered. It stands in the name of the result (altName, scenarios.mjs), unless the name is that day already. */
 function single(to, i) {
   const o = piece(to, [i], { law: i.law });
   if (i.answered) Object.assign(o, { that: [], needs: [] });
   if (i.undated)
     Object.assign(o, {
+      since: i.answered ? '' : i.from,
       dates: [`the offense was on or after ${longDate(i.from)}`],
       needs: [...o.needs, 'the day of the offense'],
       asks: [...o.asks, 'offenseDate'],
@@ -1204,6 +1215,7 @@ export function make(a, row, info, { add, rule: out }) {
       status: 'open',
       if: condition(x),
       short: (x.together ? and : or)(x.short),
+      ...(x.since && { since: x.since }),
       ...(x.to !== +row.ogs ? { ogs: String(x.to) } : {}),
       ...(x.maximum ? { maximum: x.maximum } : {}),
       ...(x.life ? { most: { life: true } } : {}),
@@ -1377,7 +1389,13 @@ export const unanswered = row => {
       .map(
         g =>
           `${g.label} (${
-            g.alleged ? 'only alleged' : g.theft ? 'it is not entered what was taken' : 'a condition is still open'
+            g.alleged
+              ? 'only alleged'
+              : g.theft
+              ? 'it is not entered what was taken'
+              : g.apart
+              ? 'this needs a separate court finding'
+              : 'a condition is still open'
           })`,
       ),
   };
@@ -1396,24 +1414,33 @@ export function unansweredNote(views, names) {
     blank = told(g => !g.alleged && !g.waits),
     rest = told(g => g.alleged || !!g.waits),
     alleged = told(g => g.alleged && !g.waits),
-    theft = views.filter(v => (v.row.general || []).some(g => g.theft && g.state === 'open')).map(v => v.id);
+    theft = views.filter(v => (v.row.general || []).some(g => g.theft && g.state === 'open')).map(v => v.id),
+    /* “a family or household member by 2 points”. Where a yes alone does not add the points, that stands beside them. */
+    more = l =>
+      andThen(
+        l.map(([x]) => {
+          const ids = of(x, g => g.apart && !g.waits);
+          return `${x.short} by ${x.adds}${
+            ids.length
+              ? ` (${
+                  views.length > 1 ? `on ${names(ids)}, ` : ''
+                }only on a separate court finding that did not already set the grade)`
+              : ''
+          }`;
+        }),
+      );
   if (!blank.length && !rest.length) return null;
   return {
     text: [
       blank.length &&
         `Nobody has answered yet: ${and(
           blank.map(x => x[1]),
-        )}. The figures here leave that out. A yes would raise the gravity score: ${andThen(
-          blank.map(([x]) => `${x.short} by ${x.adds}`),
-        )}.`,
+        )}. The figures here leave that out. A yes would raise the gravity score: ${more(blank)}.`,
       rest.length &&
         `Entered but not counted, because it is only alleged or a condition is still open: ${and(
           rest.map(x => x[1]),
         )}.`,
-      alleged.length &&
-        `A finding by the court would raise the gravity score: ${andThen(
-          alleged.map(([x]) => `${x.short} by ${x.adds}`),
-        )}.`,
+      alleged.length && `A finding by the court would raise the gravity score: ${more(alleged)}.`,
       theft.length &&
         `No points are added for a weapon where a firearm was taken, and it is not entered what was taken on ${
           views.length > 1 ? names(theft) : 'this charge'

@@ -300,6 +300,14 @@ export async function reader(server) {
           { tab: 'charges', open: { spec: { offense: 595 }, facts: {} } },
           { onBack: none, backLabel: 'Charges' },
         ),
+        /* Earlier convictions, asked before the charge is added. */
+        'Charges: earlier matters': screen(
+          'Detail',
+          {},
+          { tab: 'charges', open: { spec: { offense: 2034 }, facts: {}, prs: '1' }, held: { history: 'dui' } },
+          { onBack: none, backLabel: 'Charges' },
+          true,
+        ),
         'Charges: a search': screen('Charges', {}, { tab: 'charges', query: 'retail theft' }),
         Matrix: screen('Matrix', {}, { tab: 'matrix' }),
         Guide: screen('Guide', {}, { tab: 'guide' }),
@@ -338,6 +346,7 @@ export async function reader(server) {
           'first-case': screens.opens ? screens.opens(d) : d.rule,
         });
       }
+      if (c.reminders) addSheet(out, name('Case: Dates from the interview'), 'Case', c, { 'first-case': 'reminders' });
       /* The private talk before a plea. */
       if (screens.PrivateSheet)
         addSheet(out, name('Case: Private review before a plea'), 'Case', c, {

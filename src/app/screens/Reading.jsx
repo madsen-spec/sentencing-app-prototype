@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import { nb } from '../model.js';
 import { goTo } from '../platform.js';
-import { namesIt, parts, placesOf } from '../reading.js';
+import { classOf, namesIt, paged, parts, placesOf } from '../reading.js';
 
 /* A report as a page to read: the tree that report.js kept while it drew the PDF, so the words are those of the PDF, in the same order (reading.js, tags.js). The sheet has the title, so each heading here is one level lower than in the PDF. */
 const DOWN = { h1: 'h3', h2: 'h3', h3: 'h4' },
@@ -51,7 +51,8 @@ function Node({ n, with: { links, places, first } }) {
   return (
     <Tag
       id={here ? 'report-' + here : undefined}
-      class={n.tag === 'h1' ? 'title' : n.soft || n.tag === 'figure' ? 'soft' : undefined}
+      class={n.tag === 'h1' ? 'title' : n.tag === 'figure' ? 'soft' : classOf(n)}
+      data-of={n.of}
       role={n.tag === 'th' ? (n.scope === 'col' ? 'columnheader' : 'rowheader') : ROLE[n.tag]}
       scope={n.tag === 'th' ? n.scope : undefined}
       colSpan={n.cols > 1 ? n.cols : undefined}
@@ -62,8 +63,9 @@ function Node({ n, with: { links, places, first } }) {
   );
 }
 /* nodes: doc.reading of a report. inside: it stands in a page that has more than this, so it takes neither the focus nor the place. */
-export function Reading({ nodes, inside }) {
+export function Reading({ nodes: report, inside }) {
   const box = useRef(),
+    nodes = paged(report),
     places = placesOf(nodes),
     first = new Map();
   const walk = l =>

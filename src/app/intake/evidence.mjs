@@ -2,7 +2,7 @@
    Nothing here decides for a person. It puts the lines that belong together side by side, keeps those apart that speak of two counts, and says where a paper leaves it open. */
 
 /* These papers give a charge its first number. An information can give it another one. */
-const FIRST = [
+export const FIRST = [
     'complaint',
     'private_complaint',
     'mdj_docket',

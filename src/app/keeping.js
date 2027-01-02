@@ -281,7 +281,10 @@ export function openKeeping({ state, blank, paint, say }) {
     }
     if (state.trouble || was || r.erased || r.lost.length) toWindow();
     if (state.trouble && !was && !quiet) say('unsaved', r.full);
-    if (state.current !== before) settleScreen();
+    if (state.current !== before) {
+      settleScreen();
+      taken(before);
+    }
     if (state.current !== before || was || state.trouble) paint();
     return r.ok;
   }
@@ -318,6 +321,22 @@ export function openKeeping({ state, blank, paint, say }) {
     if (kept) say('orphan', erased);
     else if (open) say('gone', erased);
     settleScreen();
+  }
+  /* Another window took a charge or the whole offer out of the case on the screen. was: the case before that. A page or a sheet about it closes, so this says why, and it does not open again by itself when the charge comes back. Another offer in the place of the old one starts without the rows of what had left the old one. */
+  function taken(was) {
+    const c = state.current,
+      left = k => !!was[k] && !!c[k] && was[k].some(x => !c[k].some(y => y.uid === x.uid)),
+      stays = was.offer?.length && c.offer?.some(y => was.offer.some(x => x.uid === y.uid));
+    if (c.id !== was.id) return;
+    const other = !!was.offer && !stays && !(c.offer && !was.offer.length);
+    if (!(other || left('charges') || left('offer'))) return;
+    if (other) {
+      const { [c.id + '|offer']: old, ...rows } = state.held.rows || {};
+      state.held = { ...state.held, rows };
+    }
+    if (state.open?.uid && ![...c.charges, ...(c.offer || [])].some(x => x.uid === state.open.uid)) state.open = null;
+    if (other) say('offerTaken', !!c.offer);
+    else say('taken');
   }
   const busy = () => dirty.size > 0 || drops.size > 0 || !!patch || placed || clean || forgot;
   async function save() {
@@ -397,6 +416,7 @@ export function openKeeping({ state, blank, paint, say }) {
     if (disk.undone(t.held)) clean = true;
     if (t.erased) state.recents = [];
     settleScreen();
+    taken(before);
     if (dirty.size || clean || t.erased) persist();
     paint();
   }
@@ -650,8 +670,8 @@ export function openKeeping({ state, blank, paint, say }) {
     isKept,
     stored,
     isEmpty,
-    /* The same work, whatever window wrote it last. */
-    sameWork: (a, b) => same(content(pack(a)), content(pack(b))),
+    /* The same work: one case, one side of it and the same entries, whatever window wrote it last. Two cases can hold the same entries, and the two sides of one case are two reports. */
+    sameWork: (a, b) => a.id === b.id && a.side === b.side && same(content(pack(a)), content(pack(b))),
     find,
     put,
     touch,

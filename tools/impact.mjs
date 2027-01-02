@@ -82,7 +82,7 @@ export const CASES = {
     },
     now: '2027-03-03T16:00',
   },
-  /* An offense from before the guidelines this app holds, a count whose license step lies on a day of doubt, and a hearing under the new Rule 590. */
+  /* An offense from before the guidelines this app holds, a count whose license step lies on the Saturday on which Act 36 of 2026 starts, and a hearing under the new Rule 590. */
   'Days on both sides of a change in the law': {
     charges: [
       [98, { offenseDate: '2023-12-31' }],

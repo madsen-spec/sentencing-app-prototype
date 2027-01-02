@@ -13,9 +13,10 @@ const CHILD = 1189, // § 6301(a)(1)(ii), a course of conduct of a sexual nature
   BANK = 595,
   UNKNOWN = { offense: '2026-11-02', hearing: '2027-10-01' },
   KINDS = { short: 'Short report', full: 'Full report', client: 'Client summary' },
-  /* Six changes after the check, with the words that the app has for each. The first three lie inside 60 days. */
+  /* Six changes after the check, with the words that the app has for each. The first three lie inside 60 days.
+     Act 18 of 2026 starts on a Saturday or on the Monday after it. Which of the two is not settled, so the app names both days. */
   PASSED = [
-    ['2026-12-26', 'December 26, 2026', 'Police animals of the Office of Attorney General'],
+    ['2026-12-26', 'December 26 or December 28, 2026', 'Police animals of the Office of Attorney General'],
     ['2027-01-01', 'January 1, 2027', 'What the court must ask before a plea'],
     ['2027-01-20', 'January 20, 2027', 'Reports of child sexual abuse material and hazing'],
     ['2027-04-20', 'April 20, 2027', 'Child Victim Recovery Fee after a conviction'],

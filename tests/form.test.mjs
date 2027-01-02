@@ -357,6 +357,10 @@ test('a read, a change and the close: a changed count loses its line, and nothin
   job.change('county', '');
   job.change('dui', 'no');
   assert.deepEqual(job.s.more, {});
+  /* A date that was left out can stand there again, with other words beside it. */
+  job.be({ out: { urgent: ['2026-12-30'], next: ['2027-01-06'] } });
+  job.change('urgent', 'PFA 12/30/2026');
+  assert.deepEqual(job.s.more.out, { urgent: [], next: ['2027-01-06'] });
   job.close();
   assert.equal(job.s.answers, null);
   assert.equal(job.s.source, null);

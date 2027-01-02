@@ -1,8 +1,12 @@
-// The reader finds printed rows. Only a human picks a Colloquy catalog entry.
+// The reader finds printed rows. A line of the catalog goes in only with the box that a human ticks for its row.
 // No scoring or legal equivalence here. Keys are scoped to the source, group and physical page.
-import { changedBy } from './review.mjs';
-import { gradeOf, isListed, isNumbered, kindIn, paperName, papersOf } from './papers.mjs';
-import { outcomeOf } from './printed.mjs';
+import { FIELDS, changedBy } from './review.mjs';
+import { gradeOf, givesNumbers, isListed, isNumbered, kindIn, ownNumbers, paperName, twoIn } from './papers.mjs';
+import { ended, outcomeIn } from './outcomes.mjs';
+import { outcomeOf, outcomeWords } from './printed.mjs';
+import { pagesText } from './words.mjs';
+
+export { ended } from './outcomes.mjs';
 export const VERSION = '1.8.1';
 export const MAX_COUNTS = 40; // Pilot resource limit. Never truncate or approximate.
 export const keyOf = r => [r.group, r.evidence.page, r.id].join('/');
@@ -105,18 +109,67 @@ export const unmarked = row => {
   const m = /^\W*(?:criminal\s+)?(attempt|solicitation|conspiracy)(?:ed)?\b(?!\s+of\b)/i.exec(text(row.description));
   return !text(row.inchoate) && m ? m[1].toLowerCase() : '';
 };
-/* What a docket sheet writes beside a charge that waits, or that goes on to the Court of Common Pleas. It is still open. Anything else in that column may be its end. */
-const GOES_ON =
-  /^\W*(pending|((held|waived)( for)?|proceed(s|ed)?( to)?|bound over( for| to)?) (court|trial)|bound over)(\s*\([^()]*\))?\W*$/i;
-export const ended = v => !!text(v) && !GOES_ON.test(text(v));
 /* The outcome that the reading left at the end of the description, as it does with the last column of a docket sheet of the Court of Common Pleas. → { text, description: the words without it } or null */
 export const endingOf = r => {
   const o = !text(r.disposition) && r.evidence && outcomeOf(r);
   return o && o.description !== r.description ? o : null;
 };
-const endOf = r => text(r.disposition) || endingOf(r)?.text || '';
-/* Why a row cannot go into a case as it stands. hand: entering it anew by hand solves it, because the quantity is then the person's own. one: the quantity is one by the number of the row alone. open: the row says how the charge ended. */
-export function rowIssue(r) {
+/* The reader takes only the first line of a wrapped cell: “Held for” of “Held for Court.” */
+export const endOf = r =>
+  (text(r.disposition) && r.evidence ? outcomeOf(r).text : text(r.disposition)) || endingOf(r)?.text || '';
+/* who: the page, or the row where a person wrote these words. */
+export const endedAs = (words, who = 'page') => ({
+  text: `The ${who} says how this charge ended: “${words}.” Skip it, or add it as an open charge.`,
+  open: true,
+});
+const plain = v =>
+  text(v)
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .replace(/[.\s]+$/, '');
+/* “Withdrawn” and “withdrawn.” are one word. */
+export const alike = (a, b) => plain(a) === plain(b);
+/* “… as condition of ARD/conviction for DUI” is the end of a name, and no outcome. */
+const NAMED = /^ard\s*\/\s*conviction/i;
+/* The outcome at the end of the words of a charge, where they are not the words that were read. read: the row as it was read. */
+const lastWords = (row, read) => {
+  const l = text(row.description).split(/\s+/).slice(-5);
+  return text(row.description) === text(read?.description)
+    ? ''
+    : l.map((_, i) => outcomeIn(l.slice(i).join(' '))).find(w => w && !NAMED.test(w)) || '';
+};
+/* Whole words with one blank around each, so that a part of a word is never found. */
+const spaced = v => ` ${text(v).toLowerCase().replace(/\W+/g, ' ').trim()} `;
+/* The outcome at the end of a charge is still a word of the page: only the end of what was read is gone, the printed outcome still stands there whole, or the word was read and is no other outcome than the printed one. “Guilty Plea” is what is left of “Guilty Plea - Negotiated,” and “Withdrawn” of “Charge Withdrawn.” “Guilty” is not what is left of “Not Guilty.” */
+const stillPrinted = (row, read, printed, last) => {
+  const [now, was, end, word] = [row.description, read?.description, printed, last].map(spaced);
+  return (
+    was.startsWith(now) ||
+    (now.endsWith(end) && end.endsWith(word)) ||
+    (was.includes(word) && (!end.includes(word) || end.replace(/^ (case|charge) /, ' ').startsWith(word)))
+  );
+};
+/* What a person wrote over the outcome that was read, in the field for it or at the end of the words of the charge. printed: the outcome that was read. '' where they wrote no other one. The field can hold only the first line of what is printed, and that is no word of theirs. */
+export const writtenOver = (row, read, printed) => {
+  const own = text(row.disposition),
+    last = own ? '' : lastWords(row, read),
+    end = own || (stillPrinted(row, read, printed, last) ? '' : last);
+  /* A stroke that was read with it (“| Withdrawn”) and that they took away makes no other word. */
+  return spaced(end) === spaced(printed) || (own && own === text(read?.disposition)) ? '' : end.replace(/[.\s]+$/, '');
+};
+/* The words of a charge without the outcome at their end, the one that was read and the one that a person wrote there. A word like that in the charge itself stays, if it was read there. */
+export const withoutEnding = (row, read) => {
+  const rest = d => endingOf({ ...row, description: d, disposition: null })?.description.replace(/\s+\.$/, ''),
+    left = rest(row.description),
+    now = left ?? row.description,
+    end = lastWords({ description: now }, read),
+    was = spaced(rest(read?.description) ?? read?.description);
+  return end && (left === undefined || !was.includes(spaced(end)))
+    ? text(now).replace(/\s+/g, ' ').slice(0, -end.length).trim()
+    : now;
+};
+/* Why a row cannot go into a case as it stands. hand: entering it anew by hand solves it, because the quantity is then the person's own. one: the quantity is one by the number of the row alone. open: the row says how the charge ended. printed: the outcome that was read on the page. What a person wrote is no word of the page. */
+export function rowIssue(r, printed = endOf(r)) {
   if (r.provisional)
     return {
       text: 'The reader is not sure that this is a charge. If the page shows one, enter it by hand.',
@@ -126,11 +179,7 @@ export function rowIssue(r) {
     return {
       text: 'Write one word in the field for an attempt, a solicitation or a conspiracy, or skip this charge.',
     };
-  if (ended(endOf(r)))
-    return {
-      text: `The page says how this charge ended: “${endOf(r)}.” Skip it, or add it as an open charge.`,
-      open: true,
-    };
+  if (ended(endOf(r))) return alike(endOf(r), printed) ? endedAs(printed) : endedAs(endOf(r), 'row');
   if (r.counts != null && !QUANTITY.includes(r.quantity_basis) && !oneEach(r))
     return {
       text: 'The page prints no quantity for this charge. The 1 comes from its number alone.',
@@ -147,11 +196,12 @@ export function packetIssue(p, original) {
   if (!knownLists(p, original)) return 'The charges do not all belong to the lists that were read.';
   if (p.charges.some(r => !Number.isSafeInteger(r.counts) || r.counts <= 0))
     return 'The quantity of a charge is not known. Go back and enter it from the page. Nothing is added until every charge is settled.';
-  const held = p.charges.find(rowIssue);
+  const issueOf = r => rowIssue(r, endOf(original.charges.find(c => c.id === r.id) || {})),
+    held = p.charges.find(r => issueOf(r));
   if (held)
     return `Page ${held.evidence.page}, ${
       text(held.number) ? 'offense ' + text(held.number) : text(held.description) || 'a charge'
-    }: ${rowIssue(held).text}`;
+    }: ${issueOf(held).text}`;
   const total = p.charges.reduce((n, c) => n + c.counts, 0),
     sum = f => p.groups.reduce((n, g) => n + g[f], 0);
   if (
@@ -177,6 +227,41 @@ export function packetIssue(p, original) {
     )}. Skip one of them, or correct its number.`;
   return '';
 }
+/* Why the charges do not go into one case as they stand: their papers are of two cases, or may be, and nobody has said that they are of one. The last step shows it and buildBatch holds to it. x: the reading with what a person said about its papers (review.mjs, viewOf).
+   → { text, page: where it can be said that it is the same case, keep: a person can keep them together } or null */
+export function caseIssue(p, x) {
+  const o = twoIn(x, p.charges);
+  if (!o) return null;
+  if (o.torn) {
+    const [page] = o.torn.pages;
+    return { text: `Go back to page ${page} and say which case it is of.`, page };
+  }
+  const at = q => `the ${q.name} on ${pagesText(q.pages)}`,
+    { first, later, what, here, there, same } = o;
+  return {
+    text: [
+      `These charges ${o.sure ? 'are' : 'may be'} of two cases.`,
+      what
+        ? `The ${at(first).slice(4)} has the ${what} ${there}, and ${at(later)} has ${here}.`
+        : `Some come from ${at(first)}, and some from ${at(later)}.`,
+      same && `Both have the ${same.what} ${same.value}.`,
+      o.ask
+        ? `Skip those of one case, keep them together in this case, or go back to page ${o.ask} and say that it is the same case.`
+        : 'Skip those of one case, or keep them together in this case.',
+    ]
+      .filter(Boolean)
+      .join(' '),
+    page: o.ask,
+    keep: true,
+  };
+}
+/* What the answer “Keep them together in this case” was given to: the file, the charges as they stood, and what a person had said about the case of each paper. It holds for exactly this. */
+export const togetherAs = (p, digest, said = {}) =>
+  JSON.stringify([
+    digest,
+    p.charges.map(r => [keyOf(r), ...FIELDS.map(f => r[f] ?? null)]),
+    Object.entries(said).sort(([a], [b]) => (a < b ? -1 : 1)),
+  ]);
 const spanOf = row => {
   const m = /^([0-9]{1,6})(?:[-–]([0-9]{1,6}))?$/.exec(text(row.number));
   if (!m || Number(m[1]) < 1) return null;
@@ -218,7 +303,7 @@ function parts(value) {
   const m = norm(value).match(/^(\d+)(?:Pa\.C\.S\.|P\.S\.)§([0-9][0-9a-zA-Z.-]*)((?:\([a-zA-Z0-9.-]+\))*)$/);
   return m && [m[1], m[2], m[3]];
 }
-/* A docket sheet and a hearing notice print A1 where the list has (a)(1). They never print the parentheses, so there the letters and figures alone find the lines. On a complaint the parentheses count (writtenOtherwise). Either way a person picks the line and sees how the list writes it. */
+/* A docket sheet and a hearing notice print A1 where the list has (a)(1). They never print the parentheses, so there the letters and figures alone find the lines. On a complaint the parentheses count (writtenOtherwise). Either way a person sees how the list writes the line before they confirm it. */
 const unwritten = row => !!row.group && !isNumbered(row.group) && !/[()]/.test(text(row.subsection));
 /* begins(line): whether the list has figures for an attempt, a solicitation or a conspiracy on this line (lines.js). Without it no such charge finds a line. The few lines that are for nothing else have their own citation, such as “§ 2502 Inchoate”. */
 const ONLY = /\s+Inchoate$/;
@@ -248,6 +333,9 @@ export function optionsFor(row, list, begins = null) {
     );
   });
 }
+/* What a row has so far. Where one line alone fits and nobody chose another, that line stands chosen. It is written down with the box, and nothing goes in without it (readyRow). doubt: something that was read speaks for another line, so a person chooses. */
+export const withLine = (pick, options, doubt = false) =>
+  pick?.choice || doubt || options.length !== 1 ? pick : { ...pick, choice: String(options[0].id) };
 const sameSection = (row, list) => {
   const t = norm(row.title),
     s = norm(row.section);
@@ -330,19 +418,117 @@ export function sourceDate(s) {
     iso = y ? `${y.length === 2 ? '20' + y : y}-${two(m)}-${two(d)}` : value;
   return validDate(iso) ? iso : '';
 }
-/* ends: what another paper prints as the end of this charge. A person says that it is still open, or it does not go in. */
-export function readyRow(row, pick, options, ends = '') {
+/* Which counts of a charge a line of another paper stands for, from 1 on. The numbers of a range, “1-2”, show it. A charge with one number and a quantity shows it where that paper has one line for each count: they go in their order. null: the papers do not show it, so the line is about the whole charge. []: about a count that a person took out of the range.
+   own: the numbers of the charge as they stand, was: as they were read, n: its quantity. line: the numbers of the line, all: those of every line that the paper has for this charge. */
+export function countsOf({ own, was = own, n }, line, all) {
+  if (own.length === n && was.length > 1) {
+    const hit = line.filter(k => own.includes(k)).map(k => own.indexOf(k) + 1);
+    return hit.length ? hit : line.length && line.every(k => was.includes(k)) ? [] : null;
+  }
+  const order = [...new Set(all)].sort((a, b) => a - b);
+  return n > 1 && order.length === n && line.length ? line.map(k => order.indexOf(k) + 1) : null;
+}
+const each = n => Array.from({ length: n }, (_, i) => i + 1);
+/* The counts that no other paper calls ended, where the papers show that some of the others ended. [] where all of them did, or none, or where it is not shown. */
+export const openCounts = (contrary, n) => {
+  const gone = (contrary?.by || []).flatMap(l => l.units || each(n)),
+    left = each(n).filter(i => !gone.includes(i));
+  return left.length < n ? left : [];
+};
+/* The counts of a charge that go into the case: all, or only those that no paper calls ended, where the person chose that. */
+export const takenOf = (row, pick) => (pick?.open === true && pick.only) || each(row.counts || 0);
+/* What the answer “It is still open” was given to, as one value: the file, the line of the charge with everything it says, and each line of another paper that says it ended, with its page and its words. The answer holds for exactly this and for nothing that was read or corrected since. contrary: job.js, contrary. */
+export const boundTo = (row, digest, contrary) =>
+  contrary ? JSON.stringify([digest, keyOf(row), FIELDS.map(f => row[f] ?? null), contrary]) : '';
+/* Each contrary line has to be one that was read, on its page and with its words. An answer does not take the place of a source that is missing or that nobody could read. A sentence about a count can stand on another page than the line of that count. */
+const areRead = (lines, x) =>
+  Array.isArray(lines) &&
+  lines.length > 0 &&
+  lines.every(
+    o =>
+      ended(o.outcome) &&
+      x.charges.some(
+        r =>
+          r.id === o.row &&
+          (o.spoken
+            ? x.groups.some(g => g.group === o.group) && o.page >= 1 && o.page <= x.page_count
+            : r.group === o.group && r.evidence.page === o.page),
+      ),
+  );
+/* bound: what the answer has to rest on (boundTo), where another paper says that this charge ended. A person says that it is still open, or it does not go in. */
+export function readyRow(row, pick, options, bound = '') {
   return !!(
     pick?.ok === true &&
-    (!ends || pick.open === true) &&
+    (!bound || (pick.open === true && pick.to === bound)) &&
     validDate(pick.date) &&
     (!text(row.offense_date) || sourceDate(row.offense_date) === pick.date) &&
     options.some(e => String(e.id) === pick.choice)
   );
 }
+/* The first thing that a charge still needs: 'ends' (the answer whether it is still open), 'none' (the list has no line for it), 'line', 'day' or 'box'. '' exactly where readyRow is true. */
+export function lackOf(row, pick, options, bound = '') {
+  if (bound && !(pick?.open === true && pick.to === bound)) return 'ends';
+  if (!options.length) return 'none';
+  if (!options.some(e => String(e.id) === pick?.choice)) return 'line';
+  if (!validDate(text(row.offense_date) ? sourceDate(row.offense_date) : pick.date)) return 'day';
+  return readyRow(row, pick, options, bound) ? '' : 'box';
+}
+/* What stays with a charge that goes in as an open one although a page says that it ended: where the page says so, its words for it, the answer of the person and the day. The words are those of the page, and none where a person said that they were misread or wrote others. Nothing here says that a paper is an older version of another: that is another matter than what a court did with a charge. either: the line can stand for another charge just as well. */
+const traceOf = ({ group, page, row, outcome, either, misread }, on) => ({
+  group,
+  page,
+  row,
+  words: misread ? '' : outcomeWords(outcome),
+  ...(either && { either }),
+  answer: 'open',
+  on,
+});
+const sameAs = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null),
+  AT = ['page', 'line_start', 'line_end', 'box'];
+/* Whether what comes back from the reader is what a person checked, row by row, and what was read, page by page. Its lists are only those that still have a charge, so each is compared with the one of the same name. places: the other lines for each charge, as printedOn gives them. */
+const agrees = (p, { extraction: x, entries, checked_pages: pages }, places) => {
+  const entry = id => entries.find(e => e.id === id);
+  return (
+    (!pages || series(pages, p.page_count, 1)) &&
+    (!entries || entries.filter(e => e.status === 'checked').length === p.charges.length) &&
+    p.charges.every(r => {
+      const read = x.charges.find(y => y.id === r.id),
+        e = entries && entry(r.id);
+      return (
+        (!read || AT.every(k => sameAs(read.evidence[k], r.evidence[k]))) &&
+        (!entries ||
+          (e?.status === 'checked' &&
+            !read === !!e.added &&
+            e.group === r.group &&
+            e.page === r.evidence.page &&
+            FIELDS.every(f => sameAs(e.values[f], r[f])))) &&
+        (places[r.id]?.also || []).every(o =>
+          x.charges.some(
+            q =>
+              q.id === o.row &&
+              q.group === o.group &&
+              q.evidence.page === o.page &&
+              entries &&
+              entry(q.id)?.status === 'excluded',
+          ),
+        )
+      );
+    }) &&
+    p.pages.every((v, i) => v.references === undefined || sameAs(v.references, x.pages[i].references)) &&
+    p.groups.every(g => {
+      const read = x.groups.find(y => y.group === g.group);
+      return !read || g.references === undefined || sameAs(g.references, read.references);
+    })
+  );
+};
 /* runtime: how the reader was run (src/reader/about.mjs), so a count never claims more than what read it. */
-/* ends: { row: what another paper prints as its end }. */
+/* ends: { row: what other papers print as its end, as job.contrary() gives it }. An answer to them is in choices: open, to (boundTo) and on, the day it was given. only: the open counts, where the person leaves the others out (openCounts). */
+/* opened: { row: { group, page, row, outcome, on } }, the charges whose own line prints an outcome and that a person added as open ones, with the day (job.js, openedBy). */
+/* places: { row: { also, days } }, where else the same charge is printed and which pages print a day for it, each with the counts that it is about (job.js, printedOn). The case keeps the places without a docket number, a tracking number or a name. */
+/* noted: { page: the numbers of another case that it only mentions } (printed.mjs, notedIn). The check and the last step do not count them, so they do not count here either. */
+/* said: what a person said about the case of each paper. together: { to, on }, the answer that charges of two cases stay together, what it was given to (togetherAs) and the day. */
 /* origins: { entered: read }, the rows that were entered by hand in the place of one that was read. */
+/* numbered: the rows of a later paper that took the place of a count of the paper that gives the numbers, and keep their own number (papers.mjs, keepsNumber). */
 /* manifest: which photo or file each page came from (queue.js), so a second import of the same photos is known even when they were cut or turned otherwise. */
 export function buildBatch({
   projection: p,
@@ -356,7 +542,13 @@ export function buildBatch({
   manifest,
   origins = {},
   ends = {},
+  opened = {},
   begins = null,
+  places = {},
+  said = {},
+  noted = {},
+  together = null,
+  numbered = [],
 }) {
   confirmProjection(p, digest);
   const original = review?.extraction;
@@ -372,14 +564,29 @@ export function buildBatch({
     problem('Confirm the person, the case and the attorney’s review first.');
   const issue = packetIssue(p, original);
   if (issue) problem(issue);
+  const two = caseIssue(p, { ...ownNumbers(original, noted), said }),
+    kept = !!two?.keep && !!together && together.to === togetherAs(p, digest, said) && validDate(together.on);
+  if (two && !kept) problem(two.text);
   const batch = [],
-    first = papersOf(original)[0]?.group;
+    first = givesNumbers(original, p.charges);
   for (const row of p.charges) {
     const pick = choices[keyOf(row)],
-      options = optionsFor(row, catalog, begins);
-    if (ends[row.id] && pick?.open !== true)
+      options = optionsFor(row, catalog, begins),
+      contrary = ends[row.id],
+      bound = boundTo(row, digest, contrary),
+      own = opened[row.id];
+    if (bound && pick?.open !== true)
       problem('Another page says how a charge ended. Say that it is still open, or skip it.');
-    if (!readyRow(row, pick, options, ends[row.id]))
+    /* Also where nothing says so any more: then the answer was given to something that has changed. */
+    if (pick?.open === true && (pick.to !== bound || !validDate(pick.on)))
+      problem(
+        'What the pages say about a charge has changed since you answered that it is still open. Read it and answer again.',
+      );
+    if (pick?.open && pick.only && pick.only.join() !== openCounts(contrary, row.counts).join())
+      problem('The counts of a charge that are still open have changed. Read what the pages say and answer again.');
+    if ((bound && !areRead(contrary.by, original)) || (own && !(areRead([own], original) && validDate(own.on))))
+      problem('The page that says how a charge ended was not read. Nothing was added.');
+    if (!readyRow(row, pick, options, bound))
       problem('Every charge requires a supported line, verified date and count confirmation.');
     const selected = options.find(e => String(e.id) === pick.choice),
       origin = origins[row.id],
@@ -387,8 +594,15 @@ export function buildBatch({
       /* The reader calls every field of a row entered by hand a change. Only those that differ from its own reading are. */
       edits = origin && read ? changedBy(read, { values: row }) : p.review.decisions[row.id].changed_fields || [],
       from =
-        manifest?.length === p.page_count ? manifest[row.evidence.page - 1] : manifest?.length === 1 && manifest[0];
-    for (let i = 1; i <= row.counts; i++) {
+        manifest?.length === p.page_count ? manifest[row.evidence.page - 1] : manifest?.length === 1 && manifest[0],
+      { also = [], days = [] } = places[row.id] || {};
+    for (const i of takenOf(row, pick)) {
+      /* Each count keeps only the lines that are about it. */
+      const mine = l => l.filter(o => !o.units || o.units.includes(i)),
+        said = bound ? mine(contrary.by) : [],
+        lines = mine(also),
+        /* A day that no page prints for this count was entered by a person, in the last step or in the field of the row, and then no page is named. */
+        dayPage = mine(days).find(d => d.day === pick.date)?.page;
       batch.push({
         id: selected.id,
         date: pick.date,
@@ -403,9 +617,23 @@ export function buildBatch({
           number: row.number,
           unit: i,
           quantity: row.counts,
-          /* Found on another paper than the one that gives the numbers, so its own number is no number of the case. */
-          ...(first && row.group !== first && { apart: true }),
+          /* Found on another paper than the one that gives the numbers, so its own number is no number of the case. Not so a count that took the place of one there. */
+          ...(first && row.group !== first && !numbered.includes(row.id) && { apart: true }),
           ...(formOf(row) && { form: formOf(row) }),
+          ...(lines.length && {
+            also: lines.map(({ group, page, row, number, either }) => ({
+              group,
+              page,
+              row,
+              number,
+              ...(either && { either }),
+            })),
+          }),
+          ...(dayPage && { dayFrom: { page: dayPage } }),
+          ...(kept && { cases: { answer: 'kept together', on: together.on } }),
+          ...((own || said.length > 0) && {
+            contrary: [...(own ? [traceOf(own, own.on)] : []), ...said.map(o => traceOf(o, pick.on))],
+          }),
           ...(runtime && { runtime }),
           ...(from && {
             from: from.from,
@@ -422,5 +650,7 @@ export function buildBatch({
       });
     }
   }
+  if (!agrees(p, review, places))
+    problem('What was checked and what was read do not fit together. Nothing was added. Read the pages again.');
   return batch;
 }

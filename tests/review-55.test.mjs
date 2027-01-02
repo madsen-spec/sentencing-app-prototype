@@ -190,28 +190,29 @@ test('homicide by vehicle with a prior DUI: a conviction settles it, and no matt
 });
 
 /* ---- 4. the condition for the refusal penalties ---- */
-const CAUTION =
-  'Highest-tier figures assume the refusal circumstances specified in § 3804(c); the grading clauses use different wording.';
-test('refused testing: the caution on § 3804(c) stands with every refusal line, in the words the calculator keeps', async () => {
-  for (const [id, day, h] of [
-    [REFUSED, '2026-08-12', NONE],
-    [1947, '2026-08-12', undefined],
-    [AFTER_REFUSED, '2026-08-12', undefined],
-    [AFTER_REFUSED_OLD, '2026-03-04', undefined],
+/* The app asks now which test was refused and whether the refusal is admitted or found, so the note no longer says that the figures assume it. Without the answers it says what is missing. */
+const CAUTION = clause =>
+  `The minimum and the fine of § 3804(c)(${clause}) cover a refused breath test, and a refused blood test under a valid search warrant, once the refusal is admitted or found. Missing: which test was refused, and whether the refusal is admitted or found. Without them the penalty of § 3804(a) is used, and it stands beside these figures.`;
+test('refused testing: the caution on § 3804(c) stands with every refusal line, and says what is missing', async () => {
+  for (const [id, day, h, clause] of [
+    [REFUSED, '2026-08-12', NONE, 1],
+    [1947, '2026-08-12', undefined, 2],
+    [AFTER_REFUSED, '2026-08-12', undefined, 2],
+    [AFTER_REFUSED_OLD, '2026-03-04', undefined, 2],
   ]) {
     const s = one(id, day, h),
-      n = notes(s).filter(n => n.text === CAUTION);
+      n = notes(s).filter(n => n.text === CAUTION(clause));
     assert.equal(n.length, 1, `line ${id}`);
     assert.ok(n[0].key && !n[0].stop, `line ${id}: Court view`);
-    assert.equal(n[0].cite, '75 Pa.C.S. §§ 3803–3804');
+    assert.match(n[0].cite, /^75 Pa\.C\.S\. §§ 3803, 3804; Commonwealth v\. Monarch, 200 A\.3d 51 \(Pa\. 2019\)/);
   }
   const said = await everywhere(one(REFUSED, '2026-08-12', NONE));
-  for (const k of READ) assert.ok(said[k].includes(CAUTION), k);
+  for (const k of READ) assert.ok(said[k].includes(CAUTION(1)), k);
   plainOnly(said);
 });
 test('refused testing: a DUI line without a refusal has no such caution', () => {
   for (const id of [A1, C1, C2, AFTER])
-    assert.ok(!notes(one(id, '2026-08-12', NONE)).some(n => /Highest-tier/.test(n.text)), String(id));
+    assert.ok(!notes(one(id, '2026-08-12', NONE)).some(n => /refused breath test/.test(n.text)), String(id));
 });
 
 /* ---- 5. a day of sentence that nobody entered ---- */

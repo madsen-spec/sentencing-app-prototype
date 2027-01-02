@@ -21,11 +21,11 @@ const [W, H] = form.page,
     return [x, y, Math.max(...l.map(b => b[0] + b[2])) + pad - x, Math.max(...l.map(b => b[1] + b[3])) + pad - y];
   },
   TIPS = {
-    '01': 'The days of the plea hearing and the sentencing go into the case. On the last page you can add the arrest, the county and the charging paper. The rest stays in the interview.',
+    '01': 'The days of the plea hearing and the sentencing go into the case. The arrest and the next event go in as reminders to check. On the last page you can add the county and the charging paper. The rest stays in the interview.',
     '02': 'Keep the filed number, the citation and the grade as the papers have them. The same letter means the same event.',
     '03': 'The score goes into the case as assumed. Earlier matters stay in the interview until counsel has checked the record.',
     '04': 'A yes or no about work, license, guns, citizenship, custody or an order goes into the case. It is kept with the case and can show in a report. A blank answer is not a no. Press an answer again to clear it.',
-    '05': 'These notes stay in the interview. No deadline starts from them.',
+    '05': 'These notes stay in the interview. On the last page their dates can go into the case as reminders.',
   },
   ASKS = [
     ['yes', 'Yes'],

@@ -13,14 +13,15 @@ import {
   passedSince,
   ruleMark,
   spanOf,
+  startOf,
 } from '../engine/currency.mjs';
 import { dayOf, dayWords, noDay, nowHere, realDay } from '../engine/calendar.mjs';
-import { mattersOf } from '../engine/dui-priors.mjs';
-import { convictionsOf, dated } from '../engine/history.mjs';
+import { enteredMatters, mattersOf } from '../engine/dui-priors.mjs';
+import { asksDay, convictionsOf, dated } from '../engine/history.mjs';
 import { endsOf, entry } from '../engine/index.mjs';
 import { idOf } from '../engine/registry.mjs';
 import { isOwn } from '../engine/unlisted.mjs';
-import { idsOf, isOut } from './counts.js';
+import { idsOf, isOut, outcomeOf } from './counts.js';
 import { NEITHER, heldBy, isHeld } from './misfit.js';
 import plain from '../../content/plain.json';
 
@@ -75,30 +76,73 @@ export const daysOf = (facts, about = {}) => ({
 });
 /* The last day that an offense can have: today. The clock of a device can stand on an earlier day than the check of this copy (noticesFor). Then the day of the check counts, so an offense before it is never taken for one that is still to come. */
 const lastDay = state => [todayOf(state), checked || ''].sort()[1];
-/* The days in a case that an offense in it mostly comes before: the arrest, the plea hearing, the plea or verdict and sentencing. Of several of one kind the last one counts, because the offense can belong to it. counts: the charges it was for, where somebody said so. The same charge as filed and in the offer has one number. */
+/* The days in a case that an offense in it mostly comes before: the arrest, the plea hearing, the plea or verdict and sentencing. Of several of one kind the last one counts, because the offense can belong to it. A plea or a sentence that names the charge was for that charge, so it counts by itself, whatever came later. So does one that can only have been for this charge, or that every charge it can have been for comes after (boundTo). counts: the charges it was for, where somebody said so. The same charge as filed and in the offer has one number. */
 const AFTER = [
-  ['arrest', 'the arrest'],
-  ['hearing', 'the plea hearing'],
-  ['conviction', 'the plea or verdict'],
-  ['sentence', 'sentencing'],
-];
+    ['arrest', 'the arrest'],
+    ['hearing', 'the plea hearing'],
+    ['conviction', 'the plea or verdict'],
+    ['sentence', 'sentencing'],
+  ],
+  /* What an entry with charges of its own says about a day of the whole case, which names none. */
+  NAMED_BY = { hearing: 'conviction', sentence: 'sentence' },
+  /* Every charge on both sides under its number. */
+  numbered = state =>
+    [state.charges, state.offer].flatMap(l => idsOf(l).map((n, i) => ({ n, uid: l[i].uid, charge: l[i] }))),
+  isSeveral = sides => new Set(sides.map(x => x.n)).size > 1,
+  /* The charges that a plea hearing, a plea, a verdict or a sentence was for or can have been for. Nobody is sentenced on a charge that was withdrawn or ended in an acquittal, and there is no plea or verdict on one that was withdrawn. */
+  canBeFor = (sides, { kind, counts }) =>
+    sides.filter(({ uid, charge }) =>
+      counts ? counts.includes(uid) : kind === 'sentence' ? !isOut(charge) : outcomeOf(charge) !== 'withdrawn',
+    ),
+  /* A day that names no charge was for one of them all the same. Where only one is left, or the offense of each comes after that day, the two days contradict each other whatever came later. → the charges that it counts for, or null */
+  boundTo = (state, sides, x) => {
+    const l = canBeFor(sides, x),
+      whole = (state.dates || {}).offense || '',
+      comesAfter = ({ charge: c }) => {
+        const d = (c.facts || {}).offenseDate || whole;
+        return !!d && !noDay(d) && dayOf(d) > x.day;
+      };
+    return l.length && (!isSeveral(l) || l.every(comesAfter)) ? l.map(y => y.uid) : null;
+  };
 function lastDays(state) {
   const dates = state.dates || {},
-    sides = [state.charges, state.offer].flatMap(l => idsOf(l).map((n, i) => ({ n, uid: l[i].uid }))),
+    sides = numbered(state),
     /* Every charge that carries the number of a named one. */
     named = l => {
       const at = new Set(sides.filter(x => l.includes(x.uid)).map(x => x.n));
       return sides.filter(x => at.has(x.n)).map(x => x.uid);
-    };
-  return [
-    ...(state.events || []).map(e => ({
+    },
+    several = isSeveral(sides),
+    entered = (state.events || []).map(e => ({
       kind: e.kind,
       day: dayOf(realDay(e.at)),
       ...((e.counts || []).length && { counts: named(e.counts) }),
     })),
-    { kind: 'hearing', day: dayOf(realDay(dates.hearing)) },
-    { kind: 'sentence', day: dayOf(realDay(dates.sentencing)) },
-  ].filter(x => x.day && AFTER.some(([k]) => k === x.kind));
+    /* The plea hearing and sentencing are entered once for the whole case. Where an entry of the same day names its charges, the day was for those. */
+    whole = (kind, entry) => {
+      const day = dayOf(realDay(entry)),
+        same = entered.filter(x => x.kind === NAMED_BY[kind] && x.day === day);
+      return {
+        kind,
+        day,
+        ...(same.length && same.every(x => x.counts) && { counts: same.flatMap(x => x.counts) }),
+      };
+    };
+  const all = [...entered, whole('hearing', dates.hearing), whole('sentence', dates.sentencing)].filter(
+    x => x.day && AFTER.some(([k]) => k === x.kind),
+  );
+  return all.map(x => {
+    /* Alone it is the last one of its kind, and counts in any case. */
+    const beside = !x.counts && holds(x) && all.some(y => y.kind === x.kind && y.day !== x.day),
+      must = beside && boundTo(state, sides, x);
+    return {
+      ...x,
+      /* open: the day can have been for another charge than the one it is held against, and nobody has said so. */
+      ...(several && !x.counts && { open: true }),
+      /* must: the charges that it counts for whatever came later. */
+      ...(must && { must }),
+    };
+  });
 }
 /* The part of the case that these days come from. A key stands only where it holds something, so a case without it reads as before. */
 export const datesFor = state => {
@@ -115,17 +159,40 @@ export const datesFor = state => {
 };
 /* The day of an offense is never still to come. A hearing can be. */
 export const isToCome = (day, today) => !!today && !!day && !noDay(day) && dayOf(day) > today;
-/* The days of the case that the day of an offense comes after, always in the same order. It can be right, for another offense, so nothing is held back for it. → [{ what, day }] */
-function passedBy(day, last, uid) {
-  if (!day || noDay(day)) return [];
-  return AFTER.flatMap(([kind, what]) => {
-    const l = (last || [])
-        .filter(x => x.kind === kind && (!x.counts || x.counts.includes(uid)))
-        .map(x => x.day)
-        .sort(),
-      end = l[l.length - 1];
-    return end && end < dayOf(day) ? [{ what, day: end }] : [];
-  });
+/* The day of each kind that an offense of this charge comes before: the first one that names the charge or has to be for it, or else the last one. Always in the same order. → [{ kind, what, day, open }] */
+const endsFor = (last, uid) =>
+    AFTER.flatMap(([kind, what]) => {
+      const l = (last || [])
+          .filter(x => x.kind === kind && (!x.counts || x.counts.includes(uid)))
+          .sort((a, b) => (a.day < b.day ? -1 : 1)),
+        end = l.find(x => x.counts || (x.must || []).includes(uid)) || l[l.length - 1];
+      return end ? [{ kind, what, day: end.day, open: !!end.open }] : [];
+    }),
+  /* The ones that the day of an offense comes after. */
+  passedBy = (day, last, uid) => (!day || noDay(day) ? [] : endsFor(last, uid).filter(x => x.day < dayOf(day)));
+/* No offense comes after its own plea hearing, plea, verdict or sentencing, so one of the two days is wrong and the charge has no figure until it is corrected. An arrest can have been for another offense, so it only brings a warning. */
+const holds = x => x.kind !== AFTER[0][0],
+  offenseOf = (facts, about) => (facts && facts.offenseDate) || about.offense || '';
+/* The days that the day of this offense cannot come after, or null. uid: the charge. It goes into every key under which a result is kept, because an entry can name one charge and not its twin. */
+export function orderOf(facts, about, uid) {
+  const day = offenseOf(facts, about),
+    l = isToCome(day, about.today) ? [] : passedBy(day, about.last, uid);
+  return l.some(holds) ? l : null;
+}
+/* The days that can have been for this charge, though a later one of their kind counts for it because none of them names a charge. */
+export const untiedFor = (last, uid) =>
+  endsFor(last, uid)
+    .filter(x => holds(x) && x.open)
+    .flatMap(end =>
+      last.filter(x => x.kind === end.kind && x.open && x.day < end.day).map(x => ({ ...x, what: end.what })),
+    );
+/* The last day that the offense of a charge can have while nobody has entered one: today, or its own plea or sentence, whichever comes first. → { day }, with what it is (endsFor) where it is not today, or null where today is not known. */
+export function latestDay(about, uid) {
+  if (!about.today) return null;
+  const [end] = endsFor(about.last, uid)
+    .filter(holds)
+    .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.open - b.open));
+  return end && end.day < about.today ? end : { day: about.today };
 }
 /* “the arrest on March 1, 2026 and sentencing on June 1, 2026. Check the days on the court papers.” */
 const passedWords = l => {
@@ -137,10 +204,56 @@ const passedWords = l => {
       : 'Check the days on the court papers.'
   }`;
 };
-/* The warning that goes with a charge, or nothing. figures: the charge has some. They stay, and the note says which day they use. */
+/* Why the entry for the day of one charge cannot be right, read from a case as it is stored, without working out a figure: 'bad' for an entry that is no day, 'early' for one that is still to come, 'order' for one after its own plea or sentence, or ''. */
+export function wrongDay(state, c) {
+  const about = { offense: (state.dates || {}).offense || '', ...datesFor(state) },
+    day = offenseOf(c.facts, about);
+  return noDay(day) ? 'bad' : isToCome(day, about.today) ? 'early' : orderOf(c.facts, about, c.uid) ? 'order' : '';
+}
+/* The days of a plea or a sentence that the offense of some charge comes after. In a case with several charges such a day can have been for another one, so the form asks for which (Days.jsx). held: the days that hold a charge without a day of its own, or that do not fit another day (model.js, daysThatHold), for which the form asks too. kind: the event that keeps the answer. marked: the numbers of its charges. dated: an offense comes after it. late: a plea or a verdict after sentencing. passed: while no charge is named, a later day counts instead. → [{ kind, what, day, marked, dated }] */
+export function resultDays(state, held = []) {
+  const sides = numbered(state),
+    { today, last = [] } = datesFor(state),
+    about = { offense: (state.dates || {}).offense },
+    days = sides
+      .map(x => offenseOf(x.charge.facts, about))
+      .filter(d => d && !noDay(d) && !isToCome(d, today))
+      .map(dayOf),
+    rows = new Map();
+  if (!isSeveral(sides)) return [];
+  AFTER.filter(([kind]) => holds({ kind })).forEach(([kind, what]) =>
+    last
+      .filter(x => x.kind === kind)
+      .map(x => ({
+        ...x,
+        dated: days.some(d => d > x.day),
+        asks: held.filter(h => h.kind === kind && h.day === x.day),
+      }))
+      .filter(x => x.dated || x.asks.length)
+      .forEach(x => {
+        const by = NAMED_BY[kind] || kind,
+          key = x.day + by,
+          row = rows.get(key) || { kind: by, what, day: x.day, dated: x.dated, uids: [] };
+        if (x.asks.some(h => h.late)) row.late = true;
+        /* A plea hearing and a plea on one day share a row, and each of them has to give way. */
+        if (!last.some(y => y.kind === kind && y.day > x.day) || boundTo(state, sides, { kind, day: x.day }))
+          row.stays = true;
+        row.uids.push(...(x.counts || []));
+        rows.set(key, row);
+      }),
+  );
+  return [...rows.values()]
+    .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
+    .map(({ uids, stays, ...x }) => ({
+      ...x,
+      ...(!stays && { passed: true }),
+      marked: [...new Set(sides.filter(y => uids.includes(y.uid)).map(y => y.n))],
+    }));
+}
+/* The warning for an offense after the arrest, or nothing. figures: the charge has some. They stay, and the note says which day they use. A charge that is held says it in the words in place of its figures (closedBy). */
 export function passedNote(facts, about, uid, figures) {
-  const day = (facts && facts.offenseDate) || about.offense || '',
-    l = isToCome(day, about.today) ? [] : passedBy(day, about.last, uid);
+  const day = offenseOf(facts, about),
+    l = isToCome(day, about.today) || orderOf(facts, about, uid) ? [] : passedBy(day, about.last, uid);
   return l.length
     ? {
         what: l.map(x => x.what),
@@ -167,7 +280,13 @@ export function dayCheck(day, state, uid) {
     by = new Map((on.length ? on : ['']).flatMap(u => passedBy(day, last, u)).map(x => [x.what + x.day, x])),
     place = x => AFTER.findIndex(([, what]) => what === x.what) + x.day,
     l = [...by.values()].sort((a, b) => (place(a) < place(b) ? -1 : 1));
-  return l.length ? { text: `This day is after ${passedWords(l)}` } : null;
+  return l.length
+    ? {
+        text: `This day is after ${passedWords(l)}${
+          l.some(holds) ? ' No figure is shown until one of them is corrected.' : ''
+        }`,
+      }
+    : null;
 }
 
 /* ---- the listing of a count ---- */
@@ -183,10 +302,10 @@ const countOf = (row, about, rules = []) => ({
   days: daysOf(row.facts, about),
 });
 const NOTHING = 'This app shows no score, range, maximum or consequences for this charge.';
-const from = c => `${ONE[c.event]} from ${day(c.date)} on`,
+const from = c => `${ONE[c.event]} from ${startOf(c)} on`,
   changed = (c, m) => (m.late || c.date <= checked ? 'changed' : 'changes');
 /* “Bank work after a conviction: the law changed on October 1, 2024, by the day of the plea or verdict.” */
-const turnOf = (c, m) => `${c.title}: the law ${changed(c, m)} on ${day(c.date)}, by ${DAY_OF[c.event]}.`;
+const turnOf = (c, m) => `${c.title}: the law ${changed(c, m)} on ${startOf(c)}, by ${DAY_OF[c.event]}.`;
 /* What stands where this copy cannot give the answer: a later text that it does not hold, a copy that is too old, a look for updates that failed [E04]. The second is for the copy as a whole. */
 export const LAW_OPEN = 'Current law needs review for this issue. No final answer here.',
   COPY_OPEN = 'Current law needs review. No final answer here.';
@@ -200,7 +319,16 @@ const ODD_DAY = 'its offense date is not a day on the calendar',
   TO_COME = 'its offense date is still to come',
   REST = 'Check the original document. No range or total that depends on this date is available.',
   WAITS = `an invalid offense date. ${REST}`,
-  WAITS_TOO = `an offense date that is still to come. ${REST}`;
+  WAITS_TOO = `an offense date that is still to come. ${REST}`,
+  /* The day that holds a charge can have been for another one. Where that can be said. */
+  wayOut = l => {
+    const x = l.filter(y => holds(y) && y.open).pop();
+    return x
+      ? ` If ${x.what} on ${dayWords(
+          x.day,
+        )} was for another charge, name that charge under “Dates and earlier convictions.”`
+      : '';
+  };
 /* toCome: it is a day on the calendar, after today. */
 function oddDay(entry, own, toCome) {
   const { cite, url } = changeOf('eighth-edition').authority[0];
@@ -217,14 +345,71 @@ function oddDay(entry, own, toCome) {
     url,
   };
 }
+/* The entry is a day, but it lies after a day that every offense comes before. Either of them can be the wrong one. */
+function wrongOrder(entry, l) {
+  const { cite, url } = changeOf('eighth-edition').authority[0],
+    { what } = l.filter(holds).pop();
+  return {
+    closed: true,
+    odd: true,
+    after: l,
+    /* Of several days the last one that holds the charge, for a place without much room. */
+    behind: what,
+    state: 'odd',
+    stop: 'Offense date after ' + what,
+    text: `The day of the offense, ${dayWords(dayOf(entry))}, is after ${passedWords(
+      l,
+    )} No range or total that depends on this date is available until one of the days is corrected.${wayOut(l)}`,
+    cite,
+    url,
+  };
+}
+/* The same for a DUI line that fits the earlier matters on no day up to its plea or its sentence (engine/dui-lines.mjs, never). Where that day can have been for another charge, it is the last one only if it was for this charge, and the way out stands beside it. */
+export const endWords = end =>
+  end.what
+    ? {
+        last: `the last day it can have${end.open ? ` if ${end.what} on that day was for this charge` : ''}`,
+        way: wayOut([end]),
+      }
+    : null;
+/* No day is entered, and none could be right: the plea or the sentence of the charge comes before the first day that its figures are for (from), and no offense comes after its own plea. end: latestDay(). */
+const beforeAny = ({ what, day, from }) => [`${what} on ${dayWords(day)}`, `offenses from ${dayWords(from)} on`];
+export function noDayFits(row, end, from) {
+  const line = lineOf(row),
+    began = known().changes.find(c => c.event === 'offense' && c.date === from && c.at.has(line)),
+    { cite, url } = (began || changeOf('eighth-edition')).authority[0],
+    unfit = { ...end, from },
+    [plea, offenses] = beforeAny(unfit);
+  return {
+    closed: true,
+    state: 'fit',
+    unfit,
+    stop: 'Offense date not entered',
+    text: `No day is entered for this offense. It cannot come after ${plea}, and the figures here are for ${offenses}. ${NOTHING} Check the days on the court papers, and enter the day of the offense.${wayOut(
+      [end],
+    )}`,
+    /* Beside what an earlier version showed for the charge (saved.js). */
+    never: `through ${dayWords(end.day)}`,
+    cite,
+    url,
+  };
+}
+export const isUnfit = v => !!(v.row.none && v.row.none.unfit);
 export const isOdd = v => !!(v.row.none && v.row.none.odd);
 /* The entry is a day, but one that no offense can have yet. */
 export const isEarly = v => isOdd(v) && !!v.row.none.toCome;
-/* A count that this app must not calculate: the entry for its day is no day or one that is still to come, the offense is older than the guidelines it holds, the listing was not in force on that day, or the law of that day is not in this copy. */
-export function closedBy(row, about) {
+/* The entry is a day, but the offense would come after its own plea or sentence. */
+export const isAfter = v => isOdd(v) && !!v.row.none.after;
+/* “sentencing on September 30, 2026. Check the days on the court papers.” */
+export const behindWords = v => passedWords(v.row.none.after);
+/* The entry is no day at all. */
+export const isNoDay = v => isOdd(v) && !isEarly(v) && !isAfter(v);
+/* A count that this app must not calculate: the entry for its day is no day, one that is still to come or one after its own plea or sentence, the offense is older than the guidelines it holds, the listing was not in force on that day, or the law of that day is not in this copy. */
+export function closedBy(row, about, order) {
   const f = countOf(row, about);
   const toCome = isToCome(f.days.offense, about.today);
   if (toCome || noDay(f.days.offense)) return oddDay(f.days.offense, f.days.offense !== about.offense, toCome);
+  if (order) return wrongOrder(f.days.offense, order);
   const c = ofCount(f, about.late);
   if (!c.closed) return null;
   const own = { closed: true, state: c.figures };
@@ -272,20 +457,43 @@ export function closedBy(row, about) {
     url: m.change.authority[0].url,
   };
 }
+/* The figures of a charge turn on a choice that is still open (choice.js). about.wait: the sentence that says which. It stands wherever the reason of another closed charge would. */
+export const waitingBy = ({ wait }) => (wait ? { closed: true, choice: true, stop: wait, text: wait } : null);
+export const isWaiting = v => !!(v.row.none && v.row.none.choice);
 const earlier = c => c.was || `This is the law for ${from(c)}. What applied before that day is not in this app.`;
 /* The case-wide sentence about the counts that were closed. */
 export const isClosed = v => !!(v.row.none && v.row.none.closed);
-/* The law for its day is not in this copy, so neither the figures nor the rules can be shown. A count whose line and history do not fit has its law here, and only its figures wait (misfit.js). */
-export const lacksLaw = v => isClosed(v) && !isHeld(v);
+/* The law for its day is not in this copy, so neither the figures nor the rules can be shown. A count whose line and history do not fit has its law here, and only its figures wait (misfit.js). So does one that waits for a choice. */
+export const lacksLaw = v => isClosed(v) && !isHeld(v) && !isWaiting(v);
 export const closedNotes = (views, name) =>
   [
-    [v => isOdd(v) && !isEarly(v), many => `${many ? 'have' : 'has'} ${WAITS}`],
+    [isNoDay, many => `${many ? 'have' : 'has'} ${WAITS}`],
     [isEarly, many => `${many ? 'have' : 'has'} ${WAITS_TOO}`],
+    /* One sentence for the charges that the same days hold. */
+    ...[...new Map(views.filter(isAfter).map(v => [behindWords(v), v.row.none.after]))].map(([days, l]) => [
+      v => isAfter(v) && behindWords(v) === days,
+      many =>
+        `${
+          many ? 'have offense dates that are' : 'has an offense date that is'
+        } after ${days} No range or total that depends on this date is available.`,
+      wayOut(l),
+    ]),
+    /* No day is entered, so the words name the plea or the sentence that leaves none. */
+    ...[...new Map(views.filter(isUnfit).map(v => [beforeAny(v.row.none.unfit).join(), v.row.none.unfit]))].map(
+      ([days, end]) => [
+        v => isUnfit(v) && beforeAny(v.row.none.unfit).join() === days,
+        many =>
+          `${many ? 'have' : 'has'} no offense date. ${many ? 'They' : 'It'} cannot come after ${
+            beforeAny(end)[0]
+          }, and the figures here are for ${beforeAny(end)[1]}.`,
+        wayOut([end]),
+      ],
+    ),
     [
-      v => lacksLaw(v) && !isOdd(v),
+      v => lacksLaw(v) && !isOdd(v) && !isUnfit(v),
       many => `${many ? 'are' : 'is'} not calculated, because of the day of the offense.`,
     ],
-  ].flatMap(([is, words]) => {
+  ].flatMap(([is, words, more = '']) => {
     const shut = views.filter(is);
     if (!shut.length) return [];
     const ids = name(shut.map(v => v.id)),
@@ -299,7 +507,7 @@ export const closedNotes = (views, name) =>
       stop: true,
       key: true,
       closed: true,
-      text: `${ids.charAt(0).toUpperCase() + ids.slice(1)} ${words(many)}${rest}`,
+      text: `${ids.charAt(0).toUpperCase() + ids.slice(1)} ${words(many)}${rest}${more}`,
       cite: shut[0].row.none.cite,
       url: shut[0].row.none.url,
     };
@@ -323,20 +531,39 @@ const DATED = [
   ON_COUNT = [
     ['released', 'release'],
     ['restoration', 'the license step'],
-  ];
-/* The earlier matters that are read. The entries behind an answer that was changed to “No” stay in the saved case, where nobody sees them. */
-const earlierIn = ({ history: h }) =>
-  ['violent', 'sexual', 'dui'].flatMap(k => (h && h[k] === 'some' ? convictionsOf(h, k) : []));
+  ],
+  ENTERED = {
+    ...Object.fromEntries(AFTER),
+    summons: 'the summons',
+    complaint: 'the criminal complaint',
+    information: 'the information',
+    indictment: 'the indictment',
+    listing: 'word of the child abuse listing',
+  };
+/* The earlier matters that are read. The entries behind an answer that was changed to “No” stay in the saved case, where nobody sees them. So does a day that the form no longer asks for, because the matter is now of another kind (asksDay). */
+const earlierIn = ({ history: h }) => [
+  ...['violent', 'sexual'].flatMap(k => (h && h[k] === 'some' ? convictionsOf(h, k) : [])),
+  ...enteredMatters(h),
+];
 export function oddDays(state, list = []) {
   const from = (at, fields, of = '') =>
     fields.filter(([k]) => noDay(at[k])).map(([k, words]) => `The day of ${words}${of}, ${at[k]},`);
-  return [
+  /* Sentencing can stand in two places with the same day, and is named once. */
+  const l = [
     ...from(state.dates || {}, DATED),
+    ...(state.events || []).flatMap(e =>
+      from({ at: noDay(e.at) ? dayOf(e.at) : '' }, [['at', ENTERED[e.kind] || 'an event']]),
+    ),
     ...earlierIn(state).flatMap(x =>
-      from(x, BEFORE, x.kind === 'dui' ? ' in an earlier DUI matter' : ' of an earlier conviction'),
+      from(
+        x,
+        BEFORE.filter(([k]) => asksDay(x, k)),
+        x.kind === 'dui' ? ' in an earlier DUI matter' : ' of an earlier conviction',
+      ),
     ),
     ...list.flatMap(([id, c]) => from(c.facts || {}, ON_COUNT, ` on charge ${id}`)),
   ];
+  return [...new Set(l)];
 }
 export function oddDayNote(state, list) {
   const l = oddDays(state, list);
@@ -346,6 +573,9 @@ export function oddDayNote(state, list) {
         key: true,
         closed: true,
         day: true,
+        /* A day on one charge is corrected on its page, and the notice names the charge. Every other one stands on the sheet of the dates. */
+        ...(oddDays(state).length > 0 && { settle: 'days' }),
+        client: plain.figures.oddDay[l.length > 1 ? 1 : 0],
         text: `${l.length > 1 ? 'Check these dates' : 'Check a date'}. ${l
           .map(t => t + ' is not on the calendar.')
           .join(' ')} ${
@@ -364,9 +594,117 @@ export function crossedDays({ history: h }) {
     ...['violent', 'sexual'].flatMap(k => (h && h[k] === 'some' ? of(convictionsOf(h, k).map(dated)) : [])),
   ];
 }
-/* A charge without figures says little else, and a page on that charge alone does not print the notices of the case. So a day that has to be corrected stands there too, unless the words in place of the figures name it. */
-export const badDays = (notes, { row: { none } }) =>
-  none ? notes.filter(n => n.day && !(n.names && n.names.every(t => (none.why || '').includes(t)))) : [];
+/* A charge without figures says little else, and a page on that charge alone does not print the notices of the case. So a day that has to be corrected stands there too, unless the words in place of the figures name it. A notice about the days of some charges (on) stands on their pages, with figures or without. */
+export const badDays = (notes, { uid, row: { none } }) =>
+  notes.filter(n =>
+    n.on ? n.on.includes(uid) : n.day && none && !(n.names && n.names.every(t => (none.why || '').includes(t))),
+  );
+/* “Sentencing on July 1, 2026”. */
+const onDay = x => `${x.what} on ${dayWords(x.day)}`,
+  capital = t => t.charAt(0).toUpperCase() + t.slice(1),
+  both = l => (l.length < 3 ? l.join(' and ') : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`),
+  UNDER = 'under “Dates and earlier convictions.”';
+/* Each plea hearing, plea or verdict that comes after a sentencing for the same charge, or for one that can be the same. Both days are on the calendar, so one of them is wrong, or each was for another charge. The same day is no fault. A hearing on the day of the plea or verdict itself is not named beside it. → [{ kind, what, day, open, ahead: a hearing that is still to come, after: the days of sentencing, on: the charges }] */
+export function lateResults(state) {
+  const sides = numbered(state),
+    { today } = datesFor(state),
+    of = Object.fromEntries(AFTER),
+    l = lastDays(state).map(x => ({ ...x, what: of[x.kind], on: canBeFor(sides, x).map(y => y.uid) })),
+    out = new Map();
+  l.filter(x => ['hearing', 'conviction'].includes(x.kind)).forEach(x => {
+    const shared = s => s.on.filter(u => x.on.includes(u)),
+      after = l.filter(s => s.kind === 'sentence' && s.day < x.day && shared(s).length),
+      ahead = x.kind === 'hearing' && isToCome(x.day, today);
+    if (!after.length) return;
+    if (x.kind === 'hearing' && l.some(y => y.kind === 'conviction' && y.day === x.day)) return;
+    /* A hearing that is still to come cannot be tied to a charge, because the answer is kept as a plea. Once a charge is left that was not sentenced before it, it is for that one. */
+    if (ahead && x.on.some(u => !after.some(s => s.on.includes(u)))) return;
+    const key = x.kind + x.day,
+      row = out.get(key) || { kind: x.kind, what: x.what, day: x.day, open: false, ahead, after: new Map(), on: [] };
+    row.open = row.open || (!ahead && !!x.open) || after.some(s => s.open);
+    after.forEach(s => row.after.set(s.day, { kind: s.kind, what: s.what, day: s.day }));
+    row.on.push(...after.flatMap(shared));
+    out.set(key, row);
+  });
+  return [...out.values()].map(x => ({
+    ...x,
+    after: [...x.after.values()].sort((a, b) => (a.day < b.day ? -1 : 1)),
+    on: [...new Set(x.on)],
+  }));
+}
+/* No figure rests on the order of these days, so all of them stay. asks: the days for which the form asks which charges they were for. first: the same in few words, where the first page of a report has no room for more. */
+export function lateResultNote(state) {
+  const l = lateResults(state);
+  return l.length
+    ? {
+        stop: true,
+        key: true,
+        closed: true,
+        day: true,
+        lawyer: true,
+        settle: 'days',
+        on: l.flatMap(x => x.on),
+        asks: l.flatMap(({ after, ...x }) => [...(x.ahead ? [] : [x]), ...after]).map(x => ({ ...x, late: true })),
+        first: 'Two days of this case do not fit each other.',
+        text: `Check the dates. ${l
+          .map(x => `${capital(onDay(x))} is after ${both(x.after.map(onDay))}.`)
+          .join(' ')} Correct the wrong day from the court papers${
+          l.some(x => x.open)
+            ? `, or name the charge that ${l.every(x => x.ahead) ? 'sentencing' : 'each day'} was for ${UNDER}`
+            : '.'
+        }`,
+      }
+    : null;
+}
+/* untied: [{ kind, what, day, id, uid }], the days that name no charge and would leave this one without figures if they were for it (model.js, untiedIn). name: chargesOf. */
+export function untiedNote(untied, name) {
+  const days = [...new Map(untied.map(x => [x.kind + x.day, x])).values()].sort((a, b) => (a.day < b.day ? -1 : 1));
+  return days.length
+    ? {
+        stop: true,
+        key: true,
+        closed: true,
+        day: true,
+        lawyer: true,
+        settle: 'days',
+        on: untied.map(x => x.uid),
+        asks: days,
+        first: 'A day of this case has to be tied to its charge.',
+        text: `Check which charge a day was for. ${days
+          .map(d => {
+            const ids = [...new Set(untied.filter(x => x.kind === d.kind && x.day === d.day).map(x => x.id))];
+            return `${capital(onDay(d))} names no charge. If it was for ${ids.length > 1 ? 'one of ' : ''}${name(
+              ids,
+            )}, the figures of that charge cannot be used.`;
+          })
+          .join(' ')} Name the charge ${UNDER}`,
+      }
+    : null;
+}
+/* Whether the day of an event does not fit another day of the case, so that somebody still has to check it before anything counted from it can be relied on: an offense comes after it, or it is one of the days above.
+   An arrest cannot name its charge. It is in no doubt for a time where the offense of one of the charges that the time is for does not come after it, whatever became of that charge. counts: those charges, or nothing for every charge of the case. */
+export function inDoubt(state) {
+  const last = lastDays(state),
+    { today } = datesFor(state),
+    whole = { offense: (state.dates || {}).offense || '' },
+    sides = numbered(state).map(x => ({ ...x, day: offenseOf(x.charge.facts, whole) })),
+    passed = sides
+      .filter(x => !isOut(x.charge) && !isToCome(x.day, today))
+      .flatMap(x => passedBy(x.day, last, x.uid).map(y => ({ ...y, uid: x.uid }))),
+    keyOf = x => x.kind + x.day,
+    keys = new Set([...lateResults(state).flatMap(x => [x, ...x.after]), ...passed.filter(holds)].map(keyOf)),
+    arrests = passed.filter(x => !holds(x));
+  return (e, counts = []) => {
+    const day = e && e.at && dayOf(realDay(e.at)),
+      asked = x => !counts.length || counts.some(h => h.uid === x.uid);
+    return (
+      !!day &&
+      (keys.has(e.kind + day) ||
+        (arrests.some(x => keyOf(x) === e.kind + day && asked(x)) &&
+          !sides.some(x => asked(x) && x.day && !noDay(x.day) && dayOf(x.day) <= day)))
+    );
+  };
+}
 /* told: a DUI that rests on such a matter already tells the client that the lawyer has to settle the earlier cases. */
 export function crossedDayNote(state, told) {
   const l = crossedDays(state);
@@ -376,6 +714,7 @@ export function crossedDayNote(state, told) {
         key: true,
         closed: true,
         crossed: true,
+        first: 'The dates entered for an earlier case cannot all be right.',
         day: true,
         names: l.flatMap(x => x.names),
         ...(told && l.every(x => x.kind === 'dui') ? { lawyer: true } : { client: plain.figures.crossed }),
@@ -388,13 +727,23 @@ export function crossedDayNote(state, told) {
 
 /* Two sides are compared only where every count on both is calculated. A count without figures would look like a gain of the offer. */
 const WITHOUT = [
-  [
-    'bad',
-    v => isOdd(v) && !isEarly(v),
-    many => (many ? 'because their offense date is not a day on the calendar' : 'because ' + ODD_DAY),
-  ],
+  ['bad', isNoDay, many => (many ? 'because their offense date is not a day on the calendar' : 'because ' + ODD_DAY)],
   ['early', isEarly, many => (many ? 'because their offense dates are still to come' : 'because ' + TO_COME)],
-  ['day', v => lacksLaw(v) && !isOdd(v), () => 'because of the day of the offense'],
+  /* One row for each day it can come after, so two charges that are held by different days are not said to share one. */
+  ...AFTER.filter(([kind]) => holds({ kind })).map(([, what]) => [
+    'order',
+    v => isAfter(v) && v.row.none.behind === what,
+    many => `because ${many ? 'their offense dates are' : 'its offense date is'} after ${what}`,
+  ]),
+  [
+    'day',
+    isUnfit,
+    many =>
+      `because no offense date is entered for ${
+        many ? 'them' : 'it'
+      }, and the plea or the sentence came before the days that the figures are for`,
+  ],
+  ['day', v => lacksLaw(v) && !isOdd(v) && !isUnfit(v), () => 'because of the day of the offense'],
   [
     'held',
     v => isHeld(v) && heldBy(v) === 'number' && v.row.none.days,
@@ -415,6 +764,16 @@ const WITHOUT = [
     v => isHeld(v) && heldBy(v) === 'both',
     many => `because ${many ? 'their lines match' : 'its line matches'} ${NEITHER}`,
   ],
+  [
+    'passenger',
+    v => isHeld(v) && heldBy(v) === 'passenger',
+    many => `because ${many ? 'their lines' : 'its line'} and the answer about a passenger under 18 do not match`,
+  ],
+  [
+    'several',
+    v => isHeld(v) && heldBy(v) === 'several',
+    many => `because ${many ? 'their lines' : 'its line'} and more than one of the entries do not match`,
+  ],
 ];
 export const uncompared = (a, b, name) => {
   const said = [
@@ -430,7 +789,7 @@ export const uncompared = (a, b, name) => {
   );
   return said.length ? said.join(' ') + ' The figures would leave that out, so the two sides are not compared.' : '';
 };
-/* The reasons behind that sentence, for the client's own words: 'bad', 'early', 'day', 'held', 'level', 'both'. */
+/* The reasons behind that sentence, for the client's own words: 'bad', 'early', 'order', 'day', 'held', 'level', 'both', 'passenger', 'several'. */
 export const uncomparedBy = (a, b) => [
   ...new Set(WITHOUT.filter(([, is]) => [...a.live, ...b.live].some(is)).map(([key]) => key)),
 ];
@@ -460,7 +819,7 @@ function sayMark(m) {
     state: m.state,
     late: m.late,
     text: text + (m.state === 'ahead' || !late ? '' : late),
-    client: `Part of this law ${changed(c, m)} on ${day(c.date)}. Ask your lawyer before you rely on it.`,
+    client: `Part of this law ${changed(c, m)} on ${startOf(c)}. Ask your lawyer before you rely on it.`,
     cite: a.cite,
     url: a.url,
   };
@@ -509,7 +868,7 @@ export function markRules(list, row, about, left = []) {
       if (!off || by.some(k => k.side && k.side !== 'before')) return true;
       left.push({
         rule: m.rule,
-        why: `The law begins on ${day(off.change.date)}, and ${DAY_OF[off.change.event].replace(
+        why: `The law begins on ${startOf(off.change)}, and ${DAY_OF[off.change.event].replace(
           /^the day of /,
           'the day entered for ',
         )} is ${day(off.day)}.`,
@@ -572,7 +931,7 @@ export function noticesFor(state, update = null) {
       text: `${
         late.length === 1 ? 'One known change' : late.length + ' known changes'
       } in the law took effect after this copy was checked on ${day(checked)}: ${late
-        .map(id => `${changeOf(id).title}, ${day(changeOf(id).date)}`)
+        .map(id => `${changeOf(id).title}, ${startOf(changeOf(id))}`)
         .join('; ')}. The statements ${late.length === 1 ? 'it touches' : 'they touch'} are marked.`,
     });
   if (age.state === 'old')
@@ -627,13 +986,13 @@ export function currencyOf(state, view) {
     each.push({ id: v.id, ...c });
     c.marks.forEach(m => {
       const k = m.change.id,
-        /* A charge whose offense date is still to come is not compared at all, by whatever day a change goes. */
-        early = isEarly(v);
+        /* A charge whose offense date is still to come, or comes after its plea or sentence, is not compared at all, by whatever day a change goes. */
+        early = isEarly(v) ? 'early' : isAfter(v) ? 'order' : '';
       if (!by.has(k)) by.set(k, { change: m.change, at: [] });
       by.get(k).at.push({
         id: v.id,
         /* The change that began or ended the listing says that the listing does not fit. */
-        state: early ? 'early' : c.fit && m === c.turn ? 'line' : m.state,
+        state: early ? early : c.fit && m === c.turn ? 'line' : m.state,
         side: m.side,
         day: m.day,
         late: m.late && !early,
@@ -690,6 +1049,7 @@ export const STANDS = {
   ahead: 'The later text applies. It was read before it took effect.',
   date: 'Turns on a day that is not entered.',
   early: 'Not compared, because the offense date is still to come.',
+  order: 'Not compared, because the dates entered cannot all be right.',
   review: 'Not settled for the day entered.',
   crosses: `This app does not hold the law for that day. ${LAW_OPEN}`,
   line: 'The listing was not in force on that day.',
@@ -697,7 +1057,7 @@ export const STANDS = {
 };
 
 /* ---- the authorities ---- */
-export { authorityOf, labelOf, lagOf, known, changeOf };
+export { authorityOf, labelOf, lagOf, known, changeOf, startOf };
 /* “Federal text as published through Dec. 17, 2026.” It stands beside each rule that rests on a federal text. A page that opens today can still show an older edition, so the day of the check says less here. With several sources the earliest day counts. */
 export const federalThrough = r => {
   const l = lagOf((r.authority || []).map(a => a.cite)).filter(s => s.federal);

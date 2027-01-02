@@ -55,6 +55,87 @@ export function placesOf(nodes) {
   return out;
 }
 
+/* On a narrow page the cells of a row stand one below the other, far from the head of their table. So each cell with a figure has the name of its column (of), and the page writes it in front of the figure there. A name in the head that every reader so meets again beside the figures is not shown twice (named). The words of the report stay as they are.
+   A name is given only where it is sure: the table names two columns or more, and the cells of the row fill its columns. A row without a name of its own holds a note, and a cell over more than two columns holds a sentence. */
+const wordsOf = n => [n.text, ...(n.kids || []).map(wordsOf)].filter(Boolean).join(' '),
+  wide = n => n.cols || 1,
+  widthOf = row => row.kids.reduce((n, k) => n + wide(k), 0),
+  lower = t => t.charAt(0).toLowerCase() + t.slice(1);
+function named(table) {
+  const [head, ...rows] = table.kids;
+  if (!head.head) return table;
+  const names = [],
+    seen = new Set();
+  let at = 0;
+  head.kids.forEach((k, i) => {
+    if (i && k.tag === 'th' && wide(k) === 1) names[at] = k.name || wordsOf(k);
+    at += wide(k);
+  });
+  if (names.filter(Boolean).length < 2) return table;
+  /* How many rows a cell from above still takes in each column. */
+  const down = Array(at).fill(0),
+    kids = rows.map(row => {
+      const own = row.kids.some(k => k.tag === 'th'),
+        fits = widthOf(row) + down.filter(Boolean).length === at,
+        taken = down.map(Boolean);
+      let col = 0;
+      const cells = row.kids.map(k => {
+        while (taken[col]) col++;
+        const from = col;
+        col += wide(k);
+        for (let i = from; i < col; i++) down[i] = (k.rows || 1) + (down[i] || 0);
+        const of = names.slice(from, col).filter(Boolean);
+        if (k.tag !== 'td' || !own || !fits || of.length !== wide(k) || of.length > 2) return k;
+        of.forEach((_, i) => seen.add(from + i));
+        /* One figure over the rows for concurrent and for consecutive sentences is the same for both. */
+        return { ...k, of: of.map((t, i) => (i ? lower(t) : t)).join(' and ') + (k.rows > 1 ? ', either way' : '') };
+      });
+      down.forEach((n, i) => (down[i] = Math.max(0, n - 1)));
+      return { ...row, kids: cells };
+    });
+  at = 0;
+  const top = head.kids.map(k => {
+    const same = names[at] && seen.has(at) && wordsOf(k) === names[at];
+    at += wide(k);
+    return same ? { ...k, named: true } : k;
+  });
+  return {
+    ...table,
+    kids: [{ ...head, kids: top, named: top.every(k => k.named || !wordsOf(k)) }, ...kids],
+  };
+}
+/* One sentence between two rows, as in the client summary, ends a table. The rows after it would then stand under no head at all, so here they go on in the same table, with the sentence in a row of its own. */
+function joined(nodes) {
+  const out = [];
+  nodes.forEach(n => {
+    const [table, note] = out.slice(-2);
+    if (
+      n.tag === 'table' &&
+      !n.kids[0].head &&
+      note &&
+      note.tag === 'p' &&
+      table.tag === 'table' &&
+      table.kids[0].head &&
+      widthOf(table.kids[0]) === widthOf(n.kids[0])
+    ) {
+      const cols = widthOf(n.kids[0]);
+      out.splice(-2, 2, {
+        ...table,
+        kids: [...table.kids, { tag: 'tr', kids: [{ tag: 'td', cols, kids: [note] }] }, ...n.kids],
+      });
+    } else out.push(n);
+  });
+  return out;
+}
+/* The report as it stands on a page: nodes of doc.reading, or a part of them. */
+export const paged = nodes =>
+  Object.assign(
+    joined(nodes).map(n => (n.tag === 'table' ? named(n) : n)),
+    { links: nodes.links, title: nodes.title },
+  );
+
+/* What the words of a node look like: in small type, in bold, or not seen because every figure under them has them too. */
+export const classOf = n => ['soft', 'bold', 'named'].find(k => n[k]);
 const safe = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function html(node, links, places, used = new Set()) {
   /* A picture stands here as its words. */
@@ -73,7 +154,8 @@ function html(node, links, places, used = new Set()) {
       n.tag === 'th' && ` scope="${n.scope === 'col' ? 'col' : 'row'}"`,
       n.cols > 1 && ` colspan="${n.cols}"`,
       n.rows > 1 && ` rowspan="${n.rows}"`,
-      n.soft && ' class="soft"',
+      n.of && ` data-of="${safe(n.of)}"`,
+      classOf(n) && ` class="${classOf(n)}"`,
     ]
       .filter(Boolean)
       .join('');
@@ -93,13 +175,17 @@ li p{display:inline}
 table{border-collapse:collapse;width:100%;margin:.6em 0}
 th,td{text-align:left;vertical-align:top;padding:.45em .7em .45em 0;border-top:1px solid #8886;font-weight:400}
 th[scope=col]{font-size:.9em}
-td p:first-child,b{font-weight:600}
+td p{white-space:pre-line}
+td p:first-child,b,.bold{font-weight:600}
+td .soft:first-child{font-weight:400}
 .soft{font-size:.92em;opacity:.85}
-@media (max-width:38rem){table,tr,th,td{display:block;border:0;padding:0}tr{border-top:1px solid #8886;padding:.5em 0}td{padding-left:1em}}`;
+@media (max-width:38rem){table,tr,th,td{display:block;border:0;padding:0}tr{border-top:1px solid #8886;padding:.5em 0}td{padding-left:1em}.named{display:none}td[data-of]::before{content:attr(data-of) ": ";opacity:.85}td[data-of]>p:first-child{display:inline}}`;
 function wholeOf(nodes) {
   const places = placesOf(nodes),
     used = new Set();
-  return nodes.map(n => html(n, nodes.links, places, used)).join('');
+  return paged(nodes)
+    .map(n => html(n, nodes.links, places, used))
+    .join('');
 }
 /* nodes: doc.reading of a report. */
 export const page = (nodes, { title = nodes.title } = {}) =>

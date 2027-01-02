@@ -1,5 +1,6 @@
 import offenses from '../data/offenses.json';
 import matrix from '../data/matrix.json';
+import codePrints from '../data/code-prints.json';
 import registry from '../data/registry.json';
 import changes from '../../rules/changes.json';
 import { load } from '../engine/index.mjs';
@@ -16,7 +17,7 @@ const extra = import.meta.glob(['../../content/guide.json', '../../content/appro
 });
 const guide = extra['../../content/guide.json'] || [],
   boards = extra['../../rules/boards.json'] || [];
-load(offenses, matrix);
+load(offenses, matrix, codePrints);
 useRegistry(registry, offenses);
 export const ruleFiles = Object.values(files);
 /* Typewriter quotes in the rule files are set as printed ones on screen and paper. */

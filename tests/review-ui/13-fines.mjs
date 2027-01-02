@@ -80,8 +80,11 @@ export default ({ test, open, tab, court, assert, close }) => {
     assert.ok(await fits(p));
     await court(p);
     const all = await said(p, '.court');
-    assert.match(all, /Ordinary fines, added together \$1,500 to \$50,000/);
-    assert.match(all, /With a proven gain of \$8,000, as entered \(charge 3, § 1101\(8\)\) \$1,500 to \$51,000/);
+    /* Changed by hand on December 30, 2026: the case has no day of the offense. What the figures take for granted then stands between the name and the first figure, because it holds for every figure under that name, for the one with the gain as well. */
+    assert.match(
+      all,
+      /Ordinary fines, added together Assumes an offense on or after January 1, 2024\. \$1,500 to \$50,000 With a proven gain of \$8,000, as entered \(charge 3, § 1101\(8\)\) \$1,500 to \$51,000/,
+    );
     await close(p);
   });
   test('F4.12 the fentanyl fine keeps the assets and the profits on the charge, in the totals and in court view', async () => {

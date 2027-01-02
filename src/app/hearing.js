@@ -27,7 +27,7 @@ export const isDay = t => {
 };
 export const versionOf = day => (!isDay(day) ? null : day < '2027-01-01' ? 'old' : 'new');
 export const NO_DATE =
-  'Enter the date of the plea hearing. Rule 590 changes on January 1, 2027, and the list depends on that date.';
+  'Enter the date of the plea hearing. Rule 590 changed on January 1, 2027, and the list depends on the date of the hearing.';
 /* Without a date both lists can be read, each for its own days, and neither can be worked through [A10]. */
 export const HOLD =
   'Both lists are below, so either can be read. Nothing can be checked off before the date is entered.';

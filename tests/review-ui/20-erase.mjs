@@ -20,7 +20,9 @@ import {
 } from './windows.mjs';
 import { pdfText } from '../review/pdftext.mjs';
 
-const KINDS = ['Short report', 'Full report', 'Client summary'];
+const KINDS = ['Short report', 'Full report', 'Client summary'],
+  /* The client summary waits for the day of each offense. */
+  DATED = { dates: { offense: '2026-03-01' } };
 /* The words of the case the tests use. None of them may stand in a store after an erase, in a file name or in a log. */
 const CASE = /DEMO ONLY|2702|Aggravated|L0098/;
 /* A store that refuses to write one key, as a full one does. */
@@ -519,7 +521,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     const p = await open(),
       got = [];
     p.on('download', d => got.push(d.suggestedFilename()));
-    await seed(p, weapon({ side: 'offer' }));
+    await seed(p, weapon({ side: 'offer', ...DATED }));
     await tab(p, 'Case');
     await row(p, 'Client summary').click();
     await rest(2500);
@@ -528,7 +530,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
   });
   test('B09 the preview names the file, the reader, the side, the counts in and out, the score, the open points and the copies outside', async () => {
     const p = await open(),
-      c = weapon({ side: 'offer', profile: { noncitizen: true, gun: true } });
+      c = weapon({ side: 'offer', profile: { noncitizen: true, gun: true }, ...DATED });
     c.offer.push(charge('b3', AGG, {}, { outcome: 'withdrawn' }));
     await seed(p, c);
     await tab(p, 'Case');
@@ -551,7 +553,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     assert.match(t, /Prior record score\s+1, assumed, not confirmed/);
     assert.match(t, /Mandatory minimum\s+90 days/);
     assert.match(t, /The prior record score is assumed\. Nobody has checked it\./);
-    /* An answer of an earlier version meant both, so since December 28, 2026 nobody is called a noncitizen for it. */
+    /* An answer of an earlier version meant both, so since December 28, 2026 nobody is called a noncitizen for it. The day that the summary waits for is not printed in it, so it is none of the things a reader can learn. */
     assert.match(
       t,
       /Someone who reads the PDF can learn or guess these: not a U\.S\. citizen, or not sure, owns firearms\./i,
@@ -564,7 +566,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     const p = await open(),
       got = [];
     p.on('download', d => got.push(d.suggestedFilename()));
-    await seed(p, demo());
+    await seed(p, demo(DATED));
     await tab(p, 'Case');
     const ways = {
       Back: () => p.locator('.sheet .btn', { hasText: /^Back$/ }).click(),
@@ -589,7 +591,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
   });
   test('B09 each PDF is of the side and the counts that the preview showed, in its name and in its words', async () => {
     const p = await open();
-    await seed(p, weapon());
+    await seed(p, weapon(DATED));
     await tab(p, 'Case');
     for (const [side, name, own, other] of [
       ['As charged', 'As-charged', /Retail theft/, /Theft by unlawful taking/],
@@ -652,7 +654,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     p.said = [];
     p.on('download', d => p.got.push(d.suggestedFilename()));
     p.on('console', m => p.said.push(m.text()));
-    await seed(p, demo());
+    await seed(p, demo(DATED));
     await tab(p, 'Case');
     await row(p, SHARED).click();
     /* As someone does who has read the preview to its end. */
@@ -704,7 +706,7 @@ export default ({ test, open, tab, add, row, url, assert, close, keepIt, pdf, sh
     const p = await open(),
       said = [];
     p.on('console', m => said.push(m.text()));
-    await seed(p, demo({ profile: { noncitizen: true } }));
+    await seed(p, demo({ profile: { noncitizen: true }, ...DATED }));
     await tab(p, 'Case');
     await p.evaluate(() => {
       URL.createObjectURL = () => {

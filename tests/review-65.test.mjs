@@ -9,9 +9,13 @@ const app = await reader(server),
   Law = await server.ssrLoadModule('/src/app/currency.js'),
   stored = JSON.parse(fs.readFileSync('tests/fixtures/stored-0.4.1.json', 'utf8')).cases,
   BLANK = { id: 'blank', label: '', prs: null, profile: {}, offer: null, side: 'charged', charges: [], updated: 0 },
-  /* What the window says that opens over a stored case, or nothing where no window opens. */
-  windowOf = name => {
-    const c = Saved.opened(structuredClone(stored[name]), BLANK);
+  /* What the window says that opens over a stored case, or nothing where no window opens. older: with a day from before the guidelines in the place of the one to come. That is a real day, so the earlier figures are shown beside the new ones. */
+  OLDER = '2023-12-31',
+  windowOf = (name, older) => {
+    const was = structuredClone(stored[name]);
+    if (older)
+      was.charges.filter(x => x.facts.offenseDate === '2027-03-01').forEach(x => (x.facts.offenseDate = OLDER));
+    const c = Saved.opened(was, BLANK);
     return c.before ? flat(app.screen('Waiting', c, { waiting: 'review' }, {}).seen.join(' ')) : '';
   },
   NOW = '2026-12-29T12:00',
@@ -59,13 +63,26 @@ test('a stored case without any change opens no window, and neither do other wor
   same.shown.charged.counts[0].says.minimum = 'At least 10 years';
   assert.ok(!Saved.opened(same, BLANK).before);
 });
+test('a range that gains or loses probation with restrictive conditions is a change, although its months stay', () => {
+  const was = structuredClone(stored.theft),
+    says = was.shown.charged.counts[0].says;
+  assert.equal(says.range, 'Minimum 1 to 4 months or RC');
+  says.range = 'Minimum 1 to 4 months';
+  const c = Saved.opened(was, BLANK);
+  assert.ok(c.before, 'no window opens');
+  const said = flat(app.screen('Waiting', c, { waiting: 'review' }, {}).seen.join(' '));
+  assert.match(said, /Standard range Before Minimum 1 to 4 months Now Minimum 1 to 4 months or RC/);
+  assert.doesNotMatch(said, /No change/);
+});
 test('where a charge only waits for its date, the window does not say that no rule was found', () => {
   const WHY =
     /The consequences are not compared, because this version lists none for a charge that it does not calculate\./;
   for (const name of ['day to come', 'day to come, with an offer']) {
     const said = windowOf(name);
     assert.match(said, /This charge has an offense date that is still to come\./, name);
-    assert.match(said, /Maximum Before 20 years Now Not calculated/, name);
+    /* The earlier figures of a charge whose day cannot be right are not shown again, so “Before 20 years” no longer stands here. */
+    assert.match(said, /The earlier totals count charge 1\. They stay with the case and are not shown/, name);
+    assert.doesNotMatch(said, /20 years|3 to 6 months|Now Not calculated/, name);
     assert.equal(times(said, WHY), 1, name);
     assert.doesNotMatch(said, /No rule found|now leave out/, name);
   }
@@ -76,7 +93,17 @@ test('beside a charge that is counted, the window says which charge the totals l
     ['day to come, then a theft', 1, 2],
     ['a theft, then day to come', 2, 1],
   ]) {
-    const said = windowOf(name);
+    /* With the day to come, the earlier totals count a charge whose day cannot be right. So they are not shown, and no figure of the robbery is. */
+    const held = windowOf(name);
+    assert.match(held, new RegExp(`The totals and the lists now leave out charge ${left}\\.`), name);
+    assert.match(
+      held,
+      new RegExp(`The earlier totals count charge ${left}\\. They stay with the case and are not`),
+      name,
+    );
+    assert.doesNotMatch(held, /20 years|30 years|3 to 6 months|\$50,000|consequences are not compared/, name);
+    /* With a real day the two totals stand beside each other. */
+    const said = windowOf(name, OLDER);
     assert.match(said, new RegExp(`The totals and the lists now leave out charge ${left}\\.`), name);
     assert.match(said, /Maximum Before 20 years concurrent, 30 years consecutive Now 10 years/, name);
     assert.match(said, /Ordinary fines, added together Before Up to \$50,000 Now Up to \$25,000/, name);
@@ -95,7 +122,9 @@ test('beside a charge that is counted, the window says which charge the totals l
 test('a figure that the charge left in the totals does not have is not called “not calculated”', () => {
   /* Simple assault, M-2, score 7 and prior record score 0: the matrix has 24 months of probation and no range for a minimum. The maximum is two years, 18 Pa.C.S. § 1104(2). */
   for (const name of ['day to come, then an assault', 'an assault, then day to come']) {
-    const said = windowOf(name);
+    /* The earlier totals count the robbery, whose day cannot be right, so they are not shown. With a real day they are. */
+    assert.doesNotMatch(windowOf(name), /20 years|22 years|3 to 6 months|Now Not shown/, name);
+    const said = windowOf(name, OLDER);
     assert.match(said, /Guideline range for the minimum Before 3 to 6 months Now Not shown/, name);
     assert.match(said, /Maximum Before 20 years concurrent, 22 years consecutive Now 2 years/, name);
   }
@@ -287,17 +316,21 @@ const PRINTS = {
   },
   MERGED = { outcome: 'merged' },
   ARREST = { events: [{ id: 'a1', kind: 'arrest', at: '2026-09-01' }] },
-  AFTER_ALL = { ...ARREST, dates: { offense: '2026-10-01', hearing: '2026-09-15', sentencing: '2026-09-20' } },
+  /* The offense comes after the arrest alone. After its own hearing or sentencing, as it was here before, it has no figure on page one or anywhere else (tests/legal-2-impossible-day.test.mjs). */
+  LATER = { ...ARREST, dates: { offense: '2026-10-01', hearing: '2026-10-15', sentencing: '2026-10-20' } },
   /* The charges, the days, and how many notices the merged charge brings: one if its grade is higher than that of a charge that is counted, and one if its score is. */
   CROWDED = [
     [[[420, {}, MERGED], [430], [286]], {}, 2],
     [[[420, {}, MERGED], [430], [286]], { dates: { offense: '2026-08-10' } }, 2],
     [[[420, {}, MERGED], [430], [85], [595]], {}, 2],
     [[[98, {}, MERGED], [425], [430]], { ...ARREST, dates: { offense: '2026-10-01' } }, 2],
-    [[[430, {}, MERGED], [425], [286]], AFTER_ALL, 0],
-    [[[420], [1927], [2034], [85]], { ...AFTER_ALL, prs: '1' }, 0],
+    [[[430, {}, MERGED], [425], [286]], LATER, 0],
+    [[[420], [1927], [2034], [85]], { ...LATER, prs: '1' }, 0],
   ],
-  HEAD = /Charge Guideline range for the minimum Mandatory minimum Maximum Fine/;
+  HEAD = /Charge Guideline range for the minimum Mandatory minimum Maximum Fine/,
+  /* Added by hand on December 30, 2026: without a day of the offense the head says what the figures under it assume. */
+  HEAD_NO_DAY =
+    /Charge \(assumes an offense on or after January 1, 2024\) Guideline range for the minimum Mandatory minimum Maximum Fine/;
 for (const kind of ['short', 'full'])
   test(`the ${kind} report keeps the table of figures on page one, and what leaves that page stands whole on page two`, async () => {
     let kept = 0;
@@ -307,7 +340,7 @@ for (const kind of ['short', 'full'])
           v = M.caseView(state),
           name = order.map(([id, , more]) => id + (more ? ' merged' : '')).join(', '),
           [one, two] = await pages(kind, state);
-        assert.match(one, HEAD, name);
+        assert.match(one, (o.dates || {}).offense ? HEAD : HEAD_NO_DAY, name);
         assert.doesNotMatch(one, /The figures are on page 2/, name);
         order.forEach(([id], i) => {
           const [grade, score, most] = PRINTS[id];
@@ -342,7 +375,7 @@ test('a first page with room keeps the notice whole and has no second one behind
     all[0],
     /Charge 1 is marked as merged, but its grade \(F-1\) is higher than the grade of charge 2 \(F-3\)\./,
   );
-  assert.match(all[0], HEAD);
+  assert.match(all[0], HEAD_NO_DAY);
   assert.doesNotMatch(all.join(' '), /Notices in full/);
   assert.doesNotMatch((await pages('short', make([[ROBBERY], [THEFT]]))).join(' '), /Notices in full/);
 });

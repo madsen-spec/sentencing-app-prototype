@@ -370,6 +370,8 @@ test('page one names the page where the figures and the whole notice really stan
           count(GENERAL1, 'A', 'unknown'),
         ],
         [bad()],
+        /* The sentence is after every offense here. An offense after its own sentence has no figure, and then page one is short enough for one page. */
+        { dates: { offense: '2026-08-10', hearing: '', sentencing: '2026-11-30' } },
       ),
     ),
     '3,3',

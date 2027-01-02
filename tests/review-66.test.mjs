@@ -54,7 +54,7 @@ test('a score from the score sheet leaves the earlier DUI out once, however the 
 
 /* ---- § 3027: the answers in either order ---- */
 test('promoting prostitution of someone in their care: compulsion stays open, and the family question with it', async () => {
-  /* 2732: § 3027(a)(5), first offense. F-3 with the relationship: score 9 at PRS 1, 4 to 7 months. With compulsion and the family points: 11, 8 to 11 months. */
+  /* 2732: § 3027(a)(5), first offense. F-3 with the relationship: score 9 at PRS 1, 4 to 7 months. With compulsion and a separate court finding on the family member: 11, 8 to 11 months. */
   const of = facts =>
       at([charge(2732, { dw: 'no', gang: 'no', ...facts })], { prs: '1', dates: { ...DATES, offense: '2026-10-01' } }),
     first = of({ inCare: 'yes' }),
@@ -71,10 +71,11 @@ test('promoting prostitution of someone in their care: compulsion stays open, an
     for (const k of ['Case', 'Court view', 'Charge detail 1', 'Short report', 'Client report'])
       assert.match(on(k), /8 to 11 months/, `${name}: ${k}`);
   }
+  /* The result has new words since the points need a separate court finding. The former ones would find nothing here. */
   for (const no of [{ dv: 'no' }, { compelled: 'no' }]) {
     const on = await read(of({ inCare: 'yes', ...no }));
     for (const k of ['Case', 'Court view', 'Short report', 'Full report', 'Client report'])
-      assert.doesNotMatch(on(k), /compulsion and the family points|OGS 11/i, JSON.stringify(no) + k);
+      assert.doesNotMatch(on(k), /compulsion and a separate family finding|OGS 11/i, JSON.stringify(no) + k);
   }
 });
 

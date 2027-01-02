@@ -166,6 +166,65 @@ def docket_sheet(p, rows, otn=OTN, docket=DOCKET):
     p.c.showPage()
 
 
+CP = dict(otn="X 791024-1", docket="CP-00-CR-0791024-2026")
+
+
+def information(p, rows, said="", last="", amended=False):
+    """rows: (number, name, citation, grade, a line below the act). said: a sentence above the counts. last: one at the foot."""
+    p.at(40, 760, "TRAINING RECORD / FICTITIOUS EXAMPLE", 8, True)
+    p.at(40, 735, ("Amended " if amended else "") + "Criminal Information", 12, True)
+    p.at(500, 735, "Page 1 of 1")
+    p.at(40, 715, "COURT OF COMMON PLEAS / COUNTY OF EXAMPLE")
+    p.at(330, 690, f"OTN: {CP['otn']}")
+    p.at(40, 672, f"Docket Number: {CP['docket']}")
+    if said:
+        p.at(40, 650, said)
+    y = 612
+    for number, name, cite, grade, below in rows:
+        p.at(40, y, f"Count {number} - {name}", 10, True)
+        p.at(40, y - 13, f"{cite}     {grade}")
+        p.at(40, y - 28, "Offense date: 07/15/2026 / Training Hall")
+        p.at(40, y - 41, "Alleged act: one act, invented for practice only.")
+        if below:
+            p.at(40, y - 54, below)
+        y -= 92
+    if last:
+        p.at(40, 90, last)
+    p.c.showPage()
+
+
+def court_sheet(p, rows, said=""):
+    """rows: (number, grade, citation, description, outcome). The outcomes stand in a list below the charges. said: a line above them all."""
+    p.at(40, 760, "TRAINING RECORD / FICTITIOUS EXAMPLE", 8, True)
+    p.at(40, 735, "DOCKET SHEET", 12, True)
+    p.at(500, 735, "Page 1 of 1")
+    p.at(40, 715, "COURT OF COMMON PLEAS / COUNTY OF EXAMPLE")
+    p.at(330, 690, f"OTN: {CP['otn']}")
+    p.at(40, 672, f"Docket Number: {CP['docket']}")
+    if said:
+        p.at(40, 655, said)
+    p.at(40, 636, "CHARGES", 9, True)
+    xs = [40, 70, 105, 140, 255, 420, 490]
+    for x, s in zip(xs, ["Seq.", "Orig.", "Grade", "Statute", "Statute Description", "Offense Dt.", "OTN"]):
+        p.at(x, 618, s, 9, True)
+    y = 600
+    for number, grade, cite, text, _ in rows:
+        for x, s in zip(xs, [number, number, grade, cite, text, DAY, CP["otn"]]):
+            p.at(x, y, s)
+        y -= 20
+    p.at(40, y - 20, "DISPOSITION SENTENCING/PENALTIES", 9, True)
+    p.at(50, y - 50, "Sequence/Description")
+    p.at(230, y - 50, "Offense Disposition")
+    p.at(380, y - 50, "Grade")
+    p.at(430, y - 50, "Section")
+    y -= 70
+    for number, grade, cite, text, end in rows:
+        for x, s in zip([60, 230, 380, 430], [f"{number} / {text}", end, grade, cite]):
+            p.at(x, y, s)
+        y -= 16
+    p.c.showPage()
+
+
 def scanned(data, seed=7, dpi=170, blur=0.6, turn=0.5):
     """The same pages as gray pictures without any text, a little turned, soft and speckled, as a copier makes them."""
     rnd = random.Random(seed)
@@ -255,6 +314,42 @@ if __name__ == "__main__":
         made(
             lambda p: complaint(p, COMPLAINT[:2], pen=("1",)),
             lambda p: docket_sheet(p, [r[:5] + (e,) for r, e in zip(DOCKET_ROWS, ["Held for Court"] * 2 + ["Withdrawn"])]),
+        )
+    )
+    # Charges that ended, each printed in another way: below the count, in a sentence of the amended information, on a line that
+    # names no count, and in the list of a docket sheet that takes itself back. It stands beside this folder, because every
+    # document in it has a reading by the original reader to be compared with (tests/reader/parity.mjs).
+    (HERE.parent / "Packet-outcomes.pdf").write_bytes(
+        made(
+            lambda p: information(
+                p,
+                [
+                    ("1", "Terroristic Threats", "18 Pa.C.S. § 2706(a)(1)", "M1", ""),
+                    ("2", "Harassment", "18 Pa.C.S. § 2709(a)(1)", "S", ""),
+                    ("3", "Simple Assault", "18 Pa.C.S. § 2701(a)(1)", "M2", "Charge withdrawn by the Commonwealth."),
+                ],
+            ),
+            lambda p: information(
+                p,
+                [("2", "Harassment", "18 Pa.C.S. § 2709(a)(1)", "S", "")],
+                said="The Commonwealth withdraws Count 1, Terroristic Threats.",
+                last="All other counts are dismissed.",
+                amended=True,
+            ),
+            lambda p: court_sheet(
+                p,
+                [("2", "S", "18 § 2709 §§ A1", "Harassment", "Remanded to Lower Court")],
+                said="VOID. Disregard this result sheet.",
+            ),
+        )
+    )
+    # The complaint has two counts under one number. The docket sheet lists both, and calls the second one withdrawn. This one too stands beside the folder.
+    (HERE.parent / "Packet-one-of-two.pdf").write_bytes(
+        made(
+            lambda p: complaint(p, COMPLAINT[:2]),
+            lambda p: docket_sheet(
+                p, [r[:5] + (e,) for r, e in zip(DOCKET_ROWS, ["Held for Court", "Withdrawn", "Held for Court"])]
+            ),
         )
     )
     # Somebody has struck the second charge through with a pen. The reader finds no row there.

@@ -1,6 +1,6 @@
 /* The totals, with what has to be read beside them: a death sentence, figures that are floors, the alternatives to jail, charges scored from another crime, and charges nobody checked.
  * totals.js is not edited, so its rows and notes are finished here. */
-import { Totals, matrixRow } from './index.mjs';
+import { Limits, Totals, matrixRow } from './index.mjs';
 import { EXHAUST, TWICE, cash } from './fines.mjs';
 /* The three lines that stand for an attempt, a solicitation or a conspiracy with no crime named. */
 export const ANOTHER = /^18 Pa\.C\.S\. § 90[123]$/;
@@ -62,6 +62,24 @@ function wholeFine(fine, on, add) {
     );
   }
 }
+/* Whether a count with a range that is only “at least” (x) can set the top of the range for sentences that run together. Its minimum is at most half of its maximum, 42 Pa.C.S. § 9756(b)(1), so the total is worked out once more with that half in place of the floor. Where the maximum is not known, or its half is no more than the floor, as beside 25 years under § 9714, that rule sets no limit here, and the count can always go higher. */
+function reaches(x, t, items) {
+  const { limit: l, range } = x.info,
+    most = l.other ? Math.max(l.other.most, l.months) : l.months;
+  if (l.life || l.orLife || l.unknown || !(most / 2 > Limits.inMonths(range.sum.lo))) return true;
+  const top = q => Limits.inMonths(q.minimum.together[1]),
+    high = { ...x.info, range: { ...range, sum: { ...range.sum, hi: { m: most / 2 } } } };
+  return top(Totals.total(items.map(q => ({ ...q, choice: q.counted, ...(q === x && { info: high }) })))) > top(t);
+}
+/* Of two ends that come to the same number of months, the calculator prints the one that was entered first: “4 months” or “90 days plus 1 month.” Then the total is added up once more with the ranges in whole months first, so the order of entry changes no word. → the range for sentences that run together */
+const inParts = x => {
+  const { lo, hi } = (x.info.range && x.info.range.sum) || {};
+  return [lo, hi].some(e => e && (e.d || e.h));
+};
+const wholeMonths = items =>
+  Totals.total([...items].sort((p, q) => inParts(p) - inParts(q)).map(x => ({ ...x, choice: x.counted }))).rows.find(
+    r => r.key === 'range',
+  ).together;
 /* items: what Totals.total() was given, after it has decided which ones count. */
 export function finish(t, items) {
   /* Two rows with one name: the calculator adds a dash beside restorative sanctions when another charge has no range. */
@@ -82,6 +100,8 @@ export function finish(t, items) {
   };
   const more = r => each(r, v => (/^\d/.test(v) && !/ or more$/.test(v) ? v + ' or more' : v));
   if (!on.length) return t;
+  /* One range has no other to run beside or after. The calculator says “The same for each charge” of restorative sanctions alone, also where there is one charge. */
+  if (range && !range.both && on.filter(x => x.info.range).length === 1) range.apart = range.together;
 
   /* Death, where a counted charge allows it: 18 Pa.C.S. § 1102(a)(1). */
   if (on.some(x => /death in a qualifying case/.test(x.info.short.maximum))) {
@@ -110,7 +130,14 @@ export function finish(t, items) {
 
   /* A total that leaves a charge out, or that adds a floor, is itself a floor. */
   if (on.some(x => x.info.limit.unknown)) more(most);
-  if (on.some(x => x.info.range && x.info.range.sum && x.info.range.sum.atLeast)) more(range);
+  if (range && t.minimum && on.length > 1 && on.some(inParts)) range.together = wholeMonths(items);
+  const least = on.filter(x => x.info.range && x.info.range.sum && x.info.range.sum.atLeast);
+  if (range && least.length) {
+    /* One after another every open end counts. Together the longest term controls, so a short one with an open end leaves the top of a longer range as it is. */
+    const { together } = range;
+    more(range);
+    if (t.minimum && !least.some(x => reaches(x, t, items))) range.together = together;
+  }
 
   /* A count that is a crime only if a fact is so says it beside the maximum. A fine and no jail is never “0 months.” */
   on.filter(x => x.info.only).forEach(x =>

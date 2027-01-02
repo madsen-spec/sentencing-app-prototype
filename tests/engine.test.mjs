@@ -1311,7 +1311,13 @@ test('suspensions that come once for each conviction are counted, on the Case pa
   /* Two DUI counts from one drive bring one suspension, and an exempt first DUI brings none. Whether a DUI adds its own to the one for homicide by vehicle while DUI is not settled, and only there it is not counted. */
   assert.equal(line(1944, 2031), '12-month license suspension');
   assert.equal(line(1777, 1927), T.year[0]);
-  assert.equal(line(1775, 1944), '12-month license suspension, plus 1 more suspension');
+  /* A first refusal has no exemption once the test and the admission are entered, § 3804(c), (e)(2)(iii). While they are missing, or after a blood test without a warrant, it is not settled whether the exemption covers it, so
+     its suspension is not one that is sure. It is counted apart, with that condition: a line with the year alone read as if the DUI brought none, and as if a plea to general impairment changed nothing for the license. These two expected the year alone before. */
+  const refused = [1944, { refusedTest: 'breath', refusedProof: 'admitted' }];
+  assert.equal(line(1775, refused), '12-month license suspension, plus 1 more suspension');
+  const OPEN = ', plus 1 more suspension of 12 months, unless the first-offense exemption fits';
+  assert.equal(line(1775, 1944), T.year[0] + OPEN);
+  assert.equal(line(1775, [1944, { refusedTest: 'none' }]), T.year[0] + OPEN);
   assert.equal(line(1763, 2031), T.three[0] + ', plus 1 more suspension');
   assert.equal(line(1773, 2031), T.three[0]);
   assert.equal(line(1773, 1763, 2031), T.three[0] + ', for each of 2 convictions');
@@ -1322,7 +1328,7 @@ test('suspensions that come once for each conviction are counted, on the Case pa
     assert.ok(!(l.includes('lic-dui-companion') && l.includes('lic-dui-companion-homicide')), e.cite);
   }
   assert.equal(line(1777, 2034), '18-month license suspension, plus 1 more suspension');
-  assert.equal(line(1944, 2673), '12-month license suspension, plus 1 more suspension');
+  assert.equal(line(refused, 2673), '12-month license suspension, plus 1 more suspension');
   /* A charge that was not looked up may bring one of its own, so the number is not said to fall because of the offer, or to rise from the charges as filed. */
   assert.equal(move([1775, 1776], [1775, omni(3)]), undefined);
   assert.deepEqual(move([1775, omni(3)], [1775, 1776]).counted, []);
@@ -1892,12 +1898,15 @@ test('the driving line always answers the license question', () => {
     assert.match(d.headline, re);
     assert.equal(d.status, 'yes');
   }
+  /* Each rule behind the line stands in it by its title. Two lengths of one suspension, 12 months or 18, are one phrase there since the line no longer gives the longer one as settled, so the title of the shorter one is read in it. */
+  const both = '12 or 18-month license suspension',
+    says = (h, m) => h.includes(m.rule.title) || (m.rule.title === '12-month license suspension' && h.includes(both));
   for (const e of list) {
     const v = M.charge(mk(e.id), '0'),
       d = M.byArea(v.consequences).find(a => a.id === 'driving');
     if (d.list.some(m => m.rule.subject === 'license'))
       assert.ok(
-        d.named.some(m => m.rule.subject === 'license') && d.named.every(m => d.headline.includes(m.rule.title)),
+        d.named.some(m => m.rule.subject === 'license') && d.named.every(m => says(d.headline, m)),
         e.id + ' ' + d.headline,
       );
   }

@@ -299,8 +299,8 @@ test('the one 25-year term of an episode is counted once in the combined result 
         uid: 'c' + i,
       })),
     });
-  /* One episode: 25 + 1 years, and 50 + 7 with the other assault inside, or 50 + 20 + 7. Commonwealth v. McClintic, 909 A.2d 1241 (Pa. 2006). */
-  assert.deepEqual(says(two('A'), 'minimum', [STRIKES, H1]), ['26 years']);
+  /* One episode: 25 + 1 years, and 50 + 7 with the other assault inside, or 50 + 20 + 7. Commonwealth v. McClintic, 909 A.2d 1241 (Pa. 2006). The minimum of the assault without the term is open, so 26 one after another is a figure “or more”. */
+  assert.deepEqual(says(two('A'), 'minimum', [STRIKES, H1]), ['26 years concurrent, 26 years or more consecutive']);
   assert.deepEqual(says(two('A'), 'maximum', [STRIKES, H1]), [
     '57 years or more concurrent, 77 years or more consecutive',
   ]);

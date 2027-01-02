@@ -13,19 +13,26 @@ import {
   withScore,
   withWhy,
   withAnswers,
+  sameCounts,
   scoreChange,
+  seenOf,
+  withSeen,
+  toldIn,
 } from './model.js';
 import { blankHistory } from '../engine/history.mjs';
 import { childAnswer } from '../engine/duties.mjs';
 import { blankRisks } from '../engine/risks.mjs';
 import { blankPlea, blankSide } from './hearing.js';
 import { mark, renew, takeOff } from './checks.js';
+import { printedNumber } from './counts.js';
 import { sameEntries } from './draft.js';
 import { apart, mergeCase, same, settle } from './merge.js';
+import { waitingFor } from './choice.js';
 import { LAW, accept, answer, differences, dropAside, pack, unpack } from './saved.js';
 import { openKeeping } from './keeping.js';
 import { dropReports } from './issue/kept.js';
 import { dropInterview, dropInterviews, dropLost, interviewOf, keepInterview } from './form/record.js';
+import { keepReminders } from './reminders.js';
 
 const blank = () => ({
   id: newUid(),
@@ -65,6 +72,8 @@ export const state = {
   view: {},
   toast: null,
   current: blank(),
+  /* The last change of a score, for the Undo beside the row of scores (screens/Score.jsx): { was: the case before it, undo }. In memory only. */
+  scored: null,
   /* The cases on the device, and those set aside in this window alone (keeping.js). */
   cases: [],
   loose: [],
@@ -82,6 +91,9 @@ export const state = {
 const subs = new Set();
 let changes = 0;
 const paint = () => {
+  /* The Undo of a score ends here, beside the scores and in its message, whatever changed one of them: a tap, an answer, a charge that left, another case, an erase or another window. */
+  if (isOver(state.toast?.undo)) state.toast = null;
+  if (isOver(state.scored?.undo)) state.scored = null;
   changes++;
   subs.forEach(f => f());
 };
@@ -173,12 +185,16 @@ export const dropDraft = key => {
 /* Whether the entries of a sheet differ from what it showed when it opened. as(d): what Save would keep of them. */
 export const isTouched = (key, as = d => d) =>
   !!state.held[key] && !sameEntries(as(state.held[key]), as((state.held.first || {})[key]));
-/* Save in such a sheet. Its changes belong to the case it was opened on. What another window has changed since then stays (merge.js). */
+/* Save in such a sheet. Its changes belong to the case as it was at the first of them, in whichever of its drafts that was. What another window has changed since then stays (merge.js). */
 let ground = null;
-export function saveDraft(key, fn) {
-  ground = (state.held.from || {})[key] || null;
+export function saveDraft(keys, fn) {
+  ground =
+    keys
+      .map(k => (state.held.from || {})[k])
+      .filter(Boolean)
+      .sort((a, b) => a.updated - b.updated)[0] || null;
   try {
-    fn();
+    return fn();
   } finally {
     ground = null;
   }
@@ -214,7 +230,10 @@ const SAY = {
       } the last change. ${ONLY_HERE}`,
     ),
   moved: () => toast('Another window has just changed that case, so it was not deleted.'),
+  offerTaken: again => toast(`The offer was ${again ? 'replaced' : 'removed'} in another window.`),
+  taken: () => toast('A charge was removed in another window.'),
   gone(erased) {
+    letGo();
     dropLost(id => !!keeping.find(id));
     toast(GONE[!!erased]);
   },
@@ -241,9 +260,9 @@ function onCase(id, fn) {
   renew(c, old);
   take(c);
 }
-/* Two versions are put together in the form of the store, where each line is named by its record. */
+/* Two versions are put together in the form of the store, where each line is named by its record. What is entered here has the time of now, also in a sheet that was opened long before: where two values wait for a choice, each stands with its time. */
 const joined = (base, mine, theirs) =>
-  unpack(mergeCase(pack(base), pack(mine), pack(theirs), keeping.me).value, blank());
+  unpack(mergeCase(pack(base), pack({ ...mine, updated: Date.now() }), pack(theirs), keeping.me).value, blank());
 /* Makes x, a copy, the same as c. */
 const become = (x, c) => {
   Object.keys(x).forEach(k => delete x[k]);
@@ -316,60 +335,129 @@ export function forgetRecents() {
 }
 /* ---- the prior record score ----
  * A score belongs to a count, 204 Pa. Code § 303a.2(b)(1). The case holds one score for every charge that has none of its own, on both sides, so changing it can move figures that are not on the screen.
- * askScore is the only way a screen changes it: with more than one charge in the case it opens the sheet that lists what would change (screens/Score.jsx), and nothing is written until someone says yes there.
- * ask = { to, uid, basis, counts, duiTo, sheet }. sheet: it comes from the sheet that works a score out (screens/Guide.jsx). */
+ * askScore is the only way a screen changes it. The first score of a case applies at once, because it replaces nothing. After that, with more than one charge in the case, it opens the sheet that lists what would change (screens/Score.jsx), and nothing is written until someone says yes there.
+ * ask = { to, uid, basis, counts, seen, duiTo, sheet }. sheet: it comes from the sheet that works a score out (screens/Guide.jsx). */
 
-const everyCharge = c => [...c.charges, ...(c.offer || [])];
+const everyCharge = c => [...c.charges, ...(c.offer || [])],
+  /* All that belongs to a score. While it is the same, taking back the last change of one leaves everything else as it is. */
+  scoreGround = c =>
+    JSON.stringify([
+      c.id,
+      c.prs,
+      c.prsBasis,
+      c.counts,
+      c.prsSeen,
+      c.split,
+      everyCharge(c).map(x => [x.uid, own(x), x.ownBy, x.ownWhy, toldIn(x.facts)]),
+    ]);
+/* ground: what the Undo of a score belongs to. */
+const isOver = undo => !!undo?.ground && undo.ground !== scoreGround(state.current);
+/* In a case with one charge the first score replaced nothing, and another number is one tap away. */
+function keepUndo(was, undo) {
+  undo.ground = scoreGround(state.current);
+  if (was.prs !== null || everyCharge(was).length > 1) state.scored = { was, undo };
+  paint();
+  return undo;
+}
+/* A charge can come in with answers about what its score leaves out. They are written in the same change as the score, so that its Undo takes both back. They go along only with the score they were given for, and an answer that the app has just given stays. told: { uid, prs, facts } */
+const keepTold = (c, told) => {
+  const x = told && findCharge(c, told.uid);
+  if (x && (own(x) ?? c.prs) === told.prs) x.facts = withAnswers(x.facts, { ...told.facts, ...toldIn(x.facts) });
+};
 export function askScore(ask) {
   const c = state.current,
     entered = n => (Object.values(n || {}).some(Boolean) ? n : null);
-  /* The score in use, known in the same way and from the same convictions, changes nothing. */
+  /* Two scores wait for a choice. A third one would leave both of them open, so the two are shown instead. */
+  if (waitingFor(c, 'prs')) return openWaiting('conflict');
+  if (c.prs === null) return useScore(ask);
+  /* The score in use, known in the same way and from the same convictions, changes nothing. A mark on them can be new. It moves no figure, so there is nothing to choose. */
   if (
     ask.to === c.prs &&
     (!ask.counts || (ask.basis === c.prsBasis && sameEntries(entered(ask.counts), entered(c.counts))))
-  )
+  ) {
+    if (ask.counts && ask.seen && !same(seenOf({ prsSeen: ask.seen }), seenOf(c))) setSeen(ask.seen);
     return;
+  }
   if (everyCharge(c).length < 2 && !everyCharge(c).some(x => own(x) !== null)) return useScore(ask);
   state.held = { ...state.held, 'score-ask': ask };
   paint();
 }
-/* One score for the whole case. */
-export function useScore(ask) {
+/* One score for the whole case. → how many charges have it now, in words, or '' where there is no other charge. */
+export function useScore(ask, told) {
   const c = state.current,
-    hit = scoreChange(c, ask).hit,
+    { hit } = scoreChange(c, ask),
     /* A DUI charge does not take the case score where the convictions entered hold an earlier DUI. */
-    n = hit.filter(r => !r.leaves).length,
-    dui = hit.length - n;
-  edit(x => Object.assign(x, withScore(x, ask)));
+    takes = hit.filter(r => !r.leaves),
+    n = takes.length,
+    dui = hit.length - n,
+    reach = `now applies to ${n} ${n === 1 ? 'charge' : 'charges'}${
+      new Set(takes.map(r => r.side)).size > 1 ? ' on both sides' : ''
+    }`;
+  edit(x => {
+    const next = withScore(x, ask);
+    /* Marks that belonged to other convictions are gone from the case, not blank in it. */
+    delete x.prsSeen;
+    Object.assign(x, next);
+    keepTold(x, told);
+  });
   state.tried = undefined;
-  /* A tap on the row of five is taken back with another tap. A score from the sheet can replace one that is no longer in sight, so there is always a way back. */
+  const undo = keepUndo(c, takeBack(c, state.current));
+  /* With one charge the row of five says it all. A score from the sheet can replace one that is no longer in sight. */
   if (everyCharge(c).length > 1 || ask.sheet)
     toast(
-      (n
-        ? `Score ${ask.to} now applies to ${n} ${n === 1 ? 'charge' : 'charges'}`
-        : `The case score is ${ask.to} now`) +
+      (n ? `Score ${ask.to} ${reach}` : `The case score is ${ask.to} now`) +
         (dui ? `, and ${dui === 1 ? 'the DUI charge has' : `${dui} DUI charges have`} ${ask.duiTo}` : ''),
-      takeBack(c, state.current),
+      undo,
       'score',
     );
   else if (state.toast?.about === 'score') clearToast();
+  return n && everyCharge(c).length > 1 ? reach : '';
 }
-/* A score for one charge. The case score and every other charge stay as they are. why: its reason, where the app worked it out (model.js, withOwn). */
-export function useOwnScore(uid, p, why) {
+/* The score sheet is about the person, so its convictions and the two marks on them belong to the case. A score for one charge alone does not bring other convictions into the case.
+   → the sentence that says so, or '' where the convictions are those of the case. ask: what the sheet gave (askScore). */
+export const notKept = (c, ask) =>
+  !ask?.counts || sameCounts(ask.counts, c.counts)
+    ? ''
+    : `The convictions entered${
+        Object.values(ask.seen || {}).some(Boolean) ? ' and what was verified' : ''
+      } were not kept`;
+/* A score for one charge. The case score and every other charge stay as they are. why: its reason, where the app worked it out (model.js, withOwn). ask: what the score sheet gave, if the score comes from there. A mark on the convictions of the case is kept with them, also where the score is the same as before. */
+export function useOwnScore(uid, p, why, ask, told) {
   const c = state.current,
     x = findCharge(c, uid);
-  if (!x || own(x) === p) return;
-  edit(y => Object.assign(y, withOwn(y, uid, p, why)));
+  if (!x) return;
+  const moved = own(x) !== p,
+    lost = notKept(c, ask),
+    marks = !lost && ask?.counts && ask.seen && !same(seenOf({ prsSeen: ask.seen }), seenOf(c)) ? ask.seen : null;
+  if (moved || marks)
+    edit(y => {
+      if (moved) Object.assign(y, withOwn(y, uid, p, why));
+      if (marks) markSeen(y, marks);
+      keepTold(y, told);
+    });
   /* With the convictions entered, a DUI charge that takes the case score again has it without the earlier DUIs. */
   const now = own(findCharge(state.current, uid));
-  toast(
-    now === null ? 'This charge takes the case score again' : `Score ${now} for this charge only`,
-    takeBack(c, state.current),
-  );
+  if (moved)
+    toast(
+      [now === null ? 'This charge takes the case score again' : `Score ${now} for this charge only`, lost]
+        .filter(Boolean)
+        .join('. '),
+      keepUndo(c, takeBack(c, state.current)),
+    );
+  else if (lost) toast(`This charge keeps its score of ${now}. ${lost}`);
 }
 /* Why it has one [A05]. q: the question about its score that belongs to this charge. */
 export function setOwnWhy(uid, id, q) {
   edit(y => Object.assign(y, withWhy(y, uid, id, q)));
+}
+/* What was looked up about the convictions behind a score: one mark or both (questions.js, PRS_SEEN). */
+function markSeen(c, marks) {
+  const { prsSeen } = withSeen(c, { ...seenOf(c), ...marks });
+  if (prsSeen) c.prsSeen = prsSeen;
+  else delete c.prsSeen;
+}
+export function setSeen(marks) {
+  edit(c => markSeen(c, marks));
 }
 export function setBasis(b) {
   edit(c => {
@@ -400,27 +488,31 @@ export function readBefore(marks) {
 /* The case where every one of these charges is filed already: the line, the day, and whether it is the offense itself or an attempt, a solicitation or a conspiracy. Which of the three it is makes no difference here. It can come from another file: a second scan, or a copy that was saved again. An offer is no filing, so it does not count here.
    A line that was chosen to match the entered history (misfit.js) stands under the one that was filed, and a count without a day of its own has the day of the case. picks: [{ id: the line, date, begun }] */
 export function alreadyIn(picks) {
-  if (!picks.length || picks.some(k => !k.id || !k.date)) return '';
-  const mark = (spec, day, begun) => JSON.stringify([spec, day, !!begun]),
-    wanted = picks.map(k => mark(specOf(k.id), k.date, k.begun)),
-    c = [state.current, ...state.cases, ...state.loose].find(x => {
-      const has = x.charges.map(k =>
-        mark(k.filed || k.spec, (k.facts || {}).offenseDate || (x.dates || {}).offense, (k.facts || {}).inchoate),
-      );
-      return wanted.every(k => {
-        const at = has.indexOf(k);
-        if (at >= 0) has.splice(at, 1);
-        return at >= 0;
-      });
-    });
+  const c = isReady(picks) && everyCase().find(x => filedOf(x, picks) === picks.length);
   return c ? caseName(c) : '';
 }
-/* The number that the complaint prints beside the charge. A range such as 3-5 gives each of its counts one number. */
-const printedNumber = ({ number, unit }) => {
-  const [, first, last] = /^(\d+)(?:[-–](\d+))?$/.exec(number) || [],
-    n = String(last ? +first + unit - 1 : first || '');
-  return n.length > 4 ? '' : n;
-};
+/* The case where some of them are filed already, but not all: perhaps a newer paper of the same case. → { name, some, of } or null */
+export function partlyIn(picks) {
+  const found = (isReady(picks) ? everyCase() : [])
+    .map(c => ({ c, some: filedOf(c, picks) }))
+    .filter(f => f.some)
+    .sort((a, b) => b.some - a.some)[0];
+  return found && found.some < picks.length ? { name: caseName(found.c), some: found.some, of: picks.length } : null;
+}
+const isReady = picks => picks.length > 0 && picks.every(k => k.id && k.date),
+  everyCase = () => [state.current, ...state.cases, ...state.loose],
+  markOf = (spec, day, begun) => JSON.stringify([spec, day, !!begun]),
+  /* How many of the lines with their days are filed in a case, each count for one. */
+  filedOf = (x, picks) => {
+    const has = x.charges.map(k =>
+      markOf(k.filed || k.spec, (k.facts || {}).offenseDate || (x.dates || {}).offense, (k.facts || {}).inchoate),
+    );
+    return picks.filter(k => {
+      const at = has.indexOf(markOf(specOf(k.id), k.date, k.begun));
+      if (at >= 0) has.splice(at, 1);
+      return at >= 0;
+    }).length;
+  };
 const stillThere = target => {
   if (!state.ready || state.erasing || state.waiting || ground || state.current.id !== target.id)
     throw new Error('The open case changed in the meantime. Nothing was added. Close this and start again.');
@@ -453,25 +545,42 @@ function arrive(target, fill, words) {
   });
   return added;
 }
+/* Every count says where it was read, all of them in one document, and none is there twice. */
+const isOneReading = batch => {
+  const place = ({ group, page, row, unit }) => JSON.stringify([group, page, row, unit]);
+  return (
+    batch.every(
+      ({ source: s }) =>
+        s &&
+        /^[0-9a-f]{64}$/.test(s.sha256) &&
+        s.group &&
+        s.row &&
+        [s.page, s.unit].every(n => Number.isInteger(n) && n > 0),
+    ) &&
+    new Set(batch.map(b => b.source.sha256)).size === 1 &&
+    new Set(batch.map(b => place(b.source))).size === batch.length
+  );
+};
 /* out: how many charges the person skipped. */
 export function addReviewed(target, batch, out = 0) {
-  if (!batch.length || batch.length > 40) throw new Error('More than 40 counts cannot be added at once.');
+  if (!batch.length) throw new Error('There is nothing to add.');
+  if (batch.length > 40) throw new Error('More than 40 counts cannot be added at once.');
+  if (!isOneReading(batch))
+    throw new Error('These charges are not from one reading of one document. Nothing was added. Read the pages again.');
   stillThere(target);
   const rows = batch.map(({ id, date, begun, source }) => ({
     ...newCharge(specOf(id), { offenseDate: date, ...(begun && { inchoate: true }) }),
     count: source.apart ? '' : printedNumber(source),
     source181: { ...source },
   }));
-  const left = out ? `. ${out} ${out === 1 ? 'was' : 'were'} skipped` : '',
-    /* Each count is an entry of its own in the case. A charge can bring several. */
-    charges = new Set(batch.map(b => b.source.group + '/' + b.source.row)).size,
-    many = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
+  const left = out ? `. ${out} ${out === 1 ? 'was' : 'were'} skipped` : '';
   arrive(
     target,
     draft => {
       draft.charges.push(...rows);
     },
-    `${many(charges, 'charge')}${charges < rows.length ? ` with ${rows.length} counts` : ''} added from the ${
+    /* Case counts each count as a charge of its own, and so does this. */
+    `${rows.length} ${rows.length === 1 ? 'charge' : 'charges'} added from the ${
       batch.every(b => /^complaint:/.test(b.source.group)) ? 'complaint' : 'pages'
     }${left}`,
   );
@@ -492,6 +601,7 @@ export function openInterview(target, x, answers) {
         Object.assign(draft.risks, x.risks);
         Object.assign(draft.history, x.history);
         if (x.arrest) draft.events.push({ id: newUid(), kind: 'arrest', at: x.arrest });
+        if (x.reminders.length) draft.reminders = x.reminders.map(r => ({ id: newUid(), ...r }));
         draft.charges.push(...rows);
       },
       rows.length
@@ -500,6 +610,21 @@ export function openInterview(target, x, answers) {
     );
   keepInterview(added.id, answers);
   paint();
+}
+/* The dates from the interview as their sheet leaves them (reminders.js). What leaves the list can be taken back. → what was done, or nothing where only answers changed. */
+export function saveReminders(list) {
+  const was = state.current,
+    gone = list.filter(r => r.off).length;
+  edit(x => keepReminders(x, list));
+  const words = [
+    state.current.events.length > was.events.length && 'Arrest entered',
+    gone > 0 && (gone > 1 ? `${gone} dates removed` : 'Date removed'),
+  ]
+    .filter(Boolean)
+    .join('. ');
+  if (!words) return;
+  toast(words, takeBack(was, state.current));
+  return words;
 }
 /* say(words, undo) shows what was done. A row that shows it itself gives its own; everything else has the message at the edge of the screen. */
 export function addCharge(spec, facts, { quiet, say = toast } = {}) {
@@ -576,6 +701,12 @@ export function answerFacts(uid, f) {
 /* The offer starts as a copy of the charges. The charges as filed stay as they are. */
 export function setSide(side) {
   state.open = null;
+  /* A new offer begins without the rows of charges that left the one before (screens/Rows.jsx), and that one does not come back over it. */
+  if (side === 'offer' && !state.current.offer) {
+    const { [state.current.id + '|offer']: gone, ...rows } = state.held.rows || {};
+    state.held = { ...state.held, rows };
+    if (state.toast?.about === 'offer') clearToast();
+  }
   edit(x => {
     if (side === 'offer' && !x.offer) {
       const copy = l => structuredClone(l).map(c => ({ ...c, uid: newUid() })),
@@ -600,7 +731,7 @@ export function dropOffer() {
     x.page = 0;
     (x.aside || []).filter(a => a.side === 'offer').forEach(a => dropAside(x, a.uid));
   });
-  toast('Offer removed', takeBack(was, state.current, { side: 'offer' }));
+  toast('Offer removed', takeBack(was, state.current, { side: 'offer' }), 'offer');
 }
 /* What has been gone over in court, for the side on the screen (checks.js). The key holds the figures too, so a line whose figure changes is a new line. */
 export function say(key, label) {
@@ -639,6 +770,11 @@ export const caseName = c =>
       hour: 'numeric',
       minute: '2-digit',
     });
+/* Nothing that was open in one case stays open in the next: no line about saved answers, no question whether to delete it, no charges with their buttons to remove them, no message with an Undo, no sheet. Only the list of saved cases does, which closes by itself. */
+const letGo = () => {
+  state.held = state.held.case === 'saved' ? { case: 'saved' } : {};
+  clearToast();
+};
 /* Turning to another case never loses the one on screen. A kept one is on the device. Any other one is set aside in this window. */
 function turnTo(next) {
   const before = state.current,
@@ -646,6 +782,7 @@ function turnTo(next) {
   state.loose = [...(aside ? [before] : []), ...state.loose].filter(x => x.id !== next.id);
   state.current = keeping.onScreen(next);
   state.open = null;
+  letGo();
   /* A score that was tried on a charge belongs to the work on the case before. */
   state.tried = undefined;
   persist();
@@ -682,6 +819,7 @@ export function deleteCase(id) {
   if (open) {
     state.current = blank();
     state.open = null;
+    letGo();
     state.tried = undefined;
   }
   paint();
@@ -753,7 +891,8 @@ export function keepBoth() {
     kept = isKept(c.id),
     more = others.map((x, i) => {
       const end = ` (${i + 2})`,
-        { rev, seen, by, era, ...own } = x;
+        /* Nobody has compared the new case with the record, so the note that the facts were checked stays behind (review.js). */
+        { rev, seen, by, era, factsChecked, ...own } = x;
       return {
         ...own,
         id: newUid(),

@@ -351,8 +351,8 @@ const LINES = [
       desc: `Promoting prostitution: ${words} (${what})`,
       cls: 'F-3',
       ogs: '9',
-      /* The default table and the general rule on groups differ here, so neither group is adopted. */
-      pog: 'POG2/POG3, open',
+      /* The general rule on groups goes before the default table, which prints group 2 for the grade: § 303a.4(a)(3)(iii)(B)(I) puts an unlisted third-degree felony of chapters 25 to 32 of Title 18 in group 3. */
+      pog: 'POG3',
       most: { years: 7 },
       fine: 'Up to $15,000',
       url: at('18', '3027'),
@@ -363,8 +363,8 @@ const LINES = [
         {
           key: true,
           provisional: true,
-          text: 'Provisional: the Commission lists this paragraph by the number of the offense and not for this ground. Gravity score 9 is the default for a third-degree felony. The prior offense group is open. The default table, § 303a.11(a), gives group 2. Section 303a.4(a)(3)(iii) gives group 3 to an unlisted third-degree felony in chapters 25 to 32 of Title 18, and § 3027 is in chapter 30. The Commission gives score 9 and group 3 to every other third-degree felony of § 3027. An attorney must confirm the score and the group.',
-          cite: '204 Pa. Code §§ 303a.3(a)(4), 303a.4(a)(3)(iii), 303a.11(a)',
+          text: 'Provisional: the Commission lists this paragraph by the number of the offense and not for this ground. Gravity score 9 is the default for a third-degree felony, § 303a.11(a). Prior offense group 3 comes from § 303a.4(a)(3)(iii)(B)(I), which covers third-degree felonies and first-degree misdemeanors in chapters 25 to 32 of Title 18. Section 3027 is in chapter 30. The Commission gives score 9 and group 3 to every other third-degree felony of § 3027. An attorney must confirm the score and the group.',
+          cite: '204 Pa. Code §§ 303a.3(a)(4), 303a.4(a)(3)(iii)(B)(I), 303a.11(a)',
           url: code('303a.11'),
         },
         {
@@ -377,8 +377,8 @@ const LINES = [
           key: true,
           text:
             ground === 'in-care'
-              ? 'The relationship already makes the grade, so the family points are not added for the same fact. If compulsion is proved too, whether both can count is for an attorney to settle.'
-              : 'If the grade rests on a relationship and not on compulsion, no family points are added for the same fact, and the score is 9. If both are proved, whether both can count is for an attorney to settle.',
+              ? 'The relationship already sets the grade, so the family points are not added for the same fact. If compulsion is proved too, they are added only on a separate court finding that did not already set the grade.'
+              : 'The 2 family points are added only on a separate court finding that the victim was a family or household member and that did not already set the grade. Without that finding the score is 9.',
           cite: '204 Pa. Code § 303a.3(b)(3), (5)(iv)',
           url: code('303a.3'),
         },

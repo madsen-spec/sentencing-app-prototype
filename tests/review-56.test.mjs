@@ -315,13 +315,16 @@ test('both questions stand on the page from the start, and an answer to one leav
   const open = M.caseView(gun(1103)).views[0];
   for (const q of ['outRaiser', 'outBan']) assert.ok(M.asksOf(open).includes(q), q);
   assert.deepEqual(others(open), BAN);
+  /* Whether the conviction behind the ban is left out stays open after that answer too, so the range with it counted stands beside the others. The case has a score of 3 and this charge 2 without that conviction. With it the charge has 3, 72 to 84 months at OGS 18, or still 2. */
   const other = M.caseView(gun(1103, { outBan: 'yes' }, '2')).views[0];
-  assert.deepEqual(others(other), BAN);
-  /* With both left out nothing is open, and the reason names both. */
+  assert.deepEqual(others(other), [...BAN, '72 to 84 months (6 to 7 years)']);
+  /* With both left out the earlier § 6105 conviction is settled, and the reason names both. The one behind the ban can still be counted: a felony beside one or two misdemeanors gives 2 or, for a crime of violence, 3. Two serious crimes give the case its 3 as well, and one of them here 2. */
   const both = gun(1103, { outRaiser: 'yes', outBan: 'yes' }, '1'),
     v = M.caseView(both).views[0];
   assert.equal(v.range.words, '48 to 60 months (4 to 5 years)');
-  assert.deepEqual(others(v), []);
+  assert.deepEqual(others(v), [
+    '60 to 72 months (5 to 6 years) with PRS 2, or 72 to 84 months (6 to 7 years) with PRS 3',
+  ]);
   assert.match(M.whyOwn(v).said, /raised this charge and the conviction behind the ban left out, the second an open/);
 });
 test('the same charge by possession asks only about the ban, as before', () => {
@@ -329,7 +332,8 @@ test('the same charge by possession asks only about the ban, as before', () => {
     asks = M.asksOf(v);
   assert.ok(asks.includes('outBan') && !asks.includes('outRaiser'));
   assert.deepEqual(others(v), BAN);
-  assert.deepEqual(others(M.caseView(gun(1104, { outBan: 'yes' }, '1')).views[0]), []);
+  /* Left out, it stays an open question. Misdemeanors alone give the charge its 1, and with one more conviction the case has 3, so that one is a crime of violence. Counted here it gives 3 too. */
+  assert.deepEqual(others(M.caseView(gun(1104, { outBan: 'yes' }, '1')).views[0]), ['72 to 84 months (6 to 7 years)']);
 });
 
 /* ---- 3. the other counts beside one that an earlier conviction raised ---- */

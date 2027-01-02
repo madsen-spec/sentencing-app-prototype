@@ -165,10 +165,13 @@ test('scores and terms the app does not calculate are pointed out on the right l
   /* The point for a handheld-device conviction: the plain line of each crash offense, and the four of each that already count another conviction, where it is an open question. */
   assert.equal(on(/on handheld devices/).length, 10);
   assert.equal(on(/not settled whether a line that already counts another conviction takes one more point/).length, 8);
+  /* All 58 lines said that the app follows the corrected list. Now 36 of them show the range of each source and adopt neither, and on the other 22 the statute sets the grade. */
   assert.equal(
-    on(/The Commission’s corrected list has .*Confirm which one the court will use\.$/m).length,
-    N.correctedLines,
+    on(/^Two gravity scores are printed for this line\. .* shows both ranges and adopts neither\./m).length,
+    36,
   );
+  assert.equal(on(/^The statute sets the grade\. With two or more prior offenses and a minor occupant/m).length, 22);
+  assert.equal(on(/Confirm which one the court will use/).length, 0);
   assert.equal(N.correctedLines, 58);
   assert.equal(
     on(

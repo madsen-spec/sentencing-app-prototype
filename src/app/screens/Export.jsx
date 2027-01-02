@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { fresh, openWaiting, sameWork, state, toast, useOpened, useStore, waitsFor } from '../store.js';
-import { caseView, nb } from '../model.js';
-import { buildReport } from '../report.js';
-import { LOOK, NOT_FOR_CLIENTS, OUTSIDE, outputOf } from '../output.js';
+import { nb } from '../model.js';
+import { reportOf } from '../report.js';
+import { LOOK, NOT_FOR_CLIENTS, OUTSIDE, REPORTS, clientWaits } from '../output.js';
 import { firstPage } from '../reading.js';
-import { Dots, Fold, Sheet } from '../ui.jsx';
+import { Dots, Fold, Sheet, ToPart } from '../ui.jsx';
 import { bring, log, native, sharePdf, sheetHere } from '../platform.js';
 import { Reading } from './Reading.jsx';
 
@@ -64,7 +64,7 @@ const named = l => nb(l.map(k => k.title).join('; '));
 /* What the preview says, in the order it is needed: for whom and which side, what is still open, who may see an answer in it, and how its first page reads. The lists of charges and figures and the details of the file stand closed under their names.
    x: from outputOf(). pages: 0 until the PDF is made. nodes: its words. read: opens all of them as a page. */
 export function Preview({ x, pages, nodes, read }) {
-  const [open, setOpen] = useOpened('preview', x.kind),
+  const [open, setOpen] = useOpened('preview', state.current.id + '|' + x.kind),
     part = k => ({ open: !!open[k], onFlip: () => setOpen({ [k]: !open[k] }) }),
     later = x.risks.filter(t => !x.pressing.includes(t)),
     { counts } = x,
@@ -79,6 +79,17 @@ export function Preview({ x, pages, nodes, read }) {
     <>
       <Shown kind={x.kind} />
       <p class="foot top">{LOOK}</p>
+      {/* On a phone both parts begin below the first screen. The links say how much there is, and not which answers are private. */}
+      {x.risks.length + x.answers.length > 0 && (
+        <nav class="to-parts" aria-label="Parts of this check">
+          {x.risks.length > 0 && (
+            <ToPart to="still-open">
+              Still open: {x.risks.length} {x.risks.length === 1 ? 'point' : 'points'}
+            </ToPart>
+          )}
+          {x.answers.length > 0 && <ToPart to="private-answers">Private answers: {x.answers.length}</ToPart>}
+        </nav>
+      )}
       <Sum
         rows={[
           ['Written for', x.reader],
@@ -91,7 +102,7 @@ export function Preview({ x, pages, nodes, read }) {
       {x.scope && <p class="notice stop">{nb(x.scope)}</p>}
       {x.omitted && <p class="foot out">{x.omitted}</p>}
       <section>
-        <h2>Still open</h2>
+        <h2 id="still-open">Still open</h2>
         <Points list={x.pressing} />
         {later.length > 0 && (
           <div class="folds pieces">
@@ -108,7 +119,7 @@ export function Preview({ x, pages, nodes, read }) {
       </section>
       {x.answers.length > 0 && (
         <section>
-          <h2>Private answers</h2>
+          <h2 id="private-answers">Private answers</h2>
           <p class="foot top">
             Someone who reads the PDF can learn or guess these: {nb(x.answers.join(', '))}. Check who will receive it.
           </p>
@@ -147,7 +158,7 @@ export function Preview({ x, pages, nodes, read }) {
             </Fold>
           </div>
           <div class="subject">
-            <Fold label="Figures" sub="As the PDF prints them" id="in-figures" {...part('figures')}>
+            <Fold label="Figures" sub="In short. The pages have the exact words." id="in-figures" {...part('figures')}>
               <Sum rows={x.figures.map(f => [f.name, f.value])} />
             </Fold>
           </div>
@@ -169,8 +180,9 @@ export function Preview({ x, pages, nodes, read }) {
     </>
   );
 }
-/* The last look before a PDF leaves the app. It shows what is in the PDF, what is not, and what is still open. Only the button at the end makes a file, from the case exactly as it is shown here. Back, the cross, Escape and a tap beside the sheet make none. */
-export function Export({ kind, onClose }) {
+/* The last look before a PDF leaves the app. It shows what is in the PDF, what is not, and what is still open. Only the button at the end makes a file, from the case exactly as it is shown here. Back, the cross, Escape and a tap beside the sheet make none.
+   onDay: opens the form for the day of the offense, which the client's summary waits for. */
+export function Export({ kind, onClose, onDay }) {
   const s = useStore(),
     [job, setJob] = useState(null),
     [busy, setBusy] = useState(false),
@@ -178,13 +190,14 @@ export function Export({ kind, onClose }) {
     [reading, setReading] = useState(false),
     note = useRef(null),
     turn = useRef(0),
-    here = useRef(true);
+    here = useRef(true),
+    wait = kind === 'client' && clientWaits(s.current);
   const stop = why => {
     window.__closeSheet?.();
     if (why) setTimeout(() => openWaiting(why), 240);
   };
-  /* again: the case changed while its preview was open. */
-  const make = async again => {
+  /* was: the case of the preview before, when the case changed or another case or side was opened while its preview was open. */
+  const make = async was => {
     const n = ++turn.current,
       on = () => here.current && n === turn.current;
     await fresh();
@@ -192,37 +205,48 @@ export function Export({ kind, onClose }) {
     const c = state.current,
       why = waitsFor(c);
     if (why) return stop(why);
-    const v = caseView(c);
-    if (!v.live.length) return stop();
-    const one = { c, view: outputOf(kind, c, v) };
+    const made = reportOf(kind, c);
+    if (!made) return stop();
+    /* Neither the PDF nor its preview is made. */
+    if (made.waits) return setJob(null);
+    const one = { c, view: made.view };
     setReading(false);
     setJob(one);
     setSaid(
-      again
-        ? { text: 'The case has just changed in another window. This is the new preview, so check it again.' }
+      was
+        ? {
+            text:
+              was.id === c.id && was.side === c.side
+                ? 'The case has just changed in another window. This is the new preview, so check it again.'
+                : 'Another case or another side is open now. This is its preview, so check it again.',
+          }
         : null,
     );
     try {
-      const doc = await buildReport(kind, c, v);
+      const doc = await made.pdf();
       if (on()) setJob({ ...one, doc });
     } catch (e) {
       log('the PDF was not made', e);
       if (on()) setSaid({ stop: true, text: e.say || BROKEN.build });
     }
   };
+  useEffect(
+    () => () => {
+      here.current = false;
+    },
+    [],
+  );
+  /* Again once another window has entered the day. */
   useEffect(() => {
     make();
-    return () => {
-      here.current = false;
-    };
-  }, []);
+  }, [!!wait]);
   /* The button is pressed at the end of the preview, and a message stands at its start. */
   useLayoutEffect(() => {
     if (said) bring(note.current, 'start', 'instant');
   }, [said]);
   const changed = job && s.current !== job.c && !sameWork(s.current, job.c);
   useEffect(() => {
-    if (changed) make(true);
+    if (changed) make(job.c);
   }, [changed]);
   const save = async download => {
     if (busy || !job?.doc) return;
@@ -232,7 +256,7 @@ export function Export({ kind, onClose }) {
       await fresh();
       const why = waitsFor(state.current);
       if (why) return stop(why);
-      if (!sameWork(state.current, job.c)) return void (await make(true));
+      if (!sameWork(state.current, job.c)) return void (await make(job.c));
       const { how, left } = await sharePdf(job.doc, job.view.file, { download: download || onlySaved(kind) });
       if (how === 'saved' || how === 'shared') {
         window.__closeSheet();
@@ -257,9 +281,31 @@ export function Export({ kind, onClose }) {
   const x = job && job.view,
     share = sheetHere() && !onlySaved(kind),
     pages = job && job.doc ? job.doc.getNumberOfPages() : 0;
+  if (wait)
+    return (
+      <Sheet
+        title={REPORTS[kind].label}
+        onClose={onClose}
+        foot={
+          <>
+            <button type="button" class="btn quiet" onClick={() => window.__closeSheet()}>
+              Back
+            </button>
+            <button type="button" class="btn" onClick={onDay}>
+              Enter the date
+            </button>
+          </>
+        }
+      >
+        <div class="notice stop" role="alert">
+          <p>{nb(wait.text)}</p>
+        </div>
+      </Sheet>
+    );
   if (reading && job && job.doc)
     return (
       <Sheet
+        tables
         title={x.label}
         sub="The words of the PDF, in the same order, in one column."
         onClose={onClose}
@@ -275,6 +321,7 @@ export function Export({ kind, onClose }) {
     );
   return (
     <Sheet
+      tables
       title="Check the PDF first"
       sub={x ? x.label : 'Reading the case…'}
       onClose={onClose}

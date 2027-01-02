@@ -189,7 +189,7 @@ export default ({ test, open, tab, court, close, assert }) => {
   test('an edit from the second charge: the button names Court view, and leads back to that charge with the new figures', async () => {
     const p = await start(four());
     await turn(p, 'ArrowRight');
-    const was = flat(await page(p).locator('.giant strong').innerText());
+    const was = flat(await page(p).locator('.giant strong').first().innerText());
     await page(p).getByRole('button', { name: 'Change it on the charge page' }).first().click();
     await p.waitForSelector('.court', { state: 'detached' });
     await p.waitForSelector('.detail');
@@ -203,7 +203,7 @@ export default ({ test, open, tab, court, close, assert }) => {
     await p.waitForSelector('.court');
     await p.waitForTimeout(500);
     assert.equal(await where(p), 'Charge 2 of 3');
-    assert.notEqual(flat(await page(p).locator('.giant strong').innerText()), was);
+    assert.notEqual(flat(await page(p).locator('.giant strong').first().innerText()), was);
     /* Court view closes to the case, not to the charge. */
     await p.keyboard.press('Escape');
     await p.waitForSelector('.court', { state: 'detached' });

@@ -44,7 +44,8 @@ test('A04: after an earlier § 3802(h)(1) conviction both ranges stand, each wit
       [b] = v.views[0].ranges;
     assert.equal(flat(M.altText(alt(v, 'range'))), BOTH0, id);
     assert.equal(flat(M.rangeAltText(b, v.views[0])), BOTH0, id);
-    assert.match(flat(M.rangeAltName(b, v.views[0])), /OGS 13 or 14\)$/, id);
+    /* Changed by hand on December 30, 2026: the case has no day of the offense, and only the law of December 22, 2025 brings this result, so its name says that day. */
+    assert.match(flat(M.rangeAltName(b, v.views[0])), /OGS 13 or 14, offense on or after December 22, 2025\)$/, id);
     assert.ok(alt(v, 'range').unsure.startsWith(NEITHER), alt(v, 'range').unsure);
   }
 });

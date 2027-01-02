@@ -45,7 +45,7 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
     }
   });
 
-  test('C01 a summary offense added before the answers is there to compare, says so, and carries no fact', async () => {
+  test('C01 a summary offense added before the answers says that a fact is needed, and carries none', async () => {
     const p = await open();
     await find(p, 'retail theft firearm $100');
     assert.deepEqual((await heads(p)).slice(0, 2), [
@@ -54,7 +54,7 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
     ]);
     await showAll(p);
     await p.locator('[data-id="oown:retail-theft-summary"]').locator('xpath=..').locator('.add').click();
-    assert.equal(await strip(p), 'Added for comparison as charge 1 · a fact is needed Undo');
+    assert.equal(await strip(p), 'Added as charge 1 and counted · a fact is needed Undo');
     const [c] = await charges(p);
     for (const k of ['retailKind', 'retailValue', 'retailOffense']) assert.ok(!c.facts[k], k + ' was filled in');
     await close(p);
@@ -82,7 +82,7 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
     assert.equal(await p.locator('.results .notice.lead').count(), 0);
     assert.equal((await heads(p))[0], 'First offense, under $150');
     await first(p).locator('.add').click();
-    assert.equal(await strip(p), 'Added as charge 1 Undo');
+    assert.equal(await strip(p), 'Added as charge 1 and counted Undo');
     const [c] = await charges(p);
     assert.deepEqual([c.facts.retailKind, c.facts.retailOffense, c.facts.retailValue], ['ordinary', '1', '140']);
     await close(p);
@@ -109,11 +109,11 @@ export default ({ test, open, tab, find, court, close, assert, S }) => {
     );
     await showAll(p); // a long list asks first since December 28, 2026
     await first(p).locator('.add').click();
-    assert.equal(await strip(p), 'Added for comparison as charge 1 · history needed Undo');
+    assert.equal(await strip(p), 'Added as charge 1 and counted · history needed Undo');
     /* A line that turns on nothing open is simply added. */
     await find(p, 'theft $8,000');
     await first(p).locator('.add').click();
-    assert.equal(await strip(p), 'Added as charge 2 Undo');
+    assert.equal(await strip(p), 'Added as charge 2 and counted Undo');
     await close(p);
   });
 

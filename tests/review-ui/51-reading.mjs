@@ -129,7 +129,7 @@ export default ({ test, open, tab, row, close, assert }) => {
   });
 
   test('P03 the client’s summary reads the same way, in the client’s words, with nothing of the lawyer’s reports', async () => {
-    const p = await start(demo(), 'Client summary');
+    const p = await start(demo({ dates: { offense: '2026-03-01' } }), 'Client summary'); // it waits for a day of the offense
     await read(p);
     const t = flat(await p.locator('.reading').innerText());
     assert.match(t, /Unofficial software test/);
@@ -177,6 +177,29 @@ export default ({ test, open, tab, row, close, assert }) => {
     await p.locator('.sheet .btn', { hasText: /^Back to the check$/ }).click();
     await p.waitForTimeout(400);
     assert.deepEqual(await kept(p), was);
+    await close(p);
+  });
+
+  test('P03 a line that is bold in the PDF is bold on the page to read and in the check before it', async () => {
+    const p = await start(demo({ dates: { offense: '2026-03-01' } }), 'Client summary', 'phone', { scheme: 'dark' }),
+      weights = () =>
+        p
+          .locator('.reading')
+          .evaluateAll(l =>
+            l.flatMap(e =>
+              [...e.querySelectorAll('p')]
+                .filter(x => /still being checked|The law in this sheet was checked/.test(x.innerText))
+                .map(x => [x.innerText.trim().slice(0, 12), getComputedStyle(x).fontWeight]),
+            ),
+          );
+    const SAME = [
+      ['The law in t', '400'],
+      ['Your sentenc', '600'],
+    ];
+    await p.locator('[data-id=rest-of-page]').click();
+    assert.deepEqual(await weights(), SAME);
+    await read(p);
+    assert.deepEqual(await weights(), SAME);
     await close(p);
   });
 };

@@ -10,21 +10,23 @@ import {
   askScore,
   useOwnScore,
   setOwnWhy,
+  setSeen,
   patchCharge,
   removeCharge,
   toast,
   whatIs,
   answerFacts,
+  openWaiting,
   viewOf,
   state as live,
 } from '../store.js';
 import {
-  charge as view,
-  onItsPage,
+  chargePage,
   byArea,
   forClient,
   notesOnPage,
   siblings,
+  unansweredAt,
   unansweredText,
   sourceText,
   nameOf,
@@ -34,11 +36,18 @@ import {
   blankFactsOf,
   datedText,
   listOf,
+  gravity,
   scoreNote,
+  scoresOfLine,
+  scoresText,
+  sourceOf,
+  twoScores,
   bareNote,
   pogText,
-  aboutOf,
   altsOf,
+  assumes,
+  cap,
+  besideOrdinary,
   altName,
   altText,
   floorsBeside,
@@ -48,6 +57,7 @@ import {
   scoreFor,
   outside,
   provisional,
+  rangeAltName,
   rangeLine,
   specOf,
   wordsOf,
@@ -55,12 +65,18 @@ import {
   factsFor,
   outAsked,
   raisedOpen,
+  seenOf,
   whyOwn,
   bySheet,
   findCharge,
   own as ownScore,
   nb,
   withAnswers,
+  RANGES_USE,
+  asksOf,
+  lookedUp,
+  openOnRange,
+  questionsOf,
 } from '../model.js';
 import {
   Dots,
@@ -82,32 +98,37 @@ import {
   LeftOut,
   Listed,
   Stamp,
+  StripNote,
 } from '../ui.jsx';
-import { Aloud, Figures, within } from '../figures.jsx';
+import { Aloud, Assumes, Figures, within } from '../figures.jsx';
 import { chargeChecks } from '../paper.js';
 import { headOf, sayAnswer, sayScore } from '../spoken.js';
 import { answerOf, entered, moved } from '../changed.js';
 import { tell, useResult } from '../voice.jsx';
 import { figureSources } from '../../engine/notes.mjs';
+import { dayWords } from '../../engine/calendar.mjs';
+import { inShort } from '../../engine/refusal.mjs';
 import { idOf } from '../../engine/unlisted.mjs';
 import { notice } from '../approval.js';
 import { isClosed, isOdd, lacksLaw } from '../currency.js';
-import { readAs } from '../misfit.js';
+import { boardsOf, ofPerson, waitingFor, withoutOpen } from '../choice.js';
+import { overReadings, readAs } from '../misfit.js';
 import { holds } from '../narrow.js';
-import { idsOf } from '../counts.js';
+import { idsOf, paperOf } from '../counts.js';
 import { notAdded } from '../ended.js';
-import { OWN_WHY, wordedFor } from '../questions.js';
-import { Facts, useStill } from './Facts.jsx';
+import { COUNT, EARLIER, OWN_WHY, wordedFor } from '../questions.js';
+import { Facts, toAnswer, useStill } from './Facts.jsx';
 import { HistorySheet, LawFacts, ReviewHistory } from './Answers.jsx';
 import { DoFirst, useMinute } from './DoFirst.jsx';
 import { Filed, Readings } from './Readings.jsx';
 import { AreaSheet } from './AreaSheet.jsx';
 import { LawSheet } from '../law/LawSheet.jsx';
 import { placeFor } from '../law/law.mjs';
-import { PrsHelper } from './Guide.jsx';
-import { AddScore } from './Score.jsx';
+import { PrsHelper, SeenMark } from './Guide.jsx';
+import { AddScore, ScoreUndo, changeScore } from './Score.jsx';
+import { Choose, OnPaper } from './Settle.jsx';
 import { takeOut } from './Rows.jsx';
-import { bring, goTo, thud } from '../platform.js';
+import { bring, goTo, marked, thud } from '../platform.js';
 import { placeAgain } from '../toast.jsx';
 import { longest, tight, useTall } from '../room.js';
 
@@ -115,37 +136,55 @@ const FromSheet = () => (
   <p class="foot">Worked out from the convictions entered, without the earlier DUI convictions.</p>
 );
 /* Why this charge has a score of its own. Leaving a conviction out of a score needs a reason [A05]. The list holds the questions about this score that belong to the charge (prior.mjs), and picking one answers it. */
-function OwnWhy({ v }) {
+function OwnWhy({ v, cur }) {
   const c = v.charge,
     why = whyOwn(v),
     asked = outAsked(v);
   if (c.ownBy === 'worked') return <FromSheet />;
   return (
-    <label class="basis tall">
-      <span>Why this charge has its own score</span>
-      <select
-        data-id="own-why"
-        value={why ? why.id : ''}
-        onChange={e => setOwnWhy(c.uid, e.currentTarget.value, asked)}
-      >
-        <option value="">No reason entered</option>
-        {OWN_WHY.filter(r => [].concat(r.of || []).every(q => asked.includes(q))).map(r => (
-          <option value={r.id}>{wordedFor(r, raisedOpen(v)).label}</option>
-        ))}
-      </select>
-    </label>
+    <>
+      <label class="basis tall">
+        <span>Why this charge has its own score</span>
+        <select
+          data-id="own-why"
+          value={why ? why.id : ''}
+          onChange={e => setOwnWhy(c.uid, e.currentTarget.value, asked)}
+        >
+          <option value="">No reason entered</option>
+          {OWN_WHY.filter(r => [].concat(r.of || []).every(q => asked.includes(q))).map(r => (
+            <option value={r.id}>{wordedFor(r, raisedOpen(v)).label}</option>
+          ))}
+        </select>
+      </label>
+      {/* The mark of the score sheet, which a case with a typed score never opens. */}
+      {why && why.id === 'lapsed' && (
+        <SeenMark of="lapse" value={seenOf(cur).lapse} onChange={lapse => setSeen({ lapse })} />
+      )}
+    </>
   );
 }
 const low = t => t.replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase());
+/* Parts of one line with a comma between them. After a part that ends as a sentence, such as “None. The mandatory minimum is higher.”, the next one begins a sentence of its own. */
+const inLine = l =>
+  l
+    .filter(Boolean)
+    .reduce((a, t) => (!a ? t : a.endsWith('.') ? `${a} ${t.charAt(0).toUpperCase()}${t.slice(1)}` : `${a}, ${t}`), '');
 /* What the last edit changed, kept in view beside the page it was made on: the answer that was given, the old figure and the new one. */
-function Changed({ text, list, onUndo }) {
+function Changed({ text, list, rests, onUndo }) {
   /* What takes the focus is brought into view below this line too (scroll-padding in styles.css). */
   const box = useTall('--told');
   /* In large type on a phone the line would cover the answer that it speaks of. There it holds the one figure that moved, and its name keeps the rest. */
   const few = tight(),
-    shown = few ? [list.find(t => /→.*(day|month|year)/.test(t)) || list[0]] : list;
+    /* What the new figure takes for granted without a day of the offense (assumes, model.js). */
+    taken = rests && list.some(t => /→/.test(t)) ? rests : '',
+    shown = few ? [list.find(t => /→.*(day|month|year)/.test(t)) || list[0]] : [...list, taken].filter(Boolean);
   return (
-    <div class="changed" ref={box} role="group" aria-label={'What the last answer changed' + (few ? '. ' + text : '')}>
+    <div
+      class="changed"
+      ref={box}
+      role="group"
+      aria-label={['What the last answer changed', few && text, few && cap(taken)].filter(Boolean).join('. ')}
+    >
       <Dots
         as="p"
         list={[
@@ -181,9 +220,37 @@ function Astray({ q, adds, where, onAdd }) {
     </div>
   );
 }
-/* All that the figures of a page rest on. The line is about one answer, so it goes as soon as anything else has moved: a score, a day, an earlier conviction, the line itself, or an edit in another window. */
+/* All that the figures of a page rest on. The line is about one answer, so it goes as soon as anything else has moved: a score, a day, an earlier conviction, the line itself, or an edit in another window, also one that leaves a choice open. */
 const groundOf = ({ current: c, open: o }) =>
-  JSON.stringify([c.id, c.prs, c.charges, c.offer, c.dates, c.history, o.uid || o]);
+  JSON.stringify([c.id, c.prs, c.charges, c.offer, c.dates, c.history, c.split, o.uid || o]);
+/* Right under the range: what nobody has answered, each with the way to its question. First what would bring another range, by the first of its names and the number of the others. Then the general findings that the figures here are without: “Not answered: deadly weapon.” */
+function OpenLines({ v, onAsk }) {
+  const [first, ...more] = openOnRange(v),
+    rest = unansweredText(v),
+    line = (id, ask, name, words) => (
+      <p class="open-line">
+        {words}{' '}
+        <button type="button" class="link" data-id={id} aria-label={'Answer: ' + name} onClick={() => onAsk(ask)}>
+          Answer
+        </button>
+      </p>
+    );
+  return (
+    <>
+      {first &&
+        line(
+          'open-range',
+          first.ask,
+          first.text,
+          <>
+            <b>Still open:</b> {nb(first.text)}
+            {more.length > 0 && nb(`, and ${more.length} more question${more.length > 1 ? 's' : ''}`)}.
+          </>,
+        )}
+      {rest && line('open-facts', unansweredAt(v), rest.replace(/^[^:]*: |\. .*$/g, ''), nb(rest))}
+    </>
+  );
+}
 const Nothing = () => null,
   toTop = () =>
     (document.querySelector('.pane.main') || document.scrollingElement).scrollTo({ top: 0, behavior: 'instant' });
@@ -194,6 +261,8 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     o = s.open,
     [area, setArea] = useHeld('area', null),
     [history, setHistory] = useHeld('history', false),
+    /* The question that another screen opened this charge for (Summary.jsx). */
+    [wanted, setWanted] = useHeld('ask', null),
     [scale, setScale] = useHeld('scale', false),
     /* The parts below the answer. Each waits behind a row that says what is in it. */
     [parts, setParts] = useOpened(s.tab, whatIs(o)),
@@ -225,6 +294,22 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     /* A case with several charges asks first. The answer then changes once that sheet is gone. */
     if (was !== now || !document.querySelector('.scrim')) picked.current = false;
   });
+  const jump = useRef();
+  useEffect(() => {
+    if (!wanted) return;
+    setWanted(null);
+    /* It draws the page anew, and an effect that does so would start itself again. */
+    queueMicrotask(() => jump.current(wanted));
+  }, [wanted]);
+  /* An answer in the sheet can take away the link that opened it. The focus then goes to the next one, or to the heading. */
+  const sheet = useRef(false);
+  useEffect(() => {
+    if (sheet.current && !history && document.activeElement === document.body)
+      (document.querySelector('.detail .open-line .link') || document.querySelector('.detail h1'))?.focus({
+        preventScroll: true,
+      });
+    sheet.current = !!history;
+  }, [history]);
   if (!o) return null;
   const cur = s.current,
     list = listOf(cur),
@@ -246,18 +331,28 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     /* The convictions behind the score that is tried here, if it was worked out. */
     worked = mine ? null : o.prs ? o.ask : carried && tried.basis === 'worked' ? tried : null,
     /* A charge that is looked up has the score that it would have once it is added. */
-    c = mine || bySheet(cur, look);
+    lookIn = x => lookedUp(x, look, o.at),
+    c = mine || lookIn(cur);
   /* The number that the charge has everywhere else. */
   const n = mine ? idsOf(list)[list.indexOf(mine)] : 1,
-    alone = view(c, cur.prs, n, aboutOf(cur)),
-    v = mine ? onItsPage(alone, cur) : alone,
+    v = chargePage(cur, n, x => (mine ? listOf(x).find(q => q.uid === mine.uid) : lookIn(x))),
+    /* The case without a score that waits for a choice (choice.js), for every line here that names it. */
+    known = withoutOpen(cur),
     { row, range } = v,
     /* The law for this day is not in this app. Its notice, the day itself and the count are then all that is shown. A DUI line that the entered history contradicts loses only its figures. */
     shut = isClosed(v),
     bare = lacksLaw(v),
     Hero = shut ? Nothing : 'section',
+    /* What is the same whatever is chosen stands also while the rest waits for a choice (choice.js): the grade, the gravity score and some of the figures. */
+    { stands } = v,
+    grade = row.grade || (stands && stands.grade) || '',
+    rated = stands && stands.gravity ? stands.of : v,
     e = row.entry,
     own = !!mine && mine.own !== null,
+    /* The score of this charge waits for a choice between two. A third one would leave both of them open. */
+    unsettled =
+      !!mine &&
+      !!(waitingFor(cur, `${offer ? 'offer' : 'charges'}/${mine.uid}/own`) || (!own && waitingFor(cur, 'prs'))),
     /* Where a score that nobody chose here comes from. One that was worked out can differ from the number that the last charge had. */
     source =
       carried &&
@@ -279,27 +374,37 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     /* The part that an answer is given in stays open, also where that answer settles what it stood open for. */
     setParts({ ...(isOpen('facts') && { facts: true }), ...(isOpen('law') && { law: true }) });
     pressed.current = document.activeElement;
-    let undo = () => set({ open: { ...live.open, facts: o.facts } });
+    let undo = () => set({ open: { ...live.open, facts: o.facts, at: o.at } });
     if (mine) undo = answerFacts(mine.uid, f);
-    else set({ open: { ...o, facts: withAnswers(o.facts, f) } });
+    /* at: the score that an answer about the score was given for (lookedUp, model.js). */
+    if (!mine) set({ open: { ...o, facts: withAnswers(c.facts, f), at: v.prs } });
     setLast({ text: entered(v, f), was: answerOf(v), ground: groundOf(live), undo });
   };
-  const toFacts = () => {
-    flushSync(() => setParts({ facts: true }));
-    goTo(document.querySelector('.detail .score-facts h2'));
+  /* To one question of this charge, with the focus in it. Those about earlier convictions stand in a sheet, the others in one of two parts of this page. */
+  const toQuestion = ask => {
+    if (EARLIER[ask]) return setHistory(ask);
+    const here = COUNT[ask] && !questionsOf(row).some(q => q.id === ask) ? 'law' : 'facts';
+    flushSync(() => setParts({ [here]: true }));
+    toAnswer(ask, '.detail');
   };
+  jump.current = toQuestion;
   const undoLast = () => {
     /* The line above goes, and the answer it spoke of stays where it stands. */
     if (pressed.current?.isConnected) still(pressed.current);
-    setLast(null);
-    last.undo();
+    flushSync(() => {
+      setLast(null);
+      last.undo();
+    });
     /* The button is gone, so the focus goes back to the answer that was changed. */
     const a = pressed.current;
-    (a?.isConnected && a !== document.body ? a : document.querySelector('.detail h1'))?.focus({ preventScroll: true });
+    (a?.isConnected && a !== document.body ? marked(a) : document.querySelector('.detail h1'))?.focus({
+      preventScroll: true,
+    });
     tell('Undone');
   };
   /* ask = { to, counts, duiTo, basis }. On a charge that is only looked up, a score is a trial and stays in this view. */
   const pickPrs = took => {
+    if (unsettled) return openWaiting('conflict');
     /* A tap on the number that the convictions entered already give this charge agrees with it. They stay with the score, and with them the score of the other kind of charge. */
     const ask = !took.counts && worked && took.to === scoreFor(worked, c) ? worked : took,
       p = scoreFor(ask, c);
@@ -308,27 +413,32 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
         open: { ...o, prs: p, ask: ask.basis === 'worked' ? ask : undefined },
         ...(cur.prs === null && { tried: { ...ask, dui: isDuiLine(c), of: cur.id } }),
       });
-    else if (own) useOwnScore(mine.uid, p, p === ask.to ? '' : 'outDui');
+    else if (own) useOwnScore(mine.uid, p, p === ask.to ? '' : 'outDui', ask);
     else askScore({ ...ask, uid: mine.uid });
   };
   const add = () => {
-    const score = cur.prs;
+    const score = known.prs,
+      open = !!waitingFor(cur, 'prs');
     /* The case has no score, and this charge was looked at with one: that score is only used if someone says so. */
-    if (score === null && v.prs !== null) return setArea({ adding: true });
+    if (score === null && v.prs !== null && !open) return setArea({ adding: true });
     thud();
-    const uid = addCharge(c.spec, c.facts, { say: words => tell(words) });
+    /* An answer about the score goes along only if the charge has that score in the case. */
+    const { facts } = lookedUp(known, { ...c, own: null }, v.prs),
+      uid = addCharge(c.spec, facts, { say: words => tell(words) });
     set({ open: { uid, added: true, q: o.q } });
     const got = ownScore(findCharge(live.current, uid));
     if (v.prs !== (got ?? score))
       toast(
-        got === null
+        open && got === null
+          ? `Added. The ${v.prs} you tried was not kept, because the case score waits for a choice.`
+          : got === null
           ? `Added at the case score of ${score}. The ${v.prs} you tried was not kept.`
           : `Added at a score of ${got}, without the earlier DUI convictions. The ${v.prs} you tried was not kept.`,
       );
   };
   const found = v.consequences,
-    areas = byArea(found, cur.profile),
-    mineRows = forClient(found, cur.profile),
+    areas = ofPerson(cur, p => byArea(found, p)),
+    mineRows = ofPerson(cur, p => forClient(found, p)),
     /* A change in the law that leaves a figure open stands above the figures. */
     { top, marks, keys, rest } = notesOnPage(v),
     notes = shut ? [] : rest,
@@ -336,54 +446,46 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
     note = scoreNote(v),
     from = shut ? [] : figureSources(row, v.info),
     /* They stand under the ordinary figures, because it is those that they speak of, and before what another fact would bring. */
-    checks = chargeChecks(cur, v, !!mine);
-  /* “Not answered: deadly weapon. The figures here are without it.” It stands right under the range, with the way to the questions. */
-  const asking = !shut && !bare && unansweredText(v),
-    missing = asking && (
-      <p class="open-line">
-        {nb(asking)}{' '}
-        <button type="button" class="link" data-id="open-facts" onClick={toFacts}>
-          Answer
-        </button>
-      </p>
-    );
-  /* What the score is and what goes with it stand below the range. Between the score and the range stands nothing, so on the smallest phone too both are in view after a tap. A score of its own, one carried over and one with a rule against it come first. That the score is shared comes after the figures. */
-  const ofScore = (
+    checks = chargeChecks(known, v, !!mine);
+  const scoreAlone = (e, p) => changeScore(e.currentTarget.closest('.hero'), () => useOwnScore(mine.uid, p));
+  /* What the score is and what goes with it stand below the range. Between the score and the range stands nothing, so on the smallest phone too both are in view after a tap. A score of its own and one carried over come first, then what nobody has answered (OpenLines), then a rule against the score. That the score is shared comes after the figures. */
+  const whose = !unsettled && (
       <>
         {own ? (
           <>
             <p class="foot">
               This changes the score for this charge only. The other charges keep their scores, and the totals follow.{' '}
               {back !== mine.own && (
-                <button type="button" class="link" onClick={() => useOwnScore(mine.uid, null)}>
+                <button type="button" class="link" onClick={e => scoreAlone(e, null)}>
                   {back === null ? 'Use the case score' : 'Use the score from the convictions entered'}
                 </button>
               )}
             </p>
-            {cur.prs !== null && mine.own !== cur.prs && <OwnWhy v={v} />}
+            {known.prs !== null && mine.own !== known.prs && <OwnWhy v={v} cur={cur} />}
           </>
         ) : carried ? (
           <p class="foot warn">{source} Check it for this one.</p>
         ) : null}
-        {note && (
-          <p class="foot warn">
-            {nb(note.text)} <Cite cite={note.cite} url={note.url} />
-          </p>
-        )}
       </>
     ),
-    shared = own ? null : mine && every > 1 ? (
-      <p class="foot">
-        The case score, shared by {every} charges{cur.offer ? ' on both sides' : ''}.{' '}
-        <button type="button" class="link" onClick={() => useOwnScore(mine.uid, cur.prs || '0')}>
-          Score separately
-        </button>
+    against = !unsettled && note && (
+      <p class="foot warn">
+        {nb(note.text)} <Cite cite={note.cite} url={note.url} />
       </p>
-    ) : !mine && c.ownBy === 'worked' ? (
-      <FromSheet />
-    ) : !mine && others && cur.prs !== null && v.prs !== cur.prs ? (
-      <p class="foot">This view only. The case score stays at {cur.prs}.</p>
-    ) : null;
+    ),
+    shared =
+      own || unsettled ? null : mine && every > 1 && cur.prs ? (
+        <p class="foot">
+          The case score, shared by {every} charges{cur.offer ? ' on both sides' : ''}.{' '}
+          <button type="button" class="link" onClick={e => scoreAlone(e, cur.prs)}>
+            Score separately
+          </button>
+        </p>
+      ) : !mine && c.ownBy === 'worked' ? (
+        <FromSheet />
+      ) : !mine && others && known.prs !== null && v.prs !== known.prs ? (
+        <p class="foot">This view only. The case score stays at {known.prs}.</p>
+      ) : null;
   const swap = id => {
     if (mine)
       patchCharge(mine.uid, x => {
@@ -433,7 +535,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
               />
             )}
             {last && last.ground === groundOf(s) && (
-              <Changed text={last.text} list={moved(last.was, answerOf(v))} onUndo={undoLast} />
+              <Changed text={last.text} list={moved(last.was, answerOf(v))} rests={assumes(v)} onUndo={undoLast} />
             )}
           </>
         }
@@ -463,14 +565,14 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
           class="where"
           list={[
             nb(nameOf(row)),
-            gradeText(row.grade),
-            row.ogs && row.ogs.length < 4 && (
+            gradeText(grade),
+            rated.row.ogs && rated.row.ogs.length < 4 && (
               <>
-                {nb('Gravity score ' + row.ogs)}
-                {provisional(v) && ' (provisional)'}
+                {nb('Gravity score ' + gravity(rated))}
+                {provisional(rated) && ' (provisional)'}
               </>
             ),
-            ...(head ? head.seen.map(t => t && nb(t)) : []),
+            ...(head ? head.seen : []),
           ]}
         />
         <h1 tabIndex={-1} style={longest(t)} aria-label={head ? head.said : undefined}>
@@ -479,10 +581,16 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
         {d && <p class="desc">{d}</p>}
       </header>
       {mine && notAdded(v) && <p class="notice">{nb(notAdded(v))}</p>}
+      {v.ends && (
+        <p class="notice">
+          {nb(v.ends)} <Choose />
+        </p>
+      )}
       <Filed v={v} onUse={useLine} />
       {top.map(a => (
         <p class="notice stop">
-          {nb(a.text)} <Cite cite={a.cite} /> <ReviewHistory n={a} open={() => setHistory(true)} />
+          {nb(overReadings(v, a.text))} {a.choice && <Choose />} <Cite cite={a.cite} />{' '}
+          <ReviewHistory n={a} open={() => setHistory(true)} />
         </p>
       ))}
       {marks.map(n => (
@@ -492,6 +600,16 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
       ))}
 
       <Readings v={v} onUse={useLine} onFix={() => setHistory(true)} />
+      {mine && <OnPaper />}
+      {stands && (
+        <section class="hero" aria-label="Sentence">
+          <div class="range">
+            <Figures v={v} />
+          </div>
+          <KeyNotes list={stands.notes} />
+          <Stamp />
+        </section>
+      )}
       <Hero class="hero" aria-label="Sentence">
         {/* The score stands above the answer, so nothing that a new score changes can move the control or its result out of view. */}
         {scored && (
@@ -504,6 +622,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
               <button type="button" class="link" onClick={() => setArea({ score: true })}>
                 Work it out
               </button>
+              {mine && <ScoreUndo uid={mine.uid} />}
             </div>
             <PrsStrip
               bare
@@ -531,18 +650,26 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
                 <Aloud range={range} />
               </p>
               {range.sub && (
-                <p class="sub" aria-hidden={within(range) ? 'true' : undefined}>
+                <p class="sub" aria-hidden={within(range) || range.either ? 'true' : undefined}>
                   {nb(range.sub)}
                 </p>
               )}
+              {range.rest && (
+                <p class="sub" aria-hidden="true">
+                  {nb(range.rest)}
+                </p>
+              )}
+              {/* Under the number, so that the number stays in the first view of a small phone. */}
+              <Assumes of={v} />
             </div>
             {v.assumed && (
               <div class="under">
                 <Applied v={v} />
               </div>
             )}
-            {ofScore}
-            {missing}
+            {whose}
+            {!shut && !bare && <OpenLines v={v} onAsk={toQuestion} />}
+            {against}
             <Figures v={v} />
             <Checks list={checks} />
             {shared}
@@ -551,8 +678,17 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
           </div>
         ) : scored ? (
           <>
-            <p class="ask">Choose a prior record score to see the guideline range.</p>
-            {ofScore}
+            <p class="ask">
+              {v.wait ? (
+                <>
+                  {nb(v.wait)} <Choose />
+                </>
+              ) : (
+                'Choose a prior record score to see the guideline range.'
+              )}
+            </p>
+            {whose}
+            {against}
             {shared}
           </>
         ) : needs ? (
@@ -598,12 +734,22 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
               label="Compare all five scores"
               sub={nb(
                 range && (v.mit || v.agg)
-                  ? `With this score, mitigated ${low(v.mit || 'none')}, aggravated ${low(v.agg || 'none')}`
+                  ? inLine([
+                      v.lead
+                        ? 'Without the raising conviction'
+                        : v.prs === null
+                        ? 'At each open score'
+                        : 'With this score',
+                      `mitigated ${low(v.mit || 'none')}`,
+                      `aggravated ${low(v.agg || 'none')}`,
+                      assumes(v),
+                    ])
                   : 'The range at each prior record score',
               )}
               {...part('scores')}
             >
               <div class="group pad">
+                <Assumes of={v} />
                 <PrsStrip
                   strip={v.strip}
                   value={v.prs}
@@ -614,10 +760,15 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
                     pickPrs({ to: p });
                   }}
                 />
+                <StripNote strip={v.strip} />
                 {/* The answer can be out of view from here, so its short form stands beside the control, with the way back to all of it. */}
                 {range && (
                   <p class="foot now-at">
-                    Score {v.prs}: <b>{nb(range.words.replace(/ \(.*\)$/, ''))}</b>{' '}
+                    {v.lead
+                      ? nb(rangeAltName(v.lead, v))
+                      : /* The range is the same at each of the scores that wait for a choice. */
+                        `${v.prs === null ? 'At each open score' : 'Score ' + v.prs}${sourceOf(v)}`}
+                    : <b>{nb(inShort(range.words))}</b>{' '}
                     <button
                       type="button"
                       class="link"
@@ -627,7 +778,8 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
                     </button>
                   </p>
                 )}
-                <AggMit v={v} />
+                {twoScores(v) && <p class="foot">{RANGES_USE}</p>}
+                <AggMit v={v} said />
                 {range && <Scale v={v} open={scale} onFlip={() => setScale(!scale)} />}
               </div>
             </Fold>
@@ -664,13 +816,13 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
               <dl class="facts">
                 <div>
                   <dt>Grade</dt>
-                  <dd>{gradeText(row.grade) || '–'}</dd>
+                  <dd>{gradeText(grade) || '–'}</dd>
                 </div>
                 <div>
                   <dt>Gravity score</dt>
                   <dd>
-                    {row.ogs.length > 3 ? '–' : row.ogs || '–'}
-                    {provisional(v) && <small> (provisional)</small>}
+                    {rated.row.ogs.length > 3 ? '–' : rated.row.ogs ? scoresText(rated.row) : '–'}
+                    {provisional(rated) && <small> (provisional)</small>}
                     {e && !row.none && row.ogs !== e.ogs && e.ogs.length < 4 && <small> (was {e.ogs})</small>}
                   </dd>
                 </div>
@@ -692,10 +844,11 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
               </dl>
               {!shut && <RangeNotes v={v} more />}
               {!shut && !range && <Scale v={v} open={scale} onFlip={() => setScale(!scale)} />}
+              {!shut && <Assumes of={v} />}
               {!shut && (
                 <dl class="stats">
                   <div>
-                    <dt>{longer.length ? 'Ordinary maximum' : 'Maximum'}</dt>
+                    <dt>{besideOrdinary(v.solo, 'maximum') ? 'Ordinary maximum' : 'Maximum'}</dt>
                     <dd>
                       {v.maxFull}
                       {longer.map(a => (
@@ -704,7 +857,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
                     </dd>
                   </div>
                   <div>
-                    <dt>{altsOf(v.solo, 'fine').length ? 'Ordinary fine' : 'Fine'}</dt>
+                    <dt>{besideOrdinary(v.solo, 'fine') ? 'Ordinary fine' : 'Fine'}</dt>
                     <dd>
                       {v.fine}
                       {altsOf(v.solo, 'fine').map(a => (
@@ -727,6 +880,11 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
               {!shut && v.min.notes.length > 0 && (
                 <div class="floors">
                   <Notes list={v.min.notes} />
+                </div>
+              )}
+              {stands && stands.floors.length > 0 && (
+                <div class="floors">
+                  <Notes list={stands.floors} />
                 </div>
               )}
               {!shut && v.gap && (
@@ -778,6 +936,8 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
           <h2>{offer ? 'In the offer' : 'In this case'}</h2>
           <div class="group pad">
             {mine.source181 && <p class="foot from-paper">{fromPaper(mine.source181)}</p>}
+            {mine.source181?.contrary && <p class="foot from-paper contrary">{answeredOpen(mine.source181)}</p>}
+            {mine.source181?.cases && <p class="foot from-paper cases">{keptTogether(mine.source181)}</p>}
             <label class="switch-row">
               <span>
                 <b>Count number</b>
@@ -811,14 +971,21 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
         </section>
       )}
       {history ? (
-        <HistorySheet onClose={() => setHistory(false)} />
+        <HistorySheet
+          at={history}
+          also={mine ? undefined : asksOf(v).filter(a => EARLIER[a])}
+          onClose={() => setHistory(false)}
+        />
       ) : area && area.score ? (
         <PrsHelper
           onUse={pickPrs}
           onClose={() => setArea(null)}
           start={mine ? undefined : (worked || {}).counts}
+          marks={mine ? undefined : (worked || {}).seen}
           now={
-            own
+            unsettled
+              ? `Two windows entered another score for ${own ? 'this charge' : 'this case'}. Compare and choose first.`
+              : own
               ? `This charge has a score of ${v.prs} of its own.`
               : !mine && v.prs !== null && cur.prs === null
               ? carried
@@ -844,7 +1011,7 @@ export function Detail({ onBack, backLabel, onSearch, split }) {
         area && (
           <AreaSheet
             a={area}
-            boards={cur.profile.licensed ? cur.profile.boards : []}
+            boards={boardsOf(cur)}
             title={[t, d].filter(Boolean).join(': ')}
             onClose={() => setArea(null)}
           />
@@ -866,29 +1033,31 @@ const FIELD = {
   inchoate: 'attempt, solicitation or conspiracy',
 };
 const listed = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
-/* The paper by the name of its list (intake/papers.mjs). An older case knows only complaints. */
-const PAPER = {
-  information: 'information',
-  cp_docket: 'docket sheet',
-  mdj_docket: 'docket sheet',
-  charge_list: 'list of charges',
-  charge_attachment: 'list of charges',
-  summons: 'summons',
-  warrant: 'warrant',
-  notice: 'hearing notice',
-  bail_bond: 'bail bond',
-  manual: 'paper',
-};
 export const fromPaper = x => {
   const was = Object.entries(x.edited || {}).map(([f, v]) =>
     FIELD[f] ? `the ${FIELD[f]} (first read as ${v ?? 'nothing'})` : `the ${f}`,
   );
+  /* The other lines that say this charge once more. One that can be another charge as well is said apart. */
+  const [firm, either] = [false, true].map(e => (x.also || []).filter(a => !!a.either === e)),
+    pages = l => [...new Set(l.map(a => a.page))].filter(n => n !== x.page).sort((a, b) => a - b),
+    say = l => `page${l.length > 1 ? 's' : ''} ${listed(l)}`,
+    /* A range such as 3-5 is a number for each count. */
+    [, from, to] = /^(\d+)[-–](\d+)$/.exec(x.number) || [],
+    mine = n => n === x.number || (+n >= from && +n <= to),
+    /* The pages where it has another number, and nowhere this one. */
+    other = pages(firm)
+      .map(page => [page, [...new Set(firm.filter(a => a.page === page && a.number).map(a => a.number))]])
+      .filter(([, l]) => x.number && l.length && !l.some(mine));
   return [
-    `Added from page ${x.page} of a scanned ${PAPER[String(x.group).split(':')[0]] || 'complaint'}`,
+    `Added from page ${x.page} of a scanned ${paperOf(x.group)}`,
     x.number && `, printed offense ${x.number}`,
     x.form && `, as ${x.form === 'attempt' ? 'an attempt' : 'a ' + x.form}`,
     x.quantity > 1 && `, count ${x.unit} of ${x.quantity}`,
+    pages(firm).length > 0 && `, also on ${say(pages(firm))}`,
     '. ',
+    pages(either).length > 0 && `${cap(say(pages(either)))} can have this charge too, or one like it. `,
+    ...other.map(([page, l]) => `Page ${page} gives it the number${l.length > 1 ? 's' : ''} ${listed(l)}. `),
+    x.dayFrom && x.dayFrom.page !== x.page && `The day of the offense is printed on page ${x.dayFrom.page}. `,
     x.byHand && 'A person entered it by hand from the page. ',
     x.given && 'It was read from the page, and a person gave the quantity. ',
     was.length > 0 && `A person corrected ${listed(was)}. `,
@@ -897,13 +1066,35 @@ export const fromPaper = x => {
     .filter(Boolean)
     .join('');
 };
+/* The papers name two cases, or may, and the person who added the charge answered that their charges stay together here. Which of the two it was is not kept, so the line says only that it was asked. */
+export const keptTogether = ({ cases }) =>
+  `The app asked whether the papers are of two cases. You answered on ${dayWords(
+    cases.on,
+  )}, that their charges stay together in this case.`;
+/* A page said that the charge ended, and the person who added it answered that it is still open: the page, its words and the day of the answer (intake/decisions.mjs, traceOf). For the lawyer alone, like the line above it. An answer in the last step can come on a later day than one on the page itself. */
+export const answeredOpen = ({ contrary }) =>
+  [...new Set(contrary.map(c => c.on))]
+    .flatMap(on => [
+      ...new Set(
+        contrary
+          .filter(c => c.on === on)
+          .map(
+            c =>
+              `${cap(paperOf(c.group))}, page ${c.page}${c.either ? ', for this charge or one like it' : ''}: ${
+                c.words ? `“${c.words}.”` : 'another outcome.'
+              }`,
+          ),
+      ),
+      `You answered on ${dayWords(on)}, that this charge is still open.`,
+    ])
+    .join(' ');
 function Lines({ list, now, onPick }) {
   return (
     <div class="group">
       {list.map(x => (
         <Row
           label={tidyDesc(wordsOf(x))}
-          detail={[gradeText(x.cls), datedText(x)].filter(Boolean).join(' · ')}
+          detail={[gradeText(x.cls), datedText(x), scoresOfLine(x)].filter(Boolean).join(' · ')}
           right={
             x.id === now ? (
               <Check size={18} aria-label="Chosen" />

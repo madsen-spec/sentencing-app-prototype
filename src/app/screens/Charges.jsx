@@ -25,6 +25,7 @@ import {
   nb,
   topicText,
   scoreKind,
+  scoresOfLine,
   matrixRow,
   datedText,
   listOf,
@@ -725,6 +726,7 @@ function Line({ e, now, inchoate, facts: known, look, cited }) {
               e.cls !== 'Summary' && gradeText(e.cls),
               e.pog && priorGroup(e.pog),
               e.own && (e.ogs ? 'Not listed, so the score is provisional' : 'No guideline range'),
+              scoresOfLine(e),
               e.src === 'unpub' && 'Reference list',
               datedText(e) && <em class={/^Through/.test(datedText(e)) ? 'dated old' : 'dated'}>{datedText(e)}</em>,
             ]}

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { esc } from './duties.mjs';
 import { dayWords } from '../src/engine/calendar.mjs';
+import { startOf } from '../src/engine/currency.mjs';
 export const tableOf = (root = process.cwd()) => JSON.parse(fs.readFileSync(`${root}/rules/changes.json`, 'utf8'));
 
 export const DAY_OF = {
@@ -22,7 +23,7 @@ const HELD = {
   before: 'This copy holds only the earlier law. From that day on it gives no definitive result.',
   none: 'This copy holds neither text. It says so.',
 };
-const day = c => dayWords(c.date) + (c.until && c.until !== c.date ? ` to ${dayWords(c.until)}` : '');
+const day = c => startOf(c) + (c.until && !c.or && c.until !== c.date ? ` to ${dayWords(c.until)}` : '');
 /* “November 20, 2027, by the day of the license step: Ignition interlock before the license comes back.” */
 export const changeLine = c =>
   `${day(c)}, by ${DAY_OF[c.event]}: ${c.title}. ${HELD[c.held]}${c.until ? ' The start itself is in doubt.' : ''}`;
@@ -94,7 +95,8 @@ export function changesHtml(table, titleOf, at = id => id) {
       ]
         .filter(Boolean)
         .join('; ') || 'No output of this app.',
-    open = c => [c.why, ...Object.values(c.open || {}), ...Object.values(c.later || {})].filter(Boolean),
+    /* The words on a start day that is not in doubt say where it comes from, and leave nothing open. */
+    open = c => [c.until && c.why, ...Object.values(c.open || {}), ...Object.values(c.later || {})].filter(Boolean),
     list = [...table.changes].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   return `<section id="changes"><h2>Dates and changes in the law <small>${
     list.length
@@ -105,7 +107,7 @@ export function changesHtml(table, titleOf, at = id => id) {
           c.id,
         )}"><label class="ok"><input type="checkbox"><span>Approve</span></label><div><h4>${esc(c.title)} <em class="${
           c.held === 'both' ? 'review' : 'depends'
-        }">${esc(day(c))}</em></h4><p>${esc(c.what)}</p>${open(c)
+        }">${esc(day(c))}</em></h4><p>${esc(c.what)}</p>${c.why && !c.until ? `<p>${esc(c.why)}</p>` : ''}${open(c)
           .map(t => `<p class="q"><b>Open:</b> ${esc(t)}</p>`)
           .join('')}<dl><dt>Decided by</dt><dd>${esc(
           DAY_OF[c.event].replace(/^the/, 'The'),

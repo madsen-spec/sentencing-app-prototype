@@ -158,14 +158,39 @@ export default ({ test, open, tab, look, court, assert, close }) => {
     await p.waitForTimeout(400);
     let c = await kept(p);
     assert.deepEqual([c.prs, c.counts], [null, undefined]);
+    /* The first score of a case replaces nothing, so it applies at once. The message names the DUI charges. */
     await work();
+    await p.locator('.sheet .btn', { hasText: 'Use this score' }).click();
+    await p.waitForSelector('.sheet', { state: 'detached' });
+    assert.match(
+      plain(await p.locator('.toast').innerText()),
+      /^Score 1 now applies to 3 charges on both sides, and 2 DUI charges have 0/,
+    );
+    await p.waitForTimeout(400);
+    c = await kept(p);
+    assert.deepEqual(
+      [c.prs, c.prsBasis, c.charges.map(x => x.own), c.offer.map(x => x.own)],
+      ['1', 'worked', [null, '0', null], ['0', null]],
+    );
+    await close(p);
+  });
+  test('P04 a score that replaces another one shows the earlier DUI left out on the DUI counts before anything changes', async () => {
+    const p = await open();
+    await seed(p, weapon({ prs: '3' }));
+    await tab(p, 'Case');
+    await openScore(p);
+    await p.locator('.case .rests .link', { hasText: 'Work it out' }).click();
+    await p.waitForSelector('.sheet');
+    await p.getByRole('button', { name: 'One more, Group 1' }).click();
+    await p.getByRole('button', { name: 'One more, DUI convictions in group 1' }).click();
     await p.locator('.sheet .btn', { hasText: 'Use this score' }).click();
     await p.waitForFunction(() => /Change the score to 1/.test(document.querySelector('.sheet')?.innerText));
     assert.match(plain(await p.locator('.sheet').innerText()), /earlier DUIs left out/);
+    assert.equal((await kept(p)).prs, '3');
     await p.locator('.sheet .btn', { hasText: 'Change 5 charges on both sides' }).click();
     await p.waitForSelector('.sheet', { state: 'detached' });
     await p.waitForTimeout(400);
-    c = await kept(p);
+    const c = await kept(p);
     assert.deepEqual(
       [c.prs, c.prsBasis, c.charges.map(x => x.own), c.offer.map(x => x.own)],
       ['1', 'worked', [null, '0', null], ['0', null]],

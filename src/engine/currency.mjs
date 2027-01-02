@@ -16,7 +16,7 @@
  *   line     the listing was not in force on the day of the offense. No figures
  *   outside  the offense is older than the Eighth Edition. No figures and no consequences
  */
-import { daysBetween, isDay, plusDays } from './calendar.mjs';
+import { dayWords, daysBetween, isDay, plusDays } from './calendar.mjs';
 
 export const FIRST_DAY = '2024-01-01';
 export const MAX_AGE = 60;
@@ -60,6 +60,13 @@ export function useChanges(t, checked = t.checked) {
 }
 export const known = () => table;
 export const changeOf = id => table.changes.find(c => c.id === id);
+/* The first day of the later law as it is printed. Where two days are possible and nobody has settled which one counts, both stand there: “December 26 or December 28, 2026.” say: how one day is written. */
+export function startOf(c, say = dayWords) {
+  if (!c.or) return say(c.date);
+  const year = c.date.slice(0, 4),
+    first = say(c.date);
+  return `${c.or.startsWith(year) ? first.replace(', ' + year, '') : first} or ${say(c.or)}`;
+}
 
 /* ---- the age of the copy ---- */
 /* Exactly 60 days after the check the copy is not yet old. A device whose day lies before the check cannot say how old the copy is. */

@@ -64,11 +64,14 @@ const AGG = byCite('2702(a)(1)', /cause SBI$/),
   five = () => all([AGG, SIMPLE, DUI2, RETAIL, THEFT], { prs: '3', profile: REPORTED }),
   /* Longer than a page: eight charges with a murder of the second degree among them, and twenty. */
   many = () => all([AGG, SIMPLE, GUN, DUI2, RETAIL, 1586, 25, 129], { prs: '3', profile: REPORTED }),
+  /* The refused test of line 1944 is answered here: a breath test, admitted. Without the answers § 3804(c) is one more open fact, and its line on page one would push the sentence about page two onto a page of its own. */
   twenty = () =>
-    all([98, 430, 595, 2034, 85, 202, 262, 962, 1318, 1378, 1730, 2302, 1504, 114, 1761, 1944, 98, 430, 85, 595], {
-      prs: '2',
-      profile: {},
-    }),
+    caseOf(
+      [98, 430, 595, 2034, 85, 202, 262, 962, 1318, 1378, 1730, 2302, 1504, 114, 1761, 1944, 98, 430, 85, 595].map(id =>
+        charge(id, id === 1944 ? { refusedTest: 'breath', refusedProof: 'admitted' } : {}),
+      ),
+      { prs: '2', profile: {} },
+    ),
   /* Nothing left to check: a recorded score, every question answered. */
   known = () =>
     caseOf([charge(RETAIL, { dw: 'no', dv: 'no', school: 'no', gang: 'no', gainStatus: 'none' })], {

@@ -200,6 +200,11 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
     ];
   }
 
+  /* What the figures take for granted while an example names no day of the offense. The app says it beside them. */
+  const assumed = views => {
+    const t = M.assumes(views);
+    return t ? [safe(t), ''] : [];
+  };
   /* One charge: every figure and every note that the app's full report prints. */
   /* given: the score came with the example and was not worked out from a record, so no page may read as if it had been. */
   function oneCharge(x, name, extra = [], given = false) {
@@ -259,6 +264,7 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
         .filter(Boolean)
         .map(([a, b]) => `| ${a} | ${b} |`),
       '',
+      ...assumed([x]),
       r && r.why ? `Why the range is held: ${safe(r.why.text)} ${r.why.cite ? `(${safe(r.why.cite)})` : ''}\n` : '',
       ...(notes.length
         ? [
@@ -292,6 +298,7 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
       '',
       [`In the totals: ${M.chargesOf(counted)}.`, E.notInTotals(v)].filter(Boolean).join(' '),
       '',
+      ...assumed(M.countedIn(v)),
       '| Figure | Concurrent | Consecutive | Notes |',
       '| --- | --- | --- | --- |',
       ...rows
@@ -413,6 +420,7 @@ export function makeCases({ M, N, A, E, find, cases, ruleUrl }) {
       '| --- | --- | --- |',
       ...x.figures.map(f => `| ${f.label} | ${cell(f.a)} | ${cell(f.b)} |`),
       '',
+      ...M.assumedBeside(x.a, x.b).flatMap(([side, words]) => [(side && `${side}: `) + safe(words), '']),
       ...x.limits.map(t => safe(t) + '\n'),
       ...x.moved.flatMap(m => [
         `### Changes: ${m.label}`,

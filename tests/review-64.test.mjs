@@ -181,12 +181,15 @@ test('the one 25-year term of an episode never takes the place of a minimum that
       v = views(state),
       on = await read(state),
       said = await everywhere(state);
-    /* IDSI with a child has 10 years by itself, § 9718(a)(1). The assault on a grown person has none. */
+    /* IDSI with a child has 10 years by itself, § 9718(a)(1). The assault on a grown person has none, so without the term its minimum is open. */
     assert.deepEqual(
       [v[child].min.text, v[child].min.tone],
       ['10 years, or 25 years on one of charges 1 and 2', 'yes'],
     );
-    assert.deepEqual([v[1 - child].min.text, v[1 - child].min.tone], ['25 years on one of charges 1 and 2', 'depends']);
+    assert.deepEqual(
+      [v[1 - child].min.text, v[1 - child].min.tone],
+      ['25 years on one of charges 1 and 2, otherwise open', 'depends'],
+    );
     assert.deepEqual(
       M.minimums(v[child])
         .slice(0, 2)
@@ -576,12 +579,12 @@ test('the sentence on one term for an episode counts the episodes that are named
     [ROBBERY, {}],
     [THREATENS, { event: 'B' }],
   ];
-  /* Two episodes are named, and the charge without a letter can belong to either. Two of the three carry a term. */
+  /* Two episodes are named, and the charge without a letter can belong to either. Two of the three carry a term. The minimum of the one without it is open, § 9714(a)(2), so the total one after another is a figure “or more”. */
   for (const order of orders(l)) {
     const state = put(order, { ruled: { violent: 'two' } });
-    for (const v of views(state)) assert.equal(v.min.text, '25 years on two of charges 1, 2 and 3');
+    for (const v of views(state)) assert.equal(v.min.text, '25 years on two of charges 1, 2 and 3, open on the other');
     const r = line(state, 'minimum', /as the court ruled/);
-    assert.deepEqual(ends(r), ['25 years', '50 years']);
+    assert.deepEqual(ends(r), ['25 years', '50 years or more']);
     assert.match(r.once, /it is counted once for each episode\./);
   }
 });

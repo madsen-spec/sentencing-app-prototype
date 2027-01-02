@@ -259,7 +259,7 @@ const SURE = { got: 'yes', written: 'yes', proof: 'yes' },
 test('a notice that was given late stays on the client’s pages, and nobody is told to give it again', async () => {
   const c = worker([LATE]),
     t = await client(c);
-  /* Since the design reviews of December 29, 2026 the client carries no page that calls the notice late: that word is for the lawyer’s pages. */
+  /* Since December 29, 2026 the client carries no page that calls the notice late: that word is for the lawyer’s pages. */
   assert.ok(t.includes(`${GAVE} Go over the notice about your arrest with your lawyer. Keep the proof.`), t);
   assert.doesNotMatch(t, /was late/);
   assert.ok(!t.includes(TELL));

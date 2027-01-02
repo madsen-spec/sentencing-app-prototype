@@ -26,5 +26,37 @@ export const orThese = (review, ids) =>
     .join(' or ');
 export const vagueText = (review, v) =>
   `Page ${v.page} has a line for this offense${v.day ? `, dated ${v.day},` : ''}${
-    v.outcome ? ` that says “${v.outcome}”` : ''
+    v.outcome ? ` that says “${v.outcome}”${v.typed ? CORRECTED : ''}` : ''
   }. It can be this charge or ${orThese(review, v.others)}: the page does not say which.`;
+/* What a page prints that takes it back or changes it: “VOID. Disregard this result sheet.” */
+export const alsoText = (page, l) =>
+  `Page ${page} also prints: ${list(
+    l.map(t => t.replace(/[\s.]+$/, '')).map((t, i) => `“${t}${i < l.length - 1 ? '' : '.'}”`),
+  )}`;
+/* A photo or a scan gives the reader no lines but those of the charges. */
+export const UNREAD =
+  'On this page only the lines of the charges were read. What stands below them, such as “Withdrawn,” was not, so look for it there.';
+/* Behind an outcome that a person wrote for a line. */
+export const CORRECTED = ', as you corrected it';
+/* Which outcome a paper prints for which counts of one charge: “Withdrawn” for 1 of these 2 counts (count 2) and “Held for Court” for the other (count 1). ends: { outcome, units, label }, label: the numbers of the counts or of the lines, as they are printed. n: the quantity of the charge. what: “count” or “line”. */
+export const countsText = (ends, n, what) => {
+  const said = [...new Set(ends.map(l => l.outcome))].map(outcome => {
+      const l = ends.filter(y => y.outcome === outcome),
+        of = f => [...new Set(l.flatMap(f))].sort((a, b) => a - b),
+        names = of(y => y.label);
+      return { outcome, units: of(y => y.units), names: `${what}${names.length > 1 ? 's' : ''} ${list(names)}` };
+    }),
+    all = said.flatMap(p => p.units),
+    /* Each count is named once, so the last ones are the others. */
+    rest = said.length > 1 && all.length === n && new Set(all).size === n && said.at(-1);
+  return list(
+    said.map(
+      (p, i) =>
+        `“${p.outcome}” for ${
+          p === rest
+            ? `the other${p.units.length > 1 ? ' ' + p.units.length : ''}`
+            : p.units.length + (i ? '' : ` of these ${n} counts`)
+        } (${p.names})`,
+    ),
+  );
+};

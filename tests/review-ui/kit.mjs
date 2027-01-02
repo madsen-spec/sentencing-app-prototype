@@ -67,6 +67,13 @@ export async function discard(p) {
 /* The case on the screen as it is stored: in its window until someone presses Keep, and on the device afterwards. */
 export const kept = p =>
   p.evaluate(() => JSON.parse(sessionStorage.getItem('colloquy2.current') || localStorage.getItem('colloquy2.current')));
+/* The day of the offense for the whole case, on the open Case page. The client summary waits for it. */
+export async function onDay(p, day = '2026-03-01') {
+  await p.locator('button.row', { hasText: 'Dates and earlier convictions' }).click();
+  await p.locator('.sheet input[type=date]').first().fill(day);
+  await p.locator('.sheet .btn', { hasText: /^Save$/ }).click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
+}
 /* Turns court view to the plea page. */
 export async function toPlea(p) {
   for (let i = 0; i < 12; i++) {

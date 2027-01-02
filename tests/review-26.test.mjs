@@ -219,10 +219,15 @@ test('an answer that is missing is no contradiction', () => {
   for (const id of [FIRST, SECOND]) {
     assert.ok(!held(M.caseView(on(id, UNKNOWN)).views[0]), id + ', not known');
     assert.ok(!held(M.caseView(on(id, some())).views[0]), id + ', yes without an entry');
-    /* With no day for this offense nobody can say whether the ten years had run. */
-    assert.ok(!held(M.caseView(on(id, ONE, { dates: {} })).views[0]), id + ', no day of the offense');
+    /* With no day for this offense nobody can say whether the ten years from 2015 had run: on some of the days from January 1, 2024 to today they had, and on some not. */
+    assert.ok(!held(M.caseView(on(id, some(matter(2015)), { dates: {} })).views[0]), id + ', no day of the offense');
     assert.ok(!held(M.caseView(on(id, some(matter(2019, { sentenced: '' })))).views[0]), id + ', no day of sentence');
   }
+  /* Changed by hand on December 30, 2026: the ten years from 2019 end in 2029, so on every day that the app covers, the first offense contradicts this matter and the second does not. No day has to be entered for that. */
+  assert.deepEqual(
+    [FIRST, SECOND].map(id => held(M.caseView(on(id, ONE, { dates: {} })).views[0])),
+    [true, false],
+  );
   /* One that is too old is an answer. */
   const old = some(matter(2009));
   assert.ok(!held(M.caseView(on(FIRST, old)).views[0]));

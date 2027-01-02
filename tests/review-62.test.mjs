@@ -31,8 +31,8 @@ test('a charge without a day says so on its own page and in Court view', async (
 test('where the day of every charge lies before the guidelines, no page puts their name over it', async () => {
   const old = await read(make([[ASSAULT]], { ...DATES, offense: '2023-12-31' })),
     now = await read(make([[ASSAULT]]));
-  assert.match(now('Case'), /As charged.{0,60}8th Edition/);
-  assert.doesNotMatch(old('Case'), /As charged.{0,60}8th Edition/);
+  assert.match(now('Case'), /(?:not kept|this device) 8th Edition/);
+  assert.doesNotMatch(old('Case'), /(?:not kept|this device) 8th Edition/);
   for (const k of ['Short report', 'Full report']) {
     assert.match(now(k), /Guidelines, 8th Edition, for offenses on or after January 1, 2024/, k);
     assert.doesNotMatch(old(k), /Guidelines, 8th Edition, for offenses on or after January 1, 2024/, k);
@@ -46,7 +46,7 @@ test('totals of two charges name the condition of merger beside them, on the cas
       /Each charge is counted with a sentence of its own\. Charges that merge bring only one\. 42 Pa\.C\.S\. § 9765/,
     /* The sentence names its condition and the lawyer now. It read “Some of these charges may count as one at sentencing.” */
     CLIENT =
-      /If some of these charges come from one act, they may count as one at sentencing\. Ask your lawyer\. No figure tells you when you will go home\./;
+      /If some of these charges come from one act, they may count as one at sentencing\. Ask your lawyer\. These figures do not say whether you will go to jail, or for how long\./;
   assert.match(two('Case'), SAID);
   assert.doesNotMatch(one('Case'), SAID);
   assert.match(two('Client report'), CLIENT);
@@ -130,12 +130,15 @@ const drive = (id, facts = {}) => caseOf([charge(id, facts)], { prs: '0', dates:
   FINE =
     /The DUI penalty section sets a fine of at least (\$[\d,]+) here and names no highest amount\. The (\$[\d,]+) is the general limit for a ([a-z-]+ (?:misdemeanor|felony))\. 75 Pa\.C\.S\. § 3804(\(c\)\([23]\)\(ii\)); 18 Pa\.C\.S\. § 1101\((\d)\)/;
 test('where the DUI clause names no highest fine, the page says where the figure comes from', async () => {
+  /* These clauses are for a refused breath test, or a refused blood test under a valid search warrant, that is admitted or found. Both answers are entered, because without them the lines say so with a condition
+     (legal-1-refused.test.mjs). */
+  const TESTED = { refusedTest: 'breath', refusedProof: 'admitted' };
   for (const [id, ...say] of [
     [1947, '$1,500', '$10,000', 'first-degree misdemeanor', '(c)(2)(ii)', '4'], // refused, second offense, M-1
     [1951, '$2,500', '$15,000', 'third-degree felony', '(c)(3)(ii)', '3'], // refused, third, F-3
     [1956, '$2,500', '$25,000', 'second-degree felony', '(c)(3)(ii)', '2'], // refused, fourth, F-2
   ]) {
-    const page = await read(drive(id));
+    const page = await read(drive(id, TESTED));
     for (const k of ['Charge detail 1', 'Court view', 'Short report', 'Full report']) {
       const m = FINE.exec(page(k));
       assert.ok(m, `${id} ${k}`);
@@ -143,8 +146,8 @@ test('where the DUI clause names no highest fine, the page says where the figure
     }
   }
   /* A first offense, § 3804(c)(1)(ii), and the high rate, § 3804(b)(3)(ii), name both ends. */
-  for (const id of [1944, 1987])
-    assert.doesNotMatch(await read(drive(id)).then(p => p('Full report')), FINE, String(id));
+  for (const [id, facts] of [[1944, TESTED], [1987]])
+    assert.doesNotMatch(await read(drive(id, facts)).then(p => p('Full report')), FINE, String(id));
 });
 test('a DUI line says that a passenger under 18 or an accident would bring more, until the answer is there', async () => {
   const OPEN =

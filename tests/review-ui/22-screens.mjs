@@ -124,6 +124,8 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     /* The fine belongs to the same result, so it stands with it and not in a second list further down, since the repair of December 27 [C07]. 75 Pa.C.S. § 3804(c)(2)(ii); 18 Pa.C.S. § 1101(4). */
     ['Fine', /^\$1,500 to \$10,000/],
   ];
+  /* Court view leads with the range and the maximum in one size, and the others follow in one list. Beside the ordinary maximum of this second offense stands a longer one, so its name says which one it is. */
+  const IN_COURT = [ANSWER[0], ['Ordinary maximum', /^5 years/], ANSWER[1], ANSWER[3], ANSWER[4]];
   /* The labels and the figures beside them, from the top of the answer down to the row of scores with their ranges. Since December 28, 2026 the score is chosen from a short row above the answer, which has no ranges, so the answer stays where it is when it changes. The five scores to compare stand after the answer on both pages, as before. */
   const answer = (p, box) =>
     p.evaluate(box => {
@@ -143,12 +145,14 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         before = e => !scores || !!(e.compareDocumentPosition(scores) & Node.DOCUMENT_POSITION_FOLLOWING),
         cap = [...root.querySelectorAll('.cap')].find(e => /range/.test(e.textContent)),
         /* On the charge page the name of the range and its figure stand in one block of their own inside the answer, since December 28, 2026. */
-        all = cap.closest('.detail .range') || cap.parentElement,
-        big = all.querySelector('strong').parentElement;
+        all = cap.closest('.detail .range, .giant'),
+        big = all.querySelector('strong').parentElement,
+        led = all.querySelectorAll('.led')[1];
       return {
         first: before(big),
         rows: [
           [flat(cap), flat(big)],
+          ...(led ? [[flat(led.querySelector('.cap')), flat(led.querySelector('.big'))]] : []),
           ...[...all.querySelectorAll('.figures > div')]
             .filter(before)
             .map(d => [flat(d.querySelector('dt')), flat(d.querySelector('dd'))]),
@@ -169,9 +173,9 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await tab(p, 'Case');
       await p.locator('.line-main').first().click();
       await p.waitForSelector('.detail .big');
-      for (const [where, box, number] of [
-        ['charge', '.detail .hero', '.detail .big strong'],
-        ['Court view', '.court .page:not([inert])', '.court .page:not([inert]) .giant strong'],
+      for (const [where, box, number, EXPECTED] of [
+        ['charge', '.detail .hero', '.detail .big strong', ANSWER],
+        ['Court view', '.court .page:not([inert])', '.court .page:not([inert]) .giant strong', IN_COURT],
       ]) {
         if (where === 'Court view') {
           if (await p.locator('.bar .back').count()) await p.locator('.bar .back').click();
@@ -180,8 +184,8 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
         const a = await answer(p, box),
           told = name + ', ' + where;
         assert.ok(a.first, told + ': the scores stand before the range');
-        assert.equal(a.rows.length, ANSWER.length, told + ': ' + JSON.stringify(a.rows));
-        ANSWER.forEach(([label, figure], i) => {
+        assert.equal(a.rows.length, EXPECTED.length, told + ': ' + JSON.stringify(a.rows));
+        EXPECTED.forEach(([label, figure], i) => {
           assert.ok(a.rows[i][0].startsWith(label), `${told}: ${label}, not ${a.rows[i][0]}`);
           assert.match(a.rows[i][1], figure, told + ': ' + label);
         });
@@ -645,6 +649,47 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await close(p);
     }
   });
+  /* With no day of the offense each row of a charge has two more lines, and on a tablet held on its side the window holds the charges and not all that stands under them. */
+  test('C05 on a tablet every charge stays in view, and what stands under the charges can be reached', async () => {
+    for (const [w, h] of [
+      [820, 1180],
+      [1180, 820],
+    ])
+      for (const day of ['', '2026-03-01'])
+        for (const l of [
+          [98, 595, 430],
+          [85, 596, 123],
+        ]) {
+          const p = await at(w, h),
+            name = `${w}x${h}, ${day || 'no day'}, charges ${l.join(', ')}`,
+            all = async when => {
+              for (const i of [0, 1, 2]) {
+                const s = await seen(p, '.line-main', i);
+                assert.ok(s.free, `${name}, ${when}: charge ${i + 1} stands at ${s.top} to ${s.bottom}`);
+              }
+            };
+          await seed(
+            p,
+            demo({ charges: l.map((id, i) => charge('a' + i, id)), profile: { gun: true }, dates: { offense: day } }),
+          );
+          await tab(p, 'Case');
+          await p.locator('.outputs').scrollIntoViewIfNeeded();
+          await p.waitForTimeout(120);
+          await all('the reports in view');
+          /* A key moves on to the rows under the charges, and each comes into view. */
+          for (const id of ['plea-facts', 'plea']) {
+            await p.locator(`.acts [data-id=${id}]`).focus();
+            await p.waitForTimeout(80);
+            const s = await seen(p, `.acts [data-id=${id}]`);
+            assert.ok(s.free, `${name}: the row ${id} has the focus at ${s.top} to ${s.bottom}`);
+          }
+          /* Back at the first charge, all of them stand as before. */
+          await p.locator('.line-main').first().focus();
+          await p.waitForTimeout(80);
+          await all('the focus back');
+          await close(p);
+        }
+  });
   /* Puts one control a little below the header, so that what is above it is out of view. */
   const put = async (one, below) => {
     await one.evaluate((e, y) => {
@@ -711,8 +756,10 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       const said = () => p.locator('.detail h1').innerText(),
         title = await said();
       await unfold(p);
-      const row = p.locator('.detail button.row', { hasText: 'Immigration' }).first();
-      await turned(p, name, row, a, b, 130, async () => {
+      /* Under the lines at the top. The web version has one more of them. */
+      const row = p.locator('.detail button.row', { hasText: 'Immigration' }).first(),
+        below = 130 + (await p.evaluate(() => document.querySelector('.strip')?.offsetHeight || 0));
+      await turned(p, name, row, a, b, below, async () => {
         assert.equal(await said(), title, name);
         assert.equal(plain(await p.locator('.detail .hero .prs [aria-checked=true] .n').innerText()), '1', name);
       });
@@ -1146,10 +1193,12 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     await tab(p, 'Case');
     await court(p);
     const next = () => p.locator('.court [aria-label=Next]').click();
-    once(await heard(p, next), SAID.offer[1], 'page 2');
+    /* In the order of the page: the maximum stands right under the range. */
+    const page2 = [...SAID.offer[1].slice(0, 6), 'maximum 7 years', 'no mandatory minimum', 'restrictive conditions'];
+    once(await heard(p, next), page2, 'page 2');
     once(
       await heard(p, next),
-      ['total exposure', 'offer', '7 years', '12 years', '4 to 7 months', '6 to 12 months'],
+      ['total exposure', 'offer', '4 to 7 months', '6 to 12 months', '7 years', '12 years'],
       'page 3',
     );
     once(await heard(p, next), ['plea colloquy'], 'page 4');
@@ -1157,7 +1206,7 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
     await p.locator('.court [aria-label=Previous]').focus();
     await p.keyboard.press('Enter');
     await p.waitForTimeout(300);
-    once(await heard(p, () => p.keyboard.press('Enter')), SAID.offer[1], 'back to page 2');
+    once(await heard(p, () => p.keyboard.press('Enter')), page2, 'back to page 2');
     await close(p);
   });
   test('C07 a search says how much it found once, after the typing, and coming back to it says nothing', async () => {
@@ -1557,7 +1606,8 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
       await p.locator('.court [aria-label=Next]').click();
       await p.waitForTimeout(700);
       assert.equal(await p.locator('.page:not([inert])').count(), 1);
-      assert.match(await p.locator('.court > header b').innerText(), /2 of 2/);
+      /* The words hold together since the repairs of January 2, 2027: “2 of 2” has spaces that do not break. */
+      assert.match(await p.locator('.court > header b').innerText(), /2\sof\s2/);
       await p.keyboard.press('Escape');
       await p.waitForSelector('.court', { state: 'detached' });
       /* A second tap on the open tab goes back to the top. */
@@ -1707,6 +1757,161 @@ export default ({ test, look, find, tab, close, open, court, assert, eng, audit,
           `${name}: “${want}” stands at ${f.top} to ${f.bottom}, the tab bar at ${f.bar}`,
         );
       }
+      await close(p);
+    }
+  });
+  test('a day in the line of a charge stays whole where it fits, and breaks only between its parts where it does not', async () => {
+    /* The second of the three charges is a second DUI with an alcohol level of .16 or more, on no day. 75 Pa.C.S. § 3804(c)(2): at least 90 days, and up to five years for a misdemeanor of the first degree, § 3803(b)(4). Both change for offenses from December 22, 2025, so each line names that day. */
+    const LINES = [
+      /^Max 5 years, or 7 .*December 22, 2025$/,
+      /^Mandatory 90 days, or 1 year .*December 22, 2025$/,
+      /^Assumes .*January 1, 2024$/,
+    ];
+    const count = { whole: 0, broken: 0 };
+    for (const [w, h, big] of [
+      [320, 568, 0],
+      [320, 568, 118],
+      [320, 568, 135],
+      [320, 568, 165],
+      [320, 568, 200],
+      [360, 800, 150],
+      [390, 844, 0],
+      [390, 844, 165],
+      [390, 844, 200],
+      [820, 1180, 0],
+    ]) {
+      const p = await at(w, h, big),
+        name = `${w}x${h}, ${big || 100}%`;
+      await seed(p, demo({ prs: '2' }));
+      await tab(p, 'Case');
+      await p.waitForSelector('.line .mini');
+      await p.waitForTimeout(80);
+      const rows = await p.locator('.line .mini > span').evaluateAll(l =>
+        l.map(row => {
+          const letters = [],
+            walk = document.createTreeWalker(row, NodeFilter.SHOW_TEXT),
+            g = document.createRange();
+          for (let n; (n = walk.nextNode()); )
+            for (let i = 0; i < n.data.length; i++) {
+              g.setStart(n, i);
+              g.setEnd(n, i + 1);
+              const r = g.getBoundingClientRect();
+              letters.push([n.data[i], r.width ? r.top : null]);
+            }
+          const text = letters.map(x => x[0]).join(''),
+            days = [...text.matchAll(/[A-Z][a-z]+\s\d{1,2},\s\d{4}/g)].map(m => {
+              let lines = [''],
+                top = null;
+              for (const [c, y] of letters.slice(m.index, m.index + m[0].length)) {
+                if (y !== null && top !== null && y > top + 4) lines.push('');
+                if (y !== null) top = y;
+                lines[lines.length - 1] += c;
+              }
+              /* What each would take on one line, in the same type. */
+              const wide = t => {
+                const probe = document.createElement('i');
+                probe.style.cssText = 'position:absolute;font-style:normal;white-space:nowrap;visibility:hidden';
+                probe.textContent = t;
+                row.append(probe);
+                const x = probe.getBoundingClientRect().width;
+                probe.remove();
+                return x;
+              };
+              return {
+                lines: lines.map(x => x.replace(/\s+/g, ' ').trim()),
+                over: wide(m[0]) > row.getBoundingClientRect().width,
+                overMonth: wide(m[0].slice(0, -5)) > row.getBoundingClientRect().width,
+              };
+            });
+          return {
+            text: text
+              .replace(/\u2060/g, '')
+              .replace(/\s+/g, ' ')
+              .trim(),
+            days,
+          };
+        }),
+      );
+      const texts = rows.map(r => r.text);
+      for (const x of LINES)
+        assert.ok(
+          texts.some(t => x.test(t)),
+          `${name}: ${x} in ${JSON.stringify(texts)}`,
+        );
+      for (const { text, days } of rows)
+        for (const { lines, over, overMonth } of days) {
+          const [, month, day, year] = /^([A-Z][a-z]+) (\d+), (\d{4})$/.exec(lines.join(' ')) || [];
+          assert.ok(year, `${name}: ${text}: a number or a word is cut in ${JSON.stringify(lines)}`);
+          assert.deepEqual(
+            lines,
+            !over ? [`${month} ${day}, ${year}`] : overMonth ? [month, `${day}, ${year}`] : [`${month} ${day},`, year],
+            `${name}: ${text}`,
+          );
+          count[over ? 'broken' : 'whole']++;
+        }
+      await close(p);
+    }
+    assert.ok(count.whole > 8 && count.broken > 4, JSON.stringify(count));
+  });
+  test('a control that is off is dimmed, and the words that say why it is off are not', async () => {
+    const said = (p, s) =>
+        p.locator(s).evaluate(e => {
+          const dim = n => {
+            let o = 1;
+            for (; n; n = n.parentElement) o *= +getComputedStyle(n).opacity;
+            return o;
+          };
+          const control = e.querySelector('input, select');
+          return {
+            off: control.disabled,
+            control: dim(control),
+            words: [...e.querySelectorAll('b, small, cite')].map(dim),
+            text: e.innerText.replace(/\s+/g, ' '),
+          };
+        }),
+      weak = async p => (await p.evaluate(`(${audit})(100)`)).filter(x => /^contrast/.test(x));
+    for (const scheme of ['light', 'dark']) {
+      const p = await open('phone', { scheme });
+      /* Two values wait for a choice, so the facts cannot be marked as checked. */
+      await seed(
+        p,
+        demo({
+          rev: 4,
+          law: null,
+          split: [
+            {
+              id: 'prs',
+              at: [],
+              keys: ['prs', 'prsBasis', 'counts'],
+              values: [
+                { by: 'w1', at: 1, was: { prs: '1' } },
+                { by: 'w2', at: 2, was: { prs: '3', prsBasis: 'record' } },
+              ],
+            },
+          ],
+        }),
+      );
+      await p.waitForSelector('.sheet .picks');
+      await p.keyboard.press('Escape');
+      await p.waitForSelector('.sheet', { state: 'detached' });
+      await tab(p, 'Case');
+      const facts = await said(p, '[data-id=review] .switch-row');
+      assert.equal(facts.off, true);
+      assert.ok(facts.control < 0.6, `the switch has ${facts.control}`);
+      assert.deepEqual([...new Set(facts.words)], [1]);
+      assert.match(facts.text, /Facts checked against the record This cannot be turned on while two entries/);
+      assert.deepEqual(await weak(p), [], scheme + ': the facts of the case');
+      /* The points for a school zone go to the crimes that the rule names, not to a conspiracy to commit one of them: 204 Pa. Code § 303a.3(b)(5)(ii)(B). */
+      await seed(p, demo({ charges: [charge('a1', 1527, { inchoate: true })] }));
+      await tab(p, 'Case');
+      await p.locator('.line-main').first().click();
+      await unfold(p, 'facts');
+      const zone = await said(p, '.detail .switch-row.ask-row:has(select[aria-label="School zone"])');
+      assert.equal(zone.off, true);
+      assert.ok(zone.control < 0.6, `the list of answers has ${zone.control}`);
+      assert.deepEqual([...new Set(zone.words)], [1]);
+      assert.match(zone.text, /School zone Not added for an attempt, solicitation or conspiracy\./);
+      assert.deepEqual(await weak(p), [], scheme + ': the school zone');
       await close(p);
     }
   });

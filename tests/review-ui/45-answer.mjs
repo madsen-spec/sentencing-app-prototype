@@ -44,7 +44,8 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     OTHERS = [
       /* Corrected by hand on December 27, 2026, for accepted decision A04: both possible scores stand, each with its range, and neither is adopted. */
       [
-        'With an earlier § 3802(h)(1) conviction (F-3, OGS 13 or 14)',
+        /* The case has no day of the offense. Changed by hand on December 30, 2026: a result that only the law of December 22, 2025 brings names that day, and the other result has the words that stand beside every figure without a day. */
+        'With an earlier § 3802(h)(1) conviction (F-3, OGS 13 or 14, offense on or after December 22, 2025)',
         '16 to 22 months with OGS 13 or 20 to 26 months with OGS 14',
         'Mandatory minimum 1 year, or restrictive probation. Maximum 7 years. Fine $2,500 to $15,000.',
         'Guideline score needs confirmation. The two ranges illustrate different assumptions. Neither is an adopted score.',
@@ -53,6 +54,7 @@ export default ({ test, open, tab, find, court, close, assert }) => {
         'With earlier DUIs left out (PRS 0)',
         '3 to 6 months, or probation with restrictive conditions (RC), if eligible',
         'Mandatory minimum 90 days, or restrictive probation. Maximum 5 years. Fine $1,500 to $10,000.',
+        'Assumes an offense on or after January 1, 2024.',
       ],
     ];
 
@@ -67,7 +69,12 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     await p.locator('.detail .back').click();
     await court(p);
     b = await blocks(p, '.court .page:not([inert])');
-    assert.deepEqual(b.figures, ORDINARY);
+    /* Here the maximum stands large under the range, and only there. */
+    assert.equal(await said(p, '.court .giant .led + .led'), 'Ordinary maximum 5 years');
+    assert.deepEqual(
+      b.figures,
+      ORDINARY.filter(([name]) => name !== 'Maximum'),
+    );
     assert.deepEqual(b.others, OTHERS);
     assert.ok(b.order);
     await close(p);
@@ -219,9 +226,10 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     await unfold(p, 'facts');
     await p.locator('.detail .weapon').getByRole('radio', { name: 'Used' }).click();
     await p.waitForTimeout(200);
+    /* Changed by hand on December 30, 2026: the new range says what it assumes without a day of the offense. */
     assert.equal(
       await said(p, '.detail .changed'),
-      'Deadly weapon: Used, if established OGS 18 → 21 PRS 0 36–48 → 54–66 months Undo',
+      'Deadly weapon: Used, if established OGS 18 → 21 PRS 0 36–48 → 54–66 months assumes an offense on or after January 1, 2024 Undo',
     );
     const seen = async () => {
       const r = await p.locator('.detail .changed').boundingBox();
@@ -308,7 +316,8 @@ export default ({ test, open, tab, find, court, close, assert }) => {
     /* The whole line is still there for a screen reader. */
     assert.equal(
       flat(await p.locator('.detail .changed').getAttribute('aria-label')),
-      'What the last answer changed. Deadly weapon: Used, if established',
+      /* Changed by hand on December 30, 2026, for the same reason as above. */
+      'What the last answer changed. Deadly weapon: Used, if established. Assumes an offense on or after January 1, 2024',
     );
     const line = await p.locator('.detail .changed').boundingBox(),
       used = await p.locator('.detail .weapon').getByRole('radio', { name: 'Used' }).boundingBox();

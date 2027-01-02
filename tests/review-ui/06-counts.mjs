@@ -168,7 +168,7 @@ export default ({ test, open, tab, add, assert, close, court }) => {
     if (await p.locator('.detail').count()) await p.locator('.back').click();
     assert.deepEqual(await nums(), ['2', '3']);
     /* Its row says what happened and holds the Undo. */
-    assert.match(await say(p, '.taken-out'), /Removed from the offer/);
+    assert.match(await say(p, '.taken-out'), /Charge 1, removed from the offer\./);
     await p.locator('.taken-out .undo').click();
     assert.deepEqual(await nums(), ['1', '2', '3']);
     await p.locator('.line-main').first().click();

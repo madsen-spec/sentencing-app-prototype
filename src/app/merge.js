@@ -22,16 +22,26 @@ export const same = (a, b) => a === b || canon(a) === canon(b);
 
 /* These say which window wrote a version and what it had on its screen. They are never in conflict. */
 export const WINDOW = ['side', 'page', 'updated', 'rev', 'seen', 'by', 'era', 'law', 'shown'];
-/* Fields that mean something only together: a score with how it is known, and a line of the list with its record and with the line that was filed. */
+/* Fields that mean something only together: a score with how it is known and what was looked up about its convictions, a line of the list with its record and with the line that was filed, and a date from the interview with the answer whether it is right. */
 const TOGETHER = {
-  case: [['prs', 'prsBasis', 'counts']],
+  case: [['prs', 'prsBasis', 'counts', 'prsSeen']],
   charge: [
     ['own', 'ownBy', 'ownWhy'],
     ['spec', 'line', 'rec', 'filed'],
   ],
+  reminder: [['at', 'answer']],
 };
 const LISTS = ['charges', 'offer', 'was'],
-  kindOf = path => (!path.length ? 'case' : path.length === 2 && LISTS.includes(path[0]) ? 'charge' : '');
+  kindOf = path =>
+    !path.length
+      ? 'case'
+      : path.length !== 2
+      ? ''
+      : LISTS.includes(path[0])
+      ? 'charge'
+      : path[0] === 'reminders'
+      ? 'reminder'
+      : '';
 export const keyOf = x => (isObj(x) ? x.uid ?? x.id : undefined);
 const keyed = l => l.every(x => typeof keyOf(x) === 'string') && new Set(l.map(keyOf)).size === l.length,
   pick = (x, keys) => Object.fromEntries(keys.filter(k => x[k] !== undefined).map(k => [k, x[k]]));

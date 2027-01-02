@@ -341,6 +341,8 @@ export function openDisk({ store, lock, me, fits, norm = x => x }) {
         if (same(t, l.base)) continue;
         const late = behind(l, t),
           { value } = mergeCase(rootOf(l, t), mine(id), t, me);
+        /* What is new in it came from there, and a choice between two values says so. */
+        value.by = t.by;
         l.saw = joined(l, t);
         got.set(id, value);
         if (late || !same(content(value), content(t))) again.push(id);

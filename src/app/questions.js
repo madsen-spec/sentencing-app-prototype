@@ -5,6 +5,7 @@
  *   kind: 'choice' with options, 'age' in whole years, 'months', 'date', 'money' in dollars, 'hours', 'level' for an alcohol level such as .159
  */
 import { DRUG_COUNT, REMOVAL_COUNT, WORK_COUNT } from './asks.js';
+import { apartAsked } from '../engine/grading.mjs';
 import { COUNTIES, ELSEWHERE } from '../engine/risks.mjs';
 export const UNKNOWN = ['', 'Not known'];
 export const YESNO = [['yes', 'Yes'], ['no', 'No'], UNKNOWN];
@@ -256,6 +257,15 @@ export const COUNT = {
     why: 'That makes it a third-degree felony too, even on a first or second offense. It means anyone for whose care, protection or support the person is responsible. The family question for the score is wider and does not answer this.',
     cite: '18 Pa.C.S. § 3027(c)(1)(i)(C)',
   },
+  /* Asked only where both grounds are proved and the court has found the relationship. */
+  familyApart: {
+    kind: 'choice',
+    after: f => apartAsked(f.dv, f),
+    options: YESNO,
+    label: 'Is the court’s family finding separate from what set the grade?',
+    why: 'The 2 family points are added only on a separate court finding that did not already set the grade. Answer No if the finding rests on the relationship that makes this a felony.',
+    cite: '204 Pa. Code § 303a.3(b)(3), (5)(iv)',
+  },
   mcarePrior: {
     kind: 'choice',
     options: YESNO,
@@ -297,6 +307,28 @@ export const COUNT = {
     label: 'Has the judge found a need for more treatment?',
     why: 'Only this finding, made by the judge after the assessment, sets the maximum term at the longest the law allows.',
     cite: '75 Pa.C.S. § 3804(d)',
+  },
+  /* On every line of § 3802 for refused testing (engine/refusal.mjs). The second question asks about the test of the first one, because a person can refuse both. */
+  refusedTest: {
+    kind: 'choice',
+    options: [
+      ['breath', 'Breath test'],
+      ['warrant', 'Blood test, valid search warrant'],
+      ['none', 'Blood test, no warrant'],
+      ['other', 'Blood test, court order or another legal basis'],
+      UNKNOWN,
+    ],
+    label: 'Which test did the person refuse?',
+    why: 'The minimum of § 3804(c) covers a breath test, and a blood test under a valid search warrant. If both tests were refused, answer for the breath test.',
+    cite: '75 Pa.C.S. §§ 1547, 3804(c); Commonwealth v. Monarch, 200 A.3d 51 (Pa. 2019); Birchfield v. North Dakota, 579 U.S. 438 (2016)',
+  },
+  refusedProof: {
+    kind: 'choice',
+    options: [['admitted', 'Admitted'], ['found', 'Found'], ['disputed', 'Disputed'], UNKNOWN],
+    label: 'Is the refusal of that test admitted, found or disputed?',
+    why: 'The minimum needs an admission or a finding. The charge alone does not show it. If both tests were refused, answer for the breath test.',
+    cite: '75 Pa.C.S. § 3804(c); Commonwealth v. Monarch, 200 A.3d 51 (Pa. 2019)',
+    after: f => f.refusedTest !== 'none',
   },
   hurt: {
     kind: 'choice',
@@ -385,7 +417,9 @@ export const OWN_WHY = [
   {
     id: 'outBoth',
     of: ['outRaiser', 'outBan'],
-    label: 'Both of these left out (the second is an open question)',
+    /* Two of the reasons above in one choice, for a charge that both belong to. It is no reason of its own. */
+    label:
+      'The conviction that raised this charge and the conviction behind the ban left out (the second is an open question)',
     said: 'the conviction that raised this charge and the conviction behind the ban left out, the second an open question under',
     cite: RULE + '(4)(i)',
   },
@@ -412,6 +446,26 @@ export const OWN_WHY = [
 /* A question or a reason in the words for this charge. doubled: a repeat drug offense, for which the rule on raising convictions is itself open. */
 export const wordedFor = (q, doubled) => (doubled && q && q.doubled ? { ...q, ...q.doubled } : q);
 export const reasonOf = (id, doubled) => wordedFor(OWN_WHY.find(r => r.id === id) || null, doubled);
+
+/* What somebody has looked up about the earlier convictions behind a score, one mark for the case each. A mark calculates nothing. Left blank it reads “Not verified”, also in a case that was saved before it was asked. */
+export const PRS_SEEN = {
+  juvenile: {
+    label: 'Juvenile adjudications counted: express finding by the juvenile court',
+    options: [
+      ['', 'Not verified'],
+      ['seen', 'Seen in the record for each one'],
+      ['none', 'No juvenile adjudication is counted'],
+    ],
+  },
+  /* The reason “A lapsed conviction left out” rests on the same mark, so it speaks of both kinds. */
+  lapse: {
+    label: 'Convictions and adjudications, counted or left out: lapse',
+    options: [
+      ['', 'Not verified'],
+      ['checked', 'Checked for each one'],
+    ],
+  },
+};
 
 /* What an earlier DUI matter was, and what is asked about each kind (src/engine/dui-priors.mjs). Each fits the closed field on a phone. */
 export const DUI_WHY =
@@ -747,6 +801,13 @@ export const RISK_LEAD = {
     'A new charge, or a change in the household, can mean that an updated form is due within days. It must be served, which means given to every other party, and filed, which means given to the court. Each step can have its own deadline.',
     'The answers below work out both dates. If another lawyer handles the custody case, that lawyer needs to know today about custody proceedings and household changes.',
   ],
+};
+/* Asked in the sheet of its task and kept with the private answers. It is about every person and not only about one who works with children, so no answer there settles it. */
+export const ENTRY = {
+  kind: 'choice',
+  options: YESNO,
+  label: 'Does the person go into a child-care center or home?',
+  why: 'For work, as a volunteer, or only to pick up a child. The operator may have to keep the person out.',
 };
 /* What is asked under three of the private answers, and who the victim of a charge was. county: the question, its options, and what it is not. */
 export const RISK = {

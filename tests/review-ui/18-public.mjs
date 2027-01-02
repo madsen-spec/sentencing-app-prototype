@@ -39,7 +39,7 @@ export default ({ test, tab, row, assert, browser, url, WEB }) => {
     });
     await p.goto(url);
     await p.waitForSelector('.tabs');
-    await seed(p, weapon());
+    await seed(p, weapon({ dates: { offense: '2026-03-01' } })); // the client summary waits for a day of the offense
     await tab(p, 'Case');
     await row(p, 'Client summary').click();
     const name = /^TEST_Colloquy_As-charged_Client-summary_v\d{8}-\d{6}\.pdf$/;

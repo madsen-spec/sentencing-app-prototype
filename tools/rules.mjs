@@ -19,7 +19,7 @@ import {
   under,
 } from '../src/engine/consequences.mjs';
 const j = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-E.load(j('src/data/offenses.json'), j('src/data/matrix.json'));
+E.load(j('src/data/offenses.json'), j('src/data/matrix.json'), j('src/data/code-prints.json'));
 /* The Commission's lines, then the app's own: unlisted offenses and summary offenses (unlisted.mjs). */
 const list = Object.values(E.getIndex().list)
   .filter(e => e && !e.removed)

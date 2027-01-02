@@ -116,6 +116,8 @@ export const start = async (x, printed = null) => {
   await job.add([new File([fs.readFileSync('tests/fixtures/complaint/Packet.pdf')], 'Packet.pdf')], 'file');
   for (let i = 0; i < 100 && job.s.items.some(y => y.state !== 'ready'); i++) await new Promise(r => setTimeout(r, 5));
   await job.read();
+  /* Every page was opened, as on the screen (PageView.jsx). */
+  x.pages.forEach(p => job.drawn(p.page));
   return { job, asked, at: id => job.s.review.entries.find(e => e.id === id) };
 };
 export const settle = job => {

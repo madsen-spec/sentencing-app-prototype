@@ -1,35 +1,44 @@
 /* The charges on Case, row by row: taking one out, putting it back where it stood, and what comes after an offer was copied. */
 import { flushSync } from 'preact/compat';
+import { useMemo } from 'preact/hooks';
 import { Trash2 } from 'lucide-preact';
 import { removeCharge, set, state, useHeld, useStore } from '../store.js';
-import { caseView, listOf, nb } from '../model.js';
+import { cap, caseView, countName, listOf, nb } from '../model.js';
 import { idsOf } from '../counts.js';
-import { ORDER, sayTotals } from '../spoken.js';
+import { sayCount, sayTotals } from '../spoken.js';
 import { tell, tellResult } from '../voice.jsx';
-import { tap, thud } from '../platform.js';
+import { bring, tap, thud } from '../platform.js';
+import { dayLines } from '../paper.js';
+import { leftAside } from '../settle.js';
+import { Stamp } from '../ui.jsx';
+import { Moves, changedFigures, compared } from './Moves.jsx';
 
 /* Which charges were taken out on this screen, with the order the rows had. Held until another tab is opened, for this case and this side. */
 const NONE = { order: null, gone: {} },
   keyOf = c => c.id + '|' + (c.side === 'offer' && c.offer ? 'offer' : 'charged'),
   held = () => (state.held.rows || {})[keyOf(state.current)] || NONE;
-const nameOf = v => v.title.filter(Boolean).join(': ');
-const to = id => document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.focus();
+const nameOf = v => v.title.filter(Boolean).join(': '),
+  /* In an offer the number tells a charge apart from another one of the same name, and among the charges as filed what the papers call it. */
+  spoken = g => (g.id ? `charge ${g.id}, ` : g.count ? g.count + ', ' : '') + nameOf(g);
+const by = id => document.querySelector(`[data-id="${CSS.escape(id)}"]`),
+  to = id => by(id)?.focus();
 
 /* Takes a charge out of the side on the screen and leaves a row with its Undo in its place. */
-export function takeOut(uid) {
+function leave(uid) {
   const c = state.current,
     v = caseView(c).views.find(x => x.uid === uid),
     was = held(),
     now = listOf(c).map(x => x.uid),
     order = was.order ? [...was.order, ...now.filter(x => !was.order.includes(x))] : now,
-    side = c.side === 'offer' && c.offer ? 'the offer' : 'the case';
+    offer = c.side === 'offer' && !!c.offer,
+    side = offer ? 'the offer' : 'the case';
   if (!v) return;
   /* Taking a filed charge out of the offer ends its part of the sentence and nothing else. */
-  const more =
-      side === 'the offer' && idsOf(c.charges).includes(v.id)
-        ? `Filed charge ${v.id} is out of the offer’s sentence. Check any earlier deadlines.`
-        : '',
-    row = { title: v.title, side, more };
+  const more = offer && idsOf(c.charges).includes(v.id) ? 'Check any earlier deadlines.' : '',
+    paper = !offer && countName(v.charge),
+    row = { title: v.title, id: offer && v.id, paper, count: paper && sayCount(v), side, more },
+    /* The charge that left last stands last, also when it was here before. */
+    { [uid]: before, ...rest } = was.gone;
   removeCharge(uid, {
     order,
     say: (text, undo) => {
@@ -39,19 +48,60 @@ export function takeOut(uid) {
   set({
     held: {
       ...state.held,
-      rows: { ...state.held.rows, [keyOf(c)]: { order, gone: { ...was.gone, [uid]: row } } },
+      rows: { ...state.held.rows, [keyOf(c)]: { order, gone: { ...rest, [uid]: row } } },
     },
   });
-  tell(`${nameOf(v)}: removed from ${side}${more && '. ' + more}`);
+  tell(cap(`${spoken(row)}: removed from ${side}${more && '. ' + more}`));
   /* Case may only come to the screen now, so it has no earlier result to compare with. */
-  tellResult('.case', sayTotals(caseView(state.current), ORDER) || 'No charge is left');
+  tellResult('.case', sayTotals(caseView(state.current)) || 'No charge is left');
 }
-/* Takes a charge out, and leaves the focus on its Undo. */
+/* The same from its row or from its own page. The focus goes to its Undo, and what stands in its row comes into view as far as Undo can stay there. */
+export function takeOut(uid) {
+  flushSync(() => leave(uid));
+  const undo = by('undo-' + uid);
+  undo?.focus();
+  bring(undo?.parentElement, 'nearest', 'instant', undo);
+  /* In very large letters the row can be higher than the window. Then its Undo counts. */
+  bring(undo, 'nearest', 'instant');
+}
 const remove = uid => {
   thud();
-  flushSync(() => takeOut(uid));
-  to('undo-' + uid);
+  takeOut(uid);
 };
+/* The first two figures that move. The sheet has all of them. No figure stands here without the notice that the sheet has above it. */
+function FirstMoves({ x, c }) {
+  if (x.merged.length > 0 || dayLines(x.a, x.b).length > 0 || leftAside(c, 'charged'))
+    return <p>A notice goes with these totals. Read it under “Compare totals.”</p>;
+  const { changed, lines } = changedFigures(x.figures),
+    labels = [...new Set(changed.map(l => l.label))],
+    more = labels.length - 2,
+    rest = [
+      more > 0 && `${more} more main ${more > 1 ? 'figures change' : 'figure changes'}.`,
+      ...x.counts,
+      lines.some(l => l.other) && 'Conditions or alternatives also differ.',
+    ].filter(Boolean);
+  return (
+    <>
+      <p class="who">{changed.length ? 'As charged, then with the offer now:' : 'No main figure changes.'}</p>
+      <Moves x={x} lines={changed.filter(l => labels.indexOf(l.label) < 2)} brief />
+      {rest.length > 0 && <p class="same">{nb(rest.join(' '))}</p>}
+      <Stamp />
+    </>
+  );
+}
+/* What the offer comes to without the charge, under the row of the one that left last. */
+function OfferNow({ c, onCompare }) {
+  const x = useMemo(() => compared(c), [c]);
+  return (
+    <div class="offer-now">
+      {x.empty && <p>{nb(x.empty)}</p>}
+      {x.figures.length > 0 && <FirstMoves x={x} c={c} />}
+      <button type="button" class="link" onClick={onCompare}>
+        Compare totals
+      </button>
+    </div>
+  );
+}
 /* The two ways out of the offer, on the row of the charge itself [C06]. The line under the list says what they leave open. */
 export function OfferActs({ v, onOutcome }) {
   const name = `charge ${v.id}, ${nameOf(v)}`;
@@ -81,7 +131,10 @@ export function ChargeRows({ v, line, after, onCompare }) {
     { order, gone } = held(),
     here = v.views.map(x => x.uid),
     all = order ? [...order, ...here.filter(u => !order.includes(u))] : here,
-    rows = all.filter(u => here.includes(u) || gone[u]);
+    rows = all.filter(u => here.includes(u) || gone[u]),
+    last = Object.keys(gone)
+      .filter(u => !here.includes(u))
+      .pop();
   if (!rows.length) return null;
   return (
     <div class="group rows">
@@ -108,29 +161,26 @@ export function ChargeRows({ v, line, after, onCompare }) {
             <span class="rt">
               <b>{g.title[0]}</b>
               <small>
-                {g.title[1] && g.title[1] + '. '}Removed from {g.side}
-                {g.more && '. ' + nb(g.more)}
+                {g.id
+                  ? `Charge ${g.id}, removed from ${g.side}. ${g.more}`.trim()
+                  : [g.title[1], g.paper, 'Removed from ' + g.side].filter(Boolean).join('. ')}
               </small>
-              {g.more && (
-                <button type="button" class="link" onClick={onCompare}>
-                  Compare totals
-                </button>
-              )}
             </span>
             <button
               type="button"
               class="add undo"
               data-id={'undo-' + uid}
-              aria-label={'Undo, ' + g.title.filter(Boolean).join(': ')}
+              aria-label={'Undo, ' + spoken(g)}
               onClick={() => {
                 thud();
                 flushSync(g.undo);
                 to(edit || v.side === 'offer' ? 'out-' + uid : uid);
-                tell(`${g.title.filter(Boolean).join(': ')}: back in ${g.side}`);
+                tell(cap(`${spoken(g)}: back in ${g.side}`));
               }}
             >
               Undo
             </button>
+            {g.id && uid === last && <OfferNow c={state.current} onCompare={onCompare} />}
           </div>
         );
       })}

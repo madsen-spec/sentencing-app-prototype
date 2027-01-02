@@ -54,6 +54,9 @@ dialog.ci-dialog {
 .ci-dialog .btn svg {
   flex: none;
 }
+.ci-num {
+  display: inline-block;
+}
 
 /* ---- the frame ---- */
 .ci-top {
@@ -149,8 +152,24 @@ dialog.ci-dialog {
   margin: 0 auto 8px;
   text-align: center;
 }
-.ci-foot .btn {
+.ci-dialog .ci-foot .foot .link {
+  min-height: 44px;
+}
+.ci-foot .btn,
+:is(.ci-narrow, .ci-match) > .btn {
   display: flex;
+  text-align: center;
+}
+.ci-foot .btn + .btn {
+  margin-top: 8px;
+}
+/* As high as the button that stood there (Match.jsx). */
+.ci-match > .ci-given {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px 0 0;
+  text-align: center;
 }
 /* What the last decision changed about other charges. */
 .ci-told {
@@ -604,9 +623,15 @@ button.cam-side[aria-pressed='true'] {
   display: grid;
   grid-template: minmax(0, 38%) minmax(0, 1fr) / minmax(0, 1fr);
 }
+/* A page without a charge gets the room that its words leave free. Beside charges the page keeps its height, so that no row moves when it is opened. */
+.ci-split:where(:not(:has(.ci-row))) {
+  grid-template-rows: minmax(0, 1fr) fit-content(62%);
+}
 .pv {
   position: relative;
   min-height: 0;
+  /* In a very low window the page does not lie over the words below it. */
+  overflow: hidden;
   background: var(--fill);
   border-bottom: 1px solid var(--line);
 }
@@ -615,7 +640,8 @@ button.cam-side[aria-pressed='true'] {
   inset: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 10px;
+  /* Below the page there is room for the buttons, so that its last line can be moved out from under them. */
+  padding: 10px 10px 68px;
   touch-action: pan-x pan-y;
   outline-offset: -3px;
 }
@@ -636,12 +662,19 @@ button.cam-side[aria-pressed='true'] {
 }
 .pv-acts {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  /* Close to the edge: on a small phone every line of the height counts. On the left the camera of a phone on its side can take some room. */
+  inset: auto 8px 6px calc(8px + var(--l));
   display: flex;
   gap: 6px;
+  /* Between the buttons the page itself is touched. */
+  pointer-events: none;
+}
+/* From this button on they stand on the right (PageView.jsx, besideLine). */
+.pv-acts .right {
+  margin-left: auto;
 }
 .pv-acts button {
+  pointer-events: auto;
   display: grid;
   place-items: center;
   width: 44px;
@@ -650,6 +683,12 @@ button.cam-side[aria-pressed='true'] {
   background: var(--raised);
   color: var(--accent);
   box-shadow: 0 1px 5px rgb(0 0 0 / 0.25);
+}
+.pv-acts.low {
+  bottom: 2px;
+}
+.pv-acts.low button {
+  height: 36px;
 }
 .pv-mark {
   position: absolute;
@@ -819,6 +858,20 @@ button.cam-side[aria-pressed='true'] {
 .ci-state.excluded {
   background: var(--none-bg);
   color: var(--none);
+}
+/* On a narrow phone or in a very small window the word stands under the name of the charge, so that no word of the name is cut. */
+@container ci (max-width: 22rem) or ((max-height: 30rem) and (max-width: 40rem)) {
+  .ci-row-head {
+    flex-wrap: wrap;
+    /* So wide that the button beside it goes to a line of its own. */
+    flex-basis: 15rem;
+  }
+  .ci-row-text {
+    flex-basis: 55%;
+  }
+  .ci-state {
+    order: 3;
+  }
 }
 .ci-row-body {
   display: grid;
@@ -1039,6 +1092,16 @@ button.cam-side[aria-pressed='true'] {
 .ci-match.ok {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
+/* Where a charge stood that was skipped on this step. */
+.ci-away {
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+/* After a skip the next heading has the focus, and the line comes into view with it. */
+.ci-away + .ci-match h3 {
+  scroll-margin-top: 9.5rem;
+}
 .ci-match > p,
 .ci-final p,
 .ci-dialog .notice :is(p, ul) {
@@ -1049,6 +1112,14 @@ button.cam-side[aria-pressed='true'] {
 }
 .ci-dialog .notice p + :is(p, ul) {
   margin-top: 6px;
+}
+/* Each answer has a line of its own. Side by side they read as one sentence, and a tap at the end of one met the next. */
+.ci-dialog .notice > .link,
+.ci-match .ci-field .link {
+  display: block;
+}
+.ci-dialog .notice > :is(.link, p:has(.link)) + :is(.link, p:has(.link)) {
+  margin-top: 8px;
 }
 /* The page beside the row that is being matched, when somebody asks for it. */
 .ci-match .pv {
@@ -1093,13 +1164,49 @@ button.cam-side[aria-pressed='true'] {
   margin: 1px 0 0;
   accent-color: var(--accent);
 }
+/* The entry that a link has just led to (land.js). */
+.ci-dialog .ci-here {
+  border-radius: 12px;
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
 .ci-final {
   display: grid;
   gap: 12px;
   padding-top: 6px;
 }
-.ci-final .ci-tick {
+.ci-final .ci-tick,
+.ci-lacks {
   background: var(--surface);
+}
+/* What each charge still needs, above the last boxes. */
+.ci-lacks {
+  padding: 12px 12px 4px;
+  border-radius: 12px;
+}
+.ci-lacks dl,
+.ci-lacks dd {
+  margin: 0;
+}
+.ci-lacks dl > div {
+  margin-top: 8px;
+}
+.ci-lacks dt {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.ci-lacks dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  /* The words of a link stand under those of the task. */
+  margin-left: -4px;
+}
+.ci-lacks .link {
+  min-height: 44px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ---- a very small window ----
@@ -1139,14 +1246,5 @@ button.cam-side[aria-pressed='true'] {
   }
   .ci-split > .pv {
     height: max(200px, 55cqh);
-  }
-  .ci-row-head {
-    flex-wrap: wrap;
-  }
-  .ci-row-text {
-    flex-basis: 55%;
-  }
-  .ci-state {
-    order: 3;
   }
 }

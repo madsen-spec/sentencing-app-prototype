@@ -452,8 +452,10 @@ test('a charge that another page calls ended goes in only after a person has sai
     row = job.s.mapped.projection.charges.find(r => r.id === 'r1'),
     pick = { choice: 'M', date: '2026-02-03', ok: true };
   assert.equal(readyRow(row, pick, [line]), true, 'without the other page it could go in');
-  assert.equal(readyRow(row, pick, [line], job.endedBy('r1')), false);
-  assert.equal(readyRow(row, { ...pick, open: true }, [line], job.endedBy('r1')), true);
+  assert.equal(readyRow(row, pick, [line], job.boundOf(row)), false);
+  /* Until December 30, 2026 “open” alone was enough here. An answer that does not say what it was given to holds for nothing. */
+  assert.equal(readyRow(row, { ...pick, open: true }, [line], job.boundOf(row)), false);
+  assert.equal(readyRow(row, { ...pick, open: true, to: job.boundOf(row) }, [line], job.boundOf(row)), true);
   /* The batch is the last guard, whatever a screen let through. */
   const input = more => ({
     projection: job.s.mapped.projection,
@@ -463,7 +465,7 @@ test('a charge that another page calls ended goes in only after a person has sai
     counsel: true,
     catalog: [line],
     choices: { [keyOf(row)]: { ...pick, ...more } },
-    ends: { r1: job.endedBy('r1') },
+    ends: { r1: job.contrary('r1') },
   });
   assert.throws(() => buildBatch(input({})), /says how a charge ended/);
   assert.equal(at('r1').status, 'checked');

@@ -413,6 +413,19 @@
   "sexrepeat": {"say":"It is not settled whether an earlier conviction brings a much longer sentence here. A court finding about your earlier convictions does not match the other answers. Your lawyer must settle that first.","topic":"repeat-sentence"},
   "sexrepeat-conditional": {"say":"It is not settled whether an earlier conviction brings a much longer sentence here. A court finding about your earlier convictions does not match the other answers. Your lawyer must settle that first.","topic":"repeat-sentence"}
  },
+ "disputed": {
+  "sexrepeat": {"say":"An earlier conviction could bring a much longer sentence here. It depends on facts about your earlier convictions that are disputed. The court must decide that first. Ask your lawyer.","topic":"repeat-sentence"},
+  "sexrepeat-conditional": {"say":"An earlier conviction could bring a much longer sentence here. It depends on facts about your earlier convictions that are disputed. The court must decide that first. Ask your lawyer.","topic":"repeat-sentence"}
+ },
+ "refused": {
+  "lic-dui-12-first": {"say":"Your license could be suspended for 12 months. The law has an exception for some first DUIs, but it is not settled whether it covers someone who is said to have refused a test.","topic":"suspension"},
+  "lic-dui-first-general": {"say":"Your license could be suspended for 12 months. The law has an exception for some first DUIs, but it is not settled whether it covers someone who is said to have refused a test.","topic":"suspension"},
+  "lic-dui-first-bac": {"say":"Your license could be suspended for 12 months. The law has an exception for some first DUIs, but it is not settled whether it covers someone who is said to have refused a test.","topic":"suspension"},
+  "interlock-first-general": {"say":"You may need an ignition interlock (a breath test to start your car) for one year.","more":["The law has an exception for some first DUIs, but it is not settled whether it covers someone who is said to have refused a test."],"topic":"interlock"},
+  "interlock-first-bac": {"say":"You may need an ignition interlock (a breath test to start your car) for one year.","more":["The law has an exception for some first DUIs, but it is not settled whether it covers someone who is said to have refused a test."],"topic":"interlock"},
+  "lic-dui-following-diversion-12": {"say":"Your license could be suspended for 12 months. The law is not clear for this charge.","topic":"suspension"},
+  "interlock-required": {"say":"You may have to hold an ignition interlock license for one year before you get your full license back. It lets you drive only vehicles with a breath tester that stops the car from starting if you have been drinking.","more":["The law has an exception for some first DUIs. It is not settled whether it covers someone who is said to have refused a test.","Do not drive until PennDOT says you can. Until you have your full license back, you may not own, register or drive a vehicle without the device. Ask your lawyer about the exceptions for hardship and for a vehicle your employer owns.","You can meet this without driving. If you own no vehicle, none is registered to you and you will not drive one, ask your lawyer about PennDOT form DL-21SC, which an interlock company has to confirm.","Time on a limited license for this same case can count toward the year. An interlock license does not give back a commercial license. The law changes on November 20, 2027, so check again then."],"topic":"interlock","weight":1}
+ },
  "terms": {
   "rc-drug-felony": {"say":"With the sentence your lawyer entered, this record could be sealed automatically after 10 years. Ten years alone does not seal it. New convictions or unpaid restitution can block it, and it is not clear whether other convictions do.","help":true,"topic":"seal"},
   "rc-drug-ten-unsettled": {"say":"Because of another conviction here, the law is not clear on whether this record can be sealed automatically after 10 years, even with the sentence your lawyer entered, which is short enough. Ask your lawyer if you could ask the court to seal it.","help":true,"topic":"seal"}
@@ -488,7 +501,8 @@
   "withoutIt": "Without it: {0}.",
   "withoutThem": "Without them: {0}.",
   "whole": [
-   ["With one earlier strike, the 10-year minimum applies to each crime of violence here, including a conspiracy and the crime it aimed at. With two or more, only one 25-year term can be imposed for crimes from one criminal episode, and what the others then carry is not settled.","With one earlier conviction for a violent crime, the 10-year minimum applies to each violent crime here. With two or more, only one 25-year sentence can be given for crimes from one event. What the others then carry is not settled."],
+   ["With one earlier strike, the 10-year minimum applies to each crime of violence here, including a conspiracy and the crime it aimed at. With two or more, only one 25-year term can be imposed for crimes from one criminal episode, and the minimum on the others is open.","With one earlier conviction for a violent crime, the 10-year minimum applies to each violent crime here. With two or more, only one 25-year sentence can be given for crimes from one event. The shortest sentence for the others is still open."],
+   ["With one earlier strike, the 10-year minimum applies to each crime of violence here, including a conspiracy and the crime it aimed at. With two or more, only one 25-year term can be imposed for crimes from one criminal episode, and what § 9714 adds to the minimum on the others is open.","With one earlier conviction for a violent crime, the 10-year minimum applies to each violent crime here. With two or more, only one 25-year sentence can be given for crimes from one event. What this law adds to the shortest sentence for the others is still open."],
    ["With one earlier conviction, the 25-year minimum applies to each listed offense here. Whether several counts from one episode each carry a life term after two or more is not settled.","With one earlier conviction for a listed sexual offense, the 25-year minimum applies to each of these charges. Whether several charges from one event can each bring life in prison after two or more is not settled."],
    [
     "{1} is not calculated, because of the day of the offense. The totals and the lists leave it out. No rule that looks at the other charges counts it.",
@@ -514,12 +528,41 @@
     "{1} have an offense date that is still to come. Check the original document. No range or total that depends on this date is available.",
     "{1} have no figures on this sheet, because the date entered for them has not come yet."
    ],
+   [
+    "{1} has an offense date that is after {2}. Check the days on the court papers. No range or total that depends on this date is available. The totals and the lists leave {3}",
+    "{1} is not counted on this sheet, because the dates entered for it cannot all be right."
+   ],
+   [
+    "{1} have offense dates that are after {2}. Check the days on the court papers. No range or total that depends on this date is available. The totals and the lists leave {3}",
+    "{1} are not counted on this sheet, because the dates entered for them cannot all be right."
+   ],
+   [
+    "{1} has an offense date that is after {2}. Check the days on the court papers. No range or total that depends on this date is available.{3}",
+    "{1} has no figures on this sheet, because the dates entered for it cannot all be right."
+   ],
+   [
+    "{1} has an offense date that is after {2}. Check the days on the court papers. No range or total that depends on this date is available.",
+    "{1} has no figures on this sheet, because the dates entered for it cannot all be right."
+   ],
+   [
+    "{1} have offense dates that are after {2}. Check the days on the court papers. No range or total that depends on this date is available.{3}",
+    "{1} have no figures on this sheet, because the dates entered for them cannot all be right."
+   ],
+   [
+    "{1} have offense dates that are after {2}. Check the days on the court papers. No range or total that depends on this date is available.",
+    "{1} have no figures on this sheet, because the dates entered for them cannot all be right."
+   ],
    ["Not graded in this app","This sheet does not cover it. Ask your lawyer."],
    ["Held back","Still being checked"],
    ["Held back until the conflict is resolved","Still being checked"],
    ["Held back. A saved court ruling conflicts with the earlier convictions entered, so no {1} minimum is shown.","A longer required sentence is still being checked, because a court finding about your earlier convictions does not match the other answers."],
    ["Another minimum, under {1}, is held back until a conflict is resolved.","A longer required sentence is still being checked."],
    ["Repeat-offender result ({1}): Held back until the conflict is resolved.","A much longer sentence is still being checked."],
+   ["Held back until the dispute is resolved","It depends on facts that are disputed"],
+   ["Held back. Whether an earlier conviction came from a separate criminal transaction is disputed, so no {1} minimum is shown.","A longer required sentence could apply. It depends on facts about your earlier convictions that are disputed."],
+   ["Another minimum, under {1}, is held back until a dispute is resolved.","A longer required sentence could apply. It depends on facts about your earlier convictions that are disputed."],
+   ["Another minimum, under {1}, is held back until a conflict and a dispute are resolved.","A longer required sentence is still being checked."],
+   ["Repeat-offender result ({1}): Held back until the dispute is resolved.","A much longer sentence could apply. It depends on facts about your earlier convictions that are disputed."],
    ["No guideline range. This app does not grade this offense","No guideline range is shown for it"],
    ["No guideline range for contempt","The guidelines do not set a range for contempt"],
    ["Life","Life in prison"],
@@ -594,21 +637,24 @@
    ["As the court ruled. § 9718.2(a)(2). Notice is entered as not given, and without it this minimum may not be imposed.","The judge has ruled that this applies. The prosecutor had to tell you that this law would be used. Ask your lawyer about that."],
    ["As the court ruled. § 9718.2(a)(2). Whether notice was given is not entered, and without it this minimum may not be imposed.","The judge has ruled that this applies. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used. Ask your lawyer whether that happened."],
    ["As the court ruled. § 9718.2(a)(2).","The judge has ruled that this applies."],
-   ["As the court ruled. One criminal episode brings only one such term. What the other charges then carry is not settled. § 9714(a)(2). Notice is entered as not given, and without it this minimum may not be imposed.","The judge has ruled that this applies. One event can bring only one sentence like this. What the other charges could then bring is not settled. The prosecutor had to tell you that this law would be used. Ask your lawyer about that."],
-   ["As the court ruled. One criminal episode brings only one such term. What the other charges then carry is not settled. § 9714(a)(2). Whether notice was given is not entered, and without it this minimum may not be imposed.","The judge has ruled that this applies. One event can bring only one sentence like this. What the other charges could then bring is not settled. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used. Ask your lawyer whether that happened."],
-   ["As the court ruled. One criminal episode brings only one such term. What the other charges then carry is not settled. § 9714(a)(2).","The judge has ruled that this applies. One event can bring only one sentence like this. What the other charges could then bring is not settled. Ask your lawyer."],
+   ["As the court ruled. One criminal episode brings only one such term. The minimum on the other charges is open. § 9714(a)(2). Notice is entered as not given, and without it this minimum may not be imposed.","The judge has ruled that this applies. One event can bring only one sentence like this. The shortest sentence for the other charges is still open. The prosecutor had to tell you that this law would be used. Ask your lawyer about that."],
+   ["As the court ruled. One criminal episode brings only one such term. What § 9714 adds to the minimum on the other charges is open. § 9714(a)(2). Notice is entered as not given, and without it this minimum may not be imposed.","The judge has ruled that this applies. One event can bring only one sentence like this. What this law adds to the shortest sentence for the other charges is still open. The prosecutor had to tell you that this law would be used. Ask your lawyer about that."],
+   ["As the court ruled. One criminal episode brings only one such term. The minimum on the other charges is open. § 9714(a)(2). Whether notice was given is not entered, and without it this minimum may not be imposed.","The judge has ruled that this applies. One event can bring only one sentence like this. The shortest sentence for the other charges is still open. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used. Ask your lawyer whether that happened."],
+   ["As the court ruled. One criminal episode brings only one such term. What § 9714 adds to the minimum on the other charges is open. § 9714(a)(2). Whether notice was given is not entered, and without it this minimum may not be imposed.","The judge has ruled that this applies. One event can bring only one sentence like this. What this law adds to the shortest sentence for the other charges is still open. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used. Ask your lawyer whether that happened."],
+   ["As the court ruled. One criminal episode brings only one such term. The minimum on the other charges is open. § 9714(a)(2).","The judge has ruled that this applies. One event can bring only one sentence like this. The shortest sentence for the other charges is still open. Ask your lawyer."],
+   ["As the court ruled. One criminal episode brings only one such term. What § 9714 adds to the minimum on the other charges is open. § 9714(a)(2).","The judge has ruled that this applies. One event can bring only one sentence like this. What this law adds to the shortest sentence for the other charges is still open. Ask your lawyer."],
    ["The maximum is then twice that minimum. Needs timely notice and proof of the earlier convictions. § 9714(a.1), (d).","The longest sentence is then twice as long. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions."],
+   ["The maximum is then twice that minimum. Needs timely notice and proof of the earlier convictions. § 9714(a.1), (d). Only one charge of an episode can carry the 25-year term. On the others the minimum is open.","The longest sentence is then twice as long. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions. Only one charge from one event can bring the 25-year sentence. The shortest sentence for the others is still open."],
+   ["The maximum is then twice that minimum. Needs timely notice and proof of the earlier convictions. § 9714(a.1), (d). Only one charge of an episode can carry the 25-year term. What § 9714 adds on the others is open.","The longest sentence is then twice as long. The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions. Only one charge from one event can bring the 25-year sentence. What this law adds to the shortest sentence for the others is still open."],
    ["Section 9714(a.1) sets a maximum of twice that minimum. Whether a longer ordinary maximum stays open under § 9714(e) is not settled. Needs timely notice and proof of the earlier convictions. § 9714(d).","The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions."],
+   ["Section 9714(a.1) sets a maximum of twice that minimum. Whether a longer ordinary maximum stays open under § 9714(e) is not settled. Needs timely notice and proof of the earlier convictions. § 9714(d). Only one charge of an episode can carry the 25-year term. On the others the minimum is open.","The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions. Only one charge from one event can bring the 25-year sentence. The shortest sentence for the others is still open."],
+   ["Section 9714(a.1) sets a maximum of twice that minimum. Whether a longer ordinary maximum stays open under § 9714(e) is not settled. Needs timely notice and proof of the earlier convictions. § 9714(d). Only one charge of an episode can carry the 25-year term. What § 9714 adds on the others is open.","The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions. Only one charge from one event can bring the 25-year sentence. What this law adds to the shortest sentence for the others is still open."],
    ["With a minimum of 25 years the maximum is 50, but § 9718.2(d) does not rule out a longer sentence. Needs timely notice and proof of the earlier convictions. § 9718.2(b), (c).","The prosecutor must tell you before sentencing, or before a guilty plea, that this law will be used, and must prove the earlier convictions."],
    ["With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety.","With two earlier convictions that count, 25 to 50 years is only one example of such a sentence. A longer sentence may be possible. Life in prison needs a separate decision: the judge would have to find that 25 years is not enough to protect the public."],
    ["With one qualifying prior, 25 to 50 years illustrates one term. A longer sentence may be possible. Section 9718.2(d) does not rule one out.","With one earlier conviction that counts, 25 to 50 years is only one example of such a sentence. A longer sentence may be possible."],
    ["Life is counted once. Whether each of these charges carries its own life term is not settled.","Life is counted once here. It is not settled whether each of these charges could bring its own life sentence."],
    ["The lower figure has the {1}-year term {2}, and the higher one has it {3}.","The lower figure has the {1}-year sentence {2}, and the higher one has it {3}. Ask your lawyer which one applies."],
    ["If the sentences run together, the lower figure has the {1}-year term {2}, and the higher one has it {3}. If they run one after another, the lower figure has the {4}-year term {5}, and the higher one has it {6}.","The figure depends on which charge gets the {1}-year sentence. Ask your lawyer which one applies."],
-   ["One criminal episode brings only one such term, so it is counted once. What the other crimes of violence then carry is not settled.","One event can bring only one sentence like this, so it is counted once. What the other charges could then bring is not settled. Ask your lawyer."],
-   ["One criminal episode brings only one such term, so it is counted once for each episode. What the other crimes of violence then carry is not settled.","One event can bring only one sentence like this, so it is counted once for each event. What the other charges could then bring is not settled. Ask your lawyer."],
-   ["One criminal episode brings only one such term, so it is counted once. What the other crimes of violence then carry is not settled. If the charges came from separate episodes, each can carry its own: {1} consecutive.","One event can bring only one sentence like this, so it is counted once. If the charges came from separate events, each could bring its own: {1} if they run one after another."],
-   ["One criminal episode brings only one such term, so it is counted once for each episode. What the other crimes of violence then carry is not settled. If the charges came from separate episodes, each can carry its own: {1} consecutive.","One event can bring only one sentence like this, so it is counted once for each event. If the charges came from separate events, each could bring its own: {1} if they run one after another."],
    ["At least {1} years if, at sentencing, the person has been convicted of another § 6111 offense, including one in the same case.","At least {1} years if you are also convicted of another illegal gun sale or transfer, in this case or an earlier one."],
    ["At least 1 year for delivery, or intent to deliver, to someone under 18. At least 2 years more within 1,000 feet of a school or college, on a school bus or within 500 feet of its stop, or with intent to promote habitual use or draw the minor into trafficking. The statute has the judge decide these facts. The Supreme Court struck down § 6317, which has the same clause. No later decision on § 6314 was found.","At least 1 year if the drugs were for someone under 18, and at least 2 years more if it was near a school, a college or a school bus stop, or was meant to draw a minor into using or selling. This minimum may not hold up, because the state’s highest court struck down a similar law."],
    ["At least {1} years if the court imposes a prison term.","At least {1} years if the judge gives you a prison sentence."],
@@ -635,6 +681,7 @@
    ["A conviction on {1} adds three years of probation after every other sentence. It is not in the totals. Whether each of these charges adds three years of its own is not settled.","A conviction on {1} adds three years of probation after the rest of the sentence. It is not counted above. If you are convicted of more than one of these charges, it could be more than three years. The law is not clear on that."],
    ["If the total minimum in state prison is four years or more, the court must add 12 months of reentry supervision after the whole sentence. Any parole the Parole Board grants during the same incarceration satisfies it. It does not apply to a death or life sentence, to a person otherwise ineligible for parole, or with probation under § 9718.5. It is not in the totals.","If your total minimum in state prison is four years or more, the judge generally must add 12 months of supervision after the whole sentence. If the Parole Board grants you parole during that same time in prison, it counts as served. It does not apply to a life sentence and some other sentences. It is not counted above."],
    ["The judge’s sentence, custody credit, other holds and parole decisions can affect release. This page does not give a release date. Where parole is possible, the Parole Board or the judge decides it.","The judge’s sentence, custody credit, other holds and parole decisions can affect release. This page does not give a release date."],
+   ["Counts one sentence for {1}, from one {2}. Confirm that they merge.","This counts one sentence for {1}, because they came from one {2}. Your lawyer still has to confirm this."],
    ["This sentence must run after any other sentence.","This sentence must come after any other sentence."],
    ["This sentence must run after any other sentence, unless the law merges it with another charge.","This sentence must come after any other sentence, unless the law treats it as part of another charge."],
    ["{1} must run after the other sentences, so it is added to the total either way.","The sentence for {1} must come after the others, so it is always added."],
@@ -665,6 +712,15 @@
    ["{1}: the minimum for an offense against a child applies only if the Commonwealth gave notice before conviction and proved the age beyond a reasonable doubt. 42 Pa.C.S. § 9718(c), (c.1).","{1}: the required minimum for a crime against a child applies only if the prosecutor tells you before you are convicted that it will be used, and proves the child’s age."]
   ],
   "parts": [
+   [", open on the other",", still open on the other"],
+   [", otherwise open",", otherwise still open"],
+   ["One criminal episode brings only one such term, so it is counted once for each episode.","One event can bring only one sentence like this, so it is counted once for each event."],
+   ["One criminal episode brings only one such term, so it is counted once.","One event can bring only one sentence like this, so it is counted once."],
+   ["The minimum on the other crimes of violence is open.","The shortest sentence for the other charges for violence is still open. Ask your lawyer."],
+   ["What § 9714 adds to the minimum on the other crimes of violence is open.","What this law adds to the shortest sentence for the other charges for violence is still open. Ask your lawyer."],
+   ["If the charges came from separate episodes, each can carry its own: {1} consecutive.","If the charges came from separate events, each could bring its own: {1} if they run one after another."],
+   ["This counts the ordinary ranges of the other crimes of violence. Their minimum is open.","This counts the usual ranges for the other charges for violence. Their shortest sentence is still open."],
+   ["This counts the ordinary ranges of the other crimes of violence. What § 9714 adds to their minimum is open.","This counts the usual ranges for the other charges for violence. What this law adds to their shortest sentence is still open."],
    ["the longer term for the completed crime applies","a court applies the longer term for the finished crime"],
    ["if the increase for a prior conviction applies","if a court applies the increase for an earlier conviction"],
    ["the increase for distribution to a minor applies","a court applies the increase for drugs given to a minor"],
@@ -692,8 +748,7 @@
    ["anything was paid or owed for the arson","anyone was paid, or was to be paid, for the fire"],
    ["the person compelled someone to engage in or promote prostitution","you forced someone into prostitution or into promoting it"],
    ["the person promoted the prostitution of a spouse, child or ward, or of someone the person was responsible for","the other person was your spouse or child, someone in your legal care, or anyone you were responsible for"],
-   ["the family points are added beside compulsion","the judge also counts that the other person was family or lived with you"],
-   ["the relationship is not counted again for the family points","the judge does not count the family relationship a second time"],
+   ["there is a separate court finding that the victim was a family or household member, which did not already set the grade","the judge separately finds that the other person was family or lived with you, and that is not what made the charge more serious"],
    ["the person already had a conviction, in any state or federal court, for conduct that § 1407(a) prohibits","you already had a conviction, in any state or federal court, for conduct like this"],
    ["the person had no earlier conviction, in any state or federal court, for conduct that § 1407(a) prohibits","you had no earlier conviction, in any state or federal court, for conduct like this"],
    ["the second-degree felony is not proved","the more serious felony is not proved"],
@@ -755,13 +810,21 @@
    "charge": "The date entered for this charge is not a real day. No figure is given for it, and it is not counted anywhere on this sheet. Your lawyer has to check the date on the court papers.",
    "uncompared": "This sheet does not compare the offer with the charges as filed, because the date entered for a charge is not a real day.",
    "early": "The date entered for this charge has not come yet, so it cannot be right. No figure is given for it, and it is not counted anywhere on this sheet. Your lawyer has to check the date on the court papers.",
-   "apart": "This sheet does not compare the offer with the charges as filed, because the date entered for a charge has not come yet."
+   "apart": "This sheet does not compare the offer with the charges as filed, because the date entered for a charge has not come yet.",
+   "order": "The dates entered for this charge cannot all be right. No figure is given for it, and it is not counted anywhere on this sheet. Your lawyer has to check the dates on the court papers.",
+   "unmatched": "This sheet does not compare the offer with the charges as filed, because the dates entered for a charge cannot all be right."
   },
   "conflict": "Your sentence is still being checked. Do not decide whether to plead from these figures.",
+  "dispute": "Your sentence is still being checked. It could be much longer than these figures say. That depends on facts about your earlier convictions that are disputed. Do not decide whether to plead from these figures.",
   "crossed": "Some dates entered for an earlier case cannot all be right. Your lawyer has to check them on the court papers.",
+  "oddDay": [
+   "A date entered for your case is not a real day. Your lawyer has to check it on the court papers.",
+   "Some dates entered for your case are not real days. Your lawyer has to check them on the court papers."
+  ],
   "merged": {
    "grade": "One of your charges was marked as part of another charge for the sentence, but it is the more serious one. Your lawyer has to check that.",
    "score": "One of your charges was marked as part of another charge for the sentence, and by itself it has a higher guideline range. Ask your lawyer which range counts.",
+   "either": "One of your charges was marked as part of another charge for the sentence. Two official sources give different scores here, so it is not settled which guideline range counts. Ask your lawyer.",
    "term": "One of your charges was marked as part of another charge for the sentence, but by itself it can bring a longer sentence. Your lawyer has to check that.",
    "here": {"grade": "The numbers on this sheet may be too low.", "term": "The numbers on this sheet may be too low.", "score": "The guideline range on this sheet may be too low."},
    "filed": {"grade": "The numbers for the charges as filed may be too low.", "term": "The numbers for the charges as filed may be too low.", "score": "The guideline range for the charges as filed may be too low."},
@@ -786,12 +849,39 @@
    "charge": "Your lawyer is still checking this charge. How serious a DUI is depends on your alcohol level. The level entered here does not match the charge, so no figure is given for it.",
    "uncompared": "This sheet does not compare the offer with the charges as filed, because your lawyer must first check whether your alcohol level fits the charge."
   },
+  "passenger": {
+   "all": "Your sentence is still being checked. Do not decide whether to plead yet. Your lawyer must first check whether a passenger was under 18.",
+   "some": "Your sentence is still being checked. Do not decide whether to plead from these figures. They leave out {0}, because your lawyer must first check whether a passenger was under 18.",
+   "charge": "Your lawyer is still checking this charge. How serious a DUI is depends on whether a passenger was under 18. What was entered here does not match the charge, so no figure is given for it.",
+   "uncompared": "This sheet does not compare the offer with the charges as filed, because your lawyer must first check whether a passenger was under 18."
+  },
+  "several": {
+   "all": "Your sentence is still being checked. Do not decide whether to plead yet. Some of what was entered here does not match the charge, and your lawyer must settle that first.",
+   "some": "Your sentence is still being checked. Do not decide whether to plead from these figures. They leave out {0}, because some of what was entered here does not match. Your lawyer must settle that first.",
+   "charge": "Your lawyer is still checking this charge. Some of what was entered here does not match the charge, so no figure is given for it.",
+   "uncompared": "This sheet does not compare the offer with the charges as filed, because some of what was entered here does not match. Your lawyer must settle that first."
+  },
   "held": "A much longer sentence could apply. A court finding about your earlier convictions does not match the other answers here, and your lawyer must settle that first.",
+  "sources": {
+   "charge": "Not settled. Two official sources give different scores for this charge, so this sheet shows no guideline range for it. Ask your lawyer.",
+   "total": "Not settled. For {0}, two official sources give different scores, so this sheet shows no total range. Ask your lawyer."
+  },
+  "disputed": "A much longer sentence could apply. It depends on facts about your earlier convictions that are disputed. The court must decide that first. Ask your lawyer.",
   "standin": "The state’s list of scores does not name this offense, so this uses the score set for crimes of its grade. The right range could be different. Ask your lawyer.",
   "mixed": "Each of these possibilities changes one fact. If more than one is true for you, a total can be higher than any shown here.",
   "mixedOn": "Each of these possibilities adds one fact to what your lawyer entered. If more than one is true for you, a total can be higher than any shown here.",
+  "refused": {"why": "Not settled yet. It depends on the test you are said to have refused and on what is proved. Your lawyer is checking this.", "whyOf": "Not settled yet. It depends on the test you are said to have refused ({0}) and on what is proved. Your lawyer is checking this.", "short": "Not settled yet. Your lawyer is checking this."},
   "unsure": "It is not settled which guideline range applies to this DUI. Ask your lawyer about it.",
   "bare": "That range leaves out other facts entered here, such as a weapon. They could raise it.",
+  "recount": "Not settled yet. Your lawyer must first work out the prior record score for {0} again.",
+  "higher": "It can also be higher. The highest range is {0}. That depends on your earlier convictions.",
+  "theft": {
+   "charge": "If your earlier theft does not count in your prior record score for this charge: {0} of probation, depending on your other convictions.",
+   "strict": "The longest can come with {0}.",
+   "total": "If your earlier theft does not count in your prior record score for {0}: {1}, depending on your other convictions.",
+   "ways": "If your earlier theft does not count in your prior record score for {0}: {1} How long depends on your other convictions.",
+   "if": "your earlier theft does not count in your prior record score for {0}"
+  },
   "ruled": "The judge has ruled that this applies.",
   "fits": "This fits what your lawyer entered. It is not decided yet: the prosecutor must give notice, and a judge or jury must find that the law applies.",
   "fitsFor": {"gain": "This fits what your lawyer entered. It is not decided yet.", "paid": "This fits what your lawyer entered. It is not decided yet.", "dui": "This fits what your lawyer entered. It is not decided yet. The judge counts earlier cases at sentencing, from the court record.", "prior": "This fits what your lawyer entered. It holds only if no other earlier conviction counts."},
@@ -820,6 +910,7 @@
   "withdrawn": "{0} [was|were] withdrawn or dismissed. [It adds|They add] nothing to the sentence on this sheet.",
   "acquitted": "You were found not guilty of {0}. [It adds|They add] nothing to the sentence on this sheet.",
   "merged": "{0} [is|are] part of another charge for the sentence. [It adds|They add] no time, but [its|their] other effects stay.",
+  "mergedOut": "{0} [is|are] marked as part of another charge for the sentence. This sheet leaves [it|them] out until your lawyer has checked [its date|their dates].",
   "unknown": "It is not known yet how {0} will end. This sheet shows the case with [it|them] and without [it|them].",
   "open": "It is not known yet how {0} will end. This sheet shows what a conviction would bring.",
   "without": "It is not known yet how {0} will end. No number on this sheet counts [it|them].",
@@ -838,6 +929,7 @@
    "one-open": "{0} are [both|both|all] counted here. One {1} normally brings one sentence for {2}. Tell your lawyer if they came from one {1}.",
    "each": "{0} came from one {1}. That alone does not make them one sentence, so [both|both|all] are counted here. A judge may be able to give only one. Ask your lawyer.",
    "both": "{0} came from one {1} and are counted as one sentence here. A judge may be able to give a separate sentence on each. Ask your lawyer.",
+   "confirm": "{0} came from one {1} and are counted as one sentence here. Your lawyer still has to confirm this. A judge may be able to give a separate sentence on each.",
    "both-open": "{0} are [both|both|all] counted here. If they came from one {1}, a judge may be able to give only one sentence. Ask your lawyer."
   },
   "stays": {
@@ -859,11 +951,15 @@
   "why": "Some of these have a time limit of 24 hours or a few days. Others can change the numbers below.",
   "whyBehind": "Some of these have a time limit of 24 hours or a few days. Others can change the numbers on the first page.",
   "offered": "No offer is shown.",
+  "compared": "A later page shows what the offer changes.",
+  "noChange": "The offer changes none of these figures.",
   "nth": ", treated as a {0} offense",
+  "unsure": ", not confirmed yet",
   "next": "The numbers are on the next page, together with what they assume.",
   "later": "The numbers come after these steps, together with what they assume.",
   "again": "A conviction {0} {1}.",
   "againCall": "Call your lawyer on the day of a plea or verdict.",
+  "checkDay": "Your lawyer still has to check the day of {0}.",
   "behind": "The pages behind this one say more about each of these.",
   "neutral": {
    "immigration": {
@@ -973,12 +1069,18 @@
    "say": "There are no numbers here, because {0}.",
    "early": "the date entered for {0} has not come yet",
    "bad": "the date entered for {0} is not a real day",
+   "order": "the dates entered for {0} cannot all be right",
    "day": "the day of the offense puts {0} outside this sheet",
    "check": "Your lawyer has to check the date on the court papers.",
    "law": "Ask your lawyer which law applies to that day."
   },
   "judged": "Not counted: {0}",
-  "home": "No figure tells you when you will go home.",
+  "left": {
+   "open": "The other charges for violence",
+   "adds": "What this law adds for the other charges for violence",
+   "still": "Still open"
+  },
+  "home": "These figures do not say whether you will go to jail, or for how long.",
   "strike": {
    "violent-one": "If one earlier conviction for a crime of violence counts, the law requires a minimum of at least 10 years for {0}.",
    "violent-two": "With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision.",
@@ -1012,7 +1114,9 @@
    "sexual": "The highest number goes with a minimum of 25 years for {0}. It is not a limit: the law does not rule out more."
   },
   "open": "Your lawyer still has to check: {0}. Each can change a number above.",
+  "passenger": "A passenger under 18 can raise the numbers above. Your lawyer still has to check that.",
   "too": "{0} as well",
+  "ways": "{0} if they run at the same time, {1} if one after another",
   "if": {
    "violent": "If earlier convictions for violence count",
    "sexual": "If earlier convictions for sexual offenses count",
@@ -1020,6 +1124,7 @@
    "child": "If the victim’s age counts",
    "elder": "If the victim’s age counts",
    "dui": "If an earlier DUI case counts",
+   "event": "If the charges do not merge",
    "fact": "If another fact is proven",
    "law": "If a court applies a longer term"
   },
@@ -1028,15 +1133,18 @@
    "violent": "earlier convictions for violence",
    "sexual": "earlier convictions for sexual offenses",
    "ruling": "what a court decided about your earlier convictions",
+   "dispute": "whether your earlier convictions came from separate events",
    "murder": "an earlier conviction for a killing",
    "child": "the victim’s age",
    "elder": "the victim’s age",
    "dui": "earlier DUI cases",
    "level": "whether your alcohol level fits the charge",
+   "passenger": "whether a passenger was under 18",
    "grade": "a fact that decides how serious the charge is",
    "score": "a fact that can change the guideline range",
    "gain": "what you gained",
    "paid": "whether someone was paid",
+   "refusal": "the test you are said to have refused and what it means for {0}",
    "prior": "which earlier convictions count",
    "date": "the date of the offense",
    "event": "whether two charges came from one event",

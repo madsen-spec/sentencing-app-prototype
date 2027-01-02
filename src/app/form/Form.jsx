@@ -179,10 +179,7 @@ function Form({ job, begun, close, listen }) {
         return job.say(MOVED);
       }
       const { answers, picks, more } = job.s;
-      openInterview(target, caseOf(answers, picks, catalog(), more), {
-        sections: summary(answers),
-        orders: !!answers.values.urgent.trim(),
-      });
+      openInterview(target, caseOf(answers, picks, catalog(), more), { sections: summary(answers) });
       close({ added: true });
     } catch (e) {
       job.say(e.message);

@@ -15,6 +15,8 @@ export const twoColumns = () =>
   matchMedia(DEVICE).matches && innerWidth - (isWide() ? TABS + 48 : 32) >= 44 * rem() + 26;
 /* A phone in large type. styles.css stacks its rows at the same width. */
 export const tight = () => (innerWidth - 32) / rem() <= 17.4;
+/* Whether the score and the day of the offense stand under each other in the card of the totals: the two cells and the space between them (.halves in styles.css), within the margins of the page and of the card. */
+export const stacked = () => innerWidth - 64 < 17.2 * rem() + 14;
 
 /* A heading is as large as its longest word allows, so that no word of it breaks. styles.css reads this. */
 export const longest = t =>
@@ -69,7 +71,7 @@ export function useTall(name) {
   return box;
 }
 
-/* Two columns of the Case screen: while the longer one scrolls, the first stays in view if the window holds it, or else its list of charges with what stands under it, if the window holds that. What is longer than the window does not stay, because the keyboard could not reach its upper end. The rule itself is in styles.css (data-pin). two: the columns are drawn anew when their number changes, so the new ones are then watched and the old ones no longer. */
+/* Two columns of the Case screen: while the longer one scrolls, the first stays in view if the window holds it, or else its list of charges with what stands under it, if the window holds that. If it holds the charges alone, they stay, and the rows under them scroll in the room that is left. What is longer than the window does not stay, because the keyboard could not reach its upper end. The rule itself is in styles.css (data-pin). two: the columns are drawn anew when their number changes, so the new ones are then watched and the old ones no longer. */
 export function usePin(two) {
   const ref = useRef(),
     fit = () => {
@@ -77,13 +79,25 @@ export function usePin(two) {
         col = all?.querySelector('.col');
       if (!col) return;
       const pane = all.closest('.pane'),
-        high = pane ? pane.clientHeight - 8 : innerHeight - (document.querySelector('.tabs')?.offsetHeight || 0) - 8;
-      for (const [name, e] of [
+        room = pane ? pane.clientHeight : innerHeight - (document.querySelector('.tabs')?.offsetHeight || 0),
+        /* In a pane the place of what stays is counted from the inside of its padding. */
+        above = pane ? parseFloat(getComputedStyle(pane).paddingTop) : 0,
+        stay = all.querySelector('.stay'),
+        at = stay ? stay.scrollTop : 0;
+      all.style.setProperty('--room', room + 'px');
+      /* What stays, and what of it has to fit. */
+      for (const [name, e, part = e] of [
         ['column', col],
-        ['list', all.querySelector('.stay')],
+        ['list', stay],
+        ['charges', stay, stay?.querySelector('.pinned')],
       ]) {
         all.dataset.pin = name;
-        if (e && e.offsetHeight + parseFloat(getComputedStyle(e).top) <= high) return;
+        const its = e && getComputedStyle(e);
+        if (e && above + parseFloat(its.top) + parseFloat(its.paddingTop) + part.offsetHeight <= room - 8) {
+          /* The two tries before took the rows back to their beginning. */
+          if (name === 'charges') stay.scrollTop = at;
+          return;
+        }
       }
       all.dataset.pin = '';
     };
@@ -91,7 +105,7 @@ export function usePin(two) {
   useLayoutEffect(() => {
     /* A frame later, because staying in view can change the height of the column that is being reported. */
     const o = new ResizeObserver(() => requestAnimationFrame(fit));
-    ref.current?.querySelectorAll('.col, .stay').forEach(e => o.observe(e));
+    ref.current?.querySelectorAll('.col, .stay, .pinned').forEach(e => o.observe(e));
     addEventListener('resize', fit);
     return () => {
       o.disconnect();

@@ -1,5 +1,5 @@
 /* The words for what waits for a person: one thing that two windows entered in two ways (merge.js), and a saved count that this version cannot calculate (saved.js). Nothing is chosen or changed here, and there is no screen. */
-import { basisOf, boardName, cap, charge, factsFor, nameOf } from './model.js';
+import { basisOf, boardName, cap, charge, factsFor, lineScores, nameOf, seenOf } from './model.js';
 import { FLAGS, ROLES, citizenWords } from './areas.js';
 import {
   COUNT,
@@ -7,19 +7,22 @@ import {
   DUI_ASKED,
   DUI_WHAT,
   EARLIER,
+  ENTRY,
   HOW,
   PLEA,
   PROGRAM,
+  PRS_SEEN,
   RISK,
   SUSPICION,
   UNKNOWN,
   YESNO,
 } from './questions.js';
-import { EVENTS } from './duties.js';
+import { EVENTS, whenOfEvent } from './duties.js';
+import { SAID, isSure } from './reminders.js';
 import { dayOf, dayWords, hourWords, isDay, isTime } from '../engine/calendar.mjs';
 import { idsOf, outcomeOf, stateOf } from './counts.js';
 import { inPlace, keyOf, openSplits, same } from './merge.js';
-import { lineOf, notCalculated, pack, unpackOne, wordsOf } from './saved.js';
+import { dayBehind, lineOf, notCalculated, pack, unpackOne, wordsOf } from './saved.js';
 
 /* ---- one value in words ---- */
 const day = t => (isTime(t) ? `${hourWords(t)} on ${dayWords(dayOf(t))}` : dayWords(t)),
@@ -47,6 +50,7 @@ const day = t => (isTime(t) ? `${hourWords(t)} on ${dayWords(dayOf(t))}` : dayWo
         .toLowerCase(),
     ),
   gone = (k, words) => was => was[k] ? words(was[k]) : 'Taken out';
+const low = t => t.charAt(0).toLowerCase() + t.slice(1);
 const NO_YES = from(YESNO),
   SOME = from([['some', 'Yes'], ['none', 'No'], UNKNOWN]),
   answer = q => (q.options ? from(q.options) : any);
@@ -80,6 +84,7 @@ const EARLY = {
   released: ['Day of release', any],
   strike: ['Was it sentenced as a second strike?', NO_YES],
   event: ['Which criminal transaction did it come from?', v => (v ? 'Transaction ' + v : any(v))],
+  disputed: ['Is it disputed whether this was a separate criminal transaction?', NO_YES],
   admitted: ['Does the person admit it?', NO_YES],
 };
 const early = x =>
@@ -89,7 +94,8 @@ const early = x =>
   ]
     .filter(Boolean)
     .join(', ');
-const event = x => `${from(EVENTS)(x.kind)}, ${x.at ? day(x.at) : 'no day entered'}`;
+const event = x => `${from(EVENTS)(x.kind)}, ${x.at ? day(x.at) : 'no day entered'}`,
+  noted = x => `${x.at ? day(x.at) : 'No full date'}, ${isSure(x) ? 'confirmed' : 'not confirmed'}`;
 /* → [what it belongs to, what it is called, one version of it in words]. c: the case in the form of the store. */
 function placed(c, { at, keys, values }) {
   const [a, b, d, e] = at,
@@ -102,7 +108,19 @@ function placed(c, { at, keys, values }) {
       return [
         '',
         'Prior record score',
-        was => (was.prs === null || was.prs === undefined ? 'No score' : `Score ${was.prs}, ${basisOf(was)}`),
+        was =>
+          [
+            was.prs === null || was.prs === undefined ? 'No score' : `Score ${was.prs}, ${basisOf(was)}`,
+            /* Two versions can differ in these marks alone. */
+            ...(values.some(v => v.was.prsSeen)
+              ? [
+                  `express finding for juvenile adjudications: ${low(
+                    from(PRS_SEEN.juvenile.options)(seenOf(was).juvenile),
+                  )}`,
+                  `lapse: ${low(from(PRS_SEEN.lapse.options)(seenOf(was).lapse))}`,
+                ]
+              : []),
+          ].join('; '),
       ];
     if (k === 'offer')
       return [
@@ -158,6 +176,7 @@ function placed(c, { at, keys, values }) {
       where = 'About the defendant';
     if (k === 'noncitizen') return [where, f.q, one(citizenWords)];
     if (f) return [where, f.q || f.label, one(v => (v === undefined || v === null ? 'Not known' : any(v)))];
+    if (k === 'entry') return [where, ENTRY.label, one(v => (typeof v === 'boolean' ? any(v) : 'Not known'))];
     if (k === 'homeAge') return [where, 'Age of the person who lives there', one(any)];
     if (k === 'homeDays') return [where, 'Days lived there in one calendar year', one(any)];
     if (k === 'educator') return [where, 'Is the person an educator?', one(any)];
@@ -222,7 +241,14 @@ function placed(c, { at, keys, values }) {
     if (d === 'got') return [where, 'Did the notice go to the right person?', one(NO_YES)];
     if (d === 'written') return [where, 'Was the notice in writing?', one(NO_YES)];
     if (d === 'proof') return [where, 'Is there proof of the notice?', one(any)];
-    return k === 'at' ? [where, 'When it happened', one(any)] : other(where);
+    return k === 'at' ? [where, x ? whenOfEvent(x.kind) : 'When it happened', one(any)] : other(where);
+  }
+  if (a === 'reminders') {
+    const where = 'Dates from the interview',
+      x = at.length > 1 && (c.reminders || []).find(y => y.id === b);
+    return x
+      ? [where, SAID[x.from], noted]
+      : [where, 'Is this entry still there?', gone(k, y => `${SAID[y.from]}: ${noted(y)}`)];
   }
   if (a === 'risks') {
     /* list: the questions of RISK. where: whose answer it is. */
@@ -264,9 +290,12 @@ export const WHY_ASIDE = {
   gone: 'This version of the app does not list this line.',
   ambiguous: 'This line could be one of several in this version, and none was chosen.',
 };
-/* One count that stands aside: its old words, why it is not calculated, and the figures an earlier version showed for it. */
-export function asideView(x) {
-  const f = x.figures && x.figures.says;
+/* One count that stands aside: its old words, why it is not calculated, and the figures an earlier version showed for it. c: the case. An earlier figure is not shown where the day it rests on cannot be right. */
+export function asideView(x, c) {
+  const stored = pack(c),
+    day = dayBehind(stored, x.uid),
+    /* While a choice in the case is open, nobody can say which of its values an earlier figure went by. */
+    f = !day.why && !openSplits(stored).length && x.figures && x.figures.says;
   return {
     uid: x.uid,
     n: x.n ?? null,
@@ -275,12 +304,15 @@ export function asideView(x) {
     grade: (x.was && x.was.cls) || '',
     why: WHY_ASIDE[x.why] || WHY_ASIDE.gone,
     ask: x.why === 'ambiguous',
+    day,
+    /* An earlier version showed figures for it. */
+    kept: !!(x.figures && x.figures.says),
     before: f
       ? [f.range, f.maximum && 'Max ' + f.maximum.charAt(0).toLowerCase() + f.maximum.slice(1)].filter(Boolean)
       : [],
   };
 }
-export const asides = (c, side = c.side) => notCalculated(c, side).map(asideView);
+export const asides = (c, side = c.side) => notCalculated(c, side).map(x => asideView(x, c));
 /* What a page with figures says about the counts that are not in them. client: in words for the person. */
 export function leftAside(c, side = c.side, client = false) {
   const at = side === 'offer' && c.offer ? 'offer' : 'charged',
@@ -323,7 +355,7 @@ export function leftOffPlea(c, side = c.side) {
 export const choiceWords = l => ({
   entry: l.entry,
   title: wordsOf(l),
-  under: [l.cite, l.cls, l.ogs && 'OGS ' + l.ogs].filter(Boolean).join(', '),
+  under: [l.cite, l.cls, l.ogs && 'OGS ' + lineScores({ ...l, id: l.entry })].filter(Boolean).join(', '),
 });
 /* The result that this line would have with the facts of the count. */
 export function resultWith(x, entry, prs) {

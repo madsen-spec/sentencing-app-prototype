@@ -3,7 +3,7 @@ import { useStore } from '../store.js';
 import { cap, caseView, chargesOf, nb } from '../model.js';
 import { checked } from '../data.js';
 import { notice, version } from '../approval.js';
-import { STANDS, currencyOf, dayOfEvent, known, noticesFor, todayOf } from '../currency.js';
+import { STANDS, currencyOf, dayOfEvent, known, noticesFor, startOf, todayOf } from '../currency.js';
 import { ageLine, caseLines, dayLines, lagLine } from '../paper.js';
 import { LOOKS, look, updateNotice, updateWords, useUpdate } from '../update.js';
 import { dayWords } from '../../engine/calendar.mjs';
@@ -12,21 +12,34 @@ import { IssueButton } from '../issue/Issue.jsx';
 import { ReviewHistory } from './Answers.jsx';
 import { useMinute } from './DoFirst.jsx';
 
-/* The line that stands at the top of every screen: how old this copy is, or the gravest thing wrong with that. On a narrow screen two of its parts stand only under Details (styles.css): that this copy never looks for a newer one, and the number of days where the day itself is named. On the smallest phone in double type, under the line of the test version, the day of the check goes there too (spare). */
+/* The line that stands at the top of every screen: how old this copy is, or the gravest thing wrong with that. On a narrow screen two of its parts stand only under Details (styles.css): that this copy never looks for a newer one, and the number of days where the day itself is named. On the smallest phone in double type, under the line of the test version, the day of the check goes there too (spare).
+   joined: in Court view the test version has no line of its own, so this one begins with its words. */
 const PARTS = /(^Sources | since the check on [^,]+, \d{4}|, \d+ days ago| No update check\.)/,
   place = (t, before = '') =>
-    /^Sources|^ since/.test(t) ? 'spare' : t[0] === ',' && !before.startsWith(' since') ? '' : 'roomy';
-export function AgeLine({ onOpen }) {
+    t.startsWith('Sources')
+      ? 'spare'
+      : t.startsWith(' since')
+      ? 'spare since'
+      : t[0] === ',' && !before.startsWith(' since')
+      ? ''
+      : 'roomy';
+export function AgeLine({ joined, onOpen }) {
   const { current } = useStore(),
     { stop, text } = ageLine(current, useUpdate());
   useMinute(); // a change in the law can take effect while the app is open
   return (
-    <aside class={'ages' + (stop ? ' stop' : '')} aria-label="Age of this copy">
+    <aside
+      class={'ages' + (joined ? ' joined' : '') + (stop ? ' stop' : '')}
+      aria-label={joined ? 'Test version and age of this copy' : 'Age of this copy'}
+    >
       <p>
-        {text.split(PARTS).map((t, i, all) => (i % 2 ? <span class={place(t, all[i - 2])}>{nb(t)}</span> : nb(t)))}{' '}
-        <button type="button" class="link" onClick={onOpen}>
-          Details
-        </button>
+        {joined && 'Test version. Not approved by an attorney. '}
+        <span>
+          {text.split(PARTS).map((t, i, all) => (i % 2 ? <span class={place(t, all[i - 2])}>{nb(t)}</span> : nb(t)))}{' '}
+          <button type="button" class="link" onClick={onOpen}>
+            Details
+          </button>
+        </span>
       </p>
       <IssueButton class="to-issue" />
     </aside>
@@ -54,8 +67,8 @@ const Law = ({ c }) => (
   <li>
     <b>{nb(c.title)}</b>
     <small>
-      {nb(`${dayWords(c.date)}, by ${dayOfEvent(c.event)}${c.place ? ', only in ' + c.place : ''}`)}
-      {c.until && nb(`. The start is in doubt through ${dayWords(c.until)}`)}
+      {nb(`${startOf(c)}, by ${dayOfEvent(c.event)}${c.place ? ', only in ' + c.place : ''}`)}
+      {c.until && !c.or && nb(`. The start is in doubt through ${dayWords(c.until)}`)}
     </small>
     <p>
       {nb(c.what)} {c.why && nb(c.why)}
@@ -83,7 +96,9 @@ export function Currency({ onClose }) {
   const T = known(),
     today = todayOf(c),
     notices = noticesFor(c, updateNotice(update)),
-    mine = v && v.live.length ? currencyOf(c, v) : null,
+    /* What reaches the case can turn on a choice that is still open, as between two days (choice.js). */
+    waits = v && v.waits,
+    mine = v && v.live.length && !waits ? currencyOf(c, v) : null,
     lines = mine ? [...dayLines(v), ...caseLines(c, v)] : [],
     ahead = T.changes.filter(x => x.date > today),
     since = T.changes.filter(x => x.date > checked && x.date <= today),
@@ -119,6 +134,13 @@ export function Currency({ onClose }) {
           The app does not say that the law is current. A change that is not listed here can still have happened, and no
           page here is approved by an attorney because of a date.
         </p>
+        {__WEB_TEST__ && top === self && (
+          <p>
+            <a class="link" href="../">
+              About this test
+            </a>
+          </p>
+        )}
       </div>
       {LOOKS && update.state !== 'newer' && (
         <button type="button" class="btn quiet full" onClick={look}>
@@ -137,7 +159,9 @@ export function Currency({ onClose }) {
             {lagLine(v) && <p>{nb(lagLine(v))}</p>}
           </>
         ) : (
-          <p>There is no charge in the open case yet.</p>
+          <p>
+            {waits ? waits('which changes in the law reach this case') : 'There is no charge in the open case yet.'}
+          </p>
         )}
       </div>
       <div class="folds">
@@ -149,7 +173,7 @@ export function Currency({ onClose }) {
               {mine.touching.map(t => (
                 <li>
                   <b>{nb(t.change.title)}</b>
-                  <small>{nb(`${dayWords(t.change.date)}, by ${dayOfEvent(t.change.event)}`)}</small>
+                  <small>{nb(`${startOf(t.change)}, by ${dayOfEvent(t.change.event)}`)}</small>
                   {[...new Set(t.at.map(a => a.state))].map(s => {
                     const ids = v.views.length < 2 ? [] : t.at.filter(a => a.state === s && a.id).map(a => a.id);
                     return <p>{nb(`${ids.length ? cap(chargesOf(ids)) + ': ' : ''}${STANDS[s]}`)}</p>;

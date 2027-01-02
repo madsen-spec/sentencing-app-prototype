@@ -4,6 +4,7 @@
      The Commission lists the first offense at score 4 and group 1, the second at 7 and group 3, the third at 9 and group 3. It lists nothing for the two grounds.
      An unlisted F-3 has score 9 and group 2 in the table of 204 Pa. Code § 303a.11(a), and group 3 under § 303a.4(a)(3)(iii)(B) in chapters 25 to 32 of Title 18. Section 3027 is in chapter 30.
      The points for a family or household member are 2, § 303a.3(b)(5)(iv), and a fact that the offense already counts adds none, § 303a.3(b)(3). So compulsion with them has 9 + 2 = 11, and the relationship 9.
+     Since December 29, 2026 the app uses group 3 on these lines, and adds the points to compulsion only on a separate court finding that did not already set the grade (tests/legal-3-promoting.test.mjs). The expectations here follow both.
    Printed matrix, 204 Pa. Code § 303a.14, prior record score 1: 6 is 24 months of probation, 8 is 2 to 5 months, 9 is 4 to 7, 10 is 6 to 9, 11 is 8 to 11, 17 is 42 to 54, 20 is 60 to 72.
    18 Pa.C.S. §§ 1101, 1103, 1104: F-3 7 years and $15,000, M-1 5 years, M-2 2 years. */
 import fs from 'node:fs';
@@ -40,7 +41,6 @@ const pages = await reader(server),
   FIRST = [2732, 2735, 2738, 2741, 2744],
   SECOND = [2733, 2736, 2739, 2742, 2745],
   GROUNDS = [{ compelled: 'yes' }, { inCare: 'yes' }],
-  OPEN_GROUP = '2 or 3, open',
   group = v => M.pogText(v.row.entry.pog);
 
 test('the lines used here are the ones that the tests name', () => {
@@ -62,28 +62,25 @@ test('the lines used here are the ones that the tests name', () => {
 });
 
 /* ---- the prior offense group ---- */
-test('a first or second offense that is F-3 on another ground has an open prior offense group, and both rules are named', async () => {
+/* This test had “2 or 3, open”. Now the app uses group 3, § 303a.4(a)(3)(iii)(B)(I), so the open group is gone and the default table is named for the score alone. */
+test('a first or second offense that is F-3 on another ground has prior offense group 3, and the rule for it is named', async () => {
   for (const id of [...FIRST, ...SECOND])
-    for (const facts of GROUNDS) assert.equal(group(view(id, facts)), OPEN_GROUP, `${id} ${JSON.stringify(facts)}`);
+    for (const facts of GROUNDS) assert.equal(group(view(id, facts)), '3', `${id} ${JSON.stringify(facts)}`);
   for (const [id, facts] of [
     [2732, { compelled: 'yes' }],
     [2732, { inCare: 'yes' }],
     [2733, { compelled: 'yes' }],
   ]) {
     const said = await read(promo([charge(id, facts)]));
-    on(said, ['Charge detail 1', 'Short report', 'Full report'], /Prior offense group 2 or 3, open/);
-    on(said, LAWYER.slice(1), /The prior offense group is open\. The default table, § 303a\.11\(a\), gives group 2\./);
+    on(said, ['Charge detail 1', 'Short report', 'Full report'], /Prior offense group 3(?! or|, open)/);
+    on(said, LAWYER.slice(1), /Gravity score 9 is the default for a third-degree felony, § 303a\.11\(a\)\./);
     on(
       said,
       LAWYER.slice(1),
-      /Section 303a\.4\(a\)\(3\)\(iii\) gives group 3 to an unlisted third-degree felony in chapters 25 to 32 of Title 18/,
+      /Prior offense group 3 comes from § 303a\.4\(a\)\(3\)\(iii\)\(B\)\(I\), which covers third-degree felonies and first-degree misdemeanors in chapters 25 to 32 of Title 18\. Section 3027 is in chapter 30\./,
     );
-    on(said, LAWYER.slice(1), /204 Pa\. Code §§ 303a\.3\(a\)\(4\), 303a\.4\(a\)\(3\)\(iii\), 303a\.11\(a\)/);
-    nowhere(
-      said,
-      /prior offense group 2 are the default|Prior offense group [23](?! or 3, open)/,
-      'one group is adopted',
-    );
+    on(said, LAWYER.slice(1), /204 Pa\. Code §§ 303a\.3\(a\)\(4\), 303a\.4\(a\)\(3\)\(iii\)\(B\)\(I\), 303a\.11\(a\)/);
+    nowhere(said, /prior offense group (?:2|is open)|2 or 3, open/i, 'the former group, or an open one');
     /* The client reads that the score is a default, and nothing of groups. */
     assert.doesNotMatch(said[CLIENT], /offense group|303a/);
   }
@@ -95,18 +92,6 @@ test('the group of every other line stays as it was: the listed ones of § 3027,
   /* 62 P.S. § 1407 is not in Title 18, so the default table alone speaks to it. */
   const fraud = M.caseView(caseOf([{ ...charge(0), spec: { own: 'mcare-fraud-first' } }])).views[0];
   assert.equal(group(fraud), '2');
-});
-test('the question for the attorney names the same two rules, in the words of the app', () => {
-  if (!fs.existsSync('review/questions.json')) return; // the public copy has no list of open questions
-  const q = JSON.parse(fs.readFileSync('review/questions.json', 'utf8')).repairs.items.find(x =>
-      /promotion of prostitution as a felony/.test(x.title),
-    ),
-    note = view(2732, { compelled: 'yes' }).row.entry.id;
-  assert.equal(q.now, Engine.ownLines().find(e => e.id === note).notes[0].text);
-  for (const re of [/303a\.11\(a\)/, /303a\.4\(a\)\(3\)\(iii\)/]) {
-    assert.match(q.text.join(' '), re);
-    assert.ok(q.cite.some(c => re.test(c.cite)));
-  }
 });
 
 /* ---- the first day ---- */
@@ -161,21 +146,22 @@ test('a line that only an answer reaches begins no earlier than the line that wa
 /* ---- a family member and the two grounds ---- */
 const FAMILY = { dv: 'admitted' },
   M2 = ['M-2', '6', '24 months (2 years) of probation'],
+  /* On these lines only with a separate court finding. An admission leaves 9 in front, so each list below that had 11 first now has it second. */
   ELEVEN = ['F-3', '11', '8 to 11 months'],
   NINE = ['F-3', '9', '4 to 7 months'];
 test('with a family member admitted, each ground has its own score, and what is open stands beside the figure', () => {
   for (const [compelled, inCare, want] of [
-    ['', '', [M2, ELEVEN, NINE]],
-    ['', 'no', [M2, ELEVEN]],
+    ['', '', [M2, NINE, ELEVEN]],
+    ['', 'no', [M2, NINE, ELEVEN]],
     ['no', '', [M2, NINE]],
     ['no', 'no', [M2]],
-    /* The relationship makes the grade: 9. Compulsion could still bring 11. */
+    /* The relationship makes the grade: 9. Compulsion with a separate finding could still bring 11. */
     ['', 'yes', [NINE, ELEVEN]],
     ['no', 'yes', [NINE]],
-    /* Compulsion makes the grade: 11. If the relationship makes it too, whether the points still count is open: 9. */
-    ['yes', '', [ELEVEN, NINE]],
-    ['yes', 'yes', [ELEVEN, NINE]],
-    ['yes', 'no', [ELEVEN]],
+    /* Compulsion makes the grade: 9. An admission is no court finding, whatever is said of the relationship, so 11 stays open beside it. */
+    ['yes', '', [NINE, ELEVEN]],
+    ['yes', 'yes', [NINE, ELEVEN]],
+    ['yes', 'no', [NINE, ELEVEN]],
   ])
     for (const id of FIRST)
       for (const facts of [
@@ -199,30 +185,49 @@ test('without the family points the two grounds have one score, so they stay one
       );
   }
 });
-test('neither ground answered: every page gives 8 to 11 months to compulsion and 4 to 7 to the relationship', async () => {
+/* Either ground alone now brings 9, so the two are one result again. The other result is compulsion with a separate court finding. */
+test('neither ground answered: every page gives 4 to 7 months to either ground and 8 to 11 to compulsion with a separate finding', async () => {
   const said = await read(promo([charge(2732, FAMILY)])),
     BY = '\\(§ 3027\\(c\\)\\(1\\)\\(i\\)\\)';
-  on(said, ['Case'], new RegExp(`With compulsion ${BY} 8 to 11 months`));
-  on(said, ['Case'], new RegExp(`With a spouse, child, ward or someone in the person’s care ${BY} 4 to 7 months`));
-  on(said, ['Court view', 'Charge detail 1'], /With compulsion \(F-3, OGS 11\) 8 to 11 months/);
-  on(said, ['Court view', 'Charge detail 1'], /someone in the person’s care \(F-3, OGS 9\) 4 to 7 months/);
+  on(said, ['Case'], new RegExp(`With compulsion and a separate family finding ${BY} 8 to 11 months`));
+  on(
+    said,
+    ['Case'],
+    new RegExp(`With compulsion, or a spouse, child, ward or someone in the person’s care ${BY} 4 to 7 months`),
+  );
+  on(
+    said,
+    ['Court view', 'Charge detail 1'],
+    /With compulsion and a separate family finding \(F-3, OGS 11\) 8 to 11 months/,
+  );
+  on(
+    said,
+    ['Court view', 'Charge detail 1'],
+    /With compulsion, or a spouse, child, ward or someone in the person’s care \(F-3, OGS 9\) 4 to 7 months/,
+  );
   on(
     said,
     ['Short report', 'Full report'],
-    new RegExp(`With compulsion ${BY} F-3, OGS 11\\.[^F]*Fine Up to \\$15,000\\. Range 8 to 11 months\\.`),
+    new RegExp(
+      `With compulsion and a separate family finding ${BY} F-3, OGS 11\\.[^F]*Fine Up to \\$15,000\\. Range 8 to 11 months\\.`,
+    ),
   );
   on(
     said,
     ['Short report', 'Full report'],
     /F-3, OGS 9\. Maximum 7 years\. Fine Up to \$15,000\. Range 4 to 7 months\./,
   );
-  on(said, [CLIENT], /If you forced someone into prostitution or into promoting it: a minimum of 8 to 11 months/);
   on(
     said,
     [CLIENT],
-    /If the other person was your spouse or child, someone in your legal care, or anyone you were responsible for: a minimum of 4 to 7 months/,
+    /If you forced someone into prostitution or into promoting it, and the judge separately finds that the other person was family or lived with you, and that is not what made the charge more serious: a minimum of 8 to 11 months/,
   );
-  nowhere(said, /With compulsion, or a spouse/, 'one result for two grounds with two scores');
+  on(
+    said,
+    [CLIENT],
+    /If you forced someone into prostitution or into promoting it, or the other person was your spouse or child, someone in your legal care, or anyone you were responsible for: a minimum of 4 to 7 months/,
+  );
+  nowhere(said, /With compulsion \(/, 'the points on compulsion with no finding');
   /* A rule that only a felony brings waits for either ground, in one sentence, as before. */
   const v = view(2732, FAMILY),
     waits = v.consequences.filter(m => m.branch).map(m => m.only);
@@ -234,38 +239,41 @@ test('neither ground answered: every page gives 8 to 11 months to compulsion and
     ],
   );
 });
-const CAUTION = /whether both can count is for an attorney to settle/;
-test('both grounds proved: 11 and 9 stand side by side on every page, with the caution', async () => {
+/* The caution said that an attorney has to settle whether both can count. Now the points count only on a separate court finding, so its place has the condition for the points, in the words of the result or of the note on the line. */
+const CONDITION =
+  /a separate court finding (?:that the victim was a family or household member(?:, which| and that)|that) did not already set the grade/;
+test('both grounds proved: 9 and 11 stand side by side on every page, with the condition for 11', async () => {
   for (const facts of [
     { ...FAMILY, compelled: 'yes', inCare: 'yes' },
     { ...FAMILY, compelled: 'yes' },
   ]) {
     const said = await read(promo([charge(2732, facts)]));
     on(said, [...LAWYER, CLIENT], /8 to 11 months/);
-    on(said, LAWYER, /With no family points beside compulsion/);
+    on(said, LAWYER, /With a separate family finding/);
     on(said, [...LAWYER, CLIENT], /4 to 7 months/);
-    on(said, LAWYER.slice(1), CAUTION);
-    on(said, [CLIENT], /the judge does not count the family relationship a second time: a minimum of 4 to 7 months/);
+    on(said, LAWYER.slice(1), CONDITION);
+    on(
+      said,
+      [CLIENT],
+      /If the judge separately finds that the other person was family or lived with you, and that is not what made the charge more serious: a minimum of 8 to 11 months/,
+    );
     assert.doesNotMatch(said[CLIENT], /family points|OGS/);
   }
-  /* With no relationship nothing can count twice. */
-  const one = await read(promo([charge(2732, { ...FAMILY, compelled: 'yes', inCare: 'no' })]));
-  nowhere(
-    one,
-    /With no family points beside compulsion|does not count the family relationship/,
-    'an open point that is closed',
-  );
+  /* A court finding with no relationship that could set the grade leaves nothing open: 11 alone. This was so for an admission. */
+  const one = await read(promo([charge(2732, { dv: 'found', compelled: 'yes', inCare: 'no' })]));
+  on(one, [...LAWYER, CLIENT], /8 to 11 months/);
+  nowhere(one, /With a separate family finding|4 to 7 months, or/, 'an open point that is closed');
 });
 test('the relationship proved and compulsion open: the higher score is shown as open on every page', async () => {
   const said = await read(promo([charge(2732, { ...FAMILY, inCare: 'yes' })]));
   on(said, [...LAWYER, CLIENT], /4 to 7 months/);
-  on(said, LAWYER, /With compulsion and the family points/);
+  on(said, LAWYER, /With compulsion and a separate family finding/);
   on(said, [...LAWYER, CLIENT], /8 to 11 months/);
-  on(said, LAWYER.slice(1), CAUTION);
+  on(said, LAWYER.slice(1), CONDITION);
   on(
     said,
     [CLIENT],
-    /If you forced someone into prostitution or into promoting it, and the judge also counts that the other person was family or lived with you: a minimum of 8 to 11 months/,
+    /If you forced someone into prostitution or into promoting it, and the judge separately finds that the other person was family or lived with you, and that is not what made the charge more serious: a minimum of 8 to 11 months/,
   );
   assert.doesNotMatch(said[CLIENT], /family points|OGS/);
 });
@@ -280,24 +288,28 @@ test('two counts: the order in which they were entered changes no name, no condi
     },
     COMPELLED = 'Compulsion',
     CARE = 'A spouse, child, ward or someone in the person’s care',
+    EITHER = `${COMPELLED}, or ${CARE.replace('A', 'a')}`,
+    /* Compulsion alone has one score with the relationship. The points need a separate court finding, and that result stands by itself. */
+    POINTS = 'Compulsion and a separate family finding',
     names = l => l.map(([label, , to, most]) => [label, to, most]);
   for (const [a, b, want] of [
-    /* Only the first count has the family points. With compulsion on both, or the relationship on both, the maximum is 7 + 7. A third result for either ground on the second count alone would add nothing. */
+    /* Either ground on both counts: 7 + 7. Only the first count can have the points, and that result says nothing of the second: 7 + 2. */
     [
       FAMILY,
       {},
       [
-        [CARE, '(5),(9)', '14 years'],
-        [COMPELLED, '(5),(9)', '14 years'],
+        [POINTS, '(5)', '9 years'],
+        [EITHER, '(5),(9)', '14 years'],
       ],
     ],
-    /* The second count waits for the relationship alone, so compulsion says nothing of it: 7 + 2. */
+    /* The second count waits for the relationship alone, so what says compulsion says nothing of it: 7 + 2. */
     [
       FAMILY,
       { compelled: 'no' },
       [
         [CARE, '(5),(9)', '14 years'],
-        [COMPELLED, '(5)', '9 years'],
+        [POINTS, '(5)', '9 years'],
+        [EITHER, '(5)', '9 years'],
       ],
     ],
     /* Each count waits for another ground. Neither sentence may speak for both. */
@@ -310,7 +322,7 @@ test('two counts: the order in which they were entered changes no name, no condi
       ],
     ],
     /* The same ground open on both, or both grounds: one result. */
-    [{}, {}, [[`${COMPELLED}, or ${CARE.replace('A', 'a')}`, '(5),(9)', '14 years']]],
+    [{}, {}, [[EITHER, '(5),(9)', '14 years']]],
   ]) {
     /* Nothing was gained, so no result but these is left. */
     const one = charge(2732, { ...a, gainStatus: 'none' }),

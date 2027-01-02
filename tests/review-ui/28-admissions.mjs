@@ -84,7 +84,7 @@ export default ({ test, open, tab, assert, close }) => {
       await tab(p, 'Case');
       const said = await court(p);
       assert.match(said, /Second-degree murder, adult/);
-      assert.match(await text(p, '.court .page:not([inert]) .giant'), /life maximum/i);
+      assert.match(await text(p, '.court .page:not([inert]) .giant'), /Maximum Life /i);
       const first = said.search(/The court must assess individual culpability/),
         label = said.search(/LWOP/);
       assert.ok(first > 0 && label > first, said.slice(0, 600));

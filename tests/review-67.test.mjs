@@ -739,8 +739,11 @@ test('the window names every charge that the totals leave out now, in either ord
       updated: 0,
     },
     stored = JSON.parse(fs.readFileSync('tests/fixtures/stored-0.4.1.json', 'utf8')).cases,
-    windowOf = name => {
-      const c = Saved.opened(structuredClone(stored[name]), BLANK);
+    /* day: a day of the offense in place of the stored one that is still to come. */
+    windowOf = (name, day) => {
+      const kept = structuredClone(stored[name]);
+      if (day) kept.charges.forEach(x => x.facts.offenseDate && (x.facts.offenseDate = day));
+      const c = Saved.opened(kept, BLANK);
       return c.before ? seen(app.screen('Waiting', c, { waiting: 'review' }, {})) : '';
     };
   /* Two years are the maximum of the simple assault, the only charge that both versions count (18 Pa.C.S. § 1104(2)). Before: 20 years, and 20 with six months and two years. */
@@ -748,9 +751,20 @@ test('the window names every charge that the totals leave out now, in either ord
     ['day to come, a DUI outside its level, then an assault', 1],
     ['an assault, a DUI outside its level, then day to come', 3],
   ]) {
-    const text = windowOf(name);
-    assert.match(text, new RegExp(`The totals and the lists now leave out charge ${left}\\.`), name);
-    assert.match(text, /The totals now leave out charge 2\./, name);
+    /* With the day still to come, the earlier totals count a charge whose day cannot be right. So they are not shown, and no figure of the robbery is. */
+    const held = windowOf(name),
+      /* A real day before 2024 leaves the same charge out, and the two totals stand beside each other. */
+      text = windowOf(name, '2023-12-31');
+    assert.match(
+      held,
+      new RegExp(`The earlier totals count charge ${left}\\. They stay with the case and are not`),
+      name,
+    );
+    assert.doesNotMatch(held, /20 years|22 years/, name);
+    for (const said of [held, text]) {
+      assert.match(said, new RegExp(`The totals and the lists now leave out charge ${left}\\.`), name);
+      assert.match(said, /The totals now leave out charge 2\./, name);
+    }
     assert.match(text, /Maximum Before 20 years concurrent, 22 years and 6 months consecutive Now 2 years/, name);
   }
   const one = windowOf('an assault, then a DUI outside its level');

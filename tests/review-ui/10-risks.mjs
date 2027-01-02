@@ -300,6 +300,50 @@ export default ({ test, open, tab, add, court, close, look, assert }) => {
     await close(p);
   });
 
+  test('an answer in a sheet stays where it was tapped, and the page behind the sheet does not move', async () => {
+    for (const size of ['small', 'phone', 'land']) {
+      const p = await open(size);
+      await p.emulateMedia({ reducedMotion: 'no-preference' });
+      await seed(
+        p,
+        demo({
+          charges: [charge('a1', SIMPLE), charge('a2', SIMPLE)],
+          profile: { gun: true },
+          events: [{ id: 'e1', kind: 'conviction', at: hours(-2) }],
+          risks: facts({ carry: 'no' }),
+        }),
+      );
+      await tab(p, 'Case');
+      await row(p, 'gun-domestic').click();
+      await p.waitForSelector('.sheet');
+      await p.waitForTimeout(500);
+      const list = p.locator('.sheet .ask-row select'),
+        top = n => list.nth(n).evaluate(e => e.getBoundingClientRect().top),
+        rolled = () =>
+          p.evaluate(() => [document.scrollingElement.scrollTop, document.querySelector('.sheet-body').scrollTop]),
+        [y] = await rolled();
+      assert.equal(await list.count(), 2);
+      /* What stands above the two questions gets shorter and longer again with these answers. */
+      for (const [n, label] of [
+        [1, 'Spouse or former spouse'],
+        [1, 'None of these'],
+        [0, 'None of these'],
+        [0, 'Spouse or former spouse'],
+      ]) {
+        await list.nth(n).scrollIntoViewIfNeeded();
+        await p.waitForTimeout(100);
+        const was = await top(n),
+          [, room] = await rolled();
+        await list.nth(n).selectOption({ label });
+        await p.waitForTimeout(350);
+        const now = await top(n);
+        assert.equal((await rolled())[0], y, `${size}, ${label}: the page behind moved`);
+        /* At the start of the sheet there is nothing to scroll back. */
+        if (room > 60) assert.ok(Math.abs(now - was) <= 2, `${size}, ${label}: from ${was} to ${now}`);
+      }
+      await close(p);
+    }
+  });
   test('P10 who the victim was decides the 24 hours after a conviction', async () => {
     const p = await open(),
       at = hours(-2);

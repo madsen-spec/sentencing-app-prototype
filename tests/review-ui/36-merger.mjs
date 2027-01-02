@@ -58,7 +58,8 @@ export default ({ test, open, tab, assert, close }) => {
     await tab(p, 'Case');
     await unfoldTotals(p);
     const t = await say(p, '.totals');
-    assert.match(t, /Counts one sentence for charges 1 and 2, from one drive\. Whether they merge is not settled\./);
+    // The published decision leads for this pair, so the lawyer is asked to confirm the merger. The words said before that it was not settled.
+    assert.match(t, /Counts one sentence for charges 1 and 2, from one drive\. Confirm that they merge\./);
     assert.match(t, /charges 1 and 2 do not merge/);
     assert.match(t, /5 years and 6 months/);
     await close(p);

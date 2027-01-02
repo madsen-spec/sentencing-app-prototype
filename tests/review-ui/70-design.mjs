@@ -1,4 +1,4 @@
-/* The first ten fixes from the two design reviews of December 29, 2026: nothing that was entered goes away without a word, no deadline closes before it is met, and no figure stands for something else. */
+/* Ten repairs of December 29, 2026 to the way the app shows a case: nothing that was entered goes away without a word, no deadline closes before it is met, and no figure stands for something else. */
 import { charge, demo, discard, kept, RETAIL, seed } from './kit.mjs';
 
 export default ({ test, open, tab, court, close, assert, WEB, eng }) => {
@@ -179,7 +179,6 @@ export default ({ test, open, tab, court, close, assert, WEB, eng }) => {
       await ready(p);
       await box.getByRole('button', { name: words, exact: true }).click();
       await p.waitForFunction(() => !document.querySelector('.sheet [role=alertdialog]'));
-      if (title === 'Prior record score') await p.locator('.sheet .btn', { hasText: 'Change' }).last().click();
       await gone(p);
       assert.notEqual(JSON.stringify({ ...(await stored(p)), updated: 0 }), before);
       await close(p);

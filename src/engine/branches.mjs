@@ -21,6 +21,7 @@
  *   entry: the listed line this result stands on, where another line has that grade. A result with the grade 'Summary' has no score and no range
  *   moves: the rows of the totals this result can change: 'maximum', 'minimum', 'range', 'probation', 'fine'. Without it: 'minimum' and 'maximum'
  *   like: the id of another branch that the same fact brings, where two clauses give two results for it. A count without this one takes that one in the scenario, and a figure that is the same in both prints once
+ *   onTop: one more finding on another branch of the same grade. It changes the score, so no rule that goes by the grade waits for it (model.js, eitherWay)
  *   unless: the opposite of “if”, for a result with a grade of its own: a rule that only the ordinary grade brings depends on it
  *   say, more: a sentence for the notes of the charge, and further notes { text, cite, url } that go with it
  *   needs: [what is still missing or unsettled, each in words], asks: [the ids of the questions that decide it, questions.js]
@@ -38,6 +39,8 @@ import { MAKERS } from './makers.mjs';
 import { limitFor, mostWords } from './unlisted.mjs';
 
 export const FAMILY = {
+  /* No fact, but a second source for the same score (sources.mjs). It stands right beside the ordinary range. */
+  source: { order: 0, label: 'The score in the printed Code', out: 'The score in the printed Code' },
   violent: {
     order: 1,
     label: 'Earlier convictions for a crime of violence',
@@ -56,6 +59,7 @@ export const FAMILY = {
   child: { order: 4, label: 'The victim’s age', out: 'The minimum for a young victim' },
   elder: { order: 5, label: 'An older victim', out: 'The minimum for an older victim' },
   dui: { order: 6, label: 'Earlier DUI matters', out: 'The higher grade or minimum for an earlier DUI matter' },
+  refusal: { order: 6.5, label: 'What the refusal proves', out: 'The result without the refusal penalty' },
   grade: { order: 7, label: 'A fact that changes the grade', out: 'Another grade of this offense' },
   score: { order: 8, label: 'A finding that changes the gravity score', out: 'A higher gravity score' },
   gain: { order: 9, label: 'What the person gained', out: 'A fine measured by the gain' },
@@ -116,6 +120,35 @@ const conflictOf = (h, section, limit) => ({
   short: `Held back. A saved court ruling conflicts with the earlier convictions entered, so no ${section} minimum is shown.`,
 });
 
+/* A result that turns on a disputed fact: whether an earlier conviction came from a separate criminal transaction (history.mjs, priors). The judge decides that, so both outcomes stand in words and neither in a figure. brings: what one and what two convictions bring here. sure: the count is one that the statute reaches. */
+const ENDS = {
+  '§ 9714': {
+    1: '10 years on each crime of violence charged here',
+    2: 'one 25-year term for each criminal episode charged here',
+  },
+  '§ 9718.2': {
+    1: 'a minimum of 25 years on each listed offense charged here',
+    2: 'life in prison',
+  },
+};
+function disputeOf({ dispute: d }, section, sure) {
+  const it = d.many ? 'they' : 'it',
+    set = can => {
+      const l = can.filter(Boolean).map(n => ENDS[section][n]);
+      return `${section} ${sure && can.length < 2 ? 'sets' : 'can set'} ${l.join(' or ')}.`;
+    };
+  return {
+    dispute: true,
+    section,
+    text: `Held. Whether ${d.who} came from ${
+      d.many ? 'separate criminal transactions' : 'a separate criminal transaction'
+    } is disputed. If ${it} did, ${set(d.apart)} If ${it} did not, ${set(
+      d.joined,
+    )} No figure uses either until the court decides. The figures shown here leave both out and may be too low.`,
+    short: `Held back. Whether an earlier conviction came from a separate criminal transaction is disputed, so no ${section} minimum is shown.`,
+  };
+}
+
 /* Why the entered ones do not count, each reason once (history.mjs, counts). */
 const whyNot = h => [...new Set((h.left || []).map(l => ' ' + l.why))].join('');
 
@@ -159,6 +192,13 @@ export function branchesOf(a, row, info, cov, tier) {
       held.push({
         family: 'violent',
         ...conflictOf(h, '§ 9714', info.limit),
+        cite: '42 Pa.C.S. § 9714',
+        url: link(P9714.at),
+      });
+    if (h.dispute && !h.can.length)
+      held.push({
+        family: 'violent',
+        ...disputeOf(h, '§ 9714', !under),
         cite: '42 Pa.C.S. § 9714',
         url: link(P9714.at),
       });
@@ -261,6 +301,13 @@ export function branchesOf(a, row, info, cov, tier) {
       };
     if (h.conflict)
       held.push({ family: 'sexual', ...conflictOf(h, '§ 9718.2', info.limit), cite: '42 Pa.C.S. § 9718.2', url });
+    if (h.dispute && !h.can.length)
+      held.push({
+        family: 'sexual',
+        ...disputeOf(h, '§ 9718.2', tier.answer === 'yes'),
+        cite: '42 Pa.C.S. § 9718.2',
+        url,
+      });
     if (h.can.length === 1 && !h.can[0])
       ruled.push({
         family: 'sexual',
@@ -514,5 +561,16 @@ export const rowUnder = (row, b, cellAt) => {
   if (!b.grade && !b.ogs && (b.prs === undefined || b.prs === null)) return row;
   const ogs = b.grade === 'Summary' ? '' : String(b.ogs || row.ogs),
     prs = b.prs === undefined || b.prs === null ? row.prs : String(b.prs);
-  return { ...row, entry: b.entry || row.entry, grade: b.grade || row.grade, ogs, prs, cell: cellAt(ogs, prs) };
+  return {
+    ...row,
+    entry: b.entry || row.entry,
+    grade: b.grade || row.grade,
+    ogs,
+    /* A result with a score of its own has only that one (sources.mjs). */
+    codeOgs: b.grade || b.ogs ? '' : row.codeOgs,
+    prs,
+    cell: cellAt(ogs, prs),
+    /* In the result for a refusal that § 3804(c) does not cover that question is answered, so nothing there waits for it (refusal.mjs, exceptionOpen). */
+    ...(b.id === 'refusal' && { refusal: { ...row.refusal, state: 'general' } }),
+  };
 };

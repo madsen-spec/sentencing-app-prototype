@@ -47,9 +47,10 @@ const { clientCharges } = await server.ssrLoadModule('/src/app/plain.js'),
       side: 'offer',
     }),
   /* An order, its deadline, a contempt case and a custody form, each with a day that is running. */
-  heavy = () =>
+  heavy = (profile = {}, more = {}) =>
     caseOf([charge(AGG), charge(SIMPLE)], {
-      profile: { gun: true, order: true, family: true },
+      ...more,
+      profile: { gun: true, order: true, family: true, ...profile },
       now: '2027-03-04T12:00',
       risks: {
         paper: 'information',
@@ -79,7 +80,7 @@ const { clientCharges } = await server.ssrLoadModule('/src/app/plain.js'),
   /* The accepted wording. */
   A01 = 'These figures assume the charges and history shown.',
   FLOOR = 'The DUI minimum applies to that charge.',
-  HOME = 'No figure tells you when you will go home.',
+  HOME = 'These figures do not say whether you will go to jail, or for how long.', // “No figure tells you when you will go home.” until December 31, 2026
   A02 =
     'With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision.',
   A07 =
@@ -104,7 +105,8 @@ test('page one alone holds the charges, the urgent steps, what the figures assum
           {
             charges: [
               '1. Aggravated assault (first-degree felony)',
-              '2. DUI, treated as a second offense (first-degree misdemeanor)',
+              /* No case here answers the questions about earlier DUI cases, so since December 31, 2026 the number reads as open. */
+              '2. DUI, treated as a second offense, not confirmed yet (first-degree misdemeanor)',
               '3. Retail theft (third-degree felony)',
             ],
             score: 'a prior record score of 1 for each charge',
@@ -125,7 +127,7 @@ test('page one alone holds the charges, the urgent steps, what the figures assum
             charges: [
               '1. Aggravated assault (first-degree felony)',
               '2. Firearms: persons not to possess (first-degree felony)',
-              '3. DUI, treated as a second offense (first-degree misdemeanor)',
+              '3. DUI, treated as a second offense, not confirmed yet (first-degree misdemeanor)',
             ],
             score: 'a prior record score of 2 for each charge',
             table: [
@@ -143,7 +145,7 @@ test('page one alone holds the charges, the urgent steps, what the figures assum
           {
             charges: [
               '1. Aggravated assault (first-degree felony)',
-              '3. DUI, treated as a second offense (first-degree misdemeanor)',
+              '3. DUI, treated as a second offense, not confirmed yet (first-degree misdemeanor)',
             ],
             score: 'a prior record score of 2 for each charge',
             table: [
@@ -186,7 +188,7 @@ test('page one alone holds the charges, the urgent steps, what the figures assum
 test('without an offer the sheet says so, and a sheet for the offer never does', async () => {
   has((await pages('client', report()))[0], 'As charged: charges 1, 2 and 3. No offer is shown.', 'as charged');
   const o = (await pages('client', offered()))[0];
-  has(o, 'The offer: charges 1 and 3', 'the offer');
+  has(o, 'The offer: charges 1 and 3. A later page shows what the offer changes.', 'the offer');
   assert.doesNotMatch(o, /No offer is shown/);
 });
 
@@ -240,6 +242,7 @@ test('a step whose time is running is never shortened: its end stands on page on
   assert.match(one, /Get it to the other side: by the end of Monday, March 8, 2027/);
   assert.match(one, /File it with the court: by the end of Wednesday, March 17, 2027/);
   has(one, A08, 'page one');
+  has(one, 'Before you sign anything', 'page one');
 });
 
 /* ---- the questions ---- */
@@ -277,9 +280,20 @@ test('numbers that find no room on page one stand whole on the next page, with w
       1,
       'The numbers are on the next page, together with what they assume.',
     ],
-    /* Clocks that are running stand in full and run over the page. Then the page says so at its top. */
+    /* Clocks that are running stand in full and still find room. */
     [
       heavy(),
+      2,
+      'a prior record score of 1 for each charge',
+      1,
+      'The numbers are on the next page, together with what they assume.',
+    ],
+    /* With the notices after an arrest they run over the page. Then the page says so at its top. */
+    [
+      heavy(
+        { children: true, childRole: ['employee', 'school'], licensed: true, boards: ['nursing'] },
+        { events: [{ id: 'e1', kind: 'arrest', at: '2027-03-03T09:00' }] },
+      ),
       2,
       'a prior record score of 1 for each charge',
       1,
@@ -410,7 +424,8 @@ test('a charge is named with the number of the offense its line stands for, its 
   const names = (...l) => clientCharges(M.caseView(caseOf(l, { prs: '0' })).views).map(x => x.text),
     of = id => names(charge(id))[0];
   assert.equal(of(DUI1), 'DUI, treated as a first offense (misdemeanor)');
-  assert.equal(of(DUI2), 'DUI, treated as a second offense (first-degree misdemeanor)');
+  /* Nobody has answered here whether there was an earlier DUI case, so the number of a second offense is not confirmed. */
+  assert.equal(of(DUI2), 'DUI, treated as a second offense, not confirmed yet (first-degree misdemeanor)');
   assert.equal(
     of(byCite('3929(a)(1)', /3rd\/subsq/)),
     'Retail theft, treated as a third or later offense (third-degree felony)',
@@ -420,12 +435,12 @@ test('a charge is named with the number of the offense its line stands for, its 
   assert.equal(names(SUMMARY())[0], 'Retail theft (summary offense)');
   /* Two counts with one name, one number and one grade say what sets them apart. With another grade they already differ. */
   assert.deepEqual(names(charge(DUI2), charge(DRUGS2)), [
-    'DUI: highest rate of alcohol, treated as a second offense (first-degree misdemeanor)',
-    'DUI: controlled substances and incapable of safe driving, treated as a second offense (first-degree misdemeanor)',
+    'DUI: highest rate of alcohol, treated as a second offense, not confirmed yet (first-degree misdemeanor)',
+    'DUI: controlled substances and incapable of safe driving, treated as a second offense, not confirmed yet (first-degree misdemeanor)',
   ]);
   assert.deepEqual(names(charge(DUI2), charge(GENERAL2)), [
-    'DUI, treated as a second offense (first-degree misdemeanor)',
-    'DUI, treated as a second offense (misdemeanor)',
+    'DUI, treated as a second offense, not confirmed yet (first-degree misdemeanor)',
+    'DUI, treated as a second offense, not confirmed yet (misdemeanor)',
   ]);
   assert.match(of(byCite('2502(b)', /./)), /^Murder: 2nd degree$/);
   /* A charge entered by its grade only has no offense to name. */

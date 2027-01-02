@@ -114,6 +114,13 @@ export const ready = (x, pick, line, closed, list) =>
   !formIssue(line, pick.form) &&
   !rowIssue(x, pick, line, closed) &&
   (exactly(x, line, list) || !!pick.differs);
+/* The first thing that a count still needs: 'entry' (one on the form is missing or wrong), 'line', 'form' (how it is charged) or 'differs'. '' exactly where ready is true. */
+export function lackOf(x, pick, line, closed, list) {
+  if (rowIssue(x, pick, line, closed)) return 'entry';
+  if (!line) return 'line';
+  if (!FORMS.some(f => f[0] === pick?.form) || formIssue(line, pick.form)) return 'form';
+  return ready(x, pick, line, closed, list) ? '' : 'differs';
+}
 
 /* ---- everything else that a case has a place for ---- */
 export const PAPERS = [
@@ -143,7 +150,45 @@ export const arrestOf = r => {
   const at = momentOf(r.values.arrest);
   return at && at.slice(0, 10) <= dayNow() ? at : '';
 };
-/* more: { paper, county, arrest, dui, violent, sexual }, each chosen by a person on the last page. Nothing there is taken over by itself. */
+/* A day as people write it in a note, 12/30/2026, 12-30-26 or Dec. 30, 2026, and the hour behind it where there is one. What hangs together with other letters or numbers, such as a docket number, is no day. */
+const NOTED = new RegExp(
+  '(?:^|[^\\w/-])(?:(\\d{1,2})([/-])(\\d{1,2})\\2(\\d{4}|\\d{2})|' +
+    '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)' +
+    '\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4}))(?![\\w/-])' +
+    '(?:,?\\s*(?:at\\s+|@\\s*)?(\\d{1,2})(?::(\\d\\d)(?:\\s*([ap])\\.?m\\b)?|\\s*([ap])\\.?m\\b))?',
+  'gi',
+);
+const MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+/* → YYYY-MM-DD, or YYYY-MM-DDTHH:MM, each once and in the order of the note. */
+export function daysIn(note) {
+  const all = [...(note || '').matchAll(NOTED)].flatMap(m => {
+    const text = m[1]
+        ? [m[1], m[3], m[4]].join('/')
+        : [MONTHS.indexOf(m[5].slice(0, 3).toLowerCase()) + 1, m[6], m[7]].join('/'),
+      half = m[10] || m[11],
+      /* “1:30” can be the afternoon. Then the day stands alone. */
+      sure = half || +m[8] >= 7;
+    return (sure && momentOf(`${text} ${m[8]}:${m[9] || '00'}${half ? half + 'm' : ''}`)) || dayOf(text) || [];
+  });
+  return [...new Set(all)].filter(at => at.length > 10 || !all.some(x => x.length > 10 && x.startsWith(at)));
+}
+/* What the form says about dates that the case has no field for (reminders.js), as { from, at, out }. at: '' where a box speaks of a date and names no full one. A day that goes in as the plea hearing or the sentencing is not repeated. out: a person left it out on the last page. */
+export function remindersOf(r, more = {}) {
+  const v = r.values,
+    has = [dayOf(v.hearing), dayOf(v.sentence)],
+    noted = (from, ask) => {
+      const l = daysIn(v[from]);
+      return (l.length || !ask ? l.filter(at => !has.includes(at.slice(0, 10))) : ['']).map(at => ({ from, at }));
+    },
+    arrest = arrestOf(r) || daysIn(v.arrest).find(at => at.slice(0, 10) <= dayNow());
+  return [
+    ...noted('urgent', /\w/.test(v.urgent) && !/^\W*(?:none|no|nothing|n\/?a)\W*$/i.test(v.urgent)),
+    /* A next event without any number names no date at all. */
+    ...noted('next', /\d/.test(v.next)),
+    ...(arrest && !more.arrest ? [{ from: 'arrest', at: arrest }] : []),
+  ].map(x => ({ ...x, out: !!more.out?.[x.from]?.includes(x.at) }));
+}
+/* more: { paper, county, arrest, dui, violent, sexual }, each chosen by a person on the last page. Nothing there is taken over by itself. Its out holds the dates that were left out, by their box. */
 export function caseOf(r, picks, list, more) {
   const v = r.values,
     rows = charges(r)
@@ -176,6 +221,9 @@ export function caseOf(r, picks, list, more) {
       ...(v.county.trim() && COUNTIES.includes(more.county) && { county: more.county }),
     },
     arrest: more.arrest ? arrestOf(r) : '',
+    reminders: remindersOf(r, more)
+      .filter(x => !x.out)
+      .map(({ from, at }) => ({ from, at })),
     history: Object.fromEntries(
       PRIORS.map(([k]) => [
         k,

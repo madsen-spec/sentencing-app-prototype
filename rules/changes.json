@@ -1,7 +1,7 @@
 {
  "area": "changes",
  "checked": "2026-12-25",
- "note": "Every known change in the law from January 1, 2024 on that touches this app. date: the first day of the later law, counted from the act. until: the last day on which the start is in doubt. event: the day that decides. held: which text this copy holds, both, after, before or none. begins: the rules named begin on that day, so before it they do not print. needs: what such a rule still waits for once the day is met. posted: the day a source printed the change, which never decides anything. lines: permanent line numbers (src/data/registry.json), * for all. open: what the law does not say, always or where the event named came before that day. later: the same where the day that decides lies before the change and the event named does not. either: two entries for one change, with two events of which one is enough. said: the words of the app name the day and both sides already. finding: the question about the count that carries the change (src/engine/findings.mjs), so the app asks and never assumes it. same: the rules whose answer is the same on either side, so the mark adds its words and leaves the answer. Nothing here is approved by an attorney, and the table does not claim to be complete.",
+ "note": "Every known change in the law from January 1, 2024 on that touches this app. date: the first day of the later law, counted from the act. until: the last day on which the start is in doubt. or: the other first day, where two are possible and nobody has settled which one counts, so both are printed. why: where the start day comes from and what is in doubt about it. event: the day that decides. held: which text this copy holds, both, after, before or none. begins: the rules named begin on that day, so before it they do not print. needs: what such a rule still waits for once the day is met. posted: the day a source printed the change, which never decides anything. lines: permanent line numbers (src/data/registry.json), * for all. open: what the law does not say, always or where the event named came before that day. later: the same where the day that decides lies before the change and the event named does not. either: two entries for one change, with two events of which one is enough. said: the words of the app name the day and both sides already. finding: the question about the count that carries the change (src/engine/findings.mjs), so the app asks and never assumes it. same: the rules whose answer is the same on either side, so the mark adds its words and leaves the answer. Nothing here is approved by an attorney, and the table does not claim to be complete.",
  "changes": [
   {
    "id": "eighth-edition",
@@ -1393,7 +1393,7 @@
    "what": "A private complaint of contempt for a noneconomic PFA violation, or a civil contempt petition about an order of that county, starts at the PFA Office. The order is local to one county. Police charges are not covered.",
    "held": "after",
    "said": true,
-   "why": "The order is effective December 14, 2026 by its own words. A local rule takes effect not less than 30 days after publication, which is January 25, 2027. Confirm the current filing instructions and the order’s effective authority with the court, above all for filings from December 14 through January 24. The later day does not settle it.",
+   "why": "In use now, by its own words since December 14, 2026. A local rule takes effect not less than 30 days after publication, which is January 25, 2027. Confirm the current filing instructions and the order’s effective authority with the court, above all for filings from December 14 through January 24. The later day does not settle it.",
    "lines": [],
    "rules": [
     "contempt-local"
@@ -1557,10 +1557,11 @@
    "title": "Police animals of the Office of Attorney General",
    "date": "2026-12-26",
    "until": "2026-12-27",
+   "or": "2026-12-28",
    "event": "offense",
    "what": "The definition of a police animal in 18 Pa.C.S. § 5531 also covers the animals of the Office of Attorney General. The scores in § 5548 do not change.",
    "held": "both",
-   "why": "December 26, 2026 is a Saturday, and whether the weekend moves a start day is not settled.",
+   "why": "The act starts 180 days after June 29, 2026. That is Saturday, December 26, 2026, or Monday, December 28, 2026 if the weekend moves the start. Which day counts is not settled. It matters only for an offense on December 26 or 27, 2026.",
    "lines": [
     "L1010",
     "L2523-L2525"
@@ -1861,11 +1862,10 @@
    "id": "act-36-2026-interlock",
    "title": "Ignition interlock before the license comes back",
    "date": "2027-11-20",
-   "until": "2027-11-21",
    "event": "license",
    "what": "The term becomes one year or 18 months, only the vehicles the person will drive need the device, and any one condition on a changed list lifts the requirement.",
    "held": "both",
-   "why": "November 20, 2027 is a Saturday, and whether the weekend moves a start day is not settled. Confirm the day with PennDOT.",
+   "why": "November 20, 2027 is a Saturday, and the start stays on that day. Confirm the day with PennDOT.",
    "open": {
     "always": "The act does not say who gets which term. For the parts that start November 20, 2027, it does not say how they apply to an offense, conviction or suspension before that day."
    },
@@ -1909,11 +1909,10 @@
    "id": "act-36-2026-license",
    "title": "Ignition interlock driver’s license",
    "date": "2027-11-20",
-   "until": "2027-11-21",
    "event": "license",
    "what": "The ignition interlock limited license under § 1556 ends. An ignition interlock driver’s license under § 3805.1 takes its place.",
    "held": "both",
-   "why": "November 20, 2027 is a Saturday, and whether the weekend moves a start day is not settled. Confirm the day with PennDOT.",
+   "why": "November 20, 2027 is a Saturday, and the start stays on that day. Confirm the day with PennDOT.",
    "open": {
     "offense": "For the parts that start November 20, 2027, the act does not say how they apply to an offense, conviction or suspension before that day."
    },
@@ -1968,11 +1967,10 @@
    "id": "act-36-2026-3808",
    "title": "Driving without the required interlock",
    "date": "2027-11-20",
-   "until": "2027-11-21",
    "event": "offense",
    "what": "Section 3808 names the new license in place of the old one. The grades, fines and jail terms stay the same.",
    "held": "both",
-   "why": "November 20, 2027 is a Saturday, and whether the weekend moves a start day is not settled.",
+   "why": "November 20, 2027 is a Saturday, and the start stays on that day.",
    "said": true,
    "lines": [
     "L1783-L1784",

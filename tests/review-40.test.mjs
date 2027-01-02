@@ -455,14 +455,15 @@ test('the felony on these grounds never borrows the third-offense line or its qu
 test('the family points and the relationship that makes the grade are two questions, and one fact is never counted twice', () => {
   /* M-2 with an admitted family member: 4 + 2 = 6, as before. */
   assert.equal(see(2732, { dv: 'admitted', compelled: 'no', inCare: 'no' }).row.ogs, '6');
-  /* A family answer alone settles neither ground. The two grounds then have scores of their own, 11 and 9, so each is a result by itself. One result for both had the score of compulsion alone (review-57). */
+  /* A family answer alone settles neither ground. Either ground is one result at 9, and compulsion with a separate court finding is another at 11. */
   assert.deepEqual(others(see(2732, { dv: 'admitted' })), ['F-3', 'F-3']);
   /* The grade rests on the relationship: 9, with no points for the same fact. */
   assert.equal(see(2732, { dv: 'admitted', compelled: 'no', inCare: 'yes' }).row.ogs, '9');
   assert.equal(see(2732, { dv: 'admitted', inCare: 'yes' }).row.ogs, '9');
-  /* It rests on compulsion: the relationship is a fact of its own, 9 + 2. */
-  assert.equal(see(2732, { dv: 'admitted', compelled: 'yes' }).row.ogs, '11');
-  assert.equal(see(2732, { dv: 'admitted', compelled: 'yes', inCare: 'yes' }).row.ogs, '11');
+  /* It rests on compulsion. These two had 11 on an admission. The app adds the points on this ground only on a separate court finding (tests/legal-3-promoting.test.mjs), so an admission leaves 9, and a finding with no relationship that could set the grade has 9 + 2. */
+  assert.equal(see(2732, { dv: 'admitted', compelled: 'yes' }).row.ogs, '9');
+  assert.equal(see(2732, { dv: 'admitted', compelled: 'yes', inCare: 'yes' }).row.ogs, '9');
+  assert.equal(see(2732, { dv: 'found', compelled: 'yes', inCare: 'no' }).row.ogs, '11');
 });
 test('the third-offense line, the paragraphs that are always felonies and the lines on minors ask nothing new', () => {
   for (const id of [2734, 2729, 2730, 2731, 2747, 2751]) {

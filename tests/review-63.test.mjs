@@ -21,7 +21,10 @@ const A1 = 1927, // § 3802(a)(1), first offense
   AFTER = 2727, // § 3802(h)(1) for (c) or (d)
   DEATH = 1773, // § 3735(a)(1)(i)
   DEATH_PRIOR = 1774, // § 3735(a)(1)(ii)
-  HURT = 1775; // § 3735.1(a)
+  HURT = 1775, // § 3735.1(a)
+  REFUSED = 1944, // § 3802(a)(1), refused testing, first offense
+  /* The 72 hours of § 3804(c) need a refused breath test, or a blood test under a valid search warrant, and an admission or a finding. Without them the figure says so with a condition (legal-1-refused.test.mjs). */
+  TESTED = { refusedTest: 'breath', refusedProof: 'admitted' };
 let made = 0;
 const matter = o => ({
     id: 'm' + ++made,
@@ -44,7 +47,7 @@ const matter = o => ({
   /* [line, letter of the drive] */
   make = (l, history, more = {}) =>
     caseOf(
-      l.map(([id, event]) => charge(id, event ? { event } : {})),
+      l.map(([id, event]) => charge(id, { ...(event && { event }), ...(id === REFUSED && TESTED) })),
       { prs: '0', dates: { offense: day }, ...(history && { history }), ...more },
     ),
   results = (s, family) => M.caseView(s).totals.scenarios.filter(x => x.family === family),
@@ -224,7 +227,7 @@ test('a count without a letter: the result names each drive that the note names,
     ],
     /* (b) 30 days for § 3802(h)(1), 48 hours for a first offense, 72 hours for a refusal. The line for (h)(1) stays with the refusal. */
     [
-      [[B1], [2725, 'B'], [1944, 'C']],
+      [[B1], [2725, 'B'], [REFUSED, 'C']],
       ['30 days and 72 hours', '12 months'],
     ],
   ])

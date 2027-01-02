@@ -1,5 +1,16 @@
 /* The lines a checked row can stand for, and how each one reads. */
-import { Logic, datedText, getIndex, gradeText, nb, offered, repeats, tidyDesc, wordsOf } from '../model.js';
+import {
+  Logic,
+  datedText,
+  getIndex,
+  gradeText,
+  lineScores,
+  nb,
+  offered,
+  repeats,
+  tidyDesc,
+  wordsOf,
+} from '../model.js';
 
 /* What the search on Charges offers too: the Commission's list without its doubles, and the app's own lines for what the list leaves out, such as summary offenses. */
 let lines = null;
@@ -10,7 +21,7 @@ export const begins = e => !!Logic.adjustability(e).inchoate;
 /* The words of the Charges screen. Two lines can differ only in an earlier conviction, in the score or in the day they begin. */
 export const lineText = e => ({
   title: tidyDesc(wordsOf(e)),
-  more: [nb(e.cite), gradeText(e.cls), e.ogs && `offense gravity score ${e.ogs}`, datedText(e)]
+  more: [nb(e.cite), gradeText(e.cls), e.ogs && `offense gravity score ${lineScores(e)}`, datedText(e)]
     .filter(Boolean)
     .join(' · '),
 });

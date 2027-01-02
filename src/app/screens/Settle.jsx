@@ -1,3 +1,4 @@
+import { flushSync } from 'preact/compat';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { TriangleAlert, Trash2 } from 'lucide-preact';
 import {
@@ -12,10 +13,11 @@ import {
   useStore,
   waitsFor,
 } from '../store.js';
-import { cap, chargesOf, maxLine, nb, rangeLine } from '../model.js';
+import { cap, chargesOf, maxLine, nb, rangesLine } from '../model.js';
 import { checked, longDate } from '../data.js';
 import { canon, openSplits } from '../merge.js';
-import { SAYS, asked, wordsOf } from '../saved.js';
+import { choicesOf } from '../choice.js';
+import { SAYS, asked, dayOfEarlier, pack, withLater, wordsOf } from '../saved.js';
 import { asideView, choiceWords, conflictsOf, resultWith } from '../settle.js';
 import { Row, Sheet, Whole, saved } from '../ui.jsx';
 import { tap, thud } from '../platform.js';
@@ -158,22 +160,30 @@ const Pair = ({ label, before, now, note, heads = ['Before', 'Now'], level: H = 
   </div>
 );
 const SHORT = ['range', 'maximum', 'minimum', 'fine'];
-/* The figures of one count as an earlier version showed them. */
-const Shown = ({ says, keys = Object.keys(SAYS) }) => (
-  <dl class="sum">
-    {keys
-      .filter(k => says[k])
-      .map(k => (
-        <div>
-          <dt>{SAYS[k]}</dt>
-          <dd>{nb(cap(says[k]))}</dd>
-        </div>
-      ))}
-  </dl>
-);
-/* Which line of this version a saved count is. */
-function Which({ x, prs, value, onPick }) {
-  const v = asideView(x),
+/* What the figures below it assume while the day of the offense is missing (saved.js). */
+const Assumes = ({ words }) => words && <p class="foot top">{nb(cap(words).replace(/\.?$/, '.'))}</p>;
+/* The figures of one count as an earlier version showed them. day: what its day says about them. Where the entry cannot be right there is no figure. */
+const Shown = ({ says, keys = Object.keys(SAYS), day }) =>
+  day.why ? (
+    <p>{nb(`${day.why} ${day.hide}`)}</p>
+  ) : (
+    <>
+      <Assumes words={day.assumes} />
+      <dl class="sum">
+        {keys
+          .filter(k => says[k])
+          .map(k => (
+            <div>
+              <dt>{SAYS[k]}</dt>
+              <dd>{nb(cap(withLater(says[k], day)))}</dd>
+            </div>
+          ))}
+      </dl>
+    </>
+  );
+/* Which line of this version a saved count is. c: the case. */
+function Which({ x, c, value, onPick }) {
+  const v = asideView(x, c),
     LEAVE = 'leave';
   return (
     <section>
@@ -182,6 +192,8 @@ function Which({ x, prs, value, onPick }) {
         {nb([v.name, v.grade].filter(Boolean).join(', '))}
         {v.before.length > 0 && nb('. Before: ' + v.before.join(', '))}
       </p>
+      {v.day.why && <p class="foot top">{nb(`${v.day.why} No figure is shown for a line until it is corrected.`)}</p>}
+      <Assumes words={v.day.assumes} />
       <Picks
         label={'Which line is it? ' + v.title}
         value={value === undefined ? undefined : value === null ? LEAVE : value}
@@ -189,13 +201,14 @@ function Which({ x, prs, value, onPick }) {
         list={[
           ...(x.choices || []).map(l => {
             const w = choiceWords(l),
-              r = resultWith(x, l.entry, prs);
+              /* These figures rest on the case, so none is shown while a choice about it is open. */
+              r = !v.day.why && !choicesOf(c) && resultWith(x, l.entry, c.prs);
             return {
               key: l.entry,
               main: w.title,
               under: [
                 w.under,
-                r && `${rangeLine(r.view)}, max ${maxLine(r.view).replace(/^[DLOS]/, t => t.toLowerCase())}`,
+                r && `${rangesLine(r.view)}, max ${maxLine(r.view).replace(/^[DLOS]/, t => t.toLowerCase())}`,
               ],
             };
           }),
@@ -266,7 +279,7 @@ function Review({ onClose }) {
       {now.ask.map(x => (
         <Which
           x={x}
-          prs={c.prs}
+          c={c}
           value={x.uid in took ? took[x.uid] : x.left ? null : undefined}
           onPick={v => setTook({ ...took, [x.uid]: v })}
         />
@@ -313,13 +326,14 @@ function SideDiff({ x, many }) {
             <>
               <p>
                 This version does not list this line. The count stays in the case and is not calculated.
-                {k.before ? ' These are its earlier figures.' : ''}
+                {k.before && !k.why ? ' These are its earlier figures.' : ''}
               </p>
-              {k.before && <Shown says={k.before.says} keys={SHORT} />}
+              {k.before && <Shown says={k.before.says} keys={SHORT} day={k} />}
             </>
           ) : (
             <>
               {HOW[k.status] && <p>{HOW[k.status]}</p>}
+              {k.figures.length > 0 && !closed(k) && <Assumes words={k.assumes} />}
               {[
                 ...k.changes,
                 ...(closed(k) ? [] : k.figures.filter(f => !k.changes.some(q => q.label === f.label))),
@@ -328,8 +342,10 @@ function SideDiff({ x, many }) {
               ))}
               {closed(k) && (
                 <>
-                  <p>{nb(k.now.closed)} These are its earlier figures.</p>
-                  <Shown says={k.before.says} keys={SHORT} />
+                  <p>
+                    {nb(k.now.closed)} {nb(k.why ? k.hide : 'These are its earlier figures.')}
+                  </p>
+                  {!k.why && <Shown says={k.before.says} keys={SHORT} day={k} />}
                 </>
               )}
               {k.changes.length > 0 && !k.figures.length && k.before && <p class="foot">Its figures stay the same.</p>}
@@ -349,6 +365,8 @@ function SideDiff({ x, many }) {
       {x.out.map(k => (
         <p class="foot out">{nb(`${LEFT_OUT[k.side][k.from]} out ${chargesOf(k.ids)}.`)}</p>
       ))}
+      {x.unshown && <p class="foot out">{nb(x.unshown)}</p>}
+      {x.totals.length > 0 && <Assumes words={x.assumes} />}
       {(x.totals.length > 0 || x.areas.length > 0) && (
         <div class="cmp after">
           {x.totals.map(t => (
@@ -371,6 +389,7 @@ function SideDiff({ x, many }) {
 /* What earlier versions showed for this case. It is read only. */
 function Earlier({ onClose }) {
   const c = useStore().current,
+    now = useMemo(() => pack(c), [c]),
     list = [...(c.earlier || [])].reverse();
   return (
     <Sheet
@@ -415,7 +434,7 @@ function Earlier({ onClose }) {
                     {side === 'offer' && 'Offer, '}
                     {k.id}. {nb(k.title)}
                   </h3>
-                  <Shown says={k.says} />
+                  <Shown says={k.says} day={dayOfEarlier(b, k.uid, now)} />
                 </article>
               )),
             )}
@@ -454,11 +473,11 @@ export function Waiting() {
     Open = { conflict: Conflict, review: Review, earlier: Earlier }[s.waiting];
   return Open ? <Open key={s.waiting} onClose={close} /> : null;
 }
-/* What waits, and which figures stand on Case until then. */
+/* What waits, and which figures stand on Case until then. While two values wait, a figure that they would bring differently stands nowhere (choice.js). */
 const WAITS = c => {
   if (waitsFor(c) === 'conflict')
     return [
-      'Two windows changed this case in different ways. Both versions are kept. Until you choose, the figures below use what was saved first, and there is no report and no court view.',
+      'Two windows changed this case in different ways. Both versions are kept. Until you choose, each figure that the choice can change is held back, and there is no report and no court view.',
       'Compare and choose',
     ];
   if (c.before && !c.before.light)
@@ -497,12 +516,35 @@ export function WaitingNote() {
         An earlier version saved this case and kept no figures. These figures come from the rules as checked
         {checked ? nb(' on ' + longDate(checked)) : ''}. Compare them with your notes.
       </p>
-      <button type="button" class="link" onClick={() => acceptChanges()}>
+      <button
+        type="button"
+        class="link"
+        onClick={() => {
+          flushSync(() => acceptChanges());
+          /* The notice is gone, and the focus goes to the heading above it. */
+          document.querySelector('.case h1')?.focus({ preventScroll: true });
+        }}
+      >
         OK
       </button>
     </div>
   ) : null;
 }
+/* The notice about changed rules stands above everything else, so on paper a charge or a total can be on another sheet than the notice. Print alone repeats it at each of them (styles.css). */
+export function OnPaper({ as: T = 'p' }) {
+  const { before } = useStore().current;
+  return before && !before.light ? (
+    <T class={T === 'p' ? 'notice on-paper' : 'on-paper'} aria-hidden="true">
+      The list or the rules changed since this case was saved. Look at the differences first.
+    </T>
+  ) : null;
+}
+/* Beside a sentence that stands in place of a figure. */
+export const Choose = () => (
+  <button type="button" class="link" onClick={() => openWaiting('conflict')}>
+    Compare and choose
+  </button>
+);
 /* Instead of the reports and court view while something waits. */
 export const blocked = c => {
   const why = waitsFor(c);
@@ -534,7 +576,8 @@ export function Asides({ list }) {
               <small>{nb([x.name, x.grade].filter(Boolean).join(', '))}</small>
               <small class="twin">
                 Not calculated. {x.why}
-                {x.before.length > 0 && nb(` Before: ${x.before.join(', ')}.`)}
+                {x.before.length > 0 && nb(` Before: ${[...x.before, x.day.assumes].filter(Boolean).join(', ')}.`)}
+                {x.day.why && x.kept && nb(` ${x.day.why} ${x.day.hide}`)}
               </small>
               {x.ask && (
                 <button type="button" class="link" onClick={() => openWaiting('review')}>

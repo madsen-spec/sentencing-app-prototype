@@ -441,7 +441,11 @@ test('a table that runs onto the next page names its columns again there', async
         cells = here.filter(t => Math.abs(t.x - X3) < 0.6);
       if (!cells.length) continue;
       turned++;
-      const first = here.slice(0, 2).map(t => t.s);
+      /* Changed by hand on December 30, 2026: these charges have no day of the offense, so under each name the head says what its figures assume, in two lines. */
+      const first = here
+        .filter(t => !/^(?:Assumes an offense on or after|January 1, 2024\.)$/.test(t.s))
+        .slice(0, 2)
+        .map(t => t.s);
       assert.match(
         first.join(' / '),
         /^As charged.* \/ (?:The )?[Oo]ffer/,

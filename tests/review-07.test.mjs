@@ -20,7 +20,12 @@ const D = '2026-08-12',
   FIRST = 2031, // § 3802(c), first offense, ungraded
   THEFT = 430, // § 3921(a), F-3, 7 years, $15,000
   SUSPENDED = 1759, // § 1543(b)(1)(iii), M-3, 1 year, at least six months
-  HOMICIDE = 1773; // § 3735(a)(1)(i), F-2, 10 years
+  HOMICIDE = 1773, // § 3735(a)(1)(i), F-2, 10 years
+  /* The lines for refused testing. Their figures come from § 3804(c), which covers a refused breath test and a refused blood test under a valid search warrant. A blank answer prints them with that condition now, so the
+     answers are entered here: this file is about what an earlier conviction adds. The other answers are in legal-1-refused.test.mjs. */
+  REFUSED = [1947, 1951, 1956, 2726, 2728],
+  TESTED = { refusedTest: 'breath', refusedProof: 'admitted' },
+  printed = id => charge(id, REFUSED.includes(id) ? TESTED : {});
 let n = 0;
 const matter = (what, more = {}) => ({ id: 'd' + ++n, kind: 'dui', what, state: 'pa', seen: 'yes', ...more }),
   some = (...l) => ({ dui: 'some', list: l }),
@@ -34,14 +39,14 @@ const matter = (what, more = {}) => ({ id: 'd' + ++n, kind: 'dui', what, state: 
   view = (ids, history = {}, o = {}) =>
     M.caseView(
       caseOf(
-        [].concat(ids).map(id => (typeof id === 'number' ? charge(id) : id)),
+        [].concat(ids).map(id => (typeof id === 'number' ? printed(id) : id)),
         { prs: '0', dates: { offense: D }, history, ...o },
       ),
     ),
   one = (id, history, o) => view(id, history, o).views[0],
   /* A line and entries that contradict each other bring no figures until the lawyer settles which of the two is right (review-26.test.mjs). What the statute makes of the entries is still tested here, on the line as it is printed. */
   asPrinted = (id, history = {}, o = {}) => {
-    const s = caseOf([charge(id)], { prs: '0', dates: { offense: D }, history, ...o });
+    const s = caseOf([printed(id)], { prs: '0', dates: { offense: D }, history, ...o });
     return M.charge(s.charges[0], s.prs, 1, { ...M.aboutOf(s), reading: true });
   },
   held = x => !!(x.row.none && x.row.none.held),

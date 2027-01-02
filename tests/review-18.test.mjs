@@ -303,7 +303,7 @@ test('on the client’s first page the higher maximum stands beside the ordinary
     },
     filed = await numbers(three()),
     plea = await numbers(offer());
-  /* Corrected by hand on December 27, 2026, for accepted decisions A01 and A02: no fixed ceiling of 50 or 62 years, because a term of 25 to 50 years is an example and not a limit; and “No figure tells you when you will go home.” where the page has no room for the longer sentence about the 90 days. */
+  /* Corrected by hand on December 27, 2026, for accepted decisions A01 and A02: no fixed ceiling of 50 or 62 years, because a term of 25 to 50 years is an example and not a limit; and one sentence on what no figure says (in new words since December 31, 2026) where the page has no room for the longer sentence about the 90 days. */
   for (const re of [
     /20 years/,
     /32 years/,
@@ -315,7 +315,10 @@ test('on the client’s first page the higher maximum stands beside the ordinary
   assert.doesNotMatch(plea, /62 years|20 years/);
   for (const t of [filed, plea]) {
     assert.match(t, /90 days/);
-    assert.match(t, /The DUI minimum applies to that charge\. No figure tells you when you will go home\./);
+    assert.match(
+      t,
+      /The DUI minimum applies to that charge\. These figures do not say whether you will go to jail, or for how long\./,
+    );
     assert.match(t, /still open|not settled|can change/i);
   }
 });

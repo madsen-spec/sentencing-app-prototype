@@ -276,8 +276,8 @@ export default ({ test, open, tab, court, close, assert }) => {
     const p = await start(worker([arrest(hours(-72).slice(0, 10))]), 'ipad');
     await court(p);
     const t = await said(p, '.court > header');
-    assert.match(t, /A notice may have been due by .*23 Pa\.C\.S\. § 6344\.3\(g\)/);
-    assert.doesNotMatch(t, /child|employ|volunteer|school/i);
+    assert.match(t, /A notice may have been due by .*\d{4}.*\. Urgent tasks\s*$/);
+    assert.doesNotMatch(t, /§|child|employ|volunteer|school/i);
     await close(p);
   });
 };

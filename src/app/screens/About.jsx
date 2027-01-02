@@ -103,7 +103,10 @@ export function About({ onClose, at, from }) {
     n = ASK.filter(id => p[id] !== undefined).length,
     saved = useSaved(from);
   useEffect(() => {
-    if (at) document.querySelector(`.sheet [data-id=ask-${at}]`)?.scrollIntoView({ block: 'start' });
+    const ask = at && document.querySelector(`.sheet [data-id=ask-${at}]`);
+    if (!ask) return;
+    ask.scrollIntoView({ block: 'start' });
+    ask.querySelector('[role=radio][tabindex="0"]').focus({ preventScroll: true });
   }, []);
   const role = id =>
     change(x => {

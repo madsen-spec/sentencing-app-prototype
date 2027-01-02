@@ -222,8 +222,44 @@
 .fm-more .ci-field select {
   background: var(--surface);
 }
-.ci-dialog .ci-foot .foot .link {
+/* The dates of one box of the form, each with the way to leave it out. */
+.fm-dates > div {
+  display: grid;
+  gap: 8px;
+  padding: 14px 14px 4px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.fm-dates :is(h4, p) {
+  margin: 0;
+}
+.fm-dates h4 {
+  font-size: 1rem;
+}
+.fm-dates ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fm-dates li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  border-top: 1px solid var(--line);
+}
+/* So the date keeps its distance from the line above where the button does not fit beside it. */
+.fm-dates li > span {
+  padding: 8px 0;
+}
+.fm-dates li small {
+  display: block;
+  color: var(--ink-2);
+}
+.fm-dates li .link {
   min-height: 44px;
+  margin-left: auto;
 }
 @container ci (max-height: 30rem) and (max-width: 40rem) {
   .fm-one {

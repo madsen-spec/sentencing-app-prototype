@@ -235,19 +235,16 @@ export async function makeSamples(app, out) {
     await p.locator('.results .line', { hasText: line }).first().locator('.add').click();
   }
   await p.locator('.tabs button', { hasText: 'Case' }).click();
-  /* With more than one charge, a sheet first says what a new score would change. */
+  /* The first score of a case applies at once. */
   await p.locator('.prs button').nth(1).click();
-  await p
-    .locator('.sheet .btn', { hasText: /^Change / })
-    .last()
-    .click();
-  await p.waitForSelector('.sheet', { state: 'detached' });
+  await p.locator('.prs button[aria-checked=true]').waitFor();
   await p.fill('input[type=text]', 'Made-up example');
   await p.locator('button.row', { hasText: 'About the defendant' }).click();
   for (const x of ['Owns or keeps firearms', 'Licensed or regulated work']) await lists.yesTo(p, x);
   await p.locator('.sheet [data-id=ask-noncitizen]').getByRole('radio', { name: 'No', exact: true }).click();
   await lists.license(p, 'nursing');
   await lists.save(p);
+  await lists.onDay(p);
   const files = [];
   for (const [name, file] of [
     ['Short report', 'short-report.pdf'],

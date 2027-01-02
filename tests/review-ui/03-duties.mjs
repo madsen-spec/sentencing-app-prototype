@@ -152,14 +152,15 @@ export default ({ test, open, tab, court, close, look, assert, url }) => {
     assert.equal(c.charges.length, 2);
     await close(p);
   });
-  test('P03 court view shows a time and a section, and nothing about the person', async () => {
+  test('P03 court view shows a time, and nothing about the person', async () => {
     const p = await open('ipad');
     await seed(p, worker(hours(-20)));
     await tab(p, 'Case');
     await court(p);
     const t = await said(p, '.court > header');
-    assert.match(t, /Notice due by .*23 Pa\.C\.S\. § 6344\.3\(g\)/);
-    assert.doesNotMatch(t, /child|employ|volunteer|school/i);
+    assert.match(t, /Notice due by .*\d{4}\. Urgent tasks\s*$/);
+    /* The section would give the reason away. It stands in the sheet of the task. */
+    assert.doesNotMatch(t, /§|child|employ|volunteer|school/i);
     await close(p);
   });
   test('P03 the private questions start unanswered, and Cancel, the cross and Escape keep nothing', async () => {

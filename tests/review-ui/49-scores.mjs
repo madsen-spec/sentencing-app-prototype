@@ -180,4 +180,16 @@ export default ({ test, open, tab, close, assert }) => {
     assert.doesNotMatch(await said(p, '.detail'), /is the filed description/);
     await close(p);
   });
+  test('the closed row with the five scores begins a new sentence after a range that ends as one', async () => {
+    /* A first offense at the highest rate: 72 hours are the least and the most of the range at a score of 0, so both ranges beside it are none, each with its reason. */
+    const p = await start(demo({ prs: '0', charges: [charge('a1', FIRST, { offenseDate: '2026-03-01' })] }));
+    await detail(p, 0);
+    const row = await said(p, '.detail [data-part=scores] .fold');
+    assert.match(
+      row,
+      /With this score, mitigated none\. The mandatory minimum is the lowest sentence allowed\. Aggravated none/,
+    );
+    assert.doesNotMatch(row, /\.,/);
+    await close(p);
+  });
 };

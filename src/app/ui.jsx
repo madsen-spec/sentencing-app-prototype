@@ -17,21 +17,23 @@ import {
   ChevronLeft,
 } from 'lucide-preact';
 import { STATUS } from './areas.js';
-import { captionOf, resultsOf } from './figures.jsx';
+import { Assumes, captionOf, resultsOf } from './figures.jsx';
 import { eitherOf } from '../engine/scenarios.mjs';
 import { ruleStatus, stamp } from './approval.js';
 import { federalThrough } from './currency.js';
 import { changesOf, cited } from './currency.js';
-import { calm, tap } from './platform.js';
+import { calm, goTo, tap } from './platform.js';
 import { clearToast, dropDraft, isTouched, saveDraft, state } from './store.js';
 import { Voice, tell } from './voice.jsx';
 import { IssueButton } from './issue/Issue.jsx';
 import {
   EDITION,
-  HOURS,
   Limits,
   cap,
   chargesOf,
+  factRanges,
+  hoursNote,
+  isSource,
   maxNote,
   nb,
   needsLead,
@@ -39,6 +41,9 @@ import {
   noOffenseDay,
   pastBar,
   rcNote,
+  sourceNote,
+  sourceOf,
+  stripNote,
   withoutLine,
 } from './model.js';
 
@@ -58,6 +63,19 @@ export const Dots = ({ as: T = 'small', list, ...o }) => (
 );
 /* Inside every answer, right under its figures: what this is and what it is not. */
 export const Stamp = () => <p class="foot stamp">{nb(stamp())}</p>;
+/* A link to a heading further down on the same page or sheet. to: its id. */
+export const ToPart = ({ to, children }) => (
+  <button
+    type="button"
+    class="link"
+    onClick={() => {
+      tap();
+      goTo(document.getElementById(to));
+    }}
+  >
+    {children}
+  </button>
+);
 /* What somebody has to confirm before a figure is used, right beside the figure (paper.js) [A03, A05]. */
 export const Checks = ({ list }) =>
   list.length > 0 && (
@@ -205,8 +223,9 @@ function useFit(strip) {
   return box;
 }
 const isLong = strip => (strip && strip.some(c => c.text.length > 6) ? ' long' : '');
-/* The same row where nothing is changed: what each score would bring, with the score in use marked. Court view shows this one. */
-export function PrsTable({ strip, value }) {
+/* The same row where nothing is changed: what each score would bring, with the score in use marked. Court view shows this one.
+   led: another range stands in front, because the score still counts a conviction that is excluded (model.js, rangesInView). The marked score is then only the one that was entered. */
+export function PrsTable({ strip, value, led }) {
   const box = useFit(strip);
   return (
     <ul class={'prs fixed' + isLong(strip)} aria-label="Range at each prior record score" ref={box}>
@@ -221,13 +240,15 @@ export function PrsTable({ strip, value }) {
           </span>
           <span class="sr">
             , {c.say}
-            {value === c.prs && ', the score in use'}
+            {value === c.prs && (led ? ', the score as entered' : ', the score in use')}
           </span>
         </li>
       ))}
     </ul>
   );
 }
+/* What the ranges of the row rest on, where that is not settled. Its signs have no room for it (stripNote, model.js). */
+export const StripNote = ({ strip }) => stripNote(strip) && <p class="foot">{nb(stripNote(strip))}</p>;
 /* bare: only the five numbers, for the place right above the answer. Their ranges are then in the spoken names, and stand in the comparison further down the page. */
 /* carried: where the score comes from, when nobody has chosen it for this charge. It is marked, and not checked. */
 export function PrsStrip({ strip, value, onChange, label = 'Prior record score', bare, carried }) {
@@ -236,10 +257,11 @@ export function PrsStrip({ strip, value, onChange, label = 'Prior record score',
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
     if (!d) return;
     ev.preventDefault();
-    const n = value === null ? 0 : Math.max(0, Math.min(4, +value + d)),
-      to = box.current.children[n];
-    onChange(String(n), to);
-    to.focus();
+    const five = [...box.current.children],
+      n = Math.max(0, Math.min(4, (value === null ? five.indexOf(document.activeElement) : +value) + d));
+    /* While nothing is chosen the arrows only go along the row. Enter or Space chooses. */
+    if (value !== null) onChange(String(n), five[n]);
+    five[n].focus();
   };
   return (
     <div class={'prs' + (bare ? '' : isLong(strip))} role="radiogroup" aria-label={label} ref={box} onKeyDown={move}>
@@ -272,8 +294,8 @@ export function PrsStrip({ strip, value, onChange, label = 'Prior record score',
 }
 
 /* Everything the court can do on this count, drawn to scale from zero to the statutory maximum. The red mark carries the printed minimum. */
-/* ordinary: the court has ruled on a minimum that this maximum does not reach (pastBar, model.js). */
-export function ExposureBar({ bar, range, min, ordinary }) {
+/* ordinary: the court has ruled on a minimum that this maximum does not reach (pastBar, model.js). from: the source of the range, where two print a different score (sourceOf). */
+export function ExposureBar({ bar, range, min, ordinary, led, from }) {
   if (!bar) return null;
   if (bar.life)
     return (
@@ -291,7 +313,8 @@ export function ExposureBar({ bar, range, min, ordinary }) {
     w = (a, b) => `max(3px, ${Math.max(0, (Math.min(b, bar.max) - a) / bar.max) * 100}%)`;
   const prob = bar.kind === 'probation',
     words = [];
-  if (range) words.push('Standard range ' + range.words);
+  /* A range that can be two is not drawn on the bar (model.js, rangesInView). */
+  if (range && !led) words.push(from ? `Standard range${from}: ${range.words}` : 'Standard range ' + range.words);
   if (bar.floor) words.push('Mandatory minimum ' + min);
   if (!prob)
     words.push(
@@ -346,7 +369,8 @@ export function ExposureBar({ bar, range, min, ordinary }) {
 export const RangeCap = ({ v }) => (
   <p class={'cap' + (v.bar && v.bar.hi !== undefined ? ' key' : '')}>
     {captionOf(v)}
-    {v.ranges.length > 0 && ', unless a fact below applies'}
+    {/* The range with the other printed score turns on no fact. It stands below by its own name. */}
+    {factRanges(v).some(b => !isSource(b)) && ', unless a fact below applies'}
   </p>
 );
 /* What was added to the score. While nobody has entered how a fact is known, this stands right under the range, with the range without that fact. */
@@ -365,6 +389,7 @@ export const OtherRanges = ({ v }) =>
           <dt>{nb(b.name)}</dt>
           <dd>{b.two ? b.two.map(t => <span class="way">{nb(t)} </span>) : nb(b.range)}</dd>
           <dd class="rest">{nb(b.rest)}</dd>
+          {b.rests && <dd class="rest assumes">{nb(cap(b.rests))}.</dd>}
           {b.note && <dd class="rest">{nb(b.note)}</dd>}
         </div>
       ))}
@@ -379,7 +404,15 @@ export function Scale({ v, open, onFlip }) {
   return (
     <div class="scale-fold">
       <Fold level="h2" label="How minimum and maximum terms relate" open={open} onFlip={onFlip}>
-        <ExposureBar bar={bar} range={v.range} min={(v.min.own || v.min).text} ordinary={pastBar(v)} />
+        <Assumes of={v} />
+        <ExposureBar
+          bar={bar}
+          range={v.range}
+          min={(v.min.own || v.min).text}
+          ordinary={pastBar(v)}
+          led={!!v.lead}
+          from={sourceOf(v)}
+        />
         {!bar.life && (
           <p class="foot">
             {nb(
@@ -404,19 +437,23 @@ const tie = t =>
     .replace(/(§§?) /g, '$1\u00a0')
     .replace(/(\d) (months?|days?|years?|hours?)\b/g, '$1\u00a0$2')
     .replace(/(\d)–(?=\d)/g, '$1–\u2060');
-export function AggMit({ v }) {
+/* said: the block that these two stand in has said already what they take for granted. */
+export function AggMit({ v, said }) {
   if (!v.range || !(v.agg || v.mit)) return null;
   return (
-    <dl class="aggmit">
-      <div class="m">
-        <dt>Mitigated</dt>
-        <dd>{tie(v.mit || 'None')}</dd>
-      </div>
-      <div class="a">
-        <dt>Aggravated</dt>
-        <dd>{tie(v.agg || 'None')}</dd>
-      </div>
-    </dl>
+    <>
+      {!said && <Assumes of={v} />}
+      <dl class="aggmit">
+        <div class="m">
+          <dt>Mitigated{sourceOf(v)}</dt>
+          <dd>{tie(v.mit || 'None')}</dd>
+        </div>
+        <div class="a">
+          <dt>Aggravated{sourceOf(v)}</dt>
+          <dd>{tie(v.agg || 'None')}</dd>
+        </div>
+      </dl>
+    </>
   );
 }
 /* “53 to 71 months (4 years 5 months to 5 years 11 months)” on two lines, broken where it reads best. “4 years 5 months” and “to 5 years 11 months” each move down whole. “or more” belongs to both. */
@@ -425,17 +462,18 @@ const Terms = ({ t }) =>
   t
     .split(/(\(?(?:to (?:less than )?)?\d+ years? \d+ months?[,)]?)/)
     .map((x, i) => (i % 2 ? <span class="whole">{tie(x)}</span> : tie(x)));
-export const Years = ({ t, how }) => {
+/* brief: without the length in years. */
+export const Years = ({ t, how, brief }) => {
   /* Two ranges for one result, each with the score it goes with, stand under each other. */
   const two = eitherOf(t),
     m = inYears(t);
   return two ? (
     two.map(([words, ogs], i) => (
       <span class="way">
-        <Years t={(i ? 'or ' : '') + words} how={[`with ${ogs}`, how].filter(Boolean).join(', ')} />{' '}
+        <Years t={(i ? 'or ' : '') + words} how={[`with ${ogs}`, how].filter(Boolean).join(', ')} brief={brief} />{' '}
       </span>
     ))
-  ) : m ? (
+  ) : m && !brief ? (
     <>
       {tie(m[1] + (m[3] || ''))}
       <em class="yrs">
@@ -444,7 +482,7 @@ export const Years = ({ t, how }) => {
     </>
   ) : (
     <>
-      {tie(t)}
+      {tie(m ? m[1] + (m[3] || '') : t)}
       {how && <em class="yrs">{how}</em>}
     </>
   );
@@ -524,14 +562,15 @@ export function LeftOut({ list, several }) {
 }
 /* What has to be read with the number: why it is not the printed cell, why RC is closed, what was added, and which guidelines these are. first: only the part that qualifies the number, for the place right under it. more: only the rest. */
 export function RangeNotes({ v, first, more }) {
-  const r = v.range;
+  const r = v.range,
+    hours = hoursNote(v);
   if (!r) return null;
   if (more)
     return (
       <div class="under">
-        {r.hours && (
+        {hours && (
           <p>
-            {nb(r.hours)} <Cite cite={HOURS} />
+            {nb(hours.text)} <Cite cite={hours.cite} />
           </p>
         )}
         <p class="edition">Matrix level {r.level}.</p>
@@ -539,6 +578,7 @@ export function RangeNotes({ v, first, more }) {
     );
   return (
     <div class="under">
+      {sourceNote(v) && <p>{nb(sourceNote(v))}</p>}
       {r.why && (
         <p>
           {nb(r.why.text)} <Cite cite={r.why.cite} url={r.why.url} />
@@ -549,9 +589,9 @@ export function RangeNotes({ v, first, more }) {
           {nb(rcNote(v).text)} <Cite cite={rcNote(v).cite} url={rcNote(v).url} />
         </p>
       )}
-      {r.hours && !first && (
+      {hours && !first && (
         <p>
-          {nb(r.hours)} <Cite cite={HOURS} />
+          {nb(hours.text)} <Cite cite={hours.cite} />
         </p>
       )}
       {!v.assumed && <Applied v={v} />}
@@ -733,14 +773,13 @@ export function allFull() {
 const SAVED = 'saved';
 /* How a sheet closes once its entries are saved, so that it does not ask about them. */
 export const saved = () => window.__closeSheet(SAVED);
-/* A sheet that changes nothing until Save. Cancel, the cross, Escape, Back, a tap beside it and a swipe down leave the case as it was, and where something was entered they ask first. draft: the name of its draft, or a list of them. as: what Save would keep of the first one (store.js, isTouched). */
+/* A sheet that changes nothing until Save. Cancel, the cross, Escape, Back, a tap beside it and a swipe down leave the case as it was, and where something was entered they ask first. draft: the name of its draft, or a list of them. as: what Save would keep of the first one (store.js, isTouched). onSave can return what a screen reader says in place of “Saved for this case”. */
 export function DraftSheet({ title, sub, onClose, onSave, save = 'Save', draft, as, children, ready = true, wide }) {
   const drafts = [].concat(draft || []);
   const keep = () => {
     if (!allFull()) return;
-    if (drafts.length) saveDraft(drafts[0], onSave);
-    else onSave();
-    tell('Saved for this case');
+    const said = drafts.length ? saveDraft(drafts, onSave) : onSave();
+    tell(typeof said === 'string' ? said : 'Saved for this case');
     saved();
   };
   return (
@@ -773,8 +812,9 @@ export function DraftSheet({ title, sub, onClose, onSave, save = 'Save', draft, 
   );
 }
 /* Bottom sheet on a phone, centered panel on a tablet.
+   tables: it shows tables of several columns, so it may be wider on a large screen.
    guard: { holds, save, words } for a sheet that takes entries. While holds() is true no way out closes it at once: it says that something is not saved, and asks. save: what its own button does, where it can be pressed now. words: what that button says. */
-export function Sheet({ title, sub, onClose, children, wide, foot, guard }) {
+export function Sheet({ title, sub, onClose, children, wide, tables, foot, guard }) {
   /* WebKit does not focus a button that was tapped, so the last control pressed stands in for it. */
   const box = useRef(),
     body = useRef(),
@@ -894,7 +934,7 @@ export function Sheet({ title, sub, onClose, children, wide, foot, guard }) {
   return createPortal(
     <div class={'scrim' + (gone ? ' gone' : '')} onClick={e => e.target === e.currentTarget && leave()}>
       <section
-        class={'sheet' + (wide ? ' wide' : '')}
+        class={'sheet' + (wide ? ' wide' : '') + (tables ? ' tables' : '')}
         role="dialog"
         aria-modal="true"
         aria-label={title}

@@ -167,7 +167,8 @@ test('two crimes of violence in one episode after two strikes bring one 25-year 
   };
   const same = two(['A', 'A']);
   assert.deepEqual(both(same.maximum), ['50 years or more', '70 years or more']);
-  assert.deepEqual(both(same.minimum), ['25 years', '25 years']);
+  /* The minimum of the count without the term is open, § 9714(a)(2), so 25 one after another is a figure “or more”. */
+  assert.deepEqual(both(same.minimum), ['25 years', '25 years or more']);
   assert.match(same.maximum.once, /One criminal episode brings only one such term/);
   assert.doesNotMatch(same.maximum.once, /separate episodes/);
   const unknown = two(['', '']);

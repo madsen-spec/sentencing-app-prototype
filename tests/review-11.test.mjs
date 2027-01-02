@@ -937,7 +937,7 @@ test('the note on release stands wherever custody is in question, and not beside
   const has = (ids, prs) =>
     M.caseView(
       caseOf(
-        ids.map(id => charge(id)),
+        ids.map(id => (Array.isArray(id) ? charge(...id) : charge(id))),
         { prs, dates },
       ),
       /* The note is known by its accepted words, A06, since December 27, 2026. */
@@ -948,8 +948,15 @@ test('the note on release stands wherever custody is in question, and not beside
   assert.equal(has([430], '0'), true, 'a range of 1 to 4 months');
   assert.equal(has([982, 430], '0'), true, 'probation beside confinement');
   assert.equal(has([982], null), true, 'no prior record score, so no range');
-  /* A first DUI with refused testing: at least 72 consecutive hours, 75 Pa.C.S. § 3804(c)(1)(i). */
-  assert.equal(has([1944], '0'), true, 'a mandatory minimum in custody');
+  /* A first DUI with refused testing: at least 72 consecutive hours, 75 Pa.C.S. § 3804(c)(1)(i), once the test and the admission are entered. Custody stays in question while they are missing. A blood test without a
+     warrant leaves the 6 months of probation of § 3804(a)(1)(i). */
+  assert.equal(
+    has([[1944, { refusedTest: 'breath', refusedProof: 'admitted' }]], '0'),
+    true,
+    'a mandatory minimum in custody',
+  );
+  assert.equal(has([1944], '0'), true, 'a mandatory minimum that rests on a condition');
+  assert.equal(has([[1944, { refusedTest: 'none' }]], '0'), false, 'probation alone, § 3804(a)(1)');
 });
 
 /* ---- the guide ---- */

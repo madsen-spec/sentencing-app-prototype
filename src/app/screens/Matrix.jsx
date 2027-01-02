@@ -2,30 +2,44 @@ import { flushSync } from 'preact/compat';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { useStore, useHeld, set } from '../store.js';
 import { matrix } from '../data.js';
-import { laterSample, mattersOpen } from '../../engine/dui-after.mjs';
+import { laterSample } from '../../engine/dui-after.mjs';
 import {
   blankFactsOf,
   caseView,
   cellText,
   cellWords,
   charge,
+  chargesOf,
   hoursOf,
   HOURS,
+  CODE,
+  NEITHER,
+  isSource,
   nb,
+  assumes,
   noOffenseDay,
   openWords,
   plainText,
+  rangeAltName,
+  rangeAltText,
+  sourceOf,
+  twoScores,
 } from '../model.js';
+import { COUNTS_BAN } from '../../engine/prior.mjs';
 import { LEVELS, AGGMIT, LEVEL_CITE } from '../../data/text.js';
 import { AggMit, Cite, Dots, PrsStrip, Segmented, Sheet, Stamp, Whole } from '../ui.jsx';
+import { waitingFor, withoutOpen } from '../choice.js';
+import { openSplits } from '../merge.js';
+import { Choose } from './Settle.jsx';
 import { UnlistedScores } from './Unlisted.jsx';
 import { bring, tap } from '../platform.js';
 import { tight, useRoom, useTall } from '../room.js';
 import { nameCell, sayCell, whose } from '../spoken.js';
 
-const SCORES = [0, 1, 2, 3, 4];
-/* How the matrix is shown, and the cell chosen last with the case it was chosen in. A change of the case starts again at its first charge. */
-const kept = { of: '', at: null, form: null };
+const SCORES = [0, 1, 2, 3, 4],
+  low = t => t.charAt(0).toLowerCase() + t.slice(1);
+/* How the matrix is shown, and the cell chosen last with the case it was chosen in. by: the charge whose cell was chosen last. A change of the case starts again at its first charge. */
+const kept = { of: '', at: null, by: '', form: null };
 /* Second-degree murder by an adult: the row still prints life without parole, and Commonwealth v. Lee ended it as an automatic sentence. */
 const REVIEW = {
   row: 'Second-degree murder: not automatic. Individual review required.',
@@ -46,16 +60,34 @@ export function Matrix() {
     v = caseView(s.current),
     [cell, setCell] = useHeld('cell', null),
     [, again] = useState(0),
-    of = s.current.id + s.current.updated;
-  if (kept.of !== of) Object.assign(kept, { of, at: null });
-  const mine = v.views.filter(x => x.prs !== null && matrix.rows.some(r => r.ogs === x.row.ogs)),
+    /* A score that waits for a choice marks nothing, not even the place where the matrix opens (choice.js). */
+    score0 = withoutOpen(s.current).prs,
+    of = [s.current.id, s.current.updated, openSplits(s.current).length].join();
+  if (kept.of !== of) Object.assign(kept, { of, at: null, by: '' });
+  /* Every charge with the row it stands in. A line for which two official sources print a different score stands in two rows, each under the name of its source (engine/sources.mjs). */
+  /* A charge that waits for a choice about another figure has the same place in every way (choice.js). */
+  const views = v.views.map(x => (x.stands && x.stands.cell ? { ...x.stands.of, waits: x.wait } : x)),
+    mine = views
+      .filter(x => x.prs !== null)
+      .flatMap(x => [
+        { x, ogs: x.row.ogs, from: sourceOf(x), range: x.range },
+        ...(twoScores(x)
+          ? [{ x, ogs: x.row.codeOgs, from: ', ' + CODE, range: (x.ranges.find(isSource) || x).range }]
+          : []),
+      ])
+      .filter(m => matrix.rows.some(r => r.ogs === m.ogs)),
+    held = views.filter(x => x.wait).map(x => x.id),
     marks = {};
-  mine.forEach(x => (marks[x.row.ogs + '|' + x.prs] ||= []).push(x.id));
-  const [ogs, prs] = kept.at || (mine[0] ? [mine[0].row.ogs, +mine[0].prs] : ['', +(s.current.prs || 0)]),
+  mine.forEach(m => (marks[m.ogs + '|' + m.x.prs] ||= []).push(m.x.id + m.from.replace(/^, (.*)$/, ' ($1)')));
+  const [ogs, prs] = kept.at || (mine[0] ? [mine[0].ogs, +mine[0].x.prs] : ['', +(score0 || 0)]),
     /* In large type on a phone five columns do not fit, so there the matrix opens with one of them, as a list. */
     form = kept.form || (tight() ? 'one' : 'all'),
     shown = form === 'one' ? [prs] : SCORES,
-    none = !matrix.rows.some(r => r.ogs === ogs);
+    none = !matrix.rows.some(r => r.ogs === ogs),
+    here = mine.find(m => m.ogs === ogs && +m.x.prs === prs),
+    /* The way back from another cell: to the charge in the same row, because its scores are being compared, or to the one chosen last. */
+    back = !here && (mine.find(m => m.ogs === ogs) || mine.find(m => m.x.uid === kept.by) || mine[0]);
+  if (here) kept.by = here.x.uid;
   const go = (r, p) => {
     kept.at = [r, p];
     flushSync(() => again(n => n + 1));
@@ -121,7 +153,8 @@ export function Matrix() {
         {m && (
           <em>
             {form === 'one' && 'Charge '}
-            {m.join(', ')}
+            {/* A narrow cell has room for the number alone. Its spoken name and the line above the table have the source too. */}
+            {(form === 'one' ? m : m.map(t => t.replace(/ .*$/, ''))).join(', ')}
           </em>
         )}
       </button>
@@ -154,22 +187,29 @@ export function Matrix() {
         />
         {mine.length > 0 && (
           <div class="chips" role="group" aria-label="Go to a charge">
-            {mine.map(x => (
+            {mine.map(({ x, ogs: at, from }) => (
               <button
                 type="button"
                 class="chip"
-                aria-pressed={ogs === x.row.ogs && String(prs) === x.prs}
-                aria-label={`Charge ${x.id}, ${x.title[0]}, gravity score ${x.row.ogs}, prior record score ${x.prs}`}
+                aria-pressed={ogs === at && String(prs) === x.prs}
+                aria-label={`Charge ${x.id}, ${x.title[0]}, gravity score ${at}${from}, prior record score ${x.prs}`}
                 onClick={() => {
                   tap();
-                  go(x.row.ogs, +x.prs);
+                  go(at, +x.prs);
                   showCell();
                 }}
               >
                 Charge {x.id}
+                {from}
               </button>
             ))}
           </div>
+        )}
+        {mine.some(m => m.from) && <p class="foot">{NEITHER}</p>}
+        {held.length > 0 && (
+          <p class="foot">
+            {nb(v.waits(`where ${chargesOf(held)} stand${held.length > 1 ? '' : 's'}`))} <Choose />
+          </p>
         )}
       </div>
       {!none && (
@@ -184,26 +224,56 @@ export function Matrix() {
               : /RC/.test(matrix.rows.find(r => r.ogs === ogs).cells[prs].text) && 'check RC eligibility',
             /* A cell knows nothing of the charge that stands in it: what is still open about it, and where its own limit ends. */
             ...mine
-              .filter(x => x.row.ogs === ogs && +x.prs === prs)
-              .flatMap(x => {
+              .filter(m => m.ogs === ogs && +m.x.prs === prs)
+              .flatMap(({ x, range }, i, all) => {
+                if (x.waits) return [nb(`charge ${x.id}: ${x.waits}`)];
                 const open = [
-                  /* The entries on earlier DUI matters can leave open which line fits. */
-                  !x.uncounted.length && (openWords(x) || (mattersOpen(x.row) ? 'History open' : '')).toLowerCase(),
+                  !x.uncounted.length && openWords(x).toLowerCase(),
                   x.passed
                     ? `the day of the offense is after ${x.passed.what.join(' and ')}`
                     : noOffenseDay(x) && 'offense date not entered',
+                  /* It holds for every range of the charge in this line. */
+                  assumes(x),
                   laterSample(x.row) && 'later sample, check § 3802(g)',
                   x.outcome === 'unknown' && 'outcome not known',
                 ].filter(Boolean);
                 return [
+                  /* The cell is the one at the score as entered. A firearm charge can have another range because of the convictions in that score (engine/prior.mjs). */
+                  x.lead && nb(`charge ${x.id} ${low(rangeAltName(x.lead, x))}: ${rangeAltText(x.lead, x)}`),
+                  ...x.ranges
+                    .filter(b => b.id === COUNTS_BAN)
+                    .map(b => nb(`charge ${x.id} ${low(rangeAltName(b, x))}: ${rangeAltText(b, x)}`)),
                   x.uncounted.length > 0 &&
                     nb(`not counted on charge ${x.id}: ${x.uncounted.join(', ').toLowerCase()}`),
-                  open.length > 0 && nb(`charge ${x.id}: ${open.join(', ')}`),
-                  x.range && x.range.held && nb(`charge ${x.id} stops at its own limit: ${x.range.words}`),
+                  /* The line begins with the charge, so it is named again only beside another one. */
+                  open.length > 0 && nb((all.length > 1 ? `charge ${x.id}: ` : '') + open.join(', ')),
+                  range && range.held && nb(`charge ${x.id} stops at its own limit: ${range.words}`),
+                  x.range && x.range.rest && !x.range.held && nb(`charge ${x.id} has this range only ${x.range.rest}`),
                 ];
               }),
           ]}
-        />
+        >
+          {!here && !waitingFor(s.current, 'prs') && (back || score0 !== null) && (
+            <p class="mx-back">
+              {nb(score0 === null ? 'The case has no score yet' : `The case uses PRS ${score0}`)}
+              {back && back.x.prs !== score0 && nb(`, and charge ${back.x.id} has PRS ${back.x.prs}`)}.{' '}
+              {back && (
+                <button
+                  type="button"
+                  class="link"
+                  onClick={() => {
+                    tap();
+                    go(back.ogs, +back.x.prs);
+                    showCell();
+                    document.querySelector('.mx [aria-current]').focus({ preventScroll: true });
+                  }}
+                >
+                  Back to charge {back.x.id}
+                </button>
+              )}
+            </p>
+          )}
+        </Chosen>
       )}
       {form === 'one' ? (
         <>
@@ -289,14 +359,16 @@ export function Matrix() {
         the case stands there. <cite>{nb('204 Pa. Code §§ 303a.5(c)(2)(iii), 303a.14')}</cite>
       </p>
       <UnlistedScores />
-      {cell && <Cell c={cell} onClose={() => setCell(null)} />}
+      {/* The charges in it are the ones that the matrix marks now. */}
+      {cell && <Cell c={{ ...cell, ids: marks[cell.ogs + '|' + cell.prs] }} onClose={() => setCell(null)} />}
     </div>
   );
 }
 /* The chosen cell in words, above the table for as long as it is read: whose it is, its two scores, what the rule prints there, and what that does not settle [C08]. A cell is a place in a table and no finding that someone is eligible. */
-const Chosen = ({ list }) => (
+const Chosen = ({ list, children }) => (
   <div class="mx-at" ref={useTall('--at')}>
     <Dots as="p" list={list} />
+    {children}
   </div>
 );
 /* “4 to 7 months”: the printed range alone, in whole words. */

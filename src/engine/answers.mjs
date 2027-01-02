@@ -57,6 +57,20 @@ export const ANSWERS = {
           held: true,
         },
       };
+    /* The same while it is disputed whether an earlier conviction came from a separate criminal transaction. */
+    if (h.dispute && !h.can.length)
+      return {
+        answer: 'open',
+        status: 'review',
+        needs: 'the court decides which earlier convictions came from separate criminal transactions',
+        say: {
+          title: 'Repeat sexual offender: held back until a dispute is resolved',
+          text: 'It is disputed whether an earlier conviction came from a separate criminal transaction. Until the court decides that, no result under § 9718.2 is shown.',
+          duration: 'Held back',
+          held: true,
+          dispute: true,
+        },
+      };
     return h.can.length === 1 && !h.can[0]
       ? {
           answer: 'no',

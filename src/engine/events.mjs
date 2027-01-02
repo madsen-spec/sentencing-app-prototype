@@ -20,6 +20,8 @@ import { Limits, Totals } from './index.mjs';
 import { duiPair } from './notes.mjs';
 import { KEYS, established, sameFigures, sizeOf as sizeIn } from './scenarios.mjs';
 import { KIND, NTH, clash, eventOf, kindOf, relation, words } from './same-event.mjs';
+import { asGeneral, isOpen } from './refusal.mjs';
+import { hasTwoScores } from './sources.mjs';
 export { eventWord, relation } from './same-event.mjs';
 
 const MERGER = { cite: '42 Pa.C.S. § 9765', url: Limits.link('42', '9765') },
@@ -105,7 +107,9 @@ export function eventsOf(items) {
   return at;
 }
 
-/* Which of two counts for one act carries more, as totals.js weighs them: the longer maximum, the longer mandatory jail term, the higher lowest fine, the higher score. A crash crime comes before the driving in it. */
+/* Which of two counts for one act carries more, as totals.js weighs them: the longer maximum, the longer mandatory jail term, the higher lowest fine, the higher score. A crash crime comes before the driving in it.
+   Where two official sources print a different score for a line (sources.mjs), both count alike, so that neither is adopted for the order either.
+   Of two that weigh the same, the one whose figures wait for what a refused test proves (refusal.mjs) comes last: the figures of the other one stand whatever is proved. */
 const weight = ({ x }) => {
   const i = x.info,
     f = i.minimum.fixed,
@@ -115,14 +119,14 @@ const weight = ({ x }) => {
     i.limit.life ? 1e6 : i.limit.months || 0,
     jail ? Limits.inMonths(jail) : 0,
     pay ? pay.low : 0,
-    parseFloat(x.row.ogs) || 0,
+    [x.row.ogs, x.row.codeOgs || x.row.ogs].reduce((n, t) => n + (parseFloat(t) || 0), 0),
   ];
 };
 const heaviest = (a, b) => {
   const p = weight(a),
     q = weight(b),
     i = p.findIndex((n, k) => n !== q[k]);
-  return !!b.k.whole - !!a.k.whole || (i < 0 ? 0 : q[i] - p[i]);
+  return !!b.k.whole - !!a.k.whole || (i < 0 ? isOpen(a.x.row) - isOpen(b.x.row) : q[i] - p[i]);
 };
 /* The gravest count of an event, and events by it, the gravest first. Between two that weigh the same, the line and then the letter decide, and never which of them was entered first. */
 const leadOf = l => [...l].sort(heaviest)[0],
@@ -178,6 +182,15 @@ const own = z => z.x.outcome === 'own',
   named = g => g.all.filter(z => !g.loose.includes(z)),
   first = (g, as = z => z) => [...usual(named(g).map(as)), ...g.loose.map(as)],
   together = how => g => g.hosts ? first(g) : how(g.all),
+  /* One sentence leads for the whole group, and the open pairs in it are all ones that the lawyer has to confirm (DUI_PAIRS). */
+  toConfirm = g => {
+    const [lead, ...rest] = first(g),
+      open = g.all
+        .filter(z => z !== lead)
+        .map(z => pairOf(lead, z))
+        .filter(p => p.open);
+    return !rest.length && open.length > 0 && open.every(p => p.confirm);
+  },
   idsIn = l => l.map(z => z.x.id);
 
 /* The line for the same offense after more earlier ones, such as the third-offense line for a second. The last line of a series stands for every later one, and then nothing changes. */
@@ -291,6 +304,7 @@ function twinsOf(plan) {
           counted,
           own: own(z),
           open: pair.open,
+          confirm: !!pair.confirm,
           known: sure,
           cite: pair.cite,
           url: pair.url,
@@ -303,6 +317,8 @@ function twinsOf(plan) {
             ? `Counted with a sentence of its own until you say whether both came from one ${event}.`
             : counted
             ? `Same ${event} as charge ${w.x.id}. That alone does not decide merger, so both are counted.`
+            : pair.confirm
+            ? `Same ${event} as charge ${w.x.id}. Counted as one sentence. Confirm that the two merge.`
             : `Same ${event} as charge ${w.x.id}${
                 pair.open
                   ? '. Whether the two merge is not settled.'
@@ -324,9 +340,9 @@ function twinsOf(plan) {
               )} came from one ${event}. ${SAME_INCIDENT} The totals count a sentence on each and also show one sentence for both.`
             : !pair.open
             ? law
-            : `${cap(
-                both,
-              )} came from one ${event}. Whether they merge is not settled. The totals count one sentence and also show one on each.`,
+            : `${cap(both)} came from one ${event}. ${
+                pair.confirm ? 'Confirm that they merge.' : 'Whether they merge is not settled.'
+              } The totals count one sentence and also show one on each.`,
           asked: `Whether ${both} came from one ${event} was not entered. ${then}`,
         });
       }
@@ -438,6 +454,7 @@ function driveNotes(plan, later, told) {
 export function arrange(items, later = () => true) {
   const on = items.filter(x => x.can),
     plan = planOf(on),
+    byOrder = new Map(),
     /* With the counts that are held back. They have no figures, and what is open about them and the others is said all the same. */
     withHeld = items.some(x => x.held) ? planOf(items.filter(x => x.can || x.held)) : plan,
     numbers = numberNotes(withHeld),
@@ -478,20 +495,33 @@ export function arrange(items, later = () => true) {
           : [],
       ),
     ),
-    results: raise => resultsOf({ items, on, plan, count, raise }),
+    /* The counts that carry a sentence in one of the results for a refused test (refusal.mjs, refusalResults; id: which of them), or null where they are the same ones. With the general impairment line in its place such a count weighs less, and another count of the same drive can then be the graver one. */
+    refused: id => {
+      const has = x => (x.info.branches || []).some(b => b.id === id),
+        set = arrange(
+          items.map(x => (has(x) ? asGeneral(x) : x)),
+          later,
+        ).base;
+      return sameSet(set, count(first)) ? null : set;
+    },
+    results: raise => resultsOf({ items, on, plan, count, raise, byOrder }),
+    /* The figures of every order of DUIs sentenced on one day that results() worked out, under the name of the order, also of one that no result shows by itself. null for an order that changes no line. A total for the other reading of a refusal finds the same order here (refusal.mjs, conditional). */
+    byOrder,
   };
 }
 const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
 
-function resultsOf({ items, on, plan, count, raise }) {
+function resultsOf({ items, on, plan, count, raise, byOrder }) {
   const out = [],
     /* What the answers or a ruling establish on a count stays with it, however the counts are arranged. */
     run = (set, swap = new Map()) => established(items.map(x => ({ ...(swap.get(x.id) || x), choice: set.has(x.id) }))),
     ordinary = run(count(first)),
     /* The lowest and the highest maximum, mandatory jail term and guideline range of one arrangement, one after another and at the same time, to tell the lowest from the highest. */
     sizeOf = (set, swap) => sizeIn(items.map(x => ({ ...(swap.get(x.id) || x), choice: set.has(x.id) }))),
-    add = ({ set, figures, ...o }) =>
+    add = ({ set, figures, swap = new Map(), ...o }) =>
       out.push({
+        /* It counts a line with two printed scores, also where the first arrangement does not (sources.mjs). */
+        two: items.some(x => set.has(x.id) && hasTwoScores((swap.get(x.id) || x).row)),
         status: 'open',
         charges: '',
         section: '',
@@ -538,7 +568,9 @@ function resultsOf({ items, on, plan, count, raise }) {
                 first(g).length > 1
                   ? 'Counts a separate sentence on each of ' + names(idsIn(first(g)))
                   : 'Counts one sentence for ' + all(g)
-              }, from one ${word(g.all)}. Whether they merge is not settled.`,
+              }, from one ${word(g.all)}. ${
+                toConfirm(g) ? 'Confirm that they merge.' : 'Whether they merge is not settled.'
+              }`,
         )
         .join(' '),
       tried = [base],
@@ -643,7 +675,7 @@ function resultsOf({ items, on, plan, count, raise }) {
         if: x.told.map(t => t.if).join(', or '),
       }),
     );
-    if (p.kind === 'dui' && raise) sameDay({ p, count, raise, run, sizeOf, add, says });
+    if (p.kind === 'dui' && raise) sameDay({ p, count, raise, run, sizeOf, add, says, byOrder });
   }
   /* A count whose outcome nobody entered may end without a conviction. */
   const maybe = on.filter(x => x.outcome === 'unknown'),
@@ -680,7 +712,7 @@ function ends(l) {
   }
   return l.filter(t => out.includes(t));
 }
-function sameDay({ p, count, raise, run, sizeOf, add, says }) {
+function sameDay({ p, count, raise, run, sizeOf, add, says, byOrder }) {
   const drives = p.groups
       .flatMap(g => [named(g), ...g.loose.map(z => [z])])
       .filter(l => l.length && !l.some(z => z.k.whole))
@@ -712,13 +744,19 @@ function sameDay({ p, count, raise, run, sizeOf, add, says }) {
               changed = changed || x.row.entry !== z.x.row.entry;
             }),
           );
+          /* The order is part of the name. Which orders are shown can change with the score, and the sheet on another score sets the figures of one order beside each other. */
+          const id = `dui-day-${nth}-${order.map(d => idsIn(d.all).join('+')).join('-')}`;
+          byOrder.set(id, null);
           if (!changed) return null;
           const as = z => (swap.has(z.x.id) ? { ...z, x: swap.get(z.x.id) } : z),
             set = count(g => first(g, as), p);
           return {
+            id,
             order: order.map(d => idsIn(d.all)),
             raised: [...swap.values()].map(x => ({ id: x.id, row: x.row })),
             figures: run(set, swap),
+            set,
+            swap,
             size: many ? sizeOf(set, swap) : [],
           };
         })
@@ -744,23 +782,27 @@ function sameDay({ p, count, raise, run, sizeOf, add, says }) {
               : ' and mandatory jail term'
           } are shown. Another order can give other figures.`,
       ].filter(Boolean);
-    kept.forEach(({ order, raised, figures }) => {
+    worked.forEach(t => byOrder.set(t.id, t.figures));
+    kept.forEach(({ id, order, raised, figures, set, swap }) => {
       const [first, ...rest] = order,
         next = rest.flat(),
         start = open ? `${whole} came from separate drives, ` : '',
         /* “charge 3 first, then charge 2, then charge 1” */
         turns = order.map((ids, k) => names(ids) + (k ? '' : ' first')).join(', then ');
       add({
-        /* The order is part of the name. Which orders are shown can change with the score, and the sheet on another score sets the figures of one order beside each other. */
-        id: `dui-day-${nth}-${order.map(ids => ids.join('+')).join('-')}`,
+        id,
         family: 'sameday',
         ids: sorted(order.flat()),
         raised,
         alike,
+        /* Every order that this result stands for. */
+        orders: alike ? worked.map(w => w.id) : [id],
         /* What each order raises, where they all come to the same figures and are told once. */
         ...(alike && { drives: order.length, each: worked.map(w => w.raised) }),
         some: many && !alike,
         figures,
+        set,
+        swap,
         named: many
           ? alike
             ? `With each of ${whole} as an earlier offense for the next`

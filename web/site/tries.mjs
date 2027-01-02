@@ -57,7 +57,7 @@ export default [
   {
     id: 'report',
     title: 'Save a report',
-    text: 'In Case, under <strong>Reports</strong>, choose <strong>Client summary</strong> and look through the preview. Then choose <strong>Save test PDF</strong> and open the file. It goes to your downloads. Do not give it to a client.',
+    text: 'In Case, open <strong>Dates and earlier convictions</strong>, enter a day of the offense and choose <strong>Save</strong>. Then, under <strong>Reports</strong>, choose <strong>Client summary</strong> and look through the preview. Then choose <strong>Save test PDF</strong> and open the file. It goes to your downloads. Do not give it to a client.',
     ask: 'Did the preview show what you would check, and would a client understand the PDF?',
   },
   {

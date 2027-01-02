@@ -165,7 +165,7 @@ const cell = D.guide.find(x => x.id === 'cell'),
   RANGE_WORDS = [
     cell.body.find(t => /symbol </.test(t)),
     ...cell.bullets.filter(t => /^(RS|P|RC|SL): /.test(t)),
-    'LWOP: life without parole. A plus sign means at least. Months are written mo where days (d), hours (h) or years (y) stand beside them. In the gravity score column, the scores that begin with G or H are for murder.',
+    'LWOP: life without parole. A plus sign means at least. A number without a unit means months. Where a range uses days, hours or years, the word stands beside the number. In the gravity score column, the scores that begin with G or H are for murder.',
   ].join(' ');
 await server.close();
 
@@ -276,6 +276,8 @@ const picture = (s, f, i) =>
     SHORT,
     '',
     cases.figures,
+    '',
+    'Where an example names no day of the offense, its page says which days the figures assume.',
     '',
     '## Every area',
     '',
@@ -526,7 +528,9 @@ put(
       '',
       '## The rules, page by page',
       '',
-      ...rules.pages.map(p => `- [${p.title}](@/review/rules/${p.id}/index.txt): ${p.count} rules`),
+      ...rules.pages.map(
+        p => `- [${p.title}](@/review/rules/${p.id}/index.txt): ${p.count} ${p.count === 1 ? 'rule' : 'rules'}`,
+      ),
       '',
       '## Data',
       '',

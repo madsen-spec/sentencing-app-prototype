@@ -7,6 +7,7 @@ import { bothScores, other } from '../engine/scenarios.mjs';
 import { clauseHolds, subjectOf } from '../engine/consequences.mjs';
 import { EXHAUST } from '../engine/fines.mjs';
 import { figureSources } from '../engine/notes.mjs';
+import { conditionOf, isOpen, splitIf } from '../engine/refusal.mjs';
 import { idOf } from '../engine/registry.mjs';
 import { checked, rules } from './data.js';
 
@@ -195,7 +196,7 @@ function reasons(v) {
 export function outcome(v) {
   const i = v.info,
     e = v.row.entry,
-    fine = fineOf(v.fine),
+    fine = fineOf(splitIf(v.fine)[0]),
     conditional = conditionalOf(v),
     r = rangeOf(i.range),
     { rules: on, out } = reasons(v);
@@ -212,6 +213,8 @@ export function outcome(v) {
       maximum: maximumOf(i.limit),
       minimum: minimumOf(i.minimum.fixed) || null,
       fine,
+      /* While nobody has settled what a refused test proves, the range, the minimum and the fine above hold only on this condition. The result without it stands with the conditional ones. */
+      ...(isOpen(v.row) && { only: conditionOf([v]) }),
       ...(i.minimum.stack && { order: orderOf(i.minimum.stack) }),
       sources: figureSources(v.row, i).map(x => x.cite),
       conditional,
