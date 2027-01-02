@@ -1,9 +1,10 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 1 of the repair list of December 26, 2026 [D01, R09]. A saved ruling stays in sight whatever is answered above it, the form says what does not fit, and nothing is cleared without being asked. */
-import { charge, demo, discard, seed, kept } from './kit.mjs';
+import { AGG, DUI, RETAIL, charge, demo, discard, seed, kept } from './kit.mjs';
+import { LABEL, until } from './windows.mjs';
 const LISTED = 266, // § 3124.2(a.1), F-3
   OTHER = 202; // § 2904(a) where the person is a parent or guardian: not a listed offense
-export default ({ test, open, tab, assert, close }) => {
+export default ({ test, open, tab, url, assert, close }) => {
   const flat = t => t.replace(/[\u200b\u2060]/g, '').replace(/[\u00a0\s]+/g, ' '),
     main = async p => flat(await p.locator('main').innerText()),
     sheet = async p => {
@@ -150,6 +151,153 @@ export default ({ test, open, tab, assert, close }) => {
     await again.getByRole('switch').nth(0).check();
     assert.match(flat(await s.locator('.notice.stop').innerText()), /do not allow that many.*charge 1/);
     await close(p);
+  });
+
+  /* ---- two windows of one case ---- */
+  const pair = async (o, day) => {
+      const a = await open('phone', { day });
+      await seed(a, demo({ charges: [charge('a1', AGG), charge('a2', DUI), charge('a3', RETAIL)], ...o }));
+      const b = await a.context().newPage();
+      b.setDefaultTimeout(9000);
+      await b.goto(url);
+      await b.waitForSelector('.tabs');
+      await tab(a, 'Case');
+      await tab(b, 'Case');
+      return [a, b];
+    },
+    GONE = () => /^A charge was removed in another window\.$/.test(document.querySelector('.toast')?.innerText.trim());
+  test('two windows: where two entries wait for a choice, the one made here has the time when it was saved', async () => {
+    const [a, b] = await pair({ updated: new Date('2026-12-30T15:12').getTime() }, '2026-12-31'),
+      at = t => a.clock.setFixedTime(new Date('2026-12-31T' + t)),
+      day = (p, t) => p.locator('.sheet input[type=date]').first().fill(t),
+      press = p => p.locator('.sheet').getByRole('button', { name: 'Save' }).click();
+    /* B has saved the case before, and its sheet stands open with an entry while A saves. */
+    await b.locator(LABEL).fill('DEMO B');
+    await until(a, l => document.querySelector(l).value === 'DEMO B', LABEL);
+    await sheet(b);
+    await day(b, '2026-03-02');
+    await at('19:31');
+    await sheet(a);
+    await day(a, '2026-03-01');
+    await press(a);
+    await until(b, () => JSON.parse(localStorage['colloquy2.current']).dates?.offense === '2026-03-01');
+    await b.waitForTimeout(300);
+    await at('19:45');
+    await press(b);
+    await b.waitForSelector('.sheet .picks');
+    const said = flat(await b.locator('.sheet').innerText());
+    assert.match(said, /March 1, 2026 Another window, 7:31:00 PM/);
+    assert.match(said, /March 2, 2026 This window, 7:45:00 PM/);
+    await b.close();
+    await close(a);
+  });
+  test('two windows: an offer that the other one removes or replaces takes its rows with it, and this is said', async () => {
+    const three = () => [charge('a1', AGG), charge('a2', DUI), charge('a3', RETAIL)],
+      [a, b] = await pair({ charges: three(), offer: three().map(c => ({ ...c, uid: 'b' + c.uid })), side: 'offer' }),
+      word = t => a.waitForFunction(t => document.querySelector('.toast')?.innerText.trim() === t, t),
+      remove = async () => {
+        await b.locator('.case button.row', { hasText: 'What the offer changes' }).click();
+        await b.locator('.sheet button', { hasText: 'Remove the offer' }).click();
+        await b.waitForSelector('.sheet', { state: 'detached' });
+      },
+      again = () => b.locator('.case button', { hasText: 'Compare with an offer' }).first().click();
+    await a.locator('[data-id=out-ba2]').click();
+    assert.equal(await a.locator('.taken-out').count(), 1);
+    await b.waitForFunction(() => document.querySelectorAll('.case .line').length === 2);
+    await remove();
+    await word('The offer was removed in another window.');
+    await again();
+    await a.waitForFunction(() => document.querySelectorAll('.case .line').length === 3);
+    assert.equal(await a.locator('.taken-out').count(), 0);
+    /* Court view changes to the charges as filed, and says why. */
+    await a
+      .locator('[role=radiogroup] [role=radio]', { hasText: /^Offer/ })
+      .first()
+      .click();
+    await a.locator('[data-id=court]').click();
+    await a.waitForSelector('.court');
+    await remove();
+    await word('The offer was removed in another window.');
+    await b.close();
+    await close(a);
+  });
+  test('two windows: a case that the other one deletes takes its open sheet with it', async () => {
+    const [a, b] = await pair({ profile: { noncitizen: true } });
+    await a.locator('.case button.row', { hasText: 'Immigration' }).first().click();
+    await a.waitForSelector('.sheet');
+    await b.locator('.keeps .chip', { hasText: 'Clear' }).click();
+    await b.locator('.keeps .chip', { hasText: 'Delete' }).click();
+    await a.waitForSelector('.keeps[data-kept=empty]');
+    await a.waitForSelector('.sheet', { state: 'detached' });
+    await b.close();
+    await close(a);
+  });
+  test('two windows: a case that the other one deletes leaves no line about saved answers behind', async () => {
+    const [a, b] = await pair();
+    await a.locator('[data-id=about]').click();
+    await a.locator('.sheet [data-id=ask-gun]').getByRole('radio', { name: 'Yes', exact: true }).click();
+    await save(a, a.locator('.sheet'));
+    assert.equal(await a.locator('.saved-line').count(), 1);
+    await b.waitForTimeout(400);
+    await b.locator('.keeps .chip', { hasText: 'Clear' }).click();
+    await b.locator('.keeps .chip', { hasText: 'Delete' }).click();
+    await a.waitForSelector('.keeps[data-kept=empty]');
+    assert.equal(await a.locator('.saved-line').count(), 0);
+    await b.close();
+    await close(a);
+  });
+  test('two windows: what was open about a charge that the other one removes closes with a word, and does not open again by itself', async () => {
+    const [a, b] = await pair(),
+      lines = n => a.waitForFunction(n => document.querySelectorAll('.case .line').length === n, n),
+      takeOut = async n => {
+        await b.locator('.case .rows .add.danger').nth(n).click();
+        await a.waitForFunction(GONE);
+      },
+      putBack = async () => {
+        await b.locator('.taken-out .undo').first().click();
+        await lines(3);
+        await a.waitForTimeout(200);
+      };
+    await b.locator('[data-id=edit-rows]').click();
+    /* The sheet about how it ended, with an answer that is not saved. */
+    const door = a.locator('.case .line [data-outcome]').nth(1);
+    await door.click();
+    await a
+      .locator('.sheet')
+      .getByRole('radio', { name: /^Withdrawn/ })
+      .check();
+    await takeOut(1);
+    assert.equal(await a.locator('.sheet').count(), 0);
+    await putBack();
+    assert.equal(await a.locator('.sheet').count(), 0, 'the sheet opened by itself');
+    await door.click();
+    assert.equal(
+      await a
+        .locator('.sheet')
+        .getByRole('radio', { name: /^Withdrawn/ })
+        .isChecked(),
+      false,
+    );
+    await a.keyboard.press('Escape');
+    await a.waitForSelector('.sheet', { state: 'detached' });
+    /* Its page. */
+    await a.locator('.case .line-main').nth(1).click();
+    await a.waitForSelector('.detail');
+    await takeOut(1);
+    await a.waitForSelector('.detail', { state: 'detached' });
+    await putBack();
+    assert.equal(await a.locator('.detail').count(), 0, 'the page opened by itself');
+    /* Court view, which ends with the last charge. */
+    await a.locator('[data-id=court]').click();
+    await a.waitForSelector('.court');
+    await takeOut(0);
+    assert.equal(await a.locator('.court').count(), 1);
+    await takeOut(0);
+    await takeOut(0);
+    await a.waitForSelector('.court', { state: 'detached' });
+    assert.ok(await a.evaluate(GONE));
+    await b.close();
+    await close(a);
   });
   test('D01 a charge that is not listed has no notice and no question, beside one that has', async () => {
     const p = await start({

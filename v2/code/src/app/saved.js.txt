@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A saved case and the version of the law it was worked out with.
    Each count is stored with the permanent record of its line (registry.mjs), and the case with the version of the rules and the figures it showed. When a later version opens it, nothing is worked out anew in silence:
      a line with new words or a new score keeps its count, and the old figures stand beside the new ones until someone has looked at them;
@@ -10,12 +10,31 @@ import { entry, ownKnown } from '../engine/index.mjs';
 import { ownId } from '../engine/unlisted.mjs';
 import { stamp as clockAt } from '../engine/calendar.mjs';
 import { plansApart } from '../engine/duties.mjs';
-import { cautionOf } from '../engine/scenarios.mjs';
+import { EXCLUDED } from '../engine/prior.mjs';
+import { cautionOf, eachOnce, sinceOf, withoutSince } from '../engine/scenarios.mjs';
+import { CORRECTION, IN_CODE } from '../engine/sources.mjs';
 import { risksOf } from '../engine/risks.mjs';
 import registry from '../data/registry.json';
 import { checked } from './data.js';
-import { byArea, cap, caseView, lineName, linesOf, maxLine, nameOf, rangeLine } from './model.js';
-import { isClosed } from './currency.js';
+import {
+  NEITHER,
+  aboutOf,
+  assumedWords,
+  byArea,
+  cap,
+  caseView,
+  charge,
+  chargesOf,
+  codeLine,
+  isSource,
+  lineName,
+  linesOf,
+  maxLine,
+  nameOf,
+  rangeLine,
+  rangesLine,
+} from './model.js';
+import { isClosed, wrongDay } from './currency.js';
 import { outcome } from './outcome.js';
 import { print, renew } from './checks.js';
 import { isOut } from './counts.js';
@@ -182,10 +201,32 @@ const span = t =>
     (String(t || '').match(/\d[\d,.]*|life|year|month|day|hour|\bRS\b|\bno(?:ne|t)?\b/gi) || [])
       .join(' ')
       .toLowerCase();
+/* A total that is only a floor is another figure than the same one without “or more.” The prints of a charge are kept with the case and compared as they are, so this is for the totals alone. */
+const totalOf = t => numbers(String(t || '').replace(/\bor more\b/g, 'or 0'));
 const MERGER = 'merger-general depends';
+/* The other printed score of a line turns on no fact, and its range stands beside the first one. */
+const waitsOf = o => o.conditional.filter(k => k.id !== IN_CODE),
+  /* The results that turn on a fact, each in a sentence. x: the charge. A result of a later law says from which day on it is there, unless its condition does. */
+  dependsLine = (x, waits) =>
+    waits
+      .map(k => {
+        const figures = [
+            k.minimum && 'at least ' + span(k.minimum),
+            k.maximum && (k.maximum.orMore ? `a maximum of ${span(k.maximum)} or more` : 'at most ' + span(k.maximum)),
+          ].filter(Boolean),
+          since = sinceOf(x.info.branches.find(b => b.id === k.id) || {});
+        /* A result that is held back says so in sentences of its own and has no figure to name. */
+        return !figures.length && /\.$/.test(k.when)
+          ? cap(k.when).slice(0, -1)
+          : `${
+              !/^[a-z§]/.test(k.when) ? k.when : `${k.status === 'found' ? 'The court ruled that' : 'If'} ${k.when}`
+            }: ${figures.join(', ') || 'another result'}${since && !k.when.includes(since) ? `, for an ${since}` : ''}`;
+      })
+      .join('. ');
 /* What the app shows for one side: in the words on the screen, and beside each a print of the figure itself, so that new words alone are not taken for a new figure. */
 function figuresOf(c, side) {
-  const v = caseView(c, side),
+  /* An open choice holds figures back on the screen alone (choice.js). What the store keeps to compare versions of the rules are the figures of the case as it stands. */
+  const v = caseView({ ...c, split: undefined }, side),
     ids = v.consequences.map(m => m.rule.id + ' ' + m.status),
     merged = v.notes.filter(n => n.merged);
   return {
@@ -193,44 +234,35 @@ function figuresOf(c, side) {
       const o = outcome(x),
         { printed, source, aggravated, mitigated, ...range } = o.range || {},
         { source: at, ...minimum } = o.minimum || {},
+        waits = waitsOf(o),
         says = {
           grade: o.grade,
           gravity: String(x.row.ogs ?? ''),
           prior: x.prs ?? 'not set',
-          range: rangeLine(x),
+          range: rangesLine(x),
           aggravated: x.agg || '',
           mitigated: x.mit || '',
           maximum: maxLine(x),
           minimum: minimumOf(x.min),
-          depends: o.conditional
-            .map(k => {
-              const figures = [
-                k.minimum && 'at least ' + span(k.minimum),
-                k.maximum &&
-                  (k.maximum.orMore ? `a maximum of ${span(k.maximum)} or more` : 'at most ' + span(k.maximum)),
-              ].filter(Boolean);
-              /* A result that is held back says so in sentences of its own and has no figure to name. */
-              return !figures.length && /\.$/.test(k.when)
-                ? cap(k.when).slice(0, -1)
-                : `${
-                    !/^[a-z]/.test(k.when)
-                      ? k.when
-                      : `${k.status === 'found' ? 'The court ruled that' : 'If'} ${k.when}`
-                  }: ${figures.join(', ') || 'another result'}`;
-            })
-            .join('. '),
+          depends: dependsLine(x, waits),
           fine: x.fine || '',
         },
         figures = {
           grade: o.grade,
           gravity: says.gravity,
           prior: says.prior,
-          range,
-          aggravated: numbers(aggravated),
-          mitigated: numbers(mitigated),
+          /* The range in front can leave out a conviction that the score as entered still counts (model.js, rangesInView). An older version led with the other one. A second printed score that gives another range is new too for a case that an older version stored with one range (engine/sources.mjs). */
+          range: x.lead
+            ? { ...range, without: x.lead.ends || [{ prs: x.lead.prs }] }
+            : [rangeLine(x), ''].includes(codeLine(x))
+            ? range
+            : { ...range, code: numbers(codeLine(x)) },
+          aggravated: numbers(x.lead ? x.agg : aggravated),
+          mitigated: numbers(x.lead ? x.mit : mitigated),
           maximum: o.maximum,
           minimum,
-          depends: o.conditional.map(k => [k.id, k.status, k.minimum, k.maximum, k.mayAlso]),
+          /* The same result had the name of its question before. */
+          depends: waits.map(k => [k.id === EXCLUDED ? 'outRaiser' : k.id, k.status, k.minimum, k.maximum, k.mayAlso]),
           fine: o.fine,
         };
       /* The day of the offense can put a count outside the app (currency.js). An empty figure would read as “none.” */
@@ -252,7 +284,7 @@ function figuresOf(c, side) {
       linesOf(row).map(r => [
         r.name,
         r.both || (r.together === r.apart ? r.together : `${r.together} concurrent, ${r.apart} consecutive`),
-        cautionOf(r) || '',
+        isSource(r) ? NEITHER : cautionOf(r) || '',
         row.key + (r.alt ? '+' : ''),
       ]),
     ),
@@ -267,9 +299,13 @@ function figuresOf(c, side) {
 /* It goes through the store, so it holds nothing that JSON would drop. */
 export const shownBy = c =>
   JSON.parse(JSON.stringify({ charged: figuresOf(c, 'charged'), ...(c.offer && { offer: figuresOf(c, 'offer') }) }));
-/* The minimum that a court has ruled on stands in the words alone. Its print holds only what the statute fixes for the charge, so the figure in the words counts too. */
-const figureDiffers = (a, b, k) =>
-    a.prints[k] !== b.prints[k] || (k === 'minimum' && numbers(a.says[k]) !== numbers(b.says[k])),
+/* The minimum that a court has ruled on stands in the words alone. Its print holds only what the statute fixes for the charge, so the figure in the words counts too.
+   The print of the range holds its months, so whether probation with restrictive conditions ("RC") is open is read from the words as well. */
+const withRC = says => /\bRC\b/.test(says),
+  figureDiffers = (a, b, k) =>
+    a.prints[k] !== b.prints[k] ||
+    (k === 'minimum' && numbers(a.says[k]) !== numbers(b.says[k])) ||
+    (k === 'range' && withRC(a.says[k]) !== withRC(b.says[k])),
   countsDiffer = (a, b) => !b || a.counted !== b.counted || Object.keys(SAYS).some(k => figureDiffers(a, b, k)),
   sameRules = (a, b) => a.rules === b.rules || (!!b.withMerger && a.rules === b.withMerger),
   /* What nobody was told before: a merged charge that ranks above the ones in the totals. */
@@ -286,7 +322,7 @@ const figureDiffers = (a, b, k) =>
       ),
     ) ||
     a.totals.length !== b.totals.length ||
-    a.totals.some((x, i) => numbers(x[1]) !== numbers(b.totals[i][1]));
+    a.totals.some((x, i) => totalOf(x[1]) !== totalOf(b.totals[i][1]));
 const differ = (then, now) => Object.keys(then).some(k => sideDiffers(then[k], now[k]));
 
 /* ---- what an earlier version showed ---- */
@@ -360,14 +396,16 @@ const HEADS = [
 /* The charges that a row names in parentheses. */
 const NAMED = /\(charges? ([\dand, ]+), (?=§)/g;
 /* The rows of the totals of two versions that belong together. One result has a row of the same name under each figure that it changes, so the name alone does not find it. Older versions stored a row without its figure. Then the rows of one name go together in their order, and where one side has fewer of them, the ones that read the same go first.
-   A row that is left can name fewer charges or more than before, because one of them was marked as merged or is held back. It goes with a row of the same name that shares a charge with it. → [[was, is]], either of them can be missing */
+   A row that is left can name fewer charges or more than before, because one of them was marked as merged or is held back. It goes with a row of the same name that shares a charge with it.
+   One drive brings one sentence, and another count of it can be the one that carries it now. Then a row for the count before goes with the same row for the count now. → [[was, is]], either of them can be missing */
 function pairedRows(was, is) {
   const keyed = was.totals.every(x => x[3]),
     rowsOf = side =>
       side.totals.map(x => {
         const head = headOf(x),
           key = keyed ? x[3] + ' ' : '',
-          name = rowName(side, x[0]),
+          /* A result that leads names the source of its score only since a line can have two printed ones (engine/sources.mjs). */
+          name = rowName(side, withoutSince(x[0])).replace(', ' + CORRECTION, ''),
           ids = [...name.matchAll(NAMED)].flatMap(m => m[1].match(/\d+/g));
         return {
           x,
@@ -391,10 +429,93 @@ function pairedRows(was, is) {
         .filter(o => uneven.has(o[by]))
         .forEach(o => (o.now = take(q => mate(o)(q) && numbers(q.x[1]) === numbers(o.x[1]))));
       left.filter(o => !o.now).forEach(o => (o.now = take(mate(o))));
-    };
+    },
+    /* The counts of the totals of one version that the other one leaves out though it has their figures. */
+    only = (side, other) =>
+      side.counts
+        .filter(k => k.counted && other.counts.some(q => q.uid === k.uid && !q.counted && !q.closed))
+        .map(k => String(k.id)),
+    [gone, come] = [only(was, is), only(is, was)];
   pair('at');
   pair('bare', (o, q) => o.ids.some(id => q.ids.includes(id)));
+  if (gone.length && come.length) pair('bare', (o, q) => o.ids.join() === gone.join() && q.ids.join() === come.join());
   return [...old.map(o => [o.x, o.now]), ...rest.map(q => [null, q.x])];
+}
+/* ---- the day that earlier figures rest on ---- */
+/* What the earlier figures of a charge without a day take for granted, in the words that stand beside the figures of this version (assumedWords, model.js). A count that needs a person first is no known line, so it has the general ones.
+   Where the line fits the earlier matters on no day at all, this version shows no figure (misfit.js), and the earlier ones were right for no offense. */
+function assumedOn(stored, x) {
+  const all = l => l.map(unpackOne).filter(Boolean),
+    one = unpackOne(x);
+  if (!one) return { assumes: assumedWords({}) };
+  const c = { ...stored, charges: all(stored.charges), offer: all(stored.offer) },
+    v = charge(one, stored.prs ?? null, 1, aboutOf(c, stored.offer.includes(x) ? 'offer' : 'charged')),
+    none = v.row.none;
+  return {
+    assumes: none && none.never ? `no offense ${none.never} fits these figures` : assumedWords(v.row),
+    later: isClosed(v) ? [] : [maxLine(v), dependsLine(v, waitsOf(outcome(v)))].flatMap(laterIn),
+  };
+}
+/* An earlier version printed “or 7 under §§ 3803, 3804” without the day from which on that figure is there. Beside the days that the figures assume that would not be true, so it gets the day that this version prints with the same words. */
+const LATER = /,? for an offense on or after [A-Z][a-z]+ \d+, \d{4}/,
+  PIECES = /(\. (?=[A-Z])|, or (?=\d|life))/;
+const laterIn = words =>
+  words
+    .split(PIECES)
+    .filter(t => LATER.test(t))
+    .map(t => [t.replace(LATER, ''), t]);
+/* One line of earlier figures as it stands on the page. day: what dayBehind() says about its charge. */
+export const withLater = (words, { later = [] }) =>
+  later.length && words
+    ? String(words)
+        .split(PIECES)
+        .map(t => (later.find(([bare]) => bare === t) || [t, t])[1])
+        .join('')
+    : words;
+const WRONG = {
+    bad: 'The offense date entered for this charge is not a day on the calendar.',
+    early: 'The offense date entered for this charge is still to come.',
+    order: 'The dates entered for this charge cannot all be right.',
+  },
+  UNSHOWN = 'The earlier figures stay with the case. They are not shown while the date cannot be right.';
+/* What has to be said about the day of one charge before an earlier figure of it is shown. stored: the case as it is stored (pack).
+   why, hide: the entry cannot be right, so nothing that was worked out from it is shown again. assumes: there is no entry, and these words stand beside its figures. later: the figures that are there only from a later day on, without that day and with it (withLater). */
+export function dayBehind(stored, uid) {
+  const charges = (stored.charges || []).filter(isCharge),
+    offer = (stored.offer || []).filter(isCharge),
+    x = [...charges, ...offer].find(y => y.uid === uid);
+  if (!x) return { why: '', hide: '', assumes: '', later: [] };
+  const wrong = wrongDay({ ...stored, charges, offer }, x),
+    day = (x.facts || {}).offenseDate || (stored.dates || {}).offense;
+  const { assumes = '', later = [] } = day ? {} : assumedOn({ ...stored, charges, offer }, x);
+  return { why: WRONG[wrong] || '', hide: wrong && UNSHOWN, assumes, later };
+}
+/* The same for results that lie with the case (Settle.jsx). now: the case as it stands. An entry that was corrected since was wrong all the same when these figures were worked out. */
+export function dayOfEarlier(b, uid, now) {
+  const then = dayBehind(b.inputs, uid),
+    today = dayBehind(now, uid);
+  return today.why || !then.why
+    ? { ...then, why: today.why, hide: today.hide }
+    : {
+        ...then,
+        why:
+          then.why === WRONG.order
+            ? 'The dates that these results rest on cannot all be right.'
+            : 'The date that these results rest on cannot be right.',
+        hide: 'The earlier figures stay with the case. They are not shown.',
+      };
+}
+/* “Charge 2: assumes an offense on or after January 1, 2024.” The charges of a total that have no day, by what it assumes for them. l: [{ id, assumes }] */
+function assumedIn(l) {
+  const each = [...new Set(l.map(x => x.assumes))];
+  return each.length < 2
+    ? each[0]
+      ? cap(each[0]) + '.'
+      : ''
+    : each
+        .filter(Boolean)
+        .map(words => `${cap(chargesOf(l.filter(x => x.assumes === words).map(x => x.id)))}: ${words}.`)
+        .join(' ');
 }
 /* A charge without its law. It has no figures and lists no consequences. One whose line and history do not fit each other keeps its consequences, and its words begin with “Stop.” (misfit.js). */
 const lawless = k => !!k.closed && !/^Stop\. /.test(k.closed);
@@ -419,7 +540,8 @@ export function differences(b, blank) {
         counts = old[where].filter(isCharge).map((x, i) => {
           const at = lineOf(x),
             a = (was && was.counts.find(y => y.uid === x.uid)) || null,
-            n = is.counts.find(y => y.uid === x.uid) || null;
+            n = is.counts.find(y => y.uid === x.uid) || null,
+            day = dayBehind(old, x.uid);
           return {
             uid: x.uid,
             id: (a && a.id) || i + 1,
@@ -431,26 +553,38 @@ export function differences(b, blank) {
               a && n
                 ? Object.keys(SAYS)
                     .filter(s => figureDiffers(a, n, s))
-                    .map(s => ({ label: SAYS[s], before: a.says[s], now: n.says[s] }))
+                    .map(s => ({ label: SAYS[s], before: withLater(a.says[s], day), now: n.says[s] }))
                 : [],
             before: a,
             now: n,
+            ...day,
           };
-        });
+        }),
+        /* A total of the earlier version with a charge whose day cannot be right has the figures of that charge in it. */
+        wrong = counts.filter(x => x.why && x.before && x.before.counted).map(x => x.id),
+        added = counts.filter(x => [x.before, x.now].some(y => y && y.counted)),
+        /* The two totals stand beside each other. */
+        beside = was && !wrong.length;
       return {
         side: k,
         label,
         counts,
-        totals: !was
+        unshown: wrong.length
+          ? `The earlier totals count ${chargesOf(
+              wrong,
+            )}. They stay with the case and are not shown while the date cannot be right.`
+          : '',
+        assumes: assumedIn(added),
+        totals: !beside
           ? []
           : pairedRows(was, is).flatMap(([old, own]) => {
               const [short, , , key = ''] = own || old,
                 /* A row that spoke for other charges before says which one it speaks for now. */
                 full = rowName(is, short),
-                name = old && own && rowName(was, old[0]) !== full ? full : short,
+                name = old && own && withoutSince(rowName(was, old[0])) !== withoutSince(full) ? full : short,
                 [a, n] = [old, own].map(x => (x ? x[1] : '')),
-                note = [...new Set([old, own].map(x => x && x[2]).filter(Boolean))].join(' ');
-              return old && own && numbers(a) === numbers(n)
+                note = eachOnce([old, own].map(x => x && x[2])).join(' ');
+              return old && own && totalOf(a) === totalOf(n)
                 ? []
                 : [
                     {

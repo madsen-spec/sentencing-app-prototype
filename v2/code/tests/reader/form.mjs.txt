@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The intake form in a real browser engine with its real reader, on the built app. Only the fictional pages that came with the form. No phone is part of this.
    Needs a build with reader-files/ in place (reader/README.md). DIST=dist-web tries the web version, where the reader comes over the net and the app must work without one afterwards.
    usage: node tests/reader/form.mjs [webkit|chromium] [only-regex]   SHOTS=dir keeps pictures of the steps. */
@@ -58,12 +58,12 @@ const pw = await import('playwright'),
   test = (name, fn) => only.test(name) && jobs.push([name, fn]),
   doc = f => path.join(DOCS, f);
 
-async function open({ size = [390, 844], scheme = 'light', root, allow, from = url } = {}) {
+async function open({ size = [390, 844], scheme = 'light', motion = 'reduce', root, allow, from = url } = {}) {
   const c = await browser.newContext({
       viewport: { width: size[0], height: size[1] },
       colorScheme: scheme,
       hasTouch: true,
-      reducedMotion: 'reduce',
+      reducedMotion: motion,
       acceptDownloads: true,
       ...(SHOTS && { deviceScaleFactor: 2 }),
       ...(allow && { permissions: allow }),
@@ -132,9 +132,14 @@ const text = async (p, s) =>
       await p.waitForFunction(k => document.querySelectorAll('.fm-look .link').length < k, n);
     }
   },
-  through = async p => {
+  /* change: other words for a box, by its key. */
+  through = async (p, change = {}) => {
     for (const n of [1, 2, 3, 4, 5]) {
       assert.match(await text(p, '.ci-pages [aria-current]'), new RegExp(`${n}$`));
+      for (const [k, t] of Object.entries(change)) {
+        const box = p.locator('#fm-' + k);
+        if (await box.count()) await box.fill(t);
+      }
       await settle(p);
       await p.locator(foot).click();
     }
@@ -196,7 +201,7 @@ test('typed PDF on a phone: five sections, five counts, the case, the answers be
   await p.locator('.fm-more input').check();
   assert.match(await text(p, '.ci-final'), /the arrest on November 9, 2026, with its deadlines/);
   await p.locator('.fm-more input').uncheck();
-  assert.match(await text(p, '.ci-final'), /CHECK NOTICE DATE.*Nothing is scheduled/);
+  assert.match(await text(p, '.fm-dates'), /CHECK NOTICE DATE.*No full date.*STATUS.*January 6, 2027/);
   for (const s of await p.locator('.fm-more select').all()) assert.equal(await s.inputValue(), '', 'left open');
   assert.equal(await p.locator('.fm-more input').isChecked(), false);
   await commit(p);
@@ -210,7 +215,7 @@ test('typed PDF on a phone: five sections, five counts, the case, the answers be
       .then(l => l.map(t => t.replace(/\D/g, ''))),
     ['1', '2', '3', '5', '7'],
   );
-  assert.match(await text(p, '[data-id=interview-orders]'), /names orders or deadlines. None is scheduled/);
+  assert.match(await text(p, '[data-id=reminders]'), /Dates from the interview 3 to check/);
   await p.locator('[data-id=interview]').click();
   assert.match(await text(p, '.answers'), /JORDAN SAMPLE.*202-555-0145.*0\.171/);
   await shot(p, '05-interview');
@@ -225,7 +230,99 @@ test('typed PDF on a phone: five sections, five counts, the case, the answers be
   await p.waitForSelector('.tabs');
   await p.locator('.tabs button', { hasText: 'Case' }).click();
   assert.equal(await p.locator('.line').count(), 5);
-  assert.equal(await p.locator('[data-id=interview], [data-id=interview-orders]').count(), 0);
+  assert.equal(await p.locator('[data-id=interview]').count(), 0);
+  assert.equal(await p.locator('[data-id=reminders]').count(), 1, 'the dates stay');
+  await close(p);
+});
+test('the dates of an interview: named on the last page, one row on Case, an answer for each, and none in Court view', async () => {
+  const p = await open(),
+    row = p.locator('[data-id=reminders]'),
+    block = name => p.locator('.sheet section', { has: p.locator('h2', { hasText: name }) }),
+    save = async () => {
+      await p.locator('.sheet .btn', { hasText: 'Save' }).click();
+      await p.locator('.sheet').waitFor({ state: 'detached' });
+    },
+    where = () => row.evaluate(e => e.closest('.first').className);
+  await p.clock.setFixedTime(new Date('2026-12-31T10:00:00-05:00'));
+  await start(p);
+  await read(p, 'five.pdf');
+  await through(p, { urgent: 'CHECK NOTICE DATE 01/04/2027, PFA HEARING 1/12/27 at 9:30 am' });
+  await pickAll(p);
+  const dates = p.locator('.fm-dates li');
+  assert.deepEqual(
+    await dates
+      .locator('b')
+      .allInnerTexts()
+      .then(l => l.map(t => t.replace(/\u00a0/g, ' '))),
+    ['January 4, 2027', 'January 12, 2027, 9:30 a.m.', 'January 6, 2027', 'November 9, 2026, 4:20 p.m.'],
+  );
+  assert.match(await text(p, '.ci-final'), /and 4 reminders to check\..*go no further\. Only the dates above do\./);
+  /* One is left out, and one comes back. */
+  await dates
+    .nth(2)
+    .getByRole('button', { name: /^Leave out/ })
+    .click();
+  assert.match(await dates.nth(2).innerText(), /Not in the case/);
+  await dates
+    .nth(1)
+    .getByRole('button', { name: /^Leave out/ })
+    .click();
+  await dates
+    .nth(1)
+    .getByRole('button', { name: /^Put back/ })
+    .click();
+  assert.match(await text(p, '.ci-final'), /and 3 reminders to check\./);
+  await commit(p);
+  /* Nobody was asked about the arrest yet, so the row stands above the figures. */
+  assert.match(await where(), /now/);
+  assert.match(
+    await text(p, '[data-id=reminders]'),
+    /Dates from the interview 3 to check Order, notice or deadline: January 4, 2027\.$/,
+  );
+  const due = await p.locator('.due[data-key]').count();
+  await row.click();
+  assert.equal(await p.locator('.sheet section').count(), 3);
+  assert.equal(await p.locator('.sheet [aria-checked=true]').count(), 0, 'no answer is marked by itself');
+  /* The words of the form stand before the first date, because they tell two alike apart. */
+  assert.match(await text(p, '.sheet'), /On the form .*“CHECK NOTICE DATE 01\/04\/2027.* January 4, 2027 Remove/);
+  await block('January 4').getByRole('radio', { name: 'Yes' }).click();
+  await block('January 12').getByRole('radio', { name: 'No', exact: true }).click();
+  await block('January 12').locator('input[type=date]').fill('2027-01-14');
+  await block('November 9').getByRole('radio', { name: 'Not known' }).click();
+  await save();
+  /* Each was answered, and none is near: it waits with what comes next, and the focus goes with it. */
+  await p.waitForFunction(() => document.activeElement?.dataset.id === 'reminders');
+  assert.match(await where(), /next/);
+  assert.equal(await p.locator('.due[data-key]').count(), due, 'nothing is counted from them');
+  /* The row shows that the answers were taken, and what is left. */
+  assert.match(
+    await text(p, '[data-id=reminders]'),
+    /1 to check Order, notice or deadline: January 4, 2027\. Confirmed\.$/,
+  );
+  await p.reload();
+  await p.waitForSelector('.tabs');
+  await p.locator('.tabs button', { hasText: 'Case' }).click();
+  assert.match(await text(p, '[data-id=reminders]'), /1 to check/);
+  /* The arrest goes in with Yes, a date goes off the list, and one Undo takes both back. */
+  await row.click();
+  assert.match(await text(p, '.sheet'), /January 14, 2027 Remove Order, notice or deadline\. Confirmed\./);
+  assert.equal(await p.locator('.sheet h2', { hasText: 'On the form' }).count(), 0, 'the words went with the window');
+  await block('January 4')
+    .getByRole('button', { name: /^Remove/ })
+    .click();
+  assert.match(await block('January 4').innerText(), /It leaves the list when you save/);
+  await block('November 9').getByRole('radio', { name: 'Yes' }).click();
+  await save();
+  assert.match(
+    await text(p, '[data-id=reminders]'),
+    /Confirmed Next event|Confirmed Order, notice or deadline: January 14, 2027\. The app/,
+  );
+  assert.match(await text(p, '.toast'), /Arrest entered\. Date removed/);
+  await p.locator('.toast button', { hasText: 'Undo' }).click();
+  await p.waitForFunction(() => /1\sto\scheck/.test(document.querySelector('[data-id=reminders]').innerText));
+  await p.locator('[data-id=court]').click();
+  await p.locator('.court').waitFor();
+  assert.doesNotMatch(await p.locator('.court').innerText(), /from the interview|January (4|12|14)/i);
   await close(p);
 });
 test('Undo takes the whole case back, and a case that is open is set aside, not changed', async () => {
@@ -352,6 +449,65 @@ test('the count total and a double number keep the case closed until they are ri
   assert.equal(await p.locator('.ci-final input').isDisabled(), true, 'the total still differs');
   await close(p);
 });
+test('the last page names what each count still needs, and one tap goes to the very field, also with motion', async () => {
+  const p = await open({ size: [320, 568], motion: 'no-preference' });
+  await start(p);
+  await read(p, 'five.pdf');
+  await through(p);
+  const says = () => text(p, '.ci-foot .foot'),
+    next = () => p.locator('.ci-foot .foot .link').click(),
+    /* The focus is on it, and it is seen between the head and the foot. */
+    at = async s => {
+      await p.waitForFunction(s => document.activeElement?.matches(s), s);
+      await p.waitForFunction(() => {
+        const r = document.activeElement.getBoundingClientRect(),
+          b = document.querySelector('.ci-body').getBoundingClientRect();
+        return r.top >= b.top && r.bottom <= b.bottom;
+      });
+    };
+  assert.equal(await says(), '5 counts to finish. Show the next');
+  assert.equal(await p.locator('.ci-lacks .link').count(), 5);
+  await next();
+  await at('#fm-c1-lines input');
+  await p.keyboard.press('Space');
+  await p.locator('.ci-lacks .link[aria-label="Count 1: say how it is charged"]').click();
+  await at('#fm-c1-form');
+  await p.locator('#fm-c1-form').selectOption('listed');
+  await p.waitForFunction(() => /^4 counts/.test(document.querySelector('.ci-foot .foot').textContent));
+  await pickAll(p);
+  assert.equal(await p.locator('.ci-lacks').count(), 0);
+  assert.equal(await says(), 'One box is left to tick. Show it');
+  await next();
+  await at('.ci-final input');
+  /* What stayed open is named beside the last box. It may stay open. */
+  const unset = p.locator('.ci-final p', { hasText: 'Left open' });
+  assert.match(
+    (await unset.innerText()).replace(/\s+/g, ' '),
+    /^Left open: charging paper, county, the arrest, earlier DUI or DUI diversion and earlier sexual offense conviction\. Show them$/,
+  );
+  assert.ok(
+    await unset.evaluate(e => {
+      const r = e.getBoundingClientRect(),
+        b = document.querySelector('.ci-body').getBoundingClientRect();
+      return r.top >= b.top && r.bottom <= b.bottom;
+    }),
+    'it is seen with the box',
+  );
+  await unset.locator('.link').click();
+  await at('#fm-paper');
+  for (const s of await p.locator('.fm-more select').all()) await s.selectOption({ index: 1 });
+  assert.match((await unset.innerText()).replace(/\s+/g, ' '), /^Left open: the arrest\. Show it$/);
+  await unset.locator('.link').click();
+  await at('.fm-more .ci-tick input');
+  await p.keyboard.press('Space');
+  await unset.waitFor({ state: 'detached' });
+  await next();
+  await at('.ci-final input');
+  await p.keyboard.press('Space');
+  assert.equal(await text(p, '.ci-foot .sr[role=status]'), 'Ready to open the case with 5 charges.');
+  await commitNow(p);
+  await close(p);
+});
 test('an attempt only where the list has figures for one', async () => {
   const p = await open();
   await start(p);
@@ -473,7 +629,6 @@ test('an erase in another window leaves an interview with a case that stays', as
   await eraseElsewhere(p);
   await p.getByLabel('Saved cases').click();
   await p.locator('.sheet .line-main', { hasText: 'Intake interview' }).click();
-  await p.locator('[data-id=interview-orders]').waitFor();
   await p.locator('[data-id=interview]').click();
   assert.match(await text(p, '.answers'), /JORDAN SAMPLE/);
   await close(p);

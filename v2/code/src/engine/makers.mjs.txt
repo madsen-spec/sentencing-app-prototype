@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The files that add further branches to a count (branches.mjs), in the order in which they are read. Each exports one function:
  *   make(a, row, info, { p, f, started, add, rule })
  *     a        Limits, the engine's own limits          p        a.identify(row): title, section, key, cite, desc, grade
@@ -10,5 +10,17 @@ import { make as grading } from './grading.mjs';
 import { make as findings } from './findings.mjs';
 import { scoreResults } from './prior.mjs';
 import { gainResults, paidResults } from './fines.mjs';
+import { sourceResults } from './sources.mjs';
+import { refusalResults } from './refusal.mjs';
 
-export const MAKERS = [grading, findings, duiResults, deathResults, scoreResults, gainResults, paidResults];
+export const MAKERS = [
+  grading,
+  findings,
+  duiResults,
+  deathResults,
+  refusalResults,
+  scoreResults,
+  gainResults,
+  paidResults,
+  sourceResults,
+];

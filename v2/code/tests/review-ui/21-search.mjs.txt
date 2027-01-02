@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 21, search, selection and moving about under pressure [B01, D10, C01, C02, C03, C06]. The lines, grades and scores that are expected here come from the Commission's printed table and the statutes named beside them. Everything is a browser at the size of a phone, never a phone. */
 import fs from 'node:fs';
 import { charge, demo, discard, kept, openScore, seed, showAll, unfold, weapon } from './kit.mjs';
@@ -316,8 +316,21 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       await p.waitForSelector('.added');
       await p.waitForTimeout(60);
       assert.equal(await p.locator('.toast').count(), 0, at + ': a message lies over the list');
-      assert.equal(plain(await p.locator('.line:has(.added) .added').innerText()), 'Added as charge 1 Undo', at);
+      assert.equal(
+        plain(await p.locator('.line:has(.added) .added').innerText()),
+        'Added as charge 1 and counted Undo',
+        at,
+      );
       if (!big) assert.ok(Math.abs((await top()) - before) < 1.5, at + ': the button moved under the finger');
+      const [mark, words] = await p.evaluate(() =>
+        ['svg', 'span'].map(s =>
+          document
+            .querySelector('.added ' + s)
+            .getBoundingClientRect()
+            .toJSON(),
+        ),
+      );
+      assert.ok(mark.right <= words.left && mark.bottom > words.top, at + ': the check mark stands above the words');
       const undo = p.locator('.added button');
       assert.ok((await free(p, '.added button'))[0].free, at + ': Undo is covered');
       assert.ok((await undo.boundingBox()).height >= 43.5, at);
@@ -327,12 +340,16 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       assert.ok((await free(p, '.results .add >> nth=1'))[0].free, at + ': the next Add is covered');
       await next.click();
       assert.deepEqual((await p.locator('.added').allInnerTexts()).map(plain), [
-        'Added as charge 1 Undo',
-        'Added as charge 2 Undo',
+        'Added as charge 1 and counted Undo',
+        'Added as charge 2 and counted Undo',
       ]);
       /* Undo takes back its own row, and the other one keeps the right number. */
       await p.locator('.added button').first().click();
-      assert.deepEqual((await p.locator('.added').allInnerTexts()).map(plain), ['Added as charge 1 Undo'], at);
+      assert.deepEqual(
+        (await p.locator('.added').allInnerTexts()).map(plain),
+        ['Added as charge 1 and counted Undo'],
+        at,
+      );
       assert.equal((await charges(p)).length, 1, at);
       assert.ok(await put.evaluate(e => e === document.activeElement), at + ': the focus is lost');
       /* The same line twice is two counts. */
@@ -354,7 +371,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       await p.waitForTimeout(120);
       assert.equal((await charges(p)).length, 3, at + ': the low row');
       assert.ok((await free(p, '.added button >> nth=-1'))[0].free, at + ': the strip of a low row is covered');
-      assert.match(plain(await under.innerText()), /Added as charge 3 Undo$/, at);
+      assert.match(plain(await under.innerText()), /Added as charge 3 and counted Undo$/, at);
       await p.mouse.click(x, y);
       assert.ok((await charges(p)).length >= 3, at + ': a second tap took the charge out again');
       await close(p);
@@ -385,7 +402,7 @@ export default ({ test, find, tab, look, close, open, text, assert, eng, WEB, br
       const gone = p.locator('.taken-out');
       assert.match(
         plain(await gone.innerText()),
-        /^DUI.*Removed from the offer\. Filed charge 2 is out of the offer’s sentence\. Check any earlier deadlines\. Compare totals Undo$/,
+        /^DUI Charge 2, removed from the offer\. Check any earlier deadlines\. Undo As charged, then with the offer now: .* Compare totals$/,
         at,
       );
       assert.ok(await gone.locator('.undo').evaluate(e => e === document.activeElement), at + ': the focus is lost');

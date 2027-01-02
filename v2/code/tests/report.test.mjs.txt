@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Every line of every report is measured: inside the margins, never over another line, never a stray "undefined". */
 import { test, assert, server, M, list, mk, byCite, boards, rules, done } from './setup.mjs';
 import { jsPDF } from 'jspdf';
@@ -257,6 +257,31 @@ test('the client sees what an offer changes and what stays', async () => {
       /Offer: aggravated assault: Cause serious bodily injury, 18 Pa\.C\.S\. § 2702\(a\)\(1\), F-1\./,
     );
 });
+test('one range has nothing to run beside or after, on the client’s first page and in the totals', async () => {
+  /* 204 Pa. Code § 303a.14: at gravity score 2 the cell for a prior record score of 0 or 1 holds restorative sanctions alone. 1716: 35 P.S. § 780-113(a)(31)(i). 2657: § 780-113(a)(32). 2396: 18 Pa.C.S. § 3925(a). 1503: § 780-113(a)(16). */
+  const ALL = 'Restorative sanctions, such as a fine, restitution or community service',
+    ONE = 'Guideline range for the minimum A fine, restitution or community service',
+    withdrawn = { ...mk(1503), outcome: 'withdrawn' };
+  for (const [charges, prs] of [
+    [[mk(1716)], '0'],
+    [[mk(2657)], '0'],
+    [[mk(2396)], '1'],
+    [[mk(1716), withdrawn], '0'],
+  ]) {
+    const s = state(charges, { prs }),
+      what = charges.map(c => c.spec.offense) + ' ' + prs,
+      range = M.caseView(s).totals.rows.find(r => r.key === 'range'),
+      sheet = (await said('client', s)).replace(/\s+/g, ' ');
+    assert.deepEqual([range.both || range.together, range.both || range.apart], [ALL, ALL], what);
+    assert.ok(sheet.includes(ONE), what);
+    assert.doesNotMatch(sheet, /if they run at the same time|for each charge if one after another/, what);
+    for (const kind of ['short', 'full'])
+      assert.doesNotMatch(await said(kind, s), /same for each charge/i, kind + ' ' + what);
+  }
+  /* Two of them keep both columns. */
+  const two = M.caseView(state([mk(1716), mk(2657)], { prs: '0' })).totals.rows.find(r => r.key === 'range');
+  assert.deepEqual([two.together, two.apart], [ALL, 'The same for each charge']);
+});
 test('nothing the client should know is cut from the sheet, and a term is explained only where it is used', async () => {
   const T = await server.ssrLoadModule('/src/app/plain.js'),
     flat = t => t.replace(/[\s\u00a0]+/g, ' ');
@@ -316,10 +341,10 @@ test('two DUI counts: the reports give the reason with its authority, and the cl
     await said('client', pair('(a)(1)', '(d)(2)', 'A')),
     /Charges 1 and 2 came from one drive\. That alone does not make them one sentence, so both are counted here\. A judge may be able to give only one\. Ask your lawyer\./,
   );
-  /* A decision for that pair: one sentence first, and the client reads what else may happen. */
+  /* A decision for that pair: one sentence first, and the client reads what else may happen. The lawyer is asked to confirm this merger, so the client reads that too. */
   assert.match(
     await said('client', pair('(a)(1)', '(c)', 'A')),
-    /Charges 1 and 2 came from one drive and are counted as one sentence here\. A judge may be able to give a separate sentence on each\. Ask your lawyer\./,
+    /Charges 1 and 2 came from one drive and are counted as one sentence here\. Your lawyer still has to confirm this\. A judge may be able to give a separate sentence on each\./,
   );
   /* A sentence of its own on each, as the lawyer entered it, or part of a crash. */
   const own = state([{ ...mk(1927, { event: 'A' }), outcome: 'own' }, mk(2107, { event: 'A' })]);
@@ -638,6 +663,26 @@ test('a short report never spends a page on a line or two', async () => {
     assert.ok(on(n).filter(c => c.x === 54 && c.h === 9.5).length >= 3, where);
   }
   assert.ok(ran > 3);
+});
+test('no page of a short report holds the heading of the appendix and nothing else', async () => {
+  const twelve = [98, 85, 1104, 2034, 595, 1586, 25, 129, 430, 596, 123, 286].map(id => mk(id)),
+    o = { prs: '2', dates: { offense: '2026-03-01' } };
+  let whole = 0;
+  for (const s of [
+    state(twelve, { ...o, side: 'offer', offer: twelve.slice(0, 8).map((x, i) => ({ ...x, uid: 'o' + i })) }),
+    state(twelve, o),
+    state(twelve.slice(0, 3), o),
+  ]) {
+    const { pages } = await check('short', s),
+      on = p => calls.filter(c => c.page === p && c.y > 50 && c.y < 745),
+      at = Array.from({ length: pages }, (_, i) => i + 1).find(p =>
+        calls.some(c => c.page === p && c.y === 47 && c.s === 'Appendix'),
+      );
+    assert.ok(at > 1, 'the head of a page names the appendix');
+    for (let p = 1; p <= pages; p++) assert.ok(new Set(on(p).map(c => c.y)).size >= 5, `page ${p} of ${pages}`);
+    if (on(at).some(c => c.s === 'Appendix')) whole++;
+  }
+  assert.ok(whole > 0, 'the heading stands nowhere');
 });
 test('a comparison that runs onto another page names its two columns there', async () => {
   let turned = 0;

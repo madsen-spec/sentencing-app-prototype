@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Whether another copy of the app has been published. Only the public web version looks, at its own address, and it sends nothing about a case. The installed app and the single page never look, and say so.
    An answer tells which copy is published. It never tells that the law has not changed, and a look that failed is never taken for “no change.” */
 import { useEffect, useState } from 'preact/hooks';

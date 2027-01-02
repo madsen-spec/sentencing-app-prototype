@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The rest of the accepted wording on the screens [A06, A10, B01, B05, B07, B08, B09, C01]. The sentences are typed here from the record of the decisions of December 26, 2026, and never read from the app. */
 /* December 27, 2026: an item of a list in Court view is a checkbox with a short name (52-court.mjs), so these tests look for aria-checked where they looked for aria-pressed. */
 import { demo, seed, kept, toPlea, charge, AGG, DUI, RETAIL, THEFT, openAreas, unfold } from './kit.mjs';
@@ -112,7 +112,9 @@ export default ({ test, open, tab, court, close, assert }) => {
     assert.equal(times(t, CHECKED), 1);
     assert.match(t, /It does not show that the plea is valid\./);
     assert.match(await said(page(p).locator('.version-head')), /^Hearing through December 31, 2026$/);
-    assert.equal(await page(p).locator('.key [role=img]').getAttribute('aria-label'), 'A check mark means:');
+    /* In words, because a mark above the list looks like an item that is done. */
+    assert.equal(await said(page(p).locator('.key')), 'A check mark means: ' + CHECKED);
+    assert.equal(await page(p).locator('.key svg').count(), 0);
     assert.match(t, /Earlier hearing • review existing duties/);
     await close(p);
   });
@@ -127,7 +129,8 @@ export default ({ test, open, tab, court, close, assert }) => {
   });
 
   test('C01 the facts can be marked as checked, any change ends it, Undo brings it back, and nothing marks the law or the report', async () => {
-    const p = await start(demo({ prsBasis: 'record' })),
+    /* With a day of the offense, because the client summary waits for one. */
+    const p = await start(demo({ prsBasis: 'record', dates: { offense: '2026-03-01' } })),
       line = async () => (await p.locator('[data-id=review-line] span').allInnerTexts()).map(flat).join(' · '),
       on = p.getByRole('switch', { name: /Facts checked against the record/ });
     assert.ok((await line()) === `Facts not checked · ${WAITING}`);
@@ -163,6 +166,33 @@ export default ({ test, open, tab, court, close, assert }) => {
     await p.locator('.detail .back, .bar .back').first().click();
     await p.waitForSelector('.detail', { state: 'detached' });
     assert.ok((await line()) === `Facts changed since they were checked · ${WAITING}`);
+    assert.equal(await on.isChecked(), false);
+    await close(p);
+  });
+
+  test('C01 the note goes when the page behind a charge that was read from a paper is another one', async () => {
+    const source181 = { group: 'complaint:0', page: 2, row: 1, number: '1', sha256: 'a'.repeat(64) },
+      p = await start(demo({ charges: [charge('a1', AGG, {}, { source181 })] })),
+      line = async () => (await p.locator('[data-id=review-line] span').allInnerTexts()).map(flat).join(' · '),
+      on = p.getByRole('switch', { name: /Facts checked against the record/ }),
+      again = async () => {
+        await p.reload();
+        await p.waitForSelector('.tabs');
+        await tab(p, 'Case');
+      };
+    await on.click();
+    await again();
+    assert.ok((await line()).startsWith('Facts checked ·'), await line());
+    /* Nothing that was entered changes, only where it came from. */
+    await p.evaluate(() => {
+      for (const store of [localStorage, sessionStorage])
+        for (const k of Object.keys(store))
+          if (k.startsWith('colloquy2.'))
+            store.setItem(k, store.getItem(k).replaceAll('"page":2,"row":1', '"page":3,"row":1'));
+    });
+    await again();
+    assert.equal((await stored(p)).charges[0].source181.page, 3);
+    assert.ok((await line()).startsWith('Facts changed since they were checked ·'), await line());
     assert.equal(await on.isChecked(), false);
     await close(p);
   });

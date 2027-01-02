@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 {
  "about": "Fictional cases exactly as version 0.4.1 stored them: its own pack() and stamp() of src/app/saved.js, run on December 29, 2026. Never write them anew with a later version.",
  "cases": {

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Draws the app icon and splash from one mark: the sentencing range on its scale, bent into a C.
    usage: node tools/icons.mjs, then npx capacitor-assets generate. That second step rewrites the Android adaptive icon as small pictures:
    put back mipmap-anydpi-v26 and remove the new ic_launcher_foreground.png and ic_launcher_background.png files, because this project draws it as a vector.

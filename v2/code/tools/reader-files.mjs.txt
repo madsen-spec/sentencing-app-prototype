@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The files that Charge Reader 1.8.1 needs inside the app: Python, its libraries, three recognition engines and the models. Together they are about 119 MB, so they stay out of Git in reader-files/, and reader/lock.json names every one with its size and SHA-256.
    node tools/reader-files.mjs                      compares reader-files/ with the lock
    node tools/reader-files.mjs install <folder>     takes a finished set from a folder, after comparing it

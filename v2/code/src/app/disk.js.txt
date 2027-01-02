@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the device keeps, and how several windows of one browser share it. There is no screen here.
    Every change goes through one step: read what is stored now, put this window's changes into it (merge.js), write it, and read it again. Where the browser has navigator.locks, one window at a time takes that step. The step itself never waits in a browser, so without the lock no other code of this page runs in the middle of it either.
    Browsers do not promise that a second window sees a write at once. So a stored case says which writes of which windows are in it (“seen”). A window that finds a version without its own last write puts that write in again.
@@ -342,6 +342,8 @@ export function openDisk({ store, lock, me, fits, norm = x => x }) {
         if (same(t, l.base)) continue;
         const late = behind(l, t),
           { value } = mergeCase(rootOf(l, t), mine(id), t, me);
+        /* What is new in it came from there, and a choice between two values says so. */
+        value.by = t.by;
         l.saw = joined(l, t);
         got.set(id, value);
         if (late || !same(content(value), content(t))) again.push(id);

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The day of the plea hearing, the version of Pa.R.Crim.P. 590 it brings, and what is known about the plea. The lists themselves are in plea.js. */
 /* Raised when the words of a list change, so that a check made against the old words is taken off (checks.js). A test holds the two together. */
 export const WORDING = '2026-12-27';
@@ -28,7 +28,7 @@ export const isDay = t => {
 };
 export const versionOf = day => (!isDay(day) ? null : day < '2027-01-01' ? 'old' : 'new');
 export const NO_DATE =
-  'Enter the date of the plea hearing. Rule 590 changes on January 1, 2027, and the list depends on that date.';
+  'Enter the date of the plea hearing. Rule 590 changed on January 1, 2027, and the list depends on the date of the hearing.';
 /* Without a date both lists can be read, each for its own days, and neither can be worked through [A10]. */
 export const HOLD =
   'Both lists are below, so either can be read. Nothing can be checked off before the date is entered.';

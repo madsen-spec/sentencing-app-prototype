@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Runs the calculator's modules (see PROVENANCE.json) without a page around them.
  * The only figures defined in this file are in OWN and WHEN, below. Attempts are finished in attempt.mjs. Offenses the list does not have are in unlisted.mjs, and a grade that turns on an answer is settled in grading.mjs. */
 import './self.js';
@@ -18,13 +18,15 @@ import { tierOf } from './tiers.mjs';
 import { blankHistory } from './history.mjs';
 import { branchesOf } from './branches.mjs';
 import { clearOf, figuresOf, idOf, isOwn, limitFor, mostWords, ownEntry } from './unlisted.mjs';
-import { fixedOf, settle } from './grading.mjs';
+import { apartNeeds, familyApart, fixedOf, settle } from './grading.mjs';
 import { blankWork } from './work.mjs';
 import { exact, rangeWords, totalWords } from './spans.mjs';
 import { blankDiversion } from './diversion.mjs';
 import { fullFine } from './fines.mjs';
 import { blankRemoval } from './removal.mjs';
 import { blankTerms } from './qualifying.mjs';
+import { codeScore, usePrints } from './sources.mjs';
+import { isWhole, penaltyOf, refusalOf } from './refusal.mjs';
 import {
   adultVictim,
   blankFindings,
@@ -183,6 +185,8 @@ export const WHEN = [
 export const familyIsElement = e =>
   /^18 Pa\.C\.S\. § (2902\(c\)|2903\(c\)|3131\(a\)(\(1\))?$|3132\(a\)\(2\))/.test(e.cite) ||
   /^own:promoting-\d-in-care$/.test(e.id);
+/* The felony of § 3027 by compulsion. There the family points wait for a finding of their own (grading.mjs, familyApart). */
+const byCompulsion = e => /^own:promoting-\d-compelled$/.test(e.id);
 /* Lines the statute grades differently than the Commission's list does. The list's grade is shown, with a note. What a conviction brings goes by the statute. */
 const REGRADED = [
   [/^30 Pa\.C\.S\. § 5507\([abc]\)/, 'F-3', 'M-1'], // a felony only under subsection (d): § 5507(e)
@@ -293,8 +297,10 @@ S.SGStatuteCorrections.apply = (row, r) => {
   r.sources = (r.sources || []).concat([{ cite: x.cite, url: x.url || law(x.title, x.at) }]);
   return r;
 };
-export function load(offenses, matrixData) {
+/* codePrints: the lines that the Pennsylvania Code prints in another way than the Commission's corrected list does (sources.mjs). */
+export function load(offenses, matrixData, codePrints) {
   index = Logic.buildIndex(offenses);
+  usePrints(codePrints);
   /* The list prints no grade on 188 lines for a sale to a minor or a second drug offense. Each has the grade of the drug line it belongs to. */
   for (const e of index.list)
     if (!e.cls && e.parent) {
@@ -339,6 +345,7 @@ export const blankFacts = () => ({
  * bacLine: '' | 'yes' | 'no'   whether the record supports a line whose levels the entered one is outside of. Without a yes the count has no figure (dui-after.mjs, levelNote)
  * evaluation: '' | 'yes' | 'no'   does the evaluation show a need for counseling or treatment?   treatment: '' | 'yes' | 'no'   the judge's own finding
  * hurt: '' | 'yes' | 'no'   someone other than the defendant was killed or seriously injured   passenger: '' | '13' | '14' | 'none'   the youngest passenger
+ * refusedTest: '' | 'breath' | 'warrant' | 'none' | 'other'   which test was refused, and for a blood test on what authority   refusedProof: '' | 'admitted' | 'found' | 'disputed'   the refusal of that test (refusal.mjs)
  * commercial: '' | 'yes' | 'no'   a commercial driver at the time   restoration: '' | 'YYYY-MM-DD'   the day of the license step
  * outDui, outRaiser, outBan: '' | 'yes' | 'no'   whether this count's prior record score leaves out what § 303a.4(b)(4) leaves out (prior.mjs)
  * The rest decide a grade, or whether there is a crime at all (grading.mjs): '' | 'yes' | 'no', except custodyHours and retailValue, a figure as it was typed, retailOffense: '1' | '2' | 'ard' | '3', and retailKind: 'ordinary' | 'firearm' | 'vehicle'
@@ -361,6 +368,8 @@ export const blankLaw = () => ({
   bacLine: '',
   evaluation: '',
   treatment: '',
+  refusedTest: '',
+  refusedProof: '',
   hurt: '',
   passenger: '',
   commercial: '',
@@ -387,6 +396,7 @@ export const blankLaw = () => ({
   mcarePrior: '',
   compelled: '',
   inCare: '',
+  familyApart: '',
   gainStatus: '',
   gain: '',
   gainOther: '',
@@ -435,6 +445,10 @@ function score(e, given, facts) {
   /* The school zone rule reaches only the crimes it names, not an attempt or a conspiracy: 204 Pa. Code § 303a.3(b)(5)(ii)(B); Commonwealth v. Adams, 760 A.2d 33, 39–40 (Pa. Super. 2000). */
   if (adjustments.inchoate) adjustments.school = false;
   if (familyIsElement(e)) adjustments.dv = false;
+  /* kin: a relationship that was entered while its points do not count. The rules and the duties that ask about family still know of it (consequences.mjs; hitsOf in model.js). */
+  const apart = byCompulsion(e) ? { is: familyApart(given.dv, facts), needs: apartNeeds(given.dv) } : null,
+    kin = !!apart && adjustments.dv && apart.is !== true;
+  if (kin) adjustments.dv = false;
   const r = Logic.adjustOgs(e, adjustments),
     now = r.final || e.ogs,
     first = (r.steps || []).find(s => s.id === 'inchoate'),
@@ -446,7 +460,8 @@ function score(e, given, facts) {
     ogs: found.items.length ? String(found.ogs) : now,
     steps: found.steps.some(s => s.fixed) ? found.steps : [...(r.steps || []), ...found.steps],
     needsUnderlying: r.needsUnderlying || null,
-    general: generalOn(e, given, facts, adjustments, familyIsElement(e)),
+    kin,
+    general: generalOn(e, given, facts, adjustments, familyIsElement(e), apart),
   };
 }
 /* One row, from spec = {offense: id} or {own: key} or {omni: n} or {ogs: 'n'}
@@ -469,6 +484,10 @@ export function makeRow(spec, id = 1) {
     beside: spec.beside || null,
     /* The convictions entered on the score sheet, where the score of this count rests on them (prior.mjs). */
     behind: spec.behind || null,
+    /* The score of the case, where this count has another one of its own and the question what it leaves out turns on both (prior.mjs). */
+    whole: spec.whole ?? null,
+    /* The case also has a line for refused testing that can be from the drive of this count (refusal.mjs, afterRefusal). */
+    ...(spec.refusedToo && { refusedToo: true }),
     scoreSteps: [],
     penaltyFacts: {},
   };
@@ -476,18 +495,12 @@ export function makeRow(spec, id = 1) {
   if (chosen !== null) {
     let e = entry(chosen),
       waiting = null;
-    const g = settle(
-      e,
-      row.facts,
-      index.list,
-      !!row.adjustments.inchoate,
-      heard(row.adjustments, row.facts, e).dv || (row.adjustments.dv === 'no' ? false : null),
-    );
+    const g = settle(e, row.facts, index.list, !!row.adjustments.inchoate, row.adjustments.dv);
     if (g) {
       e = g.entry;
       Object.assign(row, { asks: g.asks, gradeNotes: g.notes, moved: g.moved || null, none: g.none, only: g.only });
       row.open = g.open.map(o => {
-        const r = score(o.entry, { ...row.adjustments, ...o.with }, row.facts),
+        const r = score(o.entry, { ...row.adjustments, ...o.with }, { ...row.facts, ...o.facts }),
           /* A weapon that adds nothing to that line before it is known what was taken (findings.mjs). */
           item = r.general.find(x => x.theft && x.waits);
         waiting ||= item;
@@ -504,14 +517,22 @@ export function makeRow(spec, id = 1) {
       });
     }
     row.sourceKind = 'offense';
+    /* What a refused test proves decides the penalty, and on a first offense the score too (refusal.mjs). The count keeps its name. */
+    row.refusal = refusalOf(e, row.facts, index.list);
+    if (isWhole(row.refusal)) e = { ...e, ogs: row.refusal.line.ogs, pog: row.refusal.line.pog };
+    row.penaltyFacts = penaltyOf(row.refusal);
     row.entry = plain(e);
     row.grade = e.cls;
     row.ogs = e.ogs;
     const r = score(e, row.adjustments, row.facts),
+      code = codeScore(e),
       above = lineAbove(e, index.list);
+    /* The same count with the score that the printed Code has for its line: what was found for it adds the same points there. */
+    if (code) row.codeOgs = score({ ...e, ogs: code }, row.adjustments, row.facts).ogs;
     /* said: what was answered, word for word. adjustments and facts hold only what counts, so every rule that reads them goes by the same answer. */
     row.said = { ...row.adjustments, dwBasis: row.facts.dwBasis };
     row.adjustments = r.adjustments;
+    if (r.kin) row.kin = true;
     row.facts.servitude = servitudeOf(row.facts.servitude);
     row.removedAdjustment = r.removed;
     row.ogs = r.ogs;
@@ -523,7 +544,8 @@ export function makeRow(spec, id = 1) {
     /* Why no points for a weapon can ever be added on this line, where the rule leaves it out. */
     row.weaponRule = (Logic.adjustability(e).dw || {}).excluded || '';
     if (above) row.lineAbove = plain(above);
-    if (row.none) Object.assign(row, { grade: '', ogs: '', general: [], findings: null });
+    if (row.refusal && row.refusal.line) row.refusal.other = resultOf({ ...spec, offense: row.refusal.line.id }, id);
+    if (row.none) Object.assign(row, { grade: '', ogs: '', codeOgs: '', general: [], findings: null });
   } else if (spec.omni !== undefined && spec.omni !== null) {
     row.sourceKind = 'omni';
     row.omni = spec.omni;
@@ -646,6 +668,17 @@ const settled = (row, info) => {
     limit: limitFor(l.most),
     minimum,
     asks: [...new Set([...info.asks, ...(row.entry.lost ? [] : entry(row.entry.id).asks)])],
+  };
+};
+/* The whole result of the general impairment line, for the one that stands beside a refusal (refusal.mjs). It is worked out when somebody first asks for it. */
+const resultOf = (spec, id) => {
+  const row = makeRow(spec, id);
+  let info = null;
+  return {
+    row,
+    get info() {
+      return (info ||= analyze(row));
+    },
   };
 };
 export const analyze = row => {

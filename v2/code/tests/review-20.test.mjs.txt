@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 20 [D14, D11, D12, B09]. What an erase leaves in the store, what an old window can write back, and what a PDF is called and said to hold before it is made. The storage tests use a store in memory whose keys can be made to refuse a write or a removal. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -320,7 +320,14 @@ test('the preview names each kind of private answer that shapes the PDF, and non
   assert.deepEqual(at({ profile: { gun: true } }), ['owns firearms']);
   assert.ok(at({ profile: { noncitizen: true } }).some(t => /citizen/.test(t)));
   assert.deepEqual(at({ history: { ...base().history, violent: 'some' } }), ['earlier convictions']);
-  assert.deepEqual(at({ dates: { ...base().dates, offense: '2026-01-02' } }), ['dates of the case']);
+  /* The client's summary prints no day of the case, so it gives none away. The lawyer's reports print them. */
+  const days = { offense: '2026-01-02', hearing: '2027-02-03', sentencing: '2027-04-05' };
+  for (const k of Object.keys(days)) {
+    const dated = { dates: { ...base().dates, [k]: days[k] } };
+    assert.deepEqual(at(dated), [], k);
+    for (const kind of ['short', 'full'])
+      assert.deepEqual(says(kind, made({ charges: [on('a', RETAIL)], ...dated })).answers, ['dates of the case'], k);
+  }
   const plea = { ...base().plea, charged: { ...base().plea.charged, terms: 'Made-up terms.' } };
   assert.deepEqual(at({ plea }), ['the terms of the agreement']);
   /* The terms belong to one side, and the other side's PDF does not have them. */

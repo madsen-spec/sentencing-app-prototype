@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 2 of the repair list of December 26, 2026 [D09]. A DUI line and the entered history that contradict each other: no figure on any page, both readings side by side on the charge page, and two ways to settle it. Neither changes how the charge was filed. */
 import { charge, demo, discard, seed, kept } from './kit.mjs';
 const FIRST = 2031, // 75 Pa.C.S. § 3802(c), first offense

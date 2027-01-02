@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The reader inside the app beside the original Charge Reader 1.8.1, and beside pages in bad condition.
    usage: node tests/reader/parity.mjs [only-regex]   Needs reader-files/ (reader/README.md).
    Part one: every fictional document gives exactly the same result, field by field, as the original run natively (tests/fixtures/complaint/reference.py).

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Writes statutes/<title>.json from the General Assembly's own pages: the whole text of every section that a charge line rests on, and of the sections that define its words.
    usage: node tools/build-statutes.mjs <folder with the pages> [--read 2026-12-30]
    The folder holds one page for each title or act, saved as SOURCES names them. Nothing is typed or corrected by hand: a page that reads differently stops the tool. */

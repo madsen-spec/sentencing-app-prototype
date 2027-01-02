@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a second reading of December 29, 2026 found in the way two like counts are told apart, and in what became of the links when a person corrected something and took it back. Each test is one of its points. The numbers, the names, the days and the acts of a paper can speak against each other, and then nothing is certain: the line names every charge that it can be, and its outcome is asked about at each of them. All of it is made up. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

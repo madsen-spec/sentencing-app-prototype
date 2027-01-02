@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What has to be proved, and the full text of the statute. One row on the page of a charge opens this window, so nobody who does not ask for it sees more than that row. Inside it, a citation leads to the words it rests on, and a word that the Code defines opens under its own name. */
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { flushSync } from 'preact/compat';

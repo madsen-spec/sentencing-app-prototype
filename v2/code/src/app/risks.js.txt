@@ -1,22 +1,34 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What can be due now, or already bars something, because of guns, a custody case, a protection order or a contempt case about one, in words for the screen, the reports and the client. The engine works out the rows and their dates (engine/risks.mjs). rules/duties.json and content/plain.json hold the sentences.
    Nothing here is a clearance. A fact that nobody knows is a question, and the state period of up to 60 days is never called permission to keep a gun. */
 import plain from '../../content/plain.json';
-import { ELSEWHERE, LOCAL, countiesOf, isCivil, isLater, orderNow, risksDue, risksOf } from '../engine/risks.mjs';
+import {
+  ELSEWHERE,
+  LOCAL,
+  countiesOf,
+  isCivil,
+  isLater,
+  orderNow,
+  risksDue,
+  risksOf,
+  surrenderBy,
+} from '../engine/risks.mjs';
 import {
   dayOf,
   dayWords,
   daysBetween,
   hourWords,
   instant,
+  isGap,
   isTime,
+  isTwice,
   spanWords,
   timeWords,
   weekdayWords,
 } from '../engine/calendar.mjs';
 import { isClosed } from '../engine/holidays.mjs';
 import { rules } from './data.js';
-import { namesOf, nb } from './model.js';
+import { cap, namesOf, nb } from './model.js';
 
 const or = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' or ' + l[l.length - 1]);
 /* A line of dates on the screen. In a narrow column with large type a line may end before the year, so the year is never cut in two. */
@@ -25,6 +37,18 @@ export const dated = s => nb(s).replace(/(\d,)\u00a0(?=\d{4}\b)/g, '$1 ');
 export const countyWords = c => (c === ELSEWHERE ? 'another state' : c + ' County');
 /* “10:00 a.m. on Thursday, March 4, 2027”, or “the end of Monday, March 8, 2027” for a day without an hour. */
 export const byWords = t => (isTime(t) ? timeWords(t) : 'the end of ' + weekdayWords(t));
+/* When the hours of a task began: at its event, at the plea or verdict behind it, or with its order. */
+const beganAt = r => (r.order ? (surrenderBy(r.order) || {}).at : (r.event || r.runs || {}).at) || '';
+/* What stands right behind the end of a time that runs by the hour, where the hour it runs from is missing or never was. Nothing stands there for a time that is counted in days, or for an hour that came twice. client: in the client’s words. */
+export function openHour(r, client) {
+  const began = beganAt(r);
+  if (!isTime(r.due) || isTwice(began)) return '';
+  if (isGap(began)) return client ? ' (the hour has to be checked)' : ' (hour to be checked)';
+  return r.until ? (client ? ' (the hour is not on this page)' : ' (hour not entered)') : '';
+}
+/* The end of a time, and of one that has passed the last moment at which it can have ended. */
+export const endOf = (r, client) => byWords(r.due) + openHour(r, client),
+  lastOf = (r, client) => (r.until ? byWords(r.until) + ' at the latest' : byWords(r.due)) + openHour(r, client);
 const day = t => dayWords(dayOf(t)),
   exactly = t => (isTime(t) ? `${hourWords(t)} on ${day(t)}` : day(t)),
   leftWords = (due, now) => {
@@ -107,10 +131,11 @@ const FACTS = ['only', 'fact', 'second', 'repeat'],
 /* ---- guns ---- */
 const PAPER = { information: 'An information is pending.', indictment: 'An indictment is pending.' },
   hearingWords = r => (r.hearing ? ` The plea hearing is on ${weekdayWords(dayOf(r.hearing))}.` : ''),
-  since = r =>
+  /* mid: the sentence goes on after it. */
+  since = (r, mid) =>
     r.event && r.event.at
       ? `the plea or verdict of ${day(r.event.at)}`
-      : 'the plea or verdict, whose day is not entered';
+      : 'the plea or verdict, whose day is not entered' + (mid ? ',' : '');
 const GUNS = {
   'gun-pending': r =>
     ({
@@ -126,7 +151,7 @@ const GUNS = {
     r.event
       ? r.status === 'force'
         ? `In force since ${since(r)}. The person may not have a gun or ammunition, whatever the sentence.`
-        : `Whether ${since(r)} bars guns is open. Treat the ban as in force until the lawyer decides.`
+        : `Whether ${since(r, true)} bars guns is open. Treat the ban as in force until the lawyer decides.`
       : (r.status === 'plea'
           ? 'Plan this before the plea. The ban on having guns starts with the plea or verdict, and federal law gives no time after it.'
           : 'Whether a plea bars guns is open here. Decide it before the plea, and treat the risk as real.') +
@@ -137,8 +162,8 @@ const GUNS = {
         'Plan this before the plea. Within 24 hours of a conviction every gun goes to the police or a licensed dealer, and any license to the sheriff.' +
         hearingWords(r),
       ask: r.event
-        ? `Ask today exactly who the victim was. ${IF_TIED}, the 24 hours after ${since(r)} ${
-            r.due ? 'end at ' + byWords(r.due) : 'may be running now'
+        ? `Ask today exactly who the victim was. ${IF_TIED}, the 24 hours after ${since(r, true)} ${
+            r.due ? 'end at ' + endOf(r) : 'may be running now'
           }.`
         : `Ask exactly who the victim was before the plea. ${IF_TIED}, every gun must be turned in within 24 hours of a conviction.` +
           hearingWords(r),
@@ -280,11 +305,11 @@ const surrenderWords = r => {
       service: 'service of the order',
     }[r.from];
     return {
-      due: r.due && `Due by ${byWords(r.due)}, 24 hours after ${from}.`,
+      due: r.due && `Due by ${endOf(r)}, 24 hours after ${from}.`,
       open:
         r.order.surrender !== 'yes'
           ? `Nobody has entered whether the order says to turn in guns and licenses. Read the order today. ${
-              r.due ? `If it does, the time ends at ${byWords(r.due)}.` : 'If it does, the 24 hours may be running now.'
+              r.due ? `If it does, the time ends at ${endOf(r)}.` : 'If it does, the 24 hours may be running now.'
             }`
           : 'The day and hour of service are not entered, so the 24 hours may be over. Ask for the order and the proof of service today.',
     }[r.status];
@@ -425,6 +450,8 @@ function casePoints(r) {
             }[x]),
         ),
       )}. Ask.`,
+    /* The row of the order says the same. Where a fact is missing that decides whether there is one, it stands here. */
+    here && r.local.answer === 'ask' && r.local.early && !r.local.waits && `The order is ${inUse(r)} ${CONFIRM_DAY}`,
     r.status === 'due' &&
       isClosed(r.due) &&
       'The tenth day falls on a weekend or a holiday. 1 Pa.C.S. § 1908 leaves such a day out, so the court may count to the next business day. Plan for the calendar day.',
@@ -433,6 +460,10 @@ function casePoints(r) {
       'Whether the ten days are the time to schedule the hearing or to hold it is not settled. Ask the court early.',
   ];
 }
+/* The order of Northampton County says that it is in use since its own date. A statewide rule counts to a later day (engine/risks.mjs, LOCAL), so both stand together. Without a day of filing the first of the two matters as well. */
+const inUse = r =>
+    `in use now by its own words${dayOf(r.contempt.filed) ? '' : ', for filings from December 14, 2026'}.`,
+  CONFIRM_DAY = 'A statewide rule points to January 25, 2027, so confirm the date with the court.';
 const approvalWords = r =>
     r.contempt.approval === 'disapproved'
       ? `The District Attorney disapproved it${
@@ -441,7 +472,14 @@ const approvalWords = r =>
       : r.tenth
       ? 'Ten days have passed since filing, and no approval is entered. Counsel decides today what to do about it.'
       : 'Nobody has entered whether the District Attorney approved the complaint. Look at the docket today.',
-  localWords = r => {
+  /* While its first day is open, the row says so itself: the lists and the short report print no more of it than this. */
+  localWords = r =>
+    r.local.early
+      ? [cap(inUse(r)), r.local.waits && 'The day of filing is not entered.', stepsThere(r), CONFIRM_DAY]
+          .filter(Boolean)
+          .join(' ')
+      : stepsThere(r),
+  stepsThere = r => {
     const k = r.contempt;
     return r.local.branch === 'civil'
       ? 'A civil petition about an order from there starts at the PFA Office and goes to the Motions Judge, who issues a rule to show cause and schedules a hearing within ten days. There is no review by the District Attorney. The sheriff serves it.'
@@ -456,7 +494,7 @@ const approvalWords = r =>
   localPoints = r => [
     'Confirm the current filing instructions and effective authority with the court before relying on this local order. No paper may be refused because of a local rule, Pa.R.J.A. 103(d)(8).',
     r.local.early &&
-      'The local order is dated December 14, 2026 and says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication, to January 25, 2027, so its force before that day is open.',
+      'The local order is in use now. It is dated December 14, 2026 and says that it takes effect at once. Pa.R.J.A. 103(d)(5)(iii) counts 30 days from publication, to January 25, 2027. Whether it already governs a filing before that day is open. Confirm the date with the court.',
     r.local.branch !== 'civil' &&
       'The local order does not say that a complaint filed somewhere else is void. 23 Pa.C.S. § 6113.1(a) also names the court, the District Attorney and a magisterial district judge where the violation happened.',
   ];
@@ -545,8 +583,19 @@ const CARE = {
     r.status === 'ask'
       ? 'Ask today whether the case is about a person in the care of a facility where this person works. If so, a report can be due at once, and the facility must act.'
       : 'Counsel decides today whether a report is due at once, who makes it, and what the person may say. Expect supervision or suspension, and after charges no access to the people in care.',
-  'childcare-entry': () =>
-    'Ask today whether the person goes into a child-care center or home, for work or even to pick up a child. While the case is open the operator may have to keep the person out.',
+  'childcare-entry': r =>
+    r.answered === 'no'
+      ? 'The person does not go into a child-care center or home.'
+      : r.answered === 'yes'
+      ? 'The person goes into a child-care center or home. The operator may have to keep the person out. Plan who brings and picks up a child.'
+      : 'Ask today whether the person goes into a child-care center or home, for work or even to pick up a child. While the case is open the operator may have to keep the person out.',
+};
+/* Whether the person goes into a child-care center is asked in the sheet of its row and kept with the private answers. The engine asks until somebody has been advised. A yes is a step for today. After a no nothing is left to do, and nobody was advised. */
+const withAnswer = (r, person) => {
+  const says = (person || {}).entry;
+  return r.rule === 'childcare-entry' && r.status === 'ask' && typeof says === 'boolean'
+    ? { ...r, status: says ? 'open' : 'given', answered: says ? 'yes' : 'no' }
+    : r;
 };
 const carePoints = r => [
   'The tie to a patient does not show that the facility is covered, that the event has to be reported, or whose duty it is. Confirm each.',
@@ -573,8 +622,7 @@ export const doneWords = rule => DONE[rule] || '';
 const OWN = new Set(Object.keys(DONE));
 /* Whether the offense counts as domestic violence turns on an element that is open. */
 const unsettled = r => (r.why || []).some(w => w.what === 'domestic');
-const LAST = r => (r.until ? byWords(r.until) + ' at the latest' : byWords(r.due)),
-  HOURS = r => `between ${byWords(r.due)} and ${byWords(r.until)}`,
+const HOURS = r => `between ${byWords(r.due)} and ${byWords(r.until)}`,
   /* Why the day that was entered for a step does not count. */
   oddly = r =>
     r.odd && !r.given
@@ -610,7 +658,7 @@ function whenOf(r, now) {
       : `${DONE[r.rule]} on the last day. The time ended at ${byWords(r.due)}. Enter the hour.`;
   if (r.given && OWN.has(r.rule))
     return `${DONE[r.rule]} ${isTime(r.given) ? 'at' : 'on'} ${exactly(r.given)}${
-      r.status === 'late' ? `, after the time had ended at ${LAST(r)}` : r.due ? ', in time' : ''
+      r.status === 'late' ? `, after the time had ended at ${lastOf(r)}` : r.due ? ', in time' : ''
     }.${
       undated(r)
         ? ' The day of the plea or verdict is not entered, so the app cannot say whether this was within 24 hours.'
@@ -622,12 +670,12 @@ function whenOf(r, now) {
     }`;
   if (r.rule === 'gun-license' && r.due)
     return r.status === 'overdue'
-      ? `This was due by ${LAST(r)}, ${licenseFrom(r)}. Turn it in today.`
-      : `Due by ${byWords(r.due)}, ${licenseFrom(r)}.`;
+      ? `This was due by ${lastOf(r)}, ${licenseFrom(r)}. Turn it in today.`
+      : `Due by ${endOf(r)}, ${licenseFrom(r)}.`;
   if (r.status === 'overdue' && (r.rule === 'order-surrender' || r.rule === 'gun-domestic'))
-    return `The 24 hours ended at ${LAST(r)}. Call counsel and turn the guns in today, by a lawful route.`;
+    return `The 24 hours ended at ${lastOf(r)}. Call counsel and turn the guns in today, by a lawful route.`;
   if (r.status === 'due' && r.rule === 'gun-domestic')
-    return `Due by ${byWords(r.due)}, 24 hours after the plea or verdict. ${
+    return `Due by ${endOf(r)}, 24 hours after the plea or verdict. ${
       unsettled(r)
         ? 'Treat the ban on having a gun as in force.'
         : r.dating
@@ -636,7 +684,7 @@ function whenOf(r, now) {
     }`;
   return own || '';
 }
-function pointsOf(r) {
+function pointsOf(r, check) {
   const l =
     r.rule === 'order-force'
       ? forcePoints(r)
@@ -684,14 +732,14 @@ function pointsOf(r) {
             `The sheriff’s notice gives until ${byWords(r.notice)}. The other time is earlier, so it controls.`,
           r.unnamed && `This applies if the plea or verdict was for ${namesOf(r.counts)}. Say which charge it was.`,
         ];
-  return l.filter(Boolean);
+  return [check.lawyer, ...l].filter(Boolean);
 }
-/* What the client reads: the sentence of the duty in plain words, then the day. */
-function clientOf(r, title) {
+/* What the client reads: the sentence of the duty in plain words, then the day. check: what stands beside a time that runs from a day which does not fit another one (duties.js). */
+function clientOf(r, title, check) {
   const p = plain.duties[r.rule],
     taken = r.status === 'late' || undated(r),
     civil = r.contempt && isCivil(r.contempt),
-    end = r.due && byWords(r.due),
+    end = r.due && endOf(r, true),
     asked = r.rule === 'order-surrender' && r.order.surrender !== 'yes',
     body =
       (r.status === 'over' && p.over) ||
@@ -707,17 +755,18 @@ function clientOf(r, title) {
       p.yes,
     when = OWN.has(r.rule)
       ? {
-          due: end && `Do this by ${end}.`,
-          maybe: 'The time may already have ended. Call your lawyer now. It still has to be done today.',
+          due: end && `Do this by ${end}.${check.client}`,
+          /* “It” is the step itself, so what the lawyer has to check comes last. */
+          maybe: `The time may already have ended. Call your lawyer now. It still has to be done today.${check.client}`,
           overdue:
             end &&
             `${
-              isTime(r.due) ? 'The time ended at ' + LAST(r) : 'The last day was ' + weekdayWords(r.due)
-            }. Call your lawyer now. It still has to be done today.`,
+              isTime(r.due) ? 'The time ended at ' + lastOf(r, true) : 'The last day was ' + weekdayWords(r.due)
+            }. Call your lawyer now. It still has to be done today.${check.client}`,
           open: end
-            ? `If so, the time ends at ${end}. Call your lawyer today.`
+            ? `If so, the time ends at ${end}.${check.client} Call your lawyer today.`
             : 'The time may be running now. Call your lawyer today.',
-          ask: r.event && end && `The time would end at ${end}.`,
+          ask: r.event && end && `The time would end at ${end}.${check.client}`,
           late: 'This was done after the time had ended. Talk to your lawyer about it.',
           check: 'Ask your lawyer whether this was done in time.',
           given: undated(r)
@@ -735,7 +784,7 @@ function clientOf(r, title) {
       : r.order && r.order.until && r.status === 'force' && !r.carried
       ? `Its last day is ${day(r.order.until)}, unless a court changes it.`
       : r.event && r.event.at && r.rule === 'gun-plea' && r.status === 'force'
-      ? `This has been so since ${day(r.event.at)}.`
+      ? `This has been so since ${day(r.event.at)}.${check.client}`
       : '';
   const step = STEP[r.rule];
   return {
@@ -744,9 +793,11 @@ function clientOf(r, title) {
       step &&
       `${step[0] === 'File' ? 'File it with the court' : 'Get it to the other side'}: ${
         r.status === 'due'
-          ? `by ${end}.`
+          ? `by ${end}.${check.client}`
           : r.status === 'overdue'
-          ? `the last day was ${weekdayWords(r.due)}. Call your lawyer now. It still has to be done today.`
+          ? `the last day was ${weekdayWords(r.due)}. Call your lawyer now. It still has to be done today.${
+              check.client
+            }`
           : 'the day is not on this page. The time may be running now. Call your lawyer today.'
       }`,
     title: (civil && p.civilTitle) || (r.event && p.afterTitle) || p.title || title,
@@ -770,7 +821,7 @@ const LEFT = {
     'You answered that the victim was another relative or a housemate. That alone is not a tie that 18 U.S.C. § 921(a)(33) or 18 Pa.C.S. § 6105(c)(9) names. It can be one if the person stood in the place of a parent, guardian or spouse.',
 };
 /* list: the duties of rules/duties.json that are not about work with children. hits: every charge with the rules it matches (model.js). */
-export function riskView(state, hits, now, list) {
+export function riskView(state, hits, now, list, check) {
   const risks = risksOf(state),
     { rows, left } = risksDue({
       list,
@@ -782,8 +833,9 @@ export function riskView(state, hits, now, list) {
       hearing: (state.dates || {}).hearing || '',
     });
   return {
-    rows: rows.map(r => {
-      const civil = r.contempt && isCivil(r.contempt) && r.duty.civil,
+    rows: rows.map(row => {
+      const r = withAnswer(row, state.profile),
+        civil = r.contempt && isCivil(r.contempt) && r.duty.civil,
         duty = civil ? { ...r.duty, ...civil } : r.duty,
         when = oddly(r) + whenOf(r, now),
         soon = r.status === 'due' && OWN.has(r.rule) && r.due;
@@ -799,8 +851,9 @@ export function riskView(state, hits, now, list) {
         /* On paper nothing counts down. */
         paper: when,
         because: r.area === 'orders' || !r.counts.length ? '' : namesOf(r.counts),
-        points: pointsOf(r),
-        client: clientOf(r, duty.title),
+        points: pointsOf(r, check(r.runs, r.counts)),
+        /* The client reads the same whether the answer was yes or no. */
+        client: clientOf(row, duty.title, check(r.runs, r.counts)),
       };
     }),
     out: left.map(x => ({
@@ -827,7 +880,13 @@ const briefOf = d => {
 /* again: what a plea or a verdict would still start (duties.js, againOf). It is said in the block of its notice, and where no block speaks of that notice it has one of its own. */
 export function clientBlocks(rows, again = []) {
   /* The door of a child-care center is asked about with the other questions of the first page. */
-  const open = rows.filter(d => (d.now || d.doubt || d.status === 'ahead') && d.rule !== 'childcare-entry'),
+  /* The client hears of the local order only where it is known to reach the case. */
+  const open = rows.filter(
+      d =>
+        (d.now || d.doubt || d.status === 'ahead') &&
+        d.rule !== 'childcare-entry' &&
+        !(d.rule === 'contempt-local' && d.local.waits),
+    ),
     under = new Set(),
     next = again.flatMap(x => x.client),
     blocks = [];

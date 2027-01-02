@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a check of the import found on December 30, 2026: the answer that a page is of the first case took the other case with it, a new count under the number of a withdrawn one went as its repeat, and a missing page was named without its place. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

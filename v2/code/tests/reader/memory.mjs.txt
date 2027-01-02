@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A device that has too little memory. Whatever engine is refused, the read must end with that word. It must never give a page back as empty, or with rows missing.
    usage: node tests/reader/memory.mjs   Needs reader-files/ (reader/README.md). Each limit has a process of its own, because memory that was once granted stays. */
 import { spawnSync } from 'node:child_process';

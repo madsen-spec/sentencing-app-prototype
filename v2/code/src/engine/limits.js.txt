@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* One charge's legal limit and mandatory minimum, and its guideline range held between the two.
  * Pure: no DOM, storage, requests or cross-charge totals. It reads the penalty engine's result; it sets no new grade or score.
  *  - A minimum may not pass half of the maximum: 42 Pa.C.S. § 9756(b)(1); 204 Pa. Code §§ 303a.5(c)(2)(iii), 303a.6(c)(5).

@@ -1,4 +1,4 @@
-# Colloquy, test version 0.4.2
+# Colloquy, test version 0.4.3
 
 > A test version of an app for Pennsylvania criminal lawyers, for iPhone, iPad, Android and the web. It gives the sentencing guideline range, the maximum, any mandatory minimum and the fine for a charge, and what a conviction does to firearms, driving, licenses, immigration status, work and more. Behind each charge stand the elements of the offense and the full text of its statute. Draft: an AI tool drafted the rules, the wording and the code, and no attorney has approved the rules. Every case is made up. Not legal advice.
 
@@ -61,7 +61,7 @@ The pages below are plain text, except the start page, the app, the sample repor
 - [Work and public office, part 2 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-2/index.txt): 25 rules
 - [Work and public office, part 3 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-3/index.txt): 19 rules
 - [Work and public office, part 4 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-4/index.txt): 40 rules
-- [Work and public office, part 5 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-5/index.txt): 1 rules
+- [Work and public office, part 5 of 5](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/work-5/index.txt): 1 rule
 - [Family, housing and civic life, part 1 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic/index.txt): 28 rules
 - [Family, housing and civic life, part 2 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-2/index.txt): 35 rules
 - [Family, housing and civic life, part 3 of 4](https://madsen-spec.github.io/sentencing-app-prototype/v2/review/rules/civic-3/index.txt): 34 rules
@@ -81,6 +81,6 @@ The pages below are plain text, except the start page, the app, the sample repor
 
 In the listing, a column for each area says what a conviction does. **Applies** means the conviction alone brings at least one rule in that area. **Depends** means it turns on a fact. **Review** means the law is unsettled, or the charge alone cannot answer the question. **None found** means the app has no rule. It does not mean there is no consequence.
 
-Codes in the range columns: The symbol < means less than. A cell reading 24–<30 stops short of 30 months. RS: restorative sanctions. P: months of probation. RC: months of restrictive probation conditions. At Level C, (RC) means an eligible person can serve an equal period on restrictive conditions instead of in confinement. SL: statutory limit, the longest lawful minimum, which is half the maximum. LWOP: life without parole. A plus sign means at least. Months are written mo where days (d), hours (h) or years (y) stand beside them. In the gravity score column, the scores that begin with G or H are for murder.
+Codes in the range columns: The symbol < means less than. A cell reading 24–<30 stops short of 30 months. RS: restorative sanctions. P: months of probation. RC: months of restrictive probation conditions. At Level C, (RC) means an eligible person can serve an equal period on restrictive conditions instead of in confinement. SL: statutory limit, the longest lawful minimum, which is half the maximum. LWOP: life without parole. A plus sign means at least. A number without a unit means months. Where a range uses days, hours or years, the word stands beside the number. In the gravity score column, the scores that begin with G or H are for murder.
 
 The published Pennsylvania Code still prints 58 lines the old way. In those lines the columns “Printed in the Code” and “Corrected by the Commission” show both.

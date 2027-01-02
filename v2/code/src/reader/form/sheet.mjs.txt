@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The intake form PA-01 as a picture: finding it, laying it flat, and looking into each of its boxes. Plain figures and no canvas, so the same code runs in the thread of the app and in the tests.
    The method and its limits are those of the form's own reader (PA-01, schema colloquy.pa.intake/1): four black squares, two striped marks, and boxes at fixed places in points from the top left. A picture is { data, width, height, channels }. */
 import form from './layout.json';

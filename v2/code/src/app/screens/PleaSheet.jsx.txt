@@ -1,8 +1,9 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { state as live, useDraft, savePlea } from '../store.js';
 import { PLEA } from '../questions.js';
 import { blankPlea, blankSide, isDay, versionOf, NO_DATE, NOT_HERE, VERSIONS } from '../hearing.js';
-import { lineName, nb } from '../model.js';
+import { cap, lineName, nb } from '../model.js';
+import { entriesOf } from '../choice.js';
 import { DraftSheet } from '../ui.jsx';
 import { useResult } from '../voice.jsx';
 import { Question, dayText } from './Answers.jsx';
@@ -97,18 +98,27 @@ export function PleaSheet({ onClose }) {
 const isMurder = x => x.spec.offense !== undefined && /^18 Pa\.C\.S\. § 2502/.test(lineName(x.spec.offense) || '');
 /* The row that opens the sheet. */
 export const pleaLine = c => {
+  /* Two entries wait for a choice (choice.js), so neither is named as the one. */
+  const l = entriesOf(c, 'plea', pleaIn).filter(([, words]) => words);
+  return l.some(([, , waits]) => waits)
+    ? l.map(([name, words, waits]) => (waits ? `${name}: ${words}` : cap(words))).join('. ')
+    : l.map(([, words]) => words).join(', ');
+};
+const pleaIn = c => {
   const h = (c.dates || {}).hearing,
     p = { ...blankSide(), ...((c.plea || {})[c.side === 'offer' && c.offer ? 'offer' : 'charged'] || {}) };
   return [
-    isDay(h) ? 'Hearing ' + dayText(h) : 'No hearing date',
-    p.agreement === 'yes'
-      ? p.terms.trim()
-        ? 'terms entered'
-        : 'terms not entered'
-      : p.agreement === 'no'
-      ? 'no agreement'
-      : '',
-  ]
-    .filter(Boolean)
-    .join(', ');
+    ['Hearing', isDay(h) ? 'Hearing ' + dayText(h) : 'No hearing date', 'dates/hearing'],
+    [
+      'Agreement',
+      p.agreement === 'yes'
+        ? p.terms.trim()
+          ? 'terms entered'
+          : 'terms not entered'
+        : p.agreement === 'no'
+        ? 'no agreement'
+        : '',
+      'plea',
+    ],
+  ];
 };

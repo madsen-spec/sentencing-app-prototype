@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 # The two readers
 
 This folder is about Charge Reader 1.8.1, which reads a criminal complaint. The reader of the intake form PA-01 is small and uses two of the same engines, PDFium and Tesseract. It stands in `src/reader/form/`: `sheet.mjs` finds the page by its printed marks, `layout.json` names the place of every field, and `read.mjs` takes a typed PDF as it was typed and reads a picture box by box. What it is not sure of stays marked until a person has looked at it.

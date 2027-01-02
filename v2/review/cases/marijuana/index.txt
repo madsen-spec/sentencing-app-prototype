@@ -1,4 +1,4 @@
-﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.3. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # A small amount of marijuana, noncitizen
 
@@ -25,6 +25,8 @@ A worked example with made-up facts. Everything after the first list is the app�
 | Statutory maximum | 30 days |
 | Mandatory minimum | None found |
 | Fine | Up to $500 |
+
+Assumes an offense on or after January 1, 2024.
 
 Notes under the figures:
 

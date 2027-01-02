@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 23 [M01, D17, D18] and the permanent line registry that item 8 needs.
    (a) the 190 cells of the matrix, (b) the omnibus scores as a fallback, (c) the printed score and group pairs, (d) the registry, (e) what a change does, (f) prints for approvals, (g) proof that each guard fails
    when it must and leaves the neighbor alone, (h) one result on every surface.

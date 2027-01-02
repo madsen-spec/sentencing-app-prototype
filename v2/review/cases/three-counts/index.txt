@@ -1,4 +1,4 @@
-﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.3. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Three counts, licensed nurse who owns firearms
 
@@ -28,6 +28,8 @@ A worked example with made-up facts. Everything after the first list is the app�
 | Statutory maximum | 20 years |
 | Mandatory minimum | Depends |
 | Fine | Up to $25,000 |
+
+Assumes an offense on or after January 1, 2024.
 
 Notes under the figures:
 
@@ -80,6 +82,8 @@ Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([t
 | Mandatory minimum | None found |
 | Fine | Up to $25,000 |
 
+Assumes an offense on or after January 1, 2024.
+
 Notes under the figures:
 
 - Confirm which prior changed the grade or maximum. The first-degree grade rests on possession, control or reach, § 6105(a.1)(1.1)(i)(B), not on an earlier § 6105 conviction. The felony behind the ban establishes the ban and, by itself, a second-degree felony, (a.1)(1). Whether it has to be left out of this score is an open question. Under the older wording the Superior Court let it be counted: Keiper (2005) and Myers (2024, full court, with no majority opinion). A panel followed Myers on December 9, 2026 in Bush, which is not precedential. The Supreme Court agreed to review Myers on April 7, 2025. No decision was found as of December 27, 2026. [204 Pa. Code § 303a.4(b)(4)(i); Commonwealth v. Keiper, 887 A.2d 317 (Pa. Super. 2005); Commonwealth v. Myers, 324 A.3d 528 (Pa. Super. 2024) (en banc), appeal granted, 336 A.3d 256 (Pa. 2025); Commonwealth v. Bush, No. 2231 EDA 2025 (Pa. Super. Dec. 9, 2026) (non-precedential)](https://static.case.law/a2d/887/html/0317-01.html)
@@ -108,13 +112,15 @@ Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([t
 | Prior offense group | 1 |
 | Prior record score used | 2, given for this example, not worked out from a record |
 | Standard range for the minimum sentence | 5 to 8 months (sentence level C) |
-| With an earlier § 3802(h)(1) conviction (F-3, OGS 13 or 14) | 20 to 26 months (1 year 8 months to 2 years 2 months) with OGS 13, or 24 to less than 30 months (2 years to less than 2 years 6 months) with OGS 14 |
+| With an earlier § 3802(h)(1) conviction (F-3, OGS 13 or 14, offense on or after December 22, 2025) | 20 to 26 months (1 year 8 months to 2 years 2 months) with OGS 13, or 24 to less than 30 months (2 years to less than 2 years 6 months) with OGS 14 |
 | With earlier DUIs left out (PRS 0 or 1) | 3 to 6 months with PRS 0, or 4 to 7 months with PRS 1 |
 | Mitigated | 90 days to under 5 months |
 | Aggravated | More than 8 up to 11 months |
 | Statutory maximum | 5 years |
 | Mandatory minimum | 90 days |
 | Fine | $1,500 to $10,000 |
+
+Assumes an offense on or after January 1, 2024.
 
 Notes under the figures:
 
@@ -146,10 +152,12 @@ Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([t
 
 In the totals: charges 1, 2 and 3.
 
+Assumes an offense on or after January 1, 2024.
+
 | Figure | Concurrent | Consecutive | Notes |
 | --- | --- | --- | --- |
 | Guideline range for the minimum | 78 to 90 months (6 years 6 months to 7 years 6 months) | 143 to 170 months (11 years 11 months to 14 years 2 months) | Charge 3: probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. 42 Pa.C.S. §§ 9802, 9804. |
-| With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) | 98 to 116 months (8 years 2 months to 9 years 8 months) with OGS 13, or 102 to less than 120 months (8 years 6 months to less than 10 years) with OGS 14 | 158 to 188 months (13 years 2 months to 15 years 8 months) with OGS 13, or 162 to less than 192 months (13 years 6 months to less than 16 years) with OGS 14 | Guideline score needs confirmation. The two ranges illustrate different assumptions. Neither is an adopted score. OGS 13 is the DUI omnibus score for a one-year minimum. OGS 14 adds the point for a later offense. 204 Pa. Code § 303a.11(c). |
+| With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804, offense on or after December 22, 2025) | 98 to 116 months (8 years 2 months to 9 years 8 months) with OGS 13, or 102 to less than 120 months (8 years 6 months to less than 10 years) with OGS 14 | 158 to 188 months (13 years 2 months to 15 years 8 months) with OGS 13, or 162 to less than 192 months (13 years 6 months to less than 16 years) with OGS 14 | Guideline score needs confirmation. The two ranges illustrate different assumptions. Neither is an adopted score. OGS 13 is the DUI omnibus score for a one-year minimum. OGS 14 adds the point for a later offense. 204 Pa. Code § 303a.11(c). |
 | With the disqualifying conviction left out (charge 2, § 303a.4(b)(4)) | 78 to 90 months (6 years 6 months to 7 years 6 months) | 119 to 146 months (9 years 11 months to 12 years 2 months) with PRS 0, or 131 to 158 months (10 years 11 months to 13 years 2 months) with PRS 1 | If the conviction that creates the ban has to be left out. PRS 0 if no other conviction counts. PRS 1 if one or two misdemeanors do. |
 | With earlier DUIs left out (charge 3, § 303a.4(b)(4)) | 78 to 90 months (6 years 6 months to 7 years 6 months) | 141 to 168 months (11 years 9 months to 14 years) with PRS 0, or 142 to 169 months (11 years 10 months to 14 years 1 month) with PRS 1 | If this score counts an earlier DUI conviction. |
 | Mandatory minimum | 90 days | 90 days | It could be higher on the facts of charge 1. |
@@ -158,12 +166,12 @@ In the totals: charges 1, 2 and 3.
 | With a victim under 13 (charge 1, § 9718) | 5 years | 5 years plus 90 days |  |
 | With a victim of 13 to 15 (charge 1, § 9718) | 2 years | 2 years plus 90 days |  |
 | With a victim over 60 (charge 1, § 9717) | 2 years | 2 years plus 90 days |  |
-| With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) | 1 year | 1 year |  |
+| With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804, offense on or after December 22, 2025) | 1 year | 1 year |  |
 | Ordinary maximum | 20 years | 45 years |  |
 | With two or more earlier crimes of violence (charge 1, § 9714) | 50 years or more | 75 years or more | With two qualifying priors, 25 to 50 years illustrates one term. A longer sentence may be possible. Life requires a separate decision. The court may impose life without parole if it finds that 25 years is not enough to protect the public safety. |
-| With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) | 27 years | 47 years | Each of these results changes one fact. If more than one applies, a total can be higher or lower than any shown here. |
+| With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804, offense on or after December 22, 2025) | 27 years | 47 years | Each of these results changes one fact. If more than one applies, a total can be higher or lower than any shown here. |
 | Ordinary fines, added together | $1,500 to $60,000 | $1,500 to $60,000 |  |
-| With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804) | $2,500 to $65,000 | $2,500 to $65,000 |  |
+| With an earlier § 3802(h)(1) conviction (charge 3, §§ 3803, 3804, offense on or after December 22, 2025) | $2,500 to $65,000 | $2,500 to $65,000 |  |
 
 What can change the totals:
 

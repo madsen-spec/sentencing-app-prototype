@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="./site.css">
 <script src="./home.js" defer></script>
 </head>
-<body class="home" data-version="0.4.2">
+<body class="home" data-version="0.4.3">
 <header class="wrap bar"><a class="brand" href="./"><img src="./app/favicon.svg" alt="" width="32" height="32">Colloquy</a><nav aria-label="Pages"><a href="./app/">Open the app</a><a href="./review/">Overview</a><a href="./review/screens/">Screens</a><a href="./review/cases/">Examples</a><a href="./review/rules/">Rules</a><a href="./code/">Code</a></nav></header>
 <main class="wrap">
   <div class="text">
@@ -132,7 +132,7 @@
       </li>
       <li data-id="report">
         <h3>Save a report</h3>
-        <p>In Case, under <strong>Reports</strong>, choose <strong>Client summary</strong> and look through the preview. Then choose <strong>Save test PDF</strong> and open the file. It goes to your downloads. Do not give it to a client.</p>
+        <p>In Case, open <strong>Dates and earlier convictions</strong>, enter a day of the offense and choose <strong>Save</strong>. Then, under <strong>Reports</strong>, choose <strong>Client summary</strong> and look through the preview. Then choose <strong>Save test PDF</strong> and open the file. It goes to your downloads. Do not give it to a client.</p>
         <p class="go"><a href="./app/">Open the app</a></p>
         <fieldset class="js-only"><legend>Did the preview show what you would check, and would a client understand the PDF?</legend><div class="picks"><label><input type="radio" name="report" value="Yes"><span>Yes</span></label><label><input type="radio" name="report" value="Partly"><span>Partly</span></label><label><input type="radio" name="report" value="No"><span>No</span></label></div></fieldset>
         <label class="say js-only">Anything to add?<textarea data-note="report-note" rows="1" aria-label="Anything to add? Save a report"></textarea></label>
@@ -162,7 +162,7 @@
     ></label>
     <label class="say js-only">What is missing?<textarea data-note="missing" rows="3"></textarea></label>
     <label class="say js-only"
-      >Anything wrong on the law? Name the charge and what the app said.<textarea data-note="law" rows="3"></textarea
+      >Anything wrong on the law? Name the charge and what the app said.<textarea data-note="wrong" rows="3"></textarea
     ></label>
     <p class="js-only">
       Use made-up facts in your answers too: no real client, no initials, no docket number. Send them to the person who
@@ -217,16 +217,18 @@
     <h2 id="limits">What to know before you judge it</h2>
     <ul>
       <li>
-        This is the second test version, 0.4.2. It took the place of 0.4.1 on December&nbsp;30, 2026. Each
-        charge now opens its elements and its full statute, and the app asks before anything you typed is lost. Some
-        figures differ from 0.4.1. <a href="./review/#what-changed-since-0-4-1">What changed since 0.4.1</a>, and
+        This is the second test version, 0.4.3. It took the place of 0.4.2 on January&nbsp;2, 2027. It asks which
+        test was refused in a DUI case, shows both ranges where two official sources print different scores, and shows no
+        figures for a charge whose offense is dated after its own plea, verdict or sentence. Some figures differ from
+        0.4.2. <a href="./review/#what-changed-since-0-4-2">What changed since 0.4.2</a>, and
         <a href="./review/#what-is-wrong-open-or-unfinished-in-this-version">what is still open</a>.
       </li>
       <li>
-        If you used an earlier version in this browser, open the app once with a connection, close every window of it, and
-        open it again. Until then a slow or missing connection can bring the earlier version back. If you tried 0.2.0,
-        which stood here until December&nbsp;27, do not rely on what it showed. Cases you kept in the first test version
-        do not carry over.
+        If you used an earlier version in this browser, open the app once with a connection. Then close every window of
+        the app and of this page, and open the app again. Until then a slow or missing connection can bring the earlier
+        version back. A case you kept there opens here, and the app shows which figures changed. If you tried 0.2.0,
+        which stood here until December&nbsp;27, 2026, do not rely on what it showed. Cases you kept in the first test
+        version do not carry over.
       </li>
       <li>
         It covers Pennsylvania felonies and misdemeanors committed on or after January&nbsp;1, 2024, and a few summary
@@ -288,6 +290,6 @@
     </ul>
   </div>
 </main>
-<footer class="wrap"><p>Test version 0.4.2. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="./THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
+<footer class="wrap"><p>Test version 0.4.3. No attorney has approved these rules. General information, not legal advice. Colloquy is a working name. It is not affiliated with the Pennsylvania Commission on Sentencing, any court or any other government body.</p><p><a href="./THIRD-PARTY-NOTICES.txt">Notices</a></p></footer>
 </body>
 </html>

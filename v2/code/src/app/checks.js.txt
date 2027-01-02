@@ -1,7 +1,7 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What has been gone over in court. A check belongs to one side of one case as it stood when the check was made: its charges, their facts and scores, what is known about the person, the agreement, the day of the hearing and the version of the rule. When any of these changes, every check on that side is taken off and kept apart as an earlier one, with the reason. The app never makes a check itself. */
 import { risksOf } from '../engine/risks.mjs';
-import { lineName } from './model.js';
+import { lineName, seenOf } from './model.js';
 import { number } from './counts.js';
 import { WORDING, pleaOf, versionOf } from './hearing.js';
 
@@ -24,7 +24,8 @@ export const WHY = {
   facts: 'a fact of the case changed',
   /* The same words on purpose. Other people can read the screen in court, so it never says which private fact it was. */
   person: 'a fact of the case changed',
-  score: 'a prior record score changed',
+  /* Also where the number is the same and only its source, the convictions behind it or a mark on them is new. */
+  score: 'a prior record score or what it rests on changed',
   terms: 'the plea or its terms changed',
   hearing: 'the hearing date changed',
   version: 'the version of the rule or of this list changed',
@@ -65,7 +66,14 @@ export function signOf(c, side) {
     charges: print(l.map(x => [x.uid, lineOf(x), x.counted, x.outcome || '', x.count || ''])),
     facts: print([l.map(x => x.facts || {}), days, c.history || {}]),
     person: print(personOf(c)),
-    score: print([c.prs, c.prsBasis || '', c.counts || {}, l.map(x => x.own ?? null)]),
+    /* What was looked up about the convictions counts once it is entered, so the checks of an older case stay on. */
+    score: print([
+      c.prs,
+      c.prsBasis || '',
+      c.counts || {},
+      l.map(x => x.own ?? null),
+      ...(c.prsSeen ? [seenOf(c)] : []),
+    ]),
     terms: print(pleaOf(c, side)),
     hearing: print(hearing),
     version: print([versionOf(hearing), WORDING]),

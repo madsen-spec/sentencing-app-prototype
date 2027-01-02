@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 // The three native engines the reader calls, run as WebAssembly in the same thread.
 // Every call is synchronous, so the unmodified Python code can use them as it does on a computer.
 

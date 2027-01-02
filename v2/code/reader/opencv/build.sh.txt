@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 #!/usr/bin/env bash
 # Builds opencv-python 4.11.0.86 for Pyodide 314 (cp314-cp314-pyemscripten_2026_0_wasm32)
 # without FFmpeg, libwebp and libtiff, from the recipe that made the published wheel.

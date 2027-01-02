@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Where the reader's files come from. In the app for phones they lie in the app itself. The web version gets them from its own address when a reader is first used, about 119 MB, compares each one with reader/lock.json, and keeps them in this browser, so the next time works with no signal too.
    They hold nothing about a case. They stand under the id of their set, so a set that has changed is never mixed with an older one. */
 import lock from '../../reader/lock.json';

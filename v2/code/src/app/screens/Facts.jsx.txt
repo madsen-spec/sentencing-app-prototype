@@ -1,12 +1,24 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useLayoutEffect, useRef } from 'preact/hooks';
-import { aloud, factsFor, nb, questionsOf, unansweredText, weaponRanges } from '../model.js';
+import {
+  RANGES_USE,
+  aloud,
+  factsFor,
+  nb,
+  questionsOf,
+  scoreText,
+  twoScores,
+  unansweredText,
+  weaponRanges,
+} from '../model.js';
 import { Fold, Segmented, Switch, someOf, tight } from '../ui.jsx';
-import { Signs } from '../figures.jsx';
+import { Assumes, Signs } from '../figures.jsx';
+import { inShort } from '../../engine/refusal.mjs';
+import { bring } from '../platform.js';
 
 /* An answer can change what stands above it: the row of scores turns, a note comes or goes. What was tapped stays where it is on the screen. Chrome does a part of that itself, and the second look counts it in.
    With a keyboard the next answer can stand under the tab bar. Safari brings it into view a moment after it takes the focus, and any scroll made here cancels that. So an answer reached by key is held only where all of it can be seen.
-   A sheet that asks first changes the page later, so the place is kept until that sheet is gone.
+   A sheet that asks first changes the page later, so the place is kept until that sheet is gone. What was tapped in the sheet itself has changed it by then.
    room: a box above the control. At the start of a page there is nothing to scroll back, so what the page got shorter is left free under that box. */
 export function useStill(room) {
   const held = useRef(null),
@@ -14,10 +26,10 @@ export function useStill(room) {
   useLayoutEffect(() => {
     const h = held.current;
     if (!h) return;
-    if (!document.querySelector('.scrim')) held.current = null;
+    if (h.el.closest('.scrim') || !document.querySelector('.scrim')) held.current = null;
     if (!h.el.isConnected) return;
     const box = room && room.current,
-      page = h.el.closest('.page, .pane') || document.scrollingElement; // Court view, one of two panes, or the window
+      page = h.el.closest('.sheet-body, .page, .pane') || document.scrollingElement; // a sheet, Court view, one of two panes, or the window
     if (box) box.style.marginBottom = '';
     const moved = top(h.el) - h.at;
     if (moved) page.scrollTop += moved;
@@ -30,8 +42,25 @@ export function useStill(room) {
     if (!el.matches(':focus-visible') || (seen(r.top + 2) && seen(r.bottom - 2))) held.current = { el, at: r.top };
   };
 }
+/* Brings the question with this name to the top of its page or sheet, with the focus in the answer that is marked now. A screen reader then says the question and that answer. */
+export function toAnswer(ask, where) {
+  const q = ask && document.querySelector(`${where} [data-ask="${ask}"]`);
+  if (!q) return;
+  const answer = q.querySelector('[role=radio][tabindex="0"]') || q.querySelector('select, input, button'),
+    row = answer.closest('.switch-row');
+  /* Each step measures where the last one left the page, so none of them glides. */
+  bring(q, 'start', 'instant');
+  /* A part of a sheet has a heading and a text before its first question. On a small phone that question can stand below them, out of view. */
+  if (row !== q) bring(row, 'nearest', 'instant');
+  /* In large type the question alone can fill the screen. */
+  bring(answer, 'nearest', 'instant');
+  answer.focus({ preventScroll: true });
+}
 /* The ranges beside a weapon that is only alleged are not the range in use. */
 const ONLY_ALLEGED = 'Not counted yet. The ranges for possessed and used are what a finding by the court would bring.';
+/* The range beside each answer has room for signs alone, so what all of them rest on stands under them (refusal.mjs). */
+const RestsOn = ({ v }) =>
+  v.range && v.range.rest ? <small>{nb(`These ranges hold only ${v.range.rest}.`)}</small> : null;
 /* The question the prosecutor raises most, with the range each answer gives. When the rule leaves this offense out, it says so and why. */
 export function Weapon({ v, onChange }) {
   const f = factsFor(v.row).find(x => x.id === 'dw'),
@@ -52,7 +81,7 @@ export function Weapon({ v, onChange }) {
   w.no = w.none;
   said.no = said.none;
   return (
-    <div class="switch-row stack weapon">
+    <div class="switch-row stack weapon" data-ask="dw">
       <span>
         <b>{f.label}</b>
         <small>
@@ -69,6 +98,7 @@ export function Weapon({ v, onChange }) {
           onChange({ dw: x, ...(!/^(possessed|used)$/.test(x) && { dwBasis: '' }) });
         }}
       />
+      <RestsOn v={v} />
       {on && (
         <label class="how-known">
           <span>How the weapon is known</span>
@@ -76,6 +106,7 @@ export function Weapon({ v, onChange }) {
         </label>
       )}
       {on && f.basis.value === 'alleged' && <small>{ONLY_ALLEGED}</small>}
+      {v.range && twoScores(v) && <small>{RANGES_USE}</small>}
     </div>
   );
 }
@@ -103,7 +134,7 @@ function Answer({ f, onChange }) {
   const still = useStill(),
     name = f.question || f.label;
   return (
-    <div class={'switch-row stack ask-row' + (f.disabled ? ' off' : '')}>
+    <div class={'switch-row stack ask-row' + (f.disabled ? ' off' : '')} data-ask={f.id}>
       <span>
         <b>{nb(name)}</b>
         <small>
@@ -174,6 +205,7 @@ export function FactsShown({ v, change }) {
   return (
     <section class="score-facts shown">
       <h2>Facts in this score</h2>
+      {armed && <Assumes of={v} />}
       <dl>
         {facts.map(f => {
           const at = f.id === 'dw' ? f.value : row.adjustments[f.id];
@@ -209,6 +241,7 @@ export function FactsShown({ v, change }) {
                   at || 'Not chosen'
                 )}
                 {f.kind !== 'none' && beside(f) && <small>{beside(f)}</small>}
+                {f.id === 'dw' && f.kind !== 'none' && <RestsOn v={v} />}
                 {f.id === 'dw' && limit && <small>{nb(limit)}</small>}
               </dd>
             </div>
@@ -230,7 +263,9 @@ export function Facts({ v, onChange, open, onFlip }) {
   if (!facts.length && !asked.length) return null;
   const now = v.range && (
     <span class="live">
-      Score {row.ogs}: <b>{nb(v.range.words.replace(/ \(.*\)$/, ''))}</b>
+      Score {scoreText(row)}: <b>{nb(inShort(v.range.words))}</b>
+      {/* It is true of the range beside each answer below as well. */}
+      <Assumes of={v} as="small" />
     </span>
   );
   const named = [...asked, ...facts].map(f => f.label).filter(Boolean),

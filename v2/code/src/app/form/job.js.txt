@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* One intake form, from the page to a case. Everything it knows is in this object, in memory, and goes when the window closes. The screens (Form.jsx) only draw it and call these functions. */
 import { openReader } from '../../reader/client.js';
 import { WEB } from '../../reader/web.mjs';
@@ -94,6 +94,7 @@ export function openFormJob({ paint, reader = openReader(make), pixels = pixelsO
     const row = /^c\d+_/.test(key) ? key.split('_')[0] : '',
       { [row]: gone, ...picks } = s.picks,
       { [BESIDE[key]]: old, ...more } = s.more;
+    if (more.out) more.out = { ...more.out, [key]: [] };
     set({ answers: next, picks, more, sure: false, error: '' });
   };
   return {

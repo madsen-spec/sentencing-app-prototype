@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A day that is not on the calendar, typed into a date field. The browser hands over an empty value for it, so the field would count as left blank without a word. */
 import { demo, charge, seed, kept, THEFT } from './kit.mjs';
 export default ({ test, open, tab, close, assert, eng }) => {

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The immigration words that cannot wait. For the lawyer: the line for a noncitizen, which puts advice, travel and detention ahead of the grounds. For the client: what to ask, of whom and before what.
    Both read the rules on the charges. Neither says what anyone’s status is, and neither prints a figure that was entered. */
 import { clauseHolds, subjectOf } from '../engine/consequences.mjs';

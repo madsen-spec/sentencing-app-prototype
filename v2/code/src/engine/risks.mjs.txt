@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What can be due now, or already bars something, because of guns, a custody case, a protection order or a contempt case about one. rules/duties.json holds the words and the authority. This file only works out dates and answers.
  *
  * Four rules hold it together:
@@ -171,7 +171,8 @@ export const isCivil = k => k.how === 'civil';
 export const LOCAL = { county: 'Northampton', from: '2026-12-14', sure: '2027-01-25' };
 /* The counties that can have the case. No county is ever assumed. */
 export const countiesOf = k => (isCivil(k) ? [k.order] : [k.order, k.violation]);
-/* Whether the local order reaches this case. */
+/* Whether the local order reaches this case. early: filed before the day from which its force is sure, or nobody has entered when.
+ * waits: only the day of filing is missing, so the steps are shown with that question. A case with an approval or a hearing from before the order was filed before it too. */
 export function localRule(k) {
   const no = why => ({ answer: 'no', why }),
     day = dayOf(k.filed),
@@ -184,9 +185,12 @@ export function localRule(k) {
   const ask = [!k.how && 'how', !k.kind && 'kind', !day && 'filed', !isCivil(k) && !k.economic && 'economic'].filter(
     Boolean,
   );
+  const branch = isCivil(k) ? 'civil' : 'criminal',
+    before = [k.decided, k.heard].some(t => t && dayOf(t) < LOCAL.from),
+    early = !before && (!day || day < LOCAL.sure);
   return ask.length
-    ? { answer: 'ask', ask }
-    : { answer: 'yes', branch: isCivil(k) ? 'civil' : 'criminal', early: day < LOCAL.sure };
+    ? { answer: 'ask', ask, ...(early && { early }), ...(early && ask.join() === 'filed' && { waits: true, branch }) }
+    : { answer: 'yes', branch, early: day < LOCAL.sure };
 }
 /* The hearing on criminal contempt: ten days from filing in every county, 23 Pa.C.S. § 6113(f). An approval by the District Attorney starts no new ten days. A complaint is filed before it is approved, so where only the approval is known its tenth day is the last on which the ten days can end.
  * sure: the route is known. While it is not, the day is kept, because missing it costs the most. */
@@ -352,6 +356,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
         counts: banned.r.counts,
         why: banned.r.why,
         ...named(banned.e),
+        runs: banned.e,
         leads: true,
         sentenced: events.some(e => e.kind === 'sentence'),
       });
@@ -386,6 +391,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
       /* Who the victim was decides it, so the hours are not said to run until somebody has answered that. */
       push('gun-domestic', known(home.r.counts) || given ? stands(due, now, given, until || due) : 'ask', {
         ...named(home.e),
+        runs: home.e,
         counts: home.r.counts,
         why: home.r.why,
         due,
@@ -411,6 +417,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
         given = done('gun-transfer', t);
       push('gun-transfer', stands(due, now, given), {
         ...named(sold.e),
+        runs: sold.e,
         counts: sold.r.counts,
         why: sold.r.why,
         due,
@@ -466,6 +473,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
           due: first ? first.due : '',
           until: (first && first.until) || '',
           from: first ? first.from : '',
+          runs: first && first.from === 'conviction' ? home.e : null,
           /* The conviction behind the 24 hours, and whether its victim is known. */
           after,
           relation: after.length > 0 && !known(after),
@@ -560,7 +568,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
         /* Still with the District Attorney on the tenth day. */
         tenth: !k.approval && !!h.due && day >= h.due,
       });
-    if (local.answer === 'yes') push('contempt-local', 'local', { ...base, due: '' });
+    if (local.answer === 'yes' || local.waits) push('contempt-local', 'local', { ...base, due: '' });
   }
 
   /* ---- a person in care ---- */
@@ -596,6 +604,7 @@ export function risksDue({ list, person, risks, hits: all, events = [], now, hea
         counts: listed.counts,
         why: listed.why,
         dates: d,
+        runs: !!x && x.from === 'change' && d.assumed ? opened : null,
         custody: risks.custody,
         given,
       });

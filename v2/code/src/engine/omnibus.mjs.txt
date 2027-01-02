@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The omnibus scores of 204 Pa. Code § 303a.11. They are a fallback: § 303a.3(a)(4) uses them for "any offense not listed in § 303a.9 or § 303a.10", so a listed score always controls.
  * The general table, § 303a.11(a), is part of the calculator (Logic.OMNIBUS). This file holds the tables for boating and driving under the influence, § 303a.11(b) and (c),
  * and the few lines whose printed figure departs from the Commission's own rule. Those keep the printed figure, and the app says so.

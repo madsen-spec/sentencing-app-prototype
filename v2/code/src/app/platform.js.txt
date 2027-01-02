@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Everything that differs between a phone build and a browser. */
 import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
@@ -232,15 +232,17 @@ export const statusBar = quiet(
       style: strips ? SystemBarsStyle.Default : dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
     }),
 );
-/* Brings a heading to the top of the page and gives it the focus, so a keyboard and a screen reader go on from there. */
+/* Brings a heading or a row to the top of the page and gives it the focus, so a keyboard and a screen reader go on from there. What can take the focus by itself keeps its place in the order of the Tab key. */
 export function goTo(h, behavior) {
   if (!h) return;
   bring(h, 'start', behavior);
-  h.tabIndex = -1;
+  if (h.tabIndex < 0) h.tabIndex = -1;
   h.focus({ preventScroll: true });
 }
 /* The person has asked for less movement. */
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Where one of several answers had the focus, the one that is marked now. */
+export const marked = a => a.closest('[role=radiogroup]')?.querySelector('[role=radio][tabindex="0"]') || a;
 /* Brings a part of the page into view by moving the app's own scrollers, the inner one first. scrollIntoView would also move a page that shows the app in a frame. keep: a part above it that may not leave the view for that. */
 export function bring(el, block = 'nearest', behavior = calm() ? 'instant' : 'smooth', keep) {
   if (!el) return;

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The pages of one complaint before they are read: what was chosen or photographed, in order, with what a person did to each. Everything stays in memory, and the photo itself is never changed. */
 import { plainPicture, pictureOf } from '../../reader/packet.mjs';
 

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 7, last group, on the screen: the two grounds that make a first promotion charge a felony [Z03], an exclusion that another charge does not take back [Z01], and the auctioneer's filing answer [Z05]. The law is in tests/review-40.test.mjs. */
 import { demo, seed, kept, charge, unfold } from './kit.mjs';
 const PROMOTE = 2732, // § 3027(a)(5), first offense, M-2, OGS 4

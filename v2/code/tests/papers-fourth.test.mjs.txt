@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the last check found on December 30, 2026: a line that tells of something else than its charge went into it without a question on three ways, an answer could leave a person with no page to go to, and one right answer about a case moved two others. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

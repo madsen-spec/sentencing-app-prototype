@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The words of a finished PDF, page by page, read from the file itself. The app's reports are written with embedded fonts, so each letter stands there as the number of a glyph, and each font has a table from glyphs to letters. */
 import zlib from 'node:zlib';
 export function pdfText(buffer) {

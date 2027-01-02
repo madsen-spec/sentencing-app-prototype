@@ -1,10 +1,32 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a screen reader says where the eye takes a thing from its place on the page: which side of the case, which original count, which score, and every figure in whole words with its unit. */
-import { aloud, cellWords, chargesOf, gradeText, linesOf, listOf, needs, tidyDesc, wordsOf } from './model.js';
+import {
+  CODE,
+  NEITHER,
+  SAME,
+  aloud,
+  assumes,
+  cap,
+  cellWords,
+  chargesOf,
+  countedIn,
+  factRanges,
+  countName,
+  gradeText,
+  isSource,
+  linesOf,
+  listOf,
+  nb,
+  needs,
+  tidyDesc,
+  twoScores,
+  wordsOf,
+} from './model.js';
 import { scopeLine } from './ended.js';
-import { captionOf, figuresOf } from './figures.jsx';
-import { idsOf } from './counts.js';
+import { captionOf, figuresOf, standingOf } from './figures.jsx';
+import { countWords, idsOf } from './counts.js';
 import { isClosed } from './currency.js';
+import { inShort } from '../engine/refusal.mjs';
 
 /* Marks that only steer the breaking of lines. */
 const bare = t =>
@@ -20,7 +42,7 @@ const bare = t =>
       .map(t => bare(/[.?!]”?$/.test(t) ? t : t + '.'))
       .join(' '),
   /* Without the same time in years, which stands in parentheses. */
-  short = t => t.replace(/ \([^()]*\)/g, ''),
+  short = inShort,
   /* A result that an open fact would change is never given as the last word. */
   OPEN = ', unless an open fact applies',
   /* The figure that a result in front of the ordinary one speaks of. */
@@ -46,20 +68,38 @@ export const nameCell = (ogs, text) =>
   sayCell(text) +
   (ogs === 'H5' ? ' as printed, not automatic for second-degree murder, individual review required' : '');
 
-/* The answer to one charge: the range, the mandatory minimum, the maximum and restrictive conditions. */
-export const sayAnswer = v => {
+/* The answer to one charge: the range, the mandatory minimum, the maximum and restrictive conditions. court: in Court view the maximum stands right under the range, so it is said there. */
+export const sayAnswer = (v, court) => {
   /* A charge without figures says only why. “No mandatory minimum found” would be an answer. */
+  /* What stands whatever is chosen (choice.js) is read before the sentence about the choice. */
+  if (v.stands)
+    return end([
+      cap(assumes(v.stands.of)),
+      ...standingOf(v.stands).map(([name, t]) =>
+        name === 'Mandatory minimum' && t === 'None found' ? 'No mandatory minimum found' : `${name} ${low(words(t))}`,
+      ),
+      words(needs(v)),
+    ]);
   if (isClosed(v)) return end([words(needs(v))]);
-  const [[, floor], [, most], [, conditions]] = figuresOf(v);
+  const [[, floor], [, most], [, conditions]] = figuresOf(v),
+    /* The range with the other printed score turns on no fact, so it is read right after the first one. */
+    second = v.ranges.find(isSource),
+    said = r => aloud({ range: { ...r, rc: false } }),
+    least = floor === 'None found' ? 'No mandatory minimum found' : 'Mandatory minimum ' + low(words(floor)),
+    longest = 'Maximum ' + low(words(most)),
+    part = v.range && 'Restrictive conditions ' + (/^Not/.test(conditions) ? 'are ' : '') + low(words(conditions));
   return end([
+    /* Without a day of the offense: what every figure after it takes for granted. It is heard before the first one. */
+    cap(assumes(v)),
     v.range && v.range.say
       ? `${captionOf(v)}. ${v.range.say}`
       : v.range
-      ? `${captionOf(v)} ${aloud({ range: { ...v.range, rc: false } })}${v.ranges.length ? OPEN : ''}`
+      ? `${captionOf(v)}${v.lead || twoScores(v) ? ':' : ''} ${said(v.range)}${
+          factRanges(v).some(b => !isSource(b)) ? OPEN : ''
+        }`
       : words(needs(v)),
-    v.range && 'Restrictive conditions ' + (/^Not/.test(conditions) ? 'are ' : '') + low(words(conditions)),
-    floor === 'None found' ? 'No mandatory minimum found' : 'Mandatory minimum ' + low(words(floor)),
-    'Maximum ' + low(words(most)),
+    v.range && twoScores(v) && (second ? `With the ${CODE}: ${said(second.range)}. ${NEITHER}` : SAME),
+    ...(court ? [longest, least, part] : [part, least, longest]),
   ]);
 };
 /* Without a score the answer itself asks for one. */
@@ -70,8 +110,14 @@ export const sayScore = (v, many) =>
       `Prior record score ${v.prs}${
         v.charge.own !== null && v.charge.own !== undefined ? ', for this charge only' : many ? ', shared score' : ''
       }`;
-/* “original count 2”, as the charging document numbers it, or the place on this app's list. */
-export const sayCount = v => (v.charge.count ? 'original count ' + v.charge.count : 'charge ' + v.id);
+/* “original count 2”, as a person entered it, “complaint offense 1, count 1 of 2”, as the paper calls it, or the place on this app's list. */
+export const sayCount = v => {
+  const [first, ...more] = countWords(v.charge);
+  if (!first) return 'charge ' + v.id;
+  return first.startsWith('Count ')
+    ? 'original count ' + v.charge.count
+    : [first.replace(/^./, x => x.toLowerCase()), ...more].join(', ');
+};
 /* Which side of the case is meant. A case without an offer has only one. */
 const side = (c, on) => (c.offer ? (on === 'offer' ? 'Offer' : 'As charged') : '');
 /* The charges that stand in one cell of the matrix: “Offer, charge 2”. */
@@ -97,30 +143,41 @@ export function headOf(v, c, on = c.side) {
     upper = t => t.replace(/^[a-z]/, x => x.toUpperCase()),
     head = [side(c, on), number].filter(Boolean).join(', ');
   return {
-    seen: [upper(head), v.charge.count && 'Count ' + v.charge.count, at],
-    said: upper(bare([side(c, on), v.charge.count ? sayCount(v) : number, at, ...v.title].filter(Boolean).join(', '))),
+    seen: [nb(upper(head)), countName(v.charge), nb(at)],
+    said: upper(
+      bare(
+        [side(c, on), countWords(v.charge).length ? sayCount(v) : number, at, ...v.title].filter(Boolean).join(', '),
+      ),
+    ),
   };
 }
-/* Where a page of Court view stands. A charge can keep its number in an offer that leaves out an earlier one, so the first of two pages can be “Charge 2 (1 of 2)”. */
-export const placeOf = (id, at, all) => (id === at ? `Charge ${id} of ${all}` : `Charge ${id} (${at} of ${all})`);
-/* One row of the case. more: what else the row shows. */
-export const sayRow = (v, c, more = []) =>
-  end([sayWhich(v, c), sayScore(v, listOf(c).length > 1), sayAnswer(v), ...more.filter(Boolean).map(words)]);
-/* The totals on the Case page: the range first, then what limits it. Court view and the reports keep the order of the engine. */
-export const ORDER = ['range', 'maximum', 'minimum', 'probation', 'fine'];
+/* Where a page of Court view stands. A charge can keep its number in an offer that leaves out an earlier one, so the first of two pages can be “Charge 2 (1 of 2)”. No line ends inside the brackets. */
+export const placeOf = (id, at, all) =>
+  id === at ? `Charge ${id} of ${all}` : `Charge ${id} (${at}\u00a0of\u00a0${all})`;
+/* One row of the case. more: what else the row shows. court: as in sayAnswer. */
+export const sayRow = (v, c, more = [], court) =>
+  end([sayWhich(v, c), sayScore(v, listOf(c).length > 1), sayAnswer(v, court), ...more.filter(Boolean).map(words)]);
+/* The totals on the Case page, in Court view and in the comparison with the offer: the range first, then what limits it. Without a range the probation stands in its place. The reports keep the order of the engine. */
+export const orderOf = rows =>
+  rows.some(r => r.key === 'range')
+    ? ['range', 'maximum', 'minimum', 'probation', 'fine']
+    : ['probation', 'maximum', 'minimum', 'fine'];
 /* The totals of one side of the case, in the order of the screen: “Maximum 7 years concurrent, 12 years consecutive”. */
-export const sayTotals = (v, order = ['maximum', 'range', 'probation', 'minimum', 'fine']) => {
+export const sayTotals = v => {
   const t = v.totals;
   if (!t || !t.rows.length || !t.counted.length) return v.views.length ? 'There are no totals now' : '';
   return end([
     (t.counted.length > 1 ? 'Total exposure' : 'Exposure') + (v.side === 'offer' ? ' with the offer' : ''),
     scopeLine(v),
-    ...order.flatMap(k => {
+    assumes(countedIn(v)),
+    ...orderOf(t.rows).flatMap(k => {
       const r = t.rows.find(x => x.key === k);
       if (!r) return [];
+      if (r.wait) return `${WHAT[k]}: ${words(r.both)}`;
       const lines = linesOf(r),
         at = lines.findIndex(a => !a.alt),
-        open = lines.length > at + 1 ? OPEN : '',
+        second = lines.find(isSource),
+        open = lines.length > at + (second ? 2 : 1) ? OPEN : '',
         name = a => a.name.replace(', added together', ''),
         said = (a, called) => {
           const both = a.both || (a.together === a.apart && a.together);
@@ -133,7 +190,9 @@ export const sayTotals = (v, order = ['maximum', 'range', 'probation', 'minimum'
       /* A result that leads is read with its own figures, and the ordinary one after it with its own. */
       return [
         ...lines.slice(0, at).map(a => said(a, `${WHAT[k]}, ${words(low(name(a)))}:`)),
-        said(lines[at], name(lines[at])) + open,
+        said(lines[at], name(lines[at]) + (r.from ? ':' : '')) + open,
+        second && said(second, words(name(second)) + ':'),
+        second && second.unsure && NEITHER,
         ...r.gaps.map(words),
       ];
     }),
@@ -157,7 +216,7 @@ export function sayFound(n, count, notices) {
       notices > 0 && (notices > 1 ? notices + ' notices stand' : 'A notice stands') + ' above the lines',
       n.head && (n.kind || (n.kinds.length > 1 && n.head + ': ' + n.kinds.join(', '))),
       open > 0 && (open > 1 ? open + ' questions' : 'One question') + ' above the lines',
-      first?.ask && first.when + ' ' + first.note.text,
+      first?.ask && [first.when, first.note.text].filter(Boolean).join(' '),
       count,
     ];
   return all.some(Boolean) ? end(all) : '';

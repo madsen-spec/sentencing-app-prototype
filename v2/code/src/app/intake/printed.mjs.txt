@@ -1,12 +1,31 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a paper prints around the line of a charge. The reader takes what stands in the row or the box of the charge. The day, the act and the outcome often stand on the lines below it, and a paper that changes the numbers of its counts says so in a sentence. Two counts of the same offense can only be told apart by these.
    The lines come from the text of the PDF itself (colloquy_reader.py, printed). A page that is only a picture has none, and then nothing here says anything. Nothing is filled in for a person and nothing is changed: it only decides which lines are put side by side. */
 
-const flat = s =>
-    String(s ?? '')
-      .replace(/\s+/g, ' ')
-      .trim(),
-  NOUN = '(?:counts?|charges?|offenses?|items?|seq(?:uence)?\\.?|nos?\\.?|numbers?)',
+import {
+  DATE,
+  END,
+  amongIt,
+  cellsOf,
+  completes,
+  endCell,
+  endingIn,
+  ended,
+  flat,
+  ofSeveral,
+  onlyOutcome,
+  outcomeIn,
+  sayingsIn,
+  saysOfCounts,
+  standing,
+  strangeIn,
+  undoingIn,
+  without,
+} from './outcomes.mjs';
+
+export { outcomeIn, outcomeWords } from './outcomes.mjs';
+
+const NOUN = '(?:counts?|charges?|offenses?|items?|seq(?:uence)?\\.?|nos?\\.?|numbers?)',
   N = '#?\\s*(\\d{1,3})',
   /* “Former count 2 is now count 1.” “Count 2 becomes 5.” “Count 1 (formerly count 3).” → [the old number, the new one] */
   MOVED = [
@@ -67,13 +86,8 @@ export function numbersIn(text) {
   return moved.length || before || unclear ? { moved, before, unclear } : null;
 }
 
-const DATE = /\b(\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))\b/,
-  DAY =
+const DAY =
     /\b(?:offense\s+(?:date|dt)|date\s+of\s+(?:the\s+)?(?:offense|violation|incident)|on\s+or\s+about|occurred\s+on)\b\.?\s*:?\s*/i,
-  END = /\b(?:finding|disposition|verdict|outcome|result)\s*:\s*([^.;:|\n]{3,160})/i,
-  /* The day, or the next field, on the same line. */
-  NEXT =
-    /\s+(?:on\s+)?(?:(?:offense|disposition|disp\.?)\s+)?(?:date|dt)\b.*$|\s+(?:on\s+|dated\s+)?\d{1,2}[/.-]\d{1,2}[/.-]\d.*$/i,
   /* What closes an information, also below each of its counts, and the one who signs it say nothing of the last count. */
   CLOSING =
     /\b(?:(?:all of which|contrary to)\b[^.]*?\b)?(?:against (?:the )?)?peace and dignity\b(?:\s+of\s+the\s+commonwealth\b)?\.?/gi,
@@ -81,9 +95,6 @@ const DATE = /\b(\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))\b/,
     /^\W*(?:_{4,}|\/s\/|(?:[A-Z][\w.'’-]*,?\s+){0,5}(?:District Attorney|Attorney for the Commonwealth)\b[^.;]{0,40}$)/,
   /* The name in print above it. */
   NAMED = /^(?:[A-Z][\w.'’-]*,?\s+){1,4}[A-Z][\w.'’-]*$/,
-  /* The words that courts write for the outcome of a charge. */
-  OUTCOME =
-    /^(?:(?:pled |pleaded |found |adjudged )?(?:not )?guilty\b|nolo\b|no contest\b|withdrawn\b|dismissed\b|nolle pross?\w*|quashed\b|pending\b|held for (?:court|trial)\b|waived (?:for|to) (?:court|trial)\b|proceed(?:ed)? to (?:court|trial)\b|bound over\b|acquitt\w*|mistrial\b|judgment of acquittal\b|demurrer\b|ard\b|transferred\b|merged\b|abated\b|disposed\b|replaced\b|charge changed\b|moved to\b|not guilty\b)/i,
   /* The line that a charge begins with. One that the reader did not take ends the lines of the charge before it. */
   BEGINS = /^\W*(?:count|offense|violation|charge|item)\s*#?\s*(?:\d{1,3}|\?|[ivx]+)\s*(?:[-–—:.)]|of\b)/i,
   /* As a row of a form or of a docket sheet begins: “2 2706 (a)(1)”, “2 1 18 § 2706”, “Count 2”. */
@@ -247,34 +258,42 @@ const unnamed = (s, d) =>
       );
 /* A hearing notice can end the line of a charge with its number: “Item 2.” */
 const ITEM = /\s*\b(?:item|count|offense|charge)\s*(?:no\.?\s*|#\s*)?(\d{1,3})\W*$/i;
-export const outcomeIn = s => (OUTCOME.test(flat(s)) ? flat(s) : null);
-/* The outcome that stands after its word, on that line. Only where those words are none yet, it goes on in the next one: “Nolle” and “Prossed.” */
-const endingIn = text => {
-  const m = END.exec(text),
-    of = s => outcomeIn(flat(s).replace(NEXT, ''));
-  if (!m) return null;
-  const more = /^\n([^.;:|\n]*)/.exec(text.slice(m.index + m[0].length))?.[1];
-  return of(m[1]) || (more ? of(`${m[1]} ${more}`) : null);
-};
-/* The words after the day on the line of a docket sheet. The reader adds them to the description of a docket sheet of the Court of Common Pleas, because there the last column is usually a number. */
-export function outcomeOf(r) {
-  if (r.disposition) return { text: r.disposition, description: r.description };
-  if (!/^(cp|mdj)_docket/.test(r.kind || r.group || '')) return null;
-  const line = flat(r.evidence?.excerpt),
-    /* A scan can damage the day, or none is printed. Then the last words of the row are looked at, those after its last figure. */
-    last = line
-      .replace(/^.*\d\S*\s+/, '')
-      .split(' ')
-      .slice(-5),
-    said = DATE.test(line)
-      ? outcomeIn(line.split(DATE).at(-1))
-      : last.map((_, i) => outcomeIn(last.slice(i).join(' '))).find(Boolean),
-    d = flat(r.description);
-  if (!said) return null;
-  return {
-    text: said,
-    description: d.toLowerCase().endsWith(' ' + said.toLowerCase()) ? d.slice(0, -said.length).trim() : r.description,
-  };
+/* What a docket sheet prints in its column for the outcome. The reader adds it to the description of a docket sheet of the Court of Common Pleas, because there the last column is usually a number.
+   lines: the printed lines of the row, [text, box]. Without them only its text is there, and of that no more is taken than what is sure. column: where the heading “Disposition” stands (columnIn). */
+export function outcomeOf(r, lines = [], column = null) {
+  if (!/^(cp|mdj)_docket/.test(r.kind || r.group || ''))
+    return r.disposition ? { text: r.disposition, description: r.description } : null;
+  const text = String(r.evidence?.excerpt ?? ''),
+    dated = lines.some(([t]) => DATE.test(t)),
+    pieces = endCell(dated || column !== null ? lines : text.split('\n').map(t => [t]), r.offense_date, column),
+    cell = pieces?.join(' ') || '',
+    d = flat(r.description),
+    low = v => flat(v).toLowerCase();
+  /* The reader takes the first line of the cell and leaves the next one in the description. Of three lines it can take the first and the last. */
+  if (r.disposition)
+    return cell.length > r.disposition.length &&
+      low(cell).split(' ')[0] === low(r.disposition).split(' ')[0] &&
+      low(r.disposition)
+        .split(' ')
+        .every(w => low(cell).split(' ').includes(w))
+      ? { text: cell, description: without(r.description, pieces.slice(1), text) }
+      : { text: r.disposition, description: r.description };
+  /* The description can stand behind the day. */
+  if (cell && (outcomeIn(cell) || !low(d).startsWith(low(cell))))
+    return { text: cell, description: without(r.description, pieces, text) };
+  /* A scan can damage the day, or none is printed. Then the last words of the row are looked at, those after its last figure. Or the outcome stands before the day. */
+  const behind = DATE.test(text),
+    last = (behind ? d : flat(text).replace(/^.*\d\S*\s+/, '')).split(' ').slice(behind ? -4 : -5),
+    said = last.map((_, i) => (behind ? onlyOutcome : outcomeIn)(last.slice(i).join(' '))).find(Boolean),
+    /* Without “Disposition:” before it. */
+    rest =
+      said && low(d).endsWith(' ' + low(said))
+        ? d
+            .slice(0, -said.length)
+            .trim()
+            .replace(/\s+\w+\s*:$/, '')
+        : '';
+  return said && (rest || !behind) ? { text: said, description: rest || r.description } : null;
 }
 /* The words that can tell one act from another: no short ones, and none that the form or the name of the offense brings. */
 const offenseOf = r =>
@@ -304,11 +323,82 @@ export const numbersOf = v => {
   const [a, b] = [+m[1], +m[2]];
   return b > a && b - a < 50 ? Array.from({ length: b - a + 1 }, (_, i) => String(a + i)) : [];
 };
-/* → { rows: { id: { numbers, day, words, outcome, description, lines } }, notes: { page: { moved, before, unclear, text } } }. x: the reading. printed: for each page its lines, [text, box], from top to bottom. */
+/* The numbers of a case that a page prints only where it speaks of another one: “Compare a related filing. Docket Number: …” → { docket, otn } or null */
+const NOTED = /\b(?:compare|see|cf)\b/i,
+  /* An earlier case of the person, before its number: “was convicted of Robbery in 2019 at CP-…” What an order of this very case can say does not count: “is sentenced at,” “placed on probation at,” “released on bail at.” “Prior docket” and “previously docketed at” give the number that this case had in the other court, and a “prior order” or a “prior hearing” is one of this case. The words and the number stand in one sentence, and no label such as “Docket:” parts them. */
+  EARLIER =
+    /\b(?:convicted|convictions?|adjudicated|(?:(?:while|was|is|been|already|currently|still|then)\s+|,\s*)on\s+(?:\w+\s+)?(?:probation|parole)|previously\s+(?:been\s+)?(?:sentenced|found\s+guilty|ple(?:d|ad(?:ed)?))|prior(?!\s+(?:to|(?:(?!(?:at|in|of|for|under)\b)\w+\s+){0,3}(?:docket|dkt|court|number|nos?|otn|counsel|attorney|judge|justice|hearing|order|bail|bond|complaint|information|filing|proceedings?|charges?|dismissal|withdrawal))\b))\b(?:[^.:;?]|\b(?:nos?|dkt)\.|\.(?=\S))*$/i,
+  /* The sentence leads to the number. At the foot of a page the number of the page itself can follow words such as “a person who has been convicted of an offense.” */
+  LEADS = /(?:\b(?:at|in|under|and|or|to|convictions?|case|county|pleas|docket|dkt|number|nos?|otn)\.?|[,(#&–—-])\s*$/i,
+  /* A sentence that goes on in the next line, also where that one begins with a name. */
+  GOES_ON = /(?:^|\s)(?:an?|and|at|by|case|common|docket|for|from|in|nos?\.|number|of|on|or|the|to|under|with)\s*$/i,
+  /* A police complaint is there before the Court of Common Pleas gives the case a number. So a number of that court in one of its sentences is that of another case: “was on bail at CP-…,” “Prior DUI: CP-…” Behind a mere label, or the names of the parties, it can be the number of this case, which somebody added. */
+  LABEL =
+    /^\W*(?:(?:(?:in|the|courts?|of|common|pleas|cp|ccp|cr|mj|otn|clerk|magisterial|district|criminal|action|law|division|docket|dkt|case|information|nos?|number|term|\w+\s+county|pennsylvania|\w|(?=\w*\d)\w+)\b\W*)*|commonwealth\b.*\bvs?\b.*)$/i,
+  told = s =>
+    LEADS.test(s.replace(/(?::|\bof)\s*$/i, ',')) &&
+    !LABEL.test(
+      s
+        .replace(/\b(nos?|dkt|vs?)\./gi, '$1')
+        .split(/[.;]\s/)
+        .at(-1),
+    ),
+  notedIn = (references, lines, complaint = false) => {
+    const tight = s => s.toUpperCase().replace(/[^A-Z0-9]/g, ''),
+      /* “See reverse side” can stand in the other column. */
+      speaks = s => APART.test(s) || NOTED.test(s.split(/\s{3,}/).at(-1)),
+      /* Whether the line speaks of another case before it gives the number. */
+      other = (v, k) => {
+        const t = lines[k],
+          i = [...t].findIndex((_, i) => tight(t.slice(0, i + 1)).includes(v)),
+          above = lines[k - 1] || '',
+          own = t.slice(0, i + 1);
+        /* What stands before the number, from the beginning of the sentence. */
+        let at = own.length;
+        while (at && tight(own.slice(at)) !== v) at--;
+        let said = own.slice(0, at);
+        for (let j = k; j && k - j < 3 && (/^\s*[a-z(]/.test(lines[j]) || GOES_ON.test(lines[j - 1])); j--)
+          said = `${lines[j - 1].trim()} ${said.trim()}`;
+        said = said.split(/\s{3,}/).at(-1);
+        return (
+          speaks(own) ||
+          (/^(?:\S+\s+){0,3}\S+\s*$/.test(above) && speaks(above)) ||
+          (EARLIER.test(said) && LEADS.test(said)) ||
+          (complaint && v.startsWith('CP') && told(said))
+        );
+      },
+      found = ['docket', 'otn'].map(key => [
+        key,
+        (references?.[key] || []).filter(r => {
+          const at = lines.flatMap((t, k) => (tight(r) && tight(t).includes(tight(r)) ? [k] : []));
+          return at.length > 0 && at.every(k => other(tight(r), k));
+        }),
+      ]);
+    return found.some(([, l]) => l.length) ? Object.fromEntries(found) : null;
+  };
+const CAPITALS = s => /[A-Z]{4}/.test(s) && !/[a-z]/.test(s),
+  /* Where the column for the outcome begins, by the last heading of a list above a line: “Seq   Statute   Grade   Disposition.” */
+  columnIn = (lines, top) => {
+    const heads = lines
+      .filter(([, at]) => at[1] < top)
+      .map(([t, at]) => cellsOf(t, at))
+      .filter(l => l.length > 2)
+      .flatMap(l => l.filter(c => /^disposition$/i.test(c.text)));
+    return heads.at(-1)?.x ?? null;
+  };
+/* → { rows: { id: { numbers, day, words, outcome, description, lines } }, notes: { page: { moved, before, unclear, text } }, loose, free, says, noted, undoes, bare }. x: the reading. printed: for each page its lines, [text, box], from top to bottom.
+   By page: loose: lines of the list that something is drawn over. free: the outcomes that belong to no charge for certain. noted: the numbers of another case that it mentions. undoes: what takes the paper back or changes it. says: the sentences about a count by its number (outcomes.mjs, sayingsIn). bare: the pages with charges that give no lines. */
 export function factsOf(x, printed = null) {
   const rows = {},
     notes = {},
     loose = {},
+    free = {},
+    says = [],
+    noted = {},
+    undoes = {},
+    bare = [],
+    /* The lines that belong to a charge. */
+    owned = new Set(),
     /* The heading of a paper: what stands above its first charge. */
     heads = new Map(),
     headOf = group => {
@@ -346,10 +436,13 @@ export function factsOf(x, printed = null) {
       const box = r.evidence.box,
         next = here[i + 1]?.evidence.box?.[1] ?? 1,
         own = [],
-        ends = [];
+        ends = [],
+        /* The same with the places of their words, for the columns of a docket sheet. */
+        cells = [];
       let last = null;
       if (box) {
-        for (const [text, at] of placed) {
+        for (const line of placed) {
+          const [text, at] = line;
           if (at[1] < box[1] - 0.004 || at[1] >= next - 0.004) continue;
           const inside = at[1] < box[3] - 0.002;
           /* A gap, a line in capitals or the beginning of another charge ends what belongs to this one. */
@@ -358,7 +451,7 @@ export function factsOf(x, printed = null) {
             ((last && at[1] - last > 0.045) ||
               BEGINS.test(flat(text)) ||
               SIGNED.test(flat(text)) ||
-              (/[A-Z]{4}/.test(text) && !/[a-z]/.test(text)))
+              (CAPITALS(text) && !standing(text, own.at(-1))))
           ) {
             if (SIGNED.test(flat(text)) && /\.$/.test(own.at(-2) || '') && NAMED.test(own.at(-1))) {
               own.pop();
@@ -367,6 +460,8 @@ export function factsOf(x, printed = null) {
             break;
           }
           own.push(flat(text));
+          cells.push([text, at, inside]);
+          owned.add(line);
           ends.push((last = at[3]));
         }
       } else if (!placed.length && r.evidence.line_start) {
@@ -377,25 +472,30 @@ export function factsOf(x, printed = null) {
           const text = flat(lines[k][0]);
           if (
             k >= r.evidence.line_end &&
-            (BEGINS.test(text) || SIGNED.test(text) || (/[A-Z]{4}/.test(text) && !/[a-z]/.test(text)))
+            (BEGINS.test(text) || SIGNED.test(text) || (CAPITALS(text) && !standing(text, own.at(-1))))
           )
             break;
           own.push(text);
+          owned.add(lines[k]);
         }
       }
       const docket = /docket/.test(p.kind || r.group || ''),
-        said = outcomeOf(r),
+        said = outcomeOf(r, cells, box && columnIn(placed, box[1])),
         text = own.join('\n'),
         /* Below the citation. The line of a docket sheet has everything in its own row. */
         after = docket ? '' : text.replace(/^.*§.*$/m, ''),
+        /* The lines that say how the charge ended and nothing else. The last one that ends it holds. */
+        alone = docket ? [] : own.map((l, k) => (k ? standing(l, own[k - 1]) : null)),
+        its = alone.filter((o, k) => o && !ofSeveral(own[k])),
+        lone = its.findLast(ended) || its[0],
         at = DAY.exec(after),
         day = r.offense_date || (at && DATE.exec(after.slice(at.index, at.index + at[0].length + 14))?.[1]) || null,
-        end = docket ? null : endingIn(after),
+        end = docket ? null : endingIn(after) || lone || null,
         /* Without the day and the place beside it. */
         act = unnamed(
           after
             .split('\n')
-            .filter(l => !(DAY.test(l) && DATE.test(l)))
+            .filter(l => !(DAY.test(l) && DATE.test(l)) && !alone.some((o, k) => o && own[k] === l) && !saysOfCounts(l))
             .join('\n')
             .replace(CLOSING, ' ')
             .replace(END, ' '),
@@ -433,10 +533,10 @@ export function factsOf(x, printed = null) {
       };
     });
     /* Drawn over a line of the list that the reader did not take for a charge: one that is struck through can be missing. */
-    const free = marks
+    const over = marks
       .filter(at => !held.has(at) && !whole(at))
       .flatMap(at => placed.filter(([t, b]) => at[1] < b[3] && at[3] > b[1] && LISTED.test(t)).map(([t]) => flat(t)));
-    if (free.length) loose[p.page] = [...new Set(free)];
+    if (over.length) loose[p.page] = [...new Set(over)];
     const top = here[0]?.evidence.box?.[1] ?? 1,
       said = numbersIn(
         lines
@@ -445,24 +545,84 @@ export function factsOf(x, printed = null) {
           .join('\n'),
       );
     if (said) notes[p.page] = said;
+    const texts = lines.map(([t]) => t),
+      others = notedIn(p.references, texts, /complaint$/.test(p.kind)),
+      back = undoingIn(texts);
+    says.push(...sayingsIn(texts).map(o => ({ page: p.page, ...o })));
+    if (others) noted[p.page] = others;
+    if (back.length) undoes[p.page] = back;
+    if (here.length && !lines.length) bare.push(p.page);
   }
   /* A docket sheet of the Court of Common Pleas gives the outcomes in a list of their own, once for each event of the case: “2 / Terroristic Threats   Nolle Prossed   M1.” The last one holds. A page of it without charges has no name of its own, only the docket number. */
-  const numbers = p => (p.references?.docket || []).join();
+  const numbers = p => (p.references?.docket || []).join(),
+    ITEMS = /^\s*(\d{1,3})\s*\/\s*(\S.*?)\s{2,}(\S.*?)(?:\s{2,}.*)?$/;
   let sheet = null,
-    listed = false;
+    listed = false,
+    /* The last outcome of that list, for the words that go on in its next line. */
+    open = null;
   for (const p of x.pages) {
     if (p.group || !sheet || !numbers(p) || numbers(p) !== numbers(sheet)) {
+      /* The list goes on over the page, and its heading need not stand there again. */
+      if (!p.group || p.group !== sheet?.group) listed = false;
       sheet = /^(cp|mdj)_docket/.test(p.group || '') ? p : null;
-      listed = false;
     }
-    for (const [text] of (sheet && printed?.[p.page - 1]) || []) {
-      if (/^\W*disposition\b/i.test(text || '')) listed = true;
-      const m = listed && /^\s*(\d{1,3})\s*\/\s*(\S.*?)\s{2,}(\S.*?)(?:\s{2,}.*)?$/.exec(text || ''),
-        r = m && x.charges.find(r => r.group === sheet.group && numbersOf(r.number).includes(String(+m[1]))),
-        word = v => flat(v).toLowerCase().split(' ')[0],
-        said = r && word(r.description) === word(m[2]) && outcomeIn(m[3]);
-      if (said && (!rows[r.id].outcome || rows[r.id].below)) Object.assign(rows[r.id], { outcome: said, below: true });
+    const lines = printed?.[p.page - 1] || [],
+      here = sheet ? x.charges.filter(r => r.evidence.page === p.page && r.evidence.box) : [],
+      items = lines.some(([t]) => ITEMS.test(t || ''));
+    open = null;
+    for (const [k, line] of lines.entries()) {
+      const [text, at] = line;
+      if (text === null) continue;
+      if (sheet) {
+        if (/^\W*disposition\b/i.test(text)) listed = true;
+        const m = listed && ITEMS.exec(text),
+          r = m && x.charges.find(r => r.group === sheet.group && numbersOf(r.number).includes(String(+m[1]))),
+          word = v => flat(v).toLowerCase().split(' ')[0],
+          cells = cellsOf(text, at);
+        if (r && word(r.description) === word(m[2]) && strangeIn(m[3])) {
+          if (!ended(rows[r.id].outcome) || rows[r.id].below)
+            Object.assign(rows[r.id], { outcome: flat(m[3]), below: true });
+          open = rows[r.id].below && [rows[r.id], cells[1]?.x];
+          continue;
+        }
+        if (
+          open &&
+          cells.length === 1 &&
+          completes(open[0].outcome, flat(text)) &&
+          !(Math.abs(cells[0].x - open[1]) > 0.02)
+        ) {
+          open[0].outcome += ' ' + flat(text);
+          continue;
+        }
+        open = null;
+      }
+      /* An outcome on a line of its own. On a docket sheet it belongs to the row that it touches, where no other one is as near. Everywhere else a person has to see for which charge it is. */
+      const among = amongIt(text),
+        several = !!among || ofSeveral(text),
+        within = r => at && at[1] >= r.evidence.box[1] - 0.004 && at[1] < r.evidence.box[3] - 0.002;
+      /* The headings in that list are no such line. “All other charges are withdrawn” is one there too. */
+      if ((sheet && listed && items && !several) || (!among && saysOfCounts(text))) continue;
+      if (!several && (sheet ? here.some(within) : owned.has(line))) continue;
+      const said = standing(text, sheet ? '' : lines[k - 1]?.[0] || '', true) || among;
+      if (!said) continue;
+      const gap = b => (at ? Math.max(0, b[1] - at[3], at[1] - b[3]) : 1),
+        [one, two] = here.map(r => [gap(r.evidence.box), r]).sort((a, b) => a[0] - b[0]),
+        its = !several && one?.[0] < 0.03 && !(two?.[0] <= one[0] * 2) && rows[one[1].id];
+      if (its) {
+        const known = flat(its.outcome).toLowerCase().endsWith(flat(text).toLowerCase());
+        if (!known && !ended(its.outcome)) Object.assign(its, { outcome: said, below: true });
+      } else if (ended(said) && !free[p.page]?.some(o => o.text === said))
+        (free[p.page] ||= []).push({ text: said, box: at, group: (sheet || p).group });
     }
   }
-  return { rows, notes, loose };
+  /* Where every charge of the paper is asked about already, such a line says nothing new: the entries of a docket sheet repeat “Guilty Plea” and “Nolle Prossed.” */
+  for (const [page, l] of Object.entries(free)) {
+    const left = l.filter(o => {
+      const its = x.charges.filter(r => !o.group || r.group === o.group);
+      return !its.length || its.some(r => !ended(rows[r.id].outcome));
+    });
+    if (left.length) free[page] = left.map(({ text, box }) => ({ text, box }));
+    else delete free[page];
+  }
+  return { rows, notes, loose, free, says, noted, undoes, bare };
 }

@@ -1,7 +1,21 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
-import { filedText, gradeText, nb, rangeLine } from '../model.js';
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+import {
+  CODE,
+  NEITHER,
+  SAME,
+  codeLine,
+  filedText,
+  gradeText,
+  nb,
+  rangeLine,
+  scoresText,
+  sourceOf,
+  twoScores,
+} from '../model.js';
+import { Assumes } from '../figures.jsx';
 import { isHeld, readingName } from '../misfit.js';
 
+const at = x => (x.prs === null ? 'Guideline range' : `Guideline range at score ${x.prs}`);
 /* A DUI count whose line and entered history do not fit (misfit.js): what each reading would bring, each one whole and under its own name. Neither is the answer until the lawyer has settled which one is wrong.
    onUse(id): works the count out for that line and keeps its facts and the line it was filed under. onFix: opens the entries. */
 export function Readings({ v, onUse, onFix }) {
@@ -25,11 +39,13 @@ export function Readings({ v, onUse, onFix }) {
         return (
           <div class="group pad after">
             <h3>{name}</h3>
+            <Assumes of={x} />
             <dl class="stats">
               {[
                 ['Grade', gradeText(x.row.grade) || '–'],
-                ['Gravity score', x.row.ogs],
-                [x.prs === null ? 'Guideline range' : `Guideline range at score ${x.prs}`, rangeLine(x)],
+                ['Gravity score', scoresText(x.row)],
+                [at(x) + sourceOf(x), rangeLine(x)],
+                ...(codeLine(x) ? [[`${at(x)}, ${CODE}`, codeLine(x)]] : []),
                 ['Mandatory minimum', x.min.text],
                 ['Maximum', x.maxFull],
                 ['Fine', x.fine],
@@ -40,6 +56,7 @@ export function Readings({ v, onUse, onFix }) {
                 </div>
               ))}
             </dl>
+            {twoScores(x) && x.range && <p class="foot">{codeLine(x) === rangeLine(x) ? SAME : NEITHER}</p>}
             <button
               type="button"
               class="btn quiet full"

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Whether a sheet holds something that Save would keep and that closing it would lose. An answer that was given and taken back again, a role that was chosen twice, and an empty line are no entry. */
 
 const isObj = x => !!x && typeof x === 'object';

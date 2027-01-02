@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The screens a reviewer should see, in the order a lawyer would meet them. tools/site.mjs walks through each list in one window, takes the pictures and writes down what a screen reader is given.
    how: the way there. look: what to judge. sel: the part of the page that is pictured and described. words: a smaller part to describe. parts: how many pictures, each one screenful further down. few: how many lines of a long list are written down. */
 /* Two made-up papers. The start page hands them out, so nobody needs a real one (tools/site.mjs). */
@@ -27,12 +27,14 @@ const search = (p, q) => p.fill('input[type=search]', q),
     await search(p, q);
     await p.locator('.results .add').first().click();
   },
-  /* The score of a case. With more than one charge, a sheet first says what would change. */
+  /* The first score of a case. It replaces none, so it applies at once. A later one would first open a sheet that says what would change. */
   score = async (p, n) => {
     await p.locator('.prs button').nth(n).click();
-    const yes = p.locator('.sheet .btn', { hasText: /^Change / }).last();
-    await yes.click();
-    await p.waitForSelector('.sheet', { state: 'detached' });
+    await p.waitForFunction(
+      n => document.querySelectorAll('.prs button')[n]?.getAttribute('aria-checked') === 'true',
+      n,
+    );
+    if (await p.locator('.sheet').count()) throw new Error('The first score of a case opened a sheet');
   },
   /* Out of the window of a reader, with a yes to its question. */
   leave = async p => {
@@ -68,14 +70,21 @@ export const yesTo = (p, words) =>
   save = async p => {
     await p.locator('.sheet .btn', { hasText: /^Save( \d+ answers?)?$/ }).click();
     await p.waitForSelector('.sheet', { state: 'detached' });
+  },
+  /* The day of the offense, for the whole case. The client summary waits for it. */
+  onDay = async p => {
+    await row(p, 'Dates and earlier convictions');
+    await p.locator('.sheet input[type=date]').first().fill('2026-03-01');
+    await save(p);
   };
-const area = (id, name, look, parts) => ({
+const area = (id, name, look, parts, few) => ({
   id,
   title: name + ' for one charge',
   how: `On the charge page, open “If convicted,” then ${name}.`,
   look,
   sel: '.sheet',
   parts,
+  few,
   go: async p => {
     if (await p.locator('.sheet').count()) await shut(p);
     /* The list opens under its own name. */
@@ -100,7 +109,7 @@ export const phone = [
     how: 'Type “aggravated assault.” The lines stand under the subsection a complaint names. Press “Not known. Show all” for every line.',
     look: 'Whether the lines can be told apart quickly. The number on the right is the offense gravity score.',
     sel: '.screen',
-    few: 40,
+    few: 24,
     go: async p => {
       await search(p, 'aggravated assault');
       await p.locator('[data-id=show-all]').click();
@@ -127,7 +136,8 @@ export const phone = [
     'Whether “Applies” and “Depends” are clear, and whether each rule says what it rests on.',
     2,
   ),
-  area('immigration', 'Immigration', 'Whether unsettled law is shown as unsettled.', 1),
+  /* Two general rules at its end are left to the page with all immigration rules. */
+  area('immigration', 'Immigration', 'Whether unsettled law is shown as unsettled.', 1, 114),
   {
     id: 'elements',
     title: 'What has to be proved',
@@ -157,7 +167,7 @@ export const phone = [
   {
     id: 'case',
     title: 'A case with three charges',
-    how: 'Add “2702(a)(1),” “persons not to possess within reach” and “dui 2nd offense highest” from the search, then choose Case in the bar at the bottom. Choose 2 as the prior record score and confirm the change.',
+    how: 'Add “2702(a)(1),” “persons not to possess within reach” and “dui 2nd offense highest” from the search, then choose Case in the bar at the bottom. Choose 2 as the prior record score.',
     look: 'Whether the totals are right, and whether the difference between concurrent and consecutive is plain.',
     sel: '.screen',
     parts: 3,
@@ -251,12 +261,13 @@ export const phone = [
   {
     id: 'preview',
     title: 'Before a PDF is made',
-    how: 'Close the sheet. In Case, under Reports, choose Client summary.',
+    how: 'Close the sheet. In Case, open “Dates and earlier convictions,” enter March 1, 2026 as the day of the offense and save. Then choose Client summary under Reports.',
     look: 'Whether the right side, the charges, the open points and the person it is written for can be checked at a glance. No file is made before “Save test PDF.”',
     sel: '.sheet',
     parts: 2,
     go: async p => {
       await shut(p);
+      await onDay(p);
       await row(p, 'Client summary');
       await p.locator('.sheet .btn:not([disabled])', { hasText: 'Save test PDF' }).waitFor();
     },

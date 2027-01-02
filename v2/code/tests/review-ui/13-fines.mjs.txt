@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 13 [D05, B02, F2.11, F4.12]. A fine that a gain can raise: the ordinary limit first, the other one with its condition, and nothing read from the value of the property. */
 import { charge, demo, seed, kept, unfold, unfoldTotals, AGG, DUI, THEFT } from './kit.mjs';
 const plain = t =>
@@ -81,8 +81,11 @@ export default ({ test, open, tab, court, assert, close }) => {
     assert.ok(await fits(p));
     await court(p);
     const all = await said(p, '.court');
-    assert.match(all, /Ordinary fines, added together \$1,500 to \$50,000/);
-    assert.match(all, /With a proven gain of \$8,000, as entered \(charge 3, § 1101\(8\)\) \$1,500 to \$51,000/);
+    /* Changed by hand on December 30, 2026: the case has no day of the offense. What the figures take for granted then stands between the name and the first figure, because it holds for every figure under that name, for the one with the gain as well. */
+    assert.match(
+      all,
+      /Ordinary fines, added together Assumes an offense on or after January 1, 2024\. \$1,500 to \$50,000 With a proven gain of \$8,000, as entered \(charge 3, § 1101\(8\)\) \$1,500 to \$51,000/,
+    );
     await close(p);
   });
   test('F4.12 the fentanyl fine keeps the assets and the profits on the charge, in the totals and in court view', async () => {

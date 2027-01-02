@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Scan or Import Charges without a screen: the pages, the attorney's check and the job that holds both. The reader is a stand-in that answers with what the original Charge Reader 1.8.1 gave for the fictional documents (tests/fixtures/complaint/expected). The reader itself is checked by tests/reader/parity.mjs. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

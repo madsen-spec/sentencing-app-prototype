@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 4 of the repair list of December 26, 2026 [D10, D11]. A score that is changed for one count changes that count and what is added up from it, and nothing is inferred about anybody's record. Before a change is made, every figure that would move is named, and no side is offered a sentence that a conviction on it bars.
    The cells were read in the printed matrix, 204 Pa. Code § 303a.14: OGS 21 (18 and 3 for a weapon used) is 54–66 at score 0 and 66–78 at 1; OGS 9 is 3–6 and 4–7; OGS 8 is 1–4 and 2–5; OGS 13 is 12–18 and 16–22. In sequence at score 1: 66 + 4 + 2 = 72 and 78 + 7 + 5 = 90. In the offer without the assault, with the DUI at 0: 3 + 2 = 5 and 6 + 5 = 11.
    204 Pa. Code § 303a.4(b)(4)(i), (ii). 42 Pa.C.S. §§ 9802 (eligible offender), 9804(b)(1). */

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A deadly weapon that is only alleged, found with made-up cases on December 29, 2026. The row that shows the range for each answer gave the same range three times, a page that says that restrictive probation is barred still offered it in that row, and the matrix named the score of the charge without a word that something is open.
    The figures are read from the matrix, 204 Pa. Code § 303a.14, by hand. */
 import { test, assert, M, server, done, flat, charge, caseOf, everywhere } from './review/kit.mjs';

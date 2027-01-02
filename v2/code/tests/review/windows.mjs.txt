@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Several windows of one browser over one store in memory, for the storage tests of items 8 and 20. A window that is held sees its own writes and nothing newer from the others, as a second process of a browser may for a moment. */
 import { number } from '../../src/app/counts.js';
 import { server } from '../setup.mjs';

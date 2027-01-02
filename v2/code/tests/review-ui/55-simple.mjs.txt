@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The simpler screens of December 28, 2026: each begins with what it is about, the answer and what to do next, and keeps the rest one tap away. The four sizes and the examples are those of the request: one charge, three charges, no score yet, a prior record that contradicts itself, two urgent notices, a long title, and an offer without one of the charges. The windows of a browser stand in for the devices. */
 import { demo, seed, kept, charge, weapon, AGG, DUI, RETAIL, unfold, openScore, showAll } from './kit.mjs';
 const ASSAULT = 85, // § 2701(a)(1), M-2, OGS 4
@@ -149,6 +149,70 @@ export default ({ test, open, tab, find, close, assert, eng, WEB }) => {
       }
   });
 
+  test('simpler screens: with no day of the offense one line on the smallest phone says so and what the figures assume, right above them', async () => {
+    const WORDS = 'Assumes an offense on or after January 1, 2024.',
+      cell = '.totals [data-id=case-day]',
+      times = t => t.split(/assumes an offense/i).length - 1;
+    for (const [w, h] of SIZES) {
+      const p = await at(w, h),
+        small = w === 320;
+      await begin(p, three());
+      const card = await said(p, '.total-card');
+      assert.equal(times(card), 1, `${w}x${h}: ${card}`);
+      assert.ok(
+        card.indexOf(WORDS) > 0 && card.indexOf(WORDS) < card.indexOf('Guideline range for the minimum'),
+        `${w}x${h}: ${card}`,
+      );
+      assert.equal(
+        await said(p, cell),
+        small ? 'Offense date not entered ' + WORDS : 'Offense date Not entered',
+        `${w}x${h}`,
+      );
+      /* Nothing comes between the words and the table, or they are its first line. They are no smaller than the smallest type of the app, 13 points, and from the usual phone on they take one line. */
+      const at0 = await p.evaluate(() => {
+        const e =
+            document.querySelector('.trs > .assumes') || document.querySelector('.totals [data-id=case-day] small'),
+          g = document.createRange(),
+          t = document.querySelector('.trs').getBoundingClientRect();
+        g.selectNodeContents(e);
+        return {
+          type: parseFloat(getComputedStyle(e).fontSize),
+          lines: new Set([...g.getClientRects()].map(r => Math.round(r.top))).size,
+          gap: t.top - e.getBoundingClientRect().bottom,
+        };
+      });
+      assert.ok(at0.type >= 13, `${w}x${h}: ${at0.type}`);
+      assert.equal(at0.lines, small ? 2 : 1, `${w}x${h}: lines`);
+      assert.ok(at0.gap < 12, `${w}x${h}: ${at0.gap} between the words and the figures`);
+      if (small) {
+        /* The row of the five scores comes between the two when it opens. Then the words move to the head of the table. */
+        await p.locator('.totals [data-id=case-score]').click();
+        await p.waitForTimeout(80);
+        assert.equal(await said(p, cell), 'Offense date Not entered');
+        assert.ok((await said(p, '.trs')).startsWith(WORDS), await said(p, '.trs'));
+        await p.locator('.totals [data-id=case-score]').click();
+        /* Where only one charge has no day, the line names it. */
+        const c = three();
+        c.charges[0].facts.offenseDate = c.charges[2].facts.offenseDate = '2026-03-01';
+        await begin(p, c);
+        assert.equal(
+          await said(p, cell),
+          'Offense date not entered Charge 2: assumes an offense on or after January 1, 2024.',
+        );
+        assert.ok((await seen(p, '.totals .tr.range .v')).free, 'the range with one day missing');
+        /* The line leads to the days, and with a day it is the day. */
+        await p.locator(cell).click();
+        await p.waitForSelector('.sheet input[type=date]');
+        await p.keyboard.press('Escape');
+        await p.waitForSelector('.sheet', { state: 'detached' });
+        await begin(p, three({ dates: { offense: '2026-03-01' } }));
+        assert.equal(await said(p, cell), 'Offense date Mar 1, 2026');
+        assert.equal(times(await said(p, '.total-card')), 0);
+      }
+      await close(p);
+    }
+  });
+
   test('simpler screens: the case runs from what is due and the answer down to the reports and the setup, and nothing on it is gone', async () => {
     const p = await open();
     await begin(p, three({ side: 'offer', offer: [charge('b1', ASSAULT), charge('b3', REAP)] }));
@@ -228,12 +292,17 @@ export default ({ test, open, tab, find, close, assert, eng, WEB }) => {
     for (const [w, h] of SIZES) {
       const p = await at(w, h);
       await begin(p, c);
-      const due = p.locator('.first.now .row.due', { hasText: /Due by .+ \d{4}, / }),
+      const due = p.locator('.first.now .row.due', { hasText: /Due by .+ \d{4}[,.] / }),
         name = `${w}x${h}`;
       assert.ok((await due.count()) >= 2, `${name}: ${await due.count()} rows with a deadline`);
       const rows = (await due.allInnerTexts()).map(flat);
       assert.ok(
         rows.some(t => /72 hours Due /.test(t)),
+        name + ': ' + rows.join(' / '),
+      );
+      /* The hour, the day and the time that is left. The title says what the 72 hours are. */
+      assert.ok(
+        rows.some(t => /72 hours Due Due by \d+:\d\d [ap]\.m\. on [^.]+ \d{4}\. .+ left\.$/.test(t)),
         name + ': ' + rows.join(' / '),
       );
       assert.ok(
@@ -374,7 +443,7 @@ export default ({ test, open, tab, find, close, assert, eng, WEB }) => {
 
   test('simpler screens: a report names its reader, the side and what is open before its file, and shows its first page', async () => {
     const p = await open();
-    await begin(p, weapon({ side: 'offer' }));
+    await begin(p, weapon({ side: 'offer', dates: { offense: '2026-03-01' } })); // the client summary waits for a day of the offense
     for (const [kind, reader] of [
       ['Short report', /lawyer|attorney|counsel/i],
       ['Client summary', /client/i],
@@ -465,7 +534,7 @@ export default ({ test, open, tab, find, close, assert, eng, WEB }) => {
         n + (w < 360 ? '' : n === 1 ? ' question' : ' questions') + ' to ask now',
         name,
       );
-      const top = () => p.evaluate(() => document.querySelector('.first.next h2').getBoundingClientRect().top);
+      const top = () => p.evaluate(() => document.activeElement.getBoundingClientRect().top);
       assert.ok(
         (await link.evaluate(e => e.getBoundingClientRect().bottom)) < h / 2,
         name + ': the count stands too low',
@@ -473,7 +542,15 @@ export default ({ test, open, tab, find, close, assert, eng, WEB }) => {
       await link.click();
       await p.waitForTimeout(400);
       assert.ok((await top()) > 0 && (await top()) < h - 100, `${name}: the questions stand at ${await top()}`);
-      assert.equal(await p.evaluate(() => document.activeElement.textContent), 'What to do next', name);
+      /* The first of them, which is still one of the places where the Tab key stops. */
+      assert.equal(
+        await p.evaluate(() => {
+          const on = document.activeElement;
+          return on === document.querySelector('.first [data-status=ask]') && on.tabIndex;
+        }),
+        0,
+        name,
+      );
       await close(p);
     }
   });

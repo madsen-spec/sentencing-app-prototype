@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 """Writes what the ORIGINAL Charge Reader 1.8.1 finds in each fictional document, run natively as its developer kit describes.
 usage: <python of the developer kit> reference.py
 The tests compare the reader inside the app with these files. Never write them from the app's own reader."""

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a second check of December 28, 2026, made with an AI tool, found in the matching of several papers: each case that went wrong, as a small made-up document. What is expected here was written down by hand from the papers that each document stands for, before the code was run. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

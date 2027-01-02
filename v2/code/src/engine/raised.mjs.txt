@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Did an earlier conviction raise the grade or the maximum of this line? Read from the Commission's own description of the line. “Second or subsequent offense” is a repeat drug offense, whose maximum 35 P.S. § 780-115 doubles. */
 const LATER =
     /(^|[^/])\b([2-5](nd|rd|th))(\/subs?q?)?\b(?! degree)|\bsubsq\b|\bsecond or subsequent offense\b|\bprior (conv|crime|DUI)|\bprev\. viol/i,

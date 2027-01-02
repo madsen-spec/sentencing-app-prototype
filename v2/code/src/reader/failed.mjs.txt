@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What went wrong, as one word. ours: the word for what the reader itself does not accept. Its own errors come over as errors of Python and carry a type. Anything else is an engine that stopped. */
 const MEMORY = /(out of|not enough|insufficient) memory|allocat/i;
 export const failed = (e, ours) =>

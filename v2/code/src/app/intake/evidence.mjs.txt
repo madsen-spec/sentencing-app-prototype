@@ -1,9 +1,9 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Which count a line of a paper stands for, where the offense alone does not say it. Two counts of the same offense look alike on every paper. What tells them apart is the act and the person it names, the number that a paper gives the count, also after the numbers were changed, and the day (printed.mjs).
    Nothing here decides for a person. It puts the lines that belong together side by side, keeps those apart that speak of two counts, and says where a paper leaves it open. */
 
 /* These papers give a charge its first number. An information can give it another one. */
-const FIRST = [
+export const FIRST = [
     'complaint',
     'private_complaint',
     'mdj_docket',

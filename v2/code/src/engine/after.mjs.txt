@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What follows a sentence and stands outside the totals: reentry supervision, and why no release date is printed.
  * The calculator shows its note on 61 Pa.C.S. § 6137.2 from the guideline range alone and without its exceptions, so the app leaves that note out and writes its own.
  * supervision.mjs answers whether the 12 months can apply. This file gives it the figures of the case. */

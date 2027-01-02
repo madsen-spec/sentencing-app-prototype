@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 24 [C09]. Numbers read one way everywhere. 53 to 71 months is 4 years 5 months to 5 years 11 months, never 4.4 to 5.9 years. Ninety days stay ninety days.
    Every expected value was worked out by hand.
    The sample: 48 + 4 + 1 = 53 and 60 + 7 + 4 = 71 months. 53 = 4 × 12 + 5. 71 = 5 × 12 + 11.
@@ -442,7 +442,11 @@ test('a table that runs onto the next page names its columns again there', async
         cells = here.filter(t => Math.abs(t.x - X3) < 0.6);
       if (!cells.length) continue;
       turned++;
-      const first = here.slice(0, 2).map(t => t.s);
+      /* Changed by hand on December 30, 2026: these charges have no day of the offense, so under each name the head says what its figures assume, in two lines. */
+      const first = here
+        .filter(t => !/^(?:Assumes an offense on or after|January 1, 2024\.)$/.test(t.s))
+        .slice(0, 2)
+        .map(t => t.s);
       assert.match(
         first.join(' / '),
         /^As charged.* \/ (?:The )?[Oo]ffer/,

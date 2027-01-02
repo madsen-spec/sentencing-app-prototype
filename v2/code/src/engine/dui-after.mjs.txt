@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A new DUI after a conviction for DUI after diversion, 75 Pa.C.S. § 3802(h)(1), and what the entered matters say about a DUI line.
  *
  * Such a conviction raises the next DUI above the ordinary second or third offense: the grade, § 3803, the minimum and the fine, § 3804, and the order of the sentences, § 3804(c.2).
@@ -14,6 +14,7 @@
  */
 import './self.js';
 import './dui.js';
+import { isDay } from './calendar.mjs';
 import {
   ACT58,
   LEVEL as MEASURED,
@@ -26,6 +27,7 @@ import {
   wrongIn,
 } from './dui-priors.mjs';
 import { INFLUENCE, influence } from './omnibus.mjs';
+import { refusalNote } from './refusal.mjs';
 
 const law = (title, chapter, section) =>
     `https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/${title}/00.0${chapter}.0${section}.000..HTM`,
@@ -144,7 +146,8 @@ export function lineOf(e) {
 
 /* ---- the raised result ---- */
 const NO_DECISION = 'No decision was found on which grade controls.';
-function sentence(k, set, grades, needs, fits) {
+/* open: whether § 3804(c) covers the refusal is not known, and the minimum and the fine of the raised result are its own (refusal.mjs). */
+function sentence(k, set, grades, needs, fits, open) {
   const names = Object.keys(grades),
     [low, high] = names,
     /* § 3804(c.1) counts offenses with a passenger. Whether an ordinary earlier DUI is one of them is not settled. */
@@ -154,7 +157,7 @@ function sentence(k, set, grades, needs, fits) {
       ', with at least 1 month more for the passenger under 18, or 6 months to 2 years more if § 3804(c.1) counts every earlier DUI,',
       ', with 6 months to 2 years more for the passenger under 18,',
     ][k.child],
-    term = `The sentence is ${jail(set.floor)}${child} and a fine of ${fineOf(
+    term = `${open ? 'If § 3804(c) applies, the' : 'The'} sentence is ${jail(set.floor)}${child} and a fine of ${fineOf(
       set,
       low,
     )}, and it runs after any other, unless the two merge by law.`,
@@ -168,9 +171,9 @@ function sentence(k, set, grades, needs, fits) {
         ? `The grade is either ${upTo(low)}, § ${grades[low]}, or ${upTo(high)}${
             set.fine[1] ? '' : ` and a fine of up to ${money(GRADES[high].most)}`
           }, § ${grades[high]}.`
-        : `Through July 19, 2026, § 3803(c)(1) gave this charge no more than six months, which cannot hold a minimum of one year. Section ${
-            grades[low]
-          } makes it ${upTo(low)}.`
+        : `Through July 19, 2026, § 3803(c)(1) gave this charge no more than six months${
+            set.floor.y ? ', which cannot hold a minimum of one year' : ''
+          }. Section ${grades[low]} makes it ${upTo(low)}.`
     } ${NO_DECISION}${missing}`;
   }
   const start = fits
@@ -240,7 +243,11 @@ const AGO = 'that diversion program ended',
   TEN = '10 years before this offense';
 export function duiResults(a, row, info, { f, started, add, rule }) {
   const k = lineOf(row.entry),
-    set = k && AFTER[k.n] && AFTER[k.n][k.level];
+    by = k && AFTER[k.n],
+    own = by && by[k.level],
+    /* Without § 3804(c) the minimum and the fine are those of general impairment, or of an accident. The grade stays as filed (refusal.mjs). */
+    less = own && row.refusal && row.refusal.state === 'general' && by[row.refusal.crash ? 'B' : 'A'],
+    set = less ? { ...own, floor: less.floor, fine: less.fine, by: less.by } : own;
   if (!set || started) return;
   /* A third general-impairment offense is the same felony with a passenger under 18 or after a § 3735 conviction, with the same ten days, the same fine and the same order: §§ 3803(a)(3), (a)(4), (b)(5)(ii), 3804(a)(3), (c.2). */
   if (k.n === 3 && k.level === 'A' && (k.child || k.killed)) return;
@@ -283,6 +290,8 @@ export function duiResults(a, row, info, { f, started, add, rule }) {
       }`,
       unless: `${not}, or ${AGO} more than ${TEN}${i ? ', or the lower of the two grades controls' : ''}`,
       short: 'an earlier § 3802(h)(1) conviction' + (i ? ' and the higher grade' : ''),
+      /* An offense before that day never has these figures (priorH1). While the day is missing, the name says so. */
+      ...(!isDay(f.offenseDate) && { since: ACT58 }),
       grade,
       ogs: String(ogs),
       maximum: GRADES[grade].months,
@@ -309,7 +318,7 @@ export function duiResults(a, row, info, { f, started, add, rule }) {
       still: 'The judge counts the earlier offenses at sentencing, from the record. § 3806(b)(2).',
       proof: 'The judge counts the earlier offenses at sentencing, from the record. § 3806(b)(2).',
       ...(!i && {
-        say: sentence(k, set, grades, needs, fits),
+        say: sentence(k, set, grades, needs, fits, !!row.refusal && row.refusal.state === 'open'),
         more: [
           scoreNote(ogs, floor, grade, doubt, out),
           HOME,
@@ -362,6 +371,7 @@ export function deathResults(a, row, info, { f, started, add, rule }) {
         result('dui-h1', 3, h1, {
           if: 'the person has an earlier conviction under § 3802(h)(1), DUI after diversion',
           short: 'an earlier § 3802(h)(1) conviction',
+          ...(!isDay(f.offenseDate) && { since: ACT58 }),
           ...(two.answer === 'yes' && h1.answer !== 'yes' && { like: 'dui-two' }),
         }),
       two.answer !== 'no' &&
@@ -693,14 +703,6 @@ function chargeNote(k, row, f) {
     url: OFFENSE,
   };
 }
-/* The highest penalties for a refusal rest on what § 3804(c) says of the refusal. The calculator (dui.js) keeps that caution beside its figures, and here it is printed as it stands there. */
-function refusalNote(k, row, f) {
-  if (!k.refused) return null;
-  const r = globalThis.self.SGDUIPenalties.analyze({ entry: row.entry, offenseDate: f.offenseDate }, {}),
-    { text = '', cite, url } = ((r && r.overrides) || []).find(x => x.status === 'conditional') || {},
-    [caution] = /Highest-tier figures assume [^.]*\./.exec(text) || [];
-  return caution ? { key: true, text: caution, cite, url } : null;
-}
 /* The level that is entered and the levels of a line, § 3802(a)(2), (b), (c). The line speaks of the level within two hours after driving, and § 3802(g) lets a later test count. Where the two do not match, the filed line is kept, neither is taken to be wrong, and the count has no figure until the lawyer answers that the record supports the line (dui-lines.mjs, misfitOf).
    The text does not repeat the level, because Court view shows it too. */
 function levelNote(row, f) {
@@ -767,7 +769,7 @@ export function matterNotes(row) {
     numberNote(k, row, f),
     homicideNote(k, row, f),
     chargeNote(k, row, f),
-    refusalNote(k, row, f),
+    refusalNote(k, row),
     levelNote(row, f),
     k.n === 'h' && childNote(k),
     k.n > 1 && COUNTING,
@@ -777,6 +779,13 @@ export function matterNotes(row) {
 export const lineOpen = row => !!row.entry && matterNotes(row).some(n => n.still);
 /* The same, or whether another DUI charge fits the entered matters, which would bring other figures (asks). */
 export const mattersOpen = row => !!row.entry && matterNotes(row).some(n => n.still || n.asks);
+/* A line that counts on an earlier DUI matter, while nobody has answered whether there is one. */
+export const matterUnasked = row => {
+  const k = !row.adjustments?.inchoate && lineOf(row.entry);
+  return !!k && k.n !== 1 && !['some', 'none'].includes(row.history?.dui);
+};
+/* The line asks for more earlier offenses than the entries give. Where the count keeps its figures all the same, another DUI of the case has to be one of them, and whether it counts is open. */
+export const matterShort = row => !!row.entry && matterNotes(row).some(n => n.misfit && n.misfit.short > 0);
 /* An alcohol level is entered that lies outside the levels of this line, whatever was answered about it, and the same while that answer is missing. */
 export const offLevel = row => !!row.entry && !!levelNote(row, { ...row.facts, bacLine: '' })?.level;
 /* A later sample is entered, and whether the two hours were kept is not known. */

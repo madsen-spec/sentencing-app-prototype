@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Scan or Import Charges in a real browser engine with the real reader: WebKit (iPhone, iPad) and Chromium (Android), on the built app. Only fictional documents. No phone is part of this: the camera is a drawn film, or Chromium's own test camera.
    Needs `npm run build` with reader-files/ in place (reader/README.md).
    usage: node tests/reader/ui.mjs [webkit|chromium] [only-regex]   With no engine, both run one after the other. PAGES=2 opens fewer at a time. SHOTS=dir keeps pictures of the steps. */
@@ -97,12 +97,12 @@ const jobs = [],
   test = (name, fn) => only.test(name) && jobs.push([name, fn]),
   doc = f => path.join(DOCS, f);
 
-async function open({ size = [390, 844], scheme = 'light', init, allow, at = '/' } = {}) {
+async function open({ size = [390, 844], scheme = 'light', motion = 'reduce', init, allow, at = '/' } = {}) {
   const c = await browser.newContext({
       viewport: { width: size[0], height: size[1] },
       colorScheme: scheme,
       hasTouch: true,
-      reducedMotion: 'reduce',
+      reducedMotion: motion,
       acceptDownloads: true,
       ...(SHOTS && { deviceScaleFactor: 2 }),
       ...(allow && { permissions: allow }),
@@ -149,6 +149,46 @@ const flat = t =>
         on = r && document.elementFromPoint(r.x + r.width / 2, r.y + Math.min(12, r.height / 2));
       return !!on?.closest(s);
     }, s),
+  /* On a small phone, on one that lies on its side and as the window was: each answer in a notice has a line of its own, a tap on the end of its words and just under them is a tap on it, and the number of a case is not torn apart. */
+  answers = async (p, box) => {
+    const was = p.viewportSize();
+    for (const size of [{ width: 320, height: 568 }, { width: 812, height: 375 }, was]) {
+      await p.setViewportSize(size);
+      const all = await p.locator(`${box} > .link`).all();
+      assert.ok(all.length > 1, box);
+      for (const b of all) {
+        await b.scrollIntoViewIfNeeded();
+        assert.deepEqual(
+          await b.evaluate(e => {
+            const words = document.createRange(),
+              on = (x, y) => e.contains(document.elementFromPoint(x, y));
+            words.selectNodeContents(e);
+            const end = [...words.getClientRects()].at(-1);
+            return {
+              alone: e.getBoundingClientRect().top >= e.previousElementSibling.getBoundingClientRect().bottom,
+              end: on(end.right - 1, end.y + end.height / 2),
+              under: on(end.x + 3, end.bottom - 1),
+            };
+          }),
+          { alone: true, end: true, under: true },
+          `${size.width}: ${await b.innerText()}`,
+        );
+      }
+      assert.deepEqual(
+        await p.locator(`${box} .ci-num`).evaluateAll(l =>
+          l
+            .filter(e => {
+              const words = document.createRange();
+              words.selectNodeContents(e);
+              return new Set([...words.getClientRects()].map(r => Math.round(r.y))).size > 1;
+            })
+            .map(e => e.textContent),
+        ),
+        [],
+        `${size.width}: a number on two lines`,
+      );
+    }
+  },
   shot = async (p, name) => {
     if (!SHOTS) return;
     fs.mkdirSync(SHOTS, { recursive: true });
@@ -178,10 +218,11 @@ const put = async (p, ...files) => {
     .nth(pdf ? 1 : 0)
     .setInputFiles(files.map(doc));
 };
-const read = async p => {
+/* shown: what stands there once the page is drawn. */
+const read = async (p, shown = '.pv img, .ci-split img') => {
   await btn(p, 'Read the charges').click();
   await p.locator('.ci-split').waitFor({ timeout: 150000 });
-  await p.locator('.pv img, .ci-split img').first().waitFor();
+  await p.locator(shown).first().waitFor();
 };
 const start = async (p, ...files) => {
   await scan(p);
@@ -208,8 +249,11 @@ const checkAll = async p => {
 const match = async (p, day = '2026-07-15') => {
   await p.locator('.ci-matches').waitFor();
   for (const g of await p.locator('.ci-match').all()) {
-    assert.equal(await g.locator('input[type=radio]:checked').count(), 0, 'no line is chosen by itself');
-    await g.locator('input[type=radio]').first().check();
+    /* One line alone stands chosen and says so. Among several, or where another paper names another offense, none does. */
+    const alone = /^The only line/.test(await g.locator('legend').innerText());
+    assert.equal(await g.locator('input[type=radio]:checked').count(), alone ? 1 : 0);
+    assert.ok(!alone || (await g.locator('input[type=radio]').count()) === 1);
+    if (!alone) await g.locator('input[type=radio]').first().check();
     const d = g.locator('input[type=date]');
     if (await d.isEnabled()) {
       assert.equal(await d.inputValue(), '', 'no day is filled in by itself');
@@ -288,8 +332,9 @@ test('digital PDF, phone: two rows, three allegations, nothing from page 2, into
   assert.equal(await charges(p), 3);
   assert.deepEqual(await clean(p), CLEAN);
   const screen = await text(p, '.screen');
-  assert.match(screen, /Count 1/);
-  assert.match(screen, /Count 2/);
+  /* The two counts of one offense have two names. */
+  for (const t of ['Complaint offense 1, count 1 of 2', 'Complaint offense 1, count 2 of 2', 'Complaint offense 2 '])
+    assert.equal(screen.split(t).length, 2, t);
   /* Where the charge came from stands on its own page, and nothing says that anyone checked the facts of the case. */
   await p.locator('.line .line-main').first().click();
   await p.getByText(/Added from page 1 of a scanned complaint, printed offense 1, count 1 of 2/).waitFor();
@@ -622,12 +667,12 @@ test('no network from the start of the scan to the case', async () => {
   await looked(p);
   /* From here on not even the files of the app can be fetched: the reader is in memory. */
   await p.context().setOffline(true);
-  await read(p);
+  /* Playwright's WebKit without a network also refuses the pictures in memory and the files of the page itself, which no phone does. Since January 2, 2027 the app says so in place of a picture that does not load. */
+  await read(p, eng === 'webkit' ? '.pv-none:not([role=status])' : undefined);
   await checkAll(p);
   await match(p);
   await confirm(p);
   assert.equal(await charges(p), 3);
-  /* Playwright's WebKit without a network also refuses the pictures in memory and the files of the page itself, which no phone does. */
   if (eng === 'webkit') p.trouble = p.trouble.filter(t => !/blob:|\.woff2? *$/.test(t));
   await close(p);
 });
@@ -706,6 +751,7 @@ for (const f of ['Packet.pdf', 'Packet-scanned.pdf'])
   test(`${f}: a complaint, a hearing notice and a docket sheet give each charge once`, async () => {
     const p = await open(),
       seen = [];
+    let rest = 0;
     await start(p, f);
     assert.match(
       await text(p, '.ci-papers'),
@@ -726,20 +772,24 @@ for (const f of ['Packet.pdf', 'Packet-scanned.pdf'])
         seen.push(await text(p, '.ci-row.open .ci-row-text b'));
         await row.click();
       } else if (await btn(p, 'I looked at it').first().isVisible()) await btn(p, 'I looked at it').first().click();
-      else if (await btn(p, /^I checked pages/).isVisible()) {
+      else if (!rest && / pages left\. /.test(await text(p, '.ci-foot'))) {
+        rest = await p.locator('.ci-pages button:not(.done)').count();
         assert.match(await text(p, '.ci-side'), /5 charges on this page are already in your list/);
-        assert.match(
-          await text(p, '.ci-foot'),
-          /Nothing waits on pages .* Look through them for a charge that was missed/,
+        assert.equal(
+          (await text(p, '.ci-foot .foot:last-of-type')).replace(/^\d+/, 'N'),
+          /* What stands below the charges is read only where the page is no picture. */
+          `N pages left. Look for a missed charge${f === 'Packet.pdf' ? '' : ' or outcome'}.`,
         );
+        /* No button confirms a page that was not opened. */
+        assert.equal(await btn(p, /^I checked pages/).count(), 0);
         await p.locator('.ci-same summary').click();
         /* Each button says which charge it is for. */
         assert.equal(await btn(p, /^List it as another charge: /).count(), 5);
         assert.equal(await btn(p, 'List it as another charge: Simple Assault, line 2').count(), 1);
         await shot(p, '41-packet-docket');
-        await btn(p, /^I checked pages/).click();
       } else await btn(p, /^I checked all of page/).click();
     }
+    assert.ok(rest > 1, 'the last pages have nothing to decide');
     assert.equal(seen.length, 5, 'five charges are asked about, not fourteen: ' + seen.join('; '));
     await btn(p, 'Go on to the charges').click();
     await p.locator('.ci-matches').waitFor();
@@ -802,6 +852,96 @@ test('on the picture of the page a frame stands around its line and never runs t
   );
   await close(p);
 });
+/* Every window in which a button once lay on a line, and the phone on its side. The lines of a docket sheet are low, and those of a complaint hold what the person is said to have done. */
+for (const [file, kind] of [
+  ['Packet-docket-alone.pdf', 'low'],
+  ['Packet.pdf', 'tall'],
+])
+  test(`the picture of the page: no button lies on the line that is being checked, ${kind} lines, on eight windows`, async () => {
+    const p = await open({ size: [320, 568] });
+    let at = '';
+    const state = whole =>
+        p.evaluate(whole => {
+          const box = s => document.querySelector(s).getBoundingClientRect(),
+            [line, room, all] = ['.pv-main', '.pv-room', '.pv'].map(box);
+          return [
+            [...document.querySelectorAll('.pv-acts button')]
+              .filter(b => {
+                const r = b.getBoundingClientRect();
+                return r.right > line.left && r.left < line.right && r.bottom > line.top && r.top < line.bottom;
+              })
+              .map(b => b.getAttribute('aria-label')),
+            !whole || (line.top >= room.top && line.bottom <= room.bottom),
+            /* Nothing of the height is given up for the buttons. */
+            Math.abs(room.height - all.height) < 3,
+          ];
+        }, whole),
+      /* On a slow computer the view needs a moment to come to rest. */
+      look = async (what, whole = true) => {
+        const right = [[], true, true];
+        let now;
+        for (let i = 0; i < 20 && JSON.stringify(now) !== JSON.stringify(right); i++) {
+          await p.waitForTimeout(150);
+          now = await state(whole);
+        }
+        assert.deepEqual(now, right, `${at}, ${what}`);
+      },
+      rows = p.locator('.ci-row-head');
+    await start(p, file);
+    for (const [width, height] of [
+      [320, 568],
+      [320, 714],
+      [360, 740],
+      [375, 812],
+      [390, 844],
+      [393, 852],
+      [844, 390],
+      [568, 320],
+    ]) {
+      at = `${width} by ${height}`;
+      await p.setViewportSize({ width, height });
+      for (let i = 0; i < (await rows.count()); i++) {
+        if ((await rows.nth(i).getAttribute('aria-expanded')) !== 'true') await rows.nth(i).click();
+        await look(`row ${i + 1}`);
+      }
+      /* On its side the line can be longer than the view. */
+      for (let i = 1; i < 5; i++) {
+        await btn(p, 'Turn this view').click();
+        await look(`turned ${i}`, i % 2 === 0);
+      }
+      if (kind === 'low')
+        for (const i of [1, 2]) {
+          await btn(p, 'Larger').click();
+          await look('larger ' + i);
+        }
+      await p.setViewportSize({ width: height, height: width });
+      await look('the phone turned');
+      await p.setViewportSize({ width, height });
+      await look('and turned back');
+      while (await btn(p, 'Smaller').isEnabled()) await btn(p, 'Smaller').click();
+      await rows.first().click();
+      await look('another row');
+    }
+    await close(p);
+  });
+test('the picture of the page on a phone on its side: buttons that make way for a line stay clear of the camera', async () => {
+  const p = await open({ size: [844, 390] }),
+    CAMERA = 47;
+  await p.evaluate(n => document.documentElement.style.setProperty('--safe-area-inset-left', n + 'px'), CAMERA);
+  await start(p, 'Packet-docket-alone.pdf');
+  let moved = 0;
+  for (let i = 0; i < 4; i++) {
+    await btn(p, 'Turn this view').click();
+    await p.waitForTimeout(300);
+    const at = await p
+      .locator('.pv-acts button')
+      .evaluateAll(l => l.map(b => Math.round(b.getBoundingClientRect().left)));
+    assert.ok(Math.min(...at) >= CAMERA, `${at}`);
+    moved += at[0] < 100;
+  }
+  assert.ok(moved > 0, 'a button went to the left side');
+  await close(p);
+});
 test('what somebody wrote beside a charge has to be looked at, and a charge that the docket sheet calls withdrawn needs an answer', async () => {
   const p = await open();
   await start(p, 'Packet-ended.pdf');
@@ -842,6 +982,674 @@ test('what somebody wrote beside a charge has to be looked at, and a charge that
   await confirm(p);
   assert.equal(await charges(p), 2, 'two counts of the charge that is left');
   assert.deepEqual(await clean(p), CLEAN);
+  await close(p);
+});
+test('a charge that the docket sheet calls withdrawn and a person calls open: its page says both with the day, also after a reload and in the offer', async () => {
+  const p = await open(),
+    today = await p.evaluate(() =>
+      new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+    ),
+    says = `Docket sheet, page 3: “Withdrawn.” You answered on ${today}, that this charge is still open.`,
+    line = p.locator('.from-paper.contrary');
+  await start(p, 'Packet-ended.pdf');
+  await checkAll(p);
+  await p.locator('.ci-matches').waitFor();
+  const one = p.locator('.ci-match').nth(1);
+  assert.match(flat(await one.innerText()), /^Page \d.*says “Withdrawn” for this charge/);
+  await btn(p, 'It is still open').click();
+  /* Back and forth without a change: the answer holds. */
+  await btn(p, 'Back to the check').click();
+  await btn(p, 'Go on to the charges').click();
+  await p.locator('.ci-matches').waitFor();
+  assert.match(flat(await one.innerText()), /You said that this charge is still open/);
+  await match(p);
+  await confirm(p);
+  /* Three counts: two of the first charge, and the one that was answered for. */
+  assert.equal(await charges(p), 3);
+  await p.locator('.line .line-main').nth(0).click();
+  await p.locator('.from-paper').waitFor();
+  assert.equal(await line.count(), 0, 'the other charge goes on to trial');
+  await p.locator('.back').click();
+  await p.locator('.line .line-main').nth(2).click();
+  await line.waitFor();
+  assert.equal(flat(await line.innerText()), says);
+  await line.scrollIntoViewIfNeeded();
+  await shot(p, '45-still-open');
+  await p.waitForTimeout(600);
+  await p.reload();
+  await line.waitFor();
+  assert.equal(flat(await line.innerText()), says);
+  await p.locator('.back').click();
+  await p.getByRole('button', { name: /^Compare with an offer/ }).click();
+  await p.locator('.line .line-main').nth(2).click();
+  await line.waitFor();
+  assert.equal(flat(await line.innerText()), says);
+  await close(p);
+});
+test('a charge that its own page calls withdrawn and a person adds as an open one: its page says so as well', async () => {
+  const p = await open();
+  await start(p, 'Packet-ended.pdf');
+  await checkAll(p);
+  await p.locator('.ci-matches').waitFor();
+  /* The line of the docket sheet on page 3 becomes a charge of its own. */
+  await btn(p, 'Back to the check').click();
+  await p.locator('.ci-pages button').nth(2).click();
+  await p.locator('.ci-same summary').click();
+  await btn(p, /^List it as another charge: Terroristic Threats/).click();
+  assert.match(await text(p, '.ci-row.open'), /The page says how this charge ended: “Withdrawn\.”/);
+  await btn(p, 'Add it as an open charge').click();
+  await btn(p, 'Matches the page').click();
+  await btn(p, /^I checked all of page 3/).click();
+  await btn(p, 'Go on to the charges').click();
+  await p.locator('.ci-matches').waitFor();
+  await match(p);
+  await confirm(p);
+  assert.equal(await charges(p), 4);
+  await p.locator('.line .line-main').nth(3).click();
+  assert.match(await text(p, '.from-paper'), /^Added from page 3 of a scanned docket sheet/);
+  assert.match(
+    await text(p, '.from-paper.contrary'),
+    /^Docket sheet, page 3: “Withdrawn\.” You answered on [A-Z][a-z]+ \d+, \d{4}, that this charge is still open\.$/,
+  );
+  await close(p);
+});
+test('charges that ended below the count, in a sentence, at the foot of a page and in the list of a docket sheet: each is asked where it stands', async () => {
+  const p = await open(),
+    row = p.locator('.ci-row.open'),
+    says = async () => flat(await row.innerText()),
+    done = btn(p, /^I checked all of page/);
+  await start(p, '../Packet-outcomes.pdf');
+  /* Page 1: a sentence of the amended information names the first count, and the line below the last one says that it ended. */
+  await p.getByText('What a page says about this count').waitFor();
+  assert.match(
+    await says(),
+    /Page 2 says: “The Commonwealth withdraws Count 1, Terroristic Threats\.” If the charge is no longer open, skip it\. Page 2 also prints: “Amended Criminal Information\.”/,
+  );
+  await shot(p, '46-sentence');
+  await btn(p, 'Matches the page').click();
+  assert.match(await says(), /ended: “Charge withdrawn by the Commonwealth\.” Skip it, or add it as an open charge\./);
+  await row.getByRole('button', { name: 'Skip it' }).last().click();
+  await done.click();
+  /* Page 3 has the next charge: the list of outcomes, in words that the app does not know, on a sheet that takes itself back. */
+  await p.getByText('VOID. Disregard this result sheet').waitFor();
+  assert.match(
+    await says(),
+    /ended: “Remanded to Lower Court\.” Skip it, or add it as an open charge\. Page 3 also prints: “VOID\. Disregard this result sheet\.”/,
+  );
+  await shot(p, '48-void');
+  await btn(p, 'Add it as an open charge').click();
+  await btn(p, 'Matches the page').click();
+  await done.click();
+  /* Page 2: a line that names no count. The page waits until somebody looked there. */
+  await p.getByText('It is not clear for which charge').waitFor();
+  assert.match(
+    await text(p, '.ci-area'),
+    /^Look here The page prints “All other counts are dismissed” here\. It is not clear for which charge\. If a charge is no longer open, skip it\./,
+  );
+  assert.equal(await done.isEnabled(), false);
+  await btn(p, 'Show it').click();
+  await shot(p, '47-foot');
+  await btn(p, 'I looked at it').click();
+  await done.click();
+  await btn(p, 'Go on to the charges').click();
+  await p.locator('.ci-matches').waitFor();
+  /* The last step waits for the count that the sentence names, and for no other. */
+  const one = p.locator('.ci-match').first();
+  assert.equal(await p.getByText(/If this charge is no longer open/).count(), 1);
+  assert.match(
+    flat(await one.innerText()),
+    /The list of charges, page 2, says “The Commonwealth withdraws Count 1, Terroristic Threats\.” If this charge is no longer open, skip it\. Page 2 also prints/,
+  );
+  await shot(p, '49-sentence-match');
+  await btn(p, 'It is still open').click();
+  await match(p);
+  await confirm(p);
+  assert.equal(await charges(p), 2);
+  await p.locator('.line .line-main').first().click();
+  assert.match(
+    flat(await p.locator('.from-paper.contrary').innerText()),
+    /^List of charges, page 2: “The Commonwealth withdraws Count 1\.” You answered on .*, that this charge is still open\.$/,
+  );
+  await close(p);
+});
+test('a page that is a picture says once that what stands below its charges was not read, and that asks for no tap', async () => {
+  const NOT =
+      /On this page only the lines of the charges were read\. What stands below them, such as “Withdrawn,” was not/,
+    p = await open();
+  await start(p, 'Scanned.pdf');
+  for (let i = 0; i < 2; i++) await btn(p, 'Matches the page').first().click();
+  /* Below the charges, where it takes no room from the page. The button that finishes the page is all that it takes. */
+  assert.match(await text(p, '.ci-side'), NOT);
+  assert.equal(await p.getByText(NOT).count(), 1);
+  await shot(p, '50-picture');
+  assert.equal(await btn(p, /^I checked all of page 1/).isEnabled(), true);
+  await btn(p, /^I checked all of page 1/).click();
+  await p.getByText('No charge was found on this page').waitFor();
+  assert.equal(await p.getByText(NOT).count(), 0);
+  await close(p);
+});
+test('a scanned packet in a small window: the sentence about what was not read leaves the page in view, and every button in reach', async () => {
+  const SAYS = 'On this page only the lines of the charges were read.',
+    SMALL = [320, 568],
+    ASIDE = [812, 375],
+    p = await open({ size: SMALL }),
+    turn = async ([width, height]) => {
+      await p.setViewportSize({ width, height });
+      await p.waitForTimeout(300);
+    },
+    /* The height that the page has beside or above its charges. */
+    least = async (px, size) => {
+      const [page, foot] = await Promise.all(['.pv', '.ci-foot'].map(q => p.locator(q).boundingBox()));
+      assert.ok(page.height >= px, `${size}: the page has ${page.height} px, and the part below it ${foot.height}`);
+    },
+    /* The sentence is seen as the list stands, with nothing scrolled for it. */
+    seen = async size => {
+      const said = await p.getByText(SAYS).boundingBox(),
+        list = await p.locator('.ci-side').boundingBox();
+      assert.ok(said.y >= list.y && said.y + said.height <= list.y + list.height, `${size}: the sentence is in view`);
+      await least(130, size);
+      await shot(p, `51-scan-${size.join('x')}`);
+    };
+  await start(p, 'Packet-scanned.pdf');
+  /* Every charge of a page is checked: once on a small phone, and once on a phone on its side. */
+  for (const [n, size] of [SMALL, ASIDE].entries()) {
+    await turn(size);
+    while (await btn(p, 'Matches the page').first().isVisible()) await btn(p, 'Matches the page').first().click();
+    await seen(size);
+    await btn(p, `I checked all of page ${n + 1}`).click();
+  }
+  /* Page after page, until nothing waits on those that are left. */
+  for (let i = 0; i < 40 && !/ pages left\. /.test(await text(p, '.ci-foot')); i++) {
+    const row = btn(p, 'Matches the page').first(),
+      area = btn(p, 'I looked at it').first(),
+      next = btn(p, /^Go to page/);
+    if (await row.isVisible()) await row.click();
+    else if (await area.isVisible()) await area.click();
+    else if (await next.isVisible()) await next.click();
+    else await btn(p, /^I checked all of page/).click();
+  }
+  assert.equal(await p.getByText(SAYS).count(), 1, 'said once');
+  for (const size of [ASIDE, SMALL]) {
+    await turn(size);
+    await least(80, size);
+    await shot(p, `52-scan-rest-${size.join('x')}`);
+    for (const b of await p.locator('.ci-foot button').all())
+      assert.ok(
+        await b.evaluate(e => {
+          const r = e.getBoundingClientRect();
+          return r.bottom <= innerHeight && e.contains(document.elementFromPoint(r.x + r.width / 2, r.bottom - 4));
+        }),
+        `${size}: ${await b.innerText()}`,
+      );
+  }
+  await close(p);
+});
+test('pages without a charge: each is confirmed once it was opened, with the button in the same place, and a double tap confirms one', async () => {
+  const { jsPDF } = await import('jspdf'),
+    d = new jsPDF(),
+    PAGES = 9;
+  for (let n = 1; n <= PAGES; n++) {
+    if (n > 1) d.addPage();
+    d.text(`Made-up letter, sheet ${n}. It lists no charge.`, 20, 30);
+  }
+  const p = await open({ size: [320, 568], motion: 'no-preference' }),
+    main = btn(p, /^I checked all of page/),
+    checked = () => p.locator('.ci-pages .done').count(),
+    label = n =>
+      p
+        .locator('.ci-pages button')
+        .nth(n - 1)
+        .getAttribute('aria-label'),
+    onPage = n => p.locator('.ci-side h3', { hasText: `Page ${n} of ${PAGES}` }).waitFor();
+  await scan(p);
+  await p
+    .locator('dialog.ci-dialog input[type=file]')
+    .nth(1)
+    .setInputFiles({ name: 'Letters.pdf', mimeType: 'application/pdf', buffer: Buffer.from(d.output('arraybuffer')) });
+  await looked(p);
+  await read(p);
+  await onPage(1);
+  assert.equal(await text(p, '.ci-foot .foot'), '9 pages left. Look for a missed charge.');
+  await p.waitForFunction(() => document.querySelector('.ci-foot .btn:not(:disabled)'));
+  assert.deepEqual([await label(1), await label(2)], ['Page 1, opened', 'Page 2, not opened']);
+  const at = await main.boundingBox();
+  await main.dblclick();
+  await onPage(2);
+  await p.waitForTimeout(700);
+  assert.equal(await checked(), 1, 'the second tap confirms nothing');
+  for (let n = 2; n < 5; n++) {
+    await onPage(n);
+    assert.deepEqual(await main.boundingBox(), at, 'the button stays under the thumb');
+    await main.click();
+  }
+  await onPage(5);
+  assert.equal(await checked(), 4);
+  /* Pages 7 and 8 are opened by their numbers. Together they and page 5 can be confirmed, and page 6 and page 9 cannot. */
+  await p.waitForFunction(() => document.querySelector('.ci-foot .btn:not(:disabled)'));
+  for (const n of [7, 8]) {
+    await p
+      .locator('.ci-pages button')
+      .nth(n - 1)
+      .click();
+    await onPage(n);
+    await p.waitForFunction(() => document.querySelector('.ci-foot .btn.full:not(.quiet):not(:disabled)'));
+    assert.equal(await label(n), `Page ${n}, opened`);
+  }
+  const both = btn(p, 'I checked pages 5, 7 and 8, which I opened');
+  assert.deepEqual(await main.boundingBox(), at);
+  assert.ok((await both.boundingBox()).height >= 44);
+  await both.click();
+  await onPage(6);
+  assert.deepEqual(
+    [await checked(), await label(6), await label(7), await label(9)],
+    [7, 'Page 6, opened', 'Page 7, checked', 'Page 9, not opened'],
+  );
+  await main.click();
+  await onPage(9);
+  assert.equal(await text(p, '.ci-foot .foot'), 'Last page. Look for a missed charge.');
+  await close(p);
+});
+test('another word written over a printed outcome: the page asks which is right, and one tap answers it', async () => {
+  const p = await open(),
+    row = p.locator('.ci-row.open'),
+    ASKS = 'This page was read as “Withdrawn.” You wrote “Pending.”',
+    wait = words => row.getByText(words).waitFor(),
+    write = async word => {
+      await p.locator('#p3-r3-disposition').fill(word);
+      await p.locator('#p3-r3-disposition').blur();
+    };
+  await start(p, 'Packet-ended.pdf');
+  await p.locator('.ci-pages button').nth(2).click();
+  await p.locator('.ci-same summary').click();
+  await btn(p, /^List it as another charge: Terroristic Threats/).click();
+  await row.getByText('The page says how this charge ended: “Withdrawn.”').waitFor();
+  await write('Pending');
+  await wait(ASKS);
+  await row.getByText(ASKS).scrollIntoViewIfNeeded();
+  await shot(p, '46-written-over');
+  await answers(p, '.ci-row.open .notice.stop');
+  /* Misread: the person's word stays, and nothing more is asked. */
+  await btn(p, 'It was misread').click();
+  await wait('You said that “Withdrawn” was misread.');
+  assert.equal(await p.inputValue('#p3-r3-disposition'), 'Pending');
+  assert.equal(await row.getByText('This page was read as').count(), 0);
+  /* Another word is another answer. */
+  await write('Held for Court');
+  await wait('This page was read as “Withdrawn.” You wrote “Held for Court.”');
+  await btn(p, 'It is still open').click();
+  await wait('You said that this charge is still open.');
+  assert.equal(await p.inputValue('#p3-r3-disposition'), '');
+  assert.equal(await row.locator('.notice').count(), 0, 'nothing more is said about that word');
+  await btn(p, 'Matches the page').click();
+  await p.locator('.ci-pages button').first().click();
+  await checkAll(p);
+  await p.locator('.ci-matches').waitFor();
+  await match(p);
+  await confirm(p);
+  assert.equal(await charges(p), 4);
+  await p.locator('.line .line-main').nth(3).click();
+  assert.match(
+    await text(p, '.from-paper.contrary'),
+    /^Docket sheet, page 3: “Withdrawn\.” You answered on [A-Z][a-z]+ \d+, \d{4}, that this charge is still open\.$/,
+  );
+  await close(p);
+});
+test('another outcome written behind the words of a charge: one notice asks about it, and after the answer none is left', async () => {
+  const p = await open(),
+    row = p.locator('.ci-row.open'),
+    says = async () => (await row.locator('p.notice.stop, .notice.stop p').allInnerTexts()).map(flat);
+  await start(p, 'Packet-ended.pdf');
+  await p.locator('.ci-pages button').nth(2).click();
+  await p.locator('.ci-same summary').click();
+  await btn(p, /^List it as another charge: Terroristic Threats/).click();
+  await p.locator('#p3-r3-disposition').fill('');
+  await p.locator('#p3-r3-description').fill('Terroristic Threats Pending');
+  assert.deepEqual(await says(), ['This page was read as “Withdrawn.” You wrote “Pending.”']);
+  await btn(p, 'It was misread').click();
+  await row.getByText('You said that “Withdrawn” was misread.').waitFor();
+  assert.deepEqual(await says(), []);
+  /* What was read comes back with its question. */
+  await btn(p, 'Put back what was read').click();
+  await row.getByText('The page says how this charge ended: “Withdrawn.”').waitFor();
+  await close(p);
+});
+test('one of two counts is withdrawn: the last step names the count, takes only the open one or both, and each keeps its own line', async () => {
+  const p = await open(),
+    one = p.locator('.ci-match').first(),
+    SAYS =
+      'The docket sheet, page 3, says “Withdrawn” for 1 of these 2 counts (line 2) and “Held for Court” for the other (line 1).',
+    says = async () => {
+      const at = one.locator('.notice.stop');
+      return [flat(await at.locator('p').innerText()), ...(await at.locator('button').allInnerTexts()).map(flat)];
+    };
+  await start(p, '../Packet-one-of-two.pdf');
+  await checkAll(p);
+  await p.locator('.ci-matches').waitFor();
+  assert.match(await text(p, '.ci-title'), /^2 charges, 3 counts$/);
+  assert.deepEqual(await says(), [SAYS, 'Take only the open count', 'Both are still open', 'Skip this charge']);
+  await shot(p, '47-one-of-two');
+  await answers(p, '.ci-match .notice.stop');
+  await btn(p, 'Take only the open count').click();
+  assert.deepEqual(await says(), [SAYS + ' Only the open count goes into the case.', 'Take that back']);
+  assert.match(await text(p, '.ci-title'), /^2 charges, 2 counts$/);
+  assert.match(await text(p, '.ci-in'), /Skipped, and not added to the case: Page 1, Simple Assault, 1 of 2 counts/);
+  await shot(p, '48-only-the-open-count');
+  await btn(p, 'Take that back').click();
+  assert.match(await text(p, '.ci-title'), /^2 charges, 3 counts$/);
+  await btn(p, 'Both are still open').click();
+  assert.deepEqual(await says(), [SAYS + ' You said that both are still open.', 'Take that back']);
+  await match(p);
+  await confirm(p);
+  assert.equal(await charges(p), 3);
+  for (const [i, n] of [0, 1, 0].entries()) {
+    await p.locator('.line .line-main').nth(i).click();
+    await p.locator('.from-paper').first().waitFor();
+    assert.equal(await p.locator('.from-paper.contrary').count(), n, 'charge ' + (i + 1));
+    await p.locator('.back').click();
+  }
+  await close(p);
+});
+test('one of two counts is withdrawn: only the open one goes into the case, and one tap leaves the whole charge out', async () => {
+  const p = await open();
+  await start(p, '../Packet-one-of-two.pdf');
+  await checkAll(p);
+  await p.locator('.ci-matches').waitFor();
+  await btn(p, 'Take only the open count').click();
+  await match(p);
+  await confirm(p);
+  assert.equal(await charges(p), 2);
+  await p.locator('.line .line-main').first().click();
+  await p.locator('.from-paper').first().waitFor();
+  assert.equal(await p.locator('.from-paper.contrary').count(), 0);
+  await close(p);
+  const q = await open();
+  await start(q, '../Packet-one-of-two.pdf');
+  await checkAll(q);
+  await q.locator('.ci-matches').waitFor();
+  await q.locator('.ci-match .notice.stop').getByRole('button', { name: 'Skip this charge' }).click();
+  await q.waitForFunction(() => document.querySelectorAll('.ci-match').length === 1);
+  assert.match(await text(q, '.ci-title'), /^1 charge, 1 count$/);
+  await close(q);
+});
+test('the last step names what each charge still needs, and one tap goes to the very field, also with motion and large text', async () => {
+  const p = await open({ size: [320, 568], motion: 'no-preference' });
+  await start(p, 'Packet.pdf');
+  await checkAll(p);
+  await p.locator('.ci-matches').waitFor();
+  const foot = () => text(p, '.ci-foot .foot'),
+    names = () => p.locator('.ci-lacks .link').count(),
+    /* The focus stands in the field, and all of it is seen. */
+    at = async id => {
+      await p.waitForFunction(id => document.activeElement?.id === id, id);
+      await p.waitForFunction(id => {
+        const r = document.getElementById(id).getBoundingClientRect(),
+          f = document.querySelector('.ci-foot').getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= Math.max(f.top, innerHeight / 2) && r.height > 0;
+      }, id);
+    },
+    next = () => p.locator('.ci-foot .foot .link').click();
+  for (const large of [false, true]) {
+    if (large) await p.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
+    assert.equal(await foot(), '5 charges to finish. Show the next');
+    assert.equal(await names(), 5);
+    for (const b of await p.locator('.ci-lacks .link, .ci-foot .foot .link').all()) {
+      const r = await b.boundingBox();
+      assert.ok(r.height >= 44 && r.width >= 44, await b.innerText());
+      assert.ok(r.x >= 0 && r.x + r.width <= 320);
+    }
+    await next();
+    await at('day-0');
+    await btn(p, 'Offense 3: enter the day').click();
+    await at('day-2');
+  }
+  await p.evaluate(() => document.documentElement.style.removeProperty('font-size'));
+  await btn(p, /^Use the days/).click();
+  await btn(p, 'Offense 6: compare it with the page').waitFor();
+  const boxes = p.locator('.ci-match .ci-tick input');
+  for (let i = 0; i < 5; i++) {
+    await next();
+    await at('box-' + i);
+    await p.keyboard.press('Space');
+    if (i === 3) assert.equal(await foot(), 'The charge is not compared with the page yet. Show it');
+    assert.equal(await boxes.nth(i).isChecked(), true);
+  }
+  assert.equal(await names(), 0);
+  assert.equal(await foot(), 'Two boxes are left to tick. Show them');
+  await next();
+  await p.waitForFunction(() => document.activeElement?.matches('.ci-final .ci-tick:first-of-type input'));
+  await p.keyboard.press('Space');
+  assert.equal(await foot(), 'One box is left to tick. Show it');
+  await next();
+  await p.waitForFunction(() => document.activeElement?.matches('.ci-final input:not(:checked)'));
+  await p.keyboard.press('Space');
+  /* Nothing more is seen there, and a screen reader hears that the way is free. */
+  assert.equal(await p.locator('.ci-foot .foot').count(), 0);
+  assert.equal(await text(p, '.ci-foot .sr[role=status]'), 'Ready to add 6 counts.');
+  await p.locator('.ci-foot .btn').click();
+  await p.locator('dialog.ci-dialog').waitFor({ state: 'detached' });
+  await close(p);
+});
+/* The ring that stands around a part of the last step after a tap. */
+const ringed = (p, s) => p.locator(s).evaluate(e => getComputedStyle(e).outlineStyle === 'solid');
+test('in very large type the box that a link leads to is seen, and a ring marks its entry until the focus leaves', async () => {
+  const p = await open({ size: [320, 568] });
+  await p.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
+  await start(p, 'Packet.pdf');
+  await checkAll(p);
+  const days = btn(p, /^Use the days/);
+  /* On two lines its words stand in the middle, as on every other button. */
+  assert.equal(await days.evaluate(e => getComputedStyle(e).textAlign), 'center');
+  await days.click();
+  for (let i = 0; i < 5; i++) {
+    await p.locator('.ci-foot .foot .link').tap();
+    await p.waitForFunction(id => document.activeElement?.id === id, 'box-' + i);
+    assert.ok(await inView(p, '#box-' + i), `box ${i + 1} is the topmost thing in its place`);
+    assert.ok(await ringed(p, `.ci-tick:has(#box-${i})`), 'the whole entry is marked');
+    await p.locator('#box-' + i).tap();
+    await p.evaluate(() => document.activeElement.blur());
+    assert.ok(!(await ringed(p, `.ci-tick:has(#box-${i})`)), 'the mark goes with the focus');
+  }
+  await close(p);
+});
+test('a charge skipped by mistake in the last step: a line stands in its place, and one tap brings it back as it was', async () => {
+  const p = await open({ size: [320, 568] }),
+    state = () =>
+      p
+        .locator('.ci-match')
+        .evaluateAll(l =>
+          l.map(e => [
+            e.querySelector('h3').textContent,
+            e.querySelector('input[type=radio]:checked')?.parentElement.textContent,
+            e.querySelector('input[type=date]').value,
+            e.querySelector('.ci-tick input').checked,
+          ]),
+        ),
+    line = p.locator('.ci-away');
+  await start(p, 'Packet.pdf');
+  await checkAll(p);
+  await btn(p, /^Use the days/).click();
+  for (const b of await p.locator('.ci-match .ci-tick input').all()) await b.check();
+  const before = await state();
+  assert.equal(before.length, 5);
+  const third = p.locator('.ci-match').nth(2);
+  await third.getByRole('button', { name: /^Skip/ }).click();
+  await line.waitFor();
+  /* It is seen where the tap was, between the second and the fourth charge. */
+  await p.waitForFunction(() => document.activeElement?.closest('#match-2'));
+  assert.ok(await inView(p, '.ci-away'));
+  assert.equal(
+    await line.evaluate(e => e.previousElementSibling.id + ' ' + e.nextElementSibling.id),
+    'match-1 match-2',
+  );
+  assert.match(await text(p, '.ci-away'), /^Skipped: .+, page \d Take it in again$/);
+  await shot(p, '50-skipped-line');
+  const again = btn(p, /^Take it in again: /);
+  assert.equal(await again.count(), 2, 'there and in the list at the top');
+  /* The list at the top works too. */
+  await again.nth(0).click();
+  await line.waitFor({ state: 'detached' });
+  await p.waitForFunction(() => document.activeElement?.closest('#match-2'));
+  assert.deepEqual(await state(), before);
+  assert.equal(await text(p, '.ci-foot .foot'), 'Two boxes are left to tick. Show them');
+  /* The one that is skipped first comes back alone. */
+  await third.getByRole('button', { name: /^Skip/ }).click();
+  await p.waitForFunction(() => document.querySelectorAll('.ci-away').length === 1);
+  await p.locator('.ci-match').nth(0).getByRole('button', { name: /^Skip/ }).click();
+  await p.waitForFunction(() => document.querySelectorAll('.ci-away').length === 2);
+  await line.nth(1).getByRole('button').click();
+  await p.waitForFunction(() => document.querySelectorAll('.ci-away').length === 1);
+  assert.deepEqual(await state(), before.slice(1));
+  await confirm(p);
+  await p
+    .getByText(/4 charges added from the pages\. 1 was skipped|added from the pages\. 1 was skipped/)
+    .first()
+    .waitFor();
+  await close(p);
+});
+test('the only charge skipped by mistake in the last step: the main button brings it back as it was', async () => {
+  const p = await open(),
+    main = p.locator('.ci-foot .btn.full'),
+    state = () =>
+      p
+        .locator('.ci-match')
+        .evaluateAll(l =>
+          l.map(e => [e.querySelector('input[type=date]').value, e.querySelector('.ci-tick input').checked]),
+        );
+  await start(p, 'Twice.pdf');
+  await checkAll(p);
+  await p.locator('.ci-match input[type=date]').first().fill('2026-07-15');
+  await p.locator('.ci-match .ci-tick input').first().check();
+  assert.deepEqual(await state(), [['2026-07-15', true]]);
+  await p.locator('.ci-match').getByRole('button', { name: /^Skip/ }).click();
+  await p.waitForFunction(() =>
+    /^Take the last charge in again$/.test(document.querySelector('.ci-foot .btn.full')?.textContent),
+  );
+  assert.match(await text(p, '.ci-error'), /Every charge was skipped, so there is nothing to add\./);
+  await main.click();
+  await p.locator('.ci-match').waitFor();
+  assert.deepEqual(await state(), [['2026-07-15', true]]);
+  assert.equal(await charges(p), 0);
+  await close(p);
+});
+test('the button for the same day comes and goes below the box, so a second tap hits nothing else', async () => {
+  const p = await open(),
+    days = () => p.locator('.ci-match input[type=date]').evaluateAll(l => l.map(e => e.value)),
+    boxes = () => p.locator('.ci-match .ci-tick input').evaluateAll(l => l.map(e => e.checked)),
+    at = async l => {
+      const b = await l.boundingBox();
+      return [b.x + b.width / 2, b.y + b.height / 2];
+    };
+  await start(p, 'Packet.pdf');
+  await checkAll(p);
+  /* The one charge whose day the page prints: its tick makes the button appear. */
+  const last = p.locator('.ci-match').last(),
+    box = last.locator('.ci-tick input');
+  await box.scrollIntoViewIfNeeded();
+  const spot = await at(box),
+    before = await days();
+  await p.touchscreen.tap(...spot);
+  assert.equal(await box.isChecked(), true);
+  assert.deepEqual((await at(box)).map(Math.round), spot.map(Math.round), 'the box stays where it was');
+  await p.touchscreen.tap(...spot);
+  assert.equal(await box.isChecked(), false, 'the second tap takes the tick back');
+  assert.deepEqual((await days()).slice(0, -1), before.slice(0, -1), 'and fills in no day');
+  /* Two taps on the button: no box is ticked by the second one. */
+  await p.locator('.ci-match input[type=date]').first().fill('2026-07-14');
+  const same = p.locator('#match-0').getByRole('button', { name: /^Use the same day for the other/ });
+  await same.scrollIntoViewIfNeeded();
+  const there = await at(same),
+    next = () => at(p.locator('#match-1 h3')),
+    under = await next(),
+    ticks = await boxes();
+  await p.touchscreen.tap(...there);
+  await p.waitForTimeout(150);
+  /* A line as high as the button takes its place. Without it the next charge moved up, and the second tap could skip it. */
+  assert.match(await text(p, '#match-0 .ci-given'), /^The other (charge has|\d+ charges have) the same day\.$/);
+  const moved = (await next())[1] - under[1];
+  assert.ok(Math.abs(moved) < 2, `the next charge moved by ${moved}`);
+  await p.touchscreen.tap(...there);
+  await p.waitForTimeout(150);
+  assert.equal((await days())[1], '2026-07-14');
+  assert.deepEqual(await boxes(), ticks);
+  /* Another day in one of them, and the line is no longer true. */
+  await p.locator('.ci-match input[type=date]').nth(1).fill('2026-07-13');
+  await p.locator('.ci-given').waitFor({ state: 'detached' });
+  await close(p);
+});
+test('a paper without a charge: the main button adds one by hand, and does not lead on to nothing', async () => {
+  const p = await open(),
+    main = p.locator('.ci-foot .btn.full');
+  await start(p, 'No-rows.pdf');
+  await btn(p, /^I checked all of page 1/).click();
+  await p.waitForFunction(() =>
+    /^Add a charge that was missed$/.test(document.querySelector('.ci-foot .btn').textContent),
+  );
+  await shot(p, '51-no-charge');
+  await main.click();
+  await p.waitForFunction(() => document.activeElement?.closest('.ci-row.open'));
+  assert.match(await text(p, '.ci-foot'), /^1 charge, 0 counts/);
+  assert.equal(await p.locator('.ci-error').count(), 0);
+  await close(p);
+});
+test('a page without a charge gets the room that its words leave free, and a page with charges keeps its own', async () => {
+  const p = await open(),
+    room = () =>
+      p.evaluate(() => {
+        const [all, page, side] = ['.ci-split', '.ci-split > .pv', '.ci-side'].map(s => document.querySelector(s));
+        return {
+          share: page.clientHeight / all.clientHeight,
+          page: page.clientHeight,
+          side: side.clientHeight,
+          words: side.scrollHeight,
+        };
+      });
+  await start(p, 'Packet.pdf');
+  const full = await room();
+  assert.ok(Math.abs(full.share - 0.38) < 0.01, JSON.stringify(full));
+  /* Beside charges it keeps its height, also in a wider window, so a row stays under the finger that opens it. */
+  await p.setViewportSize({ width: 600, height: 960 });
+  await btn(p, /^Page 5/).click();
+  const head = p.locator('.ci-row-head').last(),
+    top = async () => Math.round((await head.boundingBox()).y),
+    was = await top();
+  for (let i = 0; i < 2; i++) {
+    await head.click();
+    await p.waitForTimeout(200);
+    assert.equal(await top(), was, 'tap ' + (i + 1));
+  }
+  await p.setViewportSize({ width: 390, height: 844 });
+  await btn(p, /^Page 3/).click();
+  await p.getByText('No charge was found on this page').waitFor();
+  const bare = await room();
+  assert.ok(bare.page > full.page + 40, JSON.stringify([full, bare]));
+  assert.ok(bare.words <= bare.side, 'all of its words are seen');
+  await close(p);
+});
+test('on a narrow phone no word in the name of a charge is cut by the mark or the button beside it', async () => {
+  const p = await open({ size: [320, 568] }),
+    cut = () =>
+      p.locator('.ci-row-head b').evaluateAll(l =>
+        l.flatMap(b => {
+          const t = b.firstChild,
+            r = document.createRange();
+          return [...t.data.matchAll(/\S+/g)]
+            .filter(w => {
+              r.setStart(t, w.index);
+              r.setEnd(t, w.index + w[0].length);
+              return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size > 1;
+            })
+            .map(w => w[0]);
+        }),
+      );
+  await start(p, 'Packet.pdf');
+  for (const n of [5, 2]) {
+    await btn(p, new RegExp('^Page ' + n)).click();
+    await p.locator('.ci-row.open').waitFor();
+    assert.deepEqual(await cut(), [], `page ${n}, to check`);
+  }
+  await btn(p, 'Matches the page').click();
+  await p.locator('.ci-state.checked').waitFor();
+  assert.deepEqual(await cut(), [], 'checked');
   await close(p);
 });
 test('skip: one tap on a closed row, for a whole page and in the last step, and it can come back', async () => {
@@ -921,8 +1729,7 @@ test('two cases in one PDF: a notice that names only the docket of the second ca
   const p = await open(),
     side = () => text(p, '.ci-side'),
     foot = () => text(p, '.ci-foot'),
-    /* The rows of the docket sheet name page 5 too. */
-    goto = (p, name) => p.locator('dialog.ci-dialog').getByRole('button', { name, exact: true });
+    goto = (p, name) => p.locator('.ci-pages').getByRole('button', { name });
   await start(p, 'Packet-two-cases-notice.pdf');
   assert.match(
     await text(p, '.ci-papers'),
@@ -955,10 +1762,71 @@ test('two cases in one PDF: a notice that names only the docket of the second ca
   await checkAll(p);
   await p.locator('.ci-matches').waitFor();
   assert.match(await text(p, '.ci-title'), /^1 charge, /);
+  /* Was “Skip the charges of the other case.” That told a person to skip the only charge that was left. */
   assert.match(
     await text(p, '.ci-final'),
-    /Some of these charges come from the hearing notice on page 5, which is of another case, as the docket sheet on page 3 is\. Skip the charges of the other case\./,
+    /These charges come from the hearing notice on page 5\. The complaint on page 1, which you skipped, is of another case\./,
   );
+  assert.equal(await p.locator('.ci-two').count(), 0);
+  await close(p);
+});
+test('two cases in one PDF: the last step does not put their charges into one case, until one tap says that they stay together', async () => {
+  const p = await open(),
+    add = p.locator('.ci-foot .btn.full'),
+    asked = () => text(p, '.ci-two');
+  await start(p, 'Packet-two-cases.pdf');
+  await checkAll(p);
+  /* The question comes before the charges, so that nobody finishes one that is then skipped. */
+  const foot = () => text(p, '.ci-foot .foot');
+  await p.locator('.ci-two').waitFor();
+  assert.equal(await foot(), 'Answer the question about two cases at the top first. Go there');
+  await btn(p, 'Keep them together in this case').click();
+  assert.equal(await foot(), '7 charges to finish. Show the next');
+  await p.locator('.ci-two').getByRole('button', { name: 'Take that back' }).click();
+  await match(p);
+  assert.match(
+    await asked(),
+    /^These charges are of two cases\. The complaint on pages 1 and 2 has the OTN X 123456-7, and the docket sheet on page 4 has X 765432-1\. Skip those of one case, keep them together in this case, or go back to page 4 and say that it is the same case\./,
+  );
+  assert.doesNotMatch(await text(p, '.ci-narrow'), /Skip the charges of the other case/);
+  /* The tick of the attorney and the button wait for the answer. */
+  await p.locator('.ci-final input[type=checkbox]').nth(0).check();
+  assert.equal(await p.locator('.ci-final input[type=checkbox]').nth(1).isDisabled(), true);
+  assert.equal(await add.isDisabled(), true);
+  assert.match(await text(p, '.ci-foot'), /Answer the question about two cases at the top first\./);
+  await p.locator('.ci-two').scrollIntoViewIfNeeded();
+  await shot(p, '47-two-cases-last-step');
+  assert.equal(await p.locator('.ci-two .ci-num').count(), 2, 'both numbers');
+  await answers(p, '.ci-two');
+  /* The way back to the page. */
+  await btn(p, 'Go back to page 4').click();
+  await p.locator('.ci-split').waitFor();
+  assert.match(await text(p, '.ci-side'), /Page 4 of 5/);
+  assert.match(await text(p, '.ci-side'), /It is the same case: list each charge once/);
+  await btn(p, 'Go on to the charges').click();
+  await p.locator('.ci-two').waitFor();
+  await btn(p, 'Keep them together in this case').click();
+  assert.match(await asked(), /^You said that these charges stay together in this case\. ?Take that back$/);
+  await p.locator('.ci-final').scrollIntoViewIfNeeded();
+  await shot(p, '48-two-cases-together');
+  /* A charge that is skipped now ends the answer. */
+  await btn(p, /^Skip Recklessly/)
+    .first()
+    .click();
+  await p.locator('.ci-two .link', { hasText: 'Keep them together' }).waitFor();
+  assert.equal(await add.isDisabled(), true);
+  await btn(p, 'Keep them together in this case').click();
+  await confirm(p);
+  assert.equal(await charges(p), 7);
+  /* The charge says it after the app was opened anew. */
+  await p.reload();
+  await p.waitForSelector('.line');
+  await p.locator('.line .line-main').first().click();
+  await p
+    .getByText(
+      /The app asked whether the papers are of two cases\. You answered on .+, that their charges stay together/,
+    )
+    .waitFor();
   await close(p);
 });
 test('what a decision changed stands where it is seen, and the focus stays in view, also in a small window with large text', async () => {
@@ -1076,9 +1944,18 @@ test('several lines fit: all are shown, none is chosen, and the day of one row c
   const lines = await p.locator('.ci-match').first().locator('input[type=radio]').count();
   assert.ok(lines > 5, lines + ' lines');
   assert.equal(await p.locator('.ci-match input[type=radio]:checked').count(), 0);
+  /* A choice of lines is marked as a whole when the link leads to it. */
+  await p.locator('.ci-foot .foot .link').tap();
+  await p.waitForFunction(() => document.activeElement?.matches('#line-0 input'));
+  assert.ok(await ringed(p, '#line-0'));
   await p.locator('.ci-match input[type=date]').first().fill('2026-07-15');
   if ((await p.locator('.ci-match input[type=date]').count()) > 1) {
-    await btn(p, /Use the same day for the other/).click();
+    /* It stands in the charge whose day was entered. */
+    await p
+      .locator('#match-0')
+      .getByRole('button', { name: /^Use the same day for the other/ })
+      .click();
+    await p.waitForFunction(() => document.activeElement?.id === 'day-0');
     assert.equal(await p.locator('.ci-match input[type=date]').nth(1).inputValue(), '2026-07-15');
     /* a day that is still to come is refused */
     await p.locator('.ci-match input[type=date]').nth(1).fill('2062-07-15');
@@ -1366,8 +2243,8 @@ test('a row skipped: the page beside the match, the words before and after, and 
   await match(p);
   assert.match(await text(p, '.ci-final'), /no page or charge is missing except the 1 charge skipped above/);
   await confirm(p);
-  /* The message named the counts as charges until December 28, 2026. */
-  await p.getByText('1 charge with 2 counts added from the complaint. 1 was skipped').first().waitFor();
+  /* The message counts as Case does, where each count is a charge of its own. */
+  await p.getByText('2 charges added from the complaint. 1 was skipped').first().waitFor();
   assert.equal(await charges(p), 2);
   await p.waitForFunction(() => document.activeElement?.matches('.screen h1'));
   await close(p);

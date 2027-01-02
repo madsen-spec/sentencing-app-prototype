@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What each rule and each client sentence may say about its own approval. The state comes from its print (versions.js), never from a date for the whole file.
    Nothing is approved now. An approval names one rule, one client sentence, the tests and the engine exactly. If one of them changes, the draft notice comes back for that rule and says what changed.
    A record is honored only with a named attorney and a real day. */

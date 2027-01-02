@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Two ranges for one result where an offer stands beside the charges as filed [A04, A05], and a notice that was given late or at a time nobody knows.
    The ranges are from the matrix, 204 Pa. Code § 303a.6, read by hand. At prior record score 0 an offense gravity score of 9 has 3 to 6 months, 13 has 12 to 18 and 14 has 16 to 22. The theft has 1 to 4 months at score 0 and 4 to 7 at score 3. At score 2 the DUI has 5 to 8.
    The notices are from 23 Pa.C.S. § 6344.3(g), and the hours were counted on a calendar: December 20, 2026 is a Sunday. */
@@ -260,7 +260,7 @@ const SURE = { got: 'yes', written: 'yes', proof: 'yes' },
 test('a notice that was given late stays on the client’s pages, and nobody is told to give it again', async () => {
   const c = worker([LATE]),
     t = await client(c);
-  /* Since the design reviews of December 29, 2026 the client carries no page that calls the notice late: that word is for the lawyer’s pages. */
+  /* Since December 29, 2026 the client carries no page that calls the notice late: that word is for the lawyer’s pages. */
   assert.ok(t.includes(`${GAVE} Go over the notice about your arrest with your lawyer. Keep the proof.`), t);
   assert.doesNotMatch(t, /was late/);
   assert.ok(!t.includes(TELL));

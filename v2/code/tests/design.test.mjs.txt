@@ -1,5 +1,5 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
-/* The first ten fixes from the two design reviews of December 29, 2026, as far as they stand in the model and in the reports. The sheets and the scores of a looked-up charge are in tests/review-ui/70-design.mjs.
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Ten repairs of December 29, 2026 to the way the app shows a case, as far as they stand in the model and in the reports. The sheets and the scores of a looked-up charge are in tests/review-ui/70-design.mjs.
    The figures were worked out by hand from the printed matrix. Prior record score 1: aggravated assault, OGS 18, 48 to 60 months, 20 years; second DUI at the highest rate, OGS 9, 5 years; retail theft over $1,000, 7 years. Simple assault, M-2, 2 years, at score 2: OGS 7 gives 2 to 5 months, OGS 10 gives 7 to 10. */
 import { M, assert, byCite, charge, caseOf, done, pages, server, test } from './review/kit.mjs';
 import { isBlank, sameEntries } from '../src/app/draft.js';

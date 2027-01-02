@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 19 [D13, D15, U01, U02, U04, U05]. How old this copy is, which changes in the law have passed since, the days that decide which law applies, and a copy whose parts do not fit.
    Every day here comes from an act or an order, not from the app: 204 Pa. Code § 303a.2(a)(3) (January 1, 2024); Act 18 of 2026 (December 26, 2026); Order No. 564 of August 3, 2026 (January 1, 2027); Act 87 of 2026 (January 20, 2027); Act 84 of 2026 (April 20, 2027); 12 C.F.R. § 314.1(b)(2) (October 1, 2027); Act 36 of 2026 (November 20, 2027). The rules were checked on December 23, 2026.
    DIST=dist-web adds the look for a newer copy. Those tests have a server of their own, which goes away, never answers or answers with a fault. Only Chromium keeps the app for use without a connection here: this build of WebKit has no service worker. */
@@ -14,9 +14,10 @@ const CHILD = 1189, // § 6301(a)(1)(ii), a course of conduct of a sexual nature
   BANK = 595,
   UNKNOWN = { offense: '2026-11-02', hearing: '2027-10-01' },
   KINDS = { short: 'Short report', full: 'Full report', client: 'Client summary' },
-  /* Six changes after the check, with the words that the app has for each. The first three lie inside 60 days. */
+  /* Six changes after the check, with the words that the app has for each. The first three lie inside 60 days.
+     Act 18 of 2026 starts on a Saturday or on the Monday after it. Which of the two is not settled, so the app names both days. */
   PASSED = [
-    ['2026-12-26', 'December 26, 2026', 'Police animals of the Office of Attorney General'],
+    ['2026-12-26', 'December 26 or December 28, 2026', 'Police animals of the Office of Attorney General'],
     ['2027-01-01', 'January 1, 2027', 'What the court must ask before a plea'],
     ['2027-01-20', 'January 20, 2027', 'Reports of child sexual abuse material and hazing'],
     ['2027-04-20', 'April 20, 2027', 'Child Victim Recovery Fee after a conviction'],

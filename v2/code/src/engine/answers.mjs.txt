@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What an answer in the app does to a rule that waits for it. A rule names its question in metBy, and the entry here reads the answer from the charge, the case or the person.
  *
  * Each entry returns { answer, why, cite, needs }:
@@ -56,6 +56,20 @@ export const ANSWERS = {
           text: 'A saved court ruling counts more earlier convictions than the answers entered here allow. Until someone settles which is right, no result under § 9718.2 is shown.',
           duration: 'Held back',
           held: true,
+        },
+      };
+    /* The same while it is disputed whether an earlier conviction came from a separate criminal transaction. */
+    if (h.dispute && !h.can.length)
+      return {
+        answer: 'open',
+        status: 'review',
+        needs: 'the court decides which earlier convictions came from separate criminal transactions',
+        say: {
+          title: 'Repeat sexual offender: held back until a dispute is resolved',
+          text: 'It is disputed whether an earlier conviction came from a separate criminal transaction. Until the court decides that, no result under § 9718.2 is shown.',
+          duration: 'Held back',
+          held: true,
+          dispute: true,
         },
       };
     return h.can.length === 1 && !h.can[0]

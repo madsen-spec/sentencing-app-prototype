@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the tests of several papers in one PDF share: small made-up documents, the original readings, and a job whose reader gives them back. */
 import fs from 'node:fs';
 import * as P from '../src/app/intake/papers.mjs';
@@ -117,6 +117,8 @@ export const start = async (x, printed = null) => {
   await job.add([new File([fs.readFileSync('tests/fixtures/complaint/Packet.pdf')], 'Packet.pdf')], 'file');
   for (let i = 0; i < 100 && job.s.items.some(y => y.state !== 'ready'); i++) await new Promise(r => setTimeout(r, 5));
   await job.read();
+  /* Every page was opened, as on the screen (PageView.jsx). */
+  x.pages.forEach(p => job.drawn(p.page));
   return { job, asked, at: id => job.s.review.entries.find(e => e.id === id) };
 };
 export const settle = job => {

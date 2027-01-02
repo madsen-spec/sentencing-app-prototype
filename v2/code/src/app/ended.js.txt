@@ -1,9 +1,9 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* How the counts of a case ended, in words: under the title of every report, beside the totals, and on the client's sheet. The client's sentences are in content/plain.json under "counts". */
 import plain from '../../content/plain.json';
 import { cap, chargesOf, fullName } from './model.js';
 import { stateOf } from './counts.js';
-import { isClosed, isEarly, isOdd } from './currency.js';
+import { isAfter, isClosed, isEarly, isOdd, isUnfit, isWaiting, lacksLaw } from './currency.js';
 import { NEITHER, addsNone, heldBy, isHeld } from './misfit.js';
 
 const HOW = ['withdrawn', 'acquitted', 'merged', 'unknown'],
@@ -19,9 +19,15 @@ const groups = v => HOW.map(how => [how, v.views.filter(x => x.outcome === how)]
       ['unknown', l.filter(x => !x.row.none && x.both)],
       ['open', l.filter(x => !x.row.none && !x.both)],
       ['without', l.filter(x => x.row.none)],
+    ].filter(g => g[1].length),
+  /* The merged charges by what is listed for them. Nothing is, while the day of the offense keeps the law from being read. */
+  byLaw = l =>
+    [
+      ['merged', l.filter(x => !lacksLaw(x))],
+      ['mergedOut', l.filter(lacksLaw)],
     ].filter(g => g[1].length);
 const and = l => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`);
-/* For the lawyer: one entry for each charge that ended without a conviction, one for all that merged, and one for all whose outcome is not known, or two where some of those have no figures. An ordinary conviction says nothing. */
+/* For the lawyer: one entry for each charge that ended without a conviction, one for all that merged, or two where nothing can be listed for some of them, and one for all whose outcome is not known, or two where some of those have no figures. An ordinary conviction says nothing. */
 export const endedLines = v =>
   groups(v).flatMap(([how, l]) => {
     const many = l.length > 1,
@@ -34,7 +40,19 @@ export const endedLines = v =>
         ].join(' '),
       });
     if (how === 'merged')
-      return line(l, `${many ? 'They add no sentence. Their' : 'It adds no sentence. Its'} other consequences stay.`);
+      return byLaw(l).map(([key, l]) => {
+        const many = l.length > 1;
+        return line(
+          l,
+          `${many ? 'They add no sentence. Their' : 'It adds no sentence. Its'} other consequences ${
+            key === 'merged'
+              ? 'stay'
+              : l.every(isOdd)
+              ? `are not listed until ${many ? 'their days are' : 'its day is'} corrected`
+              : 'are not listed, because of the day of the offense'
+          }.`,
+        );
+      });
     if (how === 'unknown')
       return byTotals(l).map(([key, l]) => {
         const many = l.length > 1,
@@ -74,7 +92,7 @@ export const endedForClient = v =>
   groups(v).flatMap(([how, l]) => {
     const ids = l.map(x => x.id);
     return [
-      ...(how === 'unknown' ? byTotals(l) : [[how, l]]).map(([key, l]) =>
+      ...(how === 'unknown' ? byTotals(l) : how === 'merged' ? byLaw(l) : [[how, l]]).map(([key, l]) =>
         say(
           plain.counts[key],
           l.map(x => x.id),
@@ -93,6 +111,8 @@ export function outOfTotals(v) {
       why:
         x.outcome && x.outcome !== 'unknown' && x.outcome !== 'own'
           ? stateOf(x.outcome)
+          : isWaiting(x)
+          ? 'a choice about it is open'
           : x.row.none
           ? isHeld(x)
             ? `held back, because its line ${
@@ -100,12 +120,19 @@ export function outOfTotals(v) {
                   number: 'and the entered history do not match',
                   level: 'and the alcohol level entered do not match',
                   both: `matches ${NEITHER}`,
+                  passenger: 'and the answer about a passenger under 18 do not match',
+                  several: 'and more than one of the entries do not match',
                 }[heldBy(x)]
               }`
             : isEarly(x)
             ? 'its offense date is still to come'
+            : isAfter(x)
+            ? /* As short as it can be, because the first page of a report has it in a narrow column. */
+              `offense date after ${x.row.none.behind}`
             : isOdd(x)
             ? 'its offense date is not a day on the calendar'
+            : isUnfit(x)
+            ? 'no offense date fits its figures'
             : x.row.none.closed
             ? 'not calculated for the day of the offense'
             : 'no crime on the facts entered'
@@ -127,7 +154,8 @@ const EVERY = [
   ...'three four five six seven eight nine'.split(' ').map(n => `all ${n} charges`),
 ];
 export function scopeLine(v) {
-  const gap = v.live.filter(x => isClosed(x) && !addsNone(x, v.live)),
+  /* A figure that waits for a choice says so in its own place, and no total leaves such a charge out. */
+  const gap = v.live.filter(x => isClosed(x) && !isWaiting(x) && !addsNone(x, v.live)),
     on = v.live.filter(x => !x.row.none && x.counted),
     n = v.live.length,
     names = l => chargesOf(l.map(x => x.id));
@@ -163,6 +191,8 @@ export function apartForClient(v) {
           ? 'each'
           : t.part
           ? 'part'
+          : t.confirm
+          ? 'confirm'
           : t.open
           ? 'both'
           : 'one',

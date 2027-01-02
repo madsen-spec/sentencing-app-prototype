@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What an acquittal on one count leaves of another. The count that is left keeps the figures it has alone. Whether the first verdict closes it is a question for the attorney, so nothing here answers it either way.
    Read December 25, 2026: Commonwealth v. Jones, 2026 PA Super 283 (Dec. 24, 2026), slip op. 7–9 (a claim first raised after sentence is waived), 14 (the defense agreed to separate trials), 10 and 15–18 (in the alternative, the verdict under § 6106 had not necessarily decided possession). */
 import { outcomeOf, isOut } from './counts.js';

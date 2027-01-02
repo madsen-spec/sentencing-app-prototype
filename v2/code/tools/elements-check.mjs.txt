@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Checks every breakdown of an offense against the text of its statute (statutes/): each quote has to stand there word for word, in the place that the line names, and each subsection that a charge line names needs a breakdown.
    usage: node tools/elements-check.mjs [folder or file of breakdowns]   content/elements when none is named */
 import fs from 'node:fs';

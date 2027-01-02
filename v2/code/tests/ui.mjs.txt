@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The app in real browser engines: WebKit (iPhone, iPad) and Chromium (Android). Needs a fresh `npm run build`.
    usage: node tests/ui.mjs [webkit|chromium] [only-regex]   With no engine, both run side by side. PAGES=2 opens fewer pages at a time, for a busy computer.
    DIST=dist-web runs it on the public test version (npm run build:web), with the tests of its line at the top and of the browser's Back.
@@ -9,7 +9,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { ends, openScore, showAll, unfold, unfoldSheet } from './review-ui/kit.mjs';
+import { ends, onDay, openScore, showAll, unfold, unfoldSheet } from './review-ui/kit.mjs';
 const eng = process.argv[2],
   only = new RegExp(process.argv[3] || '.');
 if (!eng) {
@@ -167,10 +167,12 @@ const pdf = async (p, label) => {
   await p.waitForSelector('.sheet', { state: 'detached' });
   return f;
 };
-/* The case score of a case with more than one charge: the sheet names the charges it reaches, then takes a yes. */
+/* The case score of a case with more than one charge. The first one applies at once. For another one the sheet names the charges it reaches, then takes a yes. */
 const score = async (p, n) => {
   await openScore(p);
+  const first = !(await p.locator('.prs [aria-checked=true]').count());
   await p.locator('.prs button').nth(n).click();
+  if (first) return;
   await p.locator('.sheet .btn', { hasText: /^Change \d+ charges/ }).click();
   await p.waitForSelector('.sheet', { state: 'detached' });
 };
@@ -671,6 +673,7 @@ test('the three PDFs are made and named', async () => {
   await add(p, 'dui 2nd offense highest');
   await tab(p, 'Case');
   await p.fill('input[type=text]', 'Sample/B');
+  await onDay(p); // the client summary waits for a day of the offense
   for (const [label, file] of [
     ['Short report', 'Short-report'],
     ['Full report', 'Full-report'],
@@ -1012,6 +1015,8 @@ test('every guide page opens, and links go only to official pages, each in a tab
       continue;
     }
     for (const [h, rel, target] of await p.$$eval('.sheet a', a => a.map(x => [x.href, x.rel, x.target]))) {
+      /* The way back to the page about the test version, in the sheet about this copy. It belongs to the same site and stays in its tab. */
+      if (WEB && h === new URL(FRONT, url + '/').href) continue;
       hosts.add(new URL(h).host);
       assert.match(rel, /noopener/);
       assert.equal(target, '_blank');
@@ -1177,14 +1182,14 @@ if (WEB) {
             const at = x => document.querySelector(x).getBoundingClientRect();
             return at(s).top - at('.tops').bottom;
           }, s),
-        onTop = () =>
-          p.evaluate(() => {
-            const r = document.querySelector('.strip a').getBoundingClientRect();
-            return !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('.strip a');
-          }),
-        fine = async name => {
+        onTop = link =>
+          p.evaluate(link => {
+            const r = document.querySelector(link).getBoundingClientRect();
+            return !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest(link);
+          }, link),
+        fine = async (name, link = '.strip a') => {
           assert.deepEqual(await hidden(), [], size + ', ' + name);
-          assert.ok(await onTop(), size + ', ' + name + ': the link is covered');
+          assert.ok(await onTop(link), size + ', ' + name + ': the link is covered');
         };
       assert.equal(
         (await text(p, '.strip')).replace(/\s+/g, ' ').trim(),
@@ -1208,7 +1213,14 @@ if (WEB) {
       await add(p, 'burglary');
       await tab(p, 'Case');
       await court(p);
-      await fine('Court view');
+      /* In Court view one line says what this version is and how old it is, and its Details lead to the page about the test. */
+      assert.match(await text(p, '.ages p'), /^Test version\. Not approved by an attorney\. (?:Sources|One|\d+) /);
+      assert.equal(await p.locator('.strip').count(), 0);
+      await fine('Court view', '.ages .link');
+      await p.locator('.ages .link').click();
+      assert.equal(await p.locator('.sheet a', { hasText: 'About this test' }).getAttribute('href'), FRONT);
+      assert.deepEqual(await hidden(), [], size + ', the details of the line');
+      await shut(p);
       await p.keyboard.press('Escape');
       await p.waitForSelector('.court', { state: 'detached' });
       await p.locator('[data-id=about]').click();
@@ -1645,6 +1657,12 @@ function audit(big) {
     const five = e.closest('.prs');
     if (five && r.right > five.getBoundingClientRect().right + 1) out.push('a range outside its row: ' + id(e));
   }
+  const pen = document.createElement('canvas').getContext('2d'),
+    wide = (t, e) => {
+      const s = getComputedStyle(e);
+      pen.font = [s.fontStyle, s.fontWeight, s.fontSize, s.fontFamily].join(' ');
+      return pen.measureText(t).width + (parseFloat(s.letterSpacing) || 0) * t.length;
+    };
   /* No line ends with a dot that belongs to the next one, no date is split between its month, its day and its year, and no number is cut from its unit. */
   for (const e of all)
     for (const n of e.childNodes)
@@ -1676,12 +1694,19 @@ function audit(big) {
           if (m[0] === '·') {
             if (line(end + 1, end + 2).top > line(at, at + 1).bottom - 2)
               out.push('a dot left at the end of a line: ' + id(e));
-          } else if (line(end - 4, end).top > line(at, at + 3).bottom - 2) {
+            /* The last digit, not the year as a whole: a year that is cut in the middle still begins on the first line. */
+          } else if (line(end - 1, end).top > line(at, at + 3).bottom - 2) {
             /* On a phone in double type a date can be wider than its column. There it may break, and only before its year. At 390 points it was cut inside the year until the repair of December 27, 2026. */
             const tight = innerWidth / parseFloat(getComputedStyle(de).fontSize) <= 12.5,
               day = line(end - 6, end - 5).top < line(at, at + 3).bottom - 2,
-              year = line(end - 4, end - 3).top === line(end - 1, end).top;
-            if (!tight || !day || !year) out.push('a date over two lines: ' + id(e));
+              year = line(end - 4, end - 3).top === line(end - 1, end).top,
+              /* A line of a charge on Case stands between its number and its bin, so a date such as “December 22, 2025” can be wider than it in any type, at 320 points for one. Since December 30, 2026 such a line names days like that one. So there a date may break too where it is wider than its line, and between its month and its day only where these two are wider as well. What is measured is the type itself, so a date that would fit still has to stay whole. */
+              row = e.closest('.mini > span'),
+              over = t => !!row && wide(t, e) > row.getBoundingClientRect().width - 1,
+              [, month, num] = /^(\S+)\s(\d+)/.exec(m[0]),
+              one = (a, b) => line(a, a + 1).top === line(b - 1, b).top,
+              late = over(`${month} ${num},`) && one(at, at + month.length) && one(at + month.length + 1, end);
+            if (!year || !((day && (tight || over(m[0]))) || late)) out.push('a date over two lines: ' + id(e));
           }
         }
   /* At the normal text size no word breaks over two lines, a range breaks only after its dash, and the arrow of a link stays with its last word. */
@@ -1849,6 +1874,16 @@ test('screens: the checks themselves catch planted faults', async () => {
   for (const [html, want] of [
     ['<p style="width:9em">Aggravated · intimidation</p>', /a dot left at the end of a line/],
     ['<p style="width:6em">Offenses from January 1, 2024</p>', /a date over two lines/],
+    /* In the line of a charge: a date that would fit, one that breaks inside its year, and one that breaks inside its day. */
+    ['<p class="mini"><span style="width:13em">Offenses from December 22, 2025</span></p>', /a date over two lines/],
+    [
+      '<p class="mini"><span style="width:8em">Offenses from December&nbsp;22,&nbsp;2025</span></p>',
+      /a date over two lines/,
+    ],
+    [
+      '<p class="mini"><span style="width:6em">Offenses from December&nbsp;22, 2025</span></p>',
+      /a date over two lines/,
+    ],
     ['<p style="width:10em;text-wrap:wrap">Probation for 12 months</p>', /a number cut from its unit/],
     ['<p style="width:11em;text-wrap:wrap">Suspended for a 90-month term</p>', /a number cut from its unit/],
     [
@@ -1868,6 +1903,18 @@ test('screens: the checks themselves catch planted faults', async () => {
       document.querySelector('.screen').append(d);
     }, html);
     assert.match((await run()).join('|'), want, html);
+    await p.evaluate(() => document.querySelector('#planted').remove());
+  }
+  /* A line that is narrower than the date, or than its month and day, leaves it no other way. */
+  for (const width of ['8em', '6em']) {
+    await p.evaluate(w => {
+      const d = document.createElement('p');
+      d.id = 'planted';
+      d.className = 'mini';
+      d.innerHTML = `<span style="width:${w}">Offenses from December 22, 2025</span>`;
+      document.querySelector('.screen').append(d);
+    }, width);
+    assert.doesNotMatch((await run()).join('|'), /over two lines/, width);
     await p.evaluate(() => document.querySelector('#planted').remove());
   }
   await p.evaluate(() => {

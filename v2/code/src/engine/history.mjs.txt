@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What the entered facts say about earlier convictions, for the statutes that raise a sentence because of them.
  *
  * history = {
@@ -15,6 +15,7 @@
  *            released: '' | 'YYYY-MM-DD',     the day of release
  *            strike: '' | 'yes' | 'no',       was that case itself sentenced under § 9714(a)(1)?
  *            event: '' | 'A' | 'B' …,         which criminal transaction it came from; the same letter means the same one
+ *            disputed: '' | 'yes' | 'no',     is it disputed whether it came from a separate criminal transaction? A yes goes before the letter. A missing one reads as not answered
  *            admitted: '' | 'yes' | 'no' }],  whether the person admits it. This is noted beside the proof and never takes its place (admissionNotes)
  *   notice: { violent: '' | 'yes' | 'no', sexual: … },          has the Commonwealth given notice that it will proceed under the statute?
  *   ruling: { violent: '' | 'none' | 'one' | 'two', sexual: … } what the sentencing court has decided, if it has
@@ -25,6 +26,7 @@
  *
  * A blank is never read as “no.” The answer is the set of outcomes the facts still allow: 0, 1 or 2 (two or more) earlier convictions that count.
  * A ruling does not override an answer that contradicts it. Then can is empty and conflict is true, and nothing that turns on earlier convictions is worked out until someone settles which of the two is right.
+ * Where it is disputed whether an earlier conviction came from a separate criminal transaction, and the number of convictions that count turns on it, can is empty too and dispute says what each end of it would bring (priors).
  * The prior record score is not read here. It counts other things in another way, so it proves nothing under these statutes.
  */
 import { SAYS } from './accepted.mjs';
@@ -67,12 +69,11 @@ const ORDER = [
     sentenced: 'sentence',
     released: 'release',
   },
-  /* A day that is no longer asked for stays in the saved case, where nobody sees it (Answers.jsx). The entries of a DUI matter come here without those (dui-priors.mjs). */
-  seen = (x, k) =>
-    isDay(x[k]) &&
-    !(x.how === 'merged' && /^(?:sentenced|released)$/.test(k)) &&
-    !(k === 'released' && x.confined !== 'yes') &&
-    !(k === 'completed' && x.what === 'h1');
+  seen = (x, k) => isDay(x[k]) && asksDay(x, k) && !(k === 'completed' && x.what === 'h1');
+/* Whether the form still asks for this day. One that it no longer asks for stays in the saved case, where nobody sees it (Answers.jsx). The entries of a DUI matter come here without those (dui-priors.mjs). */
+export function asksDay(x, k) {
+  return !(x.how === 'merged' && /^(?:sentenced|released)$/.test(k)) && !(k === 'released' && x.confined !== 'yes');
+}
 function inTurn(x) {
   const bad = ORDER.filter(([a, b]) => seen(x, a) && seen(x, b) && x[b] < x[a]);
   if (!bad.length) return x;
@@ -105,6 +106,7 @@ export const KINDS = {
 const CONFINED = 'whether the person was confined on each earlier sentence, and the day of release',
   RELEASED = 'the day of release from each earlier sentence',
   APART = 'whether the earlier convictions came from separate criminal transactions',
+  IN_DISPUTE = 'whether an earlier conviction came from a separate criminal transaction, which is disputed',
   WHICH = 'which charge the court’s ruling covers',
   TOO_SOON = 'whether an earlier conviction counts when the next offense came before release from its sentence';
 export function counts(x, offenseDate) {
@@ -178,7 +180,21 @@ function inOrder(first, second, kind, offenseDate) {
   return missing.length ? { answer: 'open', missing } : { answer: 'yes' };
 }
 
-/* What the answer and the entries say by themselves, whatever the court has ruled. */
+const doubted = (a, b) => a.disputed === 'yes' || b.disputed === 'yes';
+/* Whether all of these pairs can turn out to be one transaction each, if the dispute ends that way. Each needs a disputed conviction in it. Two convictions that nobody disputes keep their letters, so a disputed one cannot bring them together. */
+function canJoin(pairs) {
+  if (!pairs.every(p => p.doubt)) return false;
+  const groups = [];
+  pairs.forEach(({ of }) => {
+    const met = groups.filter(g => of.some(x => g.has(x))),
+      all = new Set([...of, ...met.flatMap(g => [...g])]);
+    met.forEach(g => groups.splice(groups.indexOf(g), 1));
+    groups.push(all);
+  });
+  return groups.every(g => new Set([...g].filter(x => x.disputed !== 'yes' && x.event).map(x => x.event)).size < 2);
+}
+/* What the answer and the entries say by themselves, whatever the court has ruled.
+ * dispute: where it is disputed whether a conviction came from a separate transaction, and the answer turns on it: { who, many, apart, joined }. who: the convictions in dispute, by their numbers in the list. apart: the outcomes if each came from a transaction of its own. joined: the outcomes if they did not. can then holds both. */
 export function entered(history, kind, offenseDate = '') {
   const h = history || {},
     said = h[kind] || '';
@@ -206,26 +222,47 @@ export function entered(history, kind, offenseDate = '') {
     pairs = [...yes, ...may]
       .flatMap((a, _, all) =>
         all
-          .filter(b => b !== a && !(a.event && a.event === b.event))
+          .filter(b => b !== a && (doubted(a, b) || !(a.event && a.event === b.event)))
           .map(b => {
-            const order = inOrder(a, b, kind, offenseDate);
+            const order = inOrder(a, b, kind, offenseDate),
+              /* If the dispute ends that way, the two are apart whatever their letters say. */
+              doubt = doubted(a, b),
+              apart = doubt || (!!a.event && !!b.event);
             return {
               ...order,
-              sure: yes.includes(a) && yes.includes(b) && order.answer === 'yes' && !!a.event && !!b.event,
-              gaps: [...(a.event && b.event ? [] : [APART]), ...(order.missing || [])],
+              of: [a, b],
+              doubt,
+              sure: yes.includes(a) && yes.includes(b) && order.answer === 'yes' && apart,
+              gaps: [...(apart ? [] : [APART]), ...(order.missing || [])],
             };
           }),
       )
       .filter(p => p.answer !== 'no'),
-    two = pairs.some(p => p.sure) ? 'yes' : pairs.length ? 'open' : 'no';
+    two = pairs.some(p => p.sure) ? 'yes' : pairs.length ? 'open' : 'no',
+    /* The least that the same pairs come to if the dispute ends the other way. */
+    least = canJoin(pairs) ? 'no' : two === 'yes' && canJoin(pairs.filter(p => p.sure)) ? 'open' : two;
+  const disputed = list
+    .map((x, i) => ({ x, n: i + 1 }))
+    .filter(({ x }) => x.disputed === 'yes' && pairs.some(p => p.of.includes(x)));
+  if (least !== two) missing.add(IN_DISPUTE);
   if (two === 'open') pairs.reduce((a, b) => (b.gaps.length < a.gaps.length ? b : a)).gaps.forEach(m => missing.add(m));
-  const can = [];
-  if (!yes.length) can.push(0);
-  if (yes.length + may.length && two !== 'yes') can.push(1);
-  if (two !== 'no') can.push(2);
+  const outcomes = two => [
+      ...(yes.length ? [] : [0]),
+      ...(yes.length + may.length && two !== 'yes' ? [1] : []),
+      ...(two !== 'no' ? [2] : []),
+    ],
+    can = [...new Set([...outcomes(least), ...outcomes(two)])].sort();
   return {
     can,
     known: can.length === 1,
+    ...(least !== two && {
+      dispute: {
+        who: `earlier conviction${disputed.length > 1 ? 's' : ''} ${listed(disputed.map(numbered))}`,
+        many: disputed.length > 1,
+        apart: outcomes(two),
+        joined: outcomes(least),
+      },
+    }),
     said,
     missing: [...missing],
     left: read.filter(r => r.answer === 'no').map(r => ({ id: r.x.id, why: r.why })),
@@ -233,19 +270,21 @@ export function entered(history, kind, offenseDate = '') {
 }
 /* The same with the ruling. It speaks for the counts it was made on and for no other: of two offenses with a conviction between them, only the later one followed it.
  * The answer that there is no earlier conviction at all is about the person, so a ruling that counts one contradicts it on every count.
- * most: the most that the answer and the entries leave possible, where the ruling counts more. A ruling that counts fewer is no conflict, because the court can leave out a conviction that the entries would allow. */
+ * most: the most that the answer and the entries leave possible, where the ruling counts more. A ruling that counts fewer is no conflict, because the court can leave out a conviction that the entries would allow.
+ * A dispute about separate transactions that the answer turns on holds every result back. The judge decides it, so a ruling that speaks for this count ends it here. */
 export function priors(history, kind, offenseDate = '') {
   const h = history || {},
     ruled = (h.ruling && h.ruling[kind]) || '',
     n = numberRuled(ruled),
     scope = (h.scope && h.scope[kind]) || 'yes',
     facts = entered(h, kind, offenseDate),
-    most = Math.max(...facts.can);
-  if (n === null) return facts;
+    most = Math.max(...facts.can),
+    open = facts.dispute ? { ...facts, can: [], known: false } : facts;
+  if (n === null) return open;
   if (scope === 'none' || (n > most && (scope === 'yes' || facts.said === 'none')))
     return { can: [], known: false, missing: [], left: facts.left, said: facts.said, ruled, conflict: true, most };
-  if (scope === 'no') return facts;
-  if (scope === 'open') return { ...facts, missing: [...facts.missing, WHICH] };
+  if (scope === 'no') return open;
+  if (scope === 'open') return { ...open, missing: [...open.missing, WHICH] };
   return { can: [n], known: true, missing: [], left: [], said: facts.said, ruled };
 }
 /* What the person says to each earlier conviction that can count, in words. It moves no figure: the court decides on the complete record, by a preponderance of the evidence, and an answer noted here does not say which facts the person meant.
@@ -259,7 +298,9 @@ const DAY = t =>
       day: 'numeric',
       timeZone: 'UTC',
     }),
-  listed = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
+  listed = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]),
+  /* An earlier conviction by its number in the list and its day. */
+  numbered = ({ x, n }) => n + (x.convicted ? ` (${DAY(x.convicted)})` : '');
 export function admissionNotes(history, kind, offenseDate = '', each = false) {
   const h = history || {};
   if (h[kind] !== 'some' || numberRuled(h.ruling && h.ruling[kind]) !== null) return [];
@@ -286,9 +327,7 @@ export function admissionNotes(history, kind, offenseDate = '', each = false) {
       return {
         said,
         ids: l.map(({ x }) => x.id),
-        text: `Earlier conviction${many ? 's' : ''} ${listed(
-          l.map(({ x, n }) => n + (x.convicted ? ` (${DAY(x.convicted)})` : '')),
-        )}: ${own}`,
+        text: `Earlier conviction${many ? 's' : ''} ${listed(l.map(numbered))}: ${own}`,
         own: own.charAt(0).toUpperCase() + own.slice(1),
         cite: kind === 'sexual' ? '42 Pa.C.S. § 9718.2(c)' : '42 Pa.C.S. § 9714(d)',
       };

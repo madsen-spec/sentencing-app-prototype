@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* A05 and A03 of the accepted decisions, on the screens. A score of its own asks for its reason right where it stands, the reason goes with it, and what has to be checked before a figure is used stands beside that figure.
    At a score of 2: the firearm charge is OGS 18, 60-72 months at 2, 36-48 at 0 and 48-60 at 1. */
 import { demo, seed, kept, charge, AGG, DUI, RETAIL } from './kit.mjs';
@@ -179,6 +179,18 @@ export default ({ test, open, tab, close, assert }) => {
     const p = await start(demo({ prs: '0', charges: [charge('a1', FIRST)], history: { dui: 'none', list: [] } }));
     await detail(p, 0);
     assert.doesNotMatch(await said(p, '.detail'), /is the filed description/);
+    await close(p);
+  });
+  test('the closed row with the five scores begins a new sentence after a range that ends as one', async () => {
+    /* A first offense at the highest rate: 72 hours are the least and the most of the range at a score of 0, so both ranges beside it are none, each with its reason. */
+    const p = await start(demo({ prs: '0', charges: [charge('a1', FIRST, { offenseDate: '2026-03-01' })] }));
+    await detail(p, 0);
+    const row = await said(p, '.detail [data-part=scores] .fold');
+    assert.match(
+      row,
+      /With this score, mitigated none\. The mandatory minimum is the lowest sentence allowed\. Aggravated none/,
+    );
+    assert.doesNotMatch(row, /\.,/);
     await close(p);
   });
 };

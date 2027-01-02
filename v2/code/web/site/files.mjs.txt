@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What each part of the code is for. tools/site.mjs prints this beside the files, and stops if a file is not named here. */
 export default [
   [
@@ -9,7 +9,7 @@ export default [
         'src/app/model.js',
         'What a screen or a report says about a charge, a case and an offer. Everything shown comes through here.',
       ],
-      ['src/app/counts.js', 'The number a charge was filed under, and how the charge ended.'],
+      ['src/app/counts.js', 'The number a charge was filed under, what a paper calls it, and how the charge ended.'],
       [
         'src/app/side.js',
         'What the other counts of a case tell the page of one charge, so that the page says what the case says.',
@@ -21,7 +21,7 @@ export default [
       ],
       [
         'src/app/misfit.js',
-        'A DUI charge that does not fit the entered history or alcohol level. It has no figure until the lawyer settles it.',
+        'A DUI charge that does not fit the entered history, the alcohol level or the answer about a passenger under 18. It has no figure until the lawyer settles it.',
       ],
       [
         'src/app/retail.js',
@@ -76,6 +76,10 @@ export default [
         'The words for two versions that wait for a choice, and for a saved count that this version cannot calculate.',
       ],
       [
+        'src/app/choice.js',
+        'What waits while two windows gave one thing two values: every figure that the two would bring differently, with the words in its place.',
+      ],
+      [
         'src/app/draft.js',
         'Whether a sheet holds entries that Save would keep, so that closing it asks before they are lost.',
       ],
@@ -92,6 +96,10 @@ export default [
       ],
       ['src/app/duties.js', 'The notices that can be due now, in words for the screen, the reports and the client.'],
       ['src/app/hearing.js', 'The day of the plea hearing, and the version of Pa.R.Crim.P. 590 it brings.'],
+      [
+        'src/app/reminders.js',
+        'The dates that the intake form named. They wait for a person, and no deadline is counted from them.',
+      ],
       ['src/app/checks.js', 'What has been gone over in court, and when a check comes off again.'],
       ['src/app/outcome.js', 'What the app worked out for one charge, as data without wording.'],
       ['src/app/versions.js', 'Whether a recorded approval still fits this copy of the app. Nothing is approved now.'],
@@ -136,8 +144,12 @@ export default [
       ['src/app/screens/About.jsx', 'The questions about the defendant.'],
       ['src/app/screens/Answers.jsx', 'Dates, earlier convictions and the other answers that a rule waits for.'],
       ['src/app/screens/DoFirst.jsx', 'What has to be done before any conviction, with its deadline.'],
+      ['src/app/screens/Reminders.jsx', 'The dates from the interview, each with the question whether it is right.'],
       ['src/app/screens/PleaSheet.jsx', 'The plea hearing and the terms of the agreement.'],
-      ['src/app/screens/Score.jsx', 'Which charges a new prior record score would change, before it is taken.'],
+      [
+        'src/app/screens/Score.jsx',
+        'Which charges a new prior record score would change, before it is taken, and the Undo beside the scores.',
+      ],
       ['src/app/screens/Kept.jsx', 'Keep, Clear and erase, and what is said when the store fails.'],
       [
         'src/app/screens/Settle.jsx',
@@ -145,8 +157,12 @@ export default [
       ],
       ['src/app/screens/Export.jsx', 'The preview before a PDF is saved or shared.'],
       ['src/app/screens/Compare.jsx', 'An offer beside the original charges.'],
+      ['src/app/screens/Moves.jsx', 'The main figures that an offer moves, as charged and with the offer.'],
       ['src/app/screens/Court.jsx', 'The large-type view for court.'],
-      ['src/app/screens/Rows.jsx', 'The rows of a case while charges are taken out, each with its Undo.'],
+      [
+        'src/app/screens/Rows.jsx',
+        'The rows of a case while charges are taken out, with the Undo and, in an offer, the figures that move.',
+      ],
       ['src/app/screens/Matrix.jsx', 'The sentencing matrix.'],
       [
         'src/app/screens/RiskFacts.jsx',
@@ -182,7 +198,14 @@ export default [
       ['src/app/intake/Edges.jsx', 'The four edges of the paper in a photo, and how to move them.'],
       ['src/app/intake/PageView.jsx', 'A page as a picture, with a mark on the place that is being checked.'],
       ['src/app/intake/Check.jsx', 'Each row that was read beside its page, to be confirmed or corrected.'],
-      ['src/app/intake/Match.jsx', 'The line of the listing for each row, picked by a person, and the one transfer.'],
+      [
+        'src/app/intake/Match.jsx',
+        'The line of the listing for each row, picked or confirmed by a person, and the one transfer.',
+      ],
+      [
+        'src/app/intake/Lacks.jsx',
+        'What each charge still needs on the last step, with a button that leads to the very field.',
+      ],
       ['src/app/intake/decisions.mjs', 'What has to be settled before a row can become a charge.'],
       [
         'src/app/intake/papers.mjs',
@@ -195,6 +218,10 @@ export default [
       [
         'src/app/intake/printed.mjs',
         'What a page prints around a charge: the act, the day, the outcome, changed numbers, and marks made by hand.',
+      ],
+      [
+        'src/app/intake/outcomes.mjs',
+        'How a paper prints that a charge ended: in a column, on a line of its own, or in a sentence that names the count.',
       ],
       [
         'src/app/intake/words.mjs',
@@ -252,7 +279,7 @@ export default [
       ['src/engine/accepted.mjs', 'Sentences that were accepted word for word, each with the number of its decision.'],
       [
         'src/engine/dui-lines.mjs',
-        'When a DUI line cannot be right beside the entered earlier cases, their days or the alcohol level.',
+        'When a DUI line cannot be right beside the entered earlier cases, their days, the alcohol level or a passenger under 18.',
       ],
       ['src/engine/qualifying.mjs', 'Which drug sentences leave the ten-year sealing path open.'],
       [
@@ -324,6 +351,14 @@ export default [
         'src/engine/dui-after.mjs',
         'A new DUI after a conviction for DUI after diversion, and what the entries leave open on any DUI line.',
       ],
+      [
+        'src/engine/refusal.mjs',
+        'What a refused breath or blood test brings under 75 Pa.C.S. § 3804(c), with each result that stays open.',
+      ],
+      [
+        'src/engine/sources.mjs',
+        'The 36 lines on which the Pennsylvania Code and the Commission’s corrections print different scores. Both ranges are shown.',
+      ],
       ['src/engine/same-event.mjs', 'Whether two counts came from one drive, trip on the water or crash, as entered.'],
       ['src/engine/events.mjs', 'What such counts bring together, for each way the open facts can turn out.'],
       [
@@ -356,6 +391,10 @@ export default [
       [
         'src/engine/currency.mjs',
         'For a case and a day: which result is good, which one crosses a change that this copy has not verified, and which one needs a day that is missing.',
+      ],
+      [
+        'src/engine/assumed.mjs',
+        'The days of an offense that the figures are right for, while nobody has entered the day.',
       ],
       ['src/engine/self.js', 'Lets the calculator modules run outside a browser.'],
       ['src/engine/PROVENANCE.json', 'A fingerprint of each calculator module, which a test checks.'],
@@ -576,6 +615,32 @@ export default [
       ],
       ['tests/papers-cases.test.mjs', 'Papers of two cases in one PDF, and sheets that are out of order.'],
       ['tests/papers-steps.test.mjs', 'Rarer papers of two cases, and corrections and skipped lines in every order.'],
+      [
+        'tests/close-outcomes.test.mjs',
+        'How a paper prints that a charge ended, and the question that follows for a person.',
+      ],
+      [
+        'tests/count-sentences.test.mjs',
+        'Sentences that say of one count that it ended and of another that it goes on.',
+      ],
+      [
+        'tests/count-names.test.mjs',
+        'What a charge from a scanned paper is called, the same on every page and report.',
+      ],
+      [
+        'tests/close-import.test.mjs',
+        'Several papers that say something of one charge, from the page check to the counts in the case.',
+      ],
+      [
+        'tests/close-identity.test.mjs',
+        'Which case each paper belongs to. Charges of two cases go in together only when a person says so.',
+      ],
+      ['tests/close-answers.test.mjs', 'What a person answers during the check, and what the case keeps of it.'],
+      ['tests/close-together.test.mjs', 'All of these questions in one file.'],
+      [
+        'tests/last-step.test.mjs',
+        'The last step of an import and of the intake form: the line that stands chosen, and what a charge still lacks.',
+      ],
       ['tests/papers-kit.mjs', 'What these tests share: small made-up documents, and a scan that gives them back.'],
       [
         'tests/about.test.mjs',
@@ -583,7 +648,7 @@ export default [
       ],
       [
         'tests/intake-lines.test.mjs',
-        'Which lines of the listing fit a scanned row, and that none is picked by itself.',
+        'Which lines of the listing fit a scanned row, and what follows when the reader stops in the middle.',
       ],
       [
         'tests/form.test.mjs',
@@ -597,7 +662,7 @@ export default [
       ['tests/fixtures/complaint/make.py', 'Draws the made-up complaints.'],
       [
         'tests/fixtures/complaint/packets.py',
-        'Draws made-up PDFs with several papers of one case or of two, and with marks made by hand.',
+        'Draws made-up PDFs with several papers of one case or of two, with marks made by hand and with charges that ended.',
       ],
       ['tests/fixtures/complaint/reference.py', 'Writes down what the reader finds on a computer.'],
       [
@@ -720,7 +785,7 @@ export default [
       ],
       [
         'tests/review-68.test.mjs',
-        'A client heading that follows the history, an offense dated after the sentence, and consecutive hours.',
+        'A client heading that follows the history, an offense dated after the sentence or the arrest, and consecutive hours.',
       ],
       [
         'tests/review-69.test.mjs',
@@ -731,8 +796,90 @@ export default [
         'Days that cannot all be right, named in every report, and when a saved case already has the same charges.',
       ],
       [
+        'tests/legal-1-refused.test.mjs',
+        'A refused test: which test it was, whether the refusal is admitted or found, and the figures for each answer.',
+      ],
+      [
+        'tests/legal-2-assumed-day.test.mjs',
+        'While the day of the offense is missing, every figure for the lawyer says which days it assumes.',
+      ],
+      [
+        'tests/legal-2-impossible-day.test.mjs',
+        'An offense dated after its own plea or sentence has no figure, and the client summary waits for the day of each offense.',
+      ],
+      [
+        'tests/legal-3-promoting.test.mjs',
+        'Promoting prostitution as a third-degree felony: the prior offense group, the score, and when the family points count.',
+      ],
+      [
+        'tests/legal-4-two-scores.test.mjs',
+        'The 58 lines that the Pennsylvania Code and the Commission’s corrections print in different ways.',
+      ],
+      [
+        'tests/legal-5-repeat.test.mjs',
+        'Several counts after earlier strikes, a disputed earlier conviction, and two DUI counts of one drive.',
+      ],
+      [
+        'tests/legal-6-small.test.mjs',
+        'Both ranges on a gun charge, open points about a score, the check marks on the plea lists, and a local order on contempt cases.',
+      ],
+      ['tests/legal-7-together.test.mjs', 'Cases in which several of these points meet, each page read as a whole.'],
+      [
+        'tests/n01-held-figures.test.mjs',
+        'No page shows a figure that two waiting values would bring differently, and when the note that the facts were checked ends.',
+      ],
+      ['tests/n01-held-notes.test.mjs', 'The same for the notes, the warnings and the names beside the figures.'],
+      [
+        'tests/n01-import-history.test.mjs',
+        'A charge taken over as open although a page says that it ended: what the case keeps of it.',
+      ],
+      [
+        'tests/close-dates.test.mjs',
+        'Days of a case that do not fit each other, and every time that runs from such a day.',
+      ],
+      [
+        'tests/close-dui.test.mjs',
+        'A DUI line beside an answer that does not fit it, and an earlier DUI matter that is still open.',
+      ],
+      [
+        'tests/added-words.test.mjs',
+        'The line under a charge just added: whether the totals count it, and what its figures still wait for.',
+      ],
+      [
+        'tests/open-on-range.test.mjs',
+        'What is open and would bring another range, named right under the range, and answers that belong to one score.',
+      ],
+      [
+        'tests/score-undo.test.mjs',
+        'The first score applies at once, every later one asks, and the Undo beside the scores.',
+      ],
+      [
+        'tests/court-view.test.mjs',
+        'Court view: the range and the maximum first, and the same order in the totals and in the spoken words.',
+      ],
+      [
+        'tests/urgent-tasks.test.mjs',
+        'What has to be done now: a missing hour is said everywhere, and every page names the same day.',
+      ],
+      [
+        'tests/offer-changes.test.mjs',
+        'What an offer changes: the first line of its sheet, and the row of a charge that left.',
+      ],
+      [
+        'tests/client-lines.test.mjs',
+        'The client summary: what no figure says, both probation terms for a second retail theft, and where the offer is compared.',
+      ],
+      [
+        'tests/reminders.test.mjs',
+        'The dates from an intake form that nobody has confirmed, and that nothing is counted from them.',
+      ],
+      [
+        'tests/report-columns.test.mjs',
+        'A report as a page on a phone: each figure has the name of its column beside it.',
+      ],
+      [
         'tests/review-ui/25-conflicts.mjs',
-        'A saved ruling stays in sight, and nothing is cleared without being asked.',
+        'A saved ruling stays in sight, nothing is cleared without being asked, and what another window changes is said.',
       ],
       ['tests/review-ui/26-dui.mjs', 'A DUI line that contradicts the entered history shows no figure.'],
       ['tests/review-ui/27-combined.mjs', 'Two established increases stand together on every page.'],
@@ -778,13 +925,46 @@ export default [
         'Days of an earlier DUI that cannot all be right take its figures away until they are corrected.',
       ],
       [
+        'tests/review-ui/61-held-dates.mjs',
+        'The client summary waits for the day, and an offense dated after its sentence has no figure, on the screen.',
+      ],
+      ['tests/review-ui/62-day-order.mjs', 'The days of a case against each other, entered by hand on the screen.'],
+      [
+        'tests/review-ui/62-passenger.mjs',
+        'A DUI line for a minor occupant beside the answer that no passenger was under 18, on the screen.',
+      ],
+      [
+        'tests/review-ui/71-case-figures.mjs',
+        'The figures of a case in the first view of a phone, and a report read on a phone.',
+      ],
+      [
+        'tests/review-ui/71-charge.mjs',
+        'What is open right under the range, the Undo of a score, and the way back from the matrix.',
+      ],
+      [
+        'tests/review-ui/71-court.mjs',
+        'Court view: both large figures, the way back from the totals, the link to a task and the one line at the top.',
+      ],
+      [
+        'tests/review-ui/71-urgent.mjs',
+        'A new urgent task and its color, a missing hour, the dates from the interview, and the question about child care.',
+      ],
+      [
+        'tests/review-ui/72-offer.mjs',
+        'The totals in the row of a charge that left the offer, and the top of the sheet about the offer.',
+      ],
+      [
+        'tests/review-ui/72-preview.mjs',
+        'The check before a PDF, with its ways down to what is open and to the private answers.',
+      ],
+      [
         'tests/law.test.mjs',
         'Every charge line leads to its statute and its elements, and every line of a breakdown rests on words of the statute.',
       ],
       ['tests/review-ui/59-law.mjs', 'The window with the elements and the full statute.'],
       [
         'tests/design.test.mjs',
-        'Repairs from two design reviews, in figures and reports: scores, notices, the longest sentence, facts without a source.',
+        'Ten repairs to the way the app shows a case: scores, notices, the longest sentence, facts without a source.',
       ],
       [
         'tests/review-ui/70-design.mjs',
@@ -793,6 +973,10 @@ export default [
       [
         'tests/fixtures/statute-prints.json',
         'Fingerprints of the sections in the consolidated statutes, from their own pages where those could be opened.',
+      ],
+      [
+        'tests/fixtures/outcomes.json',
+        'What the reader finds in small made-up PDFs that print in different ways how a charge ended.',
       ],
       ['tests/review-ui/56-about.mjs', 'About the defendant: citizenship, and the explanations on guns and custody.'],
     ],

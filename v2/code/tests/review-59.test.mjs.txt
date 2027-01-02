@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The days of a case and the counts that merge. Every expected figure was worked out by hand from the statute, the printed matrix (204 Pa. Code § 303a.6) or a rule that the app itself prints. How it comes out stands beside it. */
 import {
   test,
@@ -284,10 +284,13 @@ test('after the arrest: of two arrests the last one counts, in either order', ()
     );
   }
 });
+/* No offense comes after its own plea or sentence, so the words stand in place of the figures now and no longer beside them (tests/legal-2-impossible-day.test.mjs). An arrest alone still brings the warning above. */
+const held = (s, side) => M.caseView(s, side).views.map(v => (v.row.none ? flat(v.row.none.text) : ''));
 test('after the plea or the sentence: each day that was entered for the case is named, in one order', async () => {
-  const at = (dates, events) => passed(given([on(ROBBERY, '2026-06-01')], { dates, events }))[0],
+  const at = (dates, events) => held(given([on(ROBBERY, '2026-06-01')], { dates, events }))[0],
     LEAD = 'The day of the offense, June 1, 2026, is after ',
-    TAIL = ' Check the days on the court papers.' + KEPT;
+    TAIL =
+      ' Check the days on the court papers. No range or total that depends on this date is available until one of the days is corrected.';
   assert.equal(at({ hearing: '2026-05-01' }), `${LEAD}the plea hearing on May 1, 2026.${TAIL}`);
   assert.equal(at({ sentencing: '2026-05-05' }), `${LEAD}sentencing on May 5, 2026.${TAIL}`);
   assert.equal(at({}, [event('sentence', '2026-05-05')]), `${LEAD}sentencing on May 5, 2026.${TAIL}`);
@@ -309,12 +312,7 @@ test('after the plea or the sentence: a result that was entered for one charge s
       { ...on(THEFT, '2026-06-01'), uid: 'o2' },
     ],
   });
-  for (const side of ['charged', 'offer'])
-    assert.deepEqual(
-      M.caseView(s, side).views.map(v => !!v.passed),
-      [true, false],
-      side,
-    );
+  for (const side of ['charged', 'offer']) assert.deepEqual(held(s, side).map(Boolean), [true, false], side);
 });
 test('after the arrest: charges with one day are told together, and one with another day apart', () => {
   const s = given([on(ROBBERY), on(THEFT), on(ROBBERY, '2026-01-05')], {

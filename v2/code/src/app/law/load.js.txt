@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The texts come over when somebody first asks for them, one title at a time, so the app opens as fast as before. In an installed app and in the copy that the web version keeps, they are on the device. */
 import { load, parts, texts } from './law-files.js';
 const held = new Map();

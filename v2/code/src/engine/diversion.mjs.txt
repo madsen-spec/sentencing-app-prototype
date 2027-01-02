@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Two questions about a drug charge. Can the court use probation without verdict (35 P.S. § 780-117)? And what does the conviction rest on, for the federal benefits a court may deny (21 U.S.C. § 862)?
  * answers.mjs takes these entries in and says what an entry returns. Nothing here says that a person is eligible: what was entered is not proof, and the court may refuse. */
 export const blankDiversion = () => ({

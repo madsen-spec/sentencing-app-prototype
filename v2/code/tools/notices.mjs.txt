@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The licenses of the parts that ship inside the app: a list, and the same as one text. */
 import fs from 'node:fs';
 const read = f => fs.readFileSync(f, 'utf8');

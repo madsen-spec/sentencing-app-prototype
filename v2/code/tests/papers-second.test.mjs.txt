@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* What a second check of December 30, 2026 found in the way a line of a later paper is given to a charge. Each test is one of its points: first the wrong answer that was certain, then the charge that vanished, then what a page prints and draws around a charge. All of it is made up. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

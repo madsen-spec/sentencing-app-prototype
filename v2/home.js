@@ -263,7 +263,7 @@ function written() {
   [
     ['stop', 'What would stop me from using it in court'],
     ['missing', 'What is missing'],
-    ['law', 'Wrong on the law'],
+    ['wrong', 'Wrong on the law'],
   ].forEach(([k, name]) => {
     const n = (notes[k] || '').trim();
     if (n) out.push('', name + ':', n);

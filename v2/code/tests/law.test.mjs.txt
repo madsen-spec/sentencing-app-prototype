@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The full text of the statutes and the elements of each offense. Every charge line has to lead to the words of its own section and to a breakdown, and every line of a breakdown has to rest on words that stand in the statute.
    tests/fixtures/statute-prints.json was made from the General Assembly's page of each section, and statutes/ from its page of each whole title. The two have to say the same. */
 import fs from 'node:fs';

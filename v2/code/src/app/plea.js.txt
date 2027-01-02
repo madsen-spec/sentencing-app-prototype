@@ -1,14 +1,32 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The plea colloquy, item by item, for the rule in force on the day of the hearing.
  *
  * Pa.R.Crim.P. 590 was amended by Order No. 564 of August 3, 2026, 56 Pa.B. 5398, effective January 1, 2027. The day of the plea hearing decides which version applies, never the day the page is opened. Without that day both lists stand there to read, and neither can be worked through [A10].
  * Read on December 25, 2026: the old rule and Comment in the Bulletin, which prints them with the changes; the new rule in the Pennsylvania Code.
  * An item is a reminder. The app never marks one, and a full list does not show that a plea is valid.
  */
-import { altName, altsOf, chargesOf, filedText, floorsBeside, fullName, linesOf, minimums } from './model.js';
+import {
+  CODE,
+  altName,
+  altsOf,
+  assumes,
+  besideOrdinary,
+  chargesOf,
+  filedText,
+  floorsBeside,
+  fullName,
+  isSource,
+  linesOf,
+  minimums,
+  rangeAltName,
+  sourceNote,
+  sourceOf,
+} from './model.js';
 
 export { WORDING, VERSIONS, isDay, versionOf, NO_DATE, NOT_HERE, blankSide, blankPlea, pleaOf } from './hearing.js';
 import { SAYS } from '../engine/accepted.mjs';
+import { ifToo, onFigure } from '../engine/refusal.mjs';
+import { sinceOf } from '../engine/scenarios.mjs';
 import { VERSIONS, versionOf, HOLD, NO_DATE, NOT_HERE, PMC } from './hearing.js';
 import { notInTotals } from './ended.js';
 import { isClosed } from './currency.js';
@@ -30,17 +48,36 @@ const most = t =>
     : /^Same/.test(t)
     ? 'maximum is the ' + low(t)
     : 'maximum is ' + low(t);
+const rangeOf = (x, r) =>
+  `${r.min ? 'minimum ' : ''}${onFigure(
+    low(r.words),
+    t => t + (r.rc && !x.noRc ? ', or probation with restrictive conditions, if eligible' : ''),
+  )}`;
 const guide = x =>
   !x.range
     ? ''
-    : ` Guidelines: ${x.range.min ? 'minimum ' : ''}${low(x.range.words)}${
-        x.range.rc && !x.noRc ? ', or probation with restrictive conditions, if eligible' : ''
-      }${x.min.ruled ? ', the ordinary range' : ''}.`;
+    : ` Guidelines${x.lead ? ' ' + low(rangeAltName(x.lead, x)) : sourceOf(x)}: ${rangeOf(x, x.range)}${
+        x.min.ruled ? ', the ordinary range' : ''
+      }.${sourceNote(x) && ' ' + sourceNote(x)}`;
 
 /* Another result, with what it turns on. One that a conflict holds back has a name and no figure, so it is not read out as a sentence that could follow. */
-const result = (a, words) => (a.held ? `${altName(a)}: ${low(a.both)}. ${a.cite}.` : `${words} if ${a.if}. ${a.cite}.`);
+const result = (a, words) =>
+  a.held ? `${altName(a)}: ${low(a.both)}. ${a.cite}.` : `${ifToo(words, a.if)}. ${a.cite}.`;
 
 const NO_CRIME = 'On the facts entered this is no crime, so there is no range to name. A plea needs a factual basis.';
+/* What the figures of an item take for granted without a day of the offense (assumes, model.js). A result that holds only from a later day on has that day, unless its condition reads it out already. */
+const rests = l =>
+  [
+    ...new Set([
+      assumes(l),
+      ...l
+        .flatMap(x => x.info.branches)
+        .filter(b => sinceOf(b) && !b.like && !/\boffense was on or after /.test(b.if))
+        .map(b => `With ${b.short}: ${sinceOf(b)}.`),
+    ]),
+  ]
+    .filter(Boolean)
+    .join(' ');
 /* The figures of the case, in the words both lists use. */
 function figures(v) {
   const many = v.live.length > 1,
@@ -59,31 +96,44 @@ function figures(v) {
                   [k.text, k.cite, k.caution].filter(Boolean).join('. ').replace(/\.\. /g, '. ').replace(/\.?$/, '.'),
               ),
             ...floorsBeside(x.solo).map(
-              a => `${tag(x)}${cap((a.both || a.together).replace(/, or .*$/, '$&,'))} if ${a.if}. ${a.cite}.`,
+              a =>
+                `${tag(x)}${cap(
+                  ifToo(
+                    onFigure(a.both || a.together, t => t.replace(/, or .*$/, '$&,')),
+                    a.if,
+                  ),
+                )}. ${a.cite}.`,
             ),
           ],
     );
   const range = x => [
-      `${cap(most(x.maxFull))}${altsOf(x.solo, 'maximum').length ? ', the ordinary maximum' : ''}. Fine: ${low(
+      `${cap(most(x.maxFull))}${besideOrdinary(x.solo, 'maximum') ? ', the ordinary maximum' : ''}. Fine: ${low(
         x.fine,
-      )}${altsOf(x.solo, 'fine').length ? ', the ordinary limit' : ''}.${guide(x)}`,
+      )}${besideOrdinary(x.solo, 'fine') ? ', the ordinary limit' : ''}.${guide(x)}`,
       ...altsOf(x.solo, 'maximum').flatMap(a =>
         [result(a, cap(most(a.both || a.together))), a.also && `${a.also.text} ${a.also.cite}.`].filter(Boolean),
       ),
-      ...x.ranges.map(r => `Guidelines: ${low(r.range.words)} if ${r.if}. ${r.cite}.${r.unsure ? ' ' + r.unsure : ''}`),
-      ...altsOf(x.solo, 'fine').map(a => `Fine: ${low(a.both || a.together)} if ${a.if}. ${a.cite}.`),
+      ...x.ranges.map(r =>
+        isSource(r)
+          ? `Guidelines, ${CODE}: ${rangeOf(x, r.range)}. ${r.cite}. ${r.unsure}`
+          : `Guidelines: ${ifToo(low(r.range.words), r.if)}. ${r.cite}.${r.unsure ? ' ' + r.unsure : ''}`,
+      ),
+      ...altsOf(x.solo, 'fine').map(a => `Fine: ${ifToo(low(a.both || a.together), a.if)}. ${a.cite}.`),
       ...(x.gap ? [x.gap.text] : []),
     ],
     lost = counted.filter(x => x.info.limit.unknown).map(x => x.id);
   return {
-    /* id, label and cite of a reminder that each count needs for itself */
-    per: (id, label, cite, value = () => []) =>
+    /* id, label and cite of a reminder that each count needs for itself. figured: it reads out figures, so it has what those take for granted without a day of the offense as well (rests; assumes, model.js). That is no part of the value, so a check that was made on the figures stays with them. */
+    per: (id, label, cite, value = () => [], figured = false) =>
       v.live.map(x => ({
         id: `${id}:${x.uid}`,
         label: many ? label.replace(/the (?:charge|offense|plea)$/, 'charge ' + x.id) : label,
         value: value(x),
         cite,
+        ...(figured && { rests: rests([x]) }),
       })),
+    everyRests: rests(v.live),
+    totalRests: max ? rests(counted) : '',
     name: x => [fullName(x), filedText(x)].filter(Boolean),
     range: x => (isClosed(x) ? [`${x.row.none.text} ${x.row.none.cite}.`] : x.row.none ? [NO_CRIME] : range(x)),
     aggregate: max
@@ -144,7 +194,7 @@ function oldList(v, F) {
         ...F.per('basis', 'A factual basis for the plea', 'Comment (2)'),
         { id: 'jury', label: 'The right to a trial by jury', cite: 'Comment (3)' },
         { id: 'innocence', label: 'Presumed innocent until found guilty', cite: 'Comment (4)' },
-        ...F.per('range', 'The range of sentences and fines for the charge', 'Comment (5)', F.range),
+        ...F.per('range', 'The range of sentences and fines for the charge', 'Comment (5)', F.range, true),
         {
           id: 'bound',
           label: 'The judge is not bound by a plea agreement unless the judge accepts it',
@@ -204,6 +254,7 @@ function oldList(v, F) {
           id: 'aggregate',
           label: 'The longest total if every sentence runs one after another',
           value: F.aggregate,
+          rests: F.totalRests,
           cite: 'Persinger; Commonwealth v. Carter, 656 A.2d 463 (Pa. 1995)',
         },
       ],
@@ -215,7 +266,7 @@ function oldList(v, F) {
       items: [
         { id: 'identity', label: 'Identity, and the capacity to understand and take part', cite: '' },
         ...(p.counsel === 'no' ? [] : [{ id: 'counsel', label: 'Satisfaction with counsel', cite: '' }]),
-        { id: 'mandatory', label: 'Any mandatory sentence', value: F.mandatory, cite: '' },
+        { id: 'mandatory', label: 'Any mandatory sentence', value: F.mandatory, rests: F.everyRests, cite: '' },
         { id: 'immigration', label: 'Immigration warning, given to every defendant', value: WARNING, cite: '' },
       ],
     },
@@ -245,9 +296,15 @@ function newList(v, F) {
         ...(p.counsel === 'no' ? [] : [{ id: 'counsel', label: 'Satisfaction with counsel', cite: '(C)' }]),
         ...F.per('basis', 'A factual basis for the plea', '(D)'),
         ...F.per('elements', 'The nature and elements of the offense', '(E)(I)', F.name),
-        ...F.per('range', 'The range of sentences, with fines, for the charge', '(E)(I)', F.range),
-        { id: 'aggregate', label: 'Maximum aggregate sentence', value: F.aggregate, cite: '(E)(I)' },
-        { id: 'mandatory', label: 'Any mandatory sentence', value: F.mandatory, cite: '(E)(I)' },
+        ...F.per('range', 'The range of sentences, with fines, for the charge', '(E)(I)', F.range, true),
+        {
+          id: 'aggregate',
+          label: 'Maximum aggregate sentence',
+          value: F.aggregate,
+          rests: F.totalRests,
+          cite: '(E)(I)',
+        },
+        { id: 'mandatory', label: 'Any mandatory sentence', value: F.mandatory, rests: F.everyRests, cite: '(E)(I)' },
         ...degree(F, p, '(E)(II), (c)'),
         {
           id: 'immigration',

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Findings D14 and D15 of the December 26, 2026 review, and accepted decision B04: “A shared incident alone does not decide merger. Confirm the surviving counts and how the sentences must run.”
    42 Pa.C.S. § 9765: "No crimes shall merge for sentencing purposes unless the crimes arise from a single criminal act and all of the statutory elements of one offense are included in the statutory elements of the other offense." So a sentence on each count comes first, and one sentence only where the counts came from one event and a decision, or the elements, give it.
      § 3802(a)(1), second offense: ungraded, 6 months, at least 5 days, $300 to $2,500

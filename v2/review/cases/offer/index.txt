@@ -1,4 +1,4 @@
-﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.3. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # As charged against an offer
 
@@ -25,6 +25,8 @@ A worked example with made-up facts. Everything after the first list is the app�
 | Statutory maximum | 10 years |
 | Mandatory minimum | Depends |
 | Fine | Up to $25,000 |
+
+Assumes an offense on or after January 1, 2024.
 
 Notes under the figures:
 
@@ -63,6 +65,8 @@ Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([t
 | Mandatory minimum | None found |
 | Fine | Up to $5,000 |
 
+Assumes an offense on or after January 1, 2024.
+
 Notes under the figures:
 
 - Probation with restrictive conditions (RC) is barred by a conviction here, unless the prosecutor waives eligibility and the court accepts it. [42 Pa.C.S. §§ 9802, 9804](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.098.002.000..HTM)
@@ -79,6 +83,8 @@ Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([t
 ## The charges together
 
 In the totals: charges 1 and 2.
+
+Assumes an offense on or after January 1, 2024.
 
 | Figure | Concurrent | Consecutive | Notes |
 | --- | --- | --- | --- |
@@ -114,6 +120,8 @@ What can change the totals:
 | Mandatory minimum | None found |
 | Fine | Up to $5,000 |
 
+Assumes an offense on or after January 1, 2024.
+
 Notes under the figures:
 
 - This subsection also has lines of other grades (M-1, M-3). Use the line whose facts match.
@@ -139,6 +147,8 @@ Range at each prior record score, from the matrix in 204 Pa. Code § 303a.14 ([t
 | Guideline range for the minimum | 20 to 26 months (1 year 8 months to 2 years 2 months) concurrent; 26 to 35 months (2 years 2 months to 2 years 11 months) consecutive | 6 to 9 months |
 | Mandatory minimum | Depends on the facts of charge 1 | None found |
 | Fines | Up to $30,000 | Up to $5,000 |
+
+Assumes an offense on or after January 1, 2024.
 
 ### Changes: Firearms
 

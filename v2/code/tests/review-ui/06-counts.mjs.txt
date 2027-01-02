@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Item 6 [D03, D08, B07]. How each count ended, which drive it came from, and the number it was filed under. The words beside two DUI counts changed on December 27, 2026 with finding D14: a sentence on each comes first until one drive is entered and something supports one sentence. */
 import { charge, demo, discard, ends, kept, openAreas, seed, unfoldTotals, AGG, DUI, RETAIL, THEFT } from './kit.mjs';
 const DRUG = 2053, // 75 Pa.C.S. § 3802(d)(1)(i), second offense, M-1, OGS 9
@@ -169,7 +169,7 @@ export default ({ test, open, tab, add, assert, close, court }) => {
     if (await p.locator('.detail').count()) await p.locator('.back').click();
     assert.deepEqual(await nums(), ['2', '3']);
     /* Its row says what happened and holds the Undo. */
-    assert.match(await say(p, '.taken-out'), /Removed from the offer/);
+    assert.match(await say(p, '.taken-out'), /Charge 1, removed from the offer\./);
     await p.locator('.taken-out .undo').click();
     assert.deepEqual(await nums(), ['1', '2', '3']);
     await p.locator('.line-main').first().click();

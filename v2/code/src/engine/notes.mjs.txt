@@ -1,8 +1,10 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Notes on single lines of the listing.
- * key marks a note that changes a figure or a grade, so the short report prints it too. whole marks one that says nothing about an attempt. */
+ * key marks a note that changes a figure or a grade, so the short report prints it too. clash marks one on an answer that does not fit the line though no figure turns on it: the page of the charge shows it above the figures. whole marks one that says nothing about an attempt. */
 import { Limits, Logic, analyze, entry, getIndex, makeRow, setBy } from './index.mjs';
 import { lineOf, matterNotes } from './dui-after.mjs';
+import { saysCommercial } from './dui-priors.mjs';
+import { codeScore } from './sources.mjs';
 import prints from '../data/code-prints.json';
 export { afterTable } from './dui-after.mjs';
 
@@ -203,18 +205,31 @@ const GENERAL = {
   'F-3': ['third-degree felony', '$15,000', 3],
   'F-2': ['second-degree felony', '$25,000', 2],
 };
-export function fineNote(e) {
-  const l = lineOf(e),
-    top = GENERAL[e.cls.slice(0, 3)];
-  if (!l || l.level !== 'C' || l.n === 1 || !top) return null;
+export function fineNote(row) {
+  const e = row.entry,
+    l = lineOf(e),
+    top = GENERAL[e.cls.slice(0, 3)],
+    { state = 'tier' } = row.refusal || {};
+  /* A refusal that § 3804(c) does not cover has the fine of another clause, which names both ends (refusal.mjs). */
+  if (!l || l.level !== 'C' || l.n === 1 || !top || state === 'general') return null;
   const [clause, least] = l.n === 'h' || l.n === 2 ? ['(c)(2)(ii)', '$1,500'] : ['(c)(3)(ii)', '$2,500'];
   return {
     key: true,
-    text: `The DUI penalty section sets a fine of at least ${least} here and names no highest amount. The ${top[1]} is the general limit for a ${top[0]}.`,
+    text: `${
+      state === 'open' ? 'If § 3804(c) applies, the' : 'The'
+    } DUI penalty section sets a fine of at least ${least} here and names no highest amount. The ${
+      top[1]
+    } is the general limit for a ${top[0]}.`,
     cite: `75 Pa.C.S. § 3804${clause}; 18 Pa.C.S. § 1101(${top[2]})`,
     url: law('75', '3804'),
   };
 }
+const young = row => /^1[34]$/.test((row.facts || {}).passenger || '');
+/* A passenger under 18 is entered, and the figures of this DUI line count none. They stand all the same, because the line can be the one of an offer. */
+export const leavesChild = row => {
+  const l = lineOf(row.entry);
+  return !!l && !l.child && !row.adjustments?.inchoate && young(row);
+};
 /* A passenger under 18 and an accident each have lines of their own. A line without them says nothing about either, so the page says what they would change until the answer is there, and says that the line does not fit once the answer goes against it.
    The accident counts only under § 3802(a)(1), § 3804(b), and any injury or damage is enough. The question on the charge is about ARD and asks for a death or a serious injury, so “no” there does not settle this. */
 export function drivenNotes(row) {
@@ -226,13 +241,12 @@ export function drivenNotes(row) {
     twin = l.child ? null : getIndex().list.find(x => x.cite === e.cite && wordsOf(x).startsWith(own + ';')),
     out = [];
   if (!l.child && f.passenger !== 'none') {
-    const young = f.passenger === '13' || f.passenger === '14',
-      adds = `${
-        twin && twin.cls !== e.cls ? 'a higher grade and ' : ''
-      }a further penalty: a fine of at least $1,000 the first time, and jail after an earlier one`;
+    const adds = `${
+      twin && twin.cls !== e.cls ? 'a higher grade and ' : ''
+    }a further penalty: a fine of at least $1,000 the first time, and jail after an earlier one`;
     out.push({
       key: true,
-      text: !young
+      text: !young(row)
         ? `Not entered: whether a passenger was under 18. That would bring ${adds}.`
         : twin
         ? `A passenger under 18 is entered, and this line is for a DUI without one. Use the line for a minor occupant. It brings ${adds}.`
@@ -250,6 +264,13 @@ export function drivenNotes(row) {
           : 'This line is for a DUI without an accident. If one injured anyone or damaged a vehicle or other property, the penalties for the high rate apply. Use the line that names the accident.',
       cite: '75 Pa.C.S. § 3804(b)',
       url: law('75', '3804'),
+    });
+  if (saysCommercial(row) && f.commercial === 'no')
+    out.push({
+      clash: true,
+      text: 'This line is for a commercial vehicle, and you answered that the person was not a commercial driver. The two do not fit together. Check which one is right. Until then the loss of the commercial license stays listed.',
+      cite: '75 Pa.C.S. §§ 102, 1611(a), 3802(f)(1)(i)',
+      url: law('75', '1611'),
     });
   return out;
 }
@@ -328,12 +349,14 @@ export const DUI_PAIRS = {
     url: MCCOY_AT,
     open: true,
     one: true,
+    /* One sentence leads here on a precedential decision, and every page asks the lawyer to confirm it. The other pairs with one sentence rest on less and say that the point is not settled. */
+    confirm: true,
     brief:
       'McCoy gives one sentence, but it did not compare the elements, and a later decision disapproves the cases it rests on.',
     more:
       'McCoy did not apply the elements test of 42 Pa.C.S. § 9765, so two sentences are possible. The affirmance decided only a question about the right to counsel. Commonwealth v. Cianci, 130 A.3d 780, 783 n.2 (Pa. Super. 2015), disapproves the line of cases that McCoy rests on. ' +
       FARROW +
-      ' An unpublished 2020 decision follows McCoy (Commonwealth v. Williams, No. 1432 WDA 2019). An unpublished 2026 decision left the question to the trial court (Commonwealth v. Davis, No. 1113 WDA 2025).',
+      ' An unpublished 2020 decision follows McCoy (Commonwealth v. Williams, No. 1432 WDA 2019). A 2026 panel sent the same question back to the trial court (Commonwealth v. Davis, No. 1113 WDA 2025, slip op. at 13 n.5 (Pa. Super. July 30, 2026) (non-precedential)).',
     also: [
       { cite: 'Farrow', url: FARROW_AT },
       { cite: 'Hill', url: HILL_AT },
@@ -477,25 +500,45 @@ export function weaponNote(views, names) {
     url: CODE('303a.3'),
   };
 }
-/* The Commission has corrected some lines since the Code was published, and the published Code still prints the earlier grade or score. */
-function corrected(e) {
+/* The Commission has corrected some lines since the Code was published, and the published Code still prints the earlier grade or score.
+   Where only the score differs, neither source is adopted and both ranges are shown (sources.mjs).
+   Where the grade differs too, the statute decides it. These are the lines for a DUI with two or more prior offenses and a minor occupant: a third-degree felony, and so prior offense group 2. On four of them the Code also prints another score. Those keep the corrected one, and the note says that it is less certain. */
+const MEMO = 'Pa. Comm’n on Sentencing, 8th Edition, “Errata – Complete” (June 12, 2025)',
+  MEMO_URL = 'https://pcs.la.psu.edu/guidelines-statutes/sentencing/8th-edition-sentencing-guidelines/';
+function corrected(e, row) {
   const x = prints[e.id];
   if (!x) return null;
   const [sec, grade, score, group] = x;
+  if (codeScore(e))
+    return {
+      key: true,
+      text: `Two gravity scores are printed for this line. Printed Code: ${score}. Commission correction of June 12, 2025: ${
+        e.ogs
+      }. The grade (${grade}) and the prior offense group (${group}) are the same in both. Which score a court must use is not settled, so the app shows both ranges and adopts neither. The mitigated and aggravated ranges and the other results use the Commission correction.${
+        +row.prs > 0
+          ? ' To see the printed Code with a conviction left out, choose a prior record score for this charge alone.'
+          : ''
+      }`,
+      cite: `204 Pa. Code § ${sec}; ${MEMO}; 42 Pa.C.S. § 2155(a)(2), (c)(1)`,
+      url: MEMO_URL,
+    };
   return {
     key: true,
-    text: `The published Pennsylvania Code prints this line as ${grade}, gravity score ${score}, prior offense group ${group}. The Commission’s corrected list has ${e.cls.replace(
-      /\^\d/,
-      '',
-    )}, gravity score ${e.ogs}, prior offense group ${e.pog.replace(
+    text: `The statute sets the grade. With two or more prior offenses and a minor occupant, this DUI is a third-degree felony, and that puts it in prior offense group ${e.pog.replace(
       /^POG/,
       '',
-    )}. The app follows the corrected list. Confirm which one the court will use.`,
-    cite: `204 Pa. Code § ${sec}; Pa. Comm’n on Sentencing, 8th Edition, “Errata – Complete” (June 12, 2025)`,
-    url: 'https://pcs.la.psu.edu/guidelines-statutes/sentencing/8th-edition-sentencing-guidelines/',
+    )}. The printed Code still shows ${grade} and group ${group}. ${
+      score === e.ogs
+        ? `Both sources print gravity score ${score}.`
+        : `The printed Code shows gravity score ${score}. The Commission correction shows ${e.ogs}, and the app uses ${e.ogs}. That score is less certain than the grade.`
+    }`,
+    cite: `75 Pa.C.S. § 3803(b)(5)(ii); 204 Pa. Code §§ 303a.4(a)(3)(ii), ${sec}; ${MEMO}`,
+    url: law('75', '3803'),
   };
 }
 export const correctedLines = Object.keys(prints).length;
+/* How many of them differ in the score alone. */
+export const twoScoreLines = () => Object.keys(prints).filter(id => codeScore(entry(+id))).length;
 /* The statutes and decisions the figures come from, each once, in the form Pennsylvania courts use. One that this app adds for a line goes first. */
 const plain = c =>
   c
@@ -563,7 +606,7 @@ export function lineNotes(row) {
   if (!e) return [];
   const d = wordsOf(e);
   return [
-    corrected(e),
+    corrected(e, row),
     ...matterNotes(row),
     after(e),
     repeated(e, row),

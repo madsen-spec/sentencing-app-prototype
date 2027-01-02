@@ -1,4 +1,4 @@
-﻿Test version 0.4.2. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
+﻿Test version 0.4.3. Draft. No attorney has approved what is on this page. It is not legal advice, it is not an official calculator, and it comes from no court or government office. Do not use it in a real case.
 
 # Programs and supervision, part 2 of 3
 
@@ -130,7 +130,7 @@ These are the app’s own rules in this area, with the status, the reach and the
 **Applies.** The maximum for this offense is under 2 years, so jail on this count alone is served in the county prison, and the court decides parole. Sentences are added together, so other counts or cases can move the person to state prison.
 
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 279 of the 2,761 lines in the listing, under 114 sections.
+- **Reach:** 281 of the 2,761 lines in the listing, under 114 sections.
 - **Authority:** [42 Pa.C.S. § 9762](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.062.000..HTM); [61 Pa.C.S. § 6132](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/61/00.061.032.000..HTM); [42 Pa.C.S. § 9775](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.075.000..HTM).
 - **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. § 9762(b)(3), (f).
 - **Rule id:** `place-county`
@@ -275,7 +275,7 @@ These are the app’s own rules in this area, with the status, the reach and the
 - **How long:** Not before 12 months from the original sentencing date.
 - **Relief:** The conference comes 12 months earlier if probation follows state prison and the person served at least 12 months of state parole, the last 12 without a violation. It comes 6 months earlier for a diploma or degree earned on probation, or for a license, a training program or a court-approved goal that the probation office approves. § 9774.1(b)(4), (c). If no one objects to the probation office’s report within 30 days, and it was sent to everyone entitled to it, the court enters the recommendation without a conference. The court can also end probation or ease its conditions at any time under § 9771.
 - **Attempt, solicitation or conspiracy:** the same rule applies.
-- **Reach:** 1,045 of the 2,761 lines in the listing, under 255 sections.
+- **Reach:** 1,046 of the 2,761 lines in the listing, under 255 sections.
 - **Authority:** [42 Pa.C.S. § 9774.1](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.074.001..HTM); [42 Pa.C.S. § 9771](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.097.071.000..HTM).
 - **Drafting confidence (not a legal opinion):** high. Each cited statute was read word for word on the General Assembly site on December 23, 2026. Schedule V violations of 35 P.S. § 780-113(a)(14) and (30) are misdemeanors under § 780-113(f)(4), even when §§ 780-114 or 780-115 double the term. Act 44 of 2023, §§ 5, 9, and Commonwealth v. Seals, 2026 PA Super 29 (en banc), slip op. 48, 50: the section reaches probation imposed on or after June 11, 2024. For older probation § 7 of the act calls for a different review. The statute does not say how concurrent terms are counted.
 - **Rule id:** `pr-misd`

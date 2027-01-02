@@ -1,11 +1,44 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
-import { useMemo, useState } from 'preact/hooks';
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+import { flushSync } from 'preact/compat';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { ArrowRight } from 'lucide-preact';
-import { useStore, dropDraft, addCharge, set, toast, useOwnScore, useScore } from '../store.js';
-import { cap, chargesOf, nb, scoreChange } from '../model.js';
+import { useStore, dropDraft, addCharge, notKept, set, toast, useOwnScore, useScore } from '../store.js';
+import { cap, chargesOf, findCharge, nb, scoreChange, toldIn, untold } from '../model.js';
+import { waitingFor } from '../choice.js';
 import { Cite, Dots, Fold, Sheet } from '../ui.jsx';
-import { thud } from '../platform.js';
+import { Assumes } from '../figures.jsx';
+import { bring, thud } from '../platform.js';
+import { tell } from '../voice.jsx';
 
+/* The button or link that changes a score goes with the change, so the focus goes to the score that is chosen now, and that comes into view. row: the part of the page with the row of five. */
+export function changeScore(row, change) {
+  flushSync(change);
+  const chosen = row.querySelector('.prs [tabindex="0"]');
+  bring(chosen, 'nearest', 'instant');
+  chosen?.focus({ preventScroll: true });
+}
+/* The way back from the last change of a score. It stands beside the row of five until anything about a score changes again (store.js, scored). uid: the charge of this page. Without one it is about the score of the case. */
+export function ScoreUndo({ uid }) {
+  const s = useStore();
+  if (!s.scored) return null;
+  const { was, undo } = s.scored,
+    at = c => findCharge(c, uid)?.own ?? c.prs,
+    before = at(was);
+  if (before === at(s.current)) return null;
+  return (
+    <button
+      type="button"
+      class="link score-undo"
+      onClick={e => {
+        changeScore(e.currentTarget.closest('.scored, .score-set'), undo);
+        tell('Undone');
+      }}
+    >
+      Undo{before !== null && ` (was ${before})`}
+      <span class="sr">, the last change of the score</span>
+    </button>
+  );
+}
 const charges = n => `${n} ${n === 1 ? 'charge' : 'charges'}`;
 /* A figure before and after, for the eye in signs and for the ear in whole words. */
 const FromTo = ({ from, to, say }) => (
@@ -27,33 +60,31 @@ const Change = ({ r, to = r.to, say = r.say[1], prs }) => (
     <span class="rt">
       <b>{r.title}</b>
       <Dots
-        list={[
-          r.count && nb('Count ' + r.count),
-          nb(r.name),
-          prs !== undefined && nb('score ' + prs),
-          r.leaves && 'earlier DUIs left out',
-        ]}
+        list={[r.filed, nb(r.name), prs !== undefined && nb('score ' + prs), r.leaves && 'earlier DUIs left out']}
       />
     </span>
     <FromTo from={r.from} to={to} say={[r.say[0], say]} />
   </li>
 );
 /* What moves with the ranges: the totals, and behind a heading that counts them the results that turn on a question still open. */
-function Moves({ list, label, level: H }) {
+function Moves({ list, label, level: H, rests }) {
   const [open, setOpen] = useState(false),
     [sure, unsure] = [list.filter(x => !x.alt), list.filter(x => x.alt)],
     lines = l => (
-      <ul class="group score-list">
-        {l.map(x => (
-          <li>
-            <span class="rt">
-              {nb(x.name)}
-              {x.caution && <small>{nb(x.caution)}</small>}
-            </span>
-            <FromTo {...x} />
-          </li>
-        ))}
-      </ul>
+      <>
+        <Assumes words={rests} />
+        <ul class="group score-list">
+          {l.map(x => (
+            <li>
+              <span class="rt">
+                {nb(x.name)}
+                {x.caution && <small>{nb(x.caution)}</small>}
+              </span>
+              <FromTo {...x} />
+            </li>
+          ))}
+        </ul>
+      </>
     );
   return (
     <>
@@ -84,7 +115,14 @@ export function ScoreChange() {
   const s = useStore(),
     ask = s.held['score-ask'],
     c = s.current,
-    d = useMemo(() => ask && scoreChange(c, ask), [c, ask]);
+    /* Another window changed the score meanwhile, and the two scores wait for a choice first (store.js, askScore). */
+    late = !!ask && !!waitingFor(c, 'prs'),
+    d = useMemo(() => ask && !late && scoreChange(c, ask), [c, ask, late]);
+  useEffect(() => {
+    if (!late) return;
+    dropDraft('score-ask');
+    set({});
+  }, [late]);
   if (!d) return null;
   const one = d.one && !d.one.kept ? d.one : null,
     n = d.hit.length,
@@ -108,18 +146,20 @@ export function ScoreChange() {
       {one && (
         <section>
           <h2>Only this charge</h2>
+          <Assumes words={one.alone.rests.rows} />
           <ul class="group score-list">
             <Change r={{ ...one, leaves: false }} to={one.alone.to} say={one.alone.say} prs={one.alone.prs} />
           </ul>
           <Moves
             list={one.alone.follows}
+            rests={one.alone.rests.totals}
             label={!two ? 'Totals' : one.side === 'offer' ? 'Totals of the offer' : 'Totals as charged'}
             level="h3"
           />
           <button
             type="button"
             class="btn full"
-            onClick={done(() => useOwnScore(one.uid, one.alone.prs, one.alone.why))}
+            onClick={done(() => useOwnScore(one.uid, one.alone.prs, one.alone.why, ask))}
           >
             Change only this charge
           </button>
@@ -134,6 +174,7 @@ export function ScoreChange() {
         {d.sides.map(x => (
           <>
             {two && <h3 class="side">{x.label}</h3>}
+            <Assumes words={x.rests.rows} />
             <ul class="group score-list">
               {x.rows.map(r =>
                 r.kept || r.outside ? (
@@ -155,7 +196,7 @@ export function ScoreChange() {
                 ),
               )}
             </ul>
-            <Moves list={x.follows} label="Totals" level={two ? 'h4' : 'h3'} />
+            <Moves list={x.follows} rests={x.rests.totals} label="Totals" level={two ? 'h4' : 'h3'} />
             {x.rows.some(r => r.again) && (
               <p class="foot out">
                 {cap(chargesOf(x.rows.filter(r => r.again).map(r => r.id)))}: your answer about what the old score
@@ -187,14 +228,15 @@ export function AddScore({ spec, facts, prs, ask, name, to, q, onClose }) {
     all = ask ? ask.to : prs,
     apart = all !== prs,
     offer = s.current.side === 'offer' && s.current.offer,
-    add = (then, words) => () => {
+    /* score(uid, told) gives the charge its score, and with it the answers about what that score leaves out. → what the message says. */
+    add = score => () => {
       thud();
-      const uid = addCharge(spec, facts, { quiet: true });
-      then(uid);
+      const uid = addCharge(spec, untold(facts), { quiet: true }),
+        words = score(uid, { uid, prs, facts: toldIn(facts) });
       s.tried = undefined;
       window.__closeSheet();
       set({ open: { uid, added: true, q } });
-      toast(words);
+      toast(words, s.scored?.undo, 'score');
     };
   return (
     <Sheet
@@ -211,26 +253,26 @@ export function AddScore({ spec, facts, prs, ask, name, to, q, onClose }) {
       <button
         type="button"
         class="btn full"
-        onClick={add(
-          () => useScore(ask || { to: prs }),
-          `Added. The case score is ${all}, ${ask ? 'from the convictions entered' : 'assumed'}${
-            apart ? `. This charge has ${prs}` : ''
-          }`,
-        )}
+        onClick={add((uid, told) => {
+          const reach = useScore(ask || { to: prs }, told);
+          return `Added. The case score is ${all}, ${ask ? 'from the convictions entered' : 'assumed'}${
+            reach && `, and ${reach}`
+          }${apart ? `. This charge has ${prs}` : ''}`;
+        })}
       >
         Use {all} for the case{apart && `, ${prs} on this DUI`}
       </button>
       <button
         type="button"
         class="btn quiet full"
-        onClick={add(
-          uid => useOwnScore(uid, prs, apart ? 'outDui' : ''),
-          `Added. Score ${prs} is for this charge only`,
-        )}
+        onClick={add((uid, told) => {
+          useOwnScore(uid, prs, apart ? 'outDui' : '', undefined, told);
+          return [`Added. Score ${prs} is for this charge only`, notKept(s.current, ask)].filter(Boolean).join('. ');
+        })}
       >
         Use {prs} for this charge only
       </button>
-      <button type="button" class="btn quiet full" onClick={add(() => {}, 'Added without a score')}>
+      <button type="button" class="btn quiet full" onClick={add(() => 'Added without a score')}>
         Add {offer ? 'to the offer ' : ''}without a score
       </button>
     </Sheet>

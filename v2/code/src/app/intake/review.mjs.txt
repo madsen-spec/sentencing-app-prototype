@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The attorney's check of what was read, page by page. The reading stays as it came. What a person changes, checks, skips or adds stands beside it, in the form that the reader itself verifies (pa-charge-review/1). No screen here. */
 import {
   foldsOf,
@@ -6,15 +6,18 @@ import {
   isNumbered,
   oneCase,
   orNow,
+  ownNumbers,
   otherCase,
   overIn,
   sameCharge,
   sameNow,
   sameOffense,
   stillSame,
+  toldOf,
   twinNow,
   twoCases,
 } from './papers.mjs';
+import { flat } from './outcomes.mjs';
 import { factsOf } from './printed.mjs';
 
 export const FIELDS = [
@@ -40,12 +43,12 @@ export const SKIPPED = 'Skipped by the person who checked the pages',
 const EMPTY = Object.fromEntries(FIELDS.map(f => [f, null]));
 
 /* same: the rows that repeat a charge of another paper or page (papers.mjs). They wait for nobody, and each can be listed on its own. { row: { to, copy, by } }, by: 'check' where a correction showed it, 'join' where a person said it.
-   own: the rows that a person listed on their own. open: those that a person adds as an open charge although the page prints an outcome beside them. said: what a person said about the case of a paper. instead: { read: entered }, the rows that were entered by hand in the place of one that was read.
+   own: the rows that a person listed on their own. open: those that a person adds as an open charge although the page prints an outcome beside them. misread: { row: what a person wrote in the place of an outcome that they say was misread }. said: what a person said about the case of a paper. instead: { read: entered }, the rows that were entered by hand in the place of one that was read.
    strange: a repeat that tells of something else than its charge (papers.mjs, foldsOf).
    looked: the charges with something on the paper that the reader cannot take, which a person has looked at (doubtsOn). facts: what the pages print around each charge (printed.mjs). first: the repeats as the reading alone gives them, for a row that says again what was read. The reader's own form has no place for any of these, so they stay beside it. */
 export function begin(extraction, printed = null) {
   const facts = factsOf(extraction, printed),
-    same = foldsOf({ ...extraction, facts }),
+    same = foldsOf(viewOf({ facts }, extraction)),
     ends = repeatsNow({ same });
   return {
     pages: [],
@@ -57,6 +60,7 @@ export function begin(extraction, printed = null) {
     own: [],
     said: {},
     open: [],
+    misread: {},
     instead: {},
     made: 0,
     entries: extraction.charges.map(r => ({
@@ -93,8 +97,24 @@ export const outcomeBelow = (review, e) =>
   e.values.disposition || review.open.includes(placeOf(review, e.id))
     ? ''
     : review.facts.rows[placeOf(review, e.id)]?.outcome || '';
-export const asOpen = (review, id) =>
-  withRow({ ...review, open: [...review.open, placeOf(review, id)] }, id, () => ({}));
+/* day: when a person said so. It goes into the case with the charge. misread: they had said that the outcome was misread, and that still holds. */
+export const asOpen = (review, id, day = '', misread = false) =>
+  withRow(
+    {
+      ...review,
+      open: [...review.open, placeOf(review, id)],
+      openOn: { ...review.openOn, [placeOf(review, id)]: day },
+      misread: misread ? review.misread : without(review.misread, placeOf(review, id)),
+    },
+    id,
+    () => ({}),
+  );
+/* The other answer to an outcome that a person wrote over: it was misread. word: what they wrote. The answer holds for this word alone (job.js, wasMisread). */
+export const asMisread = (review, id, word) => ({
+  ...review,
+  open: review.open.filter(p => p !== placeOf(review, id)),
+  misread: { ...review.misread, [placeOf(review, id)]: word },
+});
 /* The row as the reader will hand it on: a quantity that a person entered is theirs, not a printed one (reviewed.py). */
 export const asItStands = (x, e) => {
   const r = (!e.added && rowOf(x, e.id)) || EMPTY,
@@ -168,7 +188,7 @@ export const listedIn = (review, skipped = false) =>
       (skipped || e.status !== 'excluded') &&
       !(e.added && blank(e)),
   );
-export const viewOf = (review, x) => ({ ...x, said: review.said, facts: review.facts });
+export const viewOf = (review, x) => ({ ...ownNumbers(x, review.facts.noted), said: review.said, facts: review.facts });
 /* The lines that a person took out of a charge because they tell of something else. The papers after them are compared with them too. */
 const lone = review => review.own.filter(id => review.first[id]?.strange);
 /* What the page prints around one row. A row entered by hand stands where the one that was read stood. */
@@ -368,10 +388,18 @@ export function settle(review, x, touched = null, stay = []) {
 /* The fields of a row as they were read. */
 export const reset = (review, x, id) =>
   settle(
-    withRow({ ...review, open: review.open.filter(p => p !== placeOf(review, id)) }, id, e => {
-      const r = rowOf(x, id);
-      return r ? { status: 'pending', values: Object.fromEntries(FIELDS.map(f => [f, r[f] ?? null])) } : e;
-    }),
+    withRow(
+      {
+        ...review,
+        open: review.open.filter(p => p !== placeOf(review, id)),
+        misread: without(review.misread, placeOf(review, id)),
+      },
+      id,
+      e => {
+        const r = rowOf(x, id);
+        return r ? { status: 'pending', values: Object.fromEntries(FIELDS.map(f => [f, r[f] ?? null])) } : e;
+      },
+    ),
     x,
     id,
   );
@@ -598,6 +626,24 @@ export function seeLoose(review, page, yes) {
   const rest = review.looked.filter(i => i !== LOOSE + page);
   return { ...reopen(review, page), looked: yes ? [...rest, LOOSE + page] : rest };
 }
+/* The outcomes that a page prints and that belong to no charge for certain: words on a line of their own (printed.mjs, free), and sentences about a count that no line has, or more than one (papers.mjs, toldOf). A person looks at them once for the page. Those that the reader itself shows stand at its place (inArea). → [{ text, box }] */
+const lostOn = (review, x, page) => [
+  ...(review.facts.free?.[page] || []),
+  ...(toldOf(viewOf(review, x), repeatsNow(review)).lost[page] || []).map(text => ({ text })),
+];
+const inArea = (value, o) => flat(value.evidence.excerpt).includes(o.text);
+export const lostIn = (review, x, page, value) => lostOn(review, x, page).some(o => inArea(value, o));
+export const freeOn = (review, x, page) =>
+  lostOn(review, x, page).filter(o => !areasOn(x, page).some(a => inArea(a.value, o)));
+const freeKey = l => 'free:' + l.map(o => o.text).join('/'),
+  unplaced = (review, x, page) =>
+    (l => l.length > 0 && !review.looked.includes(page + freeKey(l)))(freeOn(review, x, page));
+export const sawFree = (review, x, page) => freeOn(review, x, page).length > 0 && !unplaced(review, x, page);
+export function seeFree(review, x, page, yes) {
+  const key = page + freeKey(freeOn(review, x, page)),
+    rest = review.looked.filter(i => i !== key);
+  return { ...reopen(review, page), looked: yes ? [...rest, key] : rest };
+}
 /* Where pages may be missing. The reader only says so of the whole document. The numbers that the pages print show the place: “1 of 2” with no “2 of 2” in the same paper. Two papers can print the same total, so the pages of each paper are counted by themselves. A page that the reader gave to no paper goes with the one that it follows, or that lacks its number.
    → { page: { has: the number on that page, of, lacks: the numbers that are missing } } */
 export function gapsIn(extraction) {
@@ -667,6 +713,7 @@ export const openOn = (review, extraction, page) => ({
     areasOn(extraction, page).filter(a => !review.areas.includes(a.index)).length +
     doubtsOn(review, page).filter(e => !sawDoubt(review, e.id)).length +
     unseen(review, page) +
+    unplaced(review, extraction, page) +
     unmet(review, extraction, page),
 });
 /* A page whose numbers may mean another case, while its rows count as repeats: a person has to see it. */
@@ -691,7 +738,9 @@ export const seeAreas = (review, extraction, page) =>
     areasOn(extraction, page).reduce(
       (r, a) => seeArea(r, extraction, a.index, true),
       (r => (gapOn(extraction, page) ? seeGap(r, page, true) : r))(
-        looseOn(review, page).length ? seeLoose(review, page, true) : review,
+        (r => (freeOn(review, extraction, page).length ? seeFree(r, extraction, page, true) : r))(
+          looseOn(review, page).length ? seeLoose(review, page, true) : review,
+        ),
       ),
     ),
   );
@@ -712,6 +761,7 @@ export const isDone = (review, extraction) =>
   extraction.pages.every(
     p =>
       !unseen(review, p.page) &&
+      !unplaced(review, extraction, p.page) &&
       !unmet(review, extraction, p.page) &&
       doubtsOn(review, p.page).every(e => sawDoubt(review, e.id)),
   ) &&

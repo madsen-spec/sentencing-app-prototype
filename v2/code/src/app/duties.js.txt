@@ -1,13 +1,24 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The notices that can be due now, in words for the screen, the reports and the client. The engine decides which are due and when (engine/duties.mjs). rules/duties.json and content/plain.json hold the sentences.
    Nothing here is a clearance: where no notice is shown, the app has found none for the answers given. */
 import data from '../../rules/duties.json';
 import plain from '../../content/plain.json';
 import { dutiesOf } from '../engine/duties.mjs';
-import { askVictim, byUrgency, risksOf } from '../engine/risks.mjs';
-import { dayOf, dayWords, hourWords, isTime, isWeekend, nowHere, spanWords, timeWords } from '../engine/calendar.mjs';
+import { askVictim, byUrgency, isPressing, risksOf } from '../engine/risks.mjs';
+import {
+  dayOf,
+  dayWords,
+  hourWords,
+  isTime,
+  isWeekend,
+  nowHere,
+  realDay,
+  spanWords,
+  timeWords,
+} from '../engine/calendar.mjs';
 import { cap, namesOf } from './model.js';
-import { byWords, riskView } from './risks.js';
+import { endOf, lastOf, openHour, riskView } from './risks.js';
+import { inDoubt } from './currency.js';
 
 export const DUTIES = data.duties;
 /* The notices about work with children are worked out here, and the rest in risks.js. */
@@ -44,6 +55,9 @@ const WHAT = {
   sentence: 'the sentence',
   listing: 'word of the listing',
 };
+/* What the day and the hour of an event are asked as. */
+export const whenOfEvent = kind =>
+  'Day and time ' + (kind === 'listing' ? 'the person was told of the listing' : 'of ' + WHAT[kind]);
 /* For the client: what the notice is about, and from when the time runs where that is not the same. */
 const YOURS = {
   arrest: 'your arrest',
@@ -56,16 +70,34 @@ const YOURS = {
   listing: 'a founded or indicated child abuse report that lists you as a perpetrator',
 };
 const FROM = { listing: 'you were told of it' };
+/* “ on December 20, 2026” behind the name of an event, where the case has another one of its kind. */
+const onDay = (r, events) =>
+  r.event && r.event.at && !r.early && events.filter(e => e.kind === r.event.kind).length > 1
+    ? ' on ' + dayWords(dayOf(r.event.at))
+    : '';
 /* “9:15 a.m. on December 21, 2026”, or the day alone. */
 const at = t => (isTime(t) ? `${hourWords(t)} on ${dayWords(dayOf(t))}` : dayWords(t)),
   given = t => `Given ${isTime(t) ? 'at' : 'on'} ${at(t)}`,
-  /* “the hour of the arrest, which is not entered”, or which of two alike it was. */
+  /* “the hour of the arrest, which is not entered”, one that never was, or which of two alike it was. */
   hourOf = r =>
     r.twice
       ? `which ${hourWords(r.event.at)} it was, because the clock showed that hour twice`
-      : `the hour of ${WHAT[r.event.kind]}, which is not entered`,
+      : `the hour of ${WHAT[r.event.kind]}, which ${r.gap ? 'has to be checked' : 'is not entered'}`,
   /* Both ends, where an hour decides between them. */
   between = r => `between ${timeWords(r.due)} and ${timeWords(r.until)}`;
+/* What stands right beside a time that is counted from a day which does not fit another day of the case. The time stays, because a missed one is the worse mistake. counts: the charges that the time is for. → (event, counts) => { client, lawyer }, each empty where the day fits */
+const checksOf = state => {
+  const odd = inDoubt(state);
+  return (e, counts) =>
+    odd(e, counts)
+      ? {
+          client: ' ' + plain.first.checkDay.replace('{0}', YOURS[e.kind]),
+          lawyer: `The day of ${
+            WHAT[e.kind]
+          } does not fit another day of this case. Check it before you rely on this time.`,
+        }
+      : { client: '', lawyer: '' };
+};
 /* What is not settled about a notice. Each is a question for the attorney, and the app takes the reading that gives notice. */
 const OPEN = {
   summons:
@@ -102,10 +134,9 @@ const oddWords = r =>
     : '';
 /* One sentence on where the notice stands. On paper nothing counts down. */
 function standing(r, paper) {
-  const e = r.event && WHAT[r.event.kind],
-    end = r.due && timeWords(r.due),
-    /* The last moment at which the time can have ended. */
-    last = r.until ? timeWords(r.until) + ' at the latest' : end,
+  const e = r.event && WHAT[r.event.kind] + r.on,
+    end = r.due && endOf(r),
+    last = r.due && lastOf(r),
     /* What is still missing before a delivery is more than a claim. */
     ask = [
       !['yes', 'no'].includes(r.written) && 'whether it was in writing',
@@ -165,8 +196,9 @@ function standing(r, paper) {
         : 'Ask in private about paid or volunteer work with children. Written notice may be due within 72 hours of the arrest.';
   }
 }
-const pointsOf = r =>
+const pointsOf = (r, check) =>
   [
+    check.lawyer,
     r.by === 'parent' && OPEN.parent,
     r.gap &&
       `There was no ${at(
@@ -196,15 +228,18 @@ const pointsOf = r =>
 const claimOf = r => !!r.loose && ['late', 'check', 'given'].includes(r.status);
 /* Given late, or given while nobody can say whether it was in time, or not shown yet. There is no notice left to give, but the client still has to ask the lawyer about this one. */
 const doubtOf = r => claimOf(r) || ['late', 'check'].includes(r.status) || (r.status === 'given' && !r.due);
-/* The client is told what to do and by when, in the words of content/plain.json. line: the same for one of several events in one task (clientBlocks). */
-function clientOf(r) {
+/* The client is told what to do and by when, in the words of content/plain.json. line: the same for one of several events in one task (clientBlocks). check: what stands beside the time (checksOf). */
+function clientOf(r, check) {
   const p = plain.duties[r.rule],
     doubt = doubtOf(r),
     known = !['ask', 'counsel'].includes(r.status),
-    e = r.event && YOURS[r.event.kind],
-    after = r.event && (FROM[r.event.kind] || e),
-    end = r.due && timeWords(r.due),
-    last = r.until ? timeWords(r.until) + ' at the latest' : end,
+    told = r.event && FROM[r.event.kind],
+    name = r.event && YOURS[r.event.kind],
+    /* The day belongs to the word of a listing, and not to the listing. */
+    e = name && (told ? name : name + r.on),
+    after = name && (told || name) + r.on,
+    end = r.due && endOf(r, true),
+    last = r.due && lastOf(r, true),
     NOW = 'Call your lawyer today. Give the notice now, even though it is late.',
     MAYBE = 'may already have ended. Call your lawyer today, and give the notice now.',
     ASK = `Ask your lawyer whether the notice about ${e} was given within the 72 hours.`,
@@ -215,20 +250,18 @@ function clientOf(r) {
       overdue: ['ended at', last],
     }[r.status],
     when = say
-      ? `The 72 hours after ${after} ${say.join(' ')}.${r.status === 'overdue' ? ' ' + NOW : ''}`
+      ? `The 72 hours after ${after} ${say.join(' ')}.${check.client}${r.status === 'overdue' ? ' ' + NOW : ''}`
       : {
-          maybe: `The 72 hours after ${after} ${MAYBE}`,
+          maybe: `The 72 hours after ${after} ${MAYBE}${check.client}`,
           open: `The 72 hours run from the day ${
-            FROM[r.event && r.event.kind] || 'of ' + e
+            told || 'of ' + e
           }, and that day is not on this page. The notice may already be due. Call your lawyer today.`,
           /* That it was late is for the lawyer’s pages. The client carries this one. */
           late: `Go over the notice about ${e} with your lawyer. ${KEPT}`,
           check: `${ASK} ${KEPT}`,
           given:
             r.event && !r.due
-              ? `${ASK} The 72 hours run from the day ${
-                  FROM[r.event.kind] || 'of ' + e
-                }, and that day is not on this page. ${KEPT}`
+              ? `${ASK} The 72 hours run from the day ${told || 'of ' + e}, and that day is not on this page. ${KEPT}`
               : (r.loose ? '' : 'The notice was given. ') + KEPT,
         }[r.status];
   return {
@@ -240,11 +273,11 @@ function clientOf(r) {
     more: doubt ? [] : p.more,
     line:
       e &&
-      `${cap(FROM[r.event.kind] ? 'word of ' + e : e)}: ${
+      `${cap(told ? `word${r.on} of ${e}` : e)}: ${
         say
-          ? `the 72 hours ${say.join(' ')}.${r.status === 'overdue' ? ' ' + NOW : ''}`
+          ? `the 72 hours ${say.join(' ')}.${check.client}${r.status === 'overdue' ? ' ' + NOW : ''}`
           : r.status === 'maybe'
-          ? `the 72 hours ${MAYBE}`
+          ? `the 72 hours ${MAYBE}${check.client}`
           : r.status === 'open'
           ? 'its day is not on this page. The 72 hours may already have ended. Call your lawyer today.'
           : r.status === 'late'
@@ -309,20 +342,36 @@ function againOf(state, hits, now, had) {
     },
   ];
 }
+/* Where an hour decides whether a delivery was in time, the word beside it asks for the hour and not for proof. */
+export const isClaim = d => !!d.claim && d.status !== 'check',
+  isDone = d => ['given', 'late', 'over'].includes(d.status) && !isClaim(d);
+/* The urgent tasks: what is due today or holds now. They stand above the figures of the case, and the rest of the list below them. */
+export const pressingOf = v => v.duties.filter(d => !isDone(d) && (isPressing(d) || d.leads));
 /* A delivery that still has to be shown has the place of a notice that has to be checked, and stands before those that have not begun. */
 const placed = r => (r.claim ? { ...r, status: 'check' } : r);
+/* The case as the times below read it. An entry that stands for no day counts as not entered, as the notice about it says (currency.js, oddDays), so no time is counted from it. */
+const onCalendar = state => ({
+  ...state,
+  events: (state.events || []).map(e => ({ ...e, at: realDay(e.at) })),
+  dates: { ...state.dates, hearing: realDay((state.dates || {}).hearing) },
+});
+/* The day that Court view names is the one that Case names, in fewer words. */
+const inCourt = r => (r.status === 'overdue' ? lastOf(r) : endOf(r)).replace(/^midnight at (?=the end of )/, '');
 /* hits: every charge as filed, with the ids of the rules it matches (model.js). */
-export function dutyView(state, hits) {
-  const now = state.now || nowHere(),
-    { rows, left } = dutiesOf({
+export function dutyView(entered, hits) {
+  const state = onCalendar(entered),
+    now = state.now || nowHere(),
+    { rows: found, left } = dutiesOf({
       list: CHILDREN,
       person: state.profile,
       hits,
-      events: state.events || [],
+      events: state.events,
       now,
       paper: risksOf(state).paper,
     }),
-    risks = riskView(state, hits, now, RISKS);
+    rows = found.map(r => ({ ...r, on: state.unnamed ? '' : onDay(r, state.events) })),
+    check = checksOf(state),
+    risks = riskView(state, hits, now, RISKS, check);
   return {
     duties: [
       ...rows.map(r => ({
@@ -336,12 +385,12 @@ export function dutyView(state, hits) {
         when: standing(r),
         paper: standing(r, true),
         because: r.counts.length ? namesOf(r.counts) : '',
-        points: pointsOf(r),
-        client: clientOf(r),
+        points: pointsOf(r, check(r.event, r.counts)),
+        client: clientOf(r, check(r.event, r.counts)),
       })),
       ...risks.rows,
     ]
-      .map(r => ({ ...r, by: r.due ? byWords(r.due) : '' }))
+      .map(r => ({ ...r, by: r.due ? inCourt(r) : '' }))
       .sort((a, b) => byUrgency(placed(a), placed(b))),
     again: againOf(state, hits, now, rows),
     dutiesOut: [

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The fictional cases that the interface tests of the December 24, 2026 review share. Line numbers are those of the reviewed list; tests/review/kit.mjs checks that they still name the same lines. */
 export const AGG = 98, // § 2702(a)(1), caused serious bodily injury, F-1, OGS 18
   DUI = 2034, // 75 Pa.C.S. § 3802(c), second offense, M-1, OGS 9
@@ -68,6 +68,13 @@ export async function discard(p) {
 /* The case on the screen as it is stored: in its window until someone presses Keep, and on the device afterwards. */
 export const kept = p =>
   p.evaluate(() => JSON.parse(sessionStorage.getItem('colloquy2.current') || localStorage.getItem('colloquy2.current')));
+/* The day of the offense for the whole case, on the open Case page. The client summary waits for it. */
+export async function onDay(p, day = '2026-03-01') {
+  await p.locator('button.row', { hasText: 'Dates and earlier convictions' }).click();
+  await p.locator('.sheet input[type=date]').first().fill(day);
+  await p.locator('.sheet .btn', { hasText: /^Save$/ }).click();
+  await p.waitForSelector('.sheet', { state: 'detached' });
+}
 /* Turns court view to the plea page. */
 export async function toPlea(p) {
   for (let i = 0; i < 12; i++) {

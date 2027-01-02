@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Several photographed pages as one PDF, so the reader sees one document. Each JPEG goes in as it is, byte for byte, and nothing is drawn again. */
 
 /* The kind and size of a picture from its own first bytes. */

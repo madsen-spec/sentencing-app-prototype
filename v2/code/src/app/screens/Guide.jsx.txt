@@ -1,12 +1,14 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useRef, useState } from 'preact/hooks';
 import { Minus, Plus, Calculator, CalendarClock, Flag, ShieldCheck, Info, Package, SunMoon } from 'lucide-preact';
 import { useStore, useHeld, useDraft, dropDraft, askScore, isTouched, settings } from '../store.js';
 import { guide, checked, longDate, maker, makerSite, privacyPolicy, ruleFiles, rules } from '../data.js';
 import { releaseStatus } from '../approval.js';
-import { basisOf, cap, nb, prsOf, prsWithout } from '../model.js';
+import { basisOf, cap, nb, prsOf, prsWithout, sameCounts, seenOf } from '../model.js';
+import { waitingFor } from '../choice.js';
+import { PRS_SEEN } from '../questions.js';
 import { AREAS } from '../areas.js';
-import { correctedLines } from '../../engine/notes.mjs';
+import { correctedLines, twoScoreLines } from '../../engine/notes.mjs';
 import { GROUPS } from '../../data/text.js';
 import { Sheet, Row, Cite, Fold, Segmented, Switch, saved } from '../ui.jsx';
 import { Erase } from './Kept.jsx';
@@ -155,14 +157,30 @@ const hasDui = n => n.dui1 + n.dui2 + n.dui3 > 0;
 const sayCounts = (name, x, n) =>
   `${name.split(':')[0]}, ${x} ${x === 1 ? 'conviction' : 'convictions'}. Prior record score ${prsOf(n)}.` +
   (hasDui(n) ? ` On a DUI charge ${prsWithout(n)}.` : '');
-/* The counts stay with the case once their score is used, so the sheet can be opened again and corrected. Until then they are only a draft.
- * onUse(ask) gets { to, duiTo, counts, basis }: the score, and the score of a DUI charge, which leaves the earlier DUI convictions out.
- * start: the convictions to begin with, where they are not those of the case. now: which score is in use, where it is not the one of the case.
+/* One of the two marks on the convictions behind a score. Blank reads “Not verified”. */
+export const SeenMark = ({ of, value, onChange }) => (
+  <label class="basis tall">
+    <span>{PRS_SEEN[of].label}</span>
+    <select data-id={'seen-' + of} value={value} onChange={e => onChange(e.currentTarget.value)}>
+      {PRS_SEEN[of].options.map(([k, words]) => (
+        <option value={k}>{words}</option>
+      ))}
+    </select>
+  </label>
+);
+/* The counts stay with the case once their score is used, so the sheet can be opened again and corrected. Until then they are only a draft. The two marks go with them: once a count is changed, nobody has looked the new ones up.
+ * onUse(ask) gets { to, duiTo, counts, seen, basis }: the score, and the score of a DUI charge, which leaves the earlier DUI convictions out.
+ * start: the convictions to begin with, where they are not those of the case. marks: what was looked up about those. now: which score is in use, where it is not the one of the case.
  * With nothing entered there is no result, only a way to say that there is nothing to enter. That is somebody’s word and no working out, so such a 0 stays assumed. */
-export function PrsHelper({ onClose, onUse = askScore, start, now }) {
+export function PrsHelper({ onClose, onUse = askScore, start, marks, now }) {
   const s = useStore(),
     cur = s.current,
+    waiting = waitingFor(cur, 'prs'),
     [n, change] = useDraft('counts', { ...NONE, ...(start || cur.counts) }),
+    [seen, setSeen] = useDraft(
+      'counts-seen',
+      seenOf(start && marks ? { prsSeen: marks } : start && !sameCounts(start, cur.counts) ? null : cur),
+    ),
     to = prsOf(n),
     none = !Object.values(n).some(Boolean),
     basis = !none ? 'worked' : cur.prs === to && cur.prsBasis !== 'worked' ? cur.prsBasis : '',
@@ -188,7 +206,9 @@ export function PrsHelper({ onClose, onUse = askScore, start, now }) {
       tap();
       change(put);
       put(next);
-      tell(sayCounts(name, x, next));
+      const marked = !!(seen.juvenile || seen.lapse);
+      if (marked) setSeen(m => Object.assign(m, { juvenile: '', lapse: '' }));
+      tell(sayCounts(name, x, next) + (marked ? ' What was verified has to be entered again.' : ''));
     },
     stepper = (k, name, what, most) => (
       <div class={'stepper' + (/^dui/.test(k) ? ' of' : '')}>
@@ -224,12 +244,13 @@ export function PrsHelper({ onClose, onUse = askScore, start, now }) {
       title="Prior record score"
       sub="Count convictions, and qualifying juvenile adjudications, decided before this offense."
       onClose={() => {
-        const ask = used.current && { to, duiTo, counts: n, basis, sheet: true };
+        const ask = used.current && { to, duiTo, counts: n, seen, basis, sheet: true };
         dropDraft('counts');
+        dropDraft('counts-seen');
         onClose();
         if (ask) onUse(ask);
       }}
-      guard={{ holds: () => isTouched('counts'), save: use, words }}
+      guard={{ holds: () => isTouched('counts') || isTouched('counts-seen'), save: use, words }}
       foot={
         <>
           <button type="button" class="btn quiet" onClick={() => window.__closeSheet()}>
@@ -242,7 +263,12 @@ export function PrsHelper({ onClose, onUse = askScore, start, now }) {
       }
     >
       <p class="in-use">
-        {now || (cur.prs === null ? 'The case has no score yet.' : `The case uses ${cur.prs}, ${basisOf(cur)}.`)}
+        {now ||
+          (waiting
+            ? `The scores ${waiting.map(p => p ?? 'none').join(' and ')} wait for a choice in this case.`
+            : cur.prs === null
+            ? 'The case has no score yet.'
+            : `The case uses ${cur.prs}, ${basisOf(cur)}.`)}
         {none && ' No earlier convictions are entered here.'}
       </p>
       <div class="group pad">
@@ -255,6 +281,14 @@ export function PrsHelper({ onClose, onUse = askScore, start, now }) {
           </>
         ))}
       </div>
+      {/* With no conviction entered there is nothing to look up. */}
+      {to !== '0' && (
+        <div class="group pad">
+          {Object.keys(PRS_SEEN).map(k => (
+            <SeenMark of={k} value={seen[k]} onChange={v => setSeen(m => Object.assign(m, { [k]: v }))} />
+          ))}
+        </div>
+      )}
       <div class="folds not">
         <Fold label="What not to count" open={not} onFlip={() => setNot(!not)}>
           <div class="prose small">
@@ -360,9 +394,11 @@ function Data({ onClose }) {
           {canScan && (
             <li>
               <b>Photos and PDFs of a complaint</b> are read on this device. They are let go when the scan closes. The
-              case keeps the charges, where each one stood, what was first read where you corrected it, and a
-              fingerprint of the file, by which the app knows the same document again. A photo you chose stays where it
-              was.
+              case keeps the charges, each place where one stood, what was first read where you corrected it, and a
+              fingerprint of the file, by which the app knows the same document again. Where a page says that a charge
+              ended and you answered that it is still open, the case also keeps that page number, its words for the
+              outcome and the day of your answer. Where you said that charges of two cases stay together, it keeps that
+              answer and its day. A photo you chose stays where it was.
             </li>
           )}
           {canScan && (
@@ -371,7 +407,7 @@ function Data({ onClose }) {
               about the person go into the case. They are kept the way the case is and can show in a report. The name,
               contacts, earlier matters and notes do not. They stay in {native ? 'the app' : 'this window'} under
               “Interview answers” beside the case, and are gone when {native ? 'the app' : 'the window'} closes
-              {native ? '' : ' or reloads'}.
+              {native ? '' : ' or reloads'}. The dates you chose to carry stay in the case.
             </li>
           )}
           {canScan && __WEB_TEST__ && (
@@ -427,8 +463,10 @@ function About({ onClose }) {
         <p>
           Ranges, maximums, mandatory minimums and fines come from the Pennsylvania Commission on Sentencing’s published
           lists and the statutes named with each charge. The Commission has corrected {correctedLines} lines that the
-          Pennsylvania Code still prints the old way. The app follows the corrections, and each of those lines says so.
-          It leaves out two lines for the retail sale of ephedrine products, which the corrections take off the list.
+          Pennsylvania Code still prints the old way. On {twoScoreLines()} of them only the gravity score differs. The
+          app shows both ranges there, labeled “printed Code” and “Commission correction,” and adopts neither. On the
+          other {correctedLines - twoScoreLines()} the statute sets the grade. Each of those lines says so. The app
+          leaves out two lines for the retail sale of ephedrine products, which the corrections take off the list.
         </p>
         <p>
           Consequence rules were compared with the cited sources on{' '}

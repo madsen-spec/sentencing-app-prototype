@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Collateral-consequence matcher. Every legal statement lives in rules/*.json with its authority; this file only matches.
  *
  * rule = {
@@ -33,7 +33,7 @@
  *   yieldsTo   [rule ids]   the rule is left out where another count surely brings one of these, such as a bar on the same program. A rule whose status is 'review' makes way for one of these that is 'depends' too, but only while nothing on its own charge settles it. Once an answer does, it stays, whatever another count brings.
  *   beside     { match, except, rules }   the rule speaks only where another count fits these clauses, or surely brings one of these rules. Its own match and except still test its own charge.
  *              may: [rule ids] that another count may bring but does not surely bring. The rule then stands beside the ones in insteadOf and replaces none of them.
- *              event: 'apart', where the two counts came from separate events (same-event.mjs), or 'one', where they may have come from one. A rule with 'one' stands beside the ones in insteadOf on the later count and replaces none.
+ *              event: 'apart', where the two counts came from separate events (same-event.mjs), or 'one', where they may have come from one. A rule with 'one' stands beside the ones in insteadOf on the later count and replaces none. There rules also counts one that waits for a fact.
  *              With metBy, an answer that reads both counts (pair in answers.mjs) settles it: 'no' takes the other count out, and 'yes' makes the rule sure. While it is open, what is sure on this count alone stays,
  *              and the rule is left out where any count surely brings one of yieldsTo.
  *   insteadOf  [rule ids]   with beside: the rule takes the place of these on its own charge. The first one in the file that fits wins. It may name an earlier rule with beside, where two other counts work together.
@@ -49,6 +49,7 @@ import { Limits, Logic, Totals, analyze, makeRow, statuteGrade, tier } from './i
 import { ANSWERS } from './answers.mjs';
 import { drugAct } from './diversion.mjs';
 import { termsOf } from './qualifying.mjs';
+import { afterRefusal, exceptionOpen } from './refusal.mjs';
 import { relation } from './same-event.mjs';
 const RANK = { yes: 3, depends: 2, review: 1 };
 export const TURNS_ON = [
@@ -106,7 +107,7 @@ export function subjectOf(row, info) {
     least: isInchoate(row) ? 0 : leastOf(info.minimum.fixed),
     unknown: !!lim.unknown && !lim.orLife,
     cov: !!info.cov,
-    family: !!row.adjustments?.dv,
+    family: !!(row.adjustments?.dv || row.kin),
     inchoate: isInchoate(row),
     listed: !!row.entry,
     summary: row.grade === 'Summary',
@@ -206,7 +207,7 @@ export function matchRules(rules, row, info, left = []) {
           : false;
     if (!strict && !byMax) continue;
     let status = byMax && r.status === 'yes' ? 'depends' : r.status;
-    const met = r.metBy ? ANSWERS[r.metBy](s, row, r) : null;
+    const met = afterRefusal(r, row, r.metBy ? ANSWERS[r.metBy](s, row, r) : exceptionOpen(r, row));
     if (r.insteadOf && !(met && (met.answer === 'yes' || (met.answer === 'open' && met.needs)))) continue;
     if (met && met.answer === 'no') {
       left.push({ rule: r, why: met.why, cite: met.cite || '' });
@@ -290,7 +291,10 @@ export function together(rules, list, all = list) {
         words = own.say ? { ...r, ...own.say } : r,
         needs = own.needs || r.needs,
         said = new Map(near.map(q => [q, pair ? pair(o.v.row, q.v.row).answer : ''])),
-        fits = near.filter(q => said.get(q) !== 'no' && (fit(r.beside, q.s) || any(q, r.beside.rules))),
+        /* What two counts of one event may bring does not turn on their order. The rule already speaks where a term of the later count is still open, so an open one of the earlier count brings it too. */
+        brings = q =>
+          r.beside.event === 'one' ? (r.beside.rules || []).some(id => q.named.has(id)) : any(q, r.beside.rules),
+        fits = near.filter(q => said.get(q) !== 'no' && (fit(r.beside, q.s) || brings(q))),
         sure = fits.filter(q => said.get(q) === 'yes'),
         meets = sure.length ? sure : fits,
         status = sure.length ? 'yes' : r.status,

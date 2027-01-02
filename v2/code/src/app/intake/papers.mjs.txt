@@ -1,8 +1,8 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* One PDF often holds several papers of one case: the complaint, the notice of a hearing, the docket sheet. Each prints the same charges again, and a page can be there twice. Here the rows that stand for one charge are found, so that a person is offered each charge once.
    No row is thrown away. One that repeats a charge stays in the record beside the row it repeats, where it differs is said there, and a person can list it on its own. Two counts of the same offense on one paper are two charges and stay two. Nothing here says which paper is right. */
 
-import { apart, doubted, evidenceIn, known, order, rival } from './evidence.mjs';
+import { FIRST, apart, doubted, evidenceIn, known, order, rival } from './evidence.mjs';
 import { factsOf } from './printed.mjs';
 
 /* Which paper gives the list that the others are compared with: the one that charges comes first. */
@@ -232,33 +232,55 @@ const dayOf = v => {
 
 /* ---- which case a paper is of ---- */
 /* Two papers can print numbers that name two cases. Then the same offense on both is two charges, and none of them may go as a repeat. An offense tracking number is a letter and seven figures. The two levels of court give one case two docket numbers, so only numbers of one court are compared. The number of a complaint or an incident counts where the first two say nothing.
-   → null: nothing says anything. { tied }: they have a number in common, 3 for one of the court, 2 for that of the complaint, 1 for that of the incident, which two defendants can share. { sure: true, … }: two cases. { sure: false, … }: the numbers differ, and a scan may have misread one, or the papers may mean two different numbers. none: two complaints, and no number that both of them have. */
+   → null: nothing says anything. { tied }: they have a number in common, 3 for one of the court, 2 for that of the complaint, 1 for that of the incident, which two defendants can share. odd: beside the number of the court that they share, the other one surely differs. { sure: true, … }: two cases. { sure: false, … }: the numbers differ, and a scan may have misread one, or the papers may mean two different numbers. none: two complaints, and no number that both of them have. */
 const plain = l => (l || []).map(v => tight(v).replace(/[^A-Z0-9]/g, '')).filter(Boolean),
   WHOLE = { otn: /^[A-Z]\d{7}$/, docket: /^[A-Z]{2}\d{2,5}[A-Z]{2}\d{7}\d{4}$/ },
   scanned = (x, group) => x.charges.some(r => r.group === group && scan(r)),
   /* The form of a complaint is always read from its picture. A number that a page of printed text gives too was not misread. */
   printed = (x, key, v) => x.pages.some(p => p.method === 'pdf_text' && plain(p.references?.[key]).includes(v)),
+  poorIn = (x, g, h) => (key, v, w) => (scanned(x, g) && !printed(x, key, v)) || (scanned(x, h) && !printed(x, key, w)),
   isComplaint = group => ['complaint', 'private_complaint'].includes(kindIn(group));
+/* The numbers that a court gives a case, the surest first. */
+const COURT = [
+  ['otn', 'OTN'],
+  ['docket', 'docket number'],
+];
 /* a, b: the numbers of two papers or pages. poor(key, v, w): whether one of the two numbers may have been misread. both: both are complaints. */
 function differ(a = {}, b = {}, poor = () => false, both = false) {
   const found = [],
     pair = key => [plain(a[key]), plain(b[key])],
-    said = (key, what, sure) => ({ what, here: a[key].join(', '), there: b[key].join(', '), sure });
-  for (const [key, what] of [
-    ['otn', 'OTN'],
-    ['docket', 'docket number'],
-  ]) {
-    const court = v => (key === 'docket' ? v.slice(0, 2) : ''),
-      [l, m] = pair(key);
-    if (l.some(v => m.includes(v))) return { tied: 3 };
-    const pairs = l.flatMap(v => m.filter(w => court(v) === court(w)).map(w => [v, w]));
+    said = (key, what, sure) => ({ what, here: a[key].join(', '), there: b[key].join(', '), sure }),
+    tied = COURT.find(([key]) => (([l, m]) => l.some(v => m.includes(v)))(pair(key)));
+  let odd = null;
+  for (const [key, what] of COURT) {
+    /* The two levels of court give one case two numbers. Beside a number in common, only two of the very same court differ: a case can go from one district to another. */
+    const court = v => (key === 'docket' ? (tied ? /^[A-Z]+\d*/.exec(v)?.[0] : v.slice(0, 2)) : ''),
+      [l, m] = pair(key),
+      pairs = l
+        .filter(v => !l.some(u => court(u) === court(v) && m.includes(u)))
+        .flatMap(v => m.filter(w => court(v) === court(w)).map(w => [v, w]));
     if (!pairs.length) continue;
     /* Two figures can be misread in one poor scan. But two tracking numbers given out one after the other also differ in two, the last ones: those are two cases. */
     const follow = (v, w) => key === 'otn' && v.slice(0, -2) === w.slice(0, -2) && off(v.slice(-2), w.slice(-2)) === 2,
       doubt = pairs.some(
         ([v, w]) => !WHOLE[key].test(v) || !WHOLE[key].test(w) || (poor(key, v, w) && off(v, w) < 3 && !follow(v, w)),
-      );
+      ),
+      of = (r, at) => r[key].filter(v => pairs.some(p => p[at] === plain([v])[0]));
     found.push(said(key, what, !doubt));
+    if (!doubt)
+      odd ||= {
+        key,
+        values: [of(a, 0), of(b, 1)],
+        what,
+        here: of(a, 0).join(', '),
+        there: of(b, 1).join(', '),
+        sure: false,
+      };
+  }
+  if (tied) {
+    const [key, what] = tied,
+      value = a[key].find(v => plain(b[key]).includes(plain([v])[0]));
+    return { tied: 3, ...(odd && { odd: { ...odd, same: { what, value } } }) };
   }
   if (!found.some(f => f.sure)) {
     const own = ['complaint', 'incident'],
@@ -284,17 +306,35 @@ function differ(a = {}, b = {}, poor = () => false, both = false) {
   }
   return found.find(f => f.sure) || found[0] || null;
 }
+/* The reading without the numbers that a page prints only where it speaks of another case (printed.mjs, notedIn). Such a number does not say that the page is of that case. noted: { page: { docket, otn } } → bared: the papers that have no number of their own then */
+export function ownNumbers(x, noted) {
+  if (!noted || !Object.keys(noted).length) return x;
+  const less = (references, not) =>
+      Object.fromEntries(
+        Object.entries(references || {}).map(([k, l]) => [k, (l || []).filter(v => !not[k]?.includes(v))]),
+      ),
+    pages = x.pages.map(p => (noted[p.page] ? { ...p, references: less(p.references, noted[p.page]) } : p)),
+    groups = x.groups.map(g => {
+      const its = pages.filter(p => p.group === g.group),
+        not = its.map(p => noted[p.page]).filter(Boolean),
+        gone = k => not.flatMap(o => o[k]).filter(v => !its.some(p => p.references?.[k]?.includes(v)));
+      return not.length ? { ...g, references: less(g.references, { docket: gone('docket'), otn: gone('otn') }) } : g;
+    });
+  return {
+    ...x,
+    pages,
+    groups,
+    bared: groups
+      .filter((g, i) => g !== x.groups[i] && !Object.values(g.references).some(l => l.length))
+      .map(g => g.group),
+  };
+}
 /* only: one kind of number alone, where the others do not count. */
 const relate = (x, g, h, only) => {
   const [a, b] = [g, h]
     .map(k => x.groups.find(y => y.group === k)?.references)
     .map(r => (only ? { [only]: r?.[only] } : r));
-  return differ(
-    a,
-    b,
-    (key, v, w) => (scanned(x, g) && !printed(x, key, v)) || (scanned(x, h) && !printed(x, key, w)),
-    isComplaint(g) && isComplaint(h),
-  );
+  return differ(a, b, poorIn(x, g, h), isComplaint(g) && isComplaint(h));
 };
 /* Whether the numbers of two papers are surely those of two cases. crossed: also where they have one of the two numbers of the court in common, and the other one is another. */
 export const twoCases = (x, g, h) => !!relate(x, g, h)?.sure;
@@ -309,6 +349,7 @@ function casesOf(x) {
     papers = papersOf(x).map(p => p.group),
     known = papers.map((g, i) => papers.slice(0, i).map(h => relate(x, g, h))),
     between = (i, j) => (i === j ? null : known[Math.max(i, j)][Math.min(i, j)]),
+    tieOf = (i, j) => (o => (o?.odd ? 'odd' : o?.tied))(between(i, j)),
     word = i => (i ? said[papers[i]] : ''),
     sets = papers.map((_, i) => [i]),
     setOf = i => sets.find(l => l.includes(i)),
@@ -328,7 +369,9 @@ function casesOf(x) {
     vouched = (l, m) =>
       [...l, ...m].some(i => word(i) === 'same' && !given(i)) &&
       any(l, m, (i, j) => !given(i) && !given(j) && between(i, j)?.tied),
-    clash = (l, m) => (here(l) && away(m)) || (here(m) && away(l)) || (any(l, m, apart) && !vouched(l, m)),
+    /* A person said that the two are of two cases. */
+    parted = (l, m) => (here(l) && away(m)) || (here(m) && away(l)),
+    clash = (l, m) => parted(l, m) || (any(l, m, apart) && !vouched(l, m)),
     join = (l, m) => (l.push(...m), sets.splice(sets.indexOf(m), 1)),
     refs = papers.map(g => x.groups.find(y => y.group === g)?.references || {}),
     common = (i, j) =>
@@ -340,6 +383,8 @@ function casesOf(x) {
       !Object.values(refs[i]).some(l => l?.length) &&
       x.pages.some(p => p.group === papers[i]) &&
       x.pages.every(p => p.group !== papers[i] || p.method === 'pdf_text'),
+    /* Surely of the first case, because a person said so of it or of one that it goes with. Two such papers do not show two cases any more. */
+    settled = i => !i || word(i) === 'same' || (!!plainly && !plainly.of(papers[i])),
     /* { its place: the two papers that show two cases } */
     torn = {};
   for (;;) {
@@ -350,7 +395,10 @@ function casesOf(x) {
       if (d.some(j => o.includes(j))) return [];
       const two = d
         .flatMap(j => o.map(k => [j, k].sort((a, b) => a - b)))
-        .find(([j, k]) => apart(j, k) && (word(i) !== 'other' || (apart(0, j) && apart(0, k))));
+        .find(
+          ([j, k]) =>
+            apart(j, k) && !(settled(j) && settled(k)) && (word(i) !== 'other' || (apart(0, j) && apart(0, k))),
+        );
       return two ? [{ i, two, ties: Math.max(...rest.map(j => common(i, j).length)) }] : [];
     });
     if (!found.length) break;
@@ -364,12 +412,13 @@ function casesOf(x) {
       (g, i) =>
         (word(i) === 'same' || (!word(i) && !plainly.of(g))) && setOf(i) !== setOf(0) && join(setOf(0), setOf(i)),
     );
-  for (const by of [3, 2, 1])
+  /* Two with one number of the court in common and another that differs come after those that have nothing against them. */
+  for (const by of [3, 'odd', 2, 1])
     papers.forEach((_, i) => {
       for (let j = 0; j < i; j++) {
         const [l, m] = [setOf(j), setOf(i)];
         if (torn[i] || torn[j] || split(i) || split(j)) continue;
-        if (l !== m && between(i, j)?.tied === by && !clash(l, m)) join(l, m);
+        if (l !== m && tieOf(i, j) === by && !clash(l, m)) join(l, m);
       }
     });
   /* One that a person took out of the first case goes to the other case that its numbers name. Where they name two others, it is of neither until a person says so. */
@@ -407,7 +456,7 @@ function casesOf(x) {
         0,
         cases.findIndex(l => l.includes(papers.indexOf(g))),
       ),
-    /* One that is tied to papers of two cases by the numbers of the court is of both. */
+    /* One that is tied to papers of two cases by the numbers of the court is of both. Where another number speaks against that, a person's word goes first. */
     all = g => {
       const i = papers.indexOf(g);
       return cases.flatMap((l, n) =>
@@ -415,7 +464,7 @@ function casesOf(x) {
         (!word(i) &&
           !torn[i] &&
           !torn[l[0]] &&
-          l.some(j => !split(j) && between(i, j)?.tied === 3) &&
+          l.some(j => !split(j) && between(i, j)?.tied === 3 && !(between(i, j).odd && parted(l, setOf(i)))) &&
           !l.some(j => between(i, j)?.sure))
           ? [n]
           : [],
@@ -429,15 +478,57 @@ function casesOf(x) {
     all: g => (cases[of(g)] || []).map(i => papers[i]),
     loose: g => loose.has(g),
     torn: g => torn[papers.indexOf(g)]?.map(i => papers[i]) || null,
+    /* For such a paper, the one number that it has in common with each of the two: { what, value, group, page }. Not where that is not clear. */
+    by: g => {
+      const i = papers.indexOf(g),
+        found = (torn[i] || []).map(j => {
+          const [key, ...more] = COURT.filter(([k]) => common(i, j).includes(k)),
+            value = key && !more.length && refs[i][key[0]].find(v => inBoth([v], refs[j][key[0]])),
+            page = value && x.pages.find(p => p.group === papers[j] && inBoth([value], p.references?.[key[0]]))?.page;
+          return page ? { what: key[1], value, group: papers[j], page } : null;
+        });
+      return found.length === 2 && found.every(Boolean) && found[0].what !== found[1].what ? found : null;
+    },
     bare: g => bare(papers.indexOf(g)),
   };
 }
-/* A paper that is of another case than the first one, or that may be. → { sure, what, here, there, first: the paper it differs from, via: the paper of the other case that it goes with, torn: a paper of the second case, where this one names both or, bare, none } or null */
+const inBoth = (l, m) => plain(l).some(v => plain(m).includes(v)),
+  bothIn = (p, q) => COURT.every(([k]) => inBoth(p.references[k], q.references[k])),
+  /* The papers that have one number of the court in common with one before them, while the other one differs. Each such number is asked about once, and so is each pair of numbers. One that names two cases has a question of its own. sure: the paper is of another case by its numbers, and its page asks about that anyway (otherCase). → [{ paper, first: the paper before it, key, values, what, here, there, same, sure }] */
+  oddIn = (x, papers) => {
+    const { torn, of, one } = casesOf({ ...x, said: {} }),
+      asks = [];
+    papers
+      .filter(p => !torn(p.group))
+      .forEach((paper, i, l) => {
+        if (asks.some(a => bothIn(a.paper, paper))) return;
+        const main =
+            of(paper.group) && l.slice(0, i).find(q => twoCases(x, paper.group, q.group) && !one(q.group, paper.group)),
+          other = main && relate(x, paper.group, main.group),
+          [key] = (other && COURT.find(([, what]) => what === other.what)) || [];
+        if (key) {
+          const values = [paper, main].map(p => p.references[key]);
+          return void asks.push({ ...other, key, values, first: main, paper });
+        }
+        for (const first of l.slice(0, i)) {
+          /* “The same case” is that of the first paper. A paper of that case is compared with none of another one, which has a question of its own. */
+          if (!of(paper.group) && of(first.group)) continue;
+          const o = relate(x, paper.group, first.group)?.odd;
+          if (o && !asks.some(a => !a.sure && a.key === o.key && inBoth(a.values.flat(), o.values[0])))
+            return void asks.push({ ...o, first, paper });
+        }
+      });
+    return asks;
+  };
+/* A person said already that a paper with this very number is of the first case. Then the number is one of that case, and what it stands on is not asked about again. o: one of oddIn. */
+const answered = (x, papers, o) =>
+  papers.some(p => x.said?.[p.group] === 'same' && inBoth(p.references[o.key], o.values[0]));
+/* A paper that is of another case than the first one, or that may be. → { sure, what, here, there, first: the paper it differs from, via: the paper of the other case that it goes with, odd: they have one number of the court in common, same, and another one differs, torn: a paper of the second case, where this one names both or, bare, none, by: the numbers that tie it to each of the two } or null */
 export function otherCase(x, group) {
   const papers = papersOf(x),
     i = papers.findIndex(p => p.group === group);
   if (i < 1) return null;
-  const { of, one, set, all, loose, torn, bare } = casesOf(x),
+  const { of, one, set, all, loose, torn, bare, by } = casesOf(x),
     old = papers.slice(0, i).map(q => [q, relate(x, group, q.group)]),
     out = ([q, o]) => ({ what: '', here: '', there: '', ...o, first: q }),
     mates = set(group).filter(g => g !== group),
@@ -445,10 +536,12 @@ export function otherCase(x, group) {
   if (two) {
     /* A person can say that it is of neither, and that settles it. */
     const sure = x.said?.[group] === 'other';
-    return { what: '', here: '', there: '', sure, first: two[0], torn: two[1], bare: bare(group) };
+    return { what: '', here: '', there: '', sure, first: two[0], torn: two[1], bare: bare(group), by: by(group) };
   }
   if (of(group)) {
-    const direct = old.find(([q, o]) => o?.sure && !one(q.group, group)),
+    const direct =
+        old.find(([q, o]) => o?.sure && !one(q.group, group)) ||
+        old.flatMap(([q, o]) => (o?.odd && !one(q.group, group) ? [[q, { ...o.odd, sure: true }]] : []))[0],
       /* The paper it goes with, best one that names another case itself. */
       via = papers.filter(p => mates.includes(p.group)),
       shown = via.find(p => papers.some(q => !one(q.group, group) && relate(x, p.group, q.group)?.sure)) || via[0];
@@ -458,6 +551,8 @@ export function otherCase(x, group) {
     return { ...out([papers[0]]), sure: true, ...(shown && { via: shown }), ...(like && { via: like, like: true }) };
   }
   if (x.said?.[group] === 'same') return null;
+  const odd = oddIn(x, papers).find(o => o.paper === papers[i] && !o.sure && !answered(x, papers, o));
+  if (odd) return { ...out([odd.first, odd]), odd: true };
   /* Two complaints have a number of the police in common, and so have papers of two cases: perhaps two defendants after one incident. */
   const tie = (g, h) => (g === h ? 0 : relate(x, g, h)?.tied || 0),
     pair =
@@ -487,8 +582,14 @@ export function otherCase(x, group) {
     return { ...out([against, relate(x, group, against.group)]), sure: false };
   /* A number that ties the paper to one before it answers the question that a missing number leaves open. */
   if (papers.slice(0, i).some(p => mates.includes(p.group))) return null;
-  /* Or a page of printed text without any number, in a file where the first paper has one. */
-  if (loose(group) || (bare(group) && !bare(papers[0].group))) return { ...out([papers[0]]), sure: false, none: true };
+  /* Or a page of printed text without any number, in a file where the first paper has one. Or the other way round, where that one only names the number of another filing. */
+  const lacks = (g, h) => bare(g) && !bare(h);
+  if (
+    loose(group) ||
+    lacks(group, papers[0].group) ||
+    (x.bared?.includes(papers[0].group) && lacks(papers[0].group, group))
+  )
+    return { ...out([papers[0]]), sure: false, none: true };
   /* A later paper that a number ties to one before this asks nothing itself, so what differs between the two is asked here. */
   const later = papers
       .slice(i + 1)
@@ -501,12 +602,117 @@ export function otherCase(x, group) {
 }
 /* Whether two papers are of one case, with what a person said. */
 export const oneCase = (x, g, h) => casesOf(x).one(g, h);
+/* Another number of the incident on a paper that has a number of the court in common with one before it, while no number of the court differs. The charges are listed once all the same. It is said once, where the number first stands. → { here, there, first, by: what they have in common } or null */
+export function otherIncident(x, group) {
+  const papers = papersOf(x),
+    i = papers.findIndex(p => p.group === group),
+    me = papers[i]?.references || {},
+    /* PA26-0791001 and 26-791001 can be one number. */
+    bare = v => v.replace(/^[A-Z]+/, '').replace(/^(20)?(\d\d)0*/, '$2'),
+    mine = plain(me.incident);
+  if (i < 1 || papers.slice(0, i).some(p => inBoth(p.references.incident, me.incident))) return null;
+  for (const first of papers.slice(0, i)) {
+    const o = relate(x, group, first.group),
+      { references: r } = first,
+      theirs = plain(r.incident),
+      by = COURT.filter(([k]) => inBoth(me[k], r[k])).map(([, what]) => what);
+    if (
+      o?.tied !== 3 ||
+      o.odd ||
+      !theirs.length ||
+      inBoth(r.complaint, me.incident) ||
+      inBoth(r.incident, me.complaint)
+    )
+      continue;
+    if (
+      mine.some(v =>
+        theirs.some(w => bare(v) === bare(w) || (poorIn(x, group, first.group)('incident', v, w) && off(v, w) < 3)),
+      )
+    )
+      continue;
+    return { here: me.incident.join(', '), there: r.incident.join(', '), first, by };
+  }
+  return null;
+}
+/* Whether the charges that are to go into one case stand on papers of two cases. What a person said about a paper goes before its numbers. charges: [{ group, evidence }]
+   → null, { torn: a paper that names two cases, and nobody has said which one it is of }, or { first, later: the two papers, what, here, there: the number that differs and as the later and the first one have it, same (oddIn), sure: false where one number agrees and nobody has said what the other one means, ask: the page where a person can say that it is the same case } */
+export function twoIn(x, charges) {
+  const papers = papersOf(x),
+    said = x.said || {},
+    { one, of } = casesOf(x),
+    kept = papers.filter(p => charges.some(r => r.group === p.group)),
+    torn = kept.find(p => said[p.group] !== 'other' && otherCase(x, p.group)?.torn),
+    asks = oddIn(x, papers).filter(o => said[o.paper.group] !== 'same' && !answered(x, papers, o)),
+    found = [];
+  if (torn) return { torn };
+  kept.forEach((later, i) => {
+    for (const first of kept.slice(0, i)) {
+      const o = relate(x, later.group, first.group),
+        two = !one(later.group, first.group),
+        /* Nobody has said yet that it is one case all the same. */
+        open =
+          o?.odd &&
+          asks.find(
+            a =>
+              [later, first].some(p => p === a.paper || bothIn(p, a.paper)) ||
+              (a.key === o.odd.key && inBoth(a.values[0], o.odd.values.flat())),
+          )?.paper;
+      if (!two && !open) continue;
+      const { what = '', here, there, same } = o?.odd || (o?.what && o) || {},
+        /* Where a person can say so: on the page of the paper that is compared with the first case. */
+        ask = two
+          ? [later, first].find((p, n, l) => of(p.group) && !of(l[1 - n].group))
+          : (o => o?.odd || o?.sure)(otherCase(x, open.group)) && open;
+      found.push({ first, later, what, here, there, same, sure: two, ask: ask ? ask.pages[0] : null });
+    }
+  });
+  /* Two pages that are no two papers here: two complaints that the reader took for one, or a page without a list from which a person entered a charge. */
+  const pages = pagesOf(charges).map(n => x.pages[n - 1]),
+    listed = g => papers.some(p => p.group === g),
+    vouched = p =>
+      papers.some(q => said[q.group] === 'same' && COURT.some(([k]) => inBoth(q.references[k], p.references?.[k]))),
+    at = p => ({ group: p.group, name: paperName(p.group), pages: [p.page] });
+  pages.forEach((later, i) => {
+    for (const first of pages.slice(0, i)) {
+      if (later.group !== first.group && listed(later.group) && listed(first.group)) continue;
+      const o = pagesDiffer(x, later.page, first.page, poorOn(x, later.page, first.page));
+      if (o?.sure && !vouched(later) && !vouched(first)) found.push({ ...o, first: at(first), later: at(later) });
+    }
+  });
+  const rank = o => (o.sure ? 0 : 2) + (o.what ? 0 : 1);
+  return found.sort((a, b) => rank(a) - rank(b))[0] || null;
+}
 /* Two complaints can come one after the other without a printed page number. The reader then takes them for one paper, and only the numbers on the pages tell them apart. */
-const pagesDiffer = (x, p, q) => {
-  const [a, b] = [p, q].map(n => x.pages[n - 1]),
-    o = p === q ? null : differ(a.references, b.references, undefined, isComplaint(a.group));
-  return o?.none || o?.tied ? null : o;
-};
+const pagesDiffer = (x, p, q, poor) => {
+    const [a, b] = [p, q].map(n => x.pages[n - 1]),
+      o = p === q ? null : differ(a.references, b.references, poor, isComplaint(a.group));
+    return o?.none || o?.tied ? null : o;
+  },
+  /* Whether one of two numbers on two pages may have been misread. */
+  poorOn = (x, p, q) => (key, v, w) =>
+    [
+      [p, v],
+      [q, w],
+    ].some(([n, u]) => x.pages[n - 1].method !== 'pdf_text' && !printed(x, key, u)),
+  pagesOf = charges => [...new Set(charges.map(r => r.evidence.page))].sort((a, b) => a - b);
+/* The papers that some charges stand on, each with the numbers that it prints. A page that surely names another case than the rest of its paper stands for itself, and so does one that is of no paper: a person can enter a charge there. → [{ group, name, pages, references }] */
+export function standOn(x, charges) {
+  const papers = papersOf(x),
+    at = g => papers.findIndex(p => p.group === g) + 1 || papers.length + 1;
+  return [...new Set(charges.map(r => r.group))]
+    .sort((g, h) => at(g) - at(h))
+    .flatMap(group => {
+      const paper = papers.find(p => p.group === group),
+        own = pagesOf(charges.filter(r => r.group === group)),
+        other = (n, m) => pagesDiffer(x, n, m, poorOn(x, n, m))?.sure;
+      return paper && !own.some(n => [...paper.pages, ...own].some(m => other(n, m)))
+        ? [paper]
+        : own.map(n => {
+            const { group: g, references = {} } = x.pages[n - 1];
+            return { group, name: paperName(g), pages: [n], references };
+          });
+    });
+}
 /* Another printed page of the same total, with other charges on it, is the next sheet and no copy. */
 const nextSheet = (x, p, q) => {
   const [a, b] = [p, q].map(n => x.pages[n - 1]),
@@ -550,6 +756,8 @@ export function papersOf(x) {
     }))
     .sort((a, b) => a.at - b.at);
 }
+/* The paper whose numbers the counts keep: the first one that still has a charge. A charge of another paper gets none. */
+export const givesNumbers = (x, charges) => papersOf(x).find(p => charges.some(r => r.group === p.group))?.group;
 /* Whether one of two lists only says again what the other one says, in any order: a new notice after a charge was withdrawn. A single line more on the next sheet is one more count. */
 const again = (a, b) => {
   const [few, many] = a.length < b.length ? [a, [...b]] : [b, [...a]];
@@ -915,9 +1123,159 @@ export function foldsOf(given) {
     joins(r, [p.id]);
     mine.filter(b => b !== r).forEach(b => joins(b, [p.id]));
   }
+  /* “New count 2 replaces count 1.” Where the two are one charge, the new one is listed, with its number. It can take the place of several: “Counts 1 and 2 are replaced by count 3.” */
+  const told = countsTold({ ...x, facts }),
+    turns = told.flatMap(({ rows, now }) => rows.flatMap(p => now.map(q => [p, q]))),
+    lead = id => paper(x.charges.find(r => r.id === id).group),
+    /* A line “1-2” gives way only where the new count took the place of both, and a line “1” with the quantity 2 only where the new paper has no other line for it. Otherwise the other count would go with it. */
+    whole = (old, id) =>
+      (facts.rows[old]?.numbers || []).every(n =>
+        told.some(o => o.number === n && o.rows.includes(old) && o.now.includes(id)),
+      ) &&
+      !x.charges.some(r => r.id !== id && lead(r.id) === lead(id) && same[r.id]?.to.includes(old) && !same[r.id].copy);
+  /* Like lines are paired in their order. “Count 3 is withdrawn. New count 5 replaces count 4” says which of two like counts became count 5. */
+  for (const { rows, now } of told) {
+    if (rows.length !== 1 || now.length !== 1 || same[rows[0]] || same[now[0]]?.or) continue;
+    const [old] = rows,
+      as = same[now[0]]?.to[0] || now[0],
+      was = x.charges.find(r => r.id === old),
+      like = x.charges.find(
+        r =>
+          r.group === was.group &&
+          sameOffense(r, was) &&
+          same[r.id]?.to.join() === as &&
+          !same[r.id].or &&
+          !same[r.id].copy &&
+          /* Not where the new one took the place of both. */
+          !told.some(o => o.rows.includes(r.id) && o.now.includes(now[0])),
+      );
+    if (!like) continue;
+    same[old] = same[like.id];
+    delete same[like.id];
+  }
+  for (const [old, id] of turns) {
+    const s = same[id],
+      all = (s?.or || []).every(o => turns.some(([p, q]) => p === o && q === id));
+    if (s?.to.join() !== old || !all || s.copy || same[old] || lone.has(old) || !whole(old, id)) continue;
+    const turned = l => l && [...new Set(l.map(t => (t === old ? id : t)))];
+    delete same[id];
+    for (const o of Object.values(same)) Object.assign(o, { to: turned(o.to), ...(o.or && { or: turned(o.or) }) });
+    const { or: _, ...rest } = s;
+    same[old] = { ...rest, to: [id] };
+  }
   /* A page that is there twice repeats the first one, whatever that one repeats (review.mjs, repeatsNow). */
   return same;
 }
+
+/* ---- what a sentence says of a count by its number: “Count 1 is withdrawn.” ---- */
+/* The paper that a page without charges goes with: the one that has a number of the court in common with it, or the one before it. */
+const paperAt = (x, n) => {
+  const p = x.pages[n - 1],
+    court = ['docket', 'otn'],
+    { one } = casesOf(x);
+  if (p.group) return p.group;
+  if (court.some(k => plain(p.references?.[k]).length))
+    return x.groups.find(g => court.some(k => plain(g.references?.[k]).some(v => plain(p.references?.[k]).includes(v))))
+      ?.group;
+  return x.groups.every(g => one(x.groups[0].group, g.group))
+    ? (x.pages.slice(0, n).findLast(q => q.group) || x.groups[0])?.group
+    : undefined;
+};
+/* The lines that such a sentence can speak of. The police and the district court number the offenses, and an information numbers its counts anew, so only papers of one of the two kinds are looked at, and only those of the same case.
+   A line of the same paper goes before one of another. Not so where that paper gave the number anew: “Count 1 is withdrawn. Former count 2 is now count 1.” An amended paper often does not say that it did. Where it has a count 1 itself and the paper before it has another one, the name of the offense tells which of them is meant, or nothing does. → [{ page, group, text, number, rows: the lines with that number, now: those with the number that took its place }] */
+function countsTold(x) {
+  if (!x.facts?.says?.length) return [];
+  const paper = sheetsOf(x),
+    { one } = casesOf(x),
+    early = g => FIRST.includes(kindIn(g)),
+    docket = g => /docket/.test(g),
+    some = (...l) => l.find(o => o.length) || [];
+  return x.facts.says.flatMap(({ page, numbers, by, old, first, text }) => {
+    const group = paperAt(x, page),
+      anew = n => old || x.facts.notes[page]?.moved.some(([, now]) => now === n),
+      amended = x.facts.undoes?.[page]?.some(t => /amend|supersed/i.test(t)),
+      /* “New count 3 replaces count 2 of the complaint.” The new one stands on a paper of the kind that says so. */
+      having = (n, before = first) =>
+        x.charges.filter(
+          r =>
+            group &&
+            early(r.group) === (before || early(group)) &&
+            (r.group === group || one(r.group, group)) &&
+            x.facts.rows[r.id]?.numbers.includes(n),
+        ),
+      own = r => paper(r.group) === paper(group),
+      like = r => docket(r.group) === docket(group),
+      named = r => !!r.description && plain([text])[0].includes(plain([r.description])[0]),
+      meant = n => {
+        const all = anew(n) ? having(n).filter(r => !own(r)) : having(n),
+          l = some(all.filter(named), all);
+        return amended ? some(l.filter(like), l) : some(l.filter(own), l.filter(like), l);
+      },
+      ids = l => l.map(r => r.id);
+    return numbers.map(n => {
+      const now = by[n] ? having(by[n], false) : [];
+      return {
+        page,
+        group,
+        text,
+        number: n,
+        rows: ids(meant(n)),
+        now: ids(some(now.filter(own), now.filter(like), now)),
+      };
+    });
+  });
+}
+/* The same for the charges as they are listed now. same: the repeats (review.mjs, repeatsNow). → { rows: { a listed charge: [{ group, name, page, row: the line with that number, text, numbers: those of this charge that the sentence names, stays: those of them whose new count is a count of this charge too }] }, lost: { page: [the sentences that are of no charge for certain] } } */
+export function toldOf(x, same) {
+  const out = { rows: {}, lost: {} },
+    all = countsTold(x).map(o => ({
+      ...o,
+      ends: [...new Set(o.rows.flatMap(id => [...(same[id]?.to || [id]), ...(same[id]?.or || [])]))],
+    }));
+  for (const { page, group, text, number, rows, now, ends } of all) {
+    if (ends.length !== 1) {
+      /* A number that no line has, beside one that has its charge, is no charge here. */
+      if (!ends.length && all.some(o => o.page === page && o.text === text && o.ends.length)) continue;
+      const l = (out.lost[page] ||= []);
+      if (!l.includes(text)) l.push(text);
+      continue;
+    }
+    const l = (out.rows[ends[0]] ||= []),
+      had = l.find(o => o.page === page && o.text === text),
+      stays = now.some(id => (same[id]?.to || [id]).includes(ends[0])) ? [number] : [];
+    if (had) had.numbers.push(number), had.stays.push(...stays);
+    else l.push({ group, name: paperName(group), page, row: rows[0], text, numbers: [number], stays });
+  }
+  return out;
+}
+
+/* Whether a sentence says that a charge took the place of another count: “New count 4 replaces count 3.” Then it is a count of its own beside every other one. A docket sheet can list it, and the amended paper with the sentence then only repeats that line: with the very same number, or as the only one of the two counts that is of this charge. */
+export const isNewCount = (x, same, id) => {
+  const at = q => x.charges.find(r => r.id === q),
+    early = q => FIRST.includes(kindIn(at(q).group)),
+    of = q => x.facts.rows[q]?.numbers || [],
+    alike = q => early(q) === early(id) && of(q).some(n => of(id).includes(n)),
+    is = q => q === id || !!same[q]?.to.includes(id);
+  return countsTold(x).some(
+    o => o.rows.length > 0 && o.now.some(q => q === id || (is(q) && (alike(q) || (!same[q].or && !o.rows.some(is))))),
+  );
+};
+/* Whether a charge that is listed on a later paper took the place of a count of the first one, or of another paper that is given. */
+export const tookPlace = (x, same, id, first = papersOf(x)[0]?.group) =>
+  countsTold(x).some(
+    o =>
+      o.now.includes(id) &&
+      o.rows.some(old => same[old]?.to.includes(id) && leadOf(x, x.charges.find(r => r.id === old).group) === first),
+  );
+/* Then its own number is the number of the case, unless another charge of that paper has it. first: the paper that gives the numbers (givesNumbers). */
+export const keepsNumber = (x, same, id, first) => {
+  const of = r => x.facts?.rows[r.id]?.numbers || [],
+    own = of({ id });
+  return (
+    tookPlace(x, same, id, first) &&
+    !x.charges.some(r => r.id !== id && !same[r.id] && leadOf(x, r.group) === first && of(r).some(n => own.includes(n)))
+  );
+};
 
 /* ---- the same question while a person checks ---- */
 /* From here on a row is { id, group, values }, with the values as they stand now. same: the repeats as they stand now, each to the row that is listed (review.mjs, repeatsNow). */
@@ -1134,7 +1492,9 @@ export function besideOf(x, same, id, values, siblings = [], last = true) {
     rows = x.charges.filter(r => same[r.id]?.to.includes(id)),
     fact = r => x.facts?.rows[r.id] || {},
     dayIn = r => r.offense_date || fact(r).day,
-    endIn = r => r.disposition || fact(r).outcome,
+    /* The reader takes only the first line of an outcome that goes on in the next one. */
+    endIn = r =>
+      r.disposition && !tight(fact(r).outcome).startsWith(tight(r.disposition)) ? r.disposition : fact(r).outcome,
     wordsIn = r => fact(r).description ?? r.description,
     /* Which of two like charges a line stands for is open. It matters where the lines say different things, or where there are fewer lines than charges. */
     either = r => (same[r.id]?.or ? [...same[r.id].to, ...same[r.id].or] : []),
@@ -1152,6 +1512,38 @@ export function besideOf(x, same, id, values, siblings = [], last = true) {
     scan(r) &&
     near(tight(r[f]), tight(values[f])) &&
     rows.some(q => q.group !== r.group && tight(q[f]) === tight(values[f]));
+  /* The first line before this one that has an act for the same number, where the two differ in one word alone. */
+  const otherWord = r => {
+    const l = [x.charges.find(q => q.id === id), ...rows],
+      q = l
+        .slice(0, l.indexOf(r))
+        .find(q => q && fact(q).words?.length && fact(q).numbers.some(n => fact(r).numbers.includes(n)));
+    if (!q || at(q) === at(r) || same[r.id].strange) return null;
+    const less = (a, b) => a.filter(w => !b.includes(w)),
+      [here, there] = [less(fact(r).words, fact(q).words), less(fact(q).words, fact(r).words)],
+      /* As the paper writes it, with its capitals. */
+      asIn = (o, w) => new RegExp(`\\b${w}\\b`, 'i').exec((fact(o).lines || []).join(' '))?.[0] || w;
+    return here.length === 1 && there.length === 1 && fact(r).words.length > 2
+      ? { word: asIn(r, here[0]), page: at(q), other: asIn(q, there[0]) }
+      : null;
+  };
+  /* The two courts number the charges apart, and a docket sheet numbers its own lines. */
+  const early = g => FIRST.includes(kindIn(g)),
+    { group: here } = x.charges.find(r => r.id === id) || {},
+    taken = x.charges.filter(r => !same[r.id] && early(r.group) === early(here)).flatMap(r => fact(r).numbers || []),
+    strays = r => {
+      const l = fact(r).numbers || [];
+      return (
+        !!here &&
+        !scan(r) &&
+        (isNumbered(r.group) || ['information', 'charge_list'].includes(kindIn(r.group))) &&
+        l.length > 0 &&
+        early(r.group) === early(here) &&
+        !x.facts.notes[at(r)] &&
+        !x.facts.says?.some(o => o.numbers.some(n => l.includes(n))) &&
+        !l.some(n => taken.includes(n))
+      );
+    };
   return groups
     .map((group, i) => {
       const l = rows.filter(r => r.group === group),
@@ -1201,6 +1593,10 @@ export function besideOf(x, same, id, values, siblings = [], last = true) {
           .map(s => FORMS[s] || ''),
         dates: said(dayIn),
         dispositions: said(endIn),
+        /* The lines behind these words. */
+        ends: l
+          .filter(r => endIn(r) && (!either(r).length || alike(open, endIn)))
+          .map(r => ({ row: r.id, page: at(r), outcome: endIn(r) })),
         vague: open
           .filter(r => (endIn(r) && !alike(open, endIn)) || (dayIn(r) && !alike(open, dayIn)))
           .map(r => ({
@@ -1210,6 +1606,10 @@ export function besideOf(x, same, id, values, siblings = [], last = true) {
             day: alike(open, dayIn) ? null : dayIn(r) || null,
             others: either(r).filter(t => t !== id),
           })),
+        /* Two papers print the same act for this count but for one word: “red” and “green.” */
+        acts: own.flatMap(r => otherWord(r) || []),
+        /* A number of its own that no listed charge has, where no sentence speaks of it. */
+        numbers: own.filter(strays).map(r => ({ page: at(r), number: r.number })),
         /* The same page once more, with another quantity on it. */
         copies: unique(l.filter(r => same[r.id].copy).map(r => r.counts)).filter(n => n !== first?.counts),
         listed: total,

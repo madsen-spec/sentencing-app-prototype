@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Repair item 10 on the Matrix screen: the chosen cell stays named above the table, with whose it is and what a printed cell does not settle [C08], and row H5 says in every cell that its printed entry is not automatic [UX brief, matrix]. */
 import { demo, seed, charge, AGG, DUI, RETAIL } from './kit.mjs';
 const flat = t =>
@@ -38,15 +38,15 @@ export default ({ test, open, tab, shut, close, assert }) => {
 
   test('C08 the chosen cell is named above the table: whose it is, its scores, what is printed and what that leaves open', async () => {
     const p = await start(three({ side: 'offer', offer: [charge('b2', DUI), charge('b3', RETAIL)] }));
-    /* A charge of the offer keeps the number it was filed under. Changed by hand on December 29, 2026: the line also says that the earlier DUI matters are still open, because this table shows a figure like any other page. Later that day the missing day of the offense was added for the same reason. */
+    /* A charge of the offer keeps the number it was filed under. Changed by hand on December 29, 2026: the line also says that the earlier DUI matters are still open, because this table shows a figure like any other page. Later that day the missing day of the offense was added for the same reason. On December 30, 2026 what the ranges assume without that day was added, here and below. */
     assert.equal(
       await at(p),
-      'Offer, charge 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility · charge 2: history open, offense date not entered',
+      'Offer, charge 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility · history open, offense date not entered, assumes an offense on or after January 1, 2024',
     );
     await chip(p, 3).click();
     assert.equal(
       await at(p),
-      'Offer, charge 3 · OGS 7 · PRS 1 · 1 to 4 months · check RC eligibility · charge 3: offense date not entered',
+      'Offer, charge 3 · OGS 7 · PRS 1 · 1 to 4 months · check RC eligibility · offense date not entered, assumes an offense on or after January 1, 2024',
     );
     /* A cell that no charge has. */
     await p.locator('[data-id="m13-0"]').click();
@@ -64,9 +64,18 @@ export default ({ test, open, tab, shut, close, assert }) => {
     /* Changed by hand on December 29, 2026, for the same two reasons as above. */
     assert.equal(
       await at(q),
-      'Charge 1 · OGS 18 · PRS 1 · 48 to 60 months · charge 1: history open, offense date not entered',
+      'Charge 1 · OGS 18 · PRS 1 · 48 to 60 months · history open, offense date not entered, assumes an offense on or after January 1, 2024',
     );
     await close(q);
+  });
+
+  test('where two charges stand in one cell, each open point names its charge', async () => {
+    const p = await start(three({ charges: [charge('b2', DUI), charge('b3', DUI)], dates: { offense: '2026-08-10' } }));
+    assert.equal(
+      await at(p),
+      'Charges 1 and 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility · charge 1: history open · charge 2: history open',
+    );
+    await close(p);
   });
 
   test('C08 with an offer the charges as filed are named as such', async () => {
@@ -75,7 +84,7 @@ export default ({ test, open, tab, shut, close, assert }) => {
     /* Changed by hand on December 29, 2026, for the same reason as above. */
     assert.equal(
       await at(p),
-      'As charged, charge 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility · charge 2: history open, offense date not entered',
+      'As charged, charge 2 · OGS 9 · PRS 1 · 4 to 7 months · check RC eligibility · history open, offense date not entered, assumes an offense on or after January 1, 2024',
     );
     await close(p);
   });
@@ -87,11 +96,13 @@ export default ({ test, open, tab, shut, close, assert }) => {
           where = size + ', ' + form;
         await p.getByRole('radio', { name: form }).click();
         await chip(p, 2).click();
+        /* Right under the lines at the top. The web version has one more of them. */
+        const top = 140 + (await p.evaluate(() => document.querySelector('.strip')?.offsetHeight || 0));
         for (const y of [500, 900]) {
           await scrollTo(p, y);
           await p.waitForTimeout(80);
           const s = await seen(p.locator('.mx-at'));
-          assert.ok(s.free && s.top >= 0 && s.top < 140, `${where}, ${y}: ${JSON.stringify(s)}`);
+          assert.ok(s.free && s.top >= 0 && s.top < top, `${where}, ${y}: ${JSON.stringify(s)}`);
         }
         /* And it covers neither the chosen cell nor the scores above the columns. */
         await chip(p, 2).click();

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The links of the Full report, and the report as a page that can be read [P03].
    The page numbers in “At a glance” were places on a page that a mouse could press. The tree that a screen reader follows did not know them, so a reader heard no link, and Tab had no order to follow. */
 import { M, R, assert, caseOf, charge, done, flat, server, test } from './review/kit.mjs';

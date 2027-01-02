@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Did two counts come from one event: a drive, a trip on the water or a crash? The lawyer says so with a letter on each charge (facts.event), and the same letter is the same event. Nothing here decides what one event brings: events.mjs
  * does that for the totals and consequences.mjs for the rules between counts. */
 import { Limits } from './index.mjs';

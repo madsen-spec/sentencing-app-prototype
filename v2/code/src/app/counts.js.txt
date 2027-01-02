@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The number a charge was filed under, and how the charge ended.
  *
  * A number stays with its charge. An offer without charge 1 still holds charges 2 and 3, and a charge that Undo brings back has the number it had. Only a case with no offer is numbered again from 1 when a charge
@@ -39,6 +39,43 @@ export function number(c, was = c) {
       });
   offer.filter(x => !x.n).forEach(x => (x.n = next()));
   return c;
+}
+
+/* ---- what the papers call a charge ---- */
+/* The number that the paper prints beside the charge. A range such as 3-5 gives each of its counts one number. */
+const RANGE = /^(\d+)(?:[-–](\d+))?$/;
+export const printedNumber = ({ number, unit }) => {
+  const [, first, last] = RANGE.exec(number) || [],
+    n = String(last ? +first + (unit || 1) - 1 : first || '');
+  return n.length > 4 ? '' : n;
+};
+/* The paper by the name of its list (intake/papers.mjs). An older case knows only complaints. */
+const PAPER = {
+  information: 'information',
+  cp_docket: 'docket sheet',
+  mdj_docket: 'docket sheet',
+  charge_list: 'list of charges',
+  charge_attachment: 'list of charges',
+  summons: 'summons',
+  warrant: 'warrant',
+  notice: 'hearing notice',
+  bail_bond: 'bail bond',
+  manual: 'paper',
+};
+export const paperOf = group => PAPER[String(group).split(':')[0]] || 'complaint';
+/* What a charge is called after the paper that it was filed on, in parts that each stay on one line: “Complaint offense 1” and “count 1 of 2”. One offense of a complaint can bring several counts, so its number alone would name them alike. A number that a person entered comes first: “Count 3”. [] where there is none. */
+export function countWords({ count, source181: s }) {
+  const own = String(count || '').trim(),
+    printed = s ? printedNumber(s) : '';
+  if (!s || own !== (s.apart ? '' : printed)) return own ? ['Count ' + own] : [];
+  if (!printed) return [];
+  const paper = paperOf(s.group),
+    of = paper === 'paper' ? 'offense' : paper + (paper === 'information' ? ' count' : ' offense'),
+    many = !/[-–]/.test(s.number) && s.quantity > 1;
+  return [
+    `${of[0].toUpperCase()}${of.slice(1)} ${printed}`,
+    ...(many ? [`count ${s.unit || 1} of ${s.quantity}`] : []),
+  ];
 }
 
 /* How a charge ended. Nothing entered is the usual case: the app shows what a conviction would bring. An earlier version had a check box instead. A box taken off did not say why, so it opens as not known. */

@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 import { useEffect, useMemo, useRef } from 'preact/hooks';
 import { Search, X, Plus, ChevronRight, Hash, ListPlus, Check } from 'lucide-preact';
 import {
@@ -26,6 +26,7 @@ import {
   nb,
   topicText,
   scoreKind,
+  scoresOfLine,
   matrixRow,
   datedText,
   listOf,
@@ -726,6 +727,7 @@ function Line({ e, now, inchoate, facts: known, look, cited }) {
               e.cls !== 'Summary' && gradeText(e.cls),
               e.pog && priorGroup(e.pog),
               e.own && (e.ogs ? 'Not listed, so the score is provisional' : 'No guideline range'),
+              scoresOfLine(e),
               e.src === 'unpub' && 'Reference list',
               datedText(e) && <em class={/^Through/.test(datedText(e)) ? 'dated old' : 'dated'}>{datedText(e)}</em>,
             ]}

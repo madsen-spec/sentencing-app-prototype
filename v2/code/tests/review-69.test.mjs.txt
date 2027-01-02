@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Days of one earlier case that cannot all be right: a sentence before its conviction, a conviction before its offense, the end of a program before the person was accepted.
    With such days, version 0.4.1 gave the 90 days of a second DUI on the client's page. An accepted decision says that a result driven by facts in conflict is not shown.
    None of these tests decides which day is wrong, or how an earlier case counts once its days fit.

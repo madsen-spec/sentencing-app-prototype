@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Starts Charge Reader 1.8.1 inside this app: Python, its image library and three recognition engines, all as WebAssembly from the app's own files.
    The same code runs in the worker of the app and in Node for the tests. file(name) → the bytes of one packaged file. load(name) → one packaged script as a module. */
 import './refused.mjs';

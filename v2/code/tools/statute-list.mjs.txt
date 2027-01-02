@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* Every section of law that a charge line of this app rests on, with the subsections its lines name.
    usage: node tools/statute-list.mjs            a count for each title, and the lines with no single section
           node tools/statute-list.mjs --json     { "18:2702": { cite, paths: { "(a)(1)": lines } } } */

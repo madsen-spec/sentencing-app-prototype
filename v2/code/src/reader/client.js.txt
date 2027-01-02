@@ -1,4 +1,4 @@
-/* Colloquy test version 0.4.2. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
+/* Colloquy test version 0.4.3. Draft: no attorney has approved the rules or the wording in this code. Not legal advice. This first line is not part of the file. */
 /* The app's side of the reader: it starts the reader's thread, asks it one thing at a time and ends it.
    Ending the thread is the only way to stop a read, and it gives up every page the thread holds. */
 
